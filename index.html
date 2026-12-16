@@ -574,7 +574,7 @@ h2 .hq{vertical-align:.25em}
   </div></a>
   <div class="brand-desc">
     <p class="lede"><b>Як почати:</b> у <button type="button" class="hlink" data-goto="browse">Каталозі</button> позначте ☆ авто, що подобаються, а в <button type="button" class="hlink" data-goto="compare">Порівнянні</button> побачите, скільки кожне коштує на рік і за десять років.</p>
-    <a class="fbhead" data-fb href="#" target="_blank" rel="noopener" aria-label="Залишити відгук" hidden>💬<span class="fbt"> Відгук</span></a>
+    <a class="fbhead" data-fb data-goatcounter-click="feedback" data-goatcounter-title="Відгук" href="#" target="_blank" rel="noopener" aria-label="Залишити відгук" hidden>💬<span class="fbt"> Відгук</span></a>
     <p class="saved" id="dataStatus">Завантаження авто…</p>
   </div>
 </div></header>
@@ -584,7 +584,7 @@ h2 .hq{vertical-align:.25em}
     <button type="button" role="tab" id="tab-browse" data-tab="browse" aria-selected="true" aria-controls="pane-browse"><span class="ti" aria-hidden="true">☰</span><span>Каталог</span></button>
     <button type="button" role="tab" id="tab-compare" data-tab="compare" aria-selected="false" aria-controls="pane-compare"><span class="ti" aria-hidden="true">★</span><span>Порівняння</span><span class="badge" id="tabCount"></span></button>
     <button type="button" role="tab" id="tab-settings" data-tab="settings" aria-selected="false" aria-controls="pane-settings"><span class="ti" aria-hidden="true">⚙</span><span>Налаштування</span></button>
-      <a class="fbtab" data-fb href="#" target="_blank" rel="noopener" hidden>💬 Залишити відгук</a>
+      <a class="fbtab" data-fb data-goatcounter-click="feedback" data-goatcounter-title="Відгук" href="#" target="_blank" rel="noopener" hidden>💬 Залишити відгук</a>
   </nav>
     <section class="pane" id="pane-browse" role="tabpanel" aria-labelledby="tab-browse">
       <div class="browse">
@@ -944,7 +944,8 @@ h2 .hq{vertical-align:.25em}
   function iconFor(c){ return carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, c.id); }
   function openCar(id){ if (!carById(id)) return; openDetails(id); }
   // visit statistics: events such as "star/Tesla Cybertruck AWD 2024" (only where the counter is loaded)
-  function track(kind, c){ if (window.goatcounter && window.goatcounter.count){ try { window.goatcounter.count({path: kind + "/" + label(c), title: label(c), event: true}); } catch(e){} } }
+  function gcEvent(path, title){ if (window.goatcounter && window.goatcounter.count){ try { window.goatcounter.count({path: path, title: title || path, event: true}); } catch(e){} } }
+  function track(kind, c){ gcEvent(kind + "/" + label(c), label(c)); }
 
   // ---- "?" help: a short note with a link to the matching part of «Як рахуються витрати» ----
   var HELP = {
@@ -995,7 +996,7 @@ h2 .hq{vertical-align:.25em}
     closeHelp();
     if ($("details").open) closeDetails();
     setTab("settings");
-    var d = $("how"); d.open = true;
+    var d = $("how"); d.open = true; gcEvent("how/" + sec, "Як ми рахуємо: " + sec);
     var t = document.getElementById("how-" + sec) || d;
     setTimeout(function(){ t.scrollIntoView({block:"center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); }, 30);
   }
@@ -1858,6 +1859,7 @@ h2 .hq{vertical-align:.25em}
   document.addEventListener("click", function(e){ var g = e.target.closest && e.target.closest("[data-goto]"); if (g){ e.preventDefault(); setTab(g.getAttribute("data-goto")); } });
   document.querySelector(".brand-home").addEventListener("click", function(e){ e.preventDefault(); if ($("details").open) closeDetails(); setTab("browse"); window.scrollTo(0, 0); });
   window.addEventListener("hashchange", function(){ setTab(location.hash.slice(1), true); });
+  $("how").querySelector("summary").addEventListener("click", function(){ if (!$("how").open) gcEvent("how/open", "Як ми рахуємо"); });
 
   // ---- chart tooltips (hover with a mouse, tap on a phone) ----
   var tipEl = document.createElement("div"); tipEl.id = "ctip"; tipEl.setAttribute("role", "status"); document.body.appendChild(tipEl);
@@ -1938,7 +1940,8 @@ h2 .hq{vertical-align:.25em}
 <script>
 // visit statistics with GoatCounter, only on the public site (not in previews or local copies)
 if (location.hostname === "volovyks.github.io"){
-  window.goatcounter = {path: function(){ return location.pathname + (location.hash || "#browse"); }};
+  // the first view is the tab actually shown: a returning visitor opens on their last tab while the address has no "#…"
+  window.goatcounter = {path: function(){ var t = document.querySelector(".tabs [aria-selected=\"true\"][data-tab]"); return location.pathname + "#" + (t ? t.getAttribute("data-tab") : "browse"); }};
   var gc = document.createElement("script"); gc.async = true; gc.src = "https://gc.zgo.at/count.js";
   gc.setAttribute("data-goatcounter", "https://tachkometr.goatcounter.com/count");
   document.body.appendChild(gc);
