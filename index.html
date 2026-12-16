@@ -381,12 +381,17 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
 .disclaimer a{color:inherit; text-decoration:underline}
 .disclaimer{margin:2.5rem auto 0; max-width:80ch; text-align:center; color:var(--muted); font-size:.75rem; line-height:1.5; opacity:.85}
 @media (max-width:699px){ .brand .lede{display:block; font-size:.82rem} }
+.cmpEmpty{border:1.5px dashed var(--field-border); border-radius:14px; padding:2.5rem 1.25rem 2.75rem}
+.cmpEmpty .lot{display:block; width:min(260px,80%); height:auto; margin:0 auto 1.25rem}
+.cmpEmpty .ejoke{margin:0 0 .4rem; color:var(--ink); font-size:1.15rem; font-weight:700}
+.cmpEmpty .ehint{margin:0 auto 1.2rem; max-width:44ch; color:var(--muted); font-size:.92rem}
+.cmpEmpty .btn{padding:.55rem 1.1rem; font-weight:600}
 </style>
 </head>
 <body>
 
 <header class="brand"><div class="brand-in">
-  <a class="brand-home" href="#browse" title="На початок"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#2A3843"/><g transform="translate(-1.5 -2)"><path d="M12 44A20 20 0 0 1 25.2 25.2" fill="none" stroke="#5B6875" stroke-width="5.5" stroke-linecap="round"/><path d="M29 24.2A20 20 0 0 1 42 26.7" fill="none" stroke="#E6B422" stroke-width="5.5" stroke-linecap="round"/><circle cx="49.5" cy="34" r="9" fill="#E6B422"/><text x="49.5" y="38.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="700" fill="#1F2A33">₴</text><path d="M32 44L41.5 38.5" stroke="#E6B422" stroke-width="3.6" stroke-linecap="round"/><circle cx="32" cy="44" r="4.6" fill="#E6B422"/><circle cx="32" cy="44" r="1.8" fill="#1F2A33"/></g></svg>
+  <a class="brand-home" href="#browse" title="На початок"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#2A3843"/><g transform="translate(-1.5 -2)"><path d="M12 44A20 20 0 0 1 25.2 25.2" fill="none" stroke="#5B6875" stroke-width="5.5" stroke-linecap="round"/><path d="M29 24.2A20 20 0 0 1 42 26.7" fill="none" stroke="#E6B422" stroke-width="5.5" stroke-linecap="round"/><circle cx="49.5" cy="34" r="9" fill="#E6B422"/><text x="49.5" y="38.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="700" fill="#1F2A33">₴</text><path id="needle" d="M32 44L41.5 38.5" stroke="#E6B422" stroke-width="3.6" stroke-linecap="round"/><circle cx="32" cy="44" r="4.6" fill="#E6B422"/><circle cx="32" cy="44" r="1.8" fill="#1F2A33"/></g></svg>
   <div class="brand-txt">
     <h1>Тачко<b>Метр</b></h1>
     <p class="slogan">Скільки авто коштує насправді, а не на цінніку</p>
@@ -430,7 +435,14 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
       </div>
     </section>
     <section class="pane" id="pane-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
-      <div class="empty cmpEmpty" id="cmpEmpty" hidden>Поки нема що порівнювати. Перейдіть у <button type="button" class="linkbtn" data-goto="browse">Каталог</button> і позначте ☆ авто, що подобаються.</div>
+      <div class="empty cmpEmpty" id="cmpEmpty" hidden><svg class="lot" viewBox="0 0 260 120" aria-hidden="true"><rect x="0" y="96" width="260" height="24" rx="4" fill="var(--track)"/>
+<g stroke="var(--muted)" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M20 96V40M80 96V40M140 96V40M200 96V40"/></g>
+<g fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 6"><path d="M28 88h44M88 88h44M148 88h44"/></g>
+<g transform="translate(214 18)"><rect width="34" height="34" rx="7" fill="#1F4E9B"/><text x="17" y="26" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Arial,Helvetica,sans-serif">P</text><rect x="15" y="34" width="4" height="62" fill="var(--muted)" opacity=".6"/></g>
+<g transform="translate(144 55)"><path d="M2 24 Q2 14 10 12 L16 4 Q18 2 22 2 H34 Q38 2 40 5 L45 12 Q52 13 52 22 V26 H2Z" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="13" cy="27" r="5" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="3 3"/><circle cx="41" cy="27" r="5" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="3 3"/></g></svg>
+        <p class="ejoke">Тут порожньо, як на парковці о п’ятій ранку.</p>
+        <p class="ehint">Позначте ☆ кілька авто в Каталозі, і ТачкоМетр порахує, у скільки кожне обійдеться за рік і за десять років.</p>
+        <button type="button" class="btn primary" data-goto="browse">Перейти в Каталог</button></div>
       <div class="viz" id="vizArea" aria-live="polite">
       <div class="panel full">
         <h2>Вартість на рік</h2>
@@ -725,7 +737,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
     ];
     var q = encodeURIComponent(label(c).replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim());
     $("dtBody").innerHTML =
-      '<div class="head">' + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span><button type="button" class="copy" data-copy="' + esc(label(c)) + '">Копіювати назву</button></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + FUELS[c.fuel] + '</span>' + tagChips(c) + '' + '</div>' +
+      '<div class="head">' + starBtn(c) + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span><button type="button" class="copy" data-copy="' + esc(label(c)) + '">Копіювати назву</button></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + FUELS[c.fuel] + '</span>' + tagChips(c) + '' + '</div>' +
       '</div></div>' +
       '<p class="big">' + esc(money(x.total)) + ' <span style="font-size:1rem; font-weight:400; color:var(--muted); font-stretch:100%">на рік</span></p>' +
       '<p class="sub">' + esc(money(x.total/12)) + ' на місяць' + (x.perKm !== null ? ', ' + esc(money(x.perKm, 2)) + ' за км' : '') + '. ' + diff + '</p>' +
@@ -1229,8 +1241,23 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
     if (i >= 0) cur.splice(i, 1); else { cur.push(id); if (cur.length > 3) cur.shift(); }
     radarPick = cur; renderRadar(res);
   });
+  // the logo's needle swings briefly whenever the costs are recalculated
+  var needleBusy = false, firstRender = true;
+  function swingNeedle(){
+    var n = document.getElementById("needle"); if (!n || needleBusy) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var keys = [0, -75, -40, 18, -8, 4, 0], dur = 750, t0 = null; needleBusy = true;
+    function step(ts){
+      if (t0 === null) t0 = ts;
+      var k = Math.min((ts - t0)/dur, 1)*(keys.length - 1), i = Math.min(Math.floor(k), keys.length - 2), f = k - i, e = f*f*(3 - 2*f);
+      n.setAttribute("transform", "rotate(" + (keys[i] + (keys[i+1] - keys[i])*e).toFixed(2) + " 32 44)");
+      if (k < keys.length - 1) requestAnimationFrame(step); else { n.removeAttribute("transform"); needleBusy = false; }
+    }
+    requestAnimationFrame(step);
+  }
   function render(){
     if (!state) return;
+    if (firstRender) firstRender = false; else swingNeedle();
     save();
     var results = {};
     state.cars.forEach(function(c){ results[c.id] = calc(c); });
