@@ -690,6 +690,7 @@ h2 .hq{vertical-align:.25em}
           <p id="how-km"><strong>Пробіг.</strong> Пальне й шини пропорційні пробігу. Обслуговування й ремонти наполовину залежать від часу, наполовину від пробігу: при 30 000 км на рік вони в 1,5 раза більші, ніж при 15 000, а при 5 000 км — на третину менші. Суми в таблиці авто вказано для 15 000 км.</p>
           <p id="how-charge"><strong>Зарядка.</strong> Електромобілі платять середню ціну між зарядкою вдома та на швидких станціях, зважену за часткою, яку ви вказали в налаштуваннях (за замовчуванням 60% вдома). Плагін-гібриди заряджаються вдома, бо більшість із них не підтримує швидку зарядку. До паспортного споживання електромобілів і електричної частини плагін-гібридів додано 10% втрат при зарядці та 25% узимку (3,5 місяця на рік), разом близько 18%.</p>
           <p id="how-ins"><strong>Страховка</strong> — обов’язкова ОСЦПВ за київськими тарифами 2026 року залежно від об’єму двигуна: до 1,6 л — 6 376 грн, до 2,0 л — 7 202 грн, до 3,0 л — 7 354 грн, понад 3,0 л — 10 499 грн на рік; електромобілі — 6 376 грн. Якщо об’єм двигуна невідомий, береться значення з таблиці авто або оцінка за ціною. КАСКО не враховано.</p>
+          <p id="how-tires"><strong>Шини.</strong> Для кожного авто вказано, скільки шини коштують на рік при 15 000 км: знос двох комплектів, літнього й зимового, і сезонна перевзувка. Якщо в таблиці авто суми немає, ми оцінюємо її: $150 на рік плюс 0,5% ціни авто (дорожчі авто мають більші й дорожчі шини), $190 замість $150 для електромобілів, бо вони важчі й шини зношуються швидше, і ще $30 для кросоверів і пікапів. Сума пропорційна пробігу: при 30 000 км на рік вона вдвічі більша, при 7 500 км — удвічі менша. У деталях авто оцінку позначено «(оцінка)».</p>
           <p id="how-gbo"><strong>Газ (ГБО).</strong> Якщо в налаштуваннях вибрати ГБО, вважаємо, що на бензинових авто (крім гібридів) газове обладнання вже стоїть: вони їздять на газі, витрата на 20% більша, ніж бензину, за ціною газу. Дизелі, гібриди й електромобілі не змінюються.</p>
           <p id="how-tax"><strong>Транспортний податок</strong> — 25 000 грн (≈$552) на рік за авто, з року випуску якого минуло не більше п’яти років і яке нове коштувало понад ≈$71 500 (375 мінімальних зарплат у 2026 році). Ціну нового авто ми оцінюємо з теперішньої ціни та ставки знецінення, тож межа приблизна; офіційно це визначає перелік Мінекономіки. Податок додається лише за ті роки володіння, поки авто підпадає під правило, і розподіляється на всі роки.</p>
           <p id="how-ua"><strong>Українські правила:</strong> приватні авто не проходять техогляд; обов’язкова лише ОСЦПВ.</p>
@@ -925,9 +926,10 @@ h2 .hq{vertical-align:.25em}
     ins: ["Обов’язкова ОСЦПВ за київськими тарифами, залежить від об’єму двигуна. КАСКО не враховано.", "ins"],
     tax: ["Податок на розкіш: 25 000 грн на рік за авто до 5 років, яке нове коштувало понад ≈$71 500.", "tax"],
     maint: ["Планове ТО. Половина залежить від часу, половина — від пробігу. «Оцінка» — якщо даних немає, рахуємо від ціни авто.", "km"],
+    tires: ["Знос літнього й зимового комплектів і сезонна перевзувка, при 15 000 км на рік. Пропорційно пробігу. «Оцінка» — якщо даних немає, рахуємо від ціни й типу авто.", "tires"],
     data: ["Звідки беруться ціни й дані про авто. «Орієнтовна» ціна ще не звірена з оголошеннями.", "data"]
   };
-  var SPEC_HELP = {"Дешевшає":"dep", "Страховка":"ins", "Транспортний податок":"tax", "ГБО":"gbo", "Ремонти":"maint", "Обслуговування":"maint", "Ціна зараз":"data"};
+  var SPEC_HELP = {"Дешевшає":"dep", "Страховка":"ins", "Транспортний податок":"tax", "ГБО":"gbo", "Ремонти":"maint", "Обслуговування":"maint", "Ціна зараз":"data", "Шини":"tires"};
   function hq(k){ return k && HELP[k] ? '<button type="button" class="hq" data-help="' + k + '" aria-label="Пояснення">?</button>' : ''; }
   var hpop = document.createElement("div"); hpop.id = "hpop"; hpop.setAttribute("role", "tooltip"); hpop.hidden = true; document.body.appendChild(hpop);
   var hpopFor = null;
@@ -1219,10 +1221,48 @@ h2 .hq{vertical-align:.25em}
   function inBands(bands, sel, v){ if (!sel.length) return true; return sel.some(function(idx){ var b = bands[+idx]; return b && v >= b[1] && v < b[2]; }); }
   function has(sel, v){ return !sel.length || sel.indexOf(v) >= 0; }
   // search applies only to the list of cars that are not on the shortlist; filters apply everywhere
+  // ---- search: every word must match somewhere in name, brand, engine, fuel, type, country, year or tags ----
+  // case- and accent-insensitive; Cyrillic brand names and simple transliteration work too («хонда», «мерседес»)
+  var BRAND_ALIAS = {"мерседес":"mercedes", "мерс":"mercedes", "бмв":"bmw", "тойота":"toyota", "тойоту":"toyota", "фольксваген":"vw", "volkswagen":"vw", "фольц":"vw", "шкода":"skoda",
+    "кіа":"kia", "киа":"kia", "хюндай":"hyundai", "хендай":"hyundai", "хундай":"hyundai", "рено":"renault", "міцубісі":"mitsubishi", "мітсубісі":"mitsubishi", "мицубиси":"mitsubishi", "лексус":"lexus",
+    "ауді":"audi", "ауди":"audi", "ніссан":"nissan", "ниссан":"nissan", "нісан":"nissan", "хонда":"honda", "лянча":"lancia", "лянчя":"lancia", "мазда":"mazda", "джип":"jeep", "пежо":"peugeot", "вольво":"volvo",
+    "шевроле":"chevrolet", "опель":"opel", "додж":"dodge", "субару":"subaru", "тесла":"tesla", "порше":"porsche", "фіат":"fiat", "фиат":"fiat", "сузукі":"suzuki", "сузуки":"suzuki", "сеат":"seat",
+    "інфініті":"infiniti", "сітроен":"citroen", "ситроен":"citroen", "деу":"daewoo", "дэу":"daewoo", "джилі":"geely", "чері":"chery", "чери":"chery", "заз":"zaz", "запорожець":"zaz", "славута":"slavuta",
+    "ленд":"land", "ровер":"rover", "смарт":"smart", "ягуар":"jaguar", "кадилак":"cadillac", "форд":"ford", "дачія":"dacia", "ланос":"lanos", "ленд-ровер":"land rover", "рендж":"range",
+    "аккорд":"accord", "акорд":"accord", "сівік":"civic", "цивик":"civic", "октавія":"octavia", "октавия":"octavia", "фабія":"fabia", "суперб":"superb", "гольф":"golf", "пасат":"passat", "пассат":"passat", "поло":"polo", "тігуан":"tiguan", "туарег":"touareg",
+    "камрі":"camry", "камри":"camry", "королла":"corolla", "корола":"corolla", "ленд-крузер":"land cruiser", "крузер":"cruiser", "прадо":"prado", "яріс":"yaris", "аурис":"auris", "авенсіс":"avensis", "рав4":"rav4", "лансер":"lancer", "аутлендер":"outlander", "паджеро":"pajero",
+    "ліф":"leaf", "лиф":"leaf", "кашкай":"qashqai", "жук":"juke", "мурано":"murano", "фокус":"focus", "фієста":"fiesta", "мондео":"mondeo", "ланцер":"lancer", "еволюшн":"evolution", "кайен":"cayenne", "логан":"logan", "дастер":"duster", "меган":"megane", "сандеро":"sandero",
+    "соната":"sonata", "туксон":"tucson", "елантра":"elantra", "спортейдж":"sportage", "сід":"ceed", "оптима":"optima", "астра":"astra", "вектра":"vectra", "інсігнія":"insignia", "матіз":"matiz", "сенс":"sens", "нексія":"nexia", "таврія":"tavria", "кібертрак":"cybertruck"};
+  var TRANSLIT = {"а":"a","б":"b","в":"v","г":"h","ґ":"g","д":"d","е":"e","є":"ye","ж":"zh","з":"z","и":"y","і":"i","ї":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"h","ц":"ts","ч":"ch","ш":"sh","щ":"sch","ь":"","ю":"yu","я":"ya","ы":"y","э":"e","ъ":"","ё":"e"};
+  function normS(t){ return String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'`"«»()]/g, "").replace(/\s+/g, " ").trim(); }
+  function searchHay(c){
+    if (c._s && c._sn === c.name) return c._s;
+    var base = normS([c.name, brandOf(c), c.engine, FUELS[c.fuel], classLabel(c), COUNTRY_UA[countryOf(c)] || "", c.year].join(" "));
+    c._s = base + " " + base.replace(/[\s\-.]/g, ""); c._sn = c.name; return c._s;
+  }
+  var searchCache = {q:null, words:null, yr:null};
+  function parseSearch(q){
+    if (searchCache.q === q) return searchCache;
+    var n = normS(q), yr = null;
+    n = n.replace(/\b((?:19|20)\d\d)\s*[-–—]\s*((?:19|20)\d\d)\b/, function(m, a, b){ yr = [Math.min(+a, +b), Math.max(+a, +b)]; return " "; });
+    var words = n.split(" ").filter(Boolean).map(function(w){
+      var alts = [w]; if (BRAND_ALIAS[w]) alts.push(BRAND_ALIAS[w]);
+      if (/[а-яіїєґ]/.test(w)){ var t = w.replace(/[а-яіїєґыэъё]/g, function(ch){ return TRANSLIT[ch] != null ? TRANSLIT[ch] : ch; }); if (t !== w) alts.push(t); }
+      return {w:w, alts:alts, year:/^(19|20)\d\d$/.test(w) ? +w : 0};
+    });
+    searchCache = {q:q, words:words, yr:yr}; return searchCache;
+  }
   function matchesSearch(c){
-    var q = (state.filter.q || "").toLowerCase().trim(); if (!q) return true;
-    var hay = (label(c) + " " + (c.tags || []).join(" ")).toLowerCase();
-    return q.split(/\s+/).every(function(w){ return hay.indexOf(w) >= 0; }); // every word, in any order
+    var q = state.filter.q || ""; if (!q.trim()) return true;
+    var ps = parseSearch(q);
+    if (ps.yr && !(c.year >= ps.yr[0] && c.year <= ps.yr[1])) return false;
+    if (!ps.words.length) return true;
+    var hay = searchHay(c), tags = c.tags && c.tags.length ? normS(c.tags.join(" ")) : "";
+    return ps.words.every(function(o){
+      if (o.year) return c.year === o.year || hay.indexOf(o.w) >= 0;
+      for (var i = 0; i < o.alts.length; i++){ var a = o.alts[i]; if (hay.indexOf(a) >= 0 || (tags && tags.indexOf(a) >= 0)) return true; }
+      return false;
+    });
   }
   function visible(c){
     var f = state.filter;
@@ -1593,8 +1633,8 @@ h2 .hq{vertical-align:.25em}
     $("dataStatus").textContent = ok ? "" : "Не вдалося завантажити налаштування за замовчуванням, тому використано вбудовані значення.";
     $("dataStatus").hidden = ok;
   }
-  var defsP = fetch("defaults.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
-  fetch("cars.csv", {cache:"no-cache"}).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(function(text){ return defsP.then(function(d){ boot(text, d); }); }).catch(function(e){
+  var defsP = fetch("defaults.json?v=" + Math.floor(Date.now()/60000), {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+  fetch("cars.csv?v=" + Math.floor(Date.now()/60000), {cache:"no-cache"}).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(function(text){ return defsP.then(function(d){ boot(text, d); }); }).catch(function(e){
     $("dataStatus").textContent = "Не вдалося завантажити таблицю авто (" + (e && e.message ? e.message : e) + "). Оновіть сторінку, щоб спробувати ще раз.";
   });
 
