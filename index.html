@@ -311,6 +311,21 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
 .ehead .acts{display:flex; flex-wrap:wrap; gap:.4rem}
 .how{margin-top:1rem; border-top:1px solid var(--line); padding-top:1.4rem; max-width:74ch}
 .how summary{cursor:pointer; font-weight:600}
+/* "?" help buttons and their note */
+.hq{display:inline-flex; align-items:center; justify-content:center; width:1.15rem; height:1.15rem; margin-left:.35rem; padding:0; border:1px solid var(--field-border); border-radius:50%; background:transparent; color:var(--muted); font:inherit; font-size:.7rem; font-weight:700; line-height:1; vertical-align:.12em; cursor:pointer; flex:none; letter-spacing:0; font-stretch:100%}
+.hq:hover,.hq[aria-expanded="true"]{border-color:var(--ink); color:var(--ink)}
+.hq:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+h2 .hq{vertical-align:.25em}
+.hq::after{content:""; position:absolute; inset:-10px}
+.hq{position:relative}
+#hpop{position:fixed; z-index:60; width:max-content; max-width:min(300px, calc(100vw - 16px)); padding:.6rem .75rem; border-radius:9px; background:var(--bg); color:var(--ink); border:1px solid var(--line); box-shadow:0 8px 28px rgba(0,0,0,.18); font-size:.84rem; line-height:1.4; font-weight:400; text-align:left}
+#hpop[hidden]{display:none}
+#hpop p{margin:0}
+#hpop a{display:inline-block; margin-top:.45rem; color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:2px}
+.how p.flash{animation:howflash 2s ease}
+@keyframes howflash{0%,40%{background:color-mix(in srgb, var(--accent) 30%, transparent)} 100%{background:transparent}}
+.how p{scroll-margin:5rem; border-radius:6px}
+@media (prefers-reduced-motion:reduce){ .how p.flash{animation:none; background:color-mix(in srgb, var(--accent) 25%, transparent)} }
 /* chevrons for things that expand */
 .chev{width:1em; height:1em; flex:none; vertical-align:-.15em; transition:transform .2s ease}
 .chev.up,.filters[open] > summary .chev,.how[open] > summary .chev,.fbtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
@@ -599,7 +614,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
         <button type="button" class="btn primary" data-goto="browse">Перейти в Каталог</button></div>
       <div class="viz" id="vizArea" aria-live="polite">
       <div class="panel full">
-        <h2>Вартість на рік</h2>
+        <h2>Вартість на рік<button type="button" class="hq" data-help="total" aria-label="Пояснення">?</button></h2>
         <p class="sub" id="rankSub"></p>
         <span id="rankCount" hidden></span>
         <div class="rank" id="rank"></div>
@@ -607,14 +622,14 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
         <ul class="legend" id="segLegend"></ul>
       </div>
       <div class="panel full rpanel">
-        <h2>Профіль характеристик</h2>
+        <h2>Профіль характеристик<button type="button" class="hq" data-help="radar" aria-label="Пояснення">?</button></h2>
         <p class="sub">Кожен промінь порівнює авто з усіма авто в таблиці: що далі від центру, то краще. 50% на промені означає, що половина всіх авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку, щоб побачити число.</p>
         <svg class="chart" id="radarBig" role="img" aria-label="Радарний графік характеристик вибраних авто"></svg>
         <ul class="legend" id="radarLegend"></ul>
         <div class="radars" id="radarGrid"></div>
       </div>
       <div class="panel">
-        <h2>Накопичені витрати за десять років</h2>
+        <h2>Накопичені витрати за десять років<button type="button" class="hq" data-help="cum" aria-label="Пояснення">?</button></h2>
         <p class="sub">Скільки загалом коштуватиме кожне авто з роками, разом зі втратою вартості й недоотриманим доходом. Пунктир — коли ви плануєте продати.</p>
         <svg class="chart" id="cumChart" role="img" aria-label="Накопичені витрати по роках"></svg>
         <ul class="legend" id="cumLegend"></ul>
@@ -632,26 +647,26 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
         <div class="panel">
           <h2>Основне</h2>
           <div class="grid">
-            <div class="f"><label for="km">Кілометрів на рік</label><div class="field"><input id="km" type="number" inputmode="decimal" step="any" min="0"><span class="unit">км</span></div></div>
-            <div class="f"><label for="gbo">Газ (ГБО)</label><div class="field"><select id="gbo"><option value="0">Без ГБО</option><option value="1">Поставити на бензинові</option></select></div></div>
-            <div class="f wide yrs"><label for="years">Років володіння</label><div class="yrsrow"><input id="years" type="range" min="1" max="10" step="1" aria-describedby="yearsOut"><output id="yearsOut" for="years"></output></div></div>
+            <div class="f"><label for="km">Кілометрів на рік<button type="button" class="hq" data-help="km" aria-label="Пояснення">?</button></label><div class="field"><input id="km" type="number" inputmode="decimal" step="any" min="0"><span class="unit">км</span></div></div>
+            <div class="f"><label for="gbo">Газ (ГБО)<button type="button" class="hq" data-help="gbo" aria-label="Пояснення">?</button></label><div class="field"><select id="gbo"><option value="0">Без ГБО</option><option value="1">Поставити на бензинові</option></select></div></div>
+            <div class="f wide yrs"><label for="years">Років володіння<button type="button" class="hq" data-help="years" aria-label="Пояснення">?</button></label><div class="yrsrow"><input id="years" type="range" min="1" max="10" step="1" aria-describedby="yearsOut"><output id="yearsOut" for="years"></output></div></div>
           </div>
         </div>
         <div class="panel">
-          <h2>Ціни на пальне та електрику</h2>
+          <h2>Ціни на пальне та електрику<button type="button" class="hq" data-help="prices" aria-label="Пояснення">?</button></h2>
           <p class="sub" id="pricesNote"></p>
           <div class="grid">
             <div class="f"><label for="fuelPrice">Бензин</label><div class="field"><input id="fuelPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="л">$/л</span></div></div>
             <div class="f"><label for="dieselPrice">Дизель</label><div class="field"><input id="dieselPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="л">$/л</span></div></div>
             <div class="f"><label for="lpgPrice">Газ (LPG)</label><div class="field"><input id="lpgPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="л">$/л</span></div></div>
           </div>
-          <h3 class="subh">Зарядка електромобілів і плагін-гібридів</h3>
+          <h3 class="subh">Зарядка електромобілів і плагін-гібридів<button type="button" class="hq" data-help="charge" aria-label="Пояснення">?</button></h3>
           <div class="grid">
             <div class="f"><label for="elecPrice">Вдома</label><div class="field"><input id="elecPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="кВт·год">$/кВт·год</span></div></div>
             <div class="f"><label for="pubPrice">На швидких станціях</label><div class="field"><input id="pubPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="кВт·год">$/кВт·год</span></div></div>
           </div>
           <div class="f slider">
-            <label for="homeShare">Де заряджаєте авто</label>
+            <label for="homeShare">Де заряджаєте авто<button type="button" class="hq" data-help="home" aria-label="Пояснення">?</button></label>
             <input id="homeShare" type="range" min="0" max="100" step="5" aria-describedby="blendOut">
             <div class="sliderlbl"><span id="homeLbl"></span><span id="pubLbl"></span></div>
             <p class="saved" id="blendOut"></p>
@@ -660,22 +675,22 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
         <div class="panel">
           <h2>Валюта</h2>
           <div class="grid">
-            <div class="f"><label for="currency">Показувати ціни в</label><div class="field"><select id="currency"><option value="USD">$ Долар (USD)</option><option value="UAH">₴ Гривня (UAH)</option><option value="EUR">€ Євро (EUR)</option></select></div></div>
+            <div class="f"><label for="currency">Показувати ціни в<button type="button" class="hq" data-help="cur" aria-label="Пояснення">?</button></label><div class="field"><select id="currency"><option value="USD">$ Долар (USD)</option><option value="UAH">₴ Гривня (UAH)</option><option value="EUR">€ Євро (EUR)</option></select></div></div>
           </div>
           <p class="saved" id="rateNote" style="margin-top:.6rem"></p>
         </div>
-        <details class="how">
+        <details class="how" id="how">
           <summary>Як рахуються витрати<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <p><strong>Вартість на рік</strong> складається з п’яти частин: пальне чи зарядка (пробіг × витрата × ціна); страховка, обслуговування, ремонти, шини, транспортний податок, паркування та інше; втрата вартості авто ((ціна зараз − ціна при продажу) ÷ роки володіння); дохід, який принесли б гроші, якби їх інвестували замість покупки (рахується від вартості авто в кожному році володіння, тож зменшується разом із нею); і разові витрати на купівлю, розподілені на роки володіння.</p>
-          <p><strong>Вбудовані припущення</strong>, однакові для всіх авто: <span id="builtInText"></span> Ці значення та ціни за замовчуванням беруться з defaults.json.</p>
-          <p><strong>Звідки дані.</strong> Кожне авто — рядок у cars.csv. Якщо обслуговування чи шини не вказані, застосунок оцінює їх за ціною авто (у деталях позначено «оцінка»). Ціни звірено з оголошеннями AUTO.RIA там, де це було можливо.</p>
-          <p><strong>Втрата вартості.</strong> Для кожного авто вказано, на скільки відсотків воно дешевшає за рік зараз. Старші авто дешевшають повільніше, тому з кожним роком володіння ця ставка зменшується на 0,3 відсоткового пункта, але не нижче 5% (якщо ставка авто й так нижча, вона не змінюється). Ставку розраховано на пробіг 15 000 км на рік: кожні 10 000 км понад це додають 2 пункти, кожні 10 000 км менше віднімають 1 пункт.</p>
-          <p><strong>Пробіг.</strong> Пальне й шини пропорційні пробігу. Обслуговування й ремонти наполовину залежать від часу, наполовину від пробігу: при 30 000 км на рік вони в 1,5 раза більші, ніж при 15 000, а при 5 000 км — на третину менші. Суми в таблиці авто вказано для 15 000 км.</p>
-          <p><strong>Зарядка.</strong> Електромобілі платять середню ціну між зарядкою вдома та на швидких станціях, зважену за часткою, яку ви вказали в налаштуваннях (за замовчуванням 60% вдома). Плагін-гібриди заряджаються вдома, бо більшість із них не підтримує швидку зарядку. До паспортного споживання електромобілів і електричної частини плагін-гібридів додано 10% втрат при зарядці та 25% узимку (3,5 місяця на рік), разом близько 18%.</p>
-          <p><strong>Страховка</strong> — обов’язкова ОСЦПВ за київськими тарифами 2026 року залежно від об’єму двигуна: до 1,6 л — 6 376 грн, до 2,0 л — 7 202 грн, до 3,0 л — 7 354 грн, понад 3,0 л — 10 499 грн на рік; електромобілі — 6 376 грн. Якщо об’єм двигуна невідомий, береться значення з таблиці авто або оцінка за ціною. КАСКО не враховано.</p>
-          <p><strong>Газ (ГБО).</strong> Якщо в налаштуваннях увімкнути ГБО, бензинові авто (крім гібридів) їздять на газі: витрата на 20% більша, ніж бензину, за ціною газу, а встановлення обладнання ($800) додається до разових витрат на купівлю.</p>
-          <p><strong>Транспортний податок</strong> — 25 000 грн (≈$552) на рік за авто, з року випуску якого минуло не більше п’яти років і яке нове коштувало понад ≈$71 500 (375 мінімальних зарплат у 2026 році). Ціну нового авто ми оцінюємо з теперішньої ціни та ставки знецінення, тож межа приблизна; офіційно це визначає перелік Мінекономіки. Податок додається лише за ті роки володіння, поки авто підпадає під правило, і розподіляється на всі роки.</p>
-          <p><strong>Українські правила:</strong> приватні авто не проходять техогляд; обов’язкова лише ОСЦПВ.</p>
+          <p id="how-total"><strong>Вартість на рік</strong> складається з п’яти частин: пальне чи зарядка (пробіг × витрата × ціна); страховка, обслуговування, ремонти, шини, транспортний податок, паркування та інше; втрата вартості авто ((ціна зараз − ціна при продажу) ÷ роки володіння); дохід, який принесли б гроші, якби їх інвестували замість покупки (рахується від вартості авто в кожному році володіння, тож зменшується разом із нею); і разові витрати на купівлю, розподілені на роки володіння.</p>
+          <p id="how-assume"><strong>Вбудовані припущення</strong>, однакові для всіх авто: <span id="builtInText"></span> Ці значення та ціни за замовчуванням беруться з defaults.json.</p>
+          <p id="how-data"><strong>Звідки дані.</strong> Кожне авто — рядок у cars.csv. Якщо обслуговування чи шини не вказані, застосунок оцінює їх за ціною авто (у деталях позначено «оцінка»). Ціни звірено з оголошеннями AUTO.RIA там, де це було можливо.</p>
+          <p id="how-dep"><strong>Втрата вартості.</strong> Для кожного авто вказано, на скільки відсотків воно дешевшає за рік зараз. Старші авто дешевшають повільніше, тому з кожним роком володіння ця ставка зменшується на 0,3 відсоткового пункта, але не нижче 5% (якщо ставка авто й так нижча, вона не змінюється). Ставку розраховано на пробіг 15 000 км на рік: кожні 10 000 км понад це додають 2 пункти, кожні 10 000 км менше віднімають 1 пункт.</p>
+          <p id="how-km"><strong>Пробіг.</strong> Пальне й шини пропорційні пробігу. Обслуговування й ремонти наполовину залежать від часу, наполовину від пробігу: при 30 000 км на рік вони в 1,5 раза більші, ніж при 15 000, а при 5 000 км — на третину менші. Суми в таблиці авто вказано для 15 000 км.</p>
+          <p id="how-charge"><strong>Зарядка.</strong> Електромобілі платять середню ціну між зарядкою вдома та на швидких станціях, зважену за часткою, яку ви вказали в налаштуваннях (за замовчуванням 60% вдома). Плагін-гібриди заряджаються вдома, бо більшість із них не підтримує швидку зарядку. До паспортного споживання електромобілів і електричної частини плагін-гібридів додано 10% втрат при зарядці та 25% узимку (3,5 місяця на рік), разом близько 18%.</p>
+          <p id="how-ins"><strong>Страховка</strong> — обов’язкова ОСЦПВ за київськими тарифами 2026 року залежно від об’єму двигуна: до 1,6 л — 6 376 грн, до 2,0 л — 7 202 грн, до 3,0 л — 7 354 грн, понад 3,0 л — 10 499 грн на рік; електромобілі — 6 376 грн. Якщо об’єм двигуна невідомий, береться значення з таблиці авто або оцінка за ціною. КАСКО не враховано.</p>
+          <p id="how-gbo"><strong>Газ (ГБО).</strong> Якщо в налаштуваннях увімкнути ГБО, бензинові авто (крім гібридів) їздять на газі: витрата на 20% більша, ніж бензину, за ціною газу, а встановлення обладнання ($800) додається до разових витрат на купівлю.</p>
+          <p id="how-tax"><strong>Транспортний податок</strong> — 25 000 грн (≈$552) на рік за авто, з року випуску якого минуло не більше п’яти років і яке нове коштувало понад ≈$71 500 (375 мінімальних зарплат у 2026 році). Ціну нового авто ми оцінюємо з теперішньої ціни та ставки знецінення, тож межа приблизна; офіційно це визначає перелік Мінекономіки. Податок додається лише за ті роки володіння, поки авто підпадає під правило, і розподіляється на всі роки.</p>
+          <p id="how-ua"><strong>Українські правила:</strong> приватні авто не проходять техогляд; обов’язкова лише ОСЦПВ.</p>
           <p>Не враховано: таксі чи громадський транспорт замість авто, ваш час, незручності без домашньої зарядки та інфляцію (усе в сьогоднішніх грошах).</p>
         </details>
       </div>
@@ -887,6 +902,71 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   function openCar(id){ if (!carById(id)) return; openDetails(id); }
   // visit statistics: events such as "star/Tesla Cybertruck AWD 2024" (only where the counter is loaded)
   function track(kind, c){ if (window.goatcounter && window.goatcounter.count){ try { window.goatcounter.count({path: kind + "/" + label(c), title: label(c), event: true}); } catch(e){} } }
+
+  // ---- "?" help: a short note with a link to the matching part of «Як рахуються витрати» ----
+  var HELP = {
+    total: ["Скільки авто коштує вам щороку, якщо його купити зараз і продати через вибрану кількість років. Складається з п’яти частин: пальне, утримання, втрата вартості, недоотриманий дохід і разові витрати.", "total"],
+    energy: ["Пробіг × витрата × ціна пального чи зарядки. Для електромобілів додано втрати при зарядці й більше споживання взимку.", "charge"],
+    other: ["Страховка ОСЦПВ, обслуговування, ремонти, шини, транспортний податок, паркування, мийка, штрафи. Обслуговування й шини залежать від пробігу.", "ins"],
+    dep: ["На скільки авто подешевшає, поки ви ним володієте, у розрахунку на рік. Старші авто дешевшають повільніше, великий пробіг пришвидшує знецінення.", "dep"],
+    opp: ["Гроші, вкладені в авто, могли б приносити дохід, наприклад на депозиті. Рахуємо 4,5% на рік від вартості авто в кожному році володіння.", "assume"],
+    extra: ["Реєстрація, перші витрати після купівлі, домашня зарядка для електромобіля чи встановлення ГБО. Розподілено на роки володіння.", "assume"],
+    km: ["Скільки ви проїжджаєте за рік. Від пробігу залежать пальне, шини, частково обслуговування й ремонти, а також швидкість знецінення.", "km"],
+    gbo: ["Якщо поставити газове обладнання, бензинові авто їздять на дешевшому газі: витрата на 20% більша, а встановлення коштує близько $800.", "gbo"],
+    years: ["Як довго ви плануєте володіти авто. Що довше, то менша втрата вартості й разові витрати в розрахунку на рік.", "dep"],
+    prices: ["Ціни за літр і кВт·год, за якими рахується пальне чи зарядка. Можна змінити під свої.", "assume"],
+    charge: ["Ціни зарядки вдома і на швидких станціях. Плагін-гібриди заряджаються лише вдома.", "charge"],
+    home: ["Яку частку зарядки електромобіль отримує вдома. Решта — на швидких станціях, де дорожче.", "charge"],
+    cur: ["Лише як показувати суми. Ціни авто й розрахунки в доларах, гривні та євро перераховуються за курсом.", ""],
+    radar: ["Кожен промінь — одна характеристика. Що далі від центру, то краще авто порівняно з усіма іншими в каталозі.", ""],
+    cum: ["Скільки загалом ви витратите на авто з роками, включно з втратою вартості. Перетин ліній показує, коли одне авто стає вигіднішим за інше.", "total"],
+    ins: ["Обов’язкова ОСЦПВ за київськими тарифами, залежить від об’єму двигуна. КАСКО не враховано.", "ins"],
+    tax: ["Податок на розкіш: 25 000 грн на рік за авто до 5 років, яке нове коштувало понад ≈$71 500.", "tax"],
+    maint: ["Планове ТО. Половина залежить від часу, половина — від пробігу. «Оцінка» — якщо даних немає, рахуємо від ціни авто.", "km"],
+    data: ["Звідки беруться ціни й дані про авто. «Орієнтовна» ціна ще не звірена з оголошеннями.", "data"]
+  };
+  var SPEC_HELP = {"Дешевшає":"dep", "Страховка":"ins", "Транспортний податок":"tax", "Ремонти":"maint", "Обслуговування":"maint", "Ціна зараз":"data"};
+  function hq(k){ return k && HELP[k] ? '<button type="button" class="hq" data-help="' + k + '" aria-label="Пояснення">?</button>' : ''; }
+  var hpop = document.createElement("div"); hpop.id = "hpop"; hpop.setAttribute("role", "tooltip"); hpop.hidden = true; document.body.appendChild(hpop);
+  var hpopFor = null;
+  function closeHelp(){ hpop.hidden = true; if (hpopFor) hpopFor.setAttribute("aria-expanded", "false"); hpopFor = null; }
+  function openHelp(b){
+    var h = HELP[b.getAttribute("data-help")]; if (!h) return;
+    if (hpopFor === b){ if (!openHelp.keep) closeHelp(); return; }
+    closeHelp();
+    hpop.innerHTML = '<p>' + esc(h[0]) + '</p>' + (h[1] ? '<a href="#how-' + h[1] + '" data-howlink="' + h[1] + '">Детальніше про розрахунок →</a>' : '');
+    var host = b.closest("dialog") || document.body; if (hpop.parentNode !== host) host.appendChild(hpop);
+    hpop.hidden = false; hpopFor = b; b.setAttribute("aria-expanded", "true");
+    var r = b.getBoundingClientRect(), w = hpop.offsetWidth, ht = hpop.offsetHeight, vw = document.documentElement.clientWidth;
+    var left = Math.max(8, Math.min(vw - w - 8, r.left + r.width/2 - w/2));
+    var top = r.bottom + 8; if (top + ht > window.innerHeight - 8 && r.top - ht - 8 > 8) top = r.top - ht - 8;
+    hpop.style.left = left + "px"; hpop.style.top = top + "px";
+  }
+  function goHow(sec){
+    closeHelp();
+    if ($("details").open) closeDetails();
+    setTab("settings");
+    var d = $("how"); d.open = true;
+    var t = document.getElementById("how-" + sec) || d;
+    setTimeout(function(){ t.scrollIntoView({block:"center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); }, 30);
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target; if (!t.closest) return;
+    var b = t.closest(".hq"); if (b){ e.preventDefault(); e.stopPropagation(); openHelp.keep = e.pointerType === "mouse" || (e.detail > 0 && canHover); openHelp(b); openHelp.keep = false; return; }
+    var a = t.closest("[data-howlink]"); if (a){ e.preventDefault(); e.stopPropagation(); goHow(a.getAttribute("data-howlink")); return; }
+    if (hpopFor && !t.closest("#hpop")) closeHelp();
+  }, true);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && hpopFor){ e.preventDefault(); e.stopPropagation(); var b = hpopFor; closeHelp(); b.focus(); } }, true);
+  // hover shows the note on devices with a mouse; a short delay lets the pointer reach the link inside it
+  var canHover = false, hTimer = null;
+  function keepHelp(){ clearTimeout(hTimer); }
+  function leaveHelp(){ clearTimeout(hTimer); hTimer = setTimeout(closeHelp, 250); }
+  document.addEventListener("pointerover", function(e){ if (e.pointerType !== "mouse" || !e.target.closest) return; canHover = true;
+    var b = e.target.closest(".hq"); if (b){ keepHelp(); if (hpopFor !== b) openHelp(b); } else if (e.target.closest("#hpop")) keepHelp(); });
+  document.addEventListener("pointerout", function(e){ if (e.pointerType !== "mouse" || !hpopFor || !e.target.closest) return; var from = e.target.closest(".hq, #hpop"), to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(".hq, #hpop") : null; if (from && from !== to) leaveHelp(); });
+  window.addEventListener("scroll", function(){ if (hpopFor) closeHelp(); }, {passive:true});
+  window.addEventListener("resize", function(){ if (hpopFor) closeHelp(); });
+
   function openDetails(id){
     var c = carById(id); if (!c) return;
     if (!$("details").open || state.editing !== id) track("open", c);
@@ -895,7 +975,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
     var yrs = yearsUa(x.N);
     var pos = SEGS.reduce(function(a, sg){ return a + Math.max(x[sg.k],0); }, 0) || 1;
     var bar = SEGS.map(function(sg){ return '<i style="width:' + (Math.max(x[sg.k],0)/pos*100).toFixed(2) + '%;background:' + sg.c + '"></i>'; }).join("");
-    var rows = SEGS.map(function(sg){ var pct = x.total > 0 ? Math.round(x[sg.k]/x.total*100) : 0; return '<li><span class="chip" style="background:' + sg.c + '"></span><span>' + esc(sg.name) + '</span><span class="amt">' + esc(money(x[sg.k])) + '<span class="pct">' + pct + '%</span></span></li>'; }).join("");
+    var rows = SEGS.map(function(sg){ var pct = x.total > 0 ? Math.round(x[sg.k]/x.total*100) : 0; return '<li><span class="chip" style="background:' + sg.c + '"></span><span>' + esc(sg.name) + hq(sg.h) + '</span><span class="amt">' + esc(money(x[sg.k])) + '<span class="pct">' + pct + '%</span></span></li>'; }).join("");
     var diff = "";
     var energyLabel = c.fuel === "ev" ? "Споживання" : c.fuel === "phev" ? "Бензин / електрика" : "Витрата пального";
     var energyVal = c.fuel === "ev" ? plain(c.cons) + " кВт·год/100 км" : c.fuel === "phev" ? plain(c.cons) + " л + " + plain(c.consE) + " кВт·год, " + plain(c.evShare) + "% на електриці" : plain(c.cons) + " л/100 км";
@@ -922,8 +1002,8 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
       '<p class="sub">' + esc(money(x.total/12)) + ' на місяць' + (x.perKm !== null ? ', ' + esc(money(x.perKm, 2)) + ' за км' : '') + '. ' + diff + '</p>' +
       '<h4>Авто</h4><ul class="specs">' + carData.map(function(sp){ return '<li>' + esc(sp[0]) + '<strong>' + esc(sp[1]) + '</strong></li>'; }).join("") + '</ul>' +
       '<p class="links"><a href="https://auto.ria.com/uk/search/?searchType=2&query=' + q + '" target="_blank" rel="noopener">Оголошення на AUTO.RIA</a> · <a href="https://www.google.com/search?q=' + q + '" target="_blank" rel="noopener">Пошук в інтернеті</a></p>' +
-      '<h4>Скільки коштує</h4><div class="rbar">' + bar + '</div><ul class="rows">' + rows + '</ul>' +
-      '<ul class="specs">' + specs.map(function(sp){ return '<li>' + esc(sp[0]) + '<strong>' + esc(sp[1]) + '</strong></li>'; }).join("") + '</ul>' +
+      '<h4>Скільки коштує' + hq("total") + '</h4><div class="rbar">' + bar + '</div><ul class="rows">' + rows + '</ul>' +
+      '<ul class="specs">' + specs.map(function(sp){ return '<li>' + esc(sp[0]) + (SPEC_HELP[sp[0]] ? hq(SPEC_HELP[sp[0]]) : '') + '<strong>' + esc(sp[1]) + '</strong></li>'; }).join("") + '</ul>' +
       (NOTES[c.id] ? '<p class="notes">' + esc(NOTES[c.id]) + '</p>' : '') +
       similarHtml(c) +
       '<div class="f dttags"><label for="dtTags">Ваші теги, через кому</label><div class="field"><input id="dtTags" type="text" autocomplete="off" value="' + esc((c.tags || []).join(", ")) + '" placeholder="напр. тест-драйв, замала"></div></div>' +
@@ -1116,11 +1196,11 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
             perKm: km > 0 ? total/km : null, cum:cum};
   }
   var SEGS = [
-    {k:"energy", name:"Пальне чи зарядка", c:"var(--seg-fuel)"},
-    {k:"other",  name:"Страховка, обслуговування, паркування та інше", c:"var(--seg-run)"},
-    {k:"depYr",  name:"Втрата вартості", c:"var(--seg-dep)"},
-    {k:"opp",    name:"Недоотриманий дохід від грошей", c:"var(--seg-opp)"},
-    {k:"extra",  name:"Разові витрати на купівлю", c:"var(--seg-loan)"}
+    {k:"energy", name:"Пальне чи зарядка", c:"var(--seg-fuel)", h:"energy"},
+    {k:"other",  name:"Страховка, обслуговування, паркування та інше", c:"var(--seg-run)", h:"other"},
+    {k:"depYr",  name:"Втрата вартості", c:"var(--seg-dep)", h:"dep"},
+    {k:"opp",    name:"Недоотриманий дохід від грошей", c:"var(--seg-opp)", h:"opp"},
+    {k:"extra",  name:"Разові витрати на купівлю", c:"var(--seg-loan)", h:"extra"}
   ];
 
   // ---- filtering ----
@@ -1302,7 +1382,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
         '<span class="diff"><span class="pr">' + esc(priceOf(c)) + ' покупка' + '</span><span>' + diff + '</span></span></button>';
     }).join("");
     $("rankMore").innerHTML = sorted.length > shown.length ? 'Показано ' + shown.length + ' з ' + sorted.length + '. <button type="button" id="moreBtn">Показати ще ' + Math.min(30, sorted.length - shown.length) + '</button>' : (rankLimit > 30 && sorted.length > 30 ? '<button type="button" id="lessBtn">Показати менше</button>' : '');
-    $("segLegend").innerHTML = SEGS.map(function(sg){ return '<li><span class="chip" style="background:' + sg.c + '"></span>' + esc(sg.name) + '</li>'; }).join("");
+    $("segLegend").innerHTML = SEGS.map(function(sg){ return '<li><span class="chip" style="background:' + sg.c + '"></span><span>' + esc(sg.name) + hq(sg.h) + '</span></li>'; }).join("");
   }
 
   // ---- charts ----
