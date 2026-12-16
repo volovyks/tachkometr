@@ -386,6 +386,100 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
 .cmpEmpty .ejoke{margin:0 0 .4rem; color:var(--ink); font-size:1.15rem; font-weight:700}
 .cmpEmpty .ehint{margin:0 auto 1.2rem; max-width:44ch; color:var(--muted); font-size:.92rem}
 .cmpEmpty .btn{padding:.55rem 1.1rem; font-weight:600}
+
+/* ---- mobile ---- */
+.sbar{display:block} .fbtn,.qhelp,.fdone,.dtbar{display:none}
+@media (max-width:699px){
+  /* 1 slim header */
+  .brand-in{position:relative; padding:.6rem 1rem .65rem; gap:.35rem .7rem}
+  .brand .logo{width:36px; height:36px}
+  .brand-home{gap:.6rem}
+  .brand h1{font-size:1.3rem}
+  .brand .slogan{font-size:.72rem; line-height:1.25; margin-top:.15rem}
+  .brand-txt{padding-right:3.4rem}
+  .fbhead .fbt{display:none}
+  .fbhead{padding:.3rem .55rem !important; font-size:.95rem !important; line-height:1}
+  .brand-in{row-gap:0}
+  .fbhead{position:absolute; top:calc(.6rem + 18px); right:1rem; transform:translateY(-50%); margin:0 !important}
+  .brand .lede{margin:.5rem 0 0; font-size:.8rem; line-height:1.45}
+  body.howdone .brand .lede{display:none}
+  /* 2 compact search bar */
+  .bside > h2{display:none}
+  .bside{position:sticky; top:0; z-index:9; background:var(--bg); margin:0 -1.25rem; padding:.55rem 1.25rem .5rem; box-shadow:0 1px 0 var(--line)}
+  .sbar{display:flex; gap:.45rem; align-items:stretch}
+  .sbar .search{flex:1 1 auto; margin:0; min-width:0}
+  .sbar .field input{padding:.45rem 0}
+  .fbtn{display:inline-flex; align-items:center; gap:.35rem; flex:none; padding:0 .85rem; border:1px solid var(--field-border); border-radius:7px; background:var(--surface); color:var(--ink); font:inherit; font-size:.88rem; font-weight:600; cursor:pointer}
+  .fbtn[aria-expanded="true"],.fbtn.on{border-color:var(--accent)}
+  .fbtn .fn{min-width:1.3rem; padding:0 .35rem; border-radius:999px; background:var(--accent); color:#1F2A33; font-size:.72rem; font-weight:700; text-align:center}
+  .fbtn .fn:empty{display:none}
+  .filters{margin:0}
+  .filters:not([open]){display:none}
+  #pane-browse{padding-top:.2rem}
+  .filters summary{display:none}
+  .filters[open]{position:absolute; left:.75rem; right:.75rem; top:calc(100% + .3rem); max-height:min(70vh, calc(100dvh - 9rem)); overflow-y:auto; overflow-x:hidden; padding:.8rem .9rem .3rem; box-shadow:0 12px 32px rgba(0,0,0,.18); z-index:11}
+  .fdone{display:block; position:sticky; bottom:-.3rem; margin:0; padding:.55rem 0 .7rem; background:var(--surface); border-top:1px solid var(--line)}
+  .fdone .btn{display:block; box-sizing:border-box; width:100%; padding:.6rem; font-weight:600}
+  .bhead{border-top:0; padding-top:0; margin-top:.2rem; flex-wrap:nowrap; align-items:center}
+  .bhead .lhead{margin:0; font-size:.9rem}
+  .bsort{margin:0 0 0 auto; gap:.3rem}
+  .bsort .slbl{display:none}
+  .qhelp{display:inline-flex; align-items:center; justify-content:center; flex:none; width:28px; height:28px; border:1px solid var(--field-border); border-radius:50%; background:transparent; color:var(--muted); font:inherit; font-size:.85rem; font-weight:700; cursor:pointer}
+  .qhelp[aria-expanded="true"]{border-color:var(--accent); color:var(--ink)}
+  .lhint{display:none; font-size:.82rem; margin-top:.4rem !important}
+  body.hintopen .lhint{display:block}
+  /* 3 list rows */
+  .list li{gap:.45rem}
+  .list .star{width:34px; height:34px; font-size:1.1rem; border-radius:8px}
+  .row{padding:.25rem .2rem; gap:.4rem}
+  .list li:not(.starred) .row{grid-template-columns:minmax(0,1fr)}
+  .list li:not(.starred) .row .dot{display:none}
+  .row .nm{white-space:normal; font-size:.9rem; line-height:1.3}
+  .row .nm .tag{display:none}
+  .row .meta{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:.74rem; margin-top:.1rem}
+  .list .price{font-size:.88rem; text-align:right}
+  /* 4 chips scroll sideways */
+  .chips{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:0 -.9rem .7rem 0; padding:0 .9rem .15rem 0; -webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chips > *{flex:none; white-space:nowrap}
+  .chips .lbl{min-width:0; font-weight:600; color:var(--ink)}
+  .fhint{font-size:.74rem}
+  /* 5 full-screen car card */
+  dialog.details{max-width:100vw; width:100vw; max-height:100dvh; height:100dvh; margin:0; border:0; border-radius:0; box-shadow:none}
+  .dt{padding:0 1rem 1.25rem}
+  .dtbar{display:flex; align-items:center; gap:.6rem; position:sticky; top:0; z-index:2; margin:0 -1rem .9rem; padding:.55rem 1rem; padding-top:calc(.55rem + env(safe-area-inset-top,0px)); background:var(--surface); border-bottom:1px solid var(--line)}
+  .dtbar .star{width:36px; height:36px; font-size:1.15rem}
+  .dtbn{flex:1 1 auto; min-width:0; font-weight:650; font-size:.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .dtx{flex:none; width:36px; height:36px; border:0; border-radius:50%; background:var(--track); color:var(--ink); font-size:1rem; cursor:pointer}
+  .dt .head > .star{display:none}
+  .dt .head{align-items:flex-start}
+  .dt .head .cicon{width:64px; height:auto}
+  .dt h3{font-size:1.1rem}
+  .dt .copy{font-size:.72rem; padding:.1rem .4rem; margin:.25rem 0 0 0; display:inline-block}
+  .dt h3 .nmtext{display:block}
+  .dt .specs{grid-template-columns:1fr 1fr}
+  /* 6 small radars in one row */
+  .radars{grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem}
+  .radars button{padding:.35rem .2rem .45rem; font-size:.7rem}
+  .radars svg{max-width:84px}
+  .radars button small{font-size:.65rem}
+  /* 7 two cars side by side */
+  .cmpwrap{margin:0 -.9rem; padding:0 .9rem .3rem 0}
+  .cmp{font-size:.78rem}
+  .cmp th,.cmp td{padding:.35rem .4rem}
+  .cmp th:first-child,.cmp td:first-child{min-width:5.8rem; max-width:6.4rem; padding-left:.9rem}
+  .cmp thead th{min-width:6.3rem; max-width:7.6rem; font-size:.8rem}
+  .cmp td.txt{min-width:6.3rem}
+  /* 8 legends to the left */
+  #pane-compare .legend{justify-content:flex-start; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:.35rem}
+  #pane-compare #segLegend{grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem .8rem}
+  #pane-compare .legend li{align-items:flex-start}
+  #pane-compare .legend li .chip{margin-top:.28em}
+}
+@media (max-width:699px) and (prefers-reduced-motion:no-preference){
+  dialog.details[open]{animation:sheetUp .22s ease-out}
+  @keyframes sheetUp{from{transform:translateY(24px); opacity:.6} to{transform:none; opacity:1}}
+}
 </style>
 </head>
 <body>
@@ -398,7 +492,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   </div></a>
   <div class="brand-desc">
     <p class="lede"><b>Як почати:</b> у <button type="button" class="hlink" data-goto="browse">Каталозі</button> позначте ☆ авто, що подобаються, а в <button type="button" class="hlink" data-goto="compare">Порівнянні</button> побачите, скільки кожне коштує на рік і за десять років.</p>
-    <a class="fbhead" data-fb href="#" target="_blank" rel="noopener" hidden>💬 Відгук</a>
+    <a class="fbhead" data-fb href="#" target="_blank" rel="noopener" aria-label="Залишити відгук" hidden>💬<span class="fbt"> Відгук</span></a>
     <p class="saved" id="dataStatus">Завантаження авто…</p>
   </div>
 </div></header>
@@ -414,7 +508,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
       <div class="browse">
         <div class="bside">
           <h2>Пошук авто</h2>
-          <div class="search"><div class="field"><input id="q" type="search" placeholder="Пошук за назвою…" aria-label="Пошук авто за назвою"></div></div>
+          <div class="sbar"><div class="search"><div class="field"><input id="q" type="search" placeholder="Пошук за назвою…" aria-label="Пошук авто за назвою"></div></div><button type="button" class="fbtn" id="fbtn" aria-controls="filters" aria-expanded="false">Фільтри<span class="fn" id="fbtnN"></span></button></div>
           <details class="filters" id="filters" open>
             <summary><span>Фільтри</span><span class="cnt" id="filterCount"></span></summary>
             <p class="fhint">У кожному рядку можна вибрати кілька варіантів. «Усі» скидає вибір.</p>
@@ -424,12 +518,13 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
             <div class="chips" id="priceFilter"></div>
             <div class="chips" id="accFilter"></div>
               <div class="chips" id="tagFilter"></div>
+            <div class="fdone"><button type="button" class="btn primary" id="fdone">Готово</button></div>
           </details>
         </div>
         <div class="bmain">
           <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount"></span></h3>
-            <label class="sortrow bsort">Сортувати: <select id="bsort"><option value="total">Витрати/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label></div>
-          <p class="sub" style="margin:0 0 .6rem">Позначені авто завжди вгорі. ☆ додає авто до порівняння, ★ прибирає. Натисніть на назву, щоб побачити деталі. Знак ≈ означає орієнтовну ціну.</p>
+            <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="total">Витрати/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
+          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Позначені авто завжди вгорі. ☆ додає авто до порівняння, ★ прибирає. Натисніть на назву, щоб побачити деталі. Знак ≈ означає орієнтовну ціну.</p>
           <div id="carList"><div id="restList"></div></div>
         </div>
       </div>
@@ -737,6 +832,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
     ];
     var q = encodeURIComponent(label(c).replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim());
     $("dtBody").innerHTML =
+      '<div class="dtbar">' + starBtn(c) + '<span class="dtbn">' + esc(label(c)) + '</span><button type="button" class="dtx" data-dt-close aria-label="Закрити">✕</button></div>' +
       '<div class="head">' + starBtn(c) + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span><button type="button" class="copy" data-copy="' + esc(label(c)) + '">Копіювати назву</button></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + FUELS[c.fuel] + '</span>' + tagChips(c) + '' + '</div>' +
       '</div></div>' +
       '<p class="big">' + esc(money(x.total)) + ' <span style="font-size:1rem; font-weight:400; color:var(--muted); font-stretch:100%">на рік</span></p>' +
@@ -969,6 +1065,8 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
     if (Object.keys(tagOpts).length) chips("tagFilter", "tags", tagOpts, "Теги", function(c){ return (c.tags || []).map(function(t){ return t.toLowerCase(); }); }); else $("tagFilter").innerHTML = "";
     var n = activeFilterCount(), vis = state.cars.filter(visible).length, nOther = state.cars.length;
     $("filterCount").textContent = (n ? "активних: " + n : "без фільтрів") + " · показано " + vis + " з " + nOther;
+    $("fbtnN").textContent = n ? String(n) : ""; $("fbtn").classList.toggle("on", n > 0);
+    $("fdone").textContent = "Показати " + vis + " авто";
     var nStar = state.cars.filter(function(c){ return c.star; }).length;
     if ($("q").value.trim() !== f.q && document.activeElement !== $("q")) $("q").value = f.q; // never rewrite the box while someone is typing in it
   }
@@ -1221,7 +1319,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
     $("radarBig")._hover = {type:"points", pts:hp};
     $("radarLegend").innerHTML = pick.map(function(id){ var c = carById(id), sc = scores[id];
       var missing = RADAR_AXES.filter(function(ax){ return sc[ax.k].s === null; }).map(function(ax){ return ax.name.toLowerCase(); });
-      return '<li><span class="chip round" style="background:' + colorFor(colorIdx[id]) + '"></span>' + esc(label(c)) + (missing.length ? ' <span style="color:var(--muted)">(немає даних: ' + esc(missing.join(", ")) + ')</span>' : '') + '</li>'; }).join("") +
+      return '<li><span class="chip round" style="background:' + colorFor(colorIdx[id]) + '"></span><span>' + esc(label(c)) + (missing.length ? ' <span style="color:var(--muted)">(немає даних: ' + esc(missing.join(", ")) + ')</span>' : '') + '</span></li>'; }).join("") +
       (pick.length ? '' : '<li>Натисніть на профіль нижче, щоб показати його тут.</li>');
     // small multiples
     $("radarGrid").innerHTML = sel.map(function(c){
@@ -1241,8 +1339,8 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
     if (i >= 0) cur.splice(i, 1); else { cur.push(id); if (cur.length > 3) cur.shift(); }
     radarPick = cur; renderRadar(res);
   });
-  // the logo's needle swings briefly whenever the costs are recalculated
-  var needleBusy = false, firstRender = true;
+  // the logo's needle swings briefly when a car is added to the comparison
+  var needleBusy = false;
   function swingNeedle(){
     var n = document.getElementById("needle"); if (!n || needleBusy) return;
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -1257,7 +1355,6 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   }
   function render(){
     if (!state) return;
-    if (firstRender) firstRender = false; else swingNeedle();
     save();
     var results = {};
     state.cars.forEach(function(c){ results[c.id] = calc(c); });
@@ -1279,7 +1376,8 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   }
 
   function toggleStar(c){
-    c.star = !c.star; render();
+    c.star = !c.star; render(); if (c.star) swingNeedle();
+    if (c.star && !document.body.classList.contains("howdone")){ document.body.classList.add("howdone"); try { localStorage.setItem(KEY + "-howdone", "1"); } catch(e){} }
   }
   // ---- wiring ----
   function boot(text, defs){
@@ -1422,6 +1520,12 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   document.addEventListener("pointerout", function(e){ var t = e.target.closest && e.target.closest("[data-tip]"); if (t && !tipSvg) tipEl.classList.remove("show"); });
   document.addEventListener("pointermove", function(e){ if (!tipSvg && tipEl.classList.contains("show") && e.target.closest && e.target.closest("[data-tip]")) placeTip(e.clientX, e.clientY); });
   if (window.matchMedia && window.matchMedia("(max-width:699px)").matches) $("filters").open = false;
+  try { if (localStorage.getItem(KEY + "-howdone")) document.body.classList.add("howdone"); } catch(e){}
+  function syncFbtn(){ $("fbtn").setAttribute("aria-expanded", String($("filters").open)); document.body.classList.toggle("fopen", $("filters").open); }
+  $("fbtn").addEventListener("click", function(){ $("filters").open = !$("filters").open; syncFbtn(); });
+  $("fdone").addEventListener("click", function(){ $("filters").open = false; syncFbtn(); var h = $("restHead"); if (h && h.getBoundingClientRect().top < 0) h.scrollIntoView(); });
+  $("filters").addEventListener("toggle", syncFbtn);
+  $("qhelp").addEventListener("click", function(){ var on = !document.body.classList.contains("hintopen"); document.body.classList.toggle("hintopen", on); $("qhelp").setAttribute("aria-expanded", String(on)); });
   (function(){ var t = location.hash.slice(1); if (TABS.indexOf(t) < 0){ try { t = localStorage.getItem(KEY + "-tab"); } catch(e){ t = null; } } curTab = ""; setTab(TABS.indexOf(t) >= 0 ? t : "browse", true); })();
 })();
 </script>
