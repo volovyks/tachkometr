@@ -326,6 +326,8 @@ h2 .hq{vertical-align:.25em}
 @keyframes howflash{0%,40%{background:color-mix(in srgb, var(--accent) 30%, transparent)} 100%{background:transparent}}
 .how p{scroll-margin:5rem; border-radius:6px}
 @media (prefers-reduced-motion:reduce){ .how p.flash{animation:none; background:color-mix(in srgb, var(--accent) 25%, transparent)} }
+.dt .gborow{margin:-.4rem 0 1rem; font-size:.85rem; color:var(--muted)} .dt .gborow strong{color:var(--ink); font-weight:600; margin-right:.3rem}
+.gbonote{margin:.35rem 0 0; font-size:.76rem; line-height:1.35}
 /* chevrons for things that expand */
 .chev{width:1em; height:1em; flex:none; vertical-align:-.15em; transition:transform .2s ease}
 .chev.up,.filters[open] > summary .chev,.how[open] > summary .chev,.fbtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
@@ -648,7 +650,7 @@ h2 .hq{vertical-align:.25em}
           <h2>Основне</h2>
           <div class="grid">
             <div class="f"><label for="km">Кілометрів на рік<button type="button" class="hq" data-help="km" aria-label="Пояснення">?</button></label><div class="field"><input id="km" type="number" inputmode="decimal" step="any" min="0"><span class="unit">км</span></div></div>
-            <div class="f"><label for="gbo">Газ (ГБО)<button type="button" class="hq" data-help="gbo" aria-label="Пояснення">?</button></label><div class="field"><select id="gbo"><option value="0">Без ГБО</option><option value="1">Поставити на бензинові</option></select></div></div>
+            <div class="f"><label for="gbo">Газ (ГБО)<button type="button" class="hq" data-help="gbo" aria-label="Пояснення">?</button></label><div class="field"><select id="gbo"><option value="0">Без ГБО</option><option value="1">Бензинові авто вже з ГБО</option></select></div><p class="saved gbonote">Бензинові авто їздять на газі. Дизелі й гібриди без змін.</p></div>
             <div class="f wide yrs"><label for="years">Років володіння<button type="button" class="hq" data-help="years" aria-label="Пояснення">?</button></label><div class="yrsrow"><input id="years" type="range" min="1" max="10" step="1" aria-describedby="yearsOut"><output id="yearsOut" for="years"></output></div></div>
           </div>
         </div>
@@ -688,7 +690,7 @@ h2 .hq{vertical-align:.25em}
           <p id="how-km"><strong>Пробіг.</strong> Пальне й шини пропорційні пробігу. Обслуговування й ремонти наполовину залежать від часу, наполовину від пробігу: при 30 000 км на рік вони в 1,5 раза більші, ніж при 15 000, а при 5 000 км — на третину менші. Суми в таблиці авто вказано для 15 000 км.</p>
           <p id="how-charge"><strong>Зарядка.</strong> Електромобілі платять середню ціну між зарядкою вдома та на швидких станціях, зважену за часткою, яку ви вказали в налаштуваннях (за замовчуванням 60% вдома). Плагін-гібриди заряджаються вдома, бо більшість із них не підтримує швидку зарядку. До паспортного споживання електромобілів і електричної частини плагін-гібридів додано 10% втрат при зарядці та 25% узимку (3,5 місяця на рік), разом близько 18%.</p>
           <p id="how-ins"><strong>Страховка</strong> — обов’язкова ОСЦПВ за київськими тарифами 2026 року залежно від об’єму двигуна: до 1,6 л — 6 376 грн, до 2,0 л — 7 202 грн, до 3,0 л — 7 354 грн, понад 3,0 л — 10 499 грн на рік; електромобілі — 6 376 грн. Якщо об’єм двигуна невідомий, береться значення з таблиці авто або оцінка за ціною. КАСКО не враховано.</p>
-          <p id="how-gbo"><strong>Газ (ГБО).</strong> Якщо в налаштуваннях увімкнути ГБО, бензинові авто (крім гібридів) їздять на газі: витрата на 20% більша, ніж бензину, за ціною газу, а встановлення обладнання ($800) додається до разових витрат на купівлю.</p>
+          <p id="how-gbo"><strong>Газ (ГБО).</strong> Якщо в налаштуваннях вибрати ГБО, вважаємо, що на бензинових авто (крім гібридів) газове обладнання вже стоїть: вони їздять на газі, витрата на 20% більша, ніж бензину, за ціною газу. Дизелі, гібриди й електромобілі не змінюються.</p>
           <p id="how-tax"><strong>Транспортний податок</strong> — 25 000 грн (≈$552) на рік за авто, з року випуску якого минуло не більше п’яти років і яке нове коштувало понад ≈$71 500 (375 мінімальних зарплат у 2026 році). Ціну нового авто ми оцінюємо з теперішньої ціни та ставки знецінення, тож межа приблизна; офіційно це визначає перелік Мінекономіки. Податок додається лише за ті роки володіння, поки авто підпадає під правило, і розподіляється на всі роки.</p>
           <p id="how-ua"><strong>Українські правила:</strong> приватні авто не проходять техогляд; обов’язкова лише ОСЦПВ.</p>
           <p>Не враховано: таксі чи громадський транспорт замість авто, ваш час, незручності без домашньої зарядки та інфляцію (усе в сьогоднішніх грошах).</p>
@@ -912,7 +914,7 @@ h2 .hq{vertical-align:.25em}
     opp: ["Гроші, вкладені в авто, могли б приносити дохід, наприклад на депозиті. Рахуємо 4,5% на рік від вартості авто в кожному році володіння.", "assume"],
     extra: ["Реєстрація, перші витрати після купівлі, домашня зарядка для електромобіля чи встановлення ГБО. Розподілено на роки володіння.", "assume"],
     km: ["Скільки ви проїжджаєте за рік. Від пробігу залежать пальне, шини, частково обслуговування й ремонти, а також швидкість знецінення.", "km"],
-    gbo: ["Якщо поставити газове обладнання, бензинові авто їздять на дешевшому газі: витрата на 20% більша, а встановлення коштує близько $800.", "gbo"],
+    gbo: ["Якщо вибрати, вважаємо, що на бензинових авто вже стоїть ГБО: вони їздять на дешевшому газі (витрата на 20% більша). Дизелям, гібридам і електромобілям ГБО не ставиться.", "gbo"],
     years: ["Як довго ви плануєте володіти авто. Що довше, то менша втрата вартості й разові витрати в розрахунку на рік.", "dep"],
     prices: ["Ціни за літр і кВт·год, за якими рахується пальне чи зарядка. Можна змінити під свої.", "assume"],
     charge: ["Ціни зарядки вдома і на швидких станціях. Плагін-гібриди заряджаються лише вдома.", "charge"],
@@ -925,7 +927,7 @@ h2 .hq{vertical-align:.25em}
     maint: ["Планове ТО. Половина залежить від часу, половина — від пробігу. «Оцінка» — якщо даних немає, рахуємо від ціни авто.", "km"],
     data: ["Звідки беруться ціни й дані про авто. «Орієнтовна» ціна ще не звірена з оголошеннями.", "data"]
   };
-  var SPEC_HELP = {"Дешевшає":"dep", "Страховка":"ins", "Транспортний податок":"tax", "Ремонти":"maint", "Обслуговування":"maint", "Ціна зараз":"data"};
+  var SPEC_HELP = {"Дешевшає":"dep", "Страховка":"ins", "Транспортний податок":"tax", "ГБО":"gbo", "Ремонти":"maint", "Обслуговування":"maint", "Ціна зараз":"data"};
   function hq(k){ return k && HELP[k] ? '<button type="button" class="hq" data-help="' + k + '" aria-label="Пояснення">?</button>' : ''; }
   var hpop = document.createElement("div"); hpop.id = "hpop"; hpop.setAttribute("role", "tooltip"); hpop.hidden = true; document.body.appendChild(hpop);
   var hpopFor = null;
@@ -967,6 +969,14 @@ h2 .hq{vertical-align:.25em}
   window.addEventListener("scroll", function(){ if (hpopFor) closeHelp(); }, {passive:true});
   window.addEventListener("resize", function(){ if (hpopFor) closeHelp(); });
 
+  function fuelLabel(c){ return c.fuel === "petrol" && +state.shared.gbo === 1 ? "Бензин + ГБО" : FUELS[c.fuel]; }
+  // a short line in the details: what LPG saves on fuel, or why it does not apply
+  function gboEffect(c){
+    var sh = state.shared; if (+sh.gbo !== 1) return "";
+    if (c.fuel !== "petrol") return c.fuel === "lpg" ? "вже на газі" : "не ставиться на " + ({diesel:"дизель", hybrid:"гібриди", phev:"плагін-гібриди", ev:"електромобілі"}[c.fuel] || "це авто");
+    sh.gbo = 0; var a = calc(c); sh.gbo = 1; var g = calc(c);
+    return "їздить на газі, пальне дешевше на " + money(a.energy - g.energy) + " на рік";
+  }
   function openDetails(id){
     var c = carById(id); if (!c) return;
     if (!$("details").open || state.editing !== id) track("open", c);
@@ -985,6 +995,7 @@ h2 .hq{vertical-align:.25em}
       ["Ремонти", money(x.rep)], ["Обслуговування", money(x.maint) + (isAuto(c, "maint") ? " (оцінка)" : "")], ["Страховка", money(x.ins) + insNote(c)], ["Шини", money(x.tires) + (isAuto(c, "tires") ? " (оцінка)" : "")], ["Разові витрати при купівлі", money(x.swap)]
     ];
     if (x.tax > 0) specs.splice(3, 0, ["Транспортний податок", money(x.tax) + " на рік у середньому"]);
+    var gboRow = gboEffect(c);
     var dash = "\u2014";
     var carData = [
       ["Потужність", c.hp > 0 ? c.hp + " к.с." : dash], ["0–100 км/год", c.acc > 0 ? plain(c.acc) + " с" : dash], [energyLabel, energyVal],
@@ -996,7 +1007,7 @@ h2 .hq{vertical-align:.25em}
     var q = encodeURIComponent(label(c).replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim());
     $("dtBody").innerHTML =
       '<div class="dtbar">' + starBtn(c) + '<span class="dtbn">' + esc(label(c)) + '</span><button type="button" class="dtx" data-dt-close aria-label="Закрити">✕</button></div>' +
-      '<div class="head">' + starBtn(c) + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span><button type="button" class="copy" data-copy="' + esc(label(c)) + '">Копіювати назву</button></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + FUELS[c.fuel] + '</span>' + tagChips(c) + '' + '</div>' +
+      '<div class="head">' + starBtn(c) + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span><button type="button" class="copy" data-copy="' + esc(label(c)) + '">Копіювати назву</button></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span>' + tagChips(c) + '' + '</div>' +
       '</div></div>' +
       '<p class="big">' + esc(money(x.total)) + ' <span style="font-size:1rem; font-weight:400; color:var(--muted); font-stretch:100%">на рік</span></p>' +
       '<p class="sub">' + esc(money(x.total/12)) + ' на місяць' + (x.perKm !== null ? ', ' + esc(money(x.perKm, 2)) + ' за км' : '') + '. ' + diff + '</p>' +
@@ -1004,6 +1015,7 @@ h2 .hq{vertical-align:.25em}
       '<p class="links"><a href="https://auto.ria.com/uk/search/?searchType=2&query=' + q + '" target="_blank" rel="noopener">Оголошення на AUTO.RIA</a> · <a href="https://www.google.com/search?q=' + q + '" target="_blank" rel="noopener">Пошук в інтернеті</a></p>' +
       '<h4>Скільки коштує' + hq("total") + '</h4><div class="rbar">' + bar + '</div><ul class="rows">' + rows + '</ul>' +
       '<ul class="specs">' + specs.map(function(sp){ return '<li>' + esc(sp[0]) + (SPEC_HELP[sp[0]] ? hq(SPEC_HELP[sp[0]]) : '') + '<strong>' + esc(sp[1]) + '</strong></li>'; }).join("") + '</ul>' +
+      (gboRow ? '<p class="gborow"><strong>ГБО' + hq("gbo") + '</strong> ' + esc(gboRow) + '</p>' : '') +
       (NOTES[c.id] ? '<p class="notes">' + esc(NOTES[c.id]) + '</p>' : '') +
       similarHtml(c) +
       '<div class="f dttags"><label for="dtTags">Ваші теги, через кому</label><div class="field"><input id="dtTags" type="text" autocomplete="off" value="' + esc((c.tags || []).join(", ")) + '" placeholder="напр. тест-драйв, замала"></div></div>' +
@@ -1160,7 +1172,7 @@ h2 .hq{vertical-align:.25em}
     var energy = km * energyPerKm;
     // tyres wear with distance; servicing and repairs are half time-based, half distance-based
     var k = s.refKm > 0 ? km/s.refKm : 1;
-    var swap = cost(c, "swap") + (gbo ? s.gboCost : 0), ins = cost(c, "ins");
+    var swap = cost(c, "swap"), ins = cost(c, "ins");
     var tires = cost(c, "tires") * k, maint = cost(c, "maint") * (0.5 + 0.5*k), rep = c.rep * Math.max(s.repMult, 0) * (0.5 + 0.5*k);
     var fixed = ins + maint + rep + tires + s.tax + s.park + s.tolls + s.misc;
     var over = (km - Math.max(s.refKm, 0))/10000;
@@ -1291,7 +1303,7 @@ h2 .hq{vertical-align:.25em}
     sel.forEach(function(c, i){ colorIdx[c.id] = i; });
     function item(c){
       var dot = c.star ? colorFor(colorIdx[c.id]) : "var(--track)";
-      var meta = [classLabel(c), FUELS[c.fuel], perfText(c)].filter(Boolean).join(", ");
+      var meta = [classLabel(c), fuelLabel(c), perfText(c)].filter(Boolean).join(", ");
       return '<li' + (c.star ? ' class="starred"' : '') + '>' + starBtn(c) +
         '<button type="button" class="row' + (c.id === state.editing ? ' editing' : '') + '" data-edit="' + esc(c.id) + '"><span class="dot" style="background:' + dot + '"></span>' +
         '<span class="nm">' + iconFor(c) + esc(c.name) + '<span class="yr">' + esc(c.year || "") + '</span>' + tagChips(c) + '<span class="meta">' + esc(meta) + '</span></span></button>' +
@@ -1376,7 +1388,7 @@ h2 .hq{vertical-align:.25em}
       var diff = dlt < 0.5 ? "Найдешевше" : "+" + esc(money(dlt)) + "/рік до найдешевшого";
       var perf = perfText(c);
       return '<button type="button" class="rrow' + (c.id === state.editing ? ' editing' : '') + '" data-edit="' + esc(c.id) + '">' +
-        '<span class="nm">' + starBtn(c, "span") + iconFor(c) + esc(c.name) + '<span class="yr">' + esc(c.year || "") + '</span><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + FUELS[c.fuel] + '</span>' + (perf ? '<span class="tag perf">' + esc(perf) + '</span>' : '') + tagChips(c) + '</span>' +
+        '<span class="nm">' + starBtn(c, "span") + iconFor(c) + esc(c.name) + '<span class="yr">' + esc(c.year || "") + '</span><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span>' + (perf ? '<span class="tag perf">' + esc(perf) + '</span>' : '') + tagChips(c) + '</span>' +
         '<span class="amt">' + esc(money(x.total)) + (x.perKm !== null ? '<small>' + esc(money(x.perKm, 2)) + '/км</small>' : '') + '</span>' +
         '<span class="rbar" style="width:' + (Math.max(x.total,0)/maxT*100).toFixed(2) + '%">' + bar + '</span>' +
         '<span class="diff"><span class="pr">' + esc(priceOf(c)) + ' покупка' + '</span><span>' + diff + '</span></span></button>';
