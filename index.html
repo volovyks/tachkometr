@@ -402,6 +402,27 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
 .cmpEmpty .ehint{margin:0 auto 1.2rem; max-width:44ch; color:var(--muted); font-size:.92rem}
 .cmpEmpty .btn{padding:.55rem 1.1rem; font-weight:600}
 
+.qx{flex:none; display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; margin-right:-.3rem; border:0; border-radius:50%; background:var(--track); color:var(--muted); font-size:.8rem; line-height:1; cursor:pointer; padding:0}
+.qx:hover{color:var(--ink)}
+.qx[hidden]{display:none}
+@media (pointer:coarse){ .qx{width:32px; height:32px} }
+.freset{margin-left:auto; align-self:center; border:0; background:none; padding:.1rem 0; color:var(--ink); font:inherit; font-size:.82rem; font-weight:500; text-decoration:underline; text-underline-offset:2px; cursor:pointer; white-space:nowrap}
+.freset[hidden]{display:none}
+.fdone .btn[hidden]{display:none}
+.yrsrow{display:flex; align-items:center; gap:.75rem; min-height:2.6rem}
+.yrsrow input[type=range]{flex:1 1 auto; min-width:0; accent-color:var(--ink); height:28px}
+.yrsrow output{flex:none; min-width:4.6rem; text-align:right; font-weight:650; font-variant-numeric:tabular-nums}
+.ftop{display:flex; margin:-.2rem 0 .5rem}
+.ftop:has(.fclear[hidden]){display:none}
+.fclear{display:inline-flex; align-items:center; justify-content:center; gap:.4rem; width:100%; box-sizing:border-box; padding:.5rem .8rem; border-radius:999px; font-weight:600; background:var(--surface)}
+.fclear[hidden]{display:none}
+.fclear .xi{width:1.05em; height:1.05em; flex:none}
+.setbar{display:flex; align-items:center; justify-content:flex-end; gap:.5rem .75rem; flex-wrap:wrap}
+@media (max-width:699px){ .setbar{justify-content:space-between; flex-wrap:nowrap} .setbar .saved{flex:1 1 auto; min-width:0; font-size:.78rem} .setbar .btn{flex:none} }
+.setbar .btn{font-weight:600; display:inline-flex; align-items:center; gap:.45rem}
+.setbar .btn .ri{width:1.15em; height:1.15em; flex:none}
+.setbar .btn.armed{border-color:var(--seg-loan); color:var(--seg-loan)}
+.chips .lbl{flex-basis:100%; margin:0 0 .1rem; font-weight:600; color:var(--ink)}
 /* ---- mobile ---- */
 .sbar{display:block} .fbtn,.qhelp,.fdone,.dtbar{display:none}
 @media (max-width:699px){
@@ -420,23 +441,15 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   body.howdone .brand .lede{display:none}
   /* 2 compact search bar */
   .bside > h2{display:none}
-  .bside{position:sticky; top:0; z-index:9; background:var(--bg); margin:0 -1.25rem; padding:.55rem 1.25rem .5rem; box-shadow:0 1px 0 var(--line)}
   .sbar{display:flex; gap:.45rem; align-items:stretch}
   .sbar .search{flex:1 1 auto; margin:0; min-width:0}
   .sbar .field input{padding:.45rem 0}
-  .fbtn{display:inline-flex; align-items:center; gap:.35rem; flex:none; padding:0 .85rem; border:1px solid var(--field-border); border-radius:7px; background:var(--surface); color:var(--ink); font:inherit; font-size:.88rem; font-weight:600; cursor:pointer}
-  .fbtn[aria-expanded="true"],.fbtn.on{border-color:var(--accent)}
-  .fbtn .fn{min-width:1.3rem; padding:0 .35rem; border-radius:999px; background:var(--accent); color:#1F2A33; font-size:.72rem; font-weight:700; text-align:center}
-  .fbtn .fn:empty{display:none}
-  .filters{margin:0}
-  .filters:not([open]){display:none}
   #pane-browse{padding-top:.2rem}
-  .filters summary{display:none}
-  .filters[open]{position:absolute; left:.75rem; right:.75rem; top:calc(100% + .3rem); max-height:min(70vh, calc(100dvh - 9rem)); overflow-y:auto; overflow-x:hidden; padding:.8rem .9rem .3rem; box-shadow:0 12px 32px rgba(0,0,0,.18); z-index:11}
-  .fdone{display:block; position:sticky; bottom:-.3rem; margin:0; padding:.55rem 0 .7rem; background:var(--surface); border-top:1px solid var(--line)}
-  .fdone .btn{display:block; box-sizing:border-box; width:100%; padding:.6rem; font-weight:600}
   .bhead{border-top:0; padding-top:0; margin-top:.2rem; flex-wrap:nowrap; align-items:center}
   .bhead .lhead{margin:0; font-size:.9rem}
+  .bhead .lhead{flex:1 1 auto; min-width:0; flex-wrap:wrap; row-gap:.1rem}
+  .bhead .lhead .cnt{white-space:nowrap}
+  .lhead .freset{flex-basis:100%; margin:0; text-align:left; font-size:.8rem}
   .bsort{margin:0 0 0 auto; gap:.3rem}
   .bsort .slbl{display:none}
   .qhelp{display:inline-flex; align-items:center; justify-content:center; flex:none; width:28px; height:28px; border:1px solid var(--field-border); border-radius:50%; background:transparent; color:var(--muted); font:inherit; font-size:.85rem; font-weight:700; cursor:pointer}
@@ -453,11 +466,6 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   .row .nm .tag{display:none}
   .row .meta{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:.74rem; margin-top:.1rem}
   .list .price{font-size:.88rem; text-align:right}
-  /* 4 chips scroll sideways */
-  .chips{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:0 -.9rem .7rem 0; padding:0 .9rem .15rem 0; -webkit-overflow-scrolling:touch}
-  .chips::-webkit-scrollbar{display:none}
-  .chips > *{flex:none; white-space:nowrap}
-  .chips .lbl{min-width:0; font-weight:600; color:var(--ink)}
   .fhint{font-size:.74rem}
   /* 5 full-screen car card */
   dialog.details{max-width:100vw; width:100vw; max-height:100dvh; height:100dvh; margin:0; border:0; border-radius:0; box-shadow:none}
@@ -491,6 +499,32 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   #pane-compare .legend li{align-items:flex-start}
   #pane-compare .legend li .chip{margin-top:.28em}
 }
+/* filter sheet and sideways chips: phones and tablets only (touch), so a narrow desktop window keeps the open filter panel */
+@media (max-width:699px) and (pointer:coarse){
+  .chips .lbl{flex-basis:auto; margin:0 .2rem 0 0}
+  .ftop{display:none !important}
+  .bside{position:sticky; top:0; z-index:9; background:var(--bg); margin:0 -1.25rem; padding:.55rem 1.25rem .5rem; box-shadow:0 1px 0 var(--line)}
+  .fbtn{display:inline-flex; align-items:center; gap:.35rem; flex:none; padding:0 .85rem; border:1px solid var(--field-border); border-radius:7px; background:var(--surface); color:var(--ink); font:inherit; font-size:.88rem; font-weight:600; cursor:pointer}
+  .fbtn[aria-expanded="true"],.fbtn.on{border-color:var(--accent)}
+  .fbtn .fn{min-width:1.3rem; padding:0 .35rem; border-radius:999px; background:var(--accent); color:#1F2A33; font-size:.72rem; font-weight:700; text-align:center}
+  .fbtn .fn:empty{display:none}
+  .filters{margin:0}
+  .filters:not([open]){display:none}
+  .filters summary{display:none}
+  .filters[open]{position:absolute; left:.75rem; right:.75rem; top:calc(100% + .3rem); max-height:min(70vh, calc(100dvh - 9rem)); overflow-y:auto; overflow-x:hidden; padding:.8rem .9rem .3rem; box-shadow:0 12px 32px rgba(0,0,0,.18); z-index:11}
+  .fdone{display:block; position:sticky; bottom:-.3rem; margin:0; padding:.55rem 0 .7rem; background:var(--surface); border-top:1px solid var(--line)}
+  .fdone{display:flex !important; gap:.5rem}
+  .fdone .btn{display:block; box-sizing:border-box; flex:1 1 auto; padding:.6rem; font-weight:600}
+  .fdone .btn[data-freset]{flex:0 0 auto; padding:.6rem .9rem; background:var(--surface)}
+  /* 4 chips scroll sideways */
+  .chips{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:0 -.9rem .7rem 0; padding:0 .9rem .15rem 0; -webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chips > *{flex:none; white-space:nowrap}
+  .chips .lbl{min-width:0; font-weight:600; color:var(--ink)}
+}
+@media (max-width:699px) and (pointer:fine){
+  .bside .filters{margin-top:.6rem}
+}
 @media (max-width:699px) and (prefers-reduced-motion:no-preference){
   dialog.details[open]{animation:sheetUp .22s ease-out}
   @keyframes sheetUp{from{transform:translateY(24px); opacity:.6} to{transform:none; opacity:1}}
@@ -523,9 +557,10 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
       <div class="browse">
         <div class="bside">
           <h2>Пошук авто</h2>
-          <div class="sbar"><div class="search"><div class="field"><input id="q" type="search" placeholder="Пошук за назвою…" aria-label="Пошук авто за назвою"></div></div><button type="button" class="fbtn" id="fbtn" aria-controls="filters" aria-expanded="false">Фільтри<span class="fn" id="fbtnN"></span></button></div>
+          <div class="sbar"><div class="search"><div class="field"><input id="q" type="search" placeholder="Пошук за назвою…" aria-label="Пошук авто за назвою"><button type="button" class="qx" id="qx" aria-label="Очистити пошук" title="Очистити пошук" hidden>✕</button></div></div><button type="button" class="fbtn" id="fbtn" aria-controls="filters" aria-expanded="false">Фільтри<span class="fn" id="fbtnN"></span></button></div>
           <details class="filters" id="filters" open>
             <summary><span>Фільтри</span><span class="cnt" id="filterCount"></span></summary>
+            <div class="ftop"><button type="button" class="btn fclear" data-freset hidden><svg class="xi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Скинути фільтри й пошук</span></button></div>
             <p class="fhint">У кожному рядку можна вибрати кілька варіантів. «Усі» скидає вибір.</p>
             <div class="chips" id="typeFilter"></div>
             <div class="chips" id="fuelFilter"></div>
@@ -533,11 +568,11 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
             <div class="chips" id="priceFilter"></div>
             <div class="chips" id="accFilter"></div>
               <div class="chips" id="tagFilter"></div>
-            <div class="fdone"><button type="button" class="btn primary" id="fdone">Готово</button></div>
+            <div class="fdone"><button type="button" class="btn" data-freset hidden>Скинути</button><button type="button" class="btn primary" id="fdone">Готово</button></div>
           </details>
         </div>
         <div class="bmain">
-          <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount"></span></h3>
+          <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount"></span><button type="button" class="freset" data-freset hidden>Скинути фільтри</button></h3>
             <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="total">Витрати/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
           <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Позначені авто завжди вгорі (крім результатів пошуку). ☆ додає авто до порівняння, ★ прибирає. Натисніть на назву, щоб побачити деталі. Знак ≈ означає орієнтовну ціну.</p>
           <div id="carList"><div id="restList"></div></div>
@@ -584,15 +619,14 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
     </section>
     <section class="pane" id="pane-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
       <div class="settings">
+        <div class="setbar"><span class="saved">Зірочки, теги й налаштування зберігаються лише в цьому браузері.</span><button type="button" class="btn" id="reset"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 3.5v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Скинути все</span></button></div>
         <div class="panel">
           <h2>Основне</h2>
           <div class="grid">
-            <div class="f"><label for="currency">Валюта</label><div class="field"><select id="currency"><option value="USD">$ Долар (USD)</option><option value="UAH">₴ Гривня (UAH)</option><option value="EUR">€ Євро (EUR)</option></select></div></div>
-            <div class="f"><label for="gbo">Газ (ГБО) на бензинових авто</label><div class="field"><select id="gbo"><option value="0">Ні, як є</option><option value="1">Так, встановити ГБО</option></select></div></div>
             <div class="f"><label for="km">Кілометрів на рік</label><div class="field"><input id="km" type="number" inputmode="decimal" step="any" min="0"><span class="unit">км</span></div></div>
-            <div class="f"><label for="years">Років володіння</label><div class="field"><input id="years" type="number" inputmode="decimal" step="any" min="0.5"><span class="unit">р.</span></div></div>
+            <div class="f"><label for="gbo">Газ (ГБО)</label><div class="field"><select id="gbo"><option value="0">Без ГБО</option><option value="1">Поставити на бензинові</option></select></div></div>
+            <div class="f wide yrs"><label for="years">Років володіння</label><div class="yrsrow"><input id="years" type="range" min="1" max="10" step="1" aria-describedby="yearsOut"><output id="yearsOut" for="years"></output></div></div>
           </div>
-          <p class="saved" id="rateNote" style="margin-top:.6rem"></p>
         </div>
         <div class="panel">
           <h2>Ціни на пальне та електрику</h2>
@@ -605,7 +639,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
           <h3 class="subh">Зарядка електромобілів і плагін-гібридів</h3>
           <div class="grid">
             <div class="f"><label for="elecPrice">Вдома</label><div class="field"><input id="elecPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="кВт·год">$/кВт·год</span></div></div>
-            <div class="f"><label for="pubPrice">Швидка зарядка на станціях</label><div class="field"><input id="pubPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="кВт·год">$/кВт·год</span></div></div>
+            <div class="f"><label for="pubPrice">На швидких станціях</label><div class="field"><input id="pubPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="кВт·год">$/кВт·год</span></div></div>
           </div>
           <div class="f slider">
             <label for="homeShare">Де заряджаєте авто</label>
@@ -615,11 +649,11 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
           </div>
         </div>
         <div class="panel">
-          <h2>Ваші дані</h2>
-          <div class="toolbar" style="align-items:center">
-            <button type="button" class="btn" id="reset">Скинути все</button>
+          <h2>Валюта</h2>
+          <div class="grid">
+            <div class="f"><label for="currency">Показувати ціни в</label><div class="field"><select id="currency"><option value="USD">$ Долар (USD)</option><option value="UAH">₴ Гривня (UAH)</option><option value="EUR">€ Євро (EUR)</option></select></div></div>
           </div>
-          <p class="saved" style="margin-top:.6rem">Ваші зірочки, теги й налаштування зберігаються лише в цьому браузері; дані про авто беруться зі спільної таблиці.</p>
+          <p class="saved" id="rateNote" style="margin-top:.6rem"></p>
         </div>
         <details class="how">
           <summary>Як рахуються витрати</summary>
@@ -858,7 +892,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
     var energyVal = c.fuel === "ev" ? plain(c.cons) + " кВт·год/100 км" : c.fuel === "phev" ? plain(c.cons) + " л + " + plain(c.consE) + " кВт·год, " + plain(c.evShare) + "% на електриці" : plain(c.cons) + " л/100 км";
     if (x.gbo) energyVal = plain(c.cons) + " л бензину; на газі ≈" + plain(Math.round(c.cons*(1 + state.shared.gboUse/100)*10)/10) + " л/100 км";
     var specs = [
-      ["Ціна зараз", priceOf(c) + (c.checked ? "" : " (орієнтовна)")], ["Дешевшає", "на " + plain(Math.round(x.d0*10)/10) + "% за перший рік, далі повільніше"], ["Вартість через " + yrs, money(x.endValue)],
+      ["Ціна зараз", priceOf(c) + (c.checked ? "" : " (орієнтовна)")], ["Дешевшає", "на " + plain(Math.round(x.d0*10)/10) + "% на рік, далі менше"], ["Вартість через " + yrs, money(x.endValue)],
       ["Ремонти", money(x.rep)], ["Обслуговування", money(x.maint) + (isAuto(c, "maint") ? " (оцінка)" : "")], ["Страховка", money(x.ins) + insNote(c)], ["Шини", money(x.tires) + (isAuto(c, "tires") ? " (оцінка)" : "")], ["Разові витрати при купівлі", money(x.swap)]
     ];
     if (x.tax > 0) specs.splice(3, 0, ["Транспортний податок", money(x.tax) + " на рік у середньому"]);
@@ -1127,11 +1161,14 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
     f.tags = f.tags.filter(function(t){ return tagOpts[t]; });
     if (Object.keys(tagOpts).length) chips("tagFilter", "tags", tagOpts, "Теги", function(c){ return (c.tags || []).map(function(t){ return t.toLowerCase(); }); }); else $("tagFilter").innerHTML = "";
     var n = activeFilterCount(), vis = state.cars.filter(visible).length, nOther = state.cars.length;
-    $("filterCount").textContent = (n ? "активних: " + n : "без фільтрів") + " · показано " + vis + " з " + nOther;
+    $("filterCount").textContent = (n ? "вибрано " + n + " · " + vis + " з " + nOther : "усі " + nOther + " авто");
+    var any = n > 0 || !!f.q;
+    document.querySelectorAll("[data-freset]").forEach(function(b){ b.hidden = b.closest(".fdone") ? n === 0 : !any; });
     $("fbtnN").textContent = n ? String(n) : ""; $("fbtn").classList.toggle("on", n > 0);
     $("fdone").textContent = "Показати " + vis + " авто";
     var nStar = state.cars.filter(function(c){ return c.star; }).length;
-    if ($("q").value.trim() !== f.q && document.activeElement !== $("q")) $("q").value = f.q; // never rewrite the box while someone is typing in it
+    if ($("q").value.trim() !== f.q && document.activeElement !== $("q")) $("q").value = f.q;
+    $("qx").hidden = !$("q").value; // never rewrite the box while someone is typing in it
   }
 
   // ---- controls ----
@@ -1288,7 +1325,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
       var cum = results[c.id].cum, col = colorFor(i);
       var d = cum.map(function(v, t){ return (t ? "L" : "M") + X(t).toFixed(1) + " " + Y(v).toFixed(1); }).join("");
       out.push('<path class="ln" d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round"/>');
-      if (wide && sel.length <= 14) out.push('<text class="lbl" x="' + (X(HORIZON)+6) + '" y="' + (endY[c.id]+4) + '" style="fill:' + col + '">' + esc(truncate(label(c), 24)) + '</text>');
+      if (wide && sel.length <= 14) out.push('<text class="lbl" x="' + (X(HORIZON)+6) + '" y="' + (endY[c.id]+4) + '" style="fill:' + col + '">' + esc(truncate(c.name, 20)) + '</text>');
     });
     out.push('<g class="hov"></g>');
     svg.innerHTML = out.join("");
@@ -1430,6 +1467,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
     if (!$("pane-browse").hidden){ renderFilters(); renderList(); }
     if (!$("pane-compare").hidden){ renderStarred(results); renderRanking(results); renderCumulative(results); renderRadar(results); }
     var hs = Math.round(Math.min(Math.max(+state.shared.homeShare, 0), 100));
+    $("yearsOut").textContent = yearsUa(state.shared.years);
     $("homeLbl").textContent = hs + "% вдома"; $("pubLbl").textContent = (100 - hs) + "% на станціях";
     $("blendOut").textContent = "У середньому ви платите " + unitPrice(elecBlend(state.shared)) + " за кВт·год";
     var nSt = state.cars.filter(function(c){ return c.star; }).length;
@@ -1495,7 +1533,16 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   $("rankMore").addEventListener("click", function(e){ if (e.target.id === "moreBtn"){ rankLimit += 30; render(); } if (e.target.id === "lessBtn"){ rankLimit = 30; render(); } });
   $("bsort").addEventListener("change", function(){ state.filter.bsort = $("bsort").value; restShown = REST_PAGE; render(); });
 
-  var qt; $("q").addEventListener("input", function(){ clearTimeout(qt); var v = $("q").value; qt = setTimeout(function(){ state.filter.q = v.trim(); restShown = REST_PAGE; render(); }, 150); });
+  document.addEventListener("click", function(e){
+    if (!e.target.closest || !e.target.closest("[data-freset]")) return;
+    var f = state.filter; ["type","fuel","brand","price","acc","tags"].forEach(function(k){ f[k] = []; });
+    if (!e.target.closest(".fdone")){ f.q = ""; $("q").value = ""; syncQx(); }
+    restShown = REST_PAGE; render();
+  });
+  function syncQx(){ $("qx").hidden = !$("q").value; }
+  $("qx").addEventListener("click", function(){ clearTimeout(qt); $("q").value = ""; syncQx(); state.filter.q = ""; restShown = REST_PAGE; render(); $("q").focus(); });
+  $("q").addEventListener("keydown", function(e){ if (e.key === "Escape" && $("q").value){ e.preventDefault(); $("qx").click(); } });
+  var qt; $("q").addEventListener("input", function(){ syncQx(); clearTimeout(qt); var v = $("q").value; qt = setTimeout(function(){ state.filter.q = v.trim(); restShown = REST_PAGE; render(); }, 150); });
   function onFilterClick(e){
     if (e.target.closest("[data-more-brands]")){ showAllBrands = !showAllBrands; renderFilters(); return; }
     var b = e.target.closest("button[data-f]"); if (!b) return;
@@ -1505,7 +1552,15 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
     render();
   }
   ["typeFilter","fuelFilter","brandFilter","priceFilter","accFilter","tagFilter"].forEach(function(id){ $(id).addEventListener("click", onFilterClick); });
-  $("reset").addEventListener("click", function(){ try { localStorage.removeItem(KEY); } catch(e){} state = clone(DEFAULTS); rankLimit = 30; describeBuiltIn(); fillShared(); render(); });
+  var RESET_HTML = $("reset").innerHTML, resetArm = null;
+  $("reset").addEventListener("click", function(){
+    var b = $("reset");
+    if (!resetArm){ b.textContent = "Точно? Зірочки й налаштування зникнуть. Натисніть ще раз"; b.classList.add("armed"); resetArm = setTimeout(function(){ resetArm = null; b.innerHTML = RESET_HTML; b.classList.remove("armed"); }, 4000); return; }
+    clearTimeout(resetArm); resetArm = null; b.innerHTML = RESET_HTML; b.classList.remove("armed");
+    try { localStorage.removeItem(KEY); } catch(e){} state = clone(DEFAULTS); rankLimit = 30; radarPick = null; restShown = REST_PAGE;
+    $("q").value = ""; syncQx(); if ($("details").open) closeDetails();
+    describeBuiltIn(); fillShared(); render();
+    b.textContent = "✓ Скинуто"; resetArm = null; setTimeout(function(){ if (!resetArm) b.innerHTML = RESET_HTML; }, 2000); });
 
   var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(render, 150); });
 
@@ -1586,7 +1641,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   });
   document.addEventListener("pointerout", function(e){ var t = e.target.closest && e.target.closest("[data-tip]"); if (t && !tipSvg) tipEl.classList.remove("show"); });
   document.addEventListener("pointermove", function(e){ if (!tipSvg && tipEl.classList.contains("show") && e.target.closest && e.target.closest("[data-tip]")) placeTip(e.clientX, e.clientY); });
-  if (window.matchMedia && window.matchMedia("(max-width:699px)").matches) $("filters").open = false;
+  if (window.matchMedia && window.matchMedia("(max-width:699px) and (pointer:coarse)").matches) $("filters").open = false;
   if (/[?&]debug\b/.test(location.search)) window.__tm = {calc:calc, car:carById, state:function(){ return state; }};
   try { if (localStorage.getItem(KEY + "-howdone")) document.body.classList.add("howdone"); } catch(e){}
   function syncFbtn(){ $("fbtn").setAttribute("aria-expanded", String($("filters").open)); document.body.classList.toggle("fopen", $("filters").open); }
