@@ -524,7 +524,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
         <div class="bmain">
           <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount"></span></h3>
             <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="total">Витрати/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
-          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Позначені авто завжди вгорі. ☆ додає авто до порівняння, ★ прибирає. Натисніть на назву, щоб побачити деталі. Знак ≈ означає орієнтовну ціну.</p>
+          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Позначені авто завжди вгорі (крім результатів пошуку). ☆ додає авто до порівняння, ★ прибирає. Натисніть на назву, щоб побачити деталі. Знак ≈ означає орієнтовну ціну.</p>
           <div id="carList"><div id="restList"></div></div>
         </div>
       </div>
@@ -1154,14 +1154,16 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
         '<span class="price">' + esc(priceOf(c)) + (lastResults[c.id] ? '<small>' + esc(money(lastResults[c.id].total)) + '/рік</small>' : '') + '</span></li>';
     }
     var cmp = BSORTS[state.filter.bsort] || BSORTS.total;
-    var rest = state.cars.filter(function(c){ return visible(c) && matchesSearch(c); }).sort(function(a, b){ return (b.star ? 1 : 0) - (a.star ? 1 : 0) || cmp(a, b); });
+    // starred cars are pinned to the top, except in search results, which follow the chosen sort only
+    var pin = !state.filter.q;
+    var rest = state.cars.filter(function(c){ return visible(c) && matchesSearch(c); }).sort(function(a, b){ return (pin ? (b.star ? 1 : 0) - (a.star ? 1 : 0) : 0) || cmp(a, b); });
     var nRest = state.cars.length;
     var filtering = activeFilterCount() > 0, searching = !!state.filter.q;
     function cnt(n, total){ return n + (n !== total ? ' з ' + total : '') + ' авто'; }
     function empty(t){ return '<p class="sub" style="margin:.2rem 0 .6rem">' + t + '</p>'; }
     $("restCount").textContent = cnt(rest.length, nRest);
     var shown = restShown;
-    $("restList").innerHTML = rest.length ? '<ul class="list">' + listHtml(rest.slice(0, shown), item) + '</ul>' +
+    $("restList").innerHTML = rest.length ? '<ul class="list">' + (pin ? listHtml(rest.slice(0, shown), item) : rest.slice(0, shown).map(item).join("")) + '</ul>' +
       (rest.length > shown ? '<p class="more"><button type="button" class="btn" id="showMore">Показати ще ' + Math.min(REST_PAGE, rest.length - shown) + '</button> <span class="saved">показано ' + shown + ' з ' + rest.length + '</span></p>' : '') :
       empty(searching ? 'Немає авто за запитом «' + esc(state.filter.q) + '»' + (filtering ? ' з цими фільтрами' : '') + '.' : 'Немає авто з цими фільтрами.');
   }
