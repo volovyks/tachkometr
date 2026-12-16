@@ -607,12 +607,14 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
         </div>
         <details class="how">
           <summary>Як рахуються витрати</summary>
-          <p><strong>Вартість на рік</strong> складається з п’яти частин: пальне чи зарядка; страховка, обслуговування, ремонти, шини, паркування та інше; втрата вартості авто ((ціна зараз − ціна при продажу) ÷ роки володіння, де ціна щороку падає на відсоток, указаний для авто); дохід, який принесли б гроші, якби їх інвестували замість покупки (від середньої вартості авто за період); і разовий витрати на купівлю, розподілені на роки володіння.</p>
+          <p><strong>Вартість на рік</strong> складається з п’яти частин: пальне чи зарядка (пробіг × витрата × ціна); страховка, обслуговування, ремонти, шини, транспортний податок, паркування та інше; втрата вартості авто ((ціна зараз − ціна при продажу) ÷ роки володіння); дохід, який принесли б гроші, якби їх інвестували замість покупки (рахується від вартості авто в кожному році володіння, тож зменшується разом із нею); і разові витрати на купівлю, розподілені на роки володіння.</p>
           <p><strong>Вбудовані припущення</strong>, однакові для всіх авто: <span id="builtInText"></span> Ці значення та ціни за замовчуванням беруться з defaults.json.</p>
           <p><strong>Звідки дані.</strong> Кожне авто — рядок у cars.csv. Якщо страховка, обслуговування чи шини не вказані, застосунок оцінює їх за ціною авто (у деталях позначено «оцінка»). Ціни звірено з оголошеннями AUTO.RIA там, де це було можливо.</p>
-          <p><strong>Зарядка.</strong> Електромобілі та електрична частина плагін-гібридів платять середню ціну між зарядкою вдома та на станціях, зважену за часткою, яку ви вказали в налаштуваннях (за замовчуванням 60% вдома).</p>
-          <p><strong>Пробіг і вартість.</strong> Річна втрата вартості авто розрахована на типовий для ринку пробіг (15 000 км на рік). Кожні 10 000 км понад це додають 2% втрати на рік, менший пробіг повертає половину. Пальне та шини й так залежать від пробігу.</p>
-          <p><strong>Українські правила:</strong> транспортний податок лише для авто, молодших за п’ять років і дорожчих за ~$70 000; приватні авто не проходять техогляд; обов’язкова лише ОСЦПВ.</p>
+          <p><strong>Втрата вартості.</strong> Для кожного авто вказано, на скільки відсотків воно дешевшає за рік зараз. Старші авто дешевшають повільніше, тому з кожним роком володіння ця ставка зменшується на 0,3 відсоткового пункта, але не нижче 5% (якщо ставка авто й так нижча, вона не змінюється). Ставку розраховано на пробіг 15 000 км на рік: кожні 10 000 км понад це додають 2 пункти, кожні 10 000 км менше віднімають 1 пункт.</p>
+          <p><strong>Пробіг.</strong> Пальне й шини пропорційні пробігу. Обслуговування й ремонти наполовину залежать від часу, наполовину від пробігу: при 30 000 км на рік вони в 1,5 раза більші, ніж при 15 000, а при 5 000 км — на третину менші. Суми в таблиці авто вказано для 15 000 км.</p>
+          <p><strong>Зарядка.</strong> Електромобілі платять середню ціну між зарядкою вдома та на швидких станціях, зважену за часткою, яку ви вказали в налаштуваннях (за замовчуванням 60% вдома). Плагін-гібриди заряджаються вдома, бо більшість із них не підтримує швидку зарядку.</p>
+          <p><strong>Транспортний податок</strong> — 25 000 грн (≈$552) на рік за авто, з року випуску якого минуло не більше п’яти років і яке нове коштувало понад ≈$71 500 (375 мінімальних зарплат у 2026 році). Ціну нового авто ми оцінюємо з теперішньої ціни та ставки знецінення, тож межа приблизна; офіційно це визначає перелік Мінекономіки. Податок додається лише за ті роки володіння, поки авто підпадає під правило, і розподіляється на всі роки.</p>
+          <p><strong>Українські правила:</strong> приватні авто не проходять техогляд; обов’язкова лише ОСЦПВ.</p>
           <p>Не враховано: таксі чи громадський транспорт замість авто, ваш час, незручності без домашньої зарядки та інфляцію (усе в сьогоднішніх грошах).</p>
         </details>
       </div>
@@ -709,7 +711,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   }
   function describeBuiltIn(){
     var b = DEFAULTS.shared;
-    $("builtInText").textContent = "гроші, не вкладені в авто, приносили б " + plain(b.rate) + "% на рік; купівля будь-якого авто разово коштує " + money(b.swapIce) + " (реєстрація та перші витрати), " + money(b.swapEv) + " для електромобіля чи плагін-гібрида, бо сюди входить домашня зарядка; паркування " + money(b.park) + " і мийка, штрафи та інше " + money(b.misc) + " на рік" + (b.tolls || b.tax || b.loan ? "; платні дороги " + money(b.tolls) + ", податки " + money(b.tax) + " і відсотки за кредитом " + money(b.loan) + " на рік" : "; без платних доріг, транспортного податку та кредиту") + ". Ремонти — як у середній рік" + (b.repMult !== 1 ? " × " + plain(b.repMult) : "") + ".";
+    $("builtInText").textContent = "гроші, не вкладені в авто, приносили б " + plain(b.rate) + "% на рік; купівля будь-якого авто разово коштує " + money(b.swapIce) + " (реєстрація та перші витрати), " + money(b.swapEv) + " для електромобіля чи плагін-гібрида, бо сюди входить домашня зарядка; паркування " + money(b.park) + " і мийка, штрафи та інше " + money(b.misc) + " на рік" + (b.tolls || b.tax || b.loan ? "; платні дороги " + money(b.tolls) + ", податки " + money(b.tax) + " і відсотки за кредитом " + money(b.loan) + " на рік" : "; без платних доріг і кредиту") + ". Ремонти — як у середній рік" + (b.repMult !== 1 ? " × " + plain(b.repMult) : "") + ".";
   }
   function ruleCost(c, k){
     var p = c.value || 0, ev = c.fuel === "ev";
@@ -769,7 +771,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   }
   function label(c){ return c.name + (c.year > 0 ? " " + c.year : ""); }
   var DEFAULTS = {
-    shared: {years:3, km:15000, refKm:15000, mileSens:2, repMult:1, rate:7, fuelPrice:1.73, dieselPrice:2.01, lpgPrice:1.29, elecPrice:0.095, pubPrice:0.53, homeShare:60, park:100, misc:200, tolls:0, tax:0, loan:0, swapIce:500, swapEv:1000},
+    shared: {years:3, km:15000, refKm:15000, mileSens:2, repMult:1, rate:7, fuelPrice:1.73, dieselPrice:2.01, lpgPrice:1.29, elecPrice:0.095, pubPrice:0.53, homeShare:60, park:100, misc:200, tolls:0, tax:0, loan:0, swapIce:500, swapEv:1000, luxTax:552, luxMin:71500, depStep:0.3, depFloor:5},
     filter: {type:[], fuel:[], country:[], brand:[], price:[], acc:[], hp:[], tags:[], q:"", sort:"total", bsort:"total"},
     editing: "",
     currency: "USD",
@@ -819,9 +821,10 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
     var energyLabel = c.fuel === "ev" ? "Споживання" : c.fuel === "phev" ? "Бензин / електрика" : "Витрата пального";
     var energyVal = c.fuel === "ev" ? plain(c.cons) + " кВт·год/100 км" : c.fuel === "phev" ? plain(c.cons) + " л + " + plain(c.consE) + " кВт·год, " + plain(c.evShare) + "% на електриці" : plain(c.cons) + " л/100 км";
     var specs = [
-      ["Ціна зараз", priceOf(c) + (c.checked ? "" : " (орієнтовна)")], ["Дешевшає", "на " + plain(c.dep) + "% на рік"], ["Вартість через " + yrs, money(x.endValue)],
-      ["Ремонти (середній рік)", money(c.rep)], ["Обслуговування", money(cost(c, "maint")) + (isAuto(c, "maint") ? " (оцінка)" : "")], ["Страховка", money(cost(c, "ins")) + (isAuto(c, "ins") ? " (оцінка)" : "")], ["Шини", money(cost(c, "tires")) + (isAuto(c, "tires") ? " (оцінка)" : "")], ["Разові витрати при купівлі", money(x.swap)]
+      ["Ціна зараз", priceOf(c) + (c.checked ? "" : " (орієнтовна)")], ["Дешевшає", "на " + plain(Math.round(x.d0*10)/10) + "% за перший рік, далі повільніше"], ["Вартість через " + yrs, money(x.endValue)],
+      ["Ремонти", money(x.rep)], ["Обслуговування", money(x.maint) + (isAuto(c, "maint") ? " (оцінка)" : "")], ["Страховка", money(x.ins) + (isAuto(c, "ins") ? " (оцінка)" : "")], ["Шини", money(x.tires) + (isAuto(c, "tires") ? " (оцінка)" : "")], ["Разові витрати при купівлі", money(x.swap)]
     ];
+    if (x.tax > 0) specs.splice(3, 0, ["Транспортний податок", money(x.tax) + " на рік у середньому"]);
     var dash = "\u2014";
     var carData = [
       ["Потужність", c.hp > 0 ? c.hp + " к.с." : dash], ["0–100 км/год", c.acc > 0 ? plain(c.acc) + " с" : dash], [energyLabel, energyVal],
@@ -978,36 +981,54 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
 
   // ---- model ----
   function elecBlend(s){ var h = Math.min(Math.max(+s.homeShare, 0), 100)/100; return h*s.elecPrice + (1-h)*s.pubPrice; }
+  // ages are counted from this year; the year of the price data in defaults.json
+  var NOW_YEAR = 2026;
   function calc(c, kmOverride){
     var s = state.shared;
     var N = s.years > 0 ? s.years : 1, r = s.rate/100, km = Math.max(kmOverride === undefined ? s.km : kmOverride, 0);
     var kwh = elecBlend(s);
     var price = c.fuel === "ev" ? kwh : c.fuel === "diesel" ? s.dieselPrice : c.fuel === "lpg" ? s.lpgPrice : s.fuelPrice;
     var energyPerKm;
-    if (c.fuel === "phev"){ var sh = Math.min(Math.max(c.evShare, 0), 100)/100; energyPerKm = (sh * c.consE * kwh + (1-sh) * c.cons * s.fuelPrice)/100; }
+    // plug-in hybrids charge at home (most have no fast-charge socket)
+    if (c.fuel === "phev"){ var sh = Math.min(Math.max(c.evShare, 0), 100)/100; energyPerKm = (sh * c.consE * s.elecPrice + (1-sh) * c.cons * s.fuelPrice)/100; }
     else energyPerKm = c.cons * price / 100;
     var energy = km * energyPerKm;
-    var swap = cost(c, "swap"), tires = cost(c, "tires");
-    var other = cost(c, "ins") + cost(c, "maint") + c.rep * Math.max(s.repMult, 0) + tires + s.tax + s.park + s.tolls + s.misc;
-    var running = energy + other;
+    // tyres wear with distance; servicing and repairs are half time-based, half distance-based
+    var k = s.refKm > 0 ? km/s.refKm : 1;
+    var swap = cost(c, "swap"), ins = cost(c, "ins");
+    var tires = cost(c, "tires") * k, maint = cost(c, "maint") * (0.5 + 0.5*k), rep = c.rep * Math.max(s.repMult, 0) * (0.5 + 0.5*k);
+    var fixed = ins + maint + rep + tires + s.tax + s.park + s.tolls + s.misc;
     var over = (km - Math.max(s.refKm, 0))/10000;
     var adj = (s.mileSens/100) * over * (over < 0 ? 0.5 : 1);
-    var d = Math.min(Math.max(c.dep/100 + adj, 0), 0.6);
-    var endValue = c.value * Math.pow(1-d, N);
+    var d0 = Math.min(Math.max(c.dep/100 + adj, 0), 0.6);
+    // depreciation slows as the car ages: the rate drops each year, but not below the floor (or the car's own rate, if lower)
+    var floor = Math.min(d0, s.depFloor/100);
+    function rateAt(t){ return Math.max(d0 - (s.depStep/100)*t, floor); }
+    // transport tax: cars up to five years old whose new price is above the threshold
+    var age0 = Math.max(NOW_YEAR - (c.year > 0 ? c.year : NOW_YEAR), 0);
+    var baseDep = Math.min(Math.max(c.dep/100, 0), 0.6);
+    var newPrice = c.value / Math.pow(1 - baseDep, age0);
+    var luxury = s.luxTax > 0 && newPrice >= s.luxMin;
+    function taxAt(t){ return luxury && age0 + t <= 5 ? s.luxTax : 0; }
+    // the ownership period, year by year (the last year may be partial)
+    var v = c.value, oppSum = 0, taxSum = 0;
+    for (var t = 0; t < N; t++){
+      var fr = Math.min(1, N - t), nv = v * Math.pow(1 - rateAt(t), fr);
+      oppSum += ((v + nv)/2) * r * fr; taxSum += taxAt(t) * fr; v = nv;
+    }
+    var endValue = v;
     var depYr = (c.value - endValue)/N;
-    var opp = ((c.value + endValue)/2) * r;
+    var opp = oppSum/N, tax = taxSum/N;
+    var other = fixed + tax;
+    var running = energy + other;
     var extra = s.loan + swap/N;
     var total = running + depYr + opp + extra;
-    var g = Math.pow(1+r, N), annuity = Math.abs(r) < 1e-9 ? N : (g-1)/r;
-    var portfolio = (c.value + swap)*g + (running + s.loan)*annuity;
-    var trueTotal = portfolio - endValue;
-    var simpleTotal = c.value + swap + (running + s.loan)*N - endValue;
-    var cum = [swap], v = c.value;
-    for (var t = 1; t <= HORIZON; t++){ var nv = v*(1-d); cum.push(cum[t-1] + running + s.loan + (v - nv) + ((v+nv)/2)*r); v = nv; }
-    var avgValue = (c.value + endValue)/2;
-    var marginalKm = energyPerKm + (km > 0 ? tires/km : 0) + (s.mileSens/100/10000)*avgValue;
-    return {N:N, energy:energy, other:other, running:running, endValue:endValue, depYr:depYr, opp:opp, extra:extra, total:total, dEff:d*100, marginalKm:marginalKm, swap:swap,
-            perKm: km > 0 ? total/km : null, portfolio:portfolio, trueTotal:trueTotal, lost:trueTotal - simpleTotal, cum:cum};
+    // cumulative cost over the chart horizon, whole years
+    var cum = [swap], w = c.value;
+    for (var y = 0; y < HORIZON; y++){ var nw = w*(1 - rateAt(y)); cum.push(cum[y] + energy + fixed + taxAt(y) + s.loan + (w - nw) + ((w + nw)/2)*r); w = nw; }
+    return {N:N, energy:energy, other:other, running:running, endValue:endValue, depYr:depYr, opp:opp, extra:extra, total:total, swap:swap,
+            tires:tires, maint:maint, rep:rep, ins:ins, tax:tax, luxury:luxury, d0:d0*100,
+            perKm: km > 0 ? total/km : null, cum:cum};
   }
   var SEGS = [
     {k:"energy", name:"Пальне чи зарядка", c:"var(--seg-fuel)"},
@@ -1520,6 +1541,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   document.addEventListener("pointerout", function(e){ var t = e.target.closest && e.target.closest("[data-tip]"); if (t && !tipSvg) tipEl.classList.remove("show"); });
   document.addEventListener("pointermove", function(e){ if (!tipSvg && tipEl.classList.contains("show") && e.target.closest && e.target.closest("[data-tip]")) placeTip(e.clientX, e.clientY); });
   if (window.matchMedia && window.matchMedia("(max-width:699px)").matches) $("filters").open = false;
+  if (/[?&]debug\b/.test(location.search)) window.__tm = {calc:calc, car:carById, state:function(){ return state; }};
   try { if (localStorage.getItem(KEY + "-howdone")) document.body.classList.add("howdone"); } catch(e){}
   function syncFbtn(){ $("fbtn").setAttribute("aria-expanded", String($("filters").open)); document.body.classList.toggle("fopen", $("filters").open); }
   $("fbtn").addEventListener("click", function(){ $("filters").open = !$("filters").open; syncFbtn(); });
