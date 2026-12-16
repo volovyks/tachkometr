@@ -83,6 +83,8 @@ h2{margin:0 0 .35rem; font-size:1.05rem; font-weight:600}
 
 /* fields */
 .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:.9rem 1rem}
+.chkrow{display:flex; align-items:center; gap:.5rem; margin-top:.8rem; font-size:.9rem; color:var(--ink); cursor:pointer}
+.chkrow input{width:17px; height:17px; margin:0; accent-color:var(--ink); cursor:pointer}
 .f label{display:block; font-size:.82rem; color:var(--muted); margin-bottom:.3rem; line-height:1.3}
 .f.wide{grid-column:1 / -1}
 @media (min-width:520px){ .f.wide{grid-column:span 2} }
@@ -672,6 +674,7 @@ h2 .hq{vertical-align:.25em}
             <div class="f"><label for="elecPrice">Вдома</label><div class="field"><input id="elecPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="кВт·год">$/кВт·год</span></div></div>
             <div class="f"><label for="pubPrice">На швидких станціях</label><div class="field"><input id="pubPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="кВт·год">$/кВт·год</span></div></div>
           </div>
+          <label class="chkrow" for="night"><input id="night" type="checkbox"><span>Нічний тариф (лічильник день-ніч)</span><button type="button" class="hq" data-help="night" aria-label="Пояснення">?</button></label>
           <div class="f slider">
             <label for="homeShare">Де заряджаєте авто<button type="button" class="hq" data-help="home" aria-label="Пояснення">?</button></label>
             <input id="homeShare" type="range" min="0" max="100" step="5" aria-describedby="blendOut">
@@ -698,7 +701,7 @@ h2 .hq{vertical-align:.25em}
             <br>5. <em>Разові витрати при купівлі</em>: переоформлення, перші витрати, домашня зарядка для електромобіля. Наприклад, <span data-dv="swapIce"></span> за <span data-dv="years"></span> — це ≈<span data-dv="swapYr"></span> на рік.</p>
           <p id="how-dep"><strong>Втрата вартості</strong> — різниця між ціною, за яку ви купили авто, і ціною, за яку продасте. Скільки відсотків на рік дешевшає авто, ми беремо з цін тієї ж моделі різних років на AUTO.RIA. Наприклад, якщо дворічна коштує $20 000, а трирічна $18 400, то за рік вона дешевшає на 8%. Якщо модель продається лише за один-два роки, беремо середнє для схожих авто того ж віку, класу й пального, з поправкою на марку. Нове авто з салону за перший рік втрачає щонайменше 16%. Що старше авто, то повільніше воно дешевшає: щороку відсоток менший на 0,3, але не менше 5%. Пробіг понад <span data-dv="ref"></span> км на рік додає 2% на кожні 10 000 км, менший пробіг віднімає 1%. У вас зараз <span data-dv="km"></span> км.</p>
           <p id="how-km"><strong>Пробіг.</strong> Пальне й шини залежать лише від того, скільки ви їздите: удвічі більше кілометрів — удвічі більше грошей. ТО й ремонти — наполовину від кілометрів, наполовину від часу (деталі старіють, навіть коли авто стоїть). Тому при ваших <span data-dv="km"></span> км на рік вони коштують ×<span data-dv="maintX"></span> від суми для звичайних <span data-dv="ref"></span> км.</p>
-          <p id="how-charge"><strong>Зарядка.</strong> Вдома електрика дешева, на швидких станціях — у кілька разів дорожча. Ви вказуєте, яку частку заряджаєте вдома (у вас зараз <span data-dv="home"></span>%), і ми беремо середню ціну. Плагін-гібриди заряджаються лише вдома. Реальне споживання більше, ніж у паспорті: при зарядці губиться ≈<span data-dv="evLoss"></span>% енергії, а взимку авто витрачає більше, тож ми додаємо ≈<span data-dv="evPct"></span>%.</p>
+          <p id="how-charge"><strong>Зарядка.</strong> Вдома електрика дешева, на швидких станціях — у кілька разів дорожча. Ви вказуєте, яку частку заряджаєте вдома (у вас зараз <span data-dv="home"></span>%), і ми беремо середню ціну. Якщо у вас лічильник «день-ніч» і ви заряджаєте вночі, увімкніть «Нічний тариф»: тоді домашня електрика вдвічі дешевша. Реальне споживання більше, ніж у паспорті: при зарядці губиться ≈<span data-dv="evLoss"></span>% енергії, а взимку авто витрачає більше, тож ми додаємо ≈<span data-dv="evAdd"></span>%. Плагін-гібриди заряджаються лише вдома. Дослідження в Європі показують, що їхні власники насправді їздять на електриці менше, ніж обіцяє виробник, тому частку з таблиці ми множимо на <span data-dv="phevPct"></span>% (наприклад, 60% стає 45%).</p>
           <p id="how-ins"><strong>Страховка</strong> — обов’язкова «автоцивілка» (ОСЦПВ) за київськими цінами 2026 року. Вона залежить від об’єму двигуна: до 1,6 л — 6 376 грн, до 2,0 л — 7 202 грн, до 3,0 л — 7 354 грн, більше — 10 499 грн на рік; електромобілі — 6 376 грн. Добровільне КАСКО не враховано.</p>
           <p id="how-tires"><strong>Шини.</strong> У вас два комплекти, літній і зимовий, і кожен стоїть на авто пів року. Ціна комплекту з чотирьох шин залежить від розміру коліс, тобто від класу авто: від ≈<span data-dv="tyreMin"></span> для малих авто до ≈<span data-dv="tyreMax"></span> для великих позашляховиків і пікапів (шини середнього бренду, ціни кінця 2026 року). Для авто, які новими коштували понад $60 000, беремо на розмір більше, для електромобілів шини на 15% дорожчі. Один комплект служить ≈<span data-dv="tyreLife"></span> км (в електромобіля ≈<span data-dv="tyreLifeEv"></span> км, бо він важчий), але навіть без пробігу шини старіють і їх міняють років за 7. Плюс дві перевзувки на рік, вони від пробігу не залежать. Наприклад, компактне авто, комплект <span data-dv="tyreSet"></span>: при ваших <span data-dv="km"></span> км знос ≈<span data-dv="tyreWear"></span> + перевзувка <span data-dv="tyreSwap"></span> = ≈<span data-dv="tyreYr"></span> на рік.</p>
           <p id="how-gbo"><strong>Газ (ГБО).</strong> Якщо вибрати ГБО, вважаємо, що на бензиновому авто газове обладнання вже стоїть. Газ дешевший за бензин, але його йде на 20% більше. Наприклад, замість 8 л бензину авто спалить 9,6 л газу. Дизелі, гібриди й електромобілі не змінюються.</p>
@@ -718,7 +721,7 @@ h2 .hq{vertical-align:.25em}
 <script>
 (function(){
   var KEY = "car-true-cost-v4";
-  var SHARED_IDS = ["years","km","gbo","fuelPrice","dieselPrice","lpgPrice","elecPrice","pubPrice","homeShare"]; // the only settings a user changes; everything else in state.shared is a fixed default
+  var SHARED_IDS = ["years","km","gbo","fuelPrice","dieselPrice","lpgPrice","elecPrice","pubPrice","homeShare","night"]; // the only settings a user changes; everything else in state.shared is a fixed default
   var AUTO_FIELDS = {ins:1, maint:1, tires:1, swap:1}; // blank in the table = filled in by rule
   var FUELS = {petrol:"Бензин", diesel:"Дизель", lpg:"Газ", hybrid:"Гібрид", phev:"Плагін-гібрид", ev:"Електро"};
   var FUEL_COLOR = {petrol:"var(--f-petrol)", diesel:"var(--f-diesel)", lpg:"var(--f-lpg)", hybrid:"var(--f-hybrid)", phev:"var(--f-phev)", ev:"var(--f-ev)"};
@@ -876,7 +879,7 @@ h2 .hq{vertical-align:.25em}
   }
   function label(c){ return c.name + (c.year > 0 ? " " + c.year : ""); }
   var DEFAULTS = {
-    shared: {years:3, km:15000, gbo:0, newFirst:16, refKm:15000, mileSens:2, repMult:1, rate:4.5, fuelPrice:1.73, dieselPrice:2.01, lpgPrice:1.29, elecPrice:0.095, pubPrice:0.53, homeShare:60, park:100, misc:200, tolls:0, tax:0, loan:0, swapIce:500, swapEv:1000, luxTax:552, luxMin:71500, depStep:0.3, depFloor:5, gboCost:800, gboUse:20, evLoss:10, evWinter:25, winterMonths:3.5},
+    shared: {years:3, km:15000, gbo:0, newFirst:16, refKm:15000, mileSens:2, repMult:1, rate:4.5, fuelPrice:1.73, dieselPrice:2.01, lpgPrice:1.29, elecPrice:0.095, pubPrice:0.53, homeShare:60, night:0, nightFactor:0.5, phevReal:0.75, park:100, misc:200, tolls:0, tax:0, loan:0, swapIce:500, swapEv:1000, luxTax:552, luxMin:71500, depStep:0.3, depFloor:5, gboCost:800, gboUse:20, evLoss:10, evWinter:25, winterMonths:3.5},
     filter: {type:[], fuel:[], country:[], brand:[], price:[], acc:[], hp:[], tags:[], q:"", sort:"total", bsort:"total"},
     editing: "",
     currency: "USD",
@@ -930,7 +933,8 @@ h2 .hq{vertical-align:.25em}
     years: ["Скільки років ви плануєте їздити цим авто, перш ніж продати. Що довше, то менше на рік припадає втрати вартості й разових витрат.", "dep"],
     prices: ["Ціни, за якими ми рахуємо пальне й зарядку. Поставте свої, якщо у вас інші.", "assume"],
     charge: ["Ціна електрики вдома і на швидких станціях. Вдома зазвичай у кілька разів дешевше.", "charge"],
-    home: ["Яку частку разів ви заряджаєте авто вдома (зараз {home}%). Що більше вдома, то дешевша зарядка.", "charge"],
+    home: ["Яку частку разів ви заряджаєте авто вдома (зараз {home}%). Що більше вдома, то дешевша зарядка. З нічним тарифом домашня зарядка вдвічі дешевша.", "charge"],
+    night: ["Лічильник «день-ніч»: з 23:00 до 07:00 електрика коштує вдвічі менше. Увімкніть, якщо заряджаєте авто вночі.", "charge"],
     cur: ["У якій валюті показувати суми. На розрахунок не впливає.", ""],
     radar: ["Що далі точка від центру, то краще авто за цією характеристикою порівняно з усіма авто в каталозі.", ""],
     cum: ["Скільки загалом ви витратите на авто за кожен рік. Там, де лінії перетинаються, одне авто стає вигіднішим за інше.", "total"],
@@ -1043,7 +1047,7 @@ h2 .hq{vertical-align:.25em}
       oppEx: money(opp / N), oppFull: money(v0 * sh.rate / 100), evPct: String(Math.round(((1 + sh.evLoss/100) * (1 + (sh.evWinter/100) * (sh.winterMonths/12)) - 1) * 100)), swapIce: money(sh.swapIce), swapYr: money(sh.swapIce / N),
       total4: money(4000), month4: money(4000/12),
       tyreSet: money(ti.set), tyreWear: money(ti.set * Math.max(km/ti.life, 2/TYRE_MAX_AGE)), tyreSwap: money(ti.swap), tyreYr: money(ti.set * Math.max(km/ti.life, 2/TYRE_MAX_AGE) + ti.swap),
-      tyreLife: TYRE_LIFE.toLocaleString("uk-UA"), tyreLifeEv: TYRE_LIFE_EV.toLocaleString("uk-UA"), tyreMin: money(TYRE_SET.small), tyreMax: money(TYRE_SET.big), evLoss: plain(sh.evLoss), luxUah: (Math.round(sh.luxTax * (state.rates && state.rates.UAH || 45.3) / 100) * 100).toLocaleString("uk-UA"), lux: money(sh.luxTax), luxMin: money(sh.luxMin)
+      tyreLife: TYRE_LIFE.toLocaleString("uk-UA"), tyreLifeEv: TYRE_LIFE_EV.toLocaleString("uk-UA"), tyreMin: money(TYRE_SET.small), tyreMax: money(TYRE_SET.big), evLoss: plain(sh.evLoss), evAdd: String(Math.round(((1 + sh.evLoss/100) * (1 + (sh.evWinter/100) * (sh.winterMonths/12)) - 1) * 100)), phevPct: String(Math.round(sh.phevReal * 100)), luxUah: (Math.round(sh.luxTax * (state.rates && state.rates.UAH || 45.3) / 100) * 100).toLocaleString("uk-UA"), lux: money(sh.luxTax), luxMin: money(sh.luxMin)
     };
   }
   function fillT(t){ var d = dynVals(); return String(t).replace(/\{(\w+)\}/g, function(m, k){ return d[k] != null ? d[k] : m; }); }
@@ -1059,7 +1063,7 @@ h2 .hq{vertical-align:.25em}
     var rows = SEGS.map(function(sg){ var pct = x.total > 0 ? Math.round(x[sg.k]/x.total*100) : 0; return '<li><span class="chip" style="background:' + sg.c + '"></span><span>' + esc(sg.name) + hq(sg.h) + '</span><span class="amt">' + esc(money(x[sg.k])) + '<span class="pct">' + pct + '%</span></span></li>'; }).join("");
     var diff = "";
     var energyLabel = c.fuel === "ev" ? "Споживання" : c.fuel === "phev" ? "Бензин / електрика" : "Витрата пального";
-    var energyVal = c.fuel === "ev" ? plain(c.cons) + " кВт·год/100 км" : c.fuel === "phev" ? plain(c.cons) + " л + " + plain(c.consE) + " кВт·год, " + plain(c.evShare) + "% на електриці" : plain(c.cons) + " л/100 км";
+    var energyVal = c.fuel === "ev" ? plain(c.cons) + " кВт·год/100 км" : c.fuel === "phev" ? plain(c.cons) + " л + " + plain(c.consE) + " кВт·год, " + Math.round(phevShare(c, state.shared)*100) + "% на електриці" : plain(c.cons) + " л/100 км";
     if (x.gbo) energyVal = plain(c.cons) + " л бензину; на газі ≈" + plain(Math.round(c.cons*(1 + state.shared.gboUse/100)*10)/10) + " л/100 км";
     var specs = [
       ["Ціна зараз", priceOf(c) + (c.checked ? "" : " (орієнтовна)")], ["Дешевшає", "на " + plain(Math.round(x.d0*10)/10) + "% на рік" + (x.d0 > state.shared.depFloor + 0.05 ? ", далі менше" : "")], ["Вартість через " + yrs, money(x.endValue)],
@@ -1224,7 +1228,9 @@ h2 .hq{vertical-align:.25em}
   }
 
   // ---- model ----
-  function elecBlend(s){ var h = Math.min(Math.max(+s.homeShare, 0), 100)/100; return h*s.elecPrice + (1-h)*s.pubPrice; }
+  function homePrice(s){ return +s.night === 1 ? s.elecPrice * s.nightFactor : s.elecPrice; }
+  function phevShare(c, s){ return Math.min(Math.max(c.evShare, 0), 100)/100 * s.phevReal; }
+  function elecBlend(s){ var h = Math.min(Math.max(+s.homeShare, 0), 100)/100; return h*homePrice(s) + (1-h)*s.pubPrice; }
   // ages are counted from this year; the year of the price data in defaults.json
   var NOW_YEAR = 2026;
   function calc(c, kmOverride){
@@ -1237,7 +1243,7 @@ h2 .hq{vertical-align:.25em}
     // electric cars use more than the rated figure: charging losses all year, plus extra in winter months
     var evF = (1 + s.evLoss/100) * (1 + (s.evWinter/100) * (s.winterMonths/12));
     var gbo = +s.gbo === 1 && c.fuel === "petrol";
-    if (c.fuel === "phev"){ var sh = Math.min(Math.max(c.evShare, 0), 100)/100; energyPerKm = (sh * c.consE * evF * s.elecPrice + (1-sh) * c.cons * s.fuelPrice)/100; }
+    if (c.fuel === "phev"){ var sh = phevShare(c, s); energyPerKm = (sh * c.consE * evF * homePrice(s) + (1-sh) * c.cons * s.fuelPrice)/100; }
     else if (c.fuel === "ev") energyPerKm = c.cons * evF * price / 100;
     else if (gbo) energyPerKm = c.cons * (1 + s.gboUse/100) * s.lpgPrice / 100;
     else energyPerKm = c.cons * price / 100;
@@ -1386,7 +1392,7 @@ h2 .hq{vertical-align:.25em}
   }
 
   // ---- controls ----
-  function fillShared(){ SHARED_IDS.forEach(function(k){ $(k).value = toShown(k, state.shared[k]); }); $("currency").value = cur(); fillUnits(); }
+  function fillShared(){ SHARED_IDS.forEach(function(k){ if (k === "night") $(k).checked = +state.shared[k] === 1; else $(k).value = toShown(k, state.shared[k]); }); $("currency").value = cur(); fillUnits(); }
   function fillUnits(){ var c = cur(), u = c === "UAH" ? "грн" : CUR_SYM[c];
     Array.prototype.forEach.call(document.querySelectorAll("[data-unit]"), function(el){ el.textContent = u + "/" + el.getAttribute("data-unit"); });
     var r = RATES, f = function(v){ return v.toFixed(2); };
@@ -1715,7 +1721,7 @@ h2 .hq{vertical-align:.25em}
     $("dataStatus").textContent = "Не вдалося завантажити таблицю авто (" + (e && e.message ? e.message : e) + "). Оновіть сторінку, щоб спробувати ще раз.";
   });
 
-  SHARED_IDS.forEach(function(k){ $(k).addEventListener("input", function(){ state.shared[k] = fromShown(k, numOf($(k).value)); render(); }); });
+  SHARED_IDS.forEach(function(k){ if (k === "night") $(k).addEventListener("change", function(){ state.shared.night = $(k).checked ? 1 : 0; render(); }); else $(k).addEventListener("input", function(){ state.shared[k] = fromShown(k, numOf($(k).value)); render(); }); });
   $("currency").addEventListener("change", function(){ if (!RATES[$("currency").value]) return; state.currency = $("currency").value; state.filter.price = []; fillShared(); describeBuiltIn(); render(); });
   $("carList").addEventListener("click", function(e){
     var b = e.target.closest("[data-edit]"); if (b) openCar(b.getAttribute("data-edit"));
