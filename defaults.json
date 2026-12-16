@@ -41,7 +41,10 @@
     "kaskoMini": 200,
     "kaskoPct": 3,
     "gboCostDI": 1100,
-    "gboService": 30
+    "gboService": 30,
+    "repGrow": 45,
+    "repCapPct": 35,
+    "repCapMin": 400
   },
   "estimateRules": {
     "insurance": {

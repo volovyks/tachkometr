@@ -704,6 +704,7 @@ h2 .hq{vertical-align:.25em}
           <p id="how-km"><strong>Пробіг.</strong> Пальне й шини залежать лише від того, скільки ви їздите: удвічі більше кілометрів — удвічі більше грошей. ТО й ремонти — наполовину від кілометрів, наполовину від часу (деталі старіють, навіть коли авто стоїть). Тому при ваших <span data-dv="km"></span> км на рік вони коштують ×<span data-dv="maintX"></span> від суми для звичайних <span data-dv="ref"></span> км.</p>
           <p id="how-charge"><strong>Зарядка.</strong> Вдома електрика дешева, на швидких станціях — у кілька разів дорожча. Ви вказуєте, яку частку заряджаєте вдома (у вас зараз <span data-dv="home"></span>%), і ми беремо середню ціну. Якщо у вас лічильник «день-ніч» і ви заряджаєте вночі, увімкніть «Нічний тариф»: тоді домашня електрика вдвічі дешевша. Реальне споживання більше, ніж у паспорті: при зарядці губиться ≈<span data-dv="evLoss"></span>% енергії, а взимку авто витрачає більше, тож ми додаємо ≈<span data-dv="evAdd"></span>%. Плагін-гібриди заряджаються лише вдома. Дослідження в Європі показують, що їхні власники насправді їздять на електриці менше, ніж обіцяє виробник, тому частку з таблиці ми множимо на <span data-dv="phevPct"></span>% (наприклад, 60% стає 45%).</p>
           <p id="how-maint"><strong>Обслуговування.</strong> Планове ТО на рік при ваших <span data-dv="km"></span> км: оливи, фільтри, рідини, свічки, гальма за регламентом, за цінами незалежних СТО. Залежить від розміру авто й марки (преміум ≈1,7 раза дорожче), дизель трохи дорожчий, гібрид і електромобіль дешевші. Ремонти рахуємо окремо. Наприклад, компактне авто масової марки — ≈<span data-dv="maintEx"></span> на рік, преміум того ж розміру — ≈<span data-dv="maintExP"></span>.</p>
+          <p id="how-rep"><strong>Ремонти</strong> — позапланові поломки, окремо від ТО. Для кожного авто ми знаємо типову суму на рік з урахуванням марки й віку. Що старше авто, то більше ремонтів: щороку володіння додаємо ≈<span data-dv="repGrow"></span>. Але ніхто не ремонтує авто дорожче, ніж воно варте, тому на рік ремонти не більші за <span data-dv="repCapPct"></span>% вартості авто (щонайменше <span data-dv="repCapMin"></span>).</p>
           <p id="how-ins"><strong>Страховка.</strong> Обов’язкова «автоцивілка» (ОСЦПВ) за київськими цінами 2026 року залежить від об’єму двигуна: до 1,6 л — 6 376 грн, до 2,0 л — 7 202 грн, до 3,0 л — 7 354 грн, більше — 10 499 грн на рік; електромобілі — 6 376 грн. КАСКО можна додати в налаштуваннях: міні-КАСКО (лише крадіжка, повне знищення, стихія) — ≈<span data-dv="kaskoMini"></span> на рік; повне КАСКО — ≈<span data-dv="kaskoPct"></span>% вартості авто щороку, тож дешевшає разом з авто. Наприклад, авто за <span data-dv="depBuy"></span>: повне КАСКО ≈<span data-dv="kaskoEx"></span> у перший рік.</p>
           <p id="how-tires"><strong>Шини.</strong> У вас два комплекти, літній і зимовий, і кожен стоїть на авто пів року. Ціна комплекту з чотирьох шин залежить від розміру коліс, тобто від класу авто: від ≈<span data-dv="tyreMin"></span> для малих авто до ≈<span data-dv="tyreMax"></span> для великих позашляховиків і пікапів (шини середнього бренду, ціни кінця 2026 року). Для авто, які новими коштували понад $60 000, беремо на розмір більше, для електромобілів шини на 15% дорожчі. Один комплект служить ≈<span data-dv="tyreLife"></span> км (в електромобіля ≈<span data-dv="tyreLifeEv"></span> км, бо він важчий), але навіть без пробігу шини старіють і їх міняють років за 7. Плюс дві перевзувки на рік, вони від пробігу не залежать. Наприклад, компактне авто, комплект <span data-dv="tyreSet"></span>: при ваших <span data-dv="km"></span> км знос ≈<span data-dv="tyreWear"></span> + перевзувка <span data-dv="tyreSwap"></span> = ≈<span data-dv="tyreYr"></span> на рік.</p>
           <p id="how-gbo"><strong>Газ (ГБО).</strong> Газ дешевший за бензин, але його йде на 20% більше, тож зараз їзда на газі дешевша лише на ≈<span data-dv="gboSave"></span>%. Якщо ГБО вже стоїть, рахуємо дешевше пальне і обслуговування газової системи (≈<span data-dv="gboService"></span> на рік при <span data-dv="ref"></span> км). Якщо тільки збираєтеся ставити, додаємо установку з сертифікацією та перереєстрацією: ≈<span data-dv="gboCost"></span>, а для моторів із безпосереднім уприскуванням (TSI, GDI тощо) ≈<span data-dv="gboCostDI"></span>. Установка ділиться на роки володіння, тож на малих пробігах і коротких термінах ГБО часто не окупається. Дизелі, гібриди й електромобілі не змінюються.</p>
@@ -898,7 +899,7 @@ h2 .hq{vertical-align:.25em}
   }
   function label(c){ return c.name + (c.year > 0 ? " " + c.year : ""); }
   var DEFAULTS = {
-    shared: {years:3, km:15000, gbo:0, newFirst:16, refKm:15000, mileSens:2, repMult:1, rate:4.5, fuelPrice:1.73, dieselPrice:2.01, lpgPrice:1.29, elecPrice:0.095, pubPrice:0.53, homeShare:60, night:0, nightFactor:0.5, phevReal:0.75, kasko:0, kaskoMini:200, kaskoPct:3, park:100, misc:200, tolls:0, tax:0, loan:0, swapIce:500, swapEv:1000, luxTax:552, luxMin:71500, depStep:0.3, depFloor:5, gboCost:550, gboCostDI:1100, gboService:30, gboUse:20, evLoss:10, evWinter:25, winterMonths:3.5},
+    shared: {years:3, km:15000, gbo:0, newFirst:16, refKm:15000, mileSens:2, repMult:1, rate:4.5, fuelPrice:1.73, dieselPrice:2.01, lpgPrice:1.29, elecPrice:0.095, pubPrice:0.53, homeShare:60, night:0, nightFactor:0.5, phevReal:0.75, kasko:0, repGrow:45, repCapPct:35, repCapMin:400, kaskoMini:200, kaskoPct:3, park:100, misc:200, tolls:0, tax:0, loan:0, swapIce:500, swapEv:1000, luxTax:552, luxMin:71500, depStep:0.3, depFloor:5, gboCost:550, gboCostDI:1100, gboService:30, gboUse:20, evLoss:10, evWinter:25, winterMonths:3.5},
     filter: {type:[], fuel:[], country:[], brand:[], price:[], acc:[], hp:[], tags:[], q:"", sort:"total", bsort:"total"},
     editing: "",
     currency: "USD",
@@ -960,11 +961,12 @@ h2 .hq{vertical-align:.25em}
     kasko: ["Обов’язкову ОСЦПВ рахуємо завжди. КАСКО — добровільне: міні (≈{kaskoMini} на рік) або повне (≈{kaskoPct}% вартості авто на рік). Його зазвичай беруть на нові, дорогі чи кредитні авто.", "ins"],
     ins: ["Обов’язкова «автоцивілка» (ОСЦПВ). Ціна залежить від об’єму двигуна, від 6 376 до 10 499 грн на рік.", "ins"],
     tax: ["Податок на розкіш: ≈{lux} на рік. Лише для моделей з переліку Мінекономіки 2026 року і лише поки авто молодше за вказаний там вік.", "tax"],
+    rep: ["Позапланові ремонти на рік у середньому за час володіння. З віком ростуть на ≈{repGrow} щороку, але не більше {repCapPct}% вартості авто.", "rep"],
     maint: ["Планове ТО на рік при ваших {km} км: оливи, фільтри, рідини, свічки, гальма за регламентом, за цінами незалежних СТО. Залежить від розміру авто й марки (преміум ≈1,7 раза дорожче), дизель трохи дорожчий, гібрид і електромобіль дешевші. Ремонти рахуємо окремо.", "maint"],
     tires: ["Знос двох комплектів (літо й зима) за ваш пробіг плюс дві перевзувки на рік. Ціна комплекту залежить від розміру коліс, а не від ціни авто.", "tires"],
     data: ["Ціна, за яку таке авто зараз продають на AUTO.RIA. «Орієнтовна» означає, що ми її ще не звіряли з оголошеннями.", "data"]
   };
-  var SPEC_HELP = {"Дешевшає":"dep", "Страховка":"ins", "Транспортний податок":"tax", "ГБО":"gbo", "Ремонти":"maint", "Обслуговування":"maint", "Ціна зараз":"data", "Шини":"tires"};
+  var SPEC_HELP = {"Дешевшає":"dep", "Страховка":"ins", "Транспортний податок":"tax", "ГБО":"gbo", "Ремонти":"rep", "Обслуговування":"maint", "Ціна зараз":"data", "Шини":"tires"};
   function hq(k){ return k && HELP[k] ? '<button type="button" class="hq" data-help="' + k + '" aria-label="Пояснення">?</button>' : ''; }
   var hpop = document.createElement("div"); hpop.id = "hpop"; hpop.setAttribute("role", "tooltip"); hpop.hidden = true; document.body.appendChild(hpop);
   var hpopFor = null;
@@ -1073,7 +1075,7 @@ h2 .hq{vertical-align:.25em}
       oppEx: money(opp / N), oppFull: money(v0 * sh.rate / 100), evPct: String(Math.round(((1 + sh.evLoss/100) * (1 + (sh.evWinter/100) * (sh.winterMonths/12)) - 1) * 100)), swapIce: money(sh.swapIce), swapYr: money(sh.swapIce / N),
       total4: money(4000), month4: money(4000/12),
       tyreSet: money(ti.set), tyreWear: money(ti.set * Math.max(km/ti.life, 2/TYRE_MAX_AGE)), tyreSwap: money(ti.swap), tyreYr: money(ti.set * Math.max(km/ti.life, 2/TYRE_MAX_AGE) + ti.swap),
-      tyreLife: TYRE_LIFE.toLocaleString("uk-UA"), tyreLifeEv: TYRE_LIFE_EV.toLocaleString("uk-UA"), tyreMin: money(TYRE_SET.small), tyreMax: money(TYRE_SET.big), evLoss: plain(sh.evLoss), evAdd: String(Math.round(((1 + sh.evLoss/100) * (1 + (sh.evWinter/100) * (sh.winterMonths/12)) - 1) * 100)), phevPct: String(Math.round(sh.phevReal * 100)), kaskoMini: money(sh.kaskoMini), maintEx: money(RULES.servicing.compact * (0.5 + 0.5*k)), maintExP: money(RULES.servicing.compact * RULES.servicing.premium * (0.5 + 0.5*k)), gboSave: String(Math.round((1 - (1 + sh.gboUse/100) * sh.lpgPrice / sh.fuelPrice) * 100)), gboService: money(sh.gboService), gboCost: money(sh.gboCost), gboCostDI: money(sh.gboCostDI), kaskoPct: plain(sh.kaskoPct), kaskoEx: money((v0 + v0 * (1 - Math.max(0.08, sh.depFloor/100)))/2 * sh.kaskoPct/100), luxUah: (Math.round(sh.luxTax * (state.rates && state.rates.UAH || 45.3) / 100) * 100).toLocaleString("uk-UA"), lux: money(sh.luxTax), luxMin: money(sh.luxMin)
+      tyreLife: TYRE_LIFE.toLocaleString("uk-UA"), tyreLifeEv: TYRE_LIFE_EV.toLocaleString("uk-UA"), tyreMin: money(TYRE_SET.small), tyreMax: money(TYRE_SET.big), evLoss: plain(sh.evLoss), evAdd: String(Math.round(((1 + sh.evLoss/100) * (1 + (sh.evWinter/100) * (sh.winterMonths/12)) - 1) * 100)), phevPct: String(Math.round(sh.phevReal * 100)), kaskoMini: money(sh.kaskoMini), repGrow: money(sh.repGrow), repCapPct: plain(sh.repCapPct), repCapMin: money(sh.repCapMin), maintEx: money(RULES.servicing.compact * (0.5 + 0.5*k)), maintExP: money(RULES.servicing.compact * RULES.servicing.premium * (0.5 + 0.5*k)), gboSave: String(Math.round((1 - (1 + sh.gboUse/100) * sh.lpgPrice / sh.fuelPrice) * 100)), gboService: money(sh.gboService), gboCost: money(sh.gboCost), gboCostDI: money(sh.gboCostDI), kaskoPct: plain(sh.kaskoPct), kaskoEx: money((v0 + v0 * (1 - Math.max(0.08, sh.depFloor/100)))/2 * sh.kaskoPct/100), luxUah: (Math.round(sh.luxTax * (state.rates && state.rates.UAH || 45.3) / 100) * 100).toLocaleString("uk-UA"), lux: money(sh.luxTax), luxMin: money(sh.luxMin)
     };
   }
   function fillT(t){ var d = dynVals(); return String(t).replace(/\{(\w+)\}/g, function(m, k){ return d[k] != null ? d[k] : m; }); }
@@ -1093,7 +1095,7 @@ h2 .hq{vertical-align:.25em}
     if (x.gbo) energyVal = plain(c.cons) + " л бензину; на газі ≈" + plain(Math.round(c.cons*(1 + state.shared.gboUse/100)*10)/10) + " л/100 км";
     var specs = [
       ["Ціна зараз", priceOf(c) + (c.checked ? "" : " (орієнтовна)")], ["Дешевшає", "на " + plain(Math.round(x.d0*10)/10) + "% на рік" + (x.d0 > state.shared.depFloor + 0.05 ? ", далі менше" : "")], ["Вартість через " + yrs, money(x.endValue)],
-      ["Ремонти", money(x.rep)], ["Обслуговування", money(x.maint)], ["Страховка", x.kasko > 0 ? money(x.ins) + " ОСЦПВ + " + money(x.kasko) + " КАСКО" : money(x.ins) + insNote(c)], ["Шини", money(x.tires)], ["Разові витрати при купівлі", money(x.swap)]
+      ["Ремонти", money(x.rep) + " у середньому за " + yearsUa(x.N)], ["Обслуговування", money(x.maint)], ["Страховка", x.kasko > 0 ? money(x.ins) + " ОСЦПВ + " + money(x.kasko) + " КАСКО" : money(x.ins) + insNote(c)], ["Шини", money(x.tires)], ["Разові витрати при купівлі", money(x.swap)]
     ];
     if (x.tax > 0) specs.splice(3, 0, ["Транспортний податок", money(x.tax) + " на рік у середньому"]);
     var gboRow = gboEffect(c);
@@ -1280,8 +1282,8 @@ h2 .hq{vertical-align:.25em}
     var gboSvc = gbo ? s.gboService * (s.refKm > 0 ? km/s.refKm : 1) : 0;
     var gboInst = gbo && +s.gbo === 2 ? (/TSI|TFSI|FSI|GDI|T-GDI|EcoBoost|DIG-T|THP|PureTech|SkyActiv-G|безпосередн/i.test((c.engine || "") + " " + c.name) ? s.gboCostDI : s.gboCost) : 0;
     var swap = cost(c, "swap") + gboInst, ins = cost(c, "ins");
-    var tires = tyreCost(c, km), maint = cost(c, "maint") * (0.5 + 0.5*k), rep = c.rep * Math.max(s.repMult, 0) * (0.5 + 0.5*k);
-    var fixed = ins + maint + rep + tires + gboSvc + s.tax + s.park + s.tolls + s.misc;
+    var tires = tyreCost(c, km), maint = cost(c, "maint") * (0.5 + 0.5*k);
+    var fixed = ins + maint + tires + gboSvc + s.tax + s.park + s.tolls + s.misc;
     var over = (km - Math.max(s.refKm, 0))/10000;
     var adj = (s.mileSens/100) * over * (over < 0 ? 0.5 : 1);
     var d0 = Math.min(Math.max(c.dep/100 + adj, 0), 0.6);
@@ -1299,22 +1301,24 @@ h2 .hq{vertical-align:.25em}
     function rateY(t){ return age0 === 0 && t === 0 ? Math.max(rateAt(0), (s.newFirst || 0)/100) : rateAt(t); }
     // the ownership period, year by year (the last year may be partial)
     // voluntary КАСКО on top of ОСЦПВ: mini is a flat sum, full is a share of the car's value in that year
+    // unplanned repairs grow with each year of ownership, but nobody spends more than a share of the car's value on them
+    function repAt(t, a, b){ return Math.min(c.rep + s.repGrow*t, Math.max(s.repCapPct/100 * (a + b)/2, s.repCapMin)) * Math.max(s.repMult, 0) * (0.5 + 0.5*k); }
     function kaskoAt(a, b){ return +s.kasko === 1 ? s.kaskoMini : +s.kasko === 2 ? (a + b)/2 * s.kaskoPct/100 : 0; }
-    var v = c.value, oppSum = 0, taxSum = 0, kaskoSum = 0;
+    var v = c.value, oppSum = 0, taxSum = 0, kaskoSum = 0, repSum = 0;
     for (var t = 0; t < N; t++){
       var fr = Math.min(1, N - t), nv = v * Math.pow(1 - rateY(t), fr);
-      oppSum += ((v + nv)/2) * r * fr; taxSum += taxAt(t) * fr; kaskoSum += kaskoAt(v, nv) * fr; v = nv;
+      oppSum += ((v + nv)/2) * r * fr; taxSum += taxAt(t) * fr; kaskoSum += kaskoAt(v, nv) * fr; repSum += repAt(t, v, nv) * fr; v = nv;
     }
     var endValue = v;
     var depYr = (c.value - endValue)/N;
-    var opp = oppSum/N, tax = taxSum/N, kasko = kaskoSum/N;
-    var other = fixed + tax + kasko;
+    var opp = oppSum/N, tax = taxSum/N, kasko = kaskoSum/N, rep = repSum/N;
+    var other = fixed + tax + kasko + rep;
     var running = energy + other;
     var extra = s.loan + swap/N;
     var total = running + depYr + opp + extra;
     // cumulative cost over the chart horizon, whole years
     var cum = [swap], w = c.value;
-    for (var y = 0; y < HORIZON; y++){ var nw = w*(1 - rateY(y)); cum.push(cum[y] + energy + fixed + taxAt(y) + kaskoAt(w, nw) + s.loan + (w - nw) + ((w + nw)/2)*r); w = nw; }
+    for (var y = 0; y < HORIZON; y++){ var nw = w*(1 - rateY(y)); cum.push(cum[y] + energy + fixed + taxAt(y) + kaskoAt(w, nw) + repAt(y, w, nw) + s.loan + (w - nw) + ((w + nw)/2)*r); w = nw; }
     return {N:N, energy:energy, other:other, running:running, endValue:endValue, depYr:depYr, opp:opp, extra:extra, total:total, swap:swap,
             tires:tires, maint:maint, rep:rep, ins:ins, kasko:kasko, tax:tax, luxury:luxury, d0:d0*100, gbo:gbo, gboSvc:gboSvc, gboInst:gboInst,
             perKm: km > 0 ? total/km : null, cum:cum};
