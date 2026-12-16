@@ -730,22 +730,26 @@ h2 .hq{vertical-align:.25em}
   var AUTO_FIELDS = {ins:1, maint:1, tires:1, swap:1}; // blank in the table = filled in by rule
   var FUELS = {petrol:"Бензин", diesel:"Дизель", lpg:"Газ", hybrid:"Гібрид", phev:"Плагін-гібрид", ev:"Електро"};
   var FUEL_COLOR = {petrol:"var(--f-petrol)", diesel:"var(--f-diesel)", lpg:"var(--f-lpg)", hybrid:"var(--f-hybrid)", phev:"var(--f-phev)", ev:"var(--f-ev)"};
-  var BODIES = {suv:"Кросовер", hatch:"Хетчбек", sedan:"Седан", coupe:"Купе", mpv:"Мінівен", pickup:"Пікап"};
+  var BODIES = {suv:"Кросовер", hatch:"Хетчбек", wagon:"Універсал", liftback:"Ліфтбек", sedan:"Седан", coupe:"Купе", mpv:"Мінівен", pickup:"Пікап"};
   var SIZES = {small:"Малий", compact:"Компактний", mid:"Середній", large:"Великий", offroad:"Позашляховик"};
   var SIZE_W = {small:28, compact:33, mid:38, large:44, offroad:38};
   // one "Тип" filter instead of separate body and size filters
   var TYPES = {"suv-small":["Малий кросовер","suv","small"], "suv-compact":["Компактний кросовер","suv","compact"], "suv-mid":["Середній кросовер","suv","mid"], "suv-large":["Великий кросовер","suv","large"], "suv-offroad":["Позашляховик","suv","offroad"],
     "hatch-small":["Малий хетчбек","hatch","small"], "hatch-compact":["Компактний хетчбек","hatch","compact"], "hatch-mid":["Середній хетчбек","hatch","mid"],
+    "wagon-small":["Малий універсал","wagon","small"], "wagon-compact":["Компактний універсал","wagon","compact"], "wagon-mid":["Середній універсал","wagon","mid"], "wagon-large":["Великий універсал","wagon","large"],
+    "liftback-compact":["Компактний ліфтбек","liftback","compact"], "liftback-mid":["Середній ліфтбек","liftback","mid"], "liftback-large":["Великий ліфтбек","liftback","large"],
     "sedan-small":["Малий седан","sedan","small"], "sedan-compact":["Компактний седан","sedan","compact"], "sedan-mid":["Середній седан","sedan","mid"], "sedan-large":["Великий седан","sedan","large"],
     "mpv":["Мінівен","mpv","large"], "coupe":["Купе","coupe","compact"], "pickup":["Пікап","pickup","large"]};
   var TYPE_LABELS = {}; Object.keys(TYPES).forEach(function(k){ TYPE_LABELS[k] = TYPES[k][0]; });
   function typeOf(c){ var sz = SIZES[c.size] ? c.size : defaultSize(c.body);
     if (c.body === "mpv" || c.body === "coupe" || c.body === "pickup") return c.body;
     if (c.body === "hatch") return sz === "small" || sz === "compact" ? "hatch-" + sz : "hatch-mid";
+    if (c.body === "wagon") return "wagon-" + (sz === "offroad" ? "large" : sz);
+    if (c.body === "liftback") return "liftback-" + (sz === "small" ? "compact" : sz === "offroad" ? "large" : sz);
     if (c.body === "sedan") return "sedan-" + (sz === "offroad" ? "large" : sz);
     if (c.body === "suv") return "suv-" + sz;
     return null; }
-  function defaultSize(body){ return body === "sedan" ? "mid" : body === "pickup" || body === "mpv" ? "large" : "compact"; }
+  function defaultSize(body){ return body === "sedan" || body === "liftback" ? "mid" : body === "pickup" || body === "mpv" ? "large" : "compact"; }
   function classLabel(c){
     var sz = SIZES[c.size] ? c.size : defaultSize(c.body);
     if (c.body === "suv" && sz === "offroad") return "Позашляховик";
@@ -753,7 +757,7 @@ h2 .hq{vertical-align:.25em}
     if (c.body === "coupe" && sz === "small") return "Малий родстер";
     var adj = {small:"Малий", compact:"Компактний", mid:"Середній", large:"Великий", offroad:"Позашляховий"}[sz] || "";
     if (c.body === "coupe") adj = {small:"Мале", compact:"Компактне", mid:"Середнє", large:"Велике", offroad:"Велике"}[sz] || "";
-    var noun = {suv:"кросовер", hatch:"хетчбек", sedan:"седан", coupe:"купе", mpv:"мінівен", pickup:"пікап"}[c.body] || "авто";
+    var noun = {suv:"кросовер", hatch:"хетчбек", wagon:"універсал", liftback:"ліфтбек", sedan:"седан", coupe:"купе", mpv:"мінівен", pickup:"пікап"}[c.body] || "авто";
     return adj + " " + noun;
   }
   var COUNTRY_UA = {Japan:"Японія", Germany:"Німеччина", USA:"США", Korea:"Корея", China:"Китай", Italy:"Італія", France:"Франція", Sweden:"Швеція", UK:"Велика Британія", Czechia:"Чехія", Spain:"Іспанія", Romania:"Румунія", Other:"інше"};
@@ -930,7 +934,7 @@ h2 .hq{vertical-align:.25em}
     if (shape === "hexagon") return poly(6, 0);
     return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" ' + a + '>' + inner + '</circle>';
   }
-  var ICON_PATHS = {offroad:"M2 16V7h5V3h23l5 4h11q2 0 2 2v7z", suv:"M2 16V9q0-2 2-2h5l2-4h19l7 4h7q2 0 2 3v6z", hatch:"M3 16V8q0-2 2-3l5-1h12q6 0 11 4l11 1q2 0 2 2v5z", sedan:"M2 16v-5q0-2 2-2h6l5-5h15l6 5h8q2 0 2 2v5z", coupe:"M2 16v-4q0-2 3-2h5l8-5h10q8 1 14 6l4 2v3z", mpv:"M2 16V5q0-3 4-3h26l8 5h5q1 0 1 3v6z", pickup:"M2 16V8h22V3h10l6 5h5q1 0 1 2v6z"};
+  var ICON_PATHS = {offroad:"M2 16V7h5V3h23l5 4h11q2 0 2 2v7z", suv:"M2 16V9q0-2 2-2h5l2-4h19l7 4h7q2 0 2 3v6z", hatch:"M3 16V8q0-2 2-3l5-1h12q6 0 11 4l11 1q2 0 2 2v5z", wagon:"M2 16V7q0-3 3-3h24l6 5h9q2 0 2 2v5z", liftback:"M2 16v-5q0-2 2-2h3l9-5h14l6 5h8q2 0 2 2v5z", sedan:"M2 16v-5q0-2 2-2h6l5-5h15l6 5h8q2 0 2 2v5z", coupe:"M2 16v-4q0-2 3-2h5l8-5h10q8 1 14 6l4 2v3z", mpv:"M2 16V5q0-3 4-3h26l8 5h5q1 0 1 3v6z", pickup:"M2 16V8h22V3h10l6 5h5q1 0 1 2v6z"};
   function carIcon(body, color, plug, size, carId, sc){
     var p = (body === "suv" && size === "offroad") ? ICON_PATHS.offroad : (ICON_PATHS[body] || ICON_PATHS.sedan);
     var w = (SIZE_W[size] || 34)*(sc || 1), h = w*22/48; // keep the drawing's proportions; bigger classes are drawn bigger
