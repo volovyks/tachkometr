@@ -44,7 +44,17 @@
     "gboService": 30,
     "repGrow": 45,
     "repCapPct": 35,
-    "repCapMin": 400
+    "repCapMin": 400,
+    "sellPct": 3,
+    "pensionUah": [
+      549120,
+      965120
+    ],
+    "pensionPct": [
+      3,
+      4,
+      5
+    ]
   },
   "estimateRules": {
     "insurance": {
