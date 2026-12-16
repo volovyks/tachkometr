@@ -696,13 +696,13 @@ h2 .hq{vertical-align:.25em}
             <br>3. <em>Втрата вартості</em>: на скільки дешевшим ви продасте авто, ніж купили. Купили за <span data-dv="depBuy"></span> авто, яке дешевшає на 8% на рік, через <span data-dv="years"></span> продали за <span data-dv="depSell"></span>, отже авто «з’їло» <span data-dv="depLoss"></span>, або <span data-dv="depYr"></span> на рік.
             <br>4. <em>Гроші, які могли б заробляти</em>: якби ці <span data-dv="depBuy"></span> лежали на депозиті під <span data-dv="rate"></span>%, вони приносили б <span data-dv="oppFull"></span> на рік. Але авто дешевшає, тож рахуємо від його середньої вартості, поки ви ним володієте: ≈<span data-dv="oppEx"></span> на рік. Купивши авто, ви цей дохід втрачаєте.
             <br>5. <em>Разові витрати при купівлі</em>: переоформлення, перші витрати, домашня зарядка для електромобіля. Наприклад, <span data-dv="swapIce"></span> за <span data-dv="years"></span> — це ≈<span data-dv="swapYr"></span> на рік.</p>
-          <p id="how-dep"><strong>Втрата вартості</strong> — це різниця між ціною, за яку ви купили авто, і ціною, за яку продасте. Для кожного авто ми знаємо, на скільки відсотків воно зараз дешевшає за рік (наприклад, 8%). Що старше авто, то повільніше воно дешевшає, тому щороку цей відсоток трохи менший (на 0,3), але не менше 5%. Що більше їздите, то швидше авто дешевшає: відсоток розраховано на звичайні <span data-dv="ref"></span> км на рік, і кожні 10 000 км понад це додають 2%, а кожні 10 000 км менше віднімають 1%. У вас зараз <span data-dv="km"></span> км.</p>
+          <p id="how-dep"><strong>Втрата вартості</strong> — різниця між ціною, за яку ви купили авто, і ціною, за яку продасте. Скільки відсотків на рік дешевшає авто, ми беремо з цін тієї ж моделі різних років на AUTO.RIA. Наприклад, якщо дворічна коштує $20 000, а трирічна $18 400, то за рік вона дешевшає на 8%. Якщо модель продається лише за один-два роки, беремо середнє для схожих авто того ж віку, класу й пального, з поправкою на марку. Нове авто з салону за перший рік втрачає щонайменше 16%. Що старше авто, то повільніше воно дешевшає: щороку відсоток менший на 0,3, але не менше 5%. Пробіг понад <span data-dv="ref"></span> км на рік додає 2% на кожні 10 000 км, менший пробіг віднімає 1%. У вас зараз <span data-dv="km"></span> км.</p>
           <p id="how-km"><strong>Пробіг.</strong> Пальне й шини залежать лише від того, скільки ви їздите: удвічі більше кілометрів — удвічі більше грошей. ТО й ремонти — наполовину від кілометрів, наполовину від часу (деталі старіють, навіть коли авто стоїть). Тому при ваших <span data-dv="km"></span> км на рік вони коштують ×<span data-dv="maintX"></span> від суми для звичайних <span data-dv="ref"></span> км.</p>
           <p id="how-charge"><strong>Зарядка.</strong> Вдома електрика дешева, на швидких станціях — у кілька разів дорожча. Ви вказуєте, яку частку заряджаєте вдома (у вас зараз <span data-dv="home"></span>%), і ми беремо середню ціну. Плагін-гібриди заряджаються лише вдома. Реальне споживання більше, ніж у паспорті: при зарядці губиться ≈<span data-dv="evLoss"></span>% енергії, а взимку авто витрачає більше, тож ми додаємо ≈<span data-dv="evPct"></span>%.</p>
           <p id="how-ins"><strong>Страховка</strong> — обов’язкова «автоцивілка» (ОСЦПВ) за київськими цінами 2026 року. Вона залежить від об’єму двигуна: до 1,6 л — 6 376 грн, до 2,0 л — 7 202 грн, до 3,0 л — 7 354 грн, більше — 10 499 грн на рік; електромобілі — 6 376 грн. Добровільне КАСКО не враховано.</p>
           <p id="how-tires"><strong>Шини.</strong> У вас два комплекти, літній і зимовий, і кожен стоїть на авто пів року. Ціна комплекту з чотирьох шин залежить від розміру коліс, тобто від класу авто: від ≈<span data-dv="tyreMin"></span> для малих авто до ≈<span data-dv="tyreMax"></span> для великих позашляховиків і пікапів (шини середнього бренду, ціни кінця 2026 року). Для авто, які новими коштували понад $60 000, беремо на розмір більше, для електромобілів шини на 15% дорожчі. Один комплект служить ≈<span data-dv="tyreLife"></span> км (в електромобіля ≈<span data-dv="tyreLifeEv"></span> км, бо він важчий), але навіть без пробігу шини старіють і їх міняють років за 7. Плюс дві перевзувки на рік, вони від пробігу не залежать. Наприклад, компактне авто, комплект <span data-dv="tyreSet"></span>: при ваших <span data-dv="km"></span> км знос ≈<span data-dv="tyreWear"></span> + перевзувка <span data-dv="tyreSwap"></span> = ≈<span data-dv="tyreYr"></span> на рік.</p>
           <p id="how-gbo"><strong>Газ (ГБО).</strong> Якщо вибрати ГБО, вважаємо, що на бензиновому авто газове обладнання вже стоїть. Газ дешевший за бензин, але його йде на 20% більше. Наприклад, замість 8 л бензину авто спалить 9,6 л газу. Дизелі, гібриди й електромобілі не змінюються.</p>
-          <p id="how-tax"><strong>Податок на розкіш</strong> — ≈<span data-dv="lux"></span> на рік. Його платять лише за авто, яким не більше 5 років і яке новим коштувало понад ≈<span data-dv="luxMin"></span>. Коли авто старшає за 5 років, податок зникає, тому ми рахуємо його лише за ті роки, коли він справді є. Ціну нового авто ми оцінюємо, тож це приблизно: офіційно чи платити податок, визначає перелік Мінекономіки.</p>
+          <p id="how-tax"><strong>Податок на розкіш</strong> — ≈<span data-dv="lux"></span> на рік (25 000 грн). Його платять лише за моделі з офіційного переліку Мінекономіки на 2026 рік, і лише поки авто не старше, ніж указано в переліку для цієї моделі (зазвичай до 1–5 років). Якщо моделі в переліку немає, податку немає, хоч би скільки авто коштувало. Коли авто постаршає, податок зникає, тому ми рахуємо його лише за ті роки, коли він справді є.</p>
           <p id="how-assume"><strong>Що однакове для всіх авто:</strong> <span id="builtInText"></span></p>
           <p id="how-data"><strong>Звідки дані.</strong> <span id="coverage2"></span>Ціни авто ми звіряли з оголошеннями на AUTO.RIA. Якщо ціну ще не звірено, біля неї стоїть «≈» або «орієнтовна». Якщо для авто немає точної суми ТО, ми оцінюємо її за ціною авто і пишемо «(оцінка)». Страховку рахуємо за тарифом «автоцивілки» від об’єму двигуна, а шини — за розміром коліс, тому суми страховки й шин із таблиці авто не використовуються.</p>
           <p id="how-ua"><strong>Що не враховано:</strong> техогляд (для приватних авто в Україні його немає), КАСКО, знижка при продажу перекупу чи торг, інфляція (усі суми в сьогоднішніх грошах), ваш час і зручність.</p>
@@ -832,8 +832,8 @@ h2 .hq{vertical-align:.25em}
   // ---- car data: read from cars.csv, the table served with this page ----
   var CSV_COLS = {id:"id", name:"name", year:"year", fuel:"fuel", body:"body", size:"size", price_usd:"value", price_checked:"checked", depreciation_pct_per_year:"dep", buying_cost_usd:"swap",
     fuel_use_per_100km:"cons", phev_kwh_per_100km:"consE", phev_electric_share_pct:"evShare", insurance_usd:"ins", servicing_usd:"maint", repairs_usd:"rep", tyres_usd:"tires",
-    hp:"hp", accel_0_100_s:"acc", drive:"drive", engine:"engine", battery_kwh:"batt", range_km:"range", clearance_mm:"clear", seats:"seats", length_m:"len", new_price_usd:"newPrice", engine_cc:"cc"};
-  var CSV_ORDER = ["id","starred","tags","name","year","fuel","body","size","price_usd","price_checked","depreciation_pct_per_year","buying_cost_usd","fuel_use_per_100km","phev_kwh_per_100km","phev_electric_share_pct","insurance_usd","servicing_usd","repairs_usd","tyres_usd","hp","accel_0_100_s","drive","engine","battery_kwh","range_km","clearance_mm","seats","length_m","notes","new_price_usd","engine_cc"];
+    hp:"hp", accel_0_100_s:"acc", drive:"drive", engine:"engine", battery_kwh:"batt", range_km:"range", clearance_mm:"clear", seats:"seats", length_m:"len", new_price_usd:"newPrice", engine_cc:"cc", lux_tax_max_age:"luxAge"};
+  var CSV_ORDER = ["id","starred","tags","name","year","fuel","body","size","price_usd","price_checked","depreciation_pct_per_year","buying_cost_usd","fuel_use_per_100km","phev_kwh_per_100km","phev_electric_share_pct","insurance_usd","servicing_usd","repairs_usd","tyres_usd","hp","accel_0_100_s","drive","engine","battery_kwh","range_km","clearance_mm","seats","length_m","notes","new_price_usd","engine_cc","lux_tax_max_age"];
   var TEXT_KEYS = {id:1, name:1, fuel:1, body:1, size:1, drive:1, engine:1, checked:1};
   var NOTES = {};
   function parseCSV(text){
@@ -876,7 +876,7 @@ h2 .hq{vertical-align:.25em}
   }
   function label(c){ return c.name + (c.year > 0 ? " " + c.year : ""); }
   var DEFAULTS = {
-    shared: {years:3, km:15000, gbo:0, refKm:15000, mileSens:2, repMult:1, rate:4.5, fuelPrice:1.73, dieselPrice:2.01, lpgPrice:1.29, elecPrice:0.095, pubPrice:0.53, homeShare:60, park:100, misc:200, tolls:0, tax:0, loan:0, swapIce:500, swapEv:1000, luxTax:552, luxMin:71500, depStep:0.3, depFloor:5, gboCost:800, gboUse:20, evLoss:10, evWinter:25, winterMonths:3.5},
+    shared: {years:3, km:15000, gbo:0, newFirst:16, refKm:15000, mileSens:2, repMult:1, rate:4.5, fuelPrice:1.73, dieselPrice:2.01, lpgPrice:1.29, elecPrice:0.095, pubPrice:0.53, homeShare:60, park:100, misc:200, tolls:0, tax:0, loan:0, swapIce:500, swapEv:1000, luxTax:552, luxMin:71500, depStep:0.3, depFloor:5, gboCost:800, gboUse:20, evLoss:10, evWinter:25, winterMonths:3.5},
     filter: {type:[], fuel:[], country:[], brand:[], price:[], acc:[], hp:[], tags:[], q:"", sort:"total", bsort:"total"},
     editing: "",
     currency: "USD",
@@ -922,7 +922,7 @@ h2 .hq{vertical-align:.25em}
     total: ["Скільки авто реально коштує вам щороку: пальне, утримання, втрата вартості, дохід, який ви не отримали з цих грошей, і разові витрати при купівлі. {total4} на рік ≈ {month4} на місяць.", "what"],
     energy: ["Скільки ви витратите на бензин, дизель, газ чи електрику за рік. Наприклад, {km} км × 7 л на 100 км × {fuelL} ≈ {fuelEx}.", "charge"],
     other: ["Усе, що треба платити, щоб авто їздило: страховка, ТО, ремонти, шини, паркування, мийка, податок.", "ins"],
-    dep: ["На скільки дешевшим ви продасте авто, ніж купили, у розрахунку на рік. Купили за {depBuy}, через {years} продали за {depSell}, отже {depYr} на рік.", "dep"],
+    dep: ["Скільки авто втратить у ціні, поки ви ним їздите, у розрахунку на рік. % беремо з цін тієї ж моделі різних років; нове авто за перший рік втрачає щонайменше 16%. Купили за {depBuy}, через {years} продали за {depSell}, отже {depYr} на рік.", "dep"],
     opp: ["Гроші, які ви могли б заробити, якби не купували авто, а поклали суму на депозит під {rate}%. Рахуємо від середньої вартості авто, поки ви ним володієте: для авто за {depBuy} це ≈{oppEx} на рік.", "assume"],
     extra: ["Разові витрати при купівлі (переоформлення, перші дрібниці, домашня зарядка), поділені на роки. {swapIce} за {years} ≈ {swapYr} на рік.", "assume"],
     km: ["Скільки ви проїжджаєте за рік. Від цього залежать пальне, шини, ремонти й те, як швидко авто дешевшає.", "km"],
@@ -935,7 +935,7 @@ h2 .hq{vertical-align:.25em}
     radar: ["Що далі точка від центру, то краще авто за цією характеристикою порівняно з усіма авто в каталозі.", ""],
     cum: ["Скільки загалом ви витратите на авто за кожен рік. Там, де лінії перетинаються, одне авто стає вигіднішим за інше.", "total"],
     ins: ["Обов’язкова «автоцивілка» (ОСЦПВ). Ціна залежить від об’єму двигуна, від 6 376 до 10 499 грн на рік.", "ins"],
-    tax: ["Податок на розкіш: ≈{lux} на рік, лише для авто до 5 років, які новими коштували понад ≈{luxMin}. Це наша оцінка, офіційно визначає перелік Мінекономіки.", "tax"],
+    tax: ["Податок на розкіш: ≈{lux} на рік. Лише для моделей з переліку Мінекономіки 2026 року і лише поки авто молодше за вказаний там вік.", "tax"],
     maint: ["Планове ТО й ремонти на рік при ваших {km} км. «Оцінка» означає, що точних даних немає і ми порахували за ціною авто.", "km"],
     tires: ["Знос двох комплектів (літо й зима) за ваш пробіг плюс дві перевзувки на рік. Ціна комплекту залежить від розміру коліс, а не від ціни авто.", "tires"],
     data: ["Ціна, за яку таке авто зараз продають на AUTO.RIA. «Орієнтовна» означає, що ми її ще не звіряли з оголошеннями.", "data"]
@@ -1257,12 +1257,15 @@ h2 .hq{vertical-align:.25em}
     var age0 = Math.max(NOW_YEAR - (c.year > 0 ? c.year : NOW_YEAR), 0);
     var baseDep = Math.min(Math.max(c.dep/100, 0), 0.6);
     var newPrice = c.newPrice > 0 ? c.newPrice : c.value / Math.pow(1 - baseDep, age0);
-    var luxury = s.luxTax > 0 && newPrice >= s.luxMin;
-    function taxAt(t){ return luxury && age0 + t <= 5 ? s.luxTax : 0; }
+    // luxury tax: only models on the Ministry of Economy 2026 list, while the car is no older than the list says for that model
+    var luxAge = c.luxAge > 0 ? c.luxAge : 0, luxury = s.luxTax > 0 && luxAge > 0 && age0 <= luxAge;
+    function taxAt(t){ return luxAge > 0 && age0 + t <= luxAge ? s.luxTax : 0; }
+    // a brand-new car loses at least newFirst % in its first year, then depreciates as usual
+    function rateY(t){ return age0 === 0 && t === 0 ? Math.max(rateAt(0), (s.newFirst || 0)/100) : rateAt(t); }
     // the ownership period, year by year (the last year may be partial)
     var v = c.value, oppSum = 0, taxSum = 0;
     for (var t = 0; t < N; t++){
-      var fr = Math.min(1, N - t), nv = v * Math.pow(1 - rateAt(t), fr);
+      var fr = Math.min(1, N - t), nv = v * Math.pow(1 - rateY(t), fr);
       oppSum += ((v + nv)/2) * r * fr; taxSum += taxAt(t) * fr; v = nv;
     }
     var endValue = v;
@@ -1274,7 +1277,7 @@ h2 .hq{vertical-align:.25em}
     var total = running + depYr + opp + extra;
     // cumulative cost over the chart horizon, whole years
     var cum = [swap], w = c.value;
-    for (var y = 0; y < HORIZON; y++){ var nw = w*(1 - rateAt(y)); cum.push(cum[y] + energy + fixed + taxAt(y) + s.loan + (w - nw) + ((w + nw)/2)*r); w = nw; }
+    for (var y = 0; y < HORIZON; y++){ var nw = w*(1 - rateY(y)); cum.push(cum[y] + energy + fixed + taxAt(y) + s.loan + (w - nw) + ((w + nw)/2)*r); w = nw; }
     return {N:N, energy:energy, other:other, running:running, endValue:endValue, depYr:depYr, opp:opp, extra:extra, total:total, swap:swap,
             tires:tires, maint:maint, rep:rep, ins:ins, tax:tax, luxury:luxury, d0:d0*100, gbo:gbo,
             perKm: km > 0 ? total/km : null, cum:cum};

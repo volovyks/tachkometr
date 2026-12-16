@@ -32,7 +32,8 @@
     "gboUse": 20,
     "evLoss": 10,
     "evWinter": 25,
-    "winterMonths": 3.5
+    "winterMonths": 3.5,
+    "newFirst": 16
   },
   "estimateRules": {
     "insurance": {
