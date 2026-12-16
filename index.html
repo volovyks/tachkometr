@@ -827,8 +827,11 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   }
   function iconFor(c){ return carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, c.id); }
   function openCar(id){ if (!carById(id)) return; openDetails(id); }
+  // visit statistics: events such as "star/Tesla Cybertruck AWD 2024" (only where the counter is loaded)
+  function track(kind, c){ if (window.goatcounter && window.goatcounter.count){ try { window.goatcounter.count({path: kind + "/" + label(c), title: label(c), event: true}); } catch(e){} } }
   function openDetails(id){
     var c = carById(id); if (!c) return;
+    if (!$("details").open || state.editing !== id) track("open", c);
     if (state.editing !== id){ state.editing = id; render(); }
     var x = calc(c);
     var yrs = yearsUa(x.N);
@@ -1423,7 +1426,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   }
 
   function toggleStar(c){
-    c.star = !c.star; render(); if (c.star) swingNeedle();
+    c.star = !c.star; render(); if (c.star){ swingNeedle(); track("star", c); }
     if (c.star && !document.body.classList.contains("howdone")){ document.body.classList.add("howdone"); try { localStorage.setItem(KEY + "-howdone", "1"); } catch(e){} }
   }
   // ---- wiring ----
@@ -1496,13 +1499,15 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   var TABS = ["browse", "compare", "settings"], curTab = "browse";
   function setTab(name, fromHash){
     if (TABS.indexOf(name) < 0) name = "browse";
-    var changed = name !== curTab; curTab = name;
+    var changed = name !== curTab, first = !curTab; curTab = name;
     TABS.forEach(function(t){ $("pane-" + t).hidden = t !== name; $("tab-" + t).setAttribute("aria-selected", String(t === name)); });
     if (!fromHash && location.hash !== "#" + name){ try { history.replaceState(null, "", "#" + name); } catch(e){} }
     try { localStorage.setItem(KEY + "-tab", name); } catch(e){}
     hideTip();
     if (state) render();
     if (changed) window.scrollTo(0, 0);
+    // visit statistics: each tab counts as a page view (the first view is counted when the counter loads)
+    if (changed && !first && window.goatcounter && window.goatcounter.count){ try { window.goatcounter.count({path: location.pathname + "#" + name}); } catch(e){} }
   }
   document.querySelectorAll(".tabs [data-tab]").forEach(function(b){ b.addEventListener("click", function(){ setTab(b.getAttribute("data-tab")); }); });
   document.addEventListener("click", function(e){ var g = e.target.closest && e.target.closest("[data-goto]"); if (g){ e.preventDefault(); setTab(g.getAttribute("data-goto")); } });
@@ -1576,6 +1581,15 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
   $("qhelp").addEventListener("click", function(){ var on = !document.body.classList.contains("hintopen"); document.body.classList.toggle("hintopen", on); $("qhelp").setAttribute("aria-expanded", String(on)); });
   (function(){ var t = location.hash.slice(1); if (TABS.indexOf(t) < 0){ try { t = localStorage.getItem(KEY + "-tab"); } catch(e){ t = null; } } curTab = ""; setTab(TABS.indexOf(t) >= 0 ? t : "browse", true); })();
 })();
+</script>
+<script>
+// visit statistics with GoatCounter, only on the public site (not in previews or local copies)
+if (location.hostname === "volovyks.github.io"){
+  window.goatcounter = {path: function(){ return location.pathname + (location.hash || "#browse"); }};
+  var gc = document.createElement("script"); gc.async = true; gc.src = "https://gc.zgo.at/count.js";
+  gc.setAttribute("data-goatcounter", "https://tachkometr.goatcounter.com/count");
+  document.body.appendChild(gc);
+}
 </script>
 </body>
 </html>
