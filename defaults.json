@@ -8,11 +8,12 @@
     "lpgPrice": 1.29,
     "elecPrice": 0.095,
     "pubPrice": 0.53,
-    "homeShare": 60
+    "homeShare": 60,
+    "gbo": 0
   },
   "pricesNote": "Ціни станом на середину грудня 2026 року в Україні: А-95 близько 78 грн за літр, дизель 91, газ 58, домашня електрика 4,32 грн/кВт·год (зафіксовано до 30 квітня 2027), публічні швидкі зарядки близько 24 грн/кВт·год (середнє по мережах за листопад 2026), за курсом близько 45,3 грн за долар.",
   "builtIn": {
-    "rate": 7,
+    "rate": 4.5,
     "swapIce": 500,
     "swapEv": 1000,
     "park": 100,
@@ -26,7 +27,12 @@
     "luxTax": 552,
     "luxMin": 71500,
     "depStep": 0.3,
-    "depFloor": 5
+    "depFloor": 5,
+    "gboCost": 800,
+    "gboUse": 20,
+    "evLoss": 10,
+    "evWinter": 25,
+    "winterMonths": 3.5
   },
   "estimateRules": {
     "insurance": {
@@ -45,6 +51,13 @@
       "baseEv": 190,
       "pricePer": 200,
       "suvExtra": 30
+    },
+    "osago": {
+      "uptoCc1600": 6376,
+      "uptoCc2000": 7202,
+      "uptoCc3000": 7354,
+      "overCc3000": 10499,
+      "ev": 6376
     }
   },
   "previousStarred": [
