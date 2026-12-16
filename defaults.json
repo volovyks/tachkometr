@@ -10,7 +10,8 @@
     "pubPrice": 0.53,
     "homeShare": 60,
     "gbo": 0,
-    "night": 0
+    "night": 0,
+    "kasko": 0
   },
   "pricesNote": "Ціни станом на середину грудня 2026 року в Україні: А-95 близько 78 грн за літр, дизель 91, газ 58, домашня електрика 4,32 грн/кВт·год (зафіксовано до 30 квітня 2027), публічні швидкі зарядки близько 24 грн/кВт·год (середнє по мережах за листопад 2026), за курсом близько 45,3 грн за долар.",
   "builtIn": {
@@ -29,14 +30,18 @@
     "luxMin": 71500,
     "depStep": 0.3,
     "depFloor": 5,
-    "gboCost": 800,
+    "gboCost": 550,
     "gboUse": 20,
     "evLoss": 10,
     "evWinter": 25,
     "winterMonths": 3.5,
     "newFirst": 16,
     "nightFactor": 0.5,
-    "phevReal": 0.75
+    "phevReal": 0.75,
+    "kaskoMini": 200,
+    "kaskoPct": 3,
+    "gboCostDI": 1100,
+    "gboService": 30
   },
   "estimateRules": {
     "insurance": {
@@ -45,10 +50,40 @@
       "pricePer": 400
     },
     "servicing": {
-      "base": 220,
-      "pricePer": 150,
-      "baseEv": 120,
-      "pricePerEv": 250
+      "small": 180,
+      "compact": 220,
+      "mid": 260,
+      "large": 320,
+      "offroad": 340,
+      "evSmall": 100,
+      "evCompact": 120,
+      "evMid": 140,
+      "evLarge": 170,
+      "premium": 1.7,
+      "premiumEv": 1.4,
+      "diesel": 1.15,
+      "hybrid": 0.9,
+      "bigEngine": 1.2,
+      "bigEngineCc": 3000,
+      "premiumBrands": [
+        "BMW",
+        "Mercedes",
+        "Audi",
+        "Lexus",
+        "Volvo",
+        "Land Rover",
+        "Range Rover",
+        "Jaguar",
+        "Porsche",
+        "Infiniti",
+        "Acura",
+        "Genesis",
+        "Cadillac",
+        "Lincoln",
+        "Alfa Romeo",
+        "Maserati",
+        "DS"
+      ]
     },
     "tyres": {
       "base": 150,
