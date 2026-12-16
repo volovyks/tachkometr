@@ -311,6 +311,15 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
 .ehead .acts{display:flex; flex-wrap:wrap; gap:.4rem}
 .how{margin-top:1rem; border-top:1px solid var(--line); padding-top:1.4rem; max-width:74ch}
 .how summary{cursor:pointer; font-weight:600}
+/* chevrons for things that expand */
+.chev{width:1em; height:1em; flex:none; vertical-align:-.15em; transition:transform .2s ease}
+.chev.up,.filters[open] > summary .chev,.how[open] > summary .chev,.fbtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.filters summary .stl{display:inline-flex; align-items:center; gap:.35rem}
+.how summary{list-style:none; display:inline-flex; align-items:center; gap:.4rem}
+.how summary::-webkit-details-marker{display:none}
+.chips .more{display:inline-flex; align-items:center; gap:.25rem}
+#showMore{display:inline-flex; align-items:center; gap:.35rem}
+@media (prefers-reduced-motion:reduce){ .chev{transition:none} }
 .how p{color:var(--muted); font-size:.95rem; margin:1rem 0 0}
 .how p strong{color:var(--ink); font-weight:600}
 .saved{color:var(--muted); font-size:.82rem}
@@ -557,9 +566,9 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
       <div class="browse">
         <div class="bside">
           <h2>Пошук авто</h2>
-          <div class="sbar"><div class="search"><div class="field"><input id="q" type="search" placeholder="Пошук за назвою…" aria-label="Пошук авто за назвою"><button type="button" class="qx" id="qx" aria-label="Очистити пошук" title="Очистити пошук" hidden>✕</button></div></div><button type="button" class="fbtn" id="fbtn" aria-controls="filters" aria-expanded="false">Фільтри<span class="fn" id="fbtnN"></span></button></div>
+          <div class="sbar"><div class="search"><div class="field"><input id="q" type="search" placeholder="Пошук за назвою…" aria-label="Пошук авто за назвою"><button type="button" class="qx" id="qx" aria-label="Очистити пошук" title="Очистити пошук" hidden>✕</button></div></div><button type="button" class="fbtn" id="fbtn" aria-controls="filters" aria-expanded="false">Фільтри<span class="fn" id="fbtnN"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           <details class="filters" id="filters" open>
-            <summary><span>Фільтри</span><span class="cnt" id="filterCount"></span></summary>
+            <summary><span class="stl">Фільтри<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cnt" id="filterCount"></span></summary>
             <div class="ftop"><button type="button" class="btn fclear" data-freset hidden><svg class="xi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Скинути фільтри й пошук</span></button></div>
             <p class="fhint">У кожному рядку можна вибрати кілька варіантів. «Усі» скидає вибір.</p>
             <div class="chips" id="typeFilter"></div>
@@ -656,7 +665,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
           <p class="saved" id="rateNote" style="margin-top:.6rem"></p>
         </div>
         <details class="how">
-          <summary>Як рахуються витрати</summary>
+          <summary>Як рахуються витрати<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <p><strong>Вартість на рік</strong> складається з п’яти частин: пальне чи зарядка (пробіг × витрата × ціна); страховка, обслуговування, ремонти, шини, транспортний податок, паркування та інше; втрата вартості авто ((ціна зараз − ціна при продажу) ÷ роки володіння); дохід, який принесли б гроші, якби їх інвестували замість покупки (рахується від вартості авто в кожному році володіння, тож зменшується разом із нею); і разові витрати на купівлю, розподілені на роки володіння.</p>
           <p><strong>Вбудовані припущення</strong>, однакові для всіх авто: <span id="builtInText"></span> Ці значення та ціни за замовчуванням беруться з defaults.json.</p>
           <p><strong>Звідки дані.</strong> Кожне авто — рядок у cars.csv. Якщо обслуговування чи шини не вказані, застосунок оцінює їх за ціною авто (у деталях позначено «оцінка»). Ціни звірено з оголошеннями AUTO.RIA там, де це було можливо.</p>
@@ -1147,7 +1156,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
         var kept = keys.filter(function(v){ return top.indexOf(v) >= 0 || f.brand.indexOf(v) >= 0; }); hidden = keys.length - kept.length; keys = kept;
       }
       keys.forEach(function(v){ var ic = key === "type" ? carIcon(TYPES[v][1], "currentColor", false, TYPES[v][2], null, .75) : ""; html += '<button type="button" data-f="' + key + '" data-v="' + esc(v) + '" aria-pressed="' + (f[key].indexOf(v) >= 0) + '">' + ic + esc(opts[v]) + '<small>' + counts[v] + '</small></button>'; });
-      if (key === "brand" && (hidden || showAllBrands) && Object.keys(opts).filter(function(v){ return counts[v]; }).length > 24) html += '<button type="button" class="more" data-more-brands>' + (hidden ? '+' + hidden + ' марок' : 'Менше') + '</button>';
+      if (key === "brand" && (hidden || showAllBrands) && Object.keys(opts).filter(function(v){ return counts[v]; }).length > 24) html += '<button type="button" class="more" data-more-brands>' + (hidden ? '+' + hidden + ' марок' : 'Менше') + '<svg class="chev' + (hidden ? '' : ' up') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
       $(id).innerHTML = html;
     }
     function bandOpts(bands, val){ var o = {}; bands.forEach(function(b, i){ o[i] = b[0]; }); return o; }
@@ -1219,7 +1228,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
     $("restCount").textContent = cnt(rest.length, nRest);
     var shown = restShown;
     $("restList").innerHTML = rest.length ? '<ul class="list">' + (pin ? listHtml(rest.slice(0, shown), item) : rest.slice(0, shown).map(item).join("")) + '</ul>' +
-      (rest.length > shown ? '<p class="more"><button type="button" class="btn" id="showMore">Показати ще ' + Math.min(REST_PAGE, rest.length - shown) + '</button> <span class="saved">показано ' + shown + ' з ' + rest.length + '</span></p>' : '') :
+      (rest.length > shown ? '<p class="more"><button type="button" class="btn" id="showMore">Показати ще ' + Math.min(REST_PAGE, rest.length - shown) + '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button> <span class="saved">показано ' + shown + ' з ' + rest.length + '</span></p>' : '') :
       empty(searching ? 'Немає авто за запитом «' + esc(state.filter.q) + '»' + (filtering ? ' з цими фільтрами' : '') + '.' : 'Немає авто з цими фільтрами.');
   }
 
