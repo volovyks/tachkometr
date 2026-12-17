@@ -251,7 +251,7 @@ dialog.details::backdrop{background:rgba(20,24,28,.45)}
 .list .price small{display:block; font-weight:400; color:var(--muted); font-size:.76rem; text-align:right}
 
 .subh{font-size:.9rem; font-weight:600; margin:1.2rem 0 .6rem}
-.settings h2 + .subh{margin-top:0}
+.settings h2 + .subh, .adv[open] > summary + .subh{margin-top:0}
 .slider{margin-top:.9rem}
 .slider input[type=range]{width:100%; accent-color:var(--ink); height:28px; margin:0}
 .sliderlbl{display:flex; justify-content:space-between; font-size:.85rem; font-weight:600; font-variant-numeric:tabular-nums}
@@ -504,7 +504,7 @@ h2 .hq{vertical-align:.25em}
 .settings .panel > h2{margin-bottom:.9rem}
 .settings .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .settings .grid > .f{justify-content:flex-start}
-.settings .grid > .f label{min-height:2.6em; display:flex; align-items:flex-end; flex-wrap:wrap}
+.settings .grid > .f label{min-height:0; display:flex; align-items:flex-end; flex-wrap:wrap}
 .settings .grid{align-items:start}
 .pnote{margin-top:.8rem; font-size:.8rem}
 .adv > summary{list-style:none; cursor:pointer; display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .8rem}
@@ -759,8 +759,8 @@ h2 .hq{vertical-align:.25em}
             <div class="f"><label for="misc">Мийка, штрафи, інше<button type="button" class="hq" data-help="misc" aria-label="Пояснення">?</button></label><div class="field"><input id="misc" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="рік">$/рік</span></div></div>
           </div>
         </div>
-        <div class="panel">
-          <h2>Ціни на пальне та електрику</h2>
+        <details class="panel adv" id="pricePanel">
+          <summary><h2>Ціни на пальне та електрику</h2><span class="saved" id="priceSum">Ціни в Україні на грудень 2026. Змініть, якщо платите інакше.</span></summary>
           <h3 class="subh">Пальне</h3>
           <div class="grid">
             <div class="f"><label for="fuelPrice">Бензин</label><div class="field"><input id="fuelPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="л">$/л</span></div></div>
@@ -774,7 +774,7 @@ h2 .hq{vertical-align:.25em}
           </div>
           <p class="saved pnote" id="pricesNote"></p>
           <p class="saved pnote" id="rateNote"></p>
-        </div>
+        </details>
         <details class="how panel adv" id="how">
           <summary><h2>Як ми рахуємо</h2><span class="saved">Що входить у вартість і звідки цифри.</span></summary>
           <div class="howsum" id="how-what"><strong>Що це за число?</strong> Скільки грошей авто реально забирає у вас щороку, а не лише ціна в оголошенні.
@@ -2063,6 +2063,8 @@ h2 .hq{vertical-align:.25em}
       b.textContent = "↺ Стандарт: " + defShown(k);
     });
     $("reset").classList.toggle("hasch", nCh > 0);
+    var pch = ["fuelPrice","dieselPrice","lpgPrice","elecPrice","pubPrice"].filter(function(k){ return !sameNum(sh[k], DEFAULTS.shared[k]); }).length;
+    $("priceSum").textContent = pch ? "Змінено цін: " + pch + "." : "Ціни в Україні на грудень 2026. Змініть, якщо платите інакше.";
   }
   document.addEventListener("click", function(e){
     var t = e.target.closest && e.target.closest("[data-years],[data-km],[data-def]"); if (!t) return;
