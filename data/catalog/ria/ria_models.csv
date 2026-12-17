@@ -2636,6 +2636,27 @@ ria_model_id,ria_brand_id,brand,model
 67955,85,Volvo,XC70 Cross Country
 824,85,Volvo,XC90
 68039,85,Volvo,XC90 Recharge
+35257,89,ЗАЗ,1102 Таврія
+873,89,ЗАЗ,1102 Таврія-Нова
+872,89,ЗАЗ,1103 Славута
+33552,89,ЗАЗ,1105 Дана
+2706,89,ЗАЗ,11055
+30775,89,ЗАЗ,1140
+36644,89,ЗАЗ,1306
+1775,89,ЗАЗ,965
+28871,89,ЗАЗ,966
+1734,89,ЗАЗ,968
+37199,89,ЗАЗ,968А
+54427,89,ЗАЗ,968М
+68118,89,ЗАЗ,968МГ
+41159,89,ЗАЗ,968МП
+40044,89,ЗАЗ,Chance
+33840,89,ЗАЗ,Forza
+3569,89,ЗАЗ,Lanos
+53990,89,ЗАЗ,Lanos Cargo
+3570,89,ЗАЗ,Sens
+37667,89,ЗАЗ,Vida
+53991,89,ЗАЗ,Vida Cargo
 70553,98,Acura,ADX
 65976,98,Acura,CDX
 953,98,Acura,CL
@@ -2656,6 +2677,14 @@ ria_model_id,ria_brand_id,brand,model
 39034,98,Acura,TSX
 1941,98,Acura,Vigor
 3552,98,Acura,ZDX
+61981,107,Xpeng,G3
+64215,107,Xpeng,G3i
+68045,107,Xpeng,G6
+70370,107,Xpeng,G7
+64218,107,Xpeng,G9
+71591,107,Xpeng,GX
+64217,107,Xpeng,P5
+64216,107,Xpeng,P7
 62953,110,Buick, Velite 6
 47714,110,Buick,Cascada
 1010,110,Buick,Century
@@ -2795,6 +2824,33 @@ ria_model_id,ria_brand_id,brand,model
 2880,123,GMC,T6500
 35077,123,GMC,Terrain
 1205,123,GMC,Yukon
+30549,124,Great Wall,Cowry
+1206,124,Great Wall,Deer
+32725,124,Great Wall,Florid
+66689,124,Great Wall,Florid Cross
+53538,124,Great Wall,Haval H2
+45003,124,Great Wall,Haval H3
+45004,124,Great Wall,Haval H5
+45005,124,Great Wall,Haval H6
+53537,124,Great Wall,Haval H9
+45006,124,Great Wall,Haval M2
+45007,124,Great Wall,Haval M4
+1869,124,Great Wall,Hover
+62494,124,Great Wall,Ora IQ
+55025,124,Great Wall,Ora R1
+1917,124,Great Wall,Pegasus
+63159,124,Great Wall,Poer
+1207,124,Great Wall,Safe
+38373,124,Great Wall,Sing
+1918,124,Great Wall,SoCool
+64031,124,Great Wall,Steed
+49509,124,Great Wall,Voleex C10
+66691,124,Great Wall,Voleex C20
+61250,124,Great Wall,Voleex C30
+62448,124,Great Wall,Voleex C50
+66690,124,Great Wall,Voleex V80
+2007,124,Great Wall,Wingle
+46489,124,Great Wall,М4
 65545,128,Infiniti,ESQ
 46862,128,Infiniti,EX 25
 46762,128,Infiniti,EX 30
@@ -3121,6 +3177,10 @@ ria_model_id,ria_brand_id,brand,model
 64235,2604,Genesis,GV70 EV
 61837,2604,Genesis,GV80
 65538,2604,Genesis,GV80 Coupe
+44584,2653,Wuling,LZW
+70871,2653,Wuling,Rongguang
+33952,2653,Wuling,Sunshine
+34005,2653,Wuling,Xingwang
 63436,2974,ORA,Good Cat
 35862,2974,ORA,IQ
 68456,2974,ORA,R1
@@ -3202,6 +3262,18 @@ ria_model_id,ria_brand_id,brand,model
 62969,55080,NIO,ES8
 64818,55080,NIO,ET5
 70701,55080,NIO,Firefly
+65940,55205,Hongqi,E-HS3
+72283,55205,Hongqi,E-HS7
+63229,55205,Hongqi,E-HS9
+65941,55205,Hongqi,E-QM5
+72282,55205,Hongqi,EH7
+65942,55205,Hongqi,H5
+65943,55205,Hongqi,H7
+63251,55205,Hongqi,H9
+65944,55205,Hongqi,HQ9
+65945,55205,Hongqi,HS5
+65946,55205,Hongqi,HS7
+65947,55205,Hongqi,LS7
 67740,55216,Denza,D9
 67949,55216,Denza,N7
 70188,55216,Denza,N8L
@@ -3209,6 +3281,10 @@ ria_model_id,ria_brand_id,brand,model
 63290,55216,Denza,X
 68883,55216,Denza,Z9
 68961,55216,Denza,Z9 GT
+71576,55279,Voyah,Courage
+65526,55279,Voyah,Dreamer
+64236,55279,Voyah,Free
+65525,55279,Voyah,Passion
 64237,55280,Zeekr,001
 70063,55280,Zeekr,001 FR
 67814,55280,Zeekr,007
@@ -3232,6 +3308,14 @@ ria_model_id,ria_brand_id,brand,model
 72215,55409,Leapmotor,Lafa 5
 65842,55409,Leapmotor,С11
 67802,55409,Leapmotor,ТО3
+71175,55440,Li Auto,i6
+70281,55440,Li Auto,i8
+68685,55440,Li Auto,L6
+66033,55440,Li Auto,L7
+66034,55440,Li Auto,L8
+66035,55440,Li Auto,L9
+70303,55440,Li Auto,MEGA
+70557,55440,Li Auto,One
 68347,55594,Lynk&Co,01
 70119,55594,Lynk&Co,06 EM-P
 70120,55594,Lynk&Co,07
@@ -3242,6 +3326,7 @@ ria_model_id,ria_brand_id,brand,model
 69464,55594,Lynk&Co,900
 69307,55594,Lynk&Co,Z10
 69300,55594,Lynk&Co,Z20
+69143,55656,Aito,M9
 71079,55740,Deepal,G318
 70487,55740,Deepal,S05
 69983,55740,Deepal,S07
