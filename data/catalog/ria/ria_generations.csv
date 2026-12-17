@@ -3988,6 +3988,12 @@ ria_generation_id,ria_model_id,name,slug,year_from,year_to
 9724,63473,X213 (FL),x213-fl,2021,0
 20282,63473,S214,s214,2024,0
 21901,70534,W420,w420,2021,0
+8259,61332,H243,h243,2020,0
+19563,61332,H243 (FL),h243-fl,2024,0
+9247,63150,X243,x243,2021,0
+19564,63150,X243 (FL),x243-fl,2024,0
+6149,56268,N293,n293,2019,0
+9248,63151,V295,v295,2021,0
 14022,35961,I покоління,1-pokolenie,1992,1997
 13960,474,I покоління,1-pokolenie,1991,1996
 12056,480,I покоління,i-pokolenie,1989,1991
@@ -4563,6 +4569,16 @@ ria_generation_id,ria_model_id,name,slug,year_from,year_to
 12625,505,II покоління (FL),2-pokolenie-fl,1999,2003
 12642,505,III покоління,3-pokolenie,2013,2016
 12647,505,III покоління (FL),3-pokolenie-fl,2016,2022
+12653,506,I покоління,1-pokolenie,1993,1996
+12655,506,I покоління (FL),1-pokolenie-fl,1996,1999
+12659,506,I покоління (2nd FL),1-pokolenie-2-nd-fl,1999,2002
+12666,506,I покоління (3rd FL),1-pokolenie-3-rd-fl,2002,2006
+3104,2775,I покоління (FL),c11,2008,2012
+3555,2775,II покоління,c12,2011,2016
+12670,2775,I покоління,1-pokolenie,2004,2008
+12684,2775,II покоління (FL),2-pokolenie-fl,2016,0
+17781,65711,I покоління,i-pokolenie,2004,2008
+17782,65711,I покоління (FL),i-pokolenie-fl,2008,2012
 12842,37443,I покоління,1-pokolenie,2005,2009
 12923,517,I покоління,1-pokolenie,1972,1976
 12925,517,I покоління (FL),1-pokolenie-fl,1976,1988
@@ -4976,6 +4992,12 @@ ria_generation_id,ria_model_id,name,slug,year_from,year_to
 1141,38347,I покоління,1-pokolenie,2012,2016
 16719,38347,I покоління (FL),i-pokolenie-fl,2016,2020
 16720,38347,II покоління,ii-pokolenie,2021,0
+16742,65104,I покоління,i-pokolenie,2016,2019
+16721,49487,I покоління,i-pokolenie,2012,2015
+16722,49487,I покоління (FL),i-pokolenie-fl,2016,2017
+16723,49487,II покоління,ii-pokolenie,2017,2020
+16724,49487,II покоління (FL),ii-pokolenie-fl,2020,2023
+16725,49487,III покоління,iii-pokolenie,2023,0
 13698,63984,I покоління,1-pokolenie,1961,1965
 13700,63985,I покоління,1-pokolenie,1964,1969
 13706,63985,I покоління (FL),1-pokolenie-fl,1969,1975
@@ -5241,3 +5263,21 @@ ria_generation_id,ria_model_id,name,slug,year_from,year_to
 14218,2805,VII покоління/B7,vii-pokolenie-b7,2012,2014
 14222,2805,VIII покоління/B8,viii-pokolenie-b8,2015,2019
 14223,2805,VIII покоління/B8 (FL),viii-pokolenie-b8-fl,2019,0
+7,788,I покоління (2nd FL),i-pokolinnya-2-restajling,2010,2015
+3660,788,I покоління (FL),i-pokolenie-restajling,2007,2010
+14260,788,I покоління,i-pokolenie,2001,2007
+13941,64034,I покоління,1-pokolenie,2016,2020
+13943,1896,I покоління,1-pokolenie,2004,2006
+44,789,V покоління,v-pokolinnya,2009,2014
+45,789,V покоління (FL),v-pokolinnya-1-restajling,2014,2017
+46,789,V покоління (2nd FL),v-pokolinnya-2-restajling,2015,2021
+3634,789,VI покоління,vi-pokolenie,2017,2021
+9179,789,VI покоління (FL),vi-pokolenie-fl,2021,0
+13944,789,I покоління,1-pokolenie,1975,1979
+13945,789,I покоління (FL),1-pokolenie-fl,1979,1981
+13946,789,II покоління,2-pokolenie,1981,1990
+13947,789,II покоління (FL),2-pokolenie-fl,1990,1994
+13948,789,III покоління,3-pokolenie,1994,1999
+13949,789,III покоління (FL),3-pokolenie-fl,1999,2001
+13955,789,IV покоління,4-pokolenie,2001,2005
+13956,789,IV покоління (FL),4-pokolenie-fl,2005,2009
