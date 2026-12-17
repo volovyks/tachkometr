@@ -679,8 +679,8 @@ h2 .hq{vertical-align:.25em}
       <div class="panel" id="cumPanel">
         <h2>Коли дорожче авто окупається<button type="button" class="hq" data-help="payback" aria-label="Пояснення">?</button></h2>
         <ul class="payback" id="payback"></ul>
-        <p class="sub">Окупність рахуємо від ціни покупки й щорічних витрат на пальне, страховку та обслуговування, без втрати вартості.</p>
-        <details class="cumd"><summary>Графік накопичених витрат за 10 років</summary>
+        <p class="sub">Окупність рахуємо від ціни покупки й щорічних витрат на пальне, страховку та обслуговування, без втрати вартості, і лише в межах строку, який ви плануєте володіти авто (змінюється в Налаштуваннях).</p>
+        <details class="cumd"><summary>Графік накопичених витрат за <span id="cumYrs">10 років</span></summary>
         <p class="sub">Скільки загалом коштуватиме кожне авто з роками, разом зі втратою вартості й недоотриманим доходом. Пунктир — коли ви плануєте продати.</p>
         <svg class="chart" id="cumChart" role="img" aria-label="Накопичені витрати по роках"></svg>
         <ul class="legend" id="cumLegend"></ul></details>
@@ -1751,6 +1751,9 @@ h2 .hq{vertical-align:.25em}
 
   function renderCumulative(results){
     var svg = $("cumChart"), sel = selectedCars();
+    // the chart and the payback cover the years you plan to own the car, not a fixed ten
+    var HZ = Math.max(1, Math.min(HORIZON, Math.ceil(state.shared.years) || HORIZON));
+    $("cumYrs").textContent = yearsUa(HZ);
     var W = chartWidth(svg), wide = W >= 600, H = wide ? 360 : 320;
     var m = {l:66, r: wide ? 150 : 16, t:16, b:36};
     var iw = W - m.l - m.r, ih = H - m.t - m.b;
@@ -1762,7 +1765,7 @@ h2 .hq{vertical-align:.25em}
     sel.forEach(function(a){ sel.forEach(function(b){
       var dp = a.value - b.value, dr = runOf(b) - runOf(a);
       if (a === b || !(dp > 0) || !(dr > 0)) return;
-      var yrs = dp/dr; if (yrs <= HORIZON) pays.push({a:a, b:b, dp:dp, dr:dr, yrs:yrs});
+      var yrs = dp/dr; if (yrs <= HZ) pays.push({a:a, b:b, dp:dp, dr:dr, yrs:yrs});
     }); });
     pays.sort(function(x, y){ return x.yrs - y.yrs; });
     var nm = function(c){ return '<b>' + esc(c.name) + ' ' + esc(String(c.year || "")) + '</b>'; };
@@ -1770,31 +1773,31 @@ h2 .hq{vertical-align:.25em}
     $("payback").innerHTML = sel.length < 2 ? '<li>Позначте щонайменше два авто, щоб побачити, чи окупається дорожче.</li>' : pays.length ? pays.slice(0, 5).map(function(p){
       return '<li>' + nm(p.a) + ' дорожче за ' + nm(p.b) + ' на ' + esc(money(p.dp)) + ', але щороку економить ' + esc(money(p.dr)) + ' на пальному й утриманні. Різниця окупиться <b>' + yrsTxt(p.yrs) + '</b>.</li>';
     }).join("") + (pays.length > 5 ? '<li class="more">І ще ' + (pays.length - 5) + ' ' + plural(pays.length - 5, "пара", "пари", "пар") + '.</li>' : '') :
-      '<li>Серед позначених авто жодне дорожче не окупається за 10 років: дешевші в покупці ще й дешевші або не набагато дорожчі в утриманні.</li>';
-    var maxY = niceMax(rate()*Math.max.apply(null, sel.map(function(c){ return results[c.id].cum[HORIZON]; })))/rate();
-    var X = function(t){ return m.l + t/HORIZON*iw; }, Y = function(v){ return m.t + ih - v/maxY*ih; };
+      '<li>Серед позначених авто жодне дорожче не окупається за ' + esc(yearsUa(HZ)) + ', поки ви ним володієте: дешевші в покупці ще й дешевші або не набагато дорожчі в утриманні.</li>';
+    var maxY = niceMax(rate()*Math.max.apply(null, sel.map(function(c){ return results[c.id].cum[HZ]; })))/rate();
+    var X = function(t){ return m.l + t/HZ*iw; }, Y = function(v){ return m.t + ih - v/maxY*ih; };
     var out = ['<g class="grid">'];
     for (var i = 0; i <= 5; i++){ var v = maxY*i/5, y = Y(v); out.push('<line x1="' + m.l + '" x2="' + (m.l+iw) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (m.l-8) + '" y="' + (y+4) + '" text-anchor="end">' + esc(shortMoney(v)) + '</text>'); }
     out.push('</g><g class="axis"><path d="M' + m.l + ' ' + (m.t+ih) + 'H' + (m.l+iw) + '"/>');
-    for (var t = 0; t <= HORIZON; t++){ out.push('<text x="' + X(t) + '" y="' + (m.t+ih+18) + '" text-anchor="middle">' + (t === 0 ? "зараз" : t) + '</text>'); }
+    for (var t = 0; t <= HZ; t++){ out.push('<text x="' + X(t) + '" y="' + (m.t+ih+18) + '" text-anchor="middle">' + (t === 0 ? "зараз" : t) + '</text>'); }
     out.push('<text x="' + (m.l+iw/2) + '" y="' + (H-4) + '" text-anchor="middle">років від сьогодні</text></g>');
     var N = state.shared.years;
-    if (N > 0 && N <= HORIZON){ out.push('<line class="sell" x1="' + X(N) + '" x2="' + X(N) + '" y1="' + m.t + '" y2="' + (m.t+ih) + '"/><text x="' + (X(N)+4) + '" y="' + (m.t+10) + '">продаж</text>'); }
-    var ends = sel.map(function(c, i){ return {c:c, i:i, y:Y(results[c.id].cum[HORIZON])}; }).sort(function(a,b){ return a.y - b.y; });
+    if (N > 0 && N < HZ){ out.push('<line class="sell" x1="' + X(N) + '" x2="' + X(N) + '" y1="' + m.t + '" y2="' + (m.t+ih) + '"/><text x="' + (X(N)+4) + '" y="' + (m.t+10) + '">продаж</text>'); }
+    var ends = sel.map(function(c, i){ return {c:c, i:i, y:Y(results[c.id].cum[HZ])}; }).sort(function(a,b){ return a.y - b.y; });
     for (var k = 1; k < ends.length; k++){ if (ends[k].y - ends[k-1].y < 13) ends[k].y = ends[k-1].y + 13; }
     var endY = {}; ends.forEach(function(e){ endY[e.c.id] = e.y; });
     sel.forEach(function(c, i){
       var cum = results[c.id].cum, col = colorFor(i);
-      var d = cum.map(function(v, t){ return (t ? "L" : "M") + X(t).toFixed(1) + " " + Y(v).toFixed(1); }).join("");
+      var d = cum.slice(0, HZ + 1).map(function(v, t){ return (t ? "L" : "M") + X(t).toFixed(1) + " " + Y(v).toFixed(1); }).join("");
       out.push('<path class="ln" d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round"/>');
-      if (wide && sel.length <= 14) out.push('<text class="lbl" x="' + (X(HORIZON)+6) + '" y="' + (endY[c.id]+4) + '" style="fill:' + col + '">' + esc(truncate(c.name, 20)) + '</text>');
+      if (wide && sel.length <= 14) out.push('<text class="lbl" x="' + (X(HZ)+6) + '" y="' + (endY[c.id]+4) + '" style="fill:' + col + '">' + esc(truncate(c.name, 20)) + '</text>');
     });
     out.push('<g class="hov"></g>');
     svg.innerHTML = out.join("");
-    var xsC = []; for (var t2 = 0; t2 <= HORIZON; t2++) xsC.push(X(t2));
+    var xsC = []; for (var t2 = 0; t2 <= HZ; t2++) xsC.push(X(t2));
     svg._hover = {type:"lines", top:m.t, bottom:m.t+ih, xs:xsC, xlabel:function(j){ return j === 0 ? "Зараз (разові витрати на купівлю)" : "Через " + yearsUa(j); },
-      series:sel.map(function(c, i){ return {c:c, col:colorFor(i), vals:results[c.id].cum, ys:results[c.id].cum.map(Y)}; }), fmt:function(v){ return money(v); }};
-    $("cumLegend").innerHTML = sel.map(function(c, i){ return '<li><span class="chip round" style="background:' + colorFor(i) + '"></span>' + esc(label(c)) + ' <span style="font-variant-numeric:tabular-nums">' + esc(shortMoney(results[c.id].cum[HORIZON])) + '</span>' + '</li>'; }).join("");
+      series:sel.map(function(c, i){ return {c:c, col:colorFor(i), vals:results[c.id].cum.slice(0, HZ + 1), ys:results[c.id].cum.slice(0, HZ + 1).map(Y)}; }), fmt:function(v){ return money(v); }};
+    $("cumLegend").innerHTML = sel.map(function(c, i){ return '<li><span class="chip round" style="background:' + colorFor(i) + '"></span>' + esc(label(c)) + ' <span style="font-variant-numeric:tabular-nums">' + esc(shortMoney(results[c.id].cum[HZ])) + '</span>' + '</li>'; }).join("");
   }
 
 
