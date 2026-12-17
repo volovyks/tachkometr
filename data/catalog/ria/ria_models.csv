@@ -1022,6 +1022,27 @@ ria_model_id,ria_brand_id,brand,model
 1301,30,Isuzu,VehiCross
 67762,30,Isuzu,WFR
 67797,30,Isuzu,Wizard
+65087,32,Jeep,Avenger
+314,32,Jeep,Cherokee
+1304,32,Jeep,CJ
+47753,32,Jeep,Comanche
+2983,32,Jeep,Commander
+65088,32,Jeep,Commando
+2842,32,Jeep,Compass
+58683,32,Jeep,Gladiator
+315,32,Jeep,Grand Cherokee
+65089,32,Jeep,Grand Commander
+64473,32,Jeep,Grand Wagoneer
+65090,32,Jeep,Jeepster
+2126,32,Jeep,Liberty
+65091,32,Jeep,Meridian
+2630,32,Jeep,Patriot
+65092,32,Jeep,Pickup Truck
+45321,32,Jeep,Renegade
+65093,32,Jeep,Scrambler
+34686,32,Jeep,Wagoneer
+69706,32,Jeep,Wagoneer S
+316,32,Jeep,Wrangler
 67638,36,Lancia,2000
 1330,36,Lancia,A 112
 337,36,Lancia,Beta
@@ -1149,6 +1170,34 @@ ria_model_id,ria_brand_id,brand,model
 53749,58,Peugeot,Rifter
 63846,58,Peugeot,Roa
 50335,58,Peugeot,Traveller
+18498,59,Porsche,356
+38129,59,Porsche,550
+65493,59,Porsche,718 Boxster
+65495,59,Porsche,718 Cayman
+65496,59,Porsche,718 Spyder
+539,59,Porsche,911
+65492,59,Porsche,912
+65494,59,Porsche,914
+45996,59,Porsche,918 Spyder
+540,59,Porsche,924
+541,59,Porsche,928
+542,59,Porsche,944
+1541,59,Porsche,959
+543,59,Porsche,968
+544,59,Porsche,Boxster
+1542,59,Porsche,Carrera GT
+546,59,Porsche,Cayenne
+60099,59,Porsche,Cayenne Coupe
+71439,59,Porsche,Cayenne Coupe Electric
+70316,59,Porsche,Cayenne Electric
+1543,59,Porsche,Cayman
+43158,59,Porsche,Macan
+70363,59,Porsche,Macan Electric
+2968,59,Porsche,Panamera
+60566,59,Porsche,Panamera Sport Turismo
+58244,59,Porsche,Taycan
+63102,59,Porsche,Taycan Cross Turismo
+63234,59,Porsche,Taycan Sport Turismo
 1573,70,Skoda,100
 49044,70,Skoda,1000
 645,70,Skoda,105
