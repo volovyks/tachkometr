@@ -40,7 +40,7 @@ corolla,,,Toyota Corolla 1.6 (E210),2019,petrol,sedan,compact,16550,2026-12-16,5
 tucson,,,"Hyundai Tucson 2.0 (TL), рестайлінг",2019,petrol,suv,compact,18000,2026-12-16,6.7,,9,,,120,300,500,220,161,9.5,AWD,"2.0 бензин, 6-ст. автомат",,,175,5,4.48,,31800,2000,,Hyundai,Tucson,3-го покоління (TL),2.0 рестайлінг,auto
 octavia,,,Skoda Octavia 1.6 MPI,2018,petrol,liftback,compact,12000,2026-12-17,7.7,,7,,,110,300,650,170,110,10.6,FWD,"1.6 бензин, 6-ст. автомат",,,140,5,4.67,1.6 MPI з механікою або автоматом Aisin — бронебійна комбінація; з 1.4 TSI і DSG будьте обережні.,26800,1600,,Skoda,Octavia,3-го покоління (A7),1.6 MPI,auto
 chr,,,Toyota C-HR Hybrid (1-го покоління),2019,hybrid,suv,small,25800,2026-12-17,7.7,,5,,,110,300,350,180,122,11,FWD,,,,150,5,4.36,,32400,1800,,Toyota,C-HR,1-го покоління,Hybrid,cvt
-vitara,,,Suzuki Vitara 1.6,2018,petrol,suv,small,13500,,7.6,,6.5,,,110,280,550,170,117,11.5,FWD,,,,185,5,4.18,,27600,1600,,Suzuki,Vitara,,1.6,manual
+vitara,,,Suzuki Vitara 1.6,2018,petrol,suv,small,15100,2026-12-17,7.6,,6.5,,,110,280,550,170,117,11.5,FWD,,,,185,5,4.18,,27600,1600,,Suzuki,Vitara,,1.6,manual
 cx5,,,Mazda CX-5 2.5 (2-го покоління),2019,petrol,suv,compact,19900,2026-12-16,7.2,,8,,,120,350,500,220,187,8.2,AWD,"2.5 бензин, 6-ст. автомат",,,195,5,4.55,Найкраще кероване масове кросоверне авто свого покоління; атмосферний 2.5 і класичний автомат дуже надійні. Шукайте повний привід: багато авто зі США передньопривідні.,36500,2500,,Mazda,CX-5,2-го покоління,2.5,auto
 rav4,,,Toyota RAV4 Hybrid (XA50),2020,hybrid,suv,compact,32000,2026-12-16,6.4,,5.5,,,130,350,300,240,219,8.1,AWD,"2.5 бензин гібрид, e-CVT, електрична задня вісь",,,195,5,4.6,,38900,2500,,Toyota,RAV4,5-го покоління (XA50),Hybrid,cvt
 hrv,,,Honda HR-V 1.8,2018,petrol,suv,small,14100,2026-12-17,7.6,,7.5,,,110,250,300,180,141,9.5,FWD,,,,170,5,4.29,,29700,1800,,Honda,HR-V,2-го покоління,1.8,cvt
@@ -57,7 +57,7 @@ civic-si,,,Honda Civic Si (10-го покоління),2018,petrol,coupe,compact
 mini-se,,,Mini Cooper SE,2020,ev,hatch,small,15100,2026-12-17,11.1,,15,,,100,200,400,260,184,7.3,FWD,"Електро, один мотор",32.6,180,140,4,3.85,,34600,,,Mini,Cooper,F56,SE,none
 jimny,,,Suzuki Jimny,2019,petrol,suv,offroad,20700,2026-12-17,4.3,,7.5,,,110,300,300,180,102,12.5,AWD,"1.5 бензин, 4-ст. автомат, знижена передача",,,210,4,3.65,"Рама, знижена передача, 210 мм, культова модель, яка тримає ціну як Toyota. 100 к.с. і нервово поводиться на 110 км/год.",28100,1500,,Suzuki,Jimny,,1.5 бензин,auto
 model3p,,,Tesla Model 3 Performance,2019,ev,sedan,mid,24700,2026-12-17,11.1,,17,,,120,150,500,400,450,3.4,AWD,"Електро, два мотори",75,420,140,5,4.69,,53700,,,Tesla,Model 3,,Performance,none
-giulia,,,Alfa Romeo Giulia 2.0,2018,petrol,sedan,mid,19000,,9.3,,8.5,,,130,450,700,260,280,5.7,RWD,"2.0 турбо бензин, 8-ст. автомат",,,120,5,4.64,,42200,2000,,Alfa Romeo,Giulia,,2.0,auto
+giulia,,,Alfa Romeo Giulia 2.0,2018,petrol,sedan,mid,18000,2026-12-17,9.3,,8.5,,,130,450,700,260,280,5.7,RWD,"2.0 турбо бензин, 8-ст. автомат",,,120,5,4.64,,42200,2000,,Alfa Romeo,Giulia,,2.0,auto
 fusion-h,,,Ford Fusion Hybrid,2018,hybrid,sedan,mid,14400,2026-12-17,9,,5.5,,,110,280,350,180,188,8.8,FWD,"2.0 бензин гібрид, e-CVT",,,145,5,4.87,,28900,2000,,Ford,Fusion,2-го покоління,Hybrid,cvt
 bolt-euv,,,Chevrolet Bolt EUV,2022,ev,suv,small,18500,2026-12-16,10.2,,17,,,90,150,350,260,200,7,FWD,"Електро, один мотор",65,380,175,5,4.31,,29800,,,Chevrolet,Bolt EUV,,Електро,none
 mach-e,,,Ford Mustang Mach-E,2021,ev,suv,mid,25000,2026-12-16,9.7,,19,,,110,150,450,300,266,6.1,AWD,"Електро, два мотори",88,420,150,5,4.71,,44600,,,Ford,Mustang Mach-E,,Електро,none
@@ -916,7 +916,7 @@ pajero4-18,,,Mitsubishi Pajero Wagon 3.2 DI-D,2018,diesel,suv,offroad,28200,,6,,
 sonata-lf-18,,,Hyundai Sonata 2.4 (LF),2018,petrol,sedan,mid,12600,2026-12-17,7,,8.5,,,,,610,,185,9.5,FWD,"2.4 бензин, 6-ст. автомат",,,145,5,4.86,"Дуже поширений автомобіль зі США, також переобладнують на газ для таксі.",24100,2400,,Hyundai,Sonata,LF,2.4,auto
 sonata-lf-19,,,Hyundai Sonata 2.4 (LF),2019,petrol,sedan,mid,14400,2026-12-17,7,,8.5,,,,,565,,185,9.5,FWD,"2.4 бензин, 6-ст. автомат",,,145,5,4.86,,24000,2400,,Hyundai,Sonata,LF,2.4,auto
 santafe3-18,,,Hyundai Santa Fe 2.4 (3-го покоління),2018,petrol,suv,mid,19000,2026-12-17,7.9,,10,,,,,610,,185,10.0,AWD,"2.4 бензин, 6-ст. автомат",,,185,5,4.69,,38800,2400,,Hyundai,Santa Fe,3-го покоління,2.4,auto
-ioniq-ev28-18,,,Hyundai Ioniq Electric 28 kWh,2018,ev,liftback,compact,13000,,8,,12,,,,,530,,120,9.9,FWD,"Електро, один мотор",28,200,140,5,4.47,"Найефективніший електромобіль з усіх (~12 кВт·год/100 км). Мала батарея, повільна зарядка в далеких поїздках.",27500,,,Hyundai,Ioniq,,Electric 28 kWh,none
+ioniq-ev28-18,,,Hyundai Ioniq Electric 28 kWh,2018,ev,liftback,compact,13800,2026-12-17,8,,12,,,,,530,,120,9.9,FWD,"Електро, один мотор",28,200,140,5,4.47,"Найефективніший електромобіль з усіх (~12 кВт·год/100 км). Мала батарея, повільна зарядка в далеких поїздках.",27500,,,Hyundai,Ioniq,,Electric 28 kWh,none
 ioniq-ev28-19,,,Hyundai Ioniq Electric 28 kWh,2019,ev,liftback,compact,15000,2026-12-17,8,,12,,,,,490,,120,9.9,FWD,"Електро, один мотор",28,200,140,5,4.47,,27300,,,Hyundai,Ioniq,,Electric 28 kWh,none
 optima4-18,,,Kia Optima 2.4 (JF),2018,petrol,sedan,mid,12300,2026-12-17,7,,8.5,,,,,610,,185,9.2,FWD,"2.4 бензин, 6-ст. автомат",,,145,5,4.86,,23300,2400,,Kia,Optima,JF,2.4,auto
 optima4-20,,,Kia Optima 2.4 (JF),2020,petrol,sedan,mid,14100,,7,,8.5,,,,,520,,185,9.2,FWD,"2.4 бензин, 6-ст. автомат",,,145,5,4.86,,23700,2400,,Kia,Optima,JF,2.4,auto
@@ -973,7 +973,7 @@ merc-vito-w447-20,,,Mercedes Vito Tourer 116 CDI (W447),2020,diesel,mpv,large,29
 merc-sprinter-906-18,,,Mercedes Sprinter 313 CDI (W906),2018,diesel,mpv,large,27000,2026-12-17,6,,10,,,,,610,,130,16.0,RWD,"2.1 дизель, 6-ст. механіка",,,180,3,5.93,,40500,2100,,Mercedes,Sprinter,W906,313 CDI,manual
 merc-s-w222-18,,,Mercedes S 350 d (W222),2018,diesel,sedan,large,47500,2026-12-17,11,,7,,,,,975,,258,6.8,RWD,"3.0 V6 дизель, 7-ст. автомат",,,140,5,5.25,,111000,3000,,Mercedes,S-Class,W222,350 d,auto
 merc-s-w222-20,,,Mercedes S 350 d (W222),2020,diesel,sedan,large,61000,2026-12-17,11,,7,,,,,835,,258,6.8,RWD,"3.0 V6 дизель, 7-ст. автомат",,,140,5,5.25,,119000,3000,,Mercedes,S-Class,W222,350 d,auto
-audi-a3-8v-18,,,Audi A3 1.8 TFSI (8V),2018,petrol,sedan,compact,16500,,8.6,,7,,,,,975,,170,7.3,FWD,"1.8 турбо бензин, 6-ст. робот S tronic",,,140,5,4.46,,36600,1800,,Audi,A3,8V,1.8 TFSI,robot
+audi-a3-8v-18,,,Audi A3 1.8 TFSI (8V),2018,petrol,sedan,compact,17000,2026-12-17,8.6,,7,,,,,975,,170,7.3,FWD,"1.8 турбо бензин, 6-ст. робот S tronic",,,140,5,4.46,,36600,1800,,Audi,A3,8V,1.8 TFSI,robot
 audi-a3-8v-19,,,Audi A3 1.8 TFSI (8V),2019,petrol,sedan,compact,17000,2026-12-17,8.6,,7,,,,,900,,170,7.3,FWD,"1.8 турбо бензин, 6-ст. робот S tronic",,,140,5,4.46,,36700,1800,,Audi,A3,8V,1.8 TFSI,robot
 audi-a4-b9-18,,,Audi A4 2.0 TFSI (B9),2018,petrol,sedan,mid,18400,2026-12-17,9,,7,,,,,975,,190,7.3,FWD,"2.0 турбо бензин, 7-ст. робот S tronic",,,140,5,4.73,,41700,2000,,Audi,A4,B9,2.0 TFSI,robot
 audi-a6-c7-18,,,Audi A6 2.0 TDI (C7),2018,diesel,sedan,mid,24800,2026-12-17,8.7,,5.5,,,,,975,,190,7.9,FWD,"2.0 дизель, 7-ст. робот S tronic",,,140,5,4.93,,49300,2000,,Audi,A6,C7,2.0 TDI,robot
@@ -1028,7 +1028,7 @@ acura-rdx2-15,,,Acura RDX 3.5 (2-го покоління),2015,petrol,suv,mid,16
 acura-rdx2-16,,,Acura RDX 3.5 (2-го покоління),2016,petrol,suv,mid,17000,,6,,11,,,,,1120,,273,6.6,AWD,"3.5 V6 бензин, 6-ст. автомат",,,180,5,4.66,,34300,3500,,Acura,RDX,2-го покоління,3.5,auto
 acura-rdx2-17,,,Acura RDX 3.5 (2-го покоління),2017,petrol,suv,mid,18100,,6,,11,,,,,1050,,273,6.6,AWD,"3.5 V6 бензин, 6-ст. автомат",,,180,5,4.66,,34300,3500,,Acura,RDX,2-го покоління,3.5,auto
 acura-rdx2-18,,,Acura RDX 3.5 (2-го покоління),2018,petrol,suv,mid,19200,,6,,11,,,,,975,,273,6.6,AWD,"3.5 V6 бензин, 6-ст. автомат",,,180,5,4.66,,34200,3500,,Acura,RDX,2-го покоління,3.5,auto
-giulia-17,,,Alfa Romeo Giulia 2.0,2017,petrol,sedan,mid,17200,,9.3,,8.5,,,130,450,750,260,280,5.7,RWD,"2.0 турбо бензин, 8-ст. автомат",,,120,5,4.64,,41100,2000,,Alfa Romeo,Giulia,,2.0,auto
+giulia-17,,,Alfa Romeo Giulia 2.0,2017,petrol,sedan,mid,17500,2026-12-17,9.3,,8.5,,,130,450,750,260,280,5.7,RWD,"2.0 турбо бензин, 8-ст. автомат",,,120,5,4.64,,41100,2000,,Alfa Romeo,Giulia,,2.0,auto
 giulia-19,,,Alfa Romeo Giulia 2.0,2019,petrol,sedan,mid,17000,2026-12-17,9.3,,8.5,,,130,450,650,260,280,5.7,RWD,"2.0 турбо бензин, 8-ст. автомат",,,120,5,4.64,,43400,2000,,Alfa Romeo,Giulia,,2.0,auto
 giulia-20,,,Alfa Romeo Giulia 2.0,2020,petrol,sedan,mid,14900,2026-12-17,9.3,,8.5,,,130,450,595,260,280,5.7,RWD,"2.0 турбо бензин, 8-ст. автомат",,,120,5,4.64,,44400,2000,,Alfa Romeo,Giulia,,2.0,auto
 giulia-21,,,Alfa Romeo Giulia 2.0,2021,petrol,sedan,mid,23000,2026-12-17,9.3,,8.5,,,130,450,545,260,280,5.7,RWD,"2.0 турбо бензин, 8-ст. автомат",,,120,5,4.64,,45200,2000,,Alfa Romeo,Giulia,,2.0,auto
@@ -1055,11 +1055,11 @@ stelvio-22,,,Alfa Romeo Stelvio,2022,petrol,suv,mid,30500,2026-12-17,10.2,,10,,,
 stelvio-23-2,,,Alfa Romeo Stelvio,2023,petrol,suv,mid,31700,,10.2,,10,,,120,450,505,260,280,5.7,AWD,"2.0 турбо бензин, 8-ст. автомат",,,200,5,4.69,,46600,2000,,Alfa Romeo,Stelvio,,2.0 Q4,auto
 stelvio-24,,,Alfa Romeo Stelvio,2024,petrol,suv,mid,35300,,10.2,,10,,,120,450,445,260,280,5.7,AWD,"2.0 турбо бензин, 8-ст. автомат",,,200,5,4.69,,46400,2000,,Alfa Romeo,Stelvio,,2.0 Q4,auto
 stelvio-25,,,Alfa Romeo Stelvio,2025,petrol,suv,mid,39300,,10.2,,10,,,120,450,385,260,280,5.7,AWD,"2.0 турбо бензин, 8-ст. автомат",,,200,5,4.69,,46200,2000,,Alfa Romeo,Stelvio,,2.0 Q4,auto
-audi-a3-8v-13,,,Audi A3 1.8 TFSI (8V),2013,petrol,sedan,compact,10600,,8.6,,7,,,,,1335,,170,7.3,FWD,"1.8 турбо бензин, 6-ст. робот S tronic",,,140,5,4.46,,33800,1800,,Audi,A3,8V,1.8 TFSI,robot
-audi-a3-8v-14,,,Audi A3 1.8 TFSI (8V),2014,petrol,sedan,compact,11400,,8.6,,7,,,,,1260,,170,7.3,FWD,"1.8 турбо бензин, 6-ст. робот S tronic",,,140,5,4.46,,33800,1800,,Audi,A3,8V,1.8 TFSI,robot
-audi-a3-8v-15,,,Audi A3 1.8 TFSI (8V),2015,petrol,sedan,compact,12200,,8.6,,7,,,,,1190,,170,7.3,FWD,"1.8 турбо бензин, 6-ст. робот S tronic",,,140,5,4.46,,33700,1800,,Audi,A3,8V,1.8 TFSI,robot
-audi-a3-8v-16,,,Audi A3 1.8 TFSI (8V),2016,petrol,sedan,compact,13100,,8.6,,7,,,,,1120,,170,7.3,FWD,"1.8 турбо бензин, 6-ст. робот S tronic",,,140,5,4.46,,33600,1800,,Audi,A3,8V,1.8 TFSI,robot
-audi-a3-8v-17,,,Audi A3 1.8 TFSI (8V),2017,petrol,sedan,compact,15400,,8.6,,7,,,,,1045,,170,7.3,FWD,"1.8 турбо бензин, 6-ст. робот S tronic",,,140,5,4.46,,36800,1800,,Audi,A3,8V,1.8 TFSI,robot
+audi-a3-8v-13,,,Audi A3 1.8 TFSI (8V),2013,petrol,sedan,compact,11800,2026-12-17,8.6,,7,,,,,1335,,170,7.3,FWD,"1.8 турбо бензин, 6-ст. робот S tronic",,,140,5,4.46,,33800,1800,,Audi,A3,8V,1.8 TFSI,robot
+audi-a3-8v-14,,,Audi A3 1.8 TFSI (8V),2014,petrol,sedan,compact,11900,2026-12-17,8.6,,7,,,,,1260,,170,7.3,FWD,"1.8 турбо бензин, 6-ст. робот S tronic",,,140,5,4.46,,33800,1800,,Audi,A3,8V,1.8 TFSI,robot
+audi-a3-8v-15,,,Audi A3 1.8 TFSI (8V),2015,petrol,sedan,compact,12500,2026-12-17,8.6,,7,,,,,1190,,170,7.3,FWD,"1.8 турбо бензин, 6-ст. робот S tronic",,,140,5,4.46,,33700,1800,,Audi,A3,8V,1.8 TFSI,robot
+audi-a3-8v-16,,,Audi A3 1.8 TFSI (8V),2016,petrol,sedan,compact,14000,2026-12-17,8.6,,7,,,,,1120,,170,7.3,FWD,"1.8 турбо бензин, 6-ст. робот S tronic",,,140,5,4.46,,33600,1800,,Audi,A3,8V,1.8 TFSI,robot
+audi-a3-8v-17,,,Audi A3 1.8 TFSI (8V),2017,petrol,sedan,compact,16000,2026-12-17,8.6,,7,,,,,1045,,170,7.3,FWD,"1.8 турбо бензин, 6-ст. робот S tronic",,,140,5,4.46,,36800,1800,,Audi,A3,8V,1.8 TFSI,robot
 audi-a3-8v-20,,,Audi A3 1.8 TFSI (8V),2020,petrol,sedan,compact,17900,2026-12-17,8.6,,7,,,,,830,,170,7.3,FWD,"1.8 турбо бензин, 6-ст. робот S tronic",,,140,5,4.46,,36000,1800,,Audi,A3,8V,1.8 TFSI,robot
 audi-a4-b7-05,,,Audi A4 2.0 TFSI (B7),2005,petrol,sedan,mid,6300,2026-12-17,4.5,,8.5,,,,,1910,,200,7.3,FWD,"2.0 турбо бензин, варіатор",,,140,5,4.59,,16900,2000,,Audi,A4,B7,2.0 TFSI,cvt
 audi-a4-b7-06,,,Audi A4 2.0 TFSI (B7),2006,petrol,sedan,mid,6500,2026-12-17,4.5,,8.5,,,,,1840,,200,7.3,FWD,"2.0 турбо бензин, варіатор",,,140,5,4.59,,16900,2000,,Audi,A4,B7,2.0 TFSI,cvt
@@ -1433,12 +1433,12 @@ cruze-18-12,,,Chevrolet Cruze 1.8,2012,petrol,sedan,compact,6500,2026-12-17,5,,8
 cruze-18-13,,,Chevrolet Cruze 1.8,2013,petrol,sedan,compact,6900,2026-12-17,5,,8,,,,,835,,141,10.5,FWD,"1.8 бензин, 6-ст. автомат",,,155,5,4.60,,14200,1800,,Chevrolet,Cruze,,1.8,auto
 cruze-18-14,,,Chevrolet Cruze 1.8,2014,petrol,sedan,compact,7500,2026-12-17,5,,8,,,,,790,,141,10.5,FWD,"1.8 бензин, 6-ст. автомат",,,155,5,4.60,,14300,1800,,Chevrolet,Cruze,,1.8,auto
 cruze-18-15,,,Chevrolet Cruze 1.8,2015,petrol,sedan,compact,7300,2026-12-17,5,,8,,,,,745,,141,10.5,FWD,"1.8 бензин, 6-ст. автомат",,,155,5,4.60,,14300,1800,,Chevrolet,Cruze,,1.8,auto
-epica-06,,,Chevrolet Epica 2.0,2006,petrol,sedan,mid,4600,,4.1,,10,,,,,1150,,143,11.0,FWD,"2.0 рядний 6-цил. бензин, 5-ст. автомат",,,150,5,4.81,"Рідкісний шестициліндровий седан від Daewoo. Дешевий і комфортний, погано продається.",11600,2000,,Chevrolet,Epica,,2.0,auto
-epica-07,,,Chevrolet Epica 2.0,2007,petrol,sedan,mid,4800,,4.1,,10,,,,,1105,,143,11.0,FWD,"2.0 рядний 6-цил. бензин, 5-ст. автомат",,,150,5,4.81,,11600,2000,,Chevrolet,Epica,,2.0,auto
-epica-08,,,Chevrolet Epica 2.0,2008,petrol,sedan,mid,5000,,4.1,,10,,,,,1060,,143,11.0,FWD,"2.0 рядний 6-цил. бензин, 5-ст. автомат",,,150,5,4.81,,11500,2000,,Chevrolet,Epica,,2.0,auto
-epica-09,,,Chevrolet Epica 2.0,2009,petrol,sedan,mid,5200,,4.1,,10,,,,,1015,,143,11.0,FWD,"2.0 рядний 6-цил. бензин, 5-ст. автомат",,,150,5,4.81,,11500,2000,,Chevrolet,Epica,,2.0,auto
-epica-10,,,Chevrolet Epica 2.0,2010,petrol,sedan,mid,5500,,4.1,,10,,,,,970,,143,11.0,FWD,"2.0 рядний 6-цил. бензин, 5-ст. автомат",,,150,5,4.81,,11700,2000,,Chevrolet,Epica,,2.0,auto
-epica-11,,,Chevrolet Epica 2.0,2011,petrol,sedan,mid,5700,,4.1,,10,,,,,925,,143,11.0,FWD,"2.0 рядний 6-цил. бензин, 5-ст. автомат",,,150,5,4.81,,11600,2000,,Chevrolet,Epica,,2.0,auto
+epica-06,,,Chevrolet Epica 2.0,2006,petrol,sedan,mid,4100,2026-12-17,4.1,,10,,,,,1150,,143,11.0,FWD,"2.0 рядний 6-цил. бензин, 5-ст. автомат",,,150,5,4.81,"Рідкісний шестициліндровий седан від Daewoo. Дешевий і комфортний, погано продається.",11600,2000,,Chevrolet,Epica,,2.0,auto
+epica-07,,,Chevrolet Epica 2.0,2007,petrol,sedan,mid,4300,2026-12-17,4.1,,10,,,,,1105,,143,11.0,FWD,"2.0 рядний 6-цил. бензин, 5-ст. автомат",,,150,5,4.81,,11600,2000,,Chevrolet,Epica,,2.0,auto
+epica-08,,,Chevrolet Epica 2.0,2008,petrol,sedan,mid,4500,2026-12-17,4.1,,10,,,,,1060,,143,11.0,FWD,"2.0 рядний 6-цил. бензин, 5-ст. автомат",,,150,5,4.81,,11500,2000,,Chevrolet,Epica,,2.0,auto
+epica-09,,,Chevrolet Epica 2.0,2009,petrol,sedan,mid,5000,2026-12-17,4.1,,10,,,,,1015,,143,11.0,FWD,"2.0 рядний 6-цил. бензин, 5-ст. автомат",,,150,5,4.81,,11500,2000,,Chevrolet,Epica,,2.0,auto
+epica-10,,,Chevrolet Epica 2.0,2010,petrol,sedan,mid,5800,2026-12-17,4.1,,10,,,,,970,,143,11.0,FWD,"2.0 рядний 6-цил. бензин, 5-ст. автомат",,,150,5,4.81,,11700,2000,,Chevrolet,Epica,,2.0,auto
+epica-11,,,Chevrolet Epica 2.0,2011,petrol,sedan,mid,5700,2026-12-17,4.1,,10,,,,,925,,143,11.0,FWD,"2.0 рядний 6-цил. бензин, 5-ст. автомат",,,150,5,4.81,,11600,2000,,Chevrolet,Epica,,2.0,auto
 epica-12,,,Chevrolet Epica 2.0,2012,petrol,sedan,mid,5900,,4.1,,10,,,,,880,,143,11.0,FWD,"2.0 рядний 6-цил. бензин, 5-ст. автомат",,,150,5,4.81,,11500,2000,,Chevrolet,Epica,,2.0,auto
 equinox-18,,,Chevrolet Equinox 1.5T,2018,petrol,suv,compact,13200,,7.7,,8,,,,,610,,170,9.5,FWD,,,,190,5,4.84,,27200,1500,,Chevrolet,Equinox,,1.5T,auto
 equinox-19,,,Chevrolet Equinox 1.5T,2019,petrol,suv,compact,14700,2026-12-17,7.7,,8,,,,,565,,170,9.5,FWD,,,,190,5,4.84,,27200,1500,,Chevrolet,Equinox,,1.5T,auto
@@ -1584,7 +1584,7 @@ c3-2-14,,,Citroën C3 1.4 (2-го покоління),2014,petrol,hatch,small,56
 c3-2-15,,,Citroën C3 1.4 (2-го покоління),2015,petrol,hatch,small,6000,,6,,6.4,,,,,745,,95,12.3,FWD,"1.4 бензин, 5-ст. механіка",,,150,5,3.94,,12900,1400,,Citroën,C3,2-го покоління,1.4,manual
 c3-2-16,,,Citroën C3 1.4 (2-го покоління),2016,petrol,hatch,small,6400,,6,,6.4,,,,,700,,95,12.3,FWD,"1.4 бензин, 5-ст. механіка",,,150,5,3.94,,12900,1400,,Citroën,C3,2-го покоління,1.4,manual
 c3-aircross-17,,,Citroën C3 Aircross 1.2 PureTech,2017,petrol,suv,small,9600,,9,,6,,,,,655,,110,11,FWD,"1.2 турбо бензин, 6-ст. механіка",,,175,5,4.16,,22900,1200,,Citroën,C3 Aircross,,1.2 PureTech,manual
-c3-aircross-18,,,Citroën C3 Aircross 1.2 PureTech,2018,petrol,suv,small,10550,,9,,6,,,,,610,,110,11,FWD,"1.2 турбо бензин, 6-ст. механіка",,,175,5,4.16,,23400,1200,,Citroën,C3 Aircross,,1.2 PureTech,manual
+c3-aircross-18,,,Citroën C3 Aircross 1.2 PureTech,2018,petrol,suv,small,12000,2026-12-17,9,,6,,,,,610,,110,11,FWD,"1.2 турбо бензин, 6-ст. механіка",,,175,5,4.16,,23400,1200,,Citroën,C3 Aircross,,1.2 PureTech,manual
 c3-aircross-19,,,Citroën C3 Aircross 1.2 PureTech,2019,petrol,suv,small,14400,2026-12-17,9,,6,,,,,565,,110,11,FWD,"1.2 турбо бензин, 6-ст. механіка",,,175,5,4.16,,23900,1200,,Citroën,C3 Aircross,,1.2 PureTech,manual
 c3-aircross-20,,,Citroën C3 Aircross 1.2 PureTech,2020,petrol,suv,small,14500,2026-12-17,9,,6,,,,,520,,110,11,FWD,"1.2 турбо бензин, 6-ст. механіка",,,175,5,4.16,,24400,1200,,Citroën,C3 Aircross,,1.2 PureTech,manual
 c3-aircross-22,,,Citroën C3 Aircross 1.2 PureTech,2022,petrol,suv,small,15400,,9,,6,,,,,430,,110,11,FWD,"1.2 турбо бензин, 6-ст. механіка",,,175,5,4.16,,24400,1200,,Citroën,C3 Aircross,,1.2 PureTech,manual
@@ -1685,19 +1685,19 @@ sens-05,,,Daewoo Sens 1.3,2005,petrol,sedan,compact,2100,,4.3,,7.5,,,,,1195,,70,
 sens-06,,,Daewoo Sens 1.3,2006,petrol,sedan,compact,2200,,4.3,,7.5,,,,,1150,,70,14.5,FWD,"1.3 бензин, 5-ст. механіка",,,160,5,4.24,,5800,1300,,Daewoo,Sens,,1.3,manual
 sens-07,,,Daewoo Sens 1.3,2007,petrol,sedan,compact,2300,,4.3,,7.5,,,,,1105,,70,14.5,FWD,"1.3 бензин, 5-ст. механіка",,,160,5,4.24,,5800,1300,,Daewoo,Sens,,1.3,manual
 sens-08,,,Daewoo Sens 1.3,2008,petrol,sedan,compact,2400,,4.3,,7.5,,,,,1060,,70,14.5,FWD,"1.3 бензин, 5-ст. механіка",,,160,5,4.24,,5800,1300,,Daewoo,Sens,,1.3,manual
-dodge-avenger-08,,,Dodge Avenger 2.4,2008,petrol,sedan,mid,5100,,5.1,,9.5,,,,,1060,,173,9.8,FWD,"2.4 бензин, 4-ст. автомат",,,145,5,4.85,,14200,2400,,Dodge,Avenger,,2.4,auto
+dodge-avenger-08,,,Dodge Avenger 2.4,2008,petrol,sedan,mid,6200,2026-12-17,5.1,,9.5,,,,,1060,,173,9.8,FWD,"2.4 бензин, 4-ст. автомат",,,145,5,4.85,,14200,2400,,Dodge,Avenger,,2.4,auto
 dodge-avenger-09,,,Dodge Avenger 2.4,2009,petrol,sedan,mid,5400,,5.1,,9.5,,,,,1015,,173,9.8,FWD,"2.4 бензин, 4-ст. автомат",,,145,5,4.85,,14300,2400,,Dodge,Avenger,,2.4,auto
 dodge-avenger-10,,,Dodge Avenger 2.4,2010,petrol,sedan,mid,5700,,5.1,,9.5,,,,,970,,173,9.8,FWD,"2.4 бензин, 4-ст. автомат",,,145,5,4.85,,14300,2400,,Dodge,Avenger,,2.4,auto
 dodge-avenger-11,,,Dodge Avenger 2.4,2011,petrol,sedan,mid,6000,,5.1,,9.5,,,,,925,,173,9.8,FWD,"2.4 бензин, 4-ст. автомат",,,145,5,4.85,,14300,2400,,Dodge,Avenger,,2.4,auto
 dodge-avenger-12,,,Dodge Avenger 2.4,2012,petrol,sedan,mid,6300,,5.1,,9.5,,,,,880,,173,9.8,FWD,"2.4 бензин, 4-ст. автомат",,,145,5,4.85,,14300,2400,,Dodge,Avenger,,2.4,auto
 dodge-avenger-13,,,Dodge Avenger 2.4,2013,petrol,sedan,mid,6600,,5.1,,9.5,,,,,835,,173,9.8,FWD,"2.4 бензин, 4-ст. автомат",,,145,5,4.85,,14200,2400,,Dodge,Avenger,,2.4,auto
 dodge-avenger-14,,,Dodge Avenger 2.4,2014,petrol,sedan,mid,7000,,5.1,,9.5,,,,,790,,173,9.8,FWD,"2.4 бензин, 4-ст. автомат",,,145,5,4.85,,14300,2400,,Dodge,Avenger,,2.4,auto
-dodge-caliber-06,,,Dodge Caliber 2.0,2006,petrol,hatch,compact,4400,,4.2,,9,,,,,1150,,156,10.0,FWD,"2.0 бензин, варіатор",,,165,5,4.42,,11300,2000,,Dodge,Caliber,,2.0,cvt
-dodge-caliber-07,,,Dodge Caliber 2.0,2007,petrol,hatch,compact,4600,,4.2,,9,,,,,1105,,156,10.0,FWD,"2.0 бензин, варіатор",,,165,5,4.42,,11300,2000,,Dodge,Caliber,,2.0,cvt
-dodge-caliber-08,,,Dodge Caliber 2.0,2008,petrol,hatch,compact,4800,,4.2,,9,,,,,1060,,156,10.0,FWD,"2.0 бензин, варіатор",,,165,5,4.42,,11300,2000,,Dodge,Caliber,,2.0,cvt
+dodge-caliber-06,,,Dodge Caliber 2.0,2006,petrol,hatch,compact,5500,2026-12-17,4.2,,9,,,,,1150,,156,10.0,FWD,"2.0 бензин, варіатор",,,165,5,4.42,,11300,2000,,Dodge,Caliber,,2.0,cvt
+dodge-caliber-07,,,Dodge Caliber 2.0,2007,petrol,hatch,compact,6000,2026-12-17,4.2,,9,,,,,1105,,156,10.0,FWD,"2.0 бензин, варіатор",,,165,5,4.42,,11300,2000,,Dodge,Caliber,,2.0,cvt
+dodge-caliber-08,,,Dodge Caliber 2.0,2008,petrol,hatch,compact,6000,2026-12-17,4.2,,9,,,,,1060,,156,10.0,FWD,"2.0 бензин, варіатор",,,165,5,4.42,,11300,2000,,Dodge,Caliber,,2.0,cvt
 dodge-caliber-09,,,Dodge Caliber 2.0,2009,petrol,hatch,compact,5000,,4.2,,9,,,,,1015,,156,10.0,FWD,"2.0 бензин, варіатор",,,165,5,4.42,,11300,2000,,Dodge,Caliber,,2.0,cvt
-dodge-caliber-10,,,Dodge Caliber 2.0,2010,petrol,hatch,compact,5200,,4.2,,9,,,,,970,,156,10.0,FWD,"2.0 бензин, варіатор",,,165,5,4.42,,11200,2000,,Dodge,Caliber,,2.0,cvt
-dodge-caliber-11,,,Dodge Caliber 2.0,2011,petrol,hatch,compact,5500,,4.2,,9,,,,,925,,156,10.0,FWD,"2.0 бензин, варіатор",,,165,5,4.42,,11400,2000,,Dodge,Caliber,,2.0,cvt
+dodge-caliber-10,,,Dodge Caliber 2.0,2010,petrol,hatch,compact,5800,2026-12-17,4.2,,9,,,,,970,,156,10.0,FWD,"2.0 бензин, варіатор",,,165,5,4.42,,11200,2000,,Dodge,Caliber,,2.0,cvt
+dodge-caliber-11,,,Dodge Caliber 2.0,2011,petrol,hatch,compact,7600,2026-12-17,4.2,,9,,,,,925,,156,10.0,FWD,"2.0 бензин, варіатор",,,165,5,4.42,,11400,2000,,Dodge,Caliber,,2.0,cvt
 dodge-caliber-12,,,Dodge Caliber 2.0,2012,petrol,hatch,compact,5700,,4.2,,9,,,,,880,,156,10.0,FWD,"2.0 бензин, варіатор",,,165,5,4.42,,11300,2000,,Dodge,Caliber,,2.0,cvt
 challenger-15,,,Dodge Challenger R/T 5.7,2015,petrol,coupe,large,18900,,6.8,,13.5,,,163,,745,,375,5.3,RWD,"5.7 V8 бензин, 8-ст. автомат",,,130,5,5.03,,44600,5700,,Dodge,Challenger,,R/T 5.7,auto
 challenger-16,,,Dodge Challenger R/T 5.7,2016,petrol,coupe,large,20200,,6.8,,13.5,,,163,,700,,375,5.3,RWD,"5.7 V8 бензин, 8-ст. автомат",,,130,5,5.03,,44400,5700,,Dodge,Challenger,,R/T 5.7,auto
@@ -1707,9 +1707,9 @@ challenger-20,,,Dodge Challenger R/T 5.7,2020,petrol,coupe,large,27500,2026-12-1
 challenger-21,,,Dodge Challenger R/T 5.7,2021,petrol,coupe,large,27800,2026-12-17,6.8,,13.5,,,163,,475,,375,5.3,RWD,"5.7 V8 бензин, 8-ст. автомат",,,130,5,5.03,,44500,5700,,Dodge,Challenger,,R/T 5.7,auto
 challenger-22,,,Dodge Challenger R/T 5.7,2022,petrol,coupe,large,35700,2026-12-17,6.8,,13.5,,,163,,430,,375,5.3,RWD,"5.7 V8 бензин, 8-ст. автомат",,,130,5,5.03,,44500,5700,,Dodge,Challenger,,R/T 5.7,auto
 challenger-23,,,Dodge Challenger R/T 5.7,2023,petrol,coupe,large,33100,,6.8,,13.5,,,163,,385,,375,5.3,RWD,"5.7 V8 бензин, 8-ст. автомат",,,130,5,5.03,,44400,5700,,Dodge,Challenger,,R/T 5.7,auto
-charger-15,,,Dodge Charger 3.6,2015,petrol,sedan,large,13800,,7.6,,11,,,,,745,,292,6.4,RWD,,,,,,,,35800,3600,,Dodge,Charger,,3.6,auto
-charger-16,,,Dodge Charger 3.6,2016,petrol,sedan,large,15000,,7.6,,11,,,,,700,,292,6.4,RWD,,,,,,,,35900,3600,,Dodge,Charger,,3.6,auto
-charger-17,,,Dodge Charger 3.6,2017,petrol,sedan,large,16200,,7.6,,11,,,,,655,,292,6.4,RWD,,,,,,,,35900,3600,,Dodge,Charger,,3.6,auto
+charger-15,,,Dodge Charger 3.6,2015,petrol,sedan,large,16200,2026-12-17,7.6,,11,,,,,745,,292,6.4,RWD,,,,,,,,35800,3600,,Dodge,Charger,,3.6,auto
+charger-16,,,Dodge Charger 3.6,2016,petrol,sedan,large,17000,2026-12-17,7.6,,11,,,,,700,,292,6.4,RWD,,,,,,,,35900,3600,,Dodge,Charger,,3.6,auto
+charger-17,,,Dodge Charger 3.6,2017,petrol,sedan,large,20000,2026-12-17,7.6,,11,,,,,655,,292,6.4,RWD,,,,,,,,35900,3600,,Dodge,Charger,,3.6,auto
 charger-18,,,Dodge Charger 3.6,2018,petrol,sedan,large,17500,,7.6,,11,,,,,610,,292,6.4,RWD,,,,,,,,35800,3600,,Dodge,Charger,,3.6,auto
 charger-20,,,Dodge Charger 3.6,2020,petrol,sedan,large,23000,2026-12-17,7.6,,11,,,,,520,,292,6.4,RWD,,,,,,,,36000,3600,,Dodge,Charger,,3.6,auto
 charger-21,,,Dodge Charger 3.6,2021,petrol,sedan,large,22300,,7.6,,11,,,,,475,,292,6.4,RWD,,,,,,,,36000,3600,,Dodge,Charger,,3.6,auto
@@ -1789,12 +1789,12 @@ doblo1-08,,,Fiat Doblò 1.4 (1-го покоління),2008,petrol,mpv,compact,
 doblo1-09,,,Fiat Doblò 1.4 (1-го покоління),2009,petrol,mpv,compact,5000,2026-12-17,4.1,,8,,,,,1015,,77,16.0,FWD,"1.4 бензин, 5-ст. механіка",,,165,5,4.26,,11100,1400,,Fiat,Doblò,1-го покоління,1.4,manual
 doblo1-10,,,Fiat Doblò 1.4 (1-го покоління),2010,petrol,mpv,compact,5200,,4.1,,8,,,,,970,,77,16.0,FWD,"1.4 бензин, 5-ст. механіка",,,165,5,4.26,,11000,1400,,Fiat,Doblò,1-го покоління,1.4,manual
 doblo2-12,,,Fiat Doblò 1.6 Multijet (2-го покоління),2012,diesel,mpv,compact,7300,2026-12-17,6.0,,5.8,,,,,880,,105,13.4,FWD,"1.6 дизель, 6-ст. механіка",,,175,5,4.39,,18100,1600,,Fiat,Doblò,2-го покоління,1.6 Multijet,manual
-gpunto-06,,,Fiat Grande Punto 1.4,2006,petrol,hatch,small,3500,,6,,6.8,,,,,1150,,77,13.2,FWD,"1.4 бензин, 5-ст. механіка",,,140,5,4.03,,13100,1400,,Fiat,Grande Punto,,1.4,manual
-gpunto-07,,,Fiat Grande Punto 1.4,2007,petrol,hatch,small,3700,,6,,6.8,,,,,1105,,77,13.2,FWD,"1.4 бензин, 5-ст. механіка",,,140,5,4.03,,13000,1400,,Fiat,Grande Punto,,1.4,manual
-gpunto-08,,,Fiat Grande Punto 1.4,2008,petrol,hatch,small,3950,,6,,6.8,,,,,1060,,77,13.2,FWD,"1.4 бензин, 5-ст. механіка",,,140,5,4.03,,13100,1400,,Fiat,Grande Punto,,1.4,manual
+gpunto-06,,,Fiat Grande Punto 1.4,2006,petrol,hatch,small,2900,2026-12-17,6,,6.8,,,,,1150,,77,13.2,FWD,"1.4 бензин, 5-ст. механіка",,,140,5,4.03,,13100,1400,,Fiat,Grande Punto,,1.4,manual
+gpunto-07,,,Fiat Grande Punto 1.4,2007,petrol,hatch,small,3900,2026-12-17,6,,6.8,,,,,1105,,77,13.2,FWD,"1.4 бензин, 5-ст. механіка",,,140,5,4.03,,13000,1400,,Fiat,Grande Punto,,1.4,manual
+gpunto-08,,,Fiat Grande Punto 1.4,2008,petrol,hatch,small,4000,2026-12-17,6,,6.8,,,,,1060,,77,13.2,FWD,"1.4 бензин, 5-ст. механіка",,,140,5,4.03,,13100,1400,,Fiat,Grande Punto,,1.4,manual
 gpunto-09,,,Fiat Grande Punto 1.4,2009,petrol,hatch,small,4200,,6,,6.8,,,,,1015,,77,13.2,FWD,"1.4 бензин, 5-ст. механіка",,,140,5,4.03,,13100,1400,,Fiat,Grande Punto,,1.4,manual
-gpunto-10,,,Fiat Grande Punto 1.4,2010,petrol,hatch,small,4450,,6,,6.8,,,,,970,,77,13.2,FWD,"1.4 бензин, 5-ст. механіка",,,140,5,4.03,,13000,1400,,Fiat,Grande Punto,,1.4,manual
-gpunto-11,,,Fiat Grande Punto 1.4,2011,petrol,hatch,small,4750,,6,,6.8,,,,,925,,77,13.2,FWD,"1.4 бензин, 5-ст. механіка",,,140,5,4.03,,13100,1400,,Fiat,Grande Punto,,1.4,manual
+gpunto-10,,,Fiat Grande Punto 1.4,2010,petrol,hatch,small,4500,2026-12-17,6,,6.8,,,,,970,,77,13.2,FWD,"1.4 бензин, 5-ст. механіка",,,140,5,4.03,,13000,1400,,Fiat,Grande Punto,,1.4,manual
+gpunto-11,,,Fiat Grande Punto 1.4,2011,petrol,hatch,small,4500,2026-12-17,6,,6.8,,,,,925,,77,13.2,FWD,"1.4 бензин, 5-ст. механіка",,,140,5,4.03,,13100,1400,,Fiat,Grande Punto,,1.4,manual
 gpunto-12,,,Fiat Grande Punto 1.4,2012,petrol,hatch,small,5050,,6,,6.8,,,,,880,,77,13.2,FWD,"1.4 бензин, 5-ст. механіка",,,140,5,4.03,,13100,1400,,Fiat,Grande Punto,,1.4,manual
 linea-07,,,Fiat Linea 1.4,2007,petrol,sedan,compact,4400,,4.2,,7,,,,,1105,,77,14.0,FWD,"1.4 бензин, 5-ст. механіка",,,150,5,4.56,,10800,1400,,Fiat,Linea,,1.4,manual
 linea-08,,,Fiat Linea 1.4,2008,petrol,sedan,compact,4600,,4.2,,7,,,,,1060,,77,14.0,FWD,"1.4 бензин, 5-ст. механіка",,,150,5,4.56,,10800,1400,,Fiat,Linea,,1.4,manual
@@ -2127,7 +2127,7 @@ geely-mk-13,,,Geely MK 1.5,2013,petrol,sedan,small,3100,2026-12-17,6.9,,7.5,,,,,
 geely-mk-14,,,Geely MK 1.5,2014,petrol,sedan,small,2800,2026-12-17,6.9,,7.5,,,,,790,,94,14.0,FWD,"1.5 бензин, 5-ст. механіка",,,160,5,4.34,,11000,1500,,Geely,MK,,1.5,manual
 gw-hover-10,,,Great Wall Haval H5 2.0 D,2010,diesel,suv,mid,6900,,6.8,,9,,,,,970,,150,15.0,AWD,"2.0 дизель, 5-ст. механіка",,,200,5,4.65,,23100,2000,,Great Wall,Haval H5,H5,2.0 D,manual
 gw-hover-11,,,Great Wall Haval H5 2.0 D,2011,diesel,suv,mid,7400,,6.8,,9,,,,,925,,150,15.0,AWD,"2.0 дизель, 5-ст. механіка",,,200,5,4.65,,23100,2000,,Great Wall,Haval H5,H5,2.0 D,manual
-gw-hover-12,,,Great Wall Haval H5 2.0 D,2012,diesel,suv,mid,7900,,6.8,,9,,,,,880,,150,15.0,AWD,"2.0 дизель, 5-ст. механіка",,,200,5,4.65,,23000,2000,,Great Wall,Haval H5,H5,2.0 D,manual
+gw-hover-12,,,Great Wall Haval H5 2.0 D,2012,diesel,suv,mid,6400,2026-12-17,6.8,,9,,,,,880,,150,15.0,AWD,"2.0 дизель, 5-ст. механіка",,,200,5,4.65,,23000,2000,,Great Wall,Haval H5,H5,2.0 D,manual
 gw-hover-13,,,Great Wall Haval H5 2.0 D,2013,diesel,suv,mid,8500,,6.8,,9,,,,,835,,150,15.0,AWD,"2.0 дизель, 5-ст. механіка",,,200,5,4.65,"Рамний китайський позашляховик, продавався новим в Україні. Дешевий повний привід, слабке оздоблення.",23100,2000,,Great Wall,Haval H5,H5,2.0 D,manual
 gw-hover-14,,,Great Wall Haval H5 2.0 D,2014,diesel,suv,mid,9100,,6.8,,9,,,,,790,,150,15.0,AWD,"2.0 дизель, 5-ст. механіка",,,200,5,4.65,,23000,2000,,Great Wall,Haval H5,H5,2.0 D,manual
 gw-hover-15,,,Great Wall Haval H5 2.0 D,2015,diesel,suv,mid,9800,,6.8,,9,,,,,745,,150,15.0,AWD,"2.0 дизель, 5-ст. механіка",,,200,5,4.65,,23100,2000,,Great Wall,Haval H5,H5,2.0 D,manual
@@ -2345,10 +2345,10 @@ ioniq6-n,,,Hyundai Ioniq 6 N,2026,ev,sedan,mid,60000,,11.0,,22,,,,,245,,650,3.2,
 ioniq9,,,Hyundai Ioniq 9 Long Range AWD,2025,ev,suv,large,52000,,11.0,,22,,,,,245,,422,5.2,AWD,"Електро, два мотори, 800 V",110,500,190,7,5.06,,61200,,,Hyundai,Ioniq 9,,Long Range AWD,none
 ioniq-ev-21,,,Hyundai Ioniq Electric,2021,ev,liftback,compact,16300,2026-12-17,10.2,,14,,,90,150,275,250,136,9.9,FWD,"Електро, один мотор",38,280,150,5,4.47,,29800,,,Hyundai,Ioniq,,Electric,none
 ioniq-ev-22,,,Hyundai Ioniq Electric,2022,ev,liftback,compact,18600,,10.2,,14,,,90,150,250,250,136,9.9,FWD,"Електро, один мотор",38,280,150,5,4.47,,30000,,,Hyundai,Ioniq,,Electric,none
-ioniq-ev28-16,,,Hyundai Ioniq Electric 28 kWh,2016,ev,liftback,compact,10900,,8,,12,,,,,610,,120,9.9,FWD,"Електро, один мотор",28,200,140,5,4.47,,27300,,,Hyundai,Ioniq,,Electric 28 kWh,none
-ioniq-ev28-17,,,Hyundai Ioniq Electric 28 kWh,2017,ev,liftback,compact,12000,,8,,12,,,,,570,,120,9.9,FWD,"Електро, один мотор",28,200,140,5,4.47,"Найефективніший електромобіль з усіх (~12 кВт·год/100 км). Мала батарея, повільна зарядка в далеких поїздках.",27600,,,Hyundai,Ioniq,,Electric 28 kWh,none
-ioniq-hev-17,,,Hyundai Ioniq Hybrid,2017,hybrid,liftback,compact,11500,,7.6,,4.5,,,110,300,520,160,141,10.8,FWD,,,,140,5,4.47,,25500,1600,,Hyundai,Ioniq,,Hybrid,auto
-ioniq-hev-18,,,Hyundai Ioniq Hybrid,2018,hybrid,liftback,compact,12500,,7.6,,4.5,,,110,300,485,160,141,10.8,FWD,,,,140,5,4.47,,25600,1600,,Hyundai,Ioniq,,Hybrid,auto
+ioniq-ev28-16,,,Hyundai Ioniq Electric 28 kWh,2016,ev,liftback,compact,12500,2026-12-17,8,,12,,,,,610,,120,9.9,FWD,"Електро, один мотор",28,200,140,5,4.47,,27300,,,Hyundai,Ioniq,,Electric 28 kWh,none
+ioniq-ev28-17,,,Hyundai Ioniq Electric 28 kWh,2017,ev,liftback,compact,13200,2026-12-17,8,,12,,,,,570,,120,9.9,FWD,"Електро, один мотор",28,200,140,5,4.47,"Найефективніший електромобіль з усіх (~12 кВт·год/100 км). Мала батарея, повільна зарядка в далеких поїздках.",27600,,,Hyundai,Ioniq,,Electric 28 kWh,none
+ioniq-hev-17,,,Hyundai Ioniq Hybrid,2017,hybrid,liftback,compact,13200,2026-12-17,7.6,,4.5,,,110,300,520,160,141,10.8,FWD,,,,140,5,4.47,,25500,1600,,Hyundai,Ioniq,,Hybrid,auto
+ioniq-hev-18,,,Hyundai Ioniq Hybrid,2018,hybrid,liftback,compact,14600,2026-12-17,7.6,,4.5,,,110,300,485,160,141,10.8,FWD,,,,140,5,4.47,,25600,1600,,Hyundai,Ioniq,,Hybrid,auto
 ioniq-hev-20,,,Hyundai Ioniq Hybrid,2020,hybrid,liftback,compact,14600,2026-12-17,7.6,,4.5,,,110,300,415,160,141,10.8,FWD,,,,140,5,4.47,,25500,1600,,Hyundai,Ioniq,,Hybrid,auto
 ioniq-hev-21,,,Hyundai Ioniq Hybrid,2021,hybrid,liftback,compact,16700,2026-12-17,7.6,,4.5,,,110,300,380,160,141,10.8,FWD,,,,140,5,4.47,,25500,1600,,Hyundai,Ioniq,,Hybrid,auto
 ioniq-hev-22,,,Hyundai Ioniq Hybrid,2022,hybrid,liftback,compact,17100,,7.6,,4.5,,,110,300,340,160,141,10.8,FWD,,,,140,5,4.47,,25500,1600,,Hyundai,Ioniq,,Hybrid,auto
@@ -2941,13 +2941,13 @@ defender-old-13,,,Land Rover Defender 110 2.2 TD4 (класичний),2013,dies
 defender-old-14,,,Land Rover Defender 110 2.2 TD4 (класичний),2014,diesel,suv,offroad,35000,,4,,11,,,,,790,,122,15.8,AWD,"2.2 дизель, 6-ст. механіка",,,250,7,4.64,,62100,2200,,Land Rover,Defender,,110 2.2 TD4 класичний,manual
 defender-old-15,,,Land Rover Defender 110 2.2 TD4 (класичний),2015,diesel,suv,offroad,36500,,4,,11,,,,,745,,122,15.8,AWD,"2.2 дизель, 6-ст. механіка",,,250,7,4.64,,62200,2200,,Land Rover,Defender,,110 2.2 TD4 класичний,manual
 defender-old-16,,,Land Rover Defender 110 2.2 TD4 (класичний),2016,diesel,suv,offroad,38000,,4,,11,,,,,700,,122,15.8,AWD,"2.2 дизель, 6-ст. механіка",,,250,7,4.64,,62100,2200,,Land Rover,Defender,,110 2.2 TD4 класичний,manual
-disco4-10,,,Land Rover Discovery 3.0 SDV6 (4-го покоління),2010,diesel,suv,offroad,17000,,7.7,,10,,,,,1550,,245,9.3,AWD,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",,,240,7,4.83,,66600,3000,,Land Rover,Discovery,4-го покоління,3.0 SDV6,auto
-disco4-11,,,Land Rover Discovery 3.0 SDV6 (4-го покоління),2011,diesel,suv,offroad,18400,,7.7,,10,,,,,1480,,245,9.3,AWD,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",,,240,7,4.83,,66500,3000,,Land Rover,Discovery,4-го покоління,3.0 SDV6,auto
-disco4-12,,,Land Rover Discovery 3.0 SDV6 (4-го покоління),2012,diesel,suv,offroad,19900,,7.7,,10,,,,,1405,,245,9.3,AWD,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",,,240,7,4.83,,66400,3000,,Land Rover,Discovery,4-го покоління,3.0 SDV6,auto
-disco4-13,,,Land Rover Discovery 3.0 SDV6 (4-го покоління),2013,diesel,suv,offroad,21600,,7.7,,10,,,,,1335,,245,9.3,AWD,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",,,240,7,4.83,"Сім місць, справжня знижена передача, пневмопідвіска. Дорогий ризик — поломка колінвалу на 3.0.",66500,3000,,Land Rover,Discovery,4-го покоління,3.0 SDV6,auto
+disco4-10,,,Land Rover Discovery 3.0 SDV6 (4-го покоління),2010,diesel,suv,offroad,14200,2026-12-17,7.7,,10,,,,,1550,,245,9.3,AWD,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",,,240,7,4.83,,66600,3000,,Land Rover,Discovery,4-го покоління,3.0 SDV6,auto
+disco4-11,,,Land Rover Discovery 3.0 SDV6 (4-го покоління),2011,diesel,suv,offroad,19000,2026-12-17,7.7,,10,,,,,1480,,245,9.3,AWD,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",,,240,7,4.83,,66500,3000,,Land Rover,Discovery,4-го покоління,3.0 SDV6,auto
+disco4-12,,,Land Rover Discovery 3.0 SDV6 (4-го покоління),2012,diesel,suv,offroad,18800,2026-12-17,7.7,,10,,,,,1405,,245,9.3,AWD,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",,,240,7,4.83,,66400,3000,,Land Rover,Discovery,4-го покоління,3.0 SDV6,auto
+disco4-13,,,Land Rover Discovery 3.0 SDV6 (4-го покоління),2013,diesel,suv,offroad,16600,2026-12-17,7.7,,10,,,,,1335,,245,9.3,AWD,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",,,240,7,4.83,"Сім місць, справжня знижена передача, пневмопідвіска. Дорогий ризик — поломка колінвалу на 3.0.",66500,3000,,Land Rover,Discovery,4-го покоління,3.0 SDV6,auto
 disco4-14,,,Land Rover Discovery 3.0 SDV6 (4-го покоління),2014,diesel,suv,offroad,23400,,7.7,,10,,,,,1265,,245,9.3,AWD,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",,,240,7,4.83,,66500,3000,,Land Rover,Discovery,4-го покоління,3.0 SDV6,auto
-disco4-15,,,Land Rover Discovery 3.0 SDV6 (4-го покоління),2015,diesel,suv,offroad,25300,,7.7,,10,,,,,1190,,245,9.3,AWD,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",,,240,7,4.83,,66400,3000,,Land Rover,Discovery,4-го покоління,3.0 SDV6,auto
-disco4-16,,,Land Rover Discovery 3.0 SDV6 (4-го покоління),2016,diesel,suv,offroad,27400,,7.7,,10,,,,,1120,,245,9.3,AWD,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",,,240,7,4.83,,66400,3000,,Land Rover,Discovery,4-го покоління,3.0 SDV6,auto
+disco4-15,,,Land Rover Discovery 3.0 SDV6 (4-го покоління),2015,diesel,suv,offroad,23000,2026-12-17,7.7,,10,,,,,1190,,245,9.3,AWD,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",,,240,7,4.83,,66400,3000,,Land Rover,Discovery,4-го покоління,3.0 SDV6,auto
+disco4-16,,,Land Rover Discovery 3.0 SDV6 (4-го покоління),2016,diesel,suv,offroad,22000,2026-12-17,7.7,,10,,,,,1120,,245,9.3,AWD,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",,,240,7,4.83,,66400,3000,,Land Rover,Discovery,4-го покоління,3.0 SDV6,auto
 disco-sport-21,,,Land Rover Discovery Sport P250,2021,petrol,suv,compact,23400,2026-12-17,10.7,,9.5,,,163,,950,,249,7.3,AWD,"2.0 турбо бензин, 9-ст. автомат",,,212,7,4.6,,43900,2000,,Land Rover,Discovery Sport,,P250,auto
 disco-sport-22,,,Land Rover Discovery Sport P250,2022,petrol,suv,compact,27600,,10.7,,9.5,,,163,,860,,249,7.3,AWD,"2.0 турбо бензин, 9-ст. автомат",,,212,7,4.6,,44500,2000,,Land Rover,Discovery Sport,,P250,auto
 disco-sport-23,,,Land Rover Discovery Sport P250,2023,petrol,suv,compact,31000,,10.7,,9.5,,,163,,770,,249,7.3,AWD,"2.0 турбо бензин, 9-ст. автомат",,,212,7,4.6,,45600,2000,,Land Rover,Discovery Sport,,P250,auto
@@ -3184,12 +3184,12 @@ cx5-new-26,,,Mazda CX-5 2.5 M Hybrid (2-го покоління),2026,petrol,suv
 cx60-d-23,,,Mazda CX-60 3.3 e-Skyactiv D,2023,diesel,suv,mid,38400,,8.5,,5.5,,,,,385,,254,7.4,AWD,"3.3 рядний 6-цил. дизель MHEV, 8-ст. автомат",,,180,5,4.75,,54500,3300,,Mazda,CX-60,,3.3 e-Skyactiv D,auto
 cx60-d-24,,,Mazda CX-60 3.3 e-Skyactiv D,2024,diesel,suv,mid,42000,,8.5,,5.5,,,,,340,,254,7.4,AWD,"3.3 рядний 6-цил. дизель MHEV, 8-ст. автомат",,,180,5,4.75,,54500,3300,,Mazda,CX-60,,3.3 e-Skyactiv D,auto
 cx60-d-25,,,Mazda CX-60 3.3 e-Skyactiv D,2025,diesel,suv,mid,45900,,8.5,,5.5,,,,,295,,254,7.4,AWD,"3.3 рядний 6-цил. дизель MHEV, 8-ст. автомат",,,180,5,4.75,,54000,3300,,Mazda,CX-60,,3.3 e-Skyactiv D,auto
-cx7-06,,,Mazda CX-7 2.3 Turbo,2006,petrol,suv,mid,6450,,5.2,,12,,,,,1150,,238,8.3,AWD,"2.3 турбо бензин, 6-ст. автомат",,,205,5,4.68,,20400,2300,,Mazda,CX-7,,2.3 Turbo,auto
-cx7-07,,,Mazda CX-7 2.3 Turbo,2007,petrol,suv,mid,6800,,5.2,,12,,,,,1105,,238,8.3,AWD,"2.3 турбо бензин, 6-ст. автомат",,,205,5,4.68,,20400,2300,,Mazda,CX-7,,2.3 Turbo,auto
-cx7-08,,,Mazda CX-7 2.3 Turbo,2008,petrol,suv,mid,7200,,5.2,,12,,,,,1060,,238,8.3,AWD,"2.3 турбо бензин, 6-ст. автомат",,,205,5,4.68,,20500,2300,,Mazda,CX-7,,2.3 Turbo,auto
-cx7-09,,,Mazda CX-7 2.3 Turbo,2009,petrol,suv,mid,7600,,5.2,,12,,,,,1015,,238,8.3,AWD,"2.3 турбо бензин, 6-ст. автомат",,,205,5,4.68,,20500,2300,,Mazda,CX-7,,2.3 Turbo,auto
-cx7-10,,,Mazda CX-7 2.3 Turbo,2010,petrol,suv,mid,8000,,5.2,,12,,,,,970,,238,8.3,AWD,"2.3 турбо бензин, 6-ст. автомат",,,205,5,4.68,"Швидкий, дешевий, ненажерливий. Відомі витрати — турбіна й ланцюг ГРМ. Непопулярний вибір, тому й дешевий.",20400,2300,,Mazda,CX-7,,2.3 Turbo,auto
-cx7-11,,,Mazda CX-7 2.3 Turbo,2011,petrol,suv,mid,8400,,5.2,,12,,,,,925,,238,8.3,AWD,"2.3 турбо бензин, 6-ст. автомат",,,205,5,4.68,,20300,2300,,Mazda,CX-7,,2.3 Turbo,auto
+cx7-06,,,Mazda CX-7 2.3 Turbo,2006,petrol,suv,mid,5500,2026-12-17,5.2,,12,,,,,1150,,238,8.3,AWD,"2.3 турбо бензин, 6-ст. автомат",,,205,5,4.68,,20400,2300,,Mazda,CX-7,,2.3 Turbo,auto
+cx7-07,,,Mazda CX-7 2.3 Turbo,2007,petrol,suv,mid,6500,2026-12-17,5.2,,12,,,,,1105,,238,8.3,AWD,"2.3 турбо бензин, 6-ст. автомат",,,205,5,4.68,,20400,2300,,Mazda,CX-7,,2.3 Turbo,auto
+cx7-08,,,Mazda CX-7 2.3 Turbo,2008,petrol,suv,mid,6800,2026-12-17,5.2,,12,,,,,1060,,238,8.3,AWD,"2.3 турбо бензин, 6-ст. автомат",,,205,5,4.68,,20500,2300,,Mazda,CX-7,,2.3 Turbo,auto
+cx7-09,,,Mazda CX-7 2.3 Turbo,2009,petrol,suv,mid,7500,2026-12-17,5.2,,12,,,,,1015,,238,8.3,AWD,"2.3 турбо бензин, 6-ст. автомат",,,205,5,4.68,,20500,2300,,Mazda,CX-7,,2.3 Turbo,auto
+cx7-10,,,Mazda CX-7 2.3 Turbo,2010,petrol,suv,mid,8200,2026-12-17,5.2,,12,,,,,970,,238,8.3,AWD,"2.3 турбо бензин, 6-ст. автомат",,,205,5,4.68,"Швидкий, дешевий, ненажерливий. Відомі витрати — турбіна й ланцюг ГРМ. Непопулярний вибір, тому й дешевий.",20400,2300,,Mazda,CX-7,,2.3 Turbo,auto
+cx7-11,,,Mazda CX-7 2.3 Turbo,2011,petrol,suv,mid,9400,2026-12-17,5.2,,12,,,,,925,,238,8.3,AWD,"2.3 турбо бензин, 6-ст. автомат",,,205,5,4.68,,20300,2300,,Mazda,CX-7,,2.3 Turbo,auto
 cx7-12,,,Mazda CX-7 2.3 Turbo,2012,petrol,suv,mid,8900,,5.2,,12,,,,,880,,238,8.3,AWD,"2.3 турбо бензин, 6-ст. автомат",,,205,5,4.68,,20400,2300,,Mazda,CX-7,,2.3 Turbo,auto
 cx9-16,,,Mazda CX-9 2.5 Turbo (2-го покоління),2016,petrol,suv,large,17900,2026-12-17,7.6,,10,,,,,700,,250,7.5,AWD,"2.5 турбо бензин, 6-ст. автомат",,,220,7,5.08,,38300,2500,,Mazda,CX-9,2-го покоління,2.5 Turbo,auto
 cx9-17,,,Mazda CX-9 2.5 Turbo (2-го покоління),2017,petrol,suv,large,19000,2026-12-17,7.6,,10,,,,,655,,250,7.5,AWD,"2.5 турбо бензин, 6-ст. автомат",,,220,7,5.08,,38300,2500,,Mazda,CX-9,2-го покоління,2.5 Turbo,auto
@@ -3631,13 +3631,13 @@ gle-22,,,Mercedes GLE 450 4Matic (V167),2022,petrol,suv,large,73000,2026-12-17,1
 gle-23,,,Mercedes GLE 450 4Matic (V167),2023,petrol,suv,large,87500,2026-12-17,11,,11,,,213,,615,,367,5.7,AWD,"3.0 турбо рядний 6-цил. бензин м'який гібрид, 9-ст. автомат",,,205,5,4.92,,93900,3000,,Mercedes,GLE,V167,450 4Matic,auto
 gle-24,,,Mercedes GLE 450 4Matic (V167),2024,petrol,suv,large,77400,2026-12-17,11,,11,,,213,,545,,367,5.7,AWD,"3.0 турбо рядний 6-цил. бензин м'який гібрид, 9-ст. автомат",,,205,5,4.92,,94400,3000,,Mercedes,GLE,V167,450 4Matic,auto
 gle-25,,,Mercedes GLE 450 4Matic (V167),2025,petrol,suv,large,80600,,11,,11,,,213,,470,,367,5.7,AWD,"3.0 турбо рядний 6-цил. бензин м'який гібрид, 9-ст. автомат",,,205,5,4.92,,94800,3000,,Mercedes,GLE,V167,450 4Matic,auto
-merc-glk-09,,,Mercedes GLK 220 CDI,2009,diesel,suv,compact,12500,,6,,6.5,,,,,1625,,170,8.8,AWD,"2.1 дизель, 7-ст. автомат",,,180,5,4.54,,38900,2100,,Mercedes,GLK,,220 CDI,auto
-merc-glk-10,,,Mercedes GLK 220 CDI,2010,diesel,suv,compact,13300,,6,,6.5,,,,,1550,,170,8.8,AWD,"2.1 дизель, 7-ст. автомат",,,180,5,4.54,,38900,2100,,Mercedes,GLK,,220 CDI,auto
-merc-glk-11,,,Mercedes GLK 220 CDI,2011,diesel,suv,compact,14200,,6,,6.5,,,,,1480,,170,8.8,AWD,"2.1 дизель, 7-ст. автомат",,,180,5,4.54,,39000,2100,,Mercedes,GLK,,220 CDI,auto
-merc-glk-12,,,Mercedes GLK 220 CDI,2012,diesel,suv,compact,15000,,6,,6.5,,,,,1405,,170,8.8,AWD,"2.1 дизель, 7-ст. автомат",,,180,5,4.54,,38800,2100,,Mercedes,GLK,,220 CDI,auto
-merc-glk-13,,,Mercedes GLK 220 CDI,2013,diesel,suv,compact,16000,,6,,6.5,,,,,1335,,170,8.8,AWD,"2.1 дизель, 7-ст. автомат",,,180,5,4.54,,38900,2100,,Mercedes,GLK,,220 CDI,auto
-merc-glk-14,,,Mercedes GLK 220 CDI,2014,diesel,suv,compact,17000,,6,,6.5,,,,,1265,,170,8.8,AWD,"2.1 дизель, 7-ст. автомат",,,180,5,4.54,,38800,2100,,Mercedes,GLK,,220 CDI,auto
-merc-glk-15,,,Mercedes GLK 220 CDI,2015,diesel,suv,compact,18100,,6,,6.5,,,,,1190,,170,8.8,AWD,"2.1 дизель, 7-ст. автомат",,,180,5,4.54,,38900,2100,,Mercedes,GLK,,220 CDI,auto
+merc-glk-09,,,Mercedes GLK 220 CDI,2009,diesel,suv,compact,12900,2026-12-17,6,,6.5,,,,,1625,,170,8.8,AWD,"2.1 дизель, 7-ст. автомат",,,180,5,4.54,,38900,2100,,Mercedes,GLK,,220 CDI,auto
+merc-glk-10,,,Mercedes GLK 220 CDI,2010,diesel,suv,compact,14000,2026-12-17,6,,6.5,,,,,1550,,170,8.8,AWD,"2.1 дизель, 7-ст. автомат",,,180,5,4.54,,38900,2100,,Mercedes,GLK,,220 CDI,auto
+merc-glk-11,,,Mercedes GLK 220 CDI,2011,diesel,suv,compact,13200,2026-12-17,6,,6.5,,,,,1480,,170,8.8,AWD,"2.1 дизель, 7-ст. автомат",,,180,5,4.54,,39000,2100,,Mercedes,GLK,,220 CDI,auto
+merc-glk-12,,,Mercedes GLK 220 CDI,2012,diesel,suv,compact,15600,2026-12-17,6,,6.5,,,,,1405,,170,8.8,AWD,"2.1 дизель, 7-ст. автомат",,,180,5,4.54,,38800,2100,,Mercedes,GLK,,220 CDI,auto
+merc-glk-13,,,Mercedes GLK 220 CDI,2013,diesel,suv,compact,17000,2026-12-17,6,,6.5,,,,,1335,,170,8.8,AWD,"2.1 дизель, 7-ст. автомат",,,180,5,4.54,,38900,2100,,Mercedes,GLK,,220 CDI,auto
+merc-glk-14,,,Mercedes GLK 220 CDI,2014,diesel,suv,compact,15300,2026-12-17,6,,6.5,,,,,1265,,170,8.8,AWD,"2.1 дизель, 7-ст. автомат",,,180,5,4.54,,38800,2100,,Mercedes,GLK,,220 CDI,auto
+merc-glk-15,,,Mercedes GLK 220 CDI,2015,diesel,suv,compact,18600,2026-12-17,6,,6.5,,,,,1190,,170,8.8,AWD,"2.1 дизель, 7-ст. автомат",,,180,5,4.54,,38900,2100,,Mercedes,GLK,,220 CDI,auto
 merc-gls-x166-16,,,Mercedes GLS 350 d (X166),2016,diesel,suv,large,36900,,7.7,,8.5,,,,,1120,,258,7.8,AWD,"3.0 V6 дизель, 9-ст. автомат",,,210,7,5.13,,89400,3000,,Mercedes,GLS,X166,350 d,auto
 merc-gls-x166-17,,,Mercedes GLS 350 d (X166),2017,diesel,suv,large,40000,,7.7,,8.5,,,,,1050,,258,7.8,AWD,"3.0 V6 дизель, 9-ст. автомат",,,210,7,5.13,,89400,3000,,Mercedes,GLS,X166,350 d,auto
 merc-gls-x166-18,,,Mercedes GLS 350 d (X166),2018,diesel,suv,large,43300,,7.7,,8.5,,,,,975,,258,7.8,AWD,"3.0 V6 дизель, 9-ст. автомат",,,210,7,5.13,,89300,3000,,Mercedes,GLS,X166,350 d,auto
@@ -3815,11 +3815,11 @@ eclipse-cross-21,,,Mitsubishi Eclipse Cross 1.5T,2021,petrol,suv,compact,19000,2
 eclipse-cross-22,,,Mitsubishi Eclipse Cross 1.5T,2022,petrol,suv,compact,19500,2026-12-17,7.7,,8,,,,,430,,152,9.3,AWD,,,,,,,,27300,1500,,Mitsubishi,Eclipse Cross,,1.5T,cvt
 eclipse-cross-23,,,Mitsubishi Eclipse Cross 1.5T,2023,petrol,suv,compact,23800,2026-12-17,7.7,,8,,,,,385,,152,9.3,AWD,,,,,,,,27200,1500,,Mitsubishi,Eclipse Cross,,1.5T,cvt
 eclipse-cross-24,,,Mitsubishi Eclipse Cross 1.5T,2024,petrol,suv,compact,23500,2026-12-17,7.7,,8,,,,,340,,152,9.3,AWD,,,,,,,,27200,1500,,Mitsubishi,Eclipse Cross,,1.5T,cvt
-galant-04,,,Mitsubishi Grandis 2.4,2004,petrol,mpv,mid,5350,,4.8,,10.5,,,,,1240,,165,10.6,FWD,"2.4 бензин, 4-ст. автомат",,,155,7,4.77,"Рідкісний семимісний мінівен, дешевий у купівлі й ремонті.",17200,2400,,Mitsubishi,Grandis,,2.4,auto
+galant-04,,,Mitsubishi Grandis 2.4,2004,petrol,mpv,mid,5300,2026-12-17,4.8,,10.5,,,,,1240,,165,10.6,FWD,"2.4 бензин, 4-ст. автомат",,,155,7,4.77,"Рідкісний семимісний мінівен, дешевий у купівлі й ремонті.",17200,2400,,Mitsubishi,Grandis,,2.4,auto
 galant-05,,,Mitsubishi Grandis 2.4,2005,petrol,mpv,mid,5600,,4.8,,10.5,,,,,1195,,165,10.6,FWD,"2.4 бензин, 4-ст. автомат",,,155,7,4.77,"Рідкісний семимісний мінівен, дешевий у купівлі й ремонті.",17100,2400,,Mitsubishi,Grandis,,2.4,auto
-galant-06,,,Mitsubishi Grandis 2.4,2006,petrol,mpv,mid,5900,,4.8,,10.5,,,,,1150,,165,10.6,FWD,"2.4 бензин, 4-ст. автомат",,,155,7,4.77,"Рідкісний семимісний мінівен, дешевий у купівлі й ремонті.",17200,2400,,Mitsubishi,Grandis,,2.4,auto
-galant-07,,,Mitsubishi Grandis 2.4,2007,petrol,mpv,mid,6200,,4.8,,10.5,,,,,1105,,165,10.6,FWD,"2.4 бензин, 4-ст. автомат",,,155,7,4.77,,17200,2400,,Mitsubishi,Grandis,,2.4,auto
-galant-08,,,Mitsubishi Grandis 2.4,2008,petrol,mpv,mid,6500,,4.8,,10.5,,,,,1060,,165,10.6,FWD,"2.4 бензин, 4-ст. автомат",,,155,7,4.77,,17100,2400,,Mitsubishi,Grandis,,2.4,auto
+galant-06,,,Mitsubishi Grandis 2.4,2006,petrol,mpv,mid,5600,2026-12-17,4.8,,10.5,,,,,1150,,165,10.6,FWD,"2.4 бензин, 4-ст. автомат",,,155,7,4.77,"Рідкісний семимісний мінівен, дешевий у купівлі й ремонті.",17200,2400,,Mitsubishi,Grandis,,2.4,auto
+galant-07,,,Mitsubishi Grandis 2.4,2007,petrol,mpv,mid,6000,2026-12-17,4.8,,10.5,,,,,1105,,165,10.6,FWD,"2.4 бензин, 4-ст. автомат",,,155,7,4.77,,17200,2400,,Mitsubishi,Grandis,,2.4,auto
+galant-08,,,Mitsubishi Grandis 2.4,2008,petrol,mpv,mid,6400,2026-12-17,4.8,,10.5,,,,,1060,,165,10.6,FWD,"2.4 бензин, 4-ст. автомат",,,155,7,4.77,,17100,2400,,Mitsubishi,Grandis,,2.4,auto
 galant-09,,,Mitsubishi Grandis 2.4,2009,petrol,mpv,mid,6800,,4.8,,10.5,,,,,1015,,165,10.6,FWD,"2.4 бензин, 4-ст. автомат",,,155,7,4.77,,17100,2400,,Mitsubishi,Grandis,,2.4,auto
 galant-10,,,Mitsubishi Grandis 2.4,2010,petrol,mpv,mid,7200,,4.8,,10.5,,,,,970,,165,10.6,FWD,"2.4 бензин, 4-ст. автомат",,,155,7,4.77,,17200,2400,,Mitsubishi,Grandis,,2.4,auto
 l200-15,,,Mitsubishi L200 2.4 DI-D,2015,diesel,pickup,mid,16600,,6.8,,8,,,,,745,,181,10.5,AWD,"2.4 турбо дизель, 6-ст. автомат, знижена передача",,,220,5,5.3,,39200,2400,,Mitsubishi,L200,4-го покоління,2.4 DI-D,auto
@@ -4389,13 +4389,13 @@ peugeot308-t7-10,,,Peugeot 308 1.6 HDi (T7),2010,diesel,hatch,compact,5500,2026-
 peugeot308-t7-11,,,Peugeot 308 1.6 HDi (T7),2011,diesel,hatch,compact,5600,2026-12-17,5.1,,5,,,,,925,,112,11.3,FWD,"1.6 дизель, 5-ст. механіка",,,145,5,4.28,,14500,1600,,Peugeot,308,1-го покоління (T7),1.6 HDi,manual
 peugeot308-t7-12,,,Peugeot 308 1.6 HDi (T7),2012,diesel,hatch,compact,6200,2026-12-17,5.1,,5,,,,,880,,112,11.3,FWD,"1.6 дизель, 5-ст. механіка",,,145,5,4.28,,14500,1600,,Peugeot,308,1-го покоління (T7),1.6 HDi,manual
 peugeot308-t7-13,,,Peugeot 308 1.6 HDi (T7),2013,diesel,hatch,compact,6400,2026-12-17,5.1,,5,,,,,835,,112,11.3,FWD,"1.6 дизель, 5-ст. механіка",,,145,5,4.28,,14600,1600,,Peugeot,308,1-го покоління (T7),1.6 HDi,manual
-peugeot407-04,,,Peugeot 407 2.0 HDi,2004,diesel,sedan,mid,4600,,4.3,,6.5,,,,,1240,,136,10.0,FWD,"2.0 дизель, 6-ст. автомат",,,145,5,4.68,,13100,2000,,Peugeot,407,,2.0 HDi,auto
-peugeot407-05,,,Peugeot 407 2.0 HDi,2005,diesel,sedan,mid,4800,,4.3,,6.5,,,,,1195,,136,10.0,FWD,"2.0 дизель, 6-ст. автомат",,,145,5,4.68,,13100,2000,,Peugeot,407,,2.0 HDi,auto
-peugeot407-06,,,Peugeot 407 2.0 HDi,2006,diesel,sedan,mid,5000,,4.3,,6.5,,,,,1150,,136,10.0,FWD,"2.0 дизель, 6-ст. автомат",,,145,5,4.68,,13100,2000,,Peugeot,407,,2.0 HDi,auto
-peugeot407-07,,,Peugeot 407 2.0 HDi,2007,diesel,sedan,mid,5300,,4.3,,6.5,,,,,1105,,136,10.0,FWD,"2.0 дизель, 6-ст. автомат",,,145,5,4.68,,13300,2000,,Peugeot,407,,2.0 HDi,auto
-peugeot407-08,,,Peugeot 407 2.0 HDi,2008,diesel,sedan,mid,5500,,4.3,,6.5,,,,,1060,,136,10.0,FWD,"2.0 дизель, 6-ст. автомат",,,145,5,4.68,,13200,2000,,Peugeot,407,,2.0 HDi,auto
-peugeot407-09,,,Peugeot 407 2.0 HDi,2009,diesel,sedan,mid,5700,,4.3,,6.5,,,,,1015,,136,10.0,FWD,"2.0 дизель, 6-ст. автомат",,,145,5,4.68,,13100,2000,,Peugeot,407,,2.0 HDi,auto
-peugeot407-10,,,Peugeot 407 2.0 HDi,2010,diesel,sedan,mid,6000,,4.3,,6.5,,,,,970,,136,10.0,FWD,"2.0 дизель, 6-ст. автомат",,,145,5,4.68,,13200,2000,,Peugeot,407,,2.0 HDi,auto
+peugeot407-04,,,Peugeot 407 2.0 HDi,2004,diesel,sedan,mid,3600,2026-12-17,4.3,,6.5,,,,,1240,,136,10.0,FWD,"2.0 дизель, 6-ст. автомат",,,145,5,4.68,,13100,2000,,Peugeot,407,,2.0 HDi,auto
+peugeot407-05,,,Peugeot 407 2.0 HDi,2005,diesel,sedan,mid,3900,2026-12-17,4.3,,6.5,,,,,1195,,136,10.0,FWD,"2.0 дизель, 6-ст. автомат",,,145,5,4.68,,13100,2000,,Peugeot,407,,2.0 HDi,auto
+peugeot407-06,,,Peugeot 407 2.0 HDi,2006,diesel,sedan,mid,4200,2026-12-17,4.3,,6.5,,,,,1150,,136,10.0,FWD,"2.0 дизель, 6-ст. автомат",,,145,5,4.68,,13100,2000,,Peugeot,407,,2.0 HDi,auto
+peugeot407-07,,,Peugeot 407 2.0 HDi,2007,diesel,sedan,mid,4600,2026-12-17,4.3,,6.5,,,,,1105,,136,10.0,FWD,"2.0 дизель, 6-ст. автомат",,,145,5,4.68,,13300,2000,,Peugeot,407,,2.0 HDi,auto
+peugeot407-08,,,Peugeot 407 2.0 HDi,2008,diesel,sedan,mid,4300,2026-12-17,4.3,,6.5,,,,,1060,,136,10.0,FWD,"2.0 дизель, 6-ст. автомат",,,145,5,4.68,,13200,2000,,Peugeot,407,,2.0 HDi,auto
+peugeot407-09,,,Peugeot 407 2.0 HDi,2009,diesel,sedan,mid,5500,2026-12-17,4.3,,6.5,,,,,1015,,136,10.0,FWD,"2.0 дизель, 6-ст. автомат",,,145,5,4.68,,13100,2000,,Peugeot,407,,2.0 HDi,auto
+peugeot407-10,,,Peugeot 407 2.0 HDi,2010,diesel,sedan,mid,5400,2026-12-17,4.3,,6.5,,,,,970,,136,10.0,FWD,"2.0 дизель, 6-ст. автомат",,,145,5,4.68,,13200,2000,,Peugeot,407,,2.0 HDi,auto
 5008-17,,,Peugeot 5008 1.5 BlueHDi,2017,diesel,suv,mid,16500,,7.7,,5.5,,,153,,655,,130,11,FWD,"1.5 турбо дизель, 8-ст. автомат",,,190,7,4.64,,36900,1500,,Peugeot,5008,,1.5 BlueHDi,auto
 5008-18,,,Peugeot 5008 1.5 BlueHDi,2018,diesel,suv,mid,17900,,7.7,,5.5,,,153,,610,,130,11,FWD,"1.5 турбо дизель, 8-ст. автомат",,,190,7,4.64,,36900,1500,,Peugeot,5008,,1.5 BlueHDi,auto
 5008-19,,,Peugeot 5008 1.5 BlueHDi,2019,diesel,suv,mid,19300,2026-12-17,7.7,,5.5,,,153,,565,,130,11,FWD,"1.5 турбо дизель, 8-ст. автомат",,,190,7,4.64,,36900,1500,,Peugeot,5008,,1.5 BlueHDi,auto
@@ -4487,13 +4487,13 @@ macan15-16,,,Porsche Macan S,2016,petrol,suv,mid,32000,,9,,10,,,,,1120,,340,5.4,
 macan15-17,,,Porsche Macan S,2017,petrol,suv,mid,37900,,9,,10,,,,,1045,,340,5.4,AWD,"3.0 V6 бітурбо бензин, 7-ст. робот PDK",,,195,5,4.68,,90500,3000,,Porsche,Macan,1-го покоління,S 3.0 V6 бітурбо бензин,robot
 macan15-19,,,Porsche Macan S,2019,petrol,suv,mid,39300,2026-12-17,9,,10,,,,,905,,340,5.4,AWD,"3.0 V6 бітурбо бензин, 7-ст. робот PDK",,,195,5,4.68,,91700,3000,,Porsche,Macan,1-го покоління,S 3.0 V6 бітурбо бензин,robot
 macan15-21,,,Porsche Macan S,2021,petrol,suv,mid,48300,2026-12-17,9,,10,,,,,760,,340,5.4,AWD,"3.0 V6 бітурбо бензин, 7-ст. робот PDK",,,195,5,4.68,,90600,3000,,Porsche,Macan,1-го покоління,S 3.0 V6 бітурбо бензин,robot
-panamera1-10,,,Porsche Panamera 4 (970),2010,petrol,liftback,large,25900,,6.8,,11,,,,,1550,,300,6.1,AWD,"3.6 V6 бензин, 7-ст. робот PDK",,,135,4,4.97,,86900,3600,,Porsche,Panamera,970,4,robot
-panamera1-11,,,Porsche Panamera 4 (970),2011,petrol,liftback,large,27800,,6.8,,11,,,,,1480,,300,6.1,AWD,"3.6 V6 бензин, 7-ст. робот PDK",,,135,4,4.97,,86900,3600,,Porsche,Panamera,970,4,robot
-panamera1-12,,,Porsche Panamera 4 (970),2012,petrol,liftback,large,29800,,6.8,,11,,,,,1410,,300,6.1,AWD,"3.6 V6 бензин, 7-ст. робот PDK",,,135,4,4.97,,86800,3600,,Porsche,Panamera,970,4,robot
-panamera1-13,,,Porsche Panamera 4 (970),2013,petrol,liftback,large,32000,,6.8,,11,,,,,1335,,300,6.1,AWD,"3.6 V6 бензин, 7-ст. робот PDK",,,135,4,4.97,,86900,3600,,Porsche,Panamera,970,4,robot
-panamera1-14,,,Porsche Panamera 4 (970),2014,petrol,liftback,large,34300,,6.8,,11,,,,,1265,,300,6.1,AWD,"3.6 V6 бензин, 7-ст. робот PDK",,,135,4,4.97,,86800,3600,,Porsche,Panamera,970,4,robot
+panamera1-10,,,Porsche Panamera 4 (970),2010,petrol,liftback,large,20000,2026-12-17,6.8,,11,,,,,1550,,300,6.1,AWD,"3.6 V6 бензин, 7-ст. робот PDK",,,135,4,4.97,,86900,3600,,Porsche,Panamera,970,4,robot
+panamera1-11,,,Porsche Panamera 4 (970),2011,petrol,liftback,large,21000,2026-12-17,6.8,,11,,,,,1480,,300,6.1,AWD,"3.6 V6 бензин, 7-ст. робот PDK",,,135,4,4.97,,86900,3600,,Porsche,Panamera,970,4,robot
+panamera1-12,,,Porsche Panamera 4 (970),2012,petrol,liftback,large,20800,2026-12-17,6.8,,11,,,,,1410,,300,6.1,AWD,"3.6 V6 бензин, 7-ст. робот PDK",,,135,4,4.97,,86800,3600,,Porsche,Panamera,970,4,robot
+panamera1-13,,,Porsche Panamera 4 (970),2013,petrol,liftback,large,29900,2026-12-17,6.8,,11,,,,,1335,,300,6.1,AWD,"3.6 V6 бензин, 7-ст. робот PDK",,,135,4,4.97,,86900,3600,,Porsche,Panamera,970,4,robot
+panamera1-14,,,Porsche Panamera 4 (970),2014,petrol,liftback,large,31500,2026-12-17,6.8,,11,,,,,1265,,300,6.1,AWD,"3.6 V6 бензин, 7-ст. робот PDK",,,135,4,4.97,,86800,3600,,Porsche,Panamera,970,4,robot
 panamera1-15,,,Porsche Panamera 4 (970),2015,petrol,liftback,large,36800,,6.8,,11,,,,,1190,,300,6.1,AWD,"3.6 V6 бензин, 7-ст. робот PDK",,,135,4,4.97,,86800,3600,,Porsche,Panamera,970,4,robot
-panamera1-16,,,Porsche Panamera 4 (970),2016,petrol,liftback,large,39500,,6.8,,11,,,,,1120,,300,6.1,AWD,"3.6 V6 бензин, 7-ст. робот PDK",,,135,4,4.97,,86800,3600,,Porsche,Panamera,970,4,robot
+panamera1-16,,,Porsche Panamera 4 (970),2016,petrol,liftback,large,33600,2026-12-17,6.8,,11,,,,,1120,,300,6.1,AWD,"3.6 V6 бензин, 7-ст. робот PDK",,,135,4,4.97,,86800,3600,,Porsche,Panamera,970,4,robot
 taycan-20,,,Porsche Taycan 4S,2020,ev,sedan,large,59500,2026-12-17,12.7,,22,,,,,745,,530,4,AWD,"Електро, два мотори, 800 V",79.2,380,125,4,4.96,,92200,,3,Porsche,Taycan,,4S,none
 taycan-22,,,Porsche Taycan 4S,2022,ev,sedan,large,69300,2026-12-17,12.7,,22,,,,,615,,530,4,AWD,"Електро, два мотори, 800 V",79.2,380,125,4,4.96,,101600,,3,Porsche,Taycan,,4S,none
 taycan-23,,,Porsche Taycan 4S,2023,ev,sedan,large,61200,2026-12-17,12.7,,22,,,,,550,,530,4,AWD,"Електро, два мотори, 800 V",79.2,380,125,4,4.96,,106200,,3,Porsche,Taycan,,4S,none
@@ -4609,9 +4609,9 @@ duster1-14,,,Renault Duster 1.5 dCi 4x4 (1-го покоління),2014,diesel,
 duster1-15,,,Renault Duster 1.5 dCi 4x4 (1-го покоління),2015,diesel,suv,compact,10500,,5.1,,5.5,,,,,745,,110,12.5,AWD,"1.5 дизель, 6-ст. механіка",,,210,5,4.31,,20300,1500,,Renault,Duster,1-го покоління,1.5 dCi 4x4,manual
 duster1-16,,,Renault Duster 1.5 dCi 4x4 (1-го покоління),2016,diesel,suv,compact,10700,2026-12-17,5.1,,5.5,,,,,700,,110,12.5,AWD,"1.5 дизель, 6-ст. механіка",,,210,5,4.31,,20400,1500,,Renault,Duster,1-го покоління,1.5 dCi 4x4,manual
 duster1-17,,,Renault Duster 1.5 dCi 4x4 (1-го покоління),2017,diesel,suv,compact,11000,2026-12-17,5.1,,5.5,,,,,655,,110,12.5,AWD,"1.5 дизель, 6-ст. механіка",,,210,5,4.31,,20400,1500,,Renault,Duster,1-го покоління,1.5 dCi 4x4,manual
-fluence-10,,,Renault Fluence 1.6,2010,petrol,sedan,compact,5500,,5,,7.5,,,,,970,,110,11.2,FWD,"1.6 бензин, варіатор",,,155,5,4.62,,13600,1600,,Renault,Fluence,,1.6,cvt
-fluence-11,,,Renault Fluence 1.6,2011,petrol,sedan,compact,5800,,5,,7.5,,,,,925,,110,11.2,FWD,"1.6 бензин, варіатор",,,155,5,4.62,,13600,1600,,Renault,Fluence,,1.6,cvt
-fluence-12,,,Renault Fluence 1.6,2012,petrol,sedan,compact,6100,,5,,7.5,,,,,880,,110,11.2,FWD,"1.6 бензин, варіатор",,,155,5,4.62,,13600,1600,,Renault,Fluence,,1.6,cvt
+fluence-10,,,Renault Fluence 1.6,2010,petrol,sedan,compact,6100,2026-12-17,5,,7.5,,,,,970,,110,11.2,FWD,"1.6 бензин, варіатор",,,155,5,4.62,,13600,1600,,Renault,Fluence,,1.6,cvt
+fluence-11,,,Renault Fluence 1.6,2011,petrol,sedan,compact,6200,2026-12-17,5,,7.5,,,,,925,,110,11.2,FWD,"1.6 бензин, варіатор",,,155,5,4.62,,13600,1600,,Renault,Fluence,,1.6,cvt
+fluence-12,,,Renault Fluence 1.6,2012,petrol,sedan,compact,6400,2026-12-17,5,,7.5,,,,,880,,110,11.2,FWD,"1.6 бензин, варіатор",,,155,5,4.62,,13600,1600,,Renault,Fluence,,1.6,cvt
 fluence-13,,,Renault Fluence 1.6,2013,petrol,sedan,compact,6400,,5,,7.5,,,,,835,,110,11.2,FWD,"1.6 бензин, варіатор",,,155,5,4.62,"Дешевий, просторий, нелюбимий седан. Простий мотор; уникайте втомлених варіаторів.",13600,1600,,Renault,Fluence,,1.6,cvt
 fluence-14,,,Renault Fluence 1.6,2014,petrol,sedan,compact,6700,,5,,7.5,,,,,790,,110,11.2,FWD,"1.6 бензин, варіатор",,,155,5,4.62,,13500,1600,,Renault,Fluence,,1.6,cvt
 fluence-15,,,Renault Fluence 1.6,2015,petrol,sedan,compact,7100,,5,,7.5,,,,,745,,110,11.2,FWD,"1.6 бензин, варіатор",,,155,5,4.62,,13600,1600,,Renault,Fluence,,1.6,cvt
@@ -4643,8 +4643,8 @@ gscenic2-20-07,,,Renault Grand Scenic 2.0 (2-го покоління),2007,petro
 gscenic2-20-08,,,Renault Grand Scenic 2.0 (2-го покоління),2008,petrol,mpv,compact,5800,2026-12-17,6,,9.2,,,,,1060,,135,11.2,FWD,"2.0 бензин, 4-ст. автомат",,,150,7,4.49,7-місний компактвен,28200,2000,,Renault,Grand Scenic,2-го покоління,2.0,auto
 gscenic2-20-09,,,Renault Grand Scenic 2.0 (2-го покоління),2009,petrol,mpv,compact,6700,2026-12-17,6,,9.2,,,,,1015,,135,11.2,FWD,"2.0 бензин, 4-ст. автомат",,,150,7,4.49,7-місний компактвен,27900,2000,,Renault,Grand Scenic,2-го покоління,2.0,auto
 kadjar-15,,,Renault Kadjar 1.3 TCe,2015,petrol,suv,compact,10900,,7.4,,6.5,,,,,745,,140,10.2,FWD,"1.3 турбо бензин, 7-ст. робот DCT",,,190,5,4.49,,27600,1300,,Renault,Kadjar,,1.3 TCe,robot
-kadjar-16,,,Renault Kadjar 1.3 TCe,2016,petrol,suv,compact,11800,,7.4,,6.5,,,,,700,,140,10.2,FWD,"1.3 турбо бензин, 7-ст. робот DCT",,,190,5,4.49,,27700,1300,,Renault,Kadjar,,1.3 TCe,robot
-kadjar-17,,,Renault Kadjar 1.3 TCe,2017,petrol,suv,compact,12800,,7.4,,6.5,,,,,655,,140,10.2,FWD,"1.3 турбо бензин, 7-ст. робот DCT",,,190,5,4.49,,27800,1300,,Renault,Kadjar,,1.3 TCe,robot
+kadjar-16,,,Renault Kadjar 1.3 TCe,2016,petrol,suv,compact,13200,2026-12-17,7.4,,6.5,,,,,700,,140,10.2,FWD,"1.3 турбо бензин, 7-ст. робот DCT",,,190,5,4.49,,27700,1300,,Renault,Kadjar,,1.3 TCe,robot
+kadjar-17,,,Renault Kadjar 1.3 TCe,2017,petrol,suv,compact,11800,2026-12-17,7.4,,6.5,,,,,655,,140,10.2,FWD,"1.3 турбо бензин, 7-ст. робот DCT",,,190,5,4.49,,27800,1300,,Renault,Kadjar,,1.3 TCe,robot
 kadjar-18,,,Renault Kadjar 1.3 TCe,2018,petrol,suv,compact,13900,,7.4,,6.5,,,,,610,,140,10.2,FWD,"1.3 турбо бензин, 7-ст. робот DCT",,,190,5,4.49,,27900,1300,,Renault,Kadjar,,1.3 TCe,robot
 kadjar-21,,,Renault Kadjar 1.3 TCe,2021,petrol,suv,compact,17300,,7.4,,6.5,,,,,475,,140,10.2,FWD,"1.3 турбо бензин, 7-ст. робот DCT",,,190,5,4.49,,27600,1300,,Renault,Kadjar,,1.3 TCe,robot
 kadjar-22,,,Renault Kadjar 1.3 TCe,2022,petrol,suv,compact,18800,,7.4,,6.5,,,,,430,,140,10.2,FWD,"1.3 турбо бензин, 7-ст. робот DCT",,,190,5,4.49,,27800,1300,,Renault,Kadjar,,1.3 TCe,robot
@@ -4666,13 +4666,13 @@ kangoo-18,,,Renault Kangoo 1.5 Blue dCi,2018,diesel,mpv,compact,12600,2026-12-17
 kangoo-19,,,Renault Kangoo 1.5 Blue dCi,2019,diesel,mpv,compact,12500,2026-12-17,9,,5.5,,,,,565,,115,12,FWD,"1.5 турбо дизель, 6-ст. механіка",,,170,5,4.49,,43400,1500,,Renault,Kangoo,,1.5 Blue dCi,manual
 kangoo-20,,,Renault Kangoo 1.5 Blue dCi,2020,diesel,mpv,compact,13400,2026-12-17,9,,5.5,,,,,520,,115,12,FWD,"1.5 турбо дизель, 6-ст. механіка",,,170,5,4.49,,43400,1500,,Renault,Kangoo,,1.5 Blue dCi,manual
 kangoo-21,,,Renault Kangoo 1.5 Blue dCi,2021,diesel,mpv,compact,24550,,9,,5.5,,,,,475,,115,12,FWD,"1.5 турбо дизель, 6-ст. механіка",,,170,5,4.49,,42800,1500,,Renault,Kangoo,,1.5 Blue dCi,manual
-laguna3-08,,,Renault Laguna 1.5 dCi (3-го покоління),2008,diesel,liftback,mid,5700,,4.2,,5.5,,,,,1060,,110,11.7,FWD,"1.5 дизель, 6-ст. механіка",,,145,5,4.70,,13400,1500,,Renault,Laguna,3-го покоління,1.5 dCi,manual
-laguna3-09,,,Renault Laguna 1.5 dCi (3-го покоління),2009,diesel,liftback,mid,6000,,4.2,,5.5,,,,,1015,,110,11.7,FWD,"1.5 дизель, 6-ст. механіка",,,145,5,4.70,,13500,1500,,Renault,Laguna,3-го покоління,1.5 dCi,manual
-laguna3-10,,,Renault Laguna 1.5 dCi (3-го покоління),2010,diesel,liftback,mid,6200,,4.2,,5.5,,,,,970,,110,11.7,FWD,"1.5 дизель, 6-ст. механіка",,,145,5,4.70,,13400,1500,,Renault,Laguna,3-го покоління,1.5 dCi,manual
-laguna3-11,,,Renault Laguna 1.5 dCi (3-го покоління),2011,diesel,liftback,mid,6500,,4.2,,5.5,,,,,925,,110,11.7,FWD,"1.5 дизель, 6-ст. механіка",,,145,5,4.70,,13400,1500,,Renault,Laguna,3-го покоління,1.5 dCi,manual
-laguna3-12,,,Renault Laguna 1.5 dCi (3-го покоління),2012,diesel,liftback,mid,6800,,4.2,,5.5,,,,,880,,110,11.7,FWD,"1.5 дизель, 6-ст. механіка",,,145,5,4.70,,13500,1500,,Renault,Laguna,3-го покоління,1.5 dCi,manual
-laguna3-13,,,Renault Laguna 1.5 dCi (3-го покоління),2013,diesel,liftback,mid,7100,,4.2,,5.5,,,,,835,,110,11.7,FWD,"1.5 дизель, 6-ст. механіка",,,145,5,4.70,,13500,1500,,Renault,Laguna,3-го покоління,1.5 dCi,manual
-laguna3-14,,,Renault Laguna 1.5 dCi (3-го покоління),2014,diesel,liftback,mid,7400,,4.2,,5.5,,,,,790,,110,11.7,FWD,"1.5 дизель, 6-ст. механіка",,,145,5,4.70,,13500,1500,,Renault,Laguna,3-го покоління,1.5 dCi,manual
+laguna3-08,,,Renault Laguna 1.5 dCi (3-го покоління),2008,diesel,liftback,mid,5800,2026-12-17,4.2,,5.5,,,,,1060,,110,11.7,FWD,"1.5 дизель, 6-ст. механіка",,,145,5,4.70,,13400,1500,,Renault,Laguna,3-го покоління,1.5 dCi,manual
+laguna3-09,,,Renault Laguna 1.5 dCi (3-го покоління),2009,diesel,liftback,mid,5800,2026-12-17,4.2,,5.5,,,,,1015,,110,11.7,FWD,"1.5 дизель, 6-ст. механіка",,,145,5,4.70,,13500,1500,,Renault,Laguna,3-го покоління,1.5 dCi,manual
+laguna3-10,,,Renault Laguna 1.5 dCi (3-го покоління),2010,diesel,liftback,mid,6200,2026-12-17,4.2,,5.5,,,,,970,,110,11.7,FWD,"1.5 дизель, 6-ст. механіка",,,145,5,4.70,,13400,1500,,Renault,Laguna,3-го покоління,1.5 dCi,manual
+laguna3-11,,,Renault Laguna 1.5 dCi (3-го покоління),2011,diesel,liftback,mid,7000,2026-12-17,4.2,,5.5,,,,,925,,110,11.7,FWD,"1.5 дизель, 6-ст. механіка",,,145,5,4.70,,13400,1500,,Renault,Laguna,3-го покоління,1.5 dCi,manual
+laguna3-12,,,Renault Laguna 1.5 dCi (3-го покоління),2012,diesel,liftback,mid,7200,2026-12-17,4.2,,5.5,,,,,880,,110,11.7,FWD,"1.5 дизель, 6-ст. механіка",,,145,5,4.70,,13500,1500,,Renault,Laguna,3-го покоління,1.5 dCi,manual
+laguna3-13,,,Renault Laguna 1.5 dCi (3-го покоління),2013,diesel,liftback,mid,8000,2026-12-17,4.2,,5.5,,,,,835,,110,11.7,FWD,"1.5 дизель, 6-ст. механіка",,,145,5,4.70,,13500,1500,,Renault,Laguna,3-го покоління,1.5 dCi,manual
+laguna3-14,,,Renault Laguna 1.5 dCi (3-го покоління),2014,diesel,liftback,mid,7800,2026-12-17,4.2,,5.5,,,,,790,,110,11.7,FWD,"1.5 дизель, 6-ст. механіка",,,145,5,4.70,,13500,1500,,Renault,Laguna,3-го покоління,1.5 dCi,manual
 logan-13,,,Renault Logan 1.5 dCi,2013,diesel,sedan,compact,5800,2026-12-17,7,,4.8,,,100,250,665,140,95,11.9,FWD,,,,155,5,4.35,,13700,1500,,Renault,Logan,2-го покоління,1.5 dCi,manual
 logan-14,,,Renault Logan 1.5 dCi,2014,diesel,sedan,compact,5500,2026-12-17,7,,4.8,,,100,250,625,140,95,11.9,FWD,,,,155,5,4.35,,13500,1500,,Renault,Logan,2-го покоління,1.5 dCi,manual
 logan-15,,,Renault Logan 1.5 dCi,2015,diesel,sedan,compact,5800,2026-12-17,7,,4.8,,,100,250,590,140,95,11.9,FWD,,,,155,5,4.35,,13800,1500,,Renault,Logan,2-го покоління,1.5 dCi,manual
@@ -5092,12 +5092,12 @@ octavia-a7-20-17,,,Skoda Octavia 2.0 TDI універсал (A7),2017,diesel,wag
 octavia-a7-20-18,,,Skoda Octavia 2.0 TDI універсал (A7),2018,diesel,wagon,compact,14000,2026-12-17,5.9,,5,,,,,610,,150,8.6,FWD,"2.0 дизель, 6-ст. робот DSG",,,145,5,4.67,,26300,2000,,Skoda,Octavia,3-го покоління (A7),2.0 TDI,robot
 octavia-a7-20-19,,,Skoda Octavia 2.0 TDI універсал (A7),2019,diesel,wagon,compact,13900,2026-12-17,5.9,,5,,,,,565,,150,8.6,FWD,"2.0 дизель, 6-ст. робот DSG",,,145,5,4.67,,26300,2000,,Skoda,Octavia,3-го покоління (A7),2.0 TDI,robot
 octavia-a7-20-20,,,Skoda Octavia 2.0 TDI універсал (A7),2020,diesel,wagon,compact,18400,2026-12-17,5.9,,5,,,,,520,,150,8.6,FWD,"2.0 дизель, 6-ст. робот DSG",,,145,5,4.67,,26300,2000,,Skoda,Octavia,3-го покоління (A7),2.0 TDI,robot
-rapid-13,,,Skoda Rapid 1.6 MPI,2013,petrol,liftback,compact,6900,,7,,7,,,,,835,,110,10.3,FWD,"1.6 бензин, 6-ст. автомат",,,145,5,4.48,,19300,1600,,Skoda,Rapid,,1.6 MPI,auto
-rapid-14,,,Skoda Rapid 1.6 MPI,2014,petrol,liftback,compact,7300,,7,,7,,,,,790,,110,10.3,FWD,"1.6 бензин, 6-ст. автомат",,,145,5,4.48,,19000,1600,,Skoda,Rapid,,1.6 MPI,auto
-rapid-15,,,Skoda Rapid 1.6 MPI,2015,petrol,liftback,compact,7800,,7,,7,,,,,745,,110,10.3,FWD,"1.6 бензин, 6-ст. автомат",,,145,5,4.48,,18800,1600,,Skoda,Rapid,,1.6 MPI,auto
+rapid-13,,,Skoda Rapid 1.6 MPI,2013,petrol,liftback,compact,7000,2026-12-17,7,,7,,,,,835,,110,10.3,FWD,"1.6 бензин, 6-ст. автомат",,,145,5,4.48,,19300,1600,,Skoda,Rapid,,1.6 MPI,auto
+rapid-14,,,Skoda Rapid 1.6 MPI,2014,petrol,liftback,compact,6900,2026-12-17,7,,7,,,,,790,,110,10.3,FWD,"1.6 бензин, 6-ст. автомат",,,145,5,4.48,,19000,1600,,Skoda,Rapid,,1.6 MPI,auto
+rapid-15,,,Skoda Rapid 1.6 MPI,2015,petrol,liftback,compact,7300,2026-12-17,7,,7,,,,,745,,110,10.3,FWD,"1.6 бензин, 6-ст. автомат",,,145,5,4.48,,18800,1600,,Skoda,Rapid,,1.6 MPI,auto
 rapid-16,,,Skoda Rapid 1.6 MPI,2016,petrol,liftback,compact,8300,2026-12-16,7,,7,,,,,700,,110,10.3,FWD,"1.6 бензин, 6-ст. автомат",,,145,5,4.48,"Бюджетний ліфтбек розміру Octavia, популярний в Україні (частину збирали тут). Автомат Aisin і 1.6 MPI дуже надійні.",18600,1600,,Skoda,Rapid,,1.6 MPI,auto
-rapid-17,,,Skoda Rapid 1.6 MPI,2017,petrol,liftback,compact,8800,,7,,7,,,,,655,,110,10.3,FWD,"1.6 бензин, 6-ст. автомат",,,145,5,4.48,,18400,1600,,Skoda,Rapid,,1.6 MPI,auto
-rapid-18,,,Skoda Rapid 1.6 MPI,2018,petrol,liftback,compact,9900,,7,,7,,,,,610,,110,10.3,FWD,"1.6 бензин, 6-ст. автомат",,,145,5,4.48,,19200,1600,,Skoda,Rapid,,1.6 MPI,auto
+rapid-17,,,Skoda Rapid 1.6 MPI,2017,petrol,liftback,compact,9000,2026-12-17,7,,7,,,,,655,,110,10.3,FWD,"1.6 бензин, 6-ст. автомат",,,145,5,4.48,,18400,1600,,Skoda,Rapid,,1.6 MPI,auto
+rapid-18,,,Skoda Rapid 1.6 MPI,2018,petrol,liftback,compact,8400,2026-12-17,7,,7,,,,,610,,110,10.3,FWD,"1.6 бензин, 6-ст. автомат",,,145,5,4.48,,19200,1600,,Skoda,Rapid,,1.6 MPI,auto
 rapid-20,,,Skoda Rapid 1.6 MPI,2020,petrol,liftback,compact,11200,,7,,7,,,,,520,,110,10.3,FWD,"1.6 бензин, 6-ст. автомат",,,145,5,4.48,,18800,1600,,Skoda,Rapid,,1.6 MPI,auto
 roomster-06,,,Skoda Roomster 1.4,2006,petrol,mpv,small,4500,,5,,7,,,,,1150,,86,13.0,FWD,"1.4 бензин, 5-ст. механіка",,,150,5,4.21,"Дивакуватий на вигляд, дуже просторий; нелюбимий, а тому дешевий.",13600,1400,,Skoda,Roomster,,1.4,manual
 roomster-07,,,Skoda Roomster 1.4,2007,petrol,mpv,small,4900,2026-12-17,5,,7,,,,,1105,,86,13.0,FWD,"1.4 бензин, 5-ст. механіка",,,150,5,4.21,,13500,1400,,Skoda,Roomster,,1.4,manual
@@ -5333,8 +5333,8 @@ swift-sport-20,,,Suzuki Swift Sport 1.4T,2020,petrol,hatch,small,14650,,8,,6,,,1
 vitara-new-25,,,Suzuki Vitara 1.4 Hybrid AllGrip,2025,petrol,suv,small,28000,,7.6,,6,,,,,295,,129,9.5,AWD,"1.4 турбо бензин м'який гібрид, 6-ст. автомат",,,185,5,4.18,,32900,1400,,Suzuki,Vitara,,1.4 Hybrid AllGrip,auto
 vitara-new-26,,,Suzuki Vitara 1.4 Hybrid AllGrip,2026,petrol,suv,small,30300,,7.6,,6,,,,,250,,129,9.5,AWD,"1.4 турбо бензин м'який гібрид, 6-ст. автомат",,,185,5,4.18,,30300,1400,,Suzuki,Vitara,,1.4 Hybrid AllGrip,auto
 vitara-15,,,Suzuki Vitara 1.6,2015,petrol,suv,small,10600,,7.6,,6.5,,,110,280,670,170,117,11.5,FWD,,,,185,5,4.18,,27500,1600,,Suzuki,Vitara,,1.6,manual
-vitara-16,,,Suzuki Vitara 1.6,2016,petrol,suv,small,11500,,7.6,,6.5,,,110,280,630,170,117,11.5,FWD,,,,185,5,4.18,,27600,1600,,Suzuki,Vitara,,1.6,manual
-vitara-17,,,Suzuki Vitara 1.6,2017,petrol,suv,small,12500,,7.6,,6.5,,,110,280,590,170,117,11.5,FWD,,,,185,5,4.18,,27700,1600,,Suzuki,Vitara,,1.6,manual
+vitara-16,,,Suzuki Vitara 1.6,2016,petrol,suv,small,14100,2026-12-17,7.6,,6.5,,,110,280,630,170,117,11.5,FWD,,,,185,5,4.18,,27600,1600,,Suzuki,Vitara,,1.6,manual
+vitara-17,,,Suzuki Vitara 1.6,2017,petrol,suv,small,14200,2026-12-17,7.6,,6.5,,,110,280,590,170,117,11.5,FWD,,,,185,5,4.18,,27700,1600,,Suzuki,Vitara,,1.6,manual
 vitara-19,,,Suzuki Vitara 1.6,2019,petrol,suv,small,15000,2026-12-17,7.6,,6.5,,,110,280,510,170,117,11.5,FWD,,,,185,5,4.18,,27600,1600,,Suzuki,Vitara,,1.6,manual
 vitara-20,,,Suzuki Vitara 1.6,2020,petrol,suv,small,18200,2026-12-17,7.6,,6.5,,,110,280,470,170,117,11.5,FWD,,,,185,5,4.18,,27600,1600,,Suzuki,Vitara,,1.6,manual
 vitara-21,,,Suzuki Vitara 1.6,2021,petrol,suv,small,17500,2026-12-17,7.6,,6.5,,,110,280,430,170,117,11.5,FWD,,,,185,5,4.18,,27600,1600,,Suzuki,Vitara,,1.6,manual
@@ -6174,13 +6174,13 @@ zaz-forza-13,,,ZAZ Forza 1.5,2013,petrol,hatch,small,3900,,6.6,,7.5,,,,,835,,109
 zaz-forza-14,,,ZAZ Forza 1.5,2014,petrol,hatch,small,4100,,6.6,,7.5,,,,,790,,109,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,155,5,4.27,,10100,1500,,ZAZ,Forza,,1.5,manual
 zaz-forza-15,,,ZAZ Forza 1.5,2015,petrol,hatch,small,4400,,6.6,,7.5,,,,,745,,109,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,155,5,4.27,,10100,1500,,ZAZ,Forza,,1.5,manual
 zaz-forza-16,,,ZAZ Forza 1.5,2016,petrol,hatch,small,4800,,6.6,,7.5,,,,,700,,109,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,155,5,4.27,,10300,1500,,ZAZ,Forza,,1.5,manual
-zaz-lanos-09,,,ZAZ Lanos 1.5,2009,petrol,sedan,compact,2600,,5.1,,8,,,,,1015,,86,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,160,5,4.24,"Lanos українського складання, продавався новим до 2017 року.",6300,1500,,ZAZ,Lanos,,1.5,manual
-zaz-lanos-10,,,ZAZ Lanos 1.5,2010,petrol,sedan,compact,2800,,5.1,,8,,,,,970,,86,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,160,5,4.24,,6400,1500,,ZAZ,Lanos,,1.5,manual
-zaz-lanos-11,,,ZAZ Lanos 1.5,2011,petrol,sedan,compact,2900,,5.1,,8,,,,,925,,86,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,160,5,4.24,,6500,1500,,ZAZ,Lanos,,1.5,manual
-zaz-lanos-12,,,ZAZ Lanos 1.5,2012,petrol,sedan,compact,3100,,5.1,,8,,,,,880,,86,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,160,5,4.24,,6600,1500,,ZAZ,Lanos,,1.5,manual
+zaz-lanos-09,,,ZAZ Lanos 1.5,2009,petrol,sedan,compact,3000,2026-12-17,5.1,,8,,,,,1015,,86,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,160,5,4.24,"Lanos українського складання, продавався новим до 2017 року.",6300,1500,,ZAZ,Lanos,,1.5,manual
+zaz-lanos-10,,,ZAZ Lanos 1.5,2010,petrol,sedan,compact,2700,2026-12-17,5.1,,8,,,,,970,,86,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,160,5,4.24,,6400,1500,,ZAZ,Lanos,,1.5,manual
+zaz-lanos-11,,,ZAZ Lanos 1.5,2011,petrol,sedan,compact,2800,2026-12-17,5.1,,8,,,,,925,,86,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,160,5,4.24,,6500,1500,,ZAZ,Lanos,,1.5,manual
+zaz-lanos-12,,,ZAZ Lanos 1.5,2012,petrol,sedan,compact,3200,2026-12-17,5.1,,8,,,,,880,,86,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,160,5,4.24,,6600,1500,,ZAZ,Lanos,,1.5,manual
 zaz-lanos-13,,,ZAZ Lanos 1.5,2013,petrol,sedan,compact,3250,2026-12-16,5.1,,8,,,,,835,,86,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,160,5,4.24,,6700,1500,,ZAZ,Lanos,,1.5,manual
-zaz-lanos-14,,,ZAZ Lanos 1.5,2014,petrol,sedan,compact,3400,,5.1,,8,,,,,790,,86,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,160,5,4.24,,6800,1500,,ZAZ,Lanos,,1.5,manual
-zaz-lanos-15,,,ZAZ Lanos 1.5,2015,petrol,sedan,compact,3600,,5.1,,8,,,,,745,,86,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,160,5,4.24,,6900,1500,,ZAZ,Lanos,,1.5,manual
+zaz-lanos-14,,,ZAZ Lanos 1.5,2014,petrol,sedan,compact,3900,2026-12-17,5.1,,8,,,,,790,,86,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,160,5,4.24,,6800,1500,,ZAZ,Lanos,,1.5,manual
+zaz-lanos-15,,,ZAZ Lanos 1.5,2015,petrol,sedan,compact,4400,2026-12-17,5.1,,8,,,,,745,,86,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,160,5,4.24,,6900,1500,,ZAZ,Lanos,,1.5,manual
 zaz-lanos-16,,,ZAZ Lanos 1.5,2016,petrol,sedan,compact,3800,,5.1,,8,,,,,700,,86,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,160,5,4.24,,7000,1500,,ZAZ,Lanos,,1.5,manual
 zaz-lanos-17,,,ZAZ Lanos 1.5,2017,petrol,sedan,compact,4000,,5.1,,8,,,,,655,,86,12.5,FWD,"1.5 бензин, 5-ст. механіка",,,160,5,4.24,,7100,1500,,ZAZ,Lanos,,1.5,manual
 zaz-sens-09,,,ZAZ Sens 1.3,2009,petrol,sedan,small,2650,,6,,7.0,,,,,1015,,70,15.0,FWD,"1.3 бензин, 5-ст. механіка",,,160,5,4.24,,8200,1300,,ZAZ,Sens,,1.3,manual
