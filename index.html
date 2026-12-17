@@ -547,6 +547,8 @@ h2 .hq{vertical-align:.25em}
 .split::-webkit-slider-thumb{-webkit-appearance:none; width:22px; height:22px; margin-top:-5px; border-radius:50%; background:var(--surface); border:2px solid var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.25); cursor:grab}
 .split::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--surface); border:2px solid var(--ink); cursor:grab}
 .sliderlbl .sw{display:inline-block; width:.7rem; height:.7rem; border-radius:3px; vertical-align:-1px; margin:0 .35rem}
+.road{--home:#6E8597; --pub:#7A9A4E}
+.sliderlbl .sw-city{background:#6E8597; margin-left:0} .sliderlbl .sw-hwy{background:#7A9A4E; margin-right:0}
 .sliderlbl .sw-home{background:#E6B422; margin-left:0} .sliderlbl .sw-pub{background:#3F6E9A; margin-right:0}
 .sliderlbl{font-weight:500; margin-bottom:.35rem} .sliderlbl b{font-weight:700}
 /* settings: one rhythm and one control height */
@@ -768,6 +770,11 @@ h2 .hq{vertical-align:.25em}
           <div class="f segf" data-f="km"><label for="km">Кілометрів на рік<button type="button" class="hq" data-help="km" aria-label="Пояснення">?</button></label>
             <div class="segrow"><div class="segs" role="group" aria-label="Типовий пробіг" id="kmSeg"><button type="button" data-km="5000">5 тис.</button><button type="button" data-km="10000">10 тис.</button><button type="button" data-km="15000">15 тис.</button><button type="button" data-km="20000">20 тис.</button><button type="button" data-km="30000">30 тис.</button></div>
             <div class="field kmfield"><input id="km" type="number" inputmode="decimal" step="any" min="0" aria-label="Свій пробіг, км на рік"><span class="unit">км</span></div></div></div>
+          <div class="f slider" data-f="cityShare">
+            <label for="cityShare">Де їздите<button type="button" class="hq" data-help="city" aria-label="Пояснення">?</button></label>
+            <div class="sliderlbl"><span id="cityLbl"></span><span id="hwyLbl"></span></div>
+            <input id="cityShare" class="split road" type="range" min="0" max="100" step="10">
+          </div>
           <div class="f segf"><label id="gboL">Газ (ГБО) на бензинових авто<button type="button" class="hq" data-help="gbo" aria-label="Пояснення">?</button></label><div class="tgl" role="group" aria-labelledby="gboL" data-for="gbo"><button type="button" data-v="0">Без газу</button><button type="button" data-v="1">Вже стоїть</button><button type="button" data-v="2">Поставлю</button></div><select id="gbo" hidden><option value="0">Без газу</option><option value="1">Вже стоїть</option><option value="2">Поставлю</option></select></div>
           <div class="f slider" data-f="homeShare">
             <label for="homeShare">Де заряджаєте електро й PHEV<button type="button" class="hq" data-help="charge" aria-label="Пояснення">?</button></label>
@@ -842,7 +849,7 @@ h2 .hq{vertical-align:.25em}
 <script>
 (function(){
   var KEY = "car-true-cost-v4";
-  var SHARED_IDS = ["years","km","gbo","fuelPrice","dieselPrice","lpgPrice","elecPrice","pubPrice","homeShare","night","kasko","parkMonth","misc"]; // the only settings a user changes; everything else in state.shared is a fixed default
+  var SHARED_IDS = ["years","km","gbo","fuelPrice","dieselPrice","lpgPrice","elecPrice","pubPrice","homeShare","night","kasko","parkMonth","misc","cityShare"]; // the only settings a user changes; everything else in state.shared is a fixed default
   var AUTO_FIELDS = {ins:1, maint:1, tires:1, swap:1}; // blank in the table = filled in by rule
   var FUELS = {petrol:"Бензин", diesel:"Дизель", lpg:"Газ", hybrid:"Гібрид", phev:"Плагін-гібрид", ev:"Електро"};
   var FUEL_COLOR = {petrol:"var(--f-petrol)", diesel:"var(--f-diesel)", lpg:"var(--f-lpg)", hybrid:"var(--f-hybrid)", phev:"var(--f-phev)", ev:"var(--f-ev)"};
@@ -1023,7 +1030,7 @@ h2 .hq{vertical-align:.25em}
   }
   function label(c){ return c.name + (c.year > 0 ? " " + c.year : ""); }
   var DEFAULTS = {
-    shared: {years:3, km:15000, gbo:0, newFirst:16, refKm:15000, mileSens:2, repMult:1, rate:4.5, fuelPrice:1.73, dieselPrice:2.01, lpgPrice:1.29, elecPrice:0.095, pubPrice:0.53, homeShare:60, night:1, nightFactor:0.5, phevReal:0.75, kasko:0, sellPct:3, pensionUah:[549120, 965120], pensionPct:[3, 4, 5], repGrow:45, repCapPct:35, repCapMin:400, kaskoMini:200, kaskoPct:3, park:100, parkMonth:10, misc:180, tolls:0, tax:0, loan:0, swapIce:500, swapEv:1000, luxTax:552, luxMin:71500, depStep:0.3, depFloor:5, gboCost:550, gboCostDI:1100, gboService:30, gboUse:20, evLoss:10, evWinter:25, winterMonths:3.5},
+    shared: {years:3, km:15000, gbo:0, newFirst:16, refKm:15000, mileSens:2, repMult:1, rate:4.5, fuelPrice:1.73, dieselPrice:2.01, lpgPrice:1.29, elecPrice:0.095, pubPrice:0.53, homeShare:60, cityShare:50, night:1, nightFactor:0.5, phevReal:0.75, kasko:0, sellPct:3, pensionUah:[549120, 965120], pensionPct:[3, 4, 5], repGrow:45, repCapPct:35, repCapMin:400, kaskoMini:200, kaskoPct:3, park:100, parkMonth:10, misc:180, tolls:0, tax:0, loan:0, swapIce:500, swapEv:1000, luxTax:552, luxMin:71500, depStep:0.3, depFloor:5, gboCost:550, gboCostDI:1100, gboService:30, gboUse:20, evLoss:10, evWinter:25, winterMonths:3.5},
     filter: {type:[], fuel:[], country:[], brand:[], price:[], acc:[], hp:[], tags:[], q:"", sort:"total", bsort:"total"},
     editing: "",
     currency: "USD",
@@ -1081,6 +1088,7 @@ h2 .hq{vertical-align:.25em}
     km: ["Скільки ви проїжджаєте за рік. Від цього залежать пальне, шини, ТО, ремонти й те, як швидко авто дешевшає.", "km"],
     sell: ["Скільки ви втратите при продажі на торгу чи на перекупі, у відсотках від ринкової ціни авто наприкінці.", "dep"],
     evloss: ["Електромобіль бере з розетки більше, ніж показує паспорт: частина енергії губиться при зарядці. Взимку ще більше йде на обігрів салону й батареї, тому додаємо надбавку на холодні місяці.", "energy"],
+    city: ["Яку частку кілометрів ви проїжджаєте містом, а яку трасою. У таблиці — змішана витрата (50/50). У місті бензинове чи дизельне авто їсть до 20% більше, на трасі до 15% менше. Гібрид і електромобіль навпаки: у місті економніші (рекуперація), на трасі витрачають більше — електромобіль до 20%.", "km"],
     gbo: ["Вже стоїть — рахуємо дешевший газ і обслуговування. Поставлю — ще й установку ≈{gboCost} (≈{gboCostDI} для безпосереднього уприскування), поділену на роки. Дизелі, гібриди й електромобілі не змінюються.", "gbo"],
     years: ["Скільки років ви плануєте їздити цим авто, перш ніж продати. Що довше, то менше на рік припадає втрати вартості й разових витрат, але ремонти з роками дорожчають, а податок на розкіш може зникнути.", "dep"],
     prices: ["Ціни, за якими ми рахуємо пальне й зарядку. Поставте свої, якщо у вас інші.", "assume"],
@@ -1521,10 +1529,15 @@ h2 .hq{vertical-align:.25em}
     // electric cars use more than the rated figure: charging losses all year, plus extra in winter months
     var evF = (1 + s.evLoss/100) * (1 + (s.evWinter/100) * (s.winterMonths/12));
     var gbo = (+s.gbo === 1 || +s.gbo === 2) && c.fuel === "petrol";
-    if (c.fuel === "phev"){ var sh = phevShare(c, s); energyPerKm = (sh * c.consE * evF * homePrice(s) + (1-sh) * c.cons * s.fuelPrice)/100; }
-    else if (c.fuel === "ev") energyPerKm = c.cons * evF * price / 100;
-    else if (gbo) energyPerKm = c.cons * (1 + s.gboUse/100) * s.lpgPrice / 100;
-    else energyPerKm = c.cons * price / 100;
+    // the table holds combined use; city driving raises a combustion engine's use and lowers a hybrid's or an electric car's
+    var cs = Math.min(Math.max(+s.cityShare, 0), 100)/100;
+    function road(up, down){ return cs >= 0.5 ? 1 + up*(cs - 0.5)*2 : 1 + down*(0.5 - cs)*2; }
+    var fIce = road(0.2, -0.15), fHyb = road(-0.05, 0.1), fEv = road(-0.1, 0.2);
+    var fComb = c.fuel === "hybrid" ? fHyb : fIce;
+    if (c.fuel === "phev"){ var sh = phevShare(c, s); energyPerKm = (sh * c.consE * fEv * evF * homePrice(s) + (1-sh) * c.cons * fHyb * s.fuelPrice)/100; }
+    else if (c.fuel === "ev") energyPerKm = c.cons * fEv * evF * price / 100;
+    else if (gbo) energyPerKm = c.cons * fComb * (1 + s.gboUse/100) * s.lpgPrice / 100;
+    else energyPerKm = c.cons * fComb * price / 100;
     var energy = km * energyPerKm;
     // tyres wear with distance; servicing and repairs are half time-based, half distance-based
     var k = s.refKm > 0 ? km/s.refKm : 1;
@@ -2083,6 +2096,7 @@ h2 .hq{vertical-align:.25em}
     if (k === "km") return Math.round(d).toLocaleString("uk-UA") + " км";
     if (k === "night") return d ? "так" : "ні";
     if (k === "homeShare") return d + "% вдома";
+    if (k === "cityShare") return d + "% місто";
     var el = $(k);
     if (el && el.tagName === "SELECT"){ var o = el.querySelector('option[value="' + d + '"]'); return o ? o.textContent : String(d); }
     if (k === "misc") return money(d/12) + "/міс";
@@ -2106,6 +2120,8 @@ h2 .hq{vertical-align:.25em}
     $("homeLbl").innerHTML = '<i class="sw sw-home"></i>Вдома <b>' + hs + '%</b>'; $("pubLbl").innerHTML = 'На станціях <b>' + (100 - hs) + '%</b><i class="sw sw-pub"></i>'; $("homeShare").style.setProperty("--p", hs + "%");
     $("blendOut").textContent = "У середньому ви платите " + unitPrice(elecBlend(sh)) + " за кВт·год";
     describeBuiltIn();
+    var cs = Math.round(Math.min(Math.max(+sh.cityShare, 0), 100));
+    $("cityLbl").innerHTML = '<i class="sw sw-city"></i>Місто <b>' + cs + '%</b>'; $("hwyLbl").innerHTML = 'Траса <b>' + (100 - cs) + '%</b><i class="sw sw-hwy"></i>'; $("cityShare").style.setProperty("--p", cs + "%");
     var nCh = 0;
     SHARED_IDS.forEach(function(k){
       var box = $(k) && $(k).closest(".f, .chkrow"); if (!box) return;

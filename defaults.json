@@ -9,6 +9,7 @@
     "elecPrice": 0.095,
     "pubPrice": 0.53,
     "homeShare": 60,
+    "cityShare": 50,
     "gbo": 0,
     "night": 1,
     "kasko": 0,
