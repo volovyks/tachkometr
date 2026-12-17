@@ -293,7 +293,8 @@ svg.chart{touch-action:pan-y}
 svg.hovering .ln{opacity:.28}
 svg.hovering .ln.hi{opacity:1; stroke-width:3}
 
-.radars{display:grid; grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:.5rem; margin-top:1rem}
+.radars{display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; margin-top:1rem}
+.radars > button{flex:0 1 calc((100% - 1rem)/3); min-width:120px}
 .radars button{display:flex; flex-direction:column; align-items:center; gap:.15rem; padding:.4rem .3rem .5rem; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--ink); font:inherit; font-size:.75rem; line-height:1.2; cursor:pointer; text-align:center}
 .radars button:hover{border-color:var(--muted)}
 .radars button[aria-pressed="true"]{border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink)}
@@ -381,13 +382,12 @@ h2 .hq{vertical-align:.25em}
 .cmpEmpty{text-align:center; padding:3rem 1rem; background:var(--surface)}
 .filters summary{gap:.75rem} .filters summary .cnt{text-align:right}
 #radarBig{max-width:540px; margin:.25rem auto 0}
-.radars{grid-template-columns:repeat(auto-fit,minmax(132px,170px)); justify-content:center}
+.radars > button{max-width:170px}
 @media (min-width:900px){
   .rpanel{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); column-gap:2.5rem; align-items:start}
   .rpanel > h2,.rpanel > .sub{grid-column:1 / -1}
-  .rpanel #radarBig{grid-column:1; grid-row:3}
-  .rpanel #radarLegend{grid-column:1; grid-row:4}
-  .rpanel .radars{grid-column:2; grid-row:3 / span 2; margin-top:.5rem; align-self:center}
+  .rpanel .rbig{grid-column:1; grid-row:3; position:sticky; top:4.5rem; align-self:start}
+  .rpanel .radars{grid-column:2; grid-row:3; margin-top:.5rem; align-self:center}
 }
 @media (max-width:699px){
   .brand-in{padding:1rem 1rem 1.1rem; gap:.8rem}
@@ -549,7 +549,7 @@ h2 .hq{vertical-align:.25em}
   .dt h3 .nmtext{display:block}
   .dt .specs{grid-template-columns:1fr 1fr}
   /* 6 small radars in one row */
-  .radars{grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem}
+  .radars{gap:.4rem} .radars > button{flex-basis:calc((100% - .8rem)/3); min-width:0}
   .radars button{padding:.35rem .2rem .45rem; font-size:.7rem}
   .radars svg{max-width:84px}
   .radars button small{font-size:.65rem}
@@ -667,8 +667,8 @@ h2 .hq{vertical-align:.25em}
       <div class="panel full rpanel">
         <h2>Профіль характеристик<button type="button" class="hq" data-help="radar" aria-label="Пояснення">?</button></h2>
         <p class="sub">Кожен промінь порівнює авто з усіма авто в таблиці: що далі від центру, то краще. 50% на промені означає, що половина всіх авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку, щоб побачити число.</p>
-        <svg class="chart" id="radarBig" role="img" aria-label="Радарний графік характеристик вибраних авто"></svg>
-        <ul class="legend" id="radarLegend"></ul>
+        <div class="rbig"><svg class="chart" id="radarBig" role="img" aria-label="Радарний графік характеристик вибраних авто"></svg>
+        <ul class="legend" id="radarLegend"></ul></div>
         <div class="radars" id="radarGrid"></div>
       </div>
       <div class="panel">
