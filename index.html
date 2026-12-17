@@ -175,8 +175,11 @@ button{font:inherit}
 .dt .copy:hover{color:var(--ink); border-color:var(--ink)}
 .dt .copy.done{color:var(--ink); border-color:var(--accent)}
 .dt h4{margin:.2rem 0 .4rem; font-size:.85rem; font-weight:600; color:var(--muted)}
-.dt .links{margin:0 0 1rem; font-size:.88rem}
-.dt .links a{color:var(--ink)}
+.dt .links{display:flex; flex-wrap:wrap; gap:.45rem; margin:0 0 1rem; font-size:.84rem}
+.dt .links a{display:inline-flex; align-items:center; gap:.4rem; padding:.38rem .75rem; border:1px solid var(--field-border); border-radius:999px; color:var(--ink); text-decoration:none; font-weight:500; transition:border-color .15s, background .15s}
+.dt .links a svg{width:.8rem; height:.8rem; flex:none; color:var(--muted)}
+.dt .links a:hover{border-color:var(--ink); background:var(--field)}
+.dt .links a:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
 .cicon[data-car]:hover{outline:2px solid var(--accent); outline-offset:2px}
 dialog.details{border:1px solid var(--line); border-radius:12px; padding:0; background:var(--surface); color:var(--ink); max-width:min(640px, calc(100vw - 2rem)); width:100%; max-height:92vh; overflow:auto; box-shadow:0 20px 60px rgba(0,0,0,.25)}
 dialog.details::backdrop{background:rgba(20,24,28,.45)}
@@ -506,6 +509,7 @@ h2 .hq{vertical-align:.25em}
 .settings .grid > .f{justify-content:flex-start}
 .settings .grid > .f label{min-height:0; display:flex; align-items:flex-end; flex-wrap:wrap}
 .settings .grid{align-items:start}
+.settings .grid.one{grid-template-columns:minmax(0,16rem)}
 .pnote{margin-top:.8rem; font-size:.8rem}
 .adv > summary{list-style:none; cursor:pointer; display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .8rem}
 .adv > summary::-webkit-details-marker{display:none}
@@ -563,7 +567,7 @@ h2 .hq{vertical-align:.25em}
 .settings .tgl{height:2.75rem; box-sizing:border-box}
 .settings .tgl button{padding-top:0; padding-bottom:0}
 .settings .f > label{margin-bottom:.4rem}
-@media (max-width:699px){ .settings .grid{grid-template-columns:1fr 1fr; gap:.8rem .7rem} .settings .f.slider > label{display:block} }
+@media (max-width:699px){ .settings .grid:not(.one){grid-template-columns:1fr 1fr; gap:.8rem .7rem} .settings .f.slider > label{display:block} }
 .setbar .btn.armed{border-color:var(--seg-dep); color:var(--seg-dep)}
 .chips .lbl{flex-basis:100%; margin:0 0 .1rem; font-weight:600; color:var(--ink)}
 /* ---- mobile ---- */
@@ -787,9 +791,9 @@ h2 .hq{vertical-align:.25em}
         <div class="panel">
           <h2>Інші типові витрати</h2>
           <div class="f segf"><label id="kaskoL">КАСКО<button type="button" class="hq" data-help="kasko" aria-label="Пояснення">?</button><small class="lnote">обов’язкову ОСЦПВ рахуємо завжди</small></label><div class="tgl" role="group" aria-labelledby="kaskoL" data-for="kasko"><button type="button" data-v="0">Ні</button><button type="button" data-v="1">Міні</button><button type="button" data-v="2">Повне</button></div><select id="kasko" hidden><option value="0">Ні</option><option value="1">Міні-КАСКО</option><option value="2">Повне КАСКО</option></select></div>
-          <div class="grid">
-            <div class="f"><label for="parkMonth">Паркування<button type="button" class="hq" data-help="park" aria-label="Пояснення">?</button></label><div class="field"><input id="parkMonth" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="міс">$/міс</span></div></div>
-            <div class="f"><label for="misc">Мийка, штрафи<button type="button" class="hq" data-help="misc" aria-label="Пояснення">?</button></label><div class="field"><input id="misc" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="міс">$/міс</span></div></div>
+          <div class="f segf"><label id="svcL">Де обслуговуєте авто<button type="button" class="hq" data-help="svcMode" aria-label="Пояснення">?</button></label><div class="tgl" role="group" aria-labelledby="svcL" data-for="svcMode"><button type="button" data-v="1">Дилер</button><button type="button" data-v="0">Незалежне СТО</button><button type="button" data-v="2">Сам</button></div><select id="svcMode" hidden><option value="0">Незалежне СТО</option><option value="1">Дилер</option><option value="2">Сам</option></select></div>
+          <div class="grid one">
+            <div class="f"><label for="parkMonth">Паркування, мийка, штрафи<button type="button" class="hq" data-help="park" aria-label="Пояснення">?</button></label><div class="field"><input id="parkMonth" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="міс">$/міс</span></div></div>
           </div>
         </div>
         <div class="panel">
@@ -821,7 +825,7 @@ h2 .hq{vertical-align:.25em}
             <ul><li>Сюди входять пальне, страховка, ремонти й шини, те, на скільки авто подешевшає, дохід, який ці гроші принесли б на депозиті, і разові витрати при купівлі й продажі.</li><li>Наприклад, <span data-dv="total4"></span> на рік означає приблизно <span data-dv="month4"></span> на місяць.</li><li>Що менше число, то дешевше авто для вашого гаманця.</li></ul></div>
           <p id="how-total"><strong>З чого складається сума.</strong> Ми додаємо п’ять частин, і кожну рахуємо на рік:
             <br>1. <em>Пальне чи зарядка</em>: скільки ви проїдете × скільки авто витрачає × ціна літра чи кВт·год.
-            <br>2. <em>Утримання</em>: страховка, ТО, ремонти, шини, податок, а також паркування (<span data-dv="park"></span> на рік) і мийка, штрафи та інше (<span data-dv="misc"></span> на рік) з ваших налаштувань; якщо обрано, ще КАСКО та обслуговування ГБО.
+            <br>2. <em>Утримання</em>: страховка, ТО, ремонти, шини, податок, а також паркування, мийка й штрафи (<span data-dv="park"></span> на рік) з ваших налаштувань; якщо обрано, ще КАСКО та обслуговування ГБО.
             <br>3. <em>Втрата вартості</em>: на скільки дешевшим ви продасте авто, ніж купили. Купили за <span data-dv="depBuy"></span> авто, яке дешевшає на 8% на рік, через <span data-dv="years"></span> продали за <span data-dv="depSell"></span>, отже авто «з’їло» <span data-dv="depLoss"></span>, або <span data-dv="depYr"></span> на рік.
             <br>4. <em>Гроші, які могли б заробляти</em>: якби ці <span data-dv="depBuy"></span> лежали на депозиті під <span data-dv="rate"></span>%, вони приносили б <span data-dv="oppFull"></span> на рік. Але авто дешевшає, тож рахуємо від його середньої вартості, поки ви ним володієте: ≈<span data-dv="oppEx"></span> на рік. Купивши авто, ви цей дохід втрачаєте.
             <br>5. <em>Разові витрати</em>: при купівлі — переоформлення, перевірка й дрібний ремонт (≈<span data-dv="swapIce"></span>, для електромобіля чи плагін-гібрида ≈<span data-dv="swapEv"></span> з домашньою зарядкою); для нового авто ще й пенсійний збір 3–5% від ціни (електромобілі не платять). При продажі — ≈<span data-dv="sellPct"></span>% від ціни на торг або перекупа. Усе це ділимо на роки володіння.</p>
@@ -849,7 +853,7 @@ h2 .hq{vertical-align:.25em}
 <script>
 (function(){
   var KEY = "car-true-cost-v4";
-  var SHARED_IDS = ["years","km","gbo","fuelPrice","dieselPrice","lpgPrice","elecPrice","pubPrice","homeShare","night","kasko","parkMonth","misc","cityShare"]; // the only settings a user changes; everything else in state.shared is a fixed default
+  var SHARED_IDS = ["years","km","gbo","fuelPrice","dieselPrice","lpgPrice","elecPrice","pubPrice","homeShare","night","kasko","parkMonth","cityShare","svcMode"]; // the only settings a user changes; everything else in state.shared is a fixed default
   var AUTO_FIELDS = {ins:1, maint:1, tires:1, swap:1}; // blank in the table = filled in by rule
   var FUELS = {petrol:"Бензин", diesel:"Дизель", lpg:"Газ", hybrid:"Гібрид", phev:"Плагін-гібрид", ev:"Електро"};
   var FUEL_COLOR = {petrol:"var(--f-petrol)", diesel:"var(--f-diesel)", lpg:"var(--f-lpg)", hybrid:"var(--f-hybrid)", phev:"var(--f-phev)", ev:"var(--f-ev)"};
@@ -857,13 +861,17 @@ h2 .hq{vertical-align:.25em}
   var SIZES = {small:"Малий", compact:"Компактний", mid:"Середній", large:"Великий", offroad:"Позашляховик"};
   var SIZE_W = {small:28, compact:33, mid:38, large:44, offroad:38};
   // one "Тип" filter instead of separate body and size filters
-  var TYPES = {"suv-small":["Малий кросовер","suv","small"], "suv-compact":["Компактний кросовер","suv","compact"], "suv-mid":["Середній кросовер","suv","mid"], "suv-large":["Великий кросовер","suv","large"], "suv-offroad":["Позашляховик","suv","offroad"],
-    "hatch-small":["Малий хетчбек","hatch","small"], "hatch-compact":["Компактний хетчбек","hatch","compact"], "hatch-mid":["Середній хетчбек","hatch","mid"],
-    "wagon-small":["Малий універсал","wagon","small"], "wagon-compact":["Компактний універсал","wagon","compact"], "wagon-mid":["Середній універсал","wagon","mid"], "wagon-large":["Великий універсал","wagon","large"],
-    "liftback-compact":["Компактний ліфтбек","liftback","compact"], "liftback-mid":["Середній ліфтбек","liftback","mid"], "liftback-large":["Великий ліфтбек","liftback","large"],
-    "sedan-small":["Малий седан","sedan","small"], "sedan-compact":["Компактний седан","sedan","compact"], "sedan-mid":["Середній седан","sedan","mid"], "sedan-large":["Великий седан","sedan","large"],
+  var TYPES = {"suv-small":["Кросовер малий","suv","small"], "suv-compact":["Кросовер компактний","suv","compact"], "suv-mid":["Кросовер середній","suv","mid"], "suv-large":["Кросовер великий","suv","large"], "suv-offroad":["Позашляховик","suv","offroad"],
+    "hatch-small":["Хетчбек малий","hatch","small"], "hatch-compact":["Хетчбек компактний","hatch","compact"], "hatch-mid":["Хетчбек середній","hatch","mid"],
+    "wagon-small":["Універсал малий","wagon","small"], "wagon-compact":["Універсал компактний","wagon","compact"], "wagon-mid":["Універсал середній","wagon","mid"], "wagon-large":["Універсал великий","wagon","large"],
+    "liftback-compact":["Ліфтбек компактний","liftback","compact"], "liftback-mid":["Ліфтбек середній","liftback","mid"], "liftback-large":["Ліфтбек великий","liftback","large"],
+    "sedan-small":["Седан малий","sedan","small"], "sedan-compact":["Седан компактний","sedan","compact"], "sedan-mid":["Седан середній","sedan","mid"], "sedan-large":["Седан великий","sedan","large"],
     "mpv":["Мінівен","mpv","large"], "coupe":["Купе","coupe","compact"], "pickup":["Пікап","pickup","large"]};
-  var TYPE_LABELS = {}; Object.keys(TYPES).forEach(function(k){ TYPE_LABELS[k] = TYPES[k][0]; });
+  // labels start with the body, then the size, so the filter reads alphabetically by body with sizes small to large inside
+  var SIZE_ORDER = {small:0, compact:1, mid:2, large:3, offroad:4};
+  var TYPE_LABELS = {}; Object.keys(TYPES).sort(function(a, b){
+    var la = TYPES[a][0].split(" ")[0], lb = TYPES[b][0].split(" ")[0];
+    return la.localeCompare(lb, "uk") || SIZE_ORDER[TYPES[a][2]] - SIZE_ORDER[TYPES[b][2]]; }).forEach(function(k){ TYPE_LABELS[k] = TYPES[k][0]; });
   function typeOf(c){ var sz = SIZES[c.size] ? c.size : defaultSize(c.body);
     if (c.body === "mpv" || c.body === "coupe" || c.body === "pickup") return c.body;
     if (c.body === "hatch") return sz === "small" || sz === "compact" ? "hatch-" + sz : "hatch-mid";
@@ -1030,7 +1038,7 @@ h2 .hq{vertical-align:.25em}
   }
   function label(c){ return c.name + (c.year > 0 ? " " + c.year : ""); }
   var DEFAULTS = {
-    shared: {years:3, km:15000, gbo:0, newFirst:16, refKm:15000, mileSens:2, repMult:1, rate:4.5, fuelPrice:1.73, dieselPrice:2.01, lpgPrice:1.29, elecPrice:0.095, pubPrice:0.53, homeShare:60, cityShare:50, night:1, nightFactor:0.5, phevReal:0.75, kasko:0, sellPct:3, pensionUah:[549120, 965120], pensionPct:[3, 4, 5], repGrow:45, repCapPct:35, repCapMin:400, kaskoMini:200, kaskoPct:3, park:100, parkMonth:10, misc:180, tolls:0, tax:0, loan:0, swapIce:500, swapEv:1000, luxTax:552, luxMin:71500, depStep:0.3, depFloor:5, gboCost:550, gboCostDI:1100, gboService:30, gboUse:20, evLoss:10, evWinter:25, winterMonths:3.5},
+    shared: {years:3, km:15000, gbo:0, newFirst:16, refKm:15000, mileSens:2, repMult:1, rate:4.5, fuelPrice:1.73, dieselPrice:2.01, lpgPrice:1.29, elecPrice:0.095, pubPrice:0.53, homeShare:60, cityShare:50, svcMode:0, night:1, nightFactor:0.5, phevReal:0.75, kasko:0, sellPct:3, pensionUah:[549120, 965120], pensionPct:[3, 4, 5], repGrow:45, repCapPct:35, repCapMin:400, kaskoMini:200, kaskoPct:3, park:100, parkMonth:25, misc:0, tolls:0, tax:0, loan:0, swapIce:500, swapEv:1000, luxTax:552, luxMin:71500, depStep:0.3, depFloor:5, gboCost:550, gboCostDI:1100, gboService:30, gboUse:20, evLoss:10, evWinter:25, winterMonths:3.5},
     filter: {type:[], fuel:[], country:[], brand:[], price:[], acc:[], hp:[], tags:[], q:"", sort:"total", bsort:"total"},
     editing: "",
     currency: "USD",
@@ -1083,12 +1091,13 @@ h2 .hq{vertical-align:.25em}
     dep: ["Скільки авто втратить у ціні, поки ви ним їздите, у розрахунку на рік. % беремо з цін тієї ж моделі різних років; нове авто за перший рік втрачає щонайменше 16%. Купили за {depBuy}, через {years} продали за {depSell}, отже {depYr} на рік.", "dep"],
     opp: ["Гроші, які ви могли б заробити, якби не купували авто, а поклали суму на депозит під {rate}%. Рахуємо від середньої вартості авто, поки ви ним володієте: для авто за {depBuy} це ≈{oppEx} на рік.", "assume"],
     extra: ["Разові витрати: при купівлі — переоформлення, перевірка й дрібний ремонт (≈{swapIce}, для електромобіля чи плагін-гібрида ≈{swapEv} з домашньою зарядкою); для нового авто ще й пенсійний збір 3–5% від ціни (електромобілі не платять). При продажі — ≈{sellPct}% від ціни на торг або перекупа. Усе це ділимо на роки володіння.", "assume"],
-    park: ["Скільки ви платите за місце для авто: двір — 0, охоронювана стоянка чи паркінг — ваша сума. Однакове для всіх авто, але впливає на те, скільки авто коштує вам загалом.", "total"],
+    park: ["Усе, що не залежить від моделі авто, на місяць: місце для авто (двір — 0, охоронювана стоянка чи паркінг — ваша сума), мийка, платні парковки в місті, штрафи, дрібні аксесуари. Однакове для всіх авто, але впливає на те, скільки авто коштує вам загалом.", "total"],
     misc: ["Мийка, дрібні аксесуари, штрафи, платні парковки в місті — все, що не залежить від моделі авто.", "total"],
     km: ["Скільки ви проїжджаєте за рік. Від цього залежать пальне, шини, ТО, ремонти й те, як швидко авто дешевшає.", "km"],
     sell: ["Скільки ви втратите при продажі на торгу чи на перекупі, у відсотках від ринкової ціни авто наприкінці.", "dep"],
     evloss: ["Електромобіль бере з розетки більше, ніж показує паспорт: частина енергії губиться при зарядці. Взимку ще більше йде на обігрів салону й батареї, тому додаємо надбавку на холодні місяці.", "energy"],
     city: ["Яку частку кілометрів ви проїжджаєте містом, а яку трасою. У таблиці — змішана витрата (50/50). У місті бензинове чи дизельне авто їсть до 20% більше, на трасі до 15% менше. Гібрид і електромобіль навпаки: у місті економніші (рекуперація), на трасі витрачають більше — електромобіль до 20%.", "km"],
+    svcMode: ["Де робите планове ТО і ремонти. Незалежне СТО — базові ціни. Дилер: ТО ≈1,6 раза дорожче, ремонти ≈1,3 раза. Сам: ТО ≈0,6 (платите лише за запчастини й оливу), ремонти ≈0,8 — складне все одно везете на СТО.", "maint"],
     gbo: ["Вже стоїть — рахуємо дешевший газ і обслуговування. Поставлю — ще й установку ≈{gboCost} (≈{gboCostDI} для безпосереднього уприскування), поділену на роки. Дизелі, гібриди й електромобілі не змінюються.", "gbo"],
     years: ["Скільки років ви плануєте їздити цим авто, перш ніж продати. Що довше, то менше на рік припадає втрати вартості й разових витрат, але ремонти з роками дорожчають, а податок на розкіш може зникнути.", "dep"],
     prices: ["Ціни, за якими ми рахуємо пальне й зарядку. Поставте свої, якщо у вас інші.", "assume"],
@@ -1258,7 +1267,7 @@ h2 .hq{vertical-align:.25em}
       '<p class="sub">' + (perN() === 12 ? esc(money(x.total)) + ' на рік' : esc(money(x.total/12)) + ' на місяць') + (x.perKm !== null ? ', ' + esc(money(x.perKm, 2)) + ' за км' : '') + '. ' + diff + '</p></div>' +
       '<button type="button" class="cmpb' + (c.star ? ' on' : '') + '" data-star="' + esc(c.id) + '" aria-pressed="' + !!c.star + '" title="' + (c.star ? 'Натисніть, щоб прибрати з порівняння' : 'Додати цю версію до порівняння') + '">' + (c.star ? '<span>✓ У порівнянні</span><span class="x" aria-hidden="true">✕</span>' : '+ До порівняння') + '</button></div>' +
       '<h4>Авто</h4><ul class="specs">' + carData.map(function(sp){ return '<li>' + esc(sp[0]) + '<strong>' + esc(sp[1]) + '</strong></li>'; }).join("") + '</ul>' +
-      '<p class="links">' + (ria ? '<a href="' + esc(ria.url) + '" target="_blank" rel="noopener">' + (ria.exact ? 'Оголошення на AUTO.RIA' : 'Усі ' + esc(brandOf(c)) + (c.year > 0 ? ' ' + c.year : '') + ' на AUTO.RIA') + '</a> · ' : '') + '<a href="https://www.google.com/search?q=' + q + '" target="_blank" rel="noopener">Пошук в інтернеті</a></p>' +
+      '<p class="links">' + (ria ? '<a href="' + esc(ria.url) + '" target="_blank" rel="noopener">' + (ria.exact ? 'Оголошення на AUTO.RIA' : 'Усі ' + esc(brandOf(c)) + (c.year > 0 ? ' ' + c.year : '') + ' на AUTO.RIA') + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' : '') + '<a href="https://www.google.com/search?q=' + q + '" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.2 10.2 3.3 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Пошук у Google</a></p>' +
       '<h4>Скільки коштує' + hq("total") + '</h4><div class="rbar">' + bar + '</div><ul class="rows">' + rows + '</ul>' +
       '<ul class="specs">' + specs.map(function(sp){ return '<li>' + esc(sp[0]) + (SPEC_HELP[sp[0]] ? hq(SPEC_HELP[sp[0]]) : '') + '<strong>' + esc(sp[1]) + '</strong></li>'; }).join("") + '</ul>' +
       (gboRow ? '<p class="gborow"><strong>ГБО' + hq("gbo") + '</strong> ' + esc(gboRow) + '</p>' : '') +
@@ -1445,6 +1454,8 @@ h2 .hq{vertical-align:.25em}
     var st = clone(DEFAULTS), fmt = +s.fmt || 0;
     // only settings you changed are saved (from format 6 on); older saves hold every setting, so their values are ignored
     if (fmt >= 6 && s.shared) SHARED_IDS.forEach(function(k){ if (k in s.shared && isFinite(+s.shared[k])) st.shared[k] = +s.shared[k]; });
+    // parking and washing/fines were two settings before format 12: fold a changed one into the monthly sum
+    if (fmt >= 6 && fmt < 12 && s.shared && ("misc" in s.shared || "parkMonth" in s.shared)) st.shared.parkMonth = ("parkMonth" in s.shared && isFinite(+s.shared.parkMonth) ? +s.shared.parkMonth : (fmt >= 11 ? 10 : 100/12)) + ("misc" in s.shared && isFinite(+s.shared.misc) ? +s.shared.misc : (fmt >= 11 ? 180 : 200))/12;
     if (RATES[s.currency]) st.currency = s.currency;
     if (s.period === "month") st.period = "month";
     var ids = [];
@@ -1500,7 +1511,7 @@ h2 .hq{vertical-align:.25em}
   function save(){
     try {
       var sh = {}; Object.keys(state.shared).forEach(function(k){ if (state.shared[k] !== DEFAULTS.shared[k]) sh[k] = state.shared[k]; });
-      var out = {fmt:11, shared:sh, filter:state.filter, editing:state.editing};
+      var out = {fmt:12, shared:sh, filter:state.filter, editing:state.editing};
       if (state.currency !== DEFAULTS.currency) out.currency = state.currency;
       if (state.period === "month") out.period = "month";
       out.cars = state.cars.map(function(c){
@@ -1545,7 +1556,9 @@ h2 .hq{vertical-align:.25em}
     var gboSvc = gbo ? s.gboService * (s.refKm > 0 ? km/s.refKm : 1) : 0;
     var gboInst = gbo && +s.gbo === 2 ? (/TSI|TFSI|FSI|GDI|T-GDI|EcoBoost|DIG-T|THP|PureTech|SkyActiv-G|безпосередн/i.test((c.engine || "") + " " + c.name) ? s.gboCostDI : s.gboCost) : 0;
     var ins = cost(c, "ins");
-    var tires = tyreCost(c, km), maint = cost(c, "maint") * (0.5 + 0.5*k);
+    // servicing at a dealer costs more, doing it yourself saves the labour; repairs move less, since parts dominate
+    var svcM = +s.svcMode === 1 ? [1.6, 1.3] : +s.svcMode === 2 ? [0.6, 0.8] : [1, 1];
+    var tires = tyreCost(c, km), maint = cost(c, "maint") * (0.5 + 0.5*k) * svcM[0];
     var fixed = ins + maint + tires + gboSvc + s.tax + s.parkMonth*12 + s.tolls + s.misc;
     var over = (km - Math.max(s.refKm, 0))/10000;
     var adj = (s.mileSens/100) * over * (over < 0 ? 0.5 : 1);
@@ -1571,7 +1584,7 @@ h2 .hq{vertical-align:.25em}
     // the ownership period, year by year (the last year may be partial)
     // voluntary КАСКО on top of ОСЦПВ: mini is a flat sum, full is a share of the car's value in that year
     // unplanned repairs grow with each year of ownership, but nobody spends more than a share of the car's value on them
-    function repAt(t, a, b){ return Math.min(c.rep + s.repGrow*t, Math.max(s.repCapPct/100 * (a + b)/2, s.repCapMin)) * Math.max(s.repMult, 0) * (0.5 + 0.5*k); }
+    function repAt(t, a, b){ return Math.min(c.rep + s.repGrow*t, Math.max(s.repCapPct/100 * (a + b)/2, s.repCapMin)) * Math.max(s.repMult, 0) * svcM[1] * (0.5 + 0.5*k); }
     function kaskoAt(a, b){ return +s.kasko === 1 ? s.kaskoMini : +s.kasko === 2 ? (a + b)/2 * s.kaskoPct/100 : 0; }
     var v = c.value, oppSum = 0, taxSum = 0, kaskoSum = 0, repSum = 0;
     for (var t = 0; t < N; t++){
