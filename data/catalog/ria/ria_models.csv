@@ -1066,6 +1066,94 @@ ria_model_id,ria_brand_id,brand,model
 34686,32,Jeep,Wagoneer
 69706,32,Jeep,Wagoneer S
 316,32,Jeep,Wrangler
+31946,33,Kia,Amanti
+1307,33,Kia,Avella
+1308,33,Kia,Besta
+31558,33,Kia,Bongo
+3397,33,Kia,Borrego
+63676,33,Kia,Brisa
+3897,33,Kia,Cadenza
+1309,33,Kia,Capital
+317,33,Kia,Carens
+1310,33,Kia,Carnival
+32961,33,Kia,Carstar
+2033,33,Kia,Ceed
+2793,33,Kia,Ceed SW
+1311,33,Kia,Cerato
+3660,33,Kia,Cerato Koup
+29004,33,Kia,Ceres
+318,33,Kia,Clarus
+1312,33,Kia,Concord
+33200,33,Kia,Credos
+70502,33,Kia,E-Niro
+63678,33,Kia,Elan
+1313,33,Kia,Enterprise
+68996,33,Kia,EV3
+69292,33,Kia,EV4
+67265,33,Kia,EV5
+63406,33,Kia,EV6
+64866,33,Kia,EV9
+49491,33,Kia,Forte
+63685,33,Kia,Grand VQ-R
+1314,33,Kia,Joice
+1685,33,Kia,Jumbo Titan
+63687,33,Kia,K2
+60866,33,Kia,K3
+63694,33,Kia,K4
+58260,33,Kia,K5
+61476,33,Kia,K7
+63695,33,Kia,K8
+63696,33,Kia,K9
+58971,33,Kia,K900
+63693,33,Kia,KX Cross
+63072,33,Kia,KX-3
+63680,33,Kia,KX1
+63683,33,Kia,KX5
+63688,33,Kia,KX7
+63369,33,Kia,Lotze
+319,33,Kia,Magentis
+320,33,Kia,Mentor
+3586,33,Kia,Mohave
+321,33,Kia,Morning
+50175,33,Kia,Niro
+1316,33,Kia,Opirus
+1840,33,Kia,Optima
+63697,33,Kia,Parktown
+63698,33,Kia,Pegas
+1306,33,Kia,Picanto
+1317,33,Kia,Potentia
+59587,33,Kia,Pregio
+322,33,Kia,Pride
+2794,33,Kia,ProCeed
+70047,33,Kia,PV5
+41999,33,Kia,Quoris
+54680,33,Kia,Ray
+1319,33,Kia,Retona
+323,33,Kia,Rio
+62261,33,Kia,Rio X
+54062,33,Kia,Rio X-Line
+1320,33,Kia,Roadster
+3672,33,Kia,Rondo
+324,33,Kia,Sedona
+31591,33,Kia,Seltos
+1321,33,Kia,Sephia
+325,33,Kia,Shuma
+63703,33,Kia,Soluto
+63704,33,Kia,Sonet
+326,33,Kia,Sorento
+3488,33,Kia,Soul
+54422,33,Kia,Soul EV
+3410,33,Kia,Spectra
+327,33,Kia,Sportage
+51264,33,Kia,Stinger
+51968,33,Kia,Stonic
+70697,33,Kia,Tasman
+57410,33,Kia,Telluride
+40533,33,Kia,Towner
+29751,33,Kia,Venga
+1322,33,Kia,Visto
+63699,33,Kia,X-Trek
+60495,33,Kia,XCeed
 67638,36,Lancia,2000
 1330,36,Lancia,A 112
 337,36,Lancia,Beta
@@ -1126,6 +1214,91 @@ ria_model_id,ria_brand_id,brand,model
 359,38,Lexus,SC
 65524,38,Lexus,TX
 53871,38,Lexus,UX
+63702,47,Mazda,110S
+63705,47,Mazda,1200
+390,47,Mazda,121
+391,47,Mazda,2
+1692,47,Mazda,3
+392,47,Mazda,323
+1912,47,Mazda,5
+393,47,Mazda,6
+394,47,Mazda,626
+72303,47,Mazda,6e
+395,47,Mazda,929
+63706,47,Mazda,Allegro
+1402,47,Mazda,Atenza
+63709,47,Mazda,Axela
+1404,47,Mazda,AZ-3
+63712,47,Mazda,AZ-Offroad
+1406,47,Mazda,B-series
+1408,47,Mazda,Biante
+3761,47,Mazda,BT-50
+28436,47,Mazda,Capella
+1409,47,Mazda,Carol
+63716,47,Mazda,Chantez
+47557,47,Mazda,Cosmo
+63715,47,Mazda,Cosmo Sport
+1411,47,Mazda,Cronos
+48041,47,Mazda,CX-3
+60223,47,Mazda,CX-30
+65111,47,Mazda,CX-30 EV
+63710,47,Mazda,CX-4
+37381,47,Mazda,CX-5
+63726,47,Mazda,CX-50
+63727,47,Mazda,CX-60
+72245,47,Mazda,CX-6e
+2009,47,Mazda,CX-7
+69655,47,Mazda,CX-70
+63714,47,Mazda,CX-8
+68816,47,Mazda,CX-80
+2010,47,Mazda,CX-9
+64636,47,Mazda,CX-90
+396,47,Mazda,Demio
+63718,47,Mazda,Drifter
+1414,47,Mazda,E-series
+43048,47,Mazda,Efini MS-6
+32558,47,Mazda,Efini MS-8
+42015,47,Mazda,Efini MS-9
+63729,47,Mazda,Etude
+63719,47,Mazda,Eunos 500 
+63720,47,Mazda,Eunos 800
+68894,47,Mazda,EZ-6
+70134,47,Mazda,EZ-60
+2867,47,Mazda,Familia
+63732,47,Mazda,Flair
+63735,47,Mazda,Flair Wagon
+36293,47,Mazda,Lantis
+63731,47,Mazda,Laputa
+32952,47,Mazda,Luce
+63733,47,Mazda,Miata
+2865,47,Mazda,Millenia
+397,47,Mazda,MPV
+63713,47,Mazda,MR90
+398,47,Mazda,MX-3
+60541,47,Mazda,MX-30
+399,47,Mazda,MX-5
+400,47,Mazda,MX-6
+63730,47,Mazda,Navajo
+3757,47,Mazda,Persona
+401,47,Mazda,Premacy
+48202,47,Mazda,Proceed
+3758,47,Mazda,Protege
+63745,47,Mazda,R100 Rotary Coupe
+63747,47,Mazda,R360 Coupe
+63748,47,Mazda,Roadpacer AP
+63749,47,Mazda,Roadster
+63721,47,Mazda,RX-2
+63722,47,Mazda,RX-3
+63723,47,Mazda,RX-4
+63724,47,Mazda,RX-5
+402,47,Mazda,RX-7
+403,47,Mazda,RX-8
+2866,47,Mazda,Sentia
+63725,47,Mazda,Spiano
+404,47,Mazda,Tribute
+63728,47,Mazda,Verisa
+35814,47,Mazda,Xedos 6
+405,47,Mazda,Xedos 9
 35961,55,Nissan,100NS
 474,55,Nissan,100NX
 480,55,Nissan,180SX
