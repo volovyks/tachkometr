@@ -429,9 +429,18 @@ h2 .hq{vertical-align:.25em}
 .vpicker .chips{margin:0 0 .5rem; padding:0; flex-wrap:wrap; overflow:visible}
 .vpicker .chips .lbl{flex-basis:auto; min-width:5.2rem; margin:0 .2rem 0 0; font-weight:600; color:var(--ink)}
 .ychart{margin:.1rem 0 .6rem}
+.ybars em{font-style:normal; font-size:.62rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.ybars button.low em{color:#2E7D4F; font-weight:700}
+.ybars{height:8.4rem}
+.vact{margin:.1rem 0 .5rem}
+.vstar{display:inline-flex; align-items:center; gap:.3rem; font-weight:600; margin:0 .4rem .45rem 0; padding:.35rem .7rem}
+.vstar.on{border-color:var(--accent)}
+.mstar{display:inline-flex; align-items:center; justify-content:center; width:40px; flex:none; font-size:1.1rem; color:var(--accent)}
+.mstar small{font-size:.7rem; margin-left:1px}
+@media (max-width:699px){ .mstar{width:34px} }
 .ychart .lbl{display:block; font-size:.78rem; font-weight:600; margin-bottom:.3rem}
 .ychart .lbl small{font-weight:400; color:var(--muted); margin-left:.3rem}
-.ybars{display:flex; gap:3px; align-items:stretch; height:7.2rem; overflow-x:auto; scrollbar-width:none}
+.ybars{display:flex; gap:3px; align-items:stretch; overflow-x:auto; scrollbar-width:none}
 .ybars button{flex:1 0 2rem; min-width:2rem; max-width:4rem; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:2px; background:none; border:0; padding:0 0 .1rem; border-radius:6px; cursor:pointer; color:var(--ink); font:inherit}
 .ybars button:hover{background:var(--bg)}
 .ybars i{display:block; width:70%; min-height:4px; border-radius:3px 3px 0 0; background:var(--track)}
@@ -626,7 +635,7 @@ h2 .hq{vertical-align:.25em}
         <div class="bmain">
           <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount"></span><button type="button" class="freset" data-freset hidden>Скинути фільтри</button></h3>
             <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="total">Витрати/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
-          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Позначені авто завжди вгорі (крім результатів пошуку). ☆ додає авто до порівняння, ★ прибирає. Натисніть на назву, щоб побачити деталі. Знак ≈ означає орієнтовну ціну.</p>
+          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель. Відкрийте її, оберіть покоління, двигун і рік, і натисніть ☆, щоб додати цю версію до порівняння. Обрані версії стоять угорі. Знак ≈ означає орієнтовну ціну.</p>
           <div id="carList"><div id="restList"></div></div>
         </div>
       </div>
@@ -1260,10 +1269,11 @@ h2 .hq{vertical-align:.25em}
       else vals.sort();
       var cur = d.v(c);
       if (d.k === "year" && vals.length > 1){
-        var tot = vals.map(function(v){ var r = lastResults[first(v).id]; return r ? r.total : 0; }), lo = Math.min.apply(null, tot), hi = Math.max.apply(null, tot);
-        html += '<div class="ychart"><span class="lbl">Рік <small>вартість на рік, ' + esc(kUnit) + '</small></span><div class="ybars">' + vals.map(function(v, i){
-          var h = hi > 0 ? Math.max(tot[i], 0)/hi*100 : 0;
-          return '<button type="button" data-pick="year" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '" class="' + (tot[i] === lo ? 'low' : '') + '" title="' + esc(v + ": " + money(tot[i]) + " на рік") + '"><small>' + esc(kNum(tot[i])) + '</small><i style="height:' + h.toFixed(0) + '%"></i><span>' + (vals.length > 8 ? "’" + String(v).slice(2) : esc(v)) + '</span></button>';
+        var tot = vals.map(function(v){ var r = lastResults[first(v).id]; return r ? r.total : 0; }), lo = Math.min.apply(null, tot);
+        var prc = vals.map(function(v){ return first(v).value; }), pHi = Math.max.apply(null, prc);
+        html += '<div class="ychart"><span class="lbl">Рік <small>стовпчик — ціна покупки; під роком — вартість на рік, ' + esc(kUnit) + '; зелений — найдешевший у володінні</small></span><div class="ybars">' + vals.map(function(v, i){
+          var h = pHi > 0 ? Math.max(prc[i], 0)/pHi*100 : 0;
+          return '<button type="button" data-pick="year" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '" class="' + (tot[i] === lo ? 'low' : '') + '" title="' + esc(v + ": ціна " + money(prc[i]) + ", " + money(tot[i]) + " на рік") + '"><small>' + esc(kNum(prc[i])) + '</small><i style="height:' + h.toFixed(0) + '%"></i><span>' + (vals.length > 8 ? "’" + String(v).slice(2) : esc(v)) + '</span><em>' + esc(kNum(tot[i])) + '</em></button>';
         }).join("") + '</div></div>';
         prev.push(d); return;
       }
@@ -1278,6 +1288,7 @@ h2 .hq{vertical-align:.25em}
     var pr = pool.map(function(o){ return o.value; });
     return '<div class="vpicker"><p class="vsum">' + esc(modelInfo(c).model) + ': ' + pool.length + ' ' + plural(pool.length, "версія", "версії", "версій") + ', ' + esc(yearSpan(pool)) + ', ' + esc(money(Math.min.apply(null, pr))) + (Math.max.apply(null, pr) > Math.min.apply(null, pr) ? '–' + esc(money(Math.max.apply(null, pr))) : '') + '.' +
       (best && best !== c ? ' <button type="button" class="linkb" data-pick-id="' + esc(best.id) + '">Найдешевша у володінні: ' + esc(modelInfo(best).ver || "") + ' ' + best.year + '</button>' : (best === c && pool.length > 1 ? ' <span class="okb">Це найдешевша у володінні.</span>' : '')) + '</p>' + html +
+      '<p class="vact"><button type="button" class="btn vstar' + (c.star ? ' on' : '') + '" data-star="' + esc(c.id) + '">' + (c.star ? '★ У порівнянні · прибрати' : '☆ Додати цю версію до порівняння') + '</button></p>' +
       (hiddenN || pickAll ? '<p class="vsum"><button type="button" class="linkb" data-pick-all>' + (pickAll ? 'Лише ті, що підходять під фільтри' : 'Показати ще ' + hiddenN + ', які не підходять під фільтри') + '</button></p>' : '') + '</div>';
   }
   function pickVariant(c, dimK, val){
@@ -1641,7 +1652,8 @@ h2 .hq{vertical-align:.25em}
       var hps = vs.map(function(o){ return o.hp; }).filter(function(h){ return h > 0; }), hpT = hps.length ? (Math.min.apply(null, hps) === Math.max.apply(null, hps) ? hps[0] : Math.min.apply(null, hps) + "–" + Math.max.apply(null, hps)) + " к.с." : "";
       var meta = [vs.length + " " + plural(vs.length, "версія", "версії", "версій"), classLabel(c), fuels.join(" / "), hpT].filter(Boolean).join(", ");
       var ed = vs.some(function(o){ return o.id === state.editing; });
-      return '<li class="mrow">' + starBtn(c) +
+      var nSt = vs.filter(function(o){ return o.star; }).length;
+      return '<li class="mrow">' + '<span class="mstar' + (nSt ? ' on' : '') + '" title="' + (nSt ? 'У порівнянні: ' + nSt + ' ' + plural(nSt, "версія", "версії", "версій") : 'Відкрийте модель, щоб додати версію до порівняння') + '" aria-hidden="true">' + (nSt ? '★' + (nSt > 1 ? '<small>' + nSt + '</small>' : '') : '') + '</span>' +
         '<button type="button" class="row' + (ed ? ' editing' : '') + '" data-edit="' + esc(c.id) + '" data-model="1"><span class="dot" style="background:var(--track)"></span>' +
         '<span class="nm">' + iconFor(c) + esc(modelInfo(c).model) + '<span class="yr">' + esc(yearSpan(vs)) + '</span><span class="meta">' + esc(meta) + '</span></span></button>' +
         '<span class="price">' + esc((lo === hi ? "" : "від ") + money(lo)) + (lastResults[c.id] ? '<small>' + esc("від " + money(lastResults[c.id].total)) + '/рік</small>' : '') + '</span></li>';
