@@ -302,21 +302,6 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
 .radar-axis{stroke:var(--line); stroke-width:1}
 .radar-lbl{fill:var(--muted); font-size:11px}
 .radar-pt{stroke:var(--bg); stroke-width:2}
-.radar-grp{fill:var(--ink); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase}
-.rbreak{margin:1.1rem auto 0; max-width:760px; font-size:.82rem}
-.rbreak table{width:100%; border-collapse:collapse; table-layout:fixed}
-.rbreak th{text-align:left; font-weight:700; font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); padding:.85rem 0 .3rem; border-bottom:1px solid var(--line)}
-.rbreak th .gs{float:right; font-weight:600; letter-spacing:0; text-transform:none; color:var(--muted)}
-.rbreak td{padding:.4rem .6rem .4rem 0; vertical-align:top; border-bottom:1px solid var(--line)}
-.rbreak td.ax{width:8.5rem; color:var(--muted)}
-.rbreak td.ax small{display:block; font-size:.7rem; opacity:.8}
-.rbreak .cv{display:grid; grid-template-columns:minmax(0,1fr) 6.5rem; align-items:center; gap:.15rem .6rem; margin:.1rem 0 .3rem}
-.rbreak .cv .bar{height:6px; border-radius:3px; background:var(--track); position:relative; overflow:hidden}
-.rbreak .cv .bar i{position:absolute; left:0; top:0; bottom:0; border-radius:3px}
-.rbreak .cv b{text-align:right; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap}
-.rbreak .cv small{grid-column:1 / -1; color:var(--muted); font-size:.72rem}
-.rbreak .gsum{display:flex; flex-wrap:wrap; gap:.4rem .9rem; margin:.2rem 0 0}
-@media (max-width:699px){ .rbreak td.ax{width:6.5rem} }
 .chart text{font-family:inherit; fill:var(--muted); font-size:12px}
 .chart .axis line,.chart .grid line{stroke:var(--grid)}
 .chart .axis path{stroke:var(--line); fill:none}
@@ -402,8 +387,7 @@ h2 .hq{vertical-align:.25em}
   .rpanel > h2,.rpanel > .sub{grid-column:1 / -1}
   .rpanel #radarBig{grid-column:1; grid-row:3}
   .rpanel #radarLegend{grid-column:1; grid-row:4}
-  .rpanel .radars{grid-column:2; grid-row:3; margin-top:.5rem; align-self:start}
-  .rpanel #radarBreak{grid-column:2; grid-row:4 / span 2; margin:.6rem 0 0; align-self:start}
+  .rpanel .radars{grid-column:2; grid-row:3 / span 2; margin-top:.5rem; align-self:center}
 }
 @media (max-width:699px){
   .brand-in{padding:1rem 1rem 1.1rem; gap:.8rem}
@@ -682,10 +666,9 @@ h2 .hq{vertical-align:.25em}
       </div>
       <div class="panel full rpanel">
         <h2>Профіль характеристик<button type="button" class="hq" data-help="radar" aria-label="Пояснення">?</button></h2>
-        <p class="sub">Кожен промінь порівнює авто з усіма авто в таблиці: що далі від центру, то краще. 50% на промені означає, що половина всіх авто гірші. Промені згруповані: гроші, динаміка, практичність. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно). У таблиці по групах — справжні числа, і що довша смужка, то краще.</p>
+        <p class="sub">Кожен промінь порівнює авто з усіма авто в таблиці: що далі від центру, то краще. 50% на промені означає, що половина всіх авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку, щоб побачити число.</p>
         <svg class="chart" id="radarBig" role="img" aria-label="Радарний графік характеристик вибраних авто"></svg>
         <ul class="legend" id="radarLegend"></ul>
-        <div class="rbreak" id="radarBreak"></div>
         <div class="radars" id="radarGrid"></div>
       </div>
       <div class="panel">
@@ -1798,17 +1781,14 @@ h2 .hq{vertical-align:.25em}
   // ---- performance profile (radar) ----
   var radarPick = null; // ids shown in the big chart; null = default
   var RADAR_AXES = [
-    {g:"money", note:"усі витрати", k:"own",  name:"Дешеве утримання", val:function(c, r){ return r[c.id].total; }, hi:false, short:function(v){ return money(v) + "/рік"; }, fmt:function(v){ return money(v) + " на рік загалом"; }},
-    {g:"money", note:"пальне або зарядка", k:"eco",  name:"Економність",  val:function(c, r){ return r[c.id].energy; }, hi:false, short:function(v){ return money(v) + "/рік"; }, fmt:function(v){ return money(v) + " на пальне/зарядку на рік"; }},
-    {g:"drive", k:"hp",   name:"Потужність",   val:function(c){ return c.hp > 0 ? c.hp : null; }, hi:true,  short:function(v){ return v + " к.с."; }, fmt:function(v){ return v + " к.с."; }},
-    {g:"drive", k:"acc",  name:"Розгін",       val:function(c){ return c.acc > 0 ? c.acc : null; }, hi:false, short:function(v){ return plain(v) + " с"; }, fmt:function(v){ return plain(v) + " с до 100 км/год"; }},
-    {g:"room", k:"len",  name:"Розмір",       val:function(c){ return c.len > 0 ? c.len : null; }, hi:true, short:function(v){ return plain(v) + " м"; }, fmt:function(v){ return plain(v) + " м завдовжки"; }},
-    {g:"room", k:"seat", name:"Місць",        val:function(c){ return c.seats > 0 ? c.seats : null; }, hi:true, short:function(v){ return v + " місць"; }, fmt:function(v){ return v + " місць"; }},
-    {g:"room", k:"clr",  name:"Кліренс",      val:function(c){ return c.clear > 0 ? c.clear : null; }, hi:true, short:function(v){ return v + " мм"; }, fmt:function(v){ return v + " мм"; }}
+    {k:"hp",   name:"Потужність",   val:function(c){ return c.hp > 0 ? c.hp : null; }, hi:true,  fmt:function(v){ return v + " к.с."; }},
+    {k:"acc",  name:"Розгін",       val:function(c){ return c.acc > 0 ? c.acc : null; }, hi:false, fmt:function(v){ return plain(v) + " с до 100 км/год"; }},
+    {k:"eco",  name:"Економність",  val:function(c, r){ return r[c.id].energy; }, hi:false, fmt:function(v){ return money(v) + " на пальне/зарядку на рік"; }},
+    {k:"own",  name:"Дешеве утримання", val:function(c, r){ return r[c.id].total; }, hi:false, fmt:function(v){ return money(v) + " на рік загалом"; }},
+    {k:"clr",  name:"Кліренс",      val:function(c){ return c.clear > 0 ? c.clear : null; }, hi:true, fmt:function(v){ return v + " мм"; }},
+    {k:"seat", name:"Місць",        val:function(c){ return c.seats > 0 ? c.seats : null; }, hi:true, fmt:function(v){ return v + " місць"; }},
+    {k:"len",  name:"Розмір",       val:function(c){ return c.len > 0 ? c.len : null; }, hi:true, fmt:function(v){ return plain(v) + " м завдовжки"; }}
   ];
-  // axes sit next to their group on the chart, and the breakdown below lists them by group
-  var RADAR_GROUPS = [{k:"money", name:"Гроші"}, {k:"drive", name:"Динаміка"}, {k:"room", name:"Практичність"}];
-
   function radarScores(results){
     // percentile of each car on each axis, against every car in the table that has the value
     var out = {};
@@ -1835,22 +1815,11 @@ h2 .hq{vertical-align:.25em}
     });
   }
   function radarGridSvg(cx, cy, R, labels){
-    var N = RADAR_AXES.length, out = [], rings = [];
+    var N = RADAR_AXES.length, out = [];
     [0.25, 0.5, 0.75, 1].forEach(function(f){
       var pts = RADAR_AXES.map(function(ax, i){ var a = -Math.PI/2 + i*2*Math.PI/N, r = R*(0.06 + 0.94*f); return (cx + r*Math.cos(a)).toFixed(1) + "," + (cy + r*Math.sin(a)).toFixed(1); }).join(" ");
-      rings.push('<polygon points="' + pts + '" fill="none" class="radar-axis"' + (f === 0.5 ? ' stroke-dasharray="3 3"' : '') + '/>');
+      out.push('<polygon points="' + pts + '" fill="none" class="radar-axis"' + (f === 0.5 ? ' stroke-dasharray="3 3"' : '') + '/>');
     });
-    if (labels){
-      // group sectors: a divider between groups and the group name outside the axis labels
-      var step = 2*Math.PI/N;
-      RADAR_GROUPS.forEach(function(g, gi){
-        var idx = []; RADAR_AXES.forEach(function(ax, i){ if (ax.g === g.k) idx.push(i); });
-        var a0 = -Math.PI/2 + (idx[0] - .5)*step, a1 = -Math.PI/2 + (idx[idx.length-1] + .5)*step, am = (a0 + a1)/2;
-        var gr = R + 52, gx = cx + gr*Math.cos(am), gy = cy + gr*Math.sin(am), gc = Math.cos(am);
-        out.push('<text class="radar-grp" x="' + gx.toFixed(1) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="' + (Math.abs(gc) < 0.2 ? "middle" : gc > 0 ? "start" : "end") + '">' + esc(g.name) + '</text>');
-      });
-    }
-    out = out.concat(rings);
     RADAR_AXES.forEach(function(ax, i){
       var a = -Math.PI/2 + i*2*Math.PI/N;
       out.push('<line class="radar-axis" x1="' + cx + '" y1="' + cy + '" x2="' + (cx + R*Math.cos(a)).toFixed(1) + '" y2="' + (cy + R*Math.sin(a)).toFixed(1) + '"/>');
@@ -1865,12 +1834,12 @@ h2 .hq{vertical-align:.25em}
   function renderRadar(results){
     var sel = sortCars(selectedCars(), results), all = selectedCars(), colorIdx = {};
     all.forEach(function(c, i){ colorIdx[c.id] = i; });
-    if (!sel.length){ $("radarBig").innerHTML = ""; $("radarBig").setAttribute("viewBox", "0 0 10 1"); $("radarLegend").innerHTML = ""; $("radarBreak").innerHTML = ""; $("radarGrid").innerHTML = '<div class="empty">Позначте авто, щоб побачити їхні профілі.</div>'; return; }
+    if (!sel.length){ $("radarBig").innerHTML = ""; $("radarBig").setAttribute("viewBox", "0 0 10 1"); $("radarLegend").innerHTML = ""; $("radarGrid").innerHTML = '<div class="empty">Позначте авто, щоб побачити їхні профілі.</div>'; return; }
     var scores = radarScores(results);
     var pick = (radarPick || []).filter(function(id){ var c = carById(id); return c && c.star; });
     if (!radarPick || (!pick.length && radarPick.length)) pick = sel.slice(0, 3).map(function(c){ return c.id; });
     // big chart
-    var W = 600, H = 470, cx = W/2, cy = H/2 + 2, R = 150, out = [radarGridSvg(cx, cy, R, true)];
+    var W = 520, H = 400, cx = W/2, cy = H/2 + 4, R = 145, out = [radarGridSvg(cx, cy, R, true)];
     out.push('<text class="radar-lbl" x="' + (cx + 4) + '" y="' + (cy - R*(0.06 + 0.94*0.5) - 3).toFixed(1) + '" style="font-size:9px">50%</text>');
     pick.forEach(function(id){
       var c = carById(id), col = colorFor(colorIdx[id]), pts = radarShape(scores[id], cx, cy, R);
@@ -1893,17 +1862,6 @@ h2 .hq{vertical-align:.25em}
       var missing = RADAR_AXES.filter(function(ax){ return sc[ax.k].s === null; }).map(function(ax){ return ax.name.toLowerCase(); });
       return '<li><span class="chip round" style="background:' + colorFor(colorIdx[id]) + '"></span><span>' + esc(label(c)) + (missing.length ? ' <span style="color:var(--muted)">(немає даних: ' + esc(missing.join(", ")) + ')</span>' : '') + '</span></li>'; }).join("") +
       (pick.length ? '' : '<li>Натисніть на профіль нижче, щоб показати його тут.</li>');
-    // breakdown by group: one bar per car on each axis, with the real value next to it
-    $("radarBreak").innerHTML = !pick.length ? "" : '<table><tbody>' + RADAR_GROUPS.map(function(g){
-      return '<tr><th colspan="2">' + esc(g.name) + '</th></tr>' + RADAR_AXES.filter(function(ax){ return ax.g === g.k; }).map(function(ax){
-        return '<tr><td class="ax">' + esc(ax.name) + (ax.note ? '<small>' + esc(ax.note) + '</small>' : '') + '</td><td>' + pick.map(function(id){
-          var d = scores[id][ax.k], col = colorFor(colorIdx[id]), c = carById(id);
-          if (d.s === null) return '<div class="cv" title="' + esc(label(c)) + '"><span class="bar"></span><b style="color:var(--muted); font-weight:400">немає даних</b></div>';
-          var pct = Math.round(d.s*100);
-          return '<div class="cv" title="' + esc(label(c) + ": краще за " + pct + "% авто в каталозі") + '"><span class="bar"><i style="width:' + Math.max(pct, 2) + '%; background:' + col + '"></i></span><b>' + esc(ax.short(d.v)) + '</b></div>';
-        }).join("") + '</td></tr>';
-      }).join("");
-    }).join("") + '</tbody></table>';
     // small multiples
     $("radarGrid").innerHTML = sel.map(function(c){
       var col = colorFor(colorIdx[c.id]), pts = radarShape(scores[c.id], 60, 60, 50), on = pick.indexOf(c.id) >= 0;
