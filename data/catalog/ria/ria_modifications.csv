@@ -25884,6 +25884,139 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 227125,15464,AMG 53 EQ Boost TCT (435 к.с.) 4Matic+,,435,,,AWD
 262917,15464,AMG 53 PHEV EQ Boost TCT (544 к.с.) 4Matic+,,544,phev,,AWD
 227126,15464,AMG 63S EQ Boost TCT (612 к.с.) 4Matic+,,612,,,AWD
+227127,15465,300d EQ Boost 9G-Tronic (269 к.с.) 4Matic,,269,diesel,,AWD
+263176,15465,350d EQ Boost 9G-Tronic (286 к.с.) 4Matic,,286,diesel,,AWD
+227128,15465,350de PHEV 9G-Tronic (333 к.с.) 4Matic,,333,phev,,AWD
+228656,15465,400d G-tronic (330 к.с.) 4Matic,,330,diesel,,AWD
+227129,15465,400e PHEV 9G-Tronic (381 к.с.) 4Matic,,381,phev,,AWD
+227130,15465,450 EQ Boost 9G-Tronic (381 к.с.) 4Matic,,381,,,AWD
+229748,15465,450d EQ Boost 9G-Tronic (367 к.с.) 4Matic,,367,diesel,,AWD
+227131,15465,AMG 53 EQ Boost TCT (435 к.с.) 4Matic+,,435,,,AWD
+227132,15465,AMG 63S EQ Boost TCT (612 к.с.) 4Matic+,,612,,,AWD
+263386,21829,350d EQ Boost 9G-Tronic (286 к.с.) 4Matic,,286,diesel,,AWD
+263389,21829,450 EQ Boost 9G-Tronic (381 к.с.) 4Matic,,381,,,AWD
+263388,21829,450d EQ Boost 9G-Tronic (367 к.с.) 4Matic,,367,diesel,,AWD
+263387,21829,450e PHEV 9G-Tronic (435 к.с.) 4Matic,,435,phev,,AWD
+263390,21829,AMG 53 EQ Boost 9G-TCT (449 к.с.) 4Matic+,,449,,,AWD
+263391,21829,AMG 53 PHEV 9G-TCT (585 к.с.) 4Matic+,,585,phev,,AWD
+263392,21829,AMG 63S EQ Boost 9G-TCT (612 к.с.) 4Matic+,,612,,,AWD
+249355,19338,350d G-tronic (258 к.с.) 4Matic,,258,diesel,,AWD
+249356,19338,400 G-tronic (333 к.с.) 4Matic,,333,,,AWD
+249359,19338,500 G-tronic (455 к.с.) 4Matic,,455,,,AWD
+249363,19338,500 G-tronic (456 к.с.) 4Matic,,456,,,AWD
+249361,19338,AMG 43 G-tronic (367 к.с.) 4Matic,,367,,,AWD
+249362,19338,AMG 43 G-tronic (390 к.с.) 4Matic,,390,,,AWD
+249360,19338,AMG 450 G-tronic (367 к.с.) 4Matic,,367,,,AWD
+249357,19338,AMG 63 G-tronic (557 к.с.) 4Matic,,557,,,AWD
+249358,19338,AMG 63S G-tronic (585 к.с.) 4Matic,,585,,,AWD
+249370,19339,300d G-tronic (245 к.с.) 4Matic,,245,diesel,,AWD
+249372,19339,300d G-tronic (272 к.с.) 4Matic,,272,diesel,,AWD
+249365,19339,350d G-tronic (272 к.с.) 4Matic,,272,diesel,,AWD
+249367,19339,350de PHEV G-tronic (320 к.с.) 4Matic,,320,phev,,AWD
+249371,19339,350e PHEV G-tronic (333 к.с.) 4Matic,,333,phev,,AWD
+249366,19339,400d G-tronic (330 к.с.) 4Matic,,330,diesel,,AWD
+249364,19339,AMG 53 TCT (435 к.с.) 4Matic+,,435,,,AWD
+249368,19339,AMG 63 9G-TCT (571 к.с.) 4Matic,,571,,,AWD
+249369,19339,AMG 63s 9G-TCT (612 к.с.) 4Matic,,612,,,AWD
+249373,19340,300d EQ Boost 9G-Tronic (269 к.с.) 4Matic,,269,diesel,,AWD
+263177,19340,350d EQ Boost 9G-Tronic (286 к.с.) 4Matic,,286,diesel,,AWD
+249374,19340,350de PHEV 9G-Tronic (333 к.с.) 4Matic,,333,phev,,AWD
+249379,19340,400d G-tronic (330 к.с.) 4Matic,,330,diesel,,AWD
+249375,19340,400e PHEV 9G-Tronic (381 к.с.) 4Matic,,381,phev,,AWD
+249376,19340,450 EQ Boost 9G-Tronic (381 к.с.) 4Matic,,381,,,AWD
+249380,19340,450d EQ Boost 9G-Tronic (367 к.с.) 4Matic,,367,diesel,,AWD
+249377,19340,AMG 53 EQ Boost TCT (435 к.с.) 4Matic+,,435,,,AWD
+260502,19340,AMG 53 PHEV 9G-Tronic (544 к.с.) 4Matic+,,544,phev,,AWD
+249378,19340,AMG 63S EQ Boost TCT (612 к.с.) 4Matic+,,612,,,AWD
+263393,21830,350d EQ Boost 9G-Tronic (286 к.с.) 4Matic,,286,diesel,,AWD
+263396,21830,450 EQ Boost 9G-Tronic (381 к.с.) 4Matic,,381,,,AWD
+263395,21830,450d EQ Boost 9G-Tronic (367 к.с.) 4Matic,,367,diesel,,AWD
+263394,21830,450e PHEV 9G-Tronic (435 к.с.) 4Matic,,435,phev,,AWD
+263397,21830,AMG 53 EQ Boost 9G-TCT (449 к.с.) 4Matic+,,449,,,AWD
+263398,21830,AMG 53 PHEV 9G-TCT (585 к.с.) 4Matic+,,585,phev,,AWD
+263399,21830,AMG 63S EQ Boost 9G-TCT (612 к.с.) 4Matic+,,612,,,AWD
+159255,227,200 CDI G-tronic (143 к.с.),,143,diesel,,
+159254,227,200 CDI MT (143 к.с.),,143,diesel,manual,
+159257,227,200 G-tronic (184 к.с.),,184,,,
+159256,227,200 MT (184 к.с.),,184,,manual,
+159259,227,220 BlueTEC G-tronic (170 к.с.) 4Matic,,170,diesel,,AWD
+159258,227,220 CDI G-tronic (170 к.с.),,170,diesel,,
+8737,227,220 CDI G-tronic (170 к.с.) 4Matic,,170,diesel,,AWD
+8773,227,220 CDI MT (170 к.с.),,170,diesel,manual,
+40242,227,250 BlueTEC G-tronic (204 к.с.) 4Matic,,204,diesel,,AWD
+8738,227,250 CDI G-tronic (204 к.с.) 4Matic,,204,diesel,,AWD
+39310,227,250 G-tronic (211 к.с.),,211,,,
+159260,227,250 G-tronic (211 к.с.) 4Matic,,211,,,AWD
+12428,227,300 G-tronic (231 к.с.) 4Matic,,231,,,AWD
+12429,227,350 CDI G-tronic (224 к.с.) 4Matic,,224,diesel,,AWD
+159261,227,350 CDI G-tronic (265 к.с.) 4Matic,,265,diesel,,AWD
+7734,227,350 G-tronic (272 к.с.) 4Matic,,272,,,AWD
+159262,227,350 G-tronic (306 к.с.) 4Matic,,306,,,AWD
+159250,3688,200 CDI BE G-tronic (143 к.с.),,143,diesel,,
+159249,3688,200 CDI BE MT (143 к.с.),,143,diesel,manual,
+130927,3688,220 CDI G-tronic (170 к.с.) 4Matic,,170,diesel,,AWD
+130928,3688,220 CDI MT (170 к.с.),,170,diesel,manual,
+130932,3688,250 CDI G-tronic (204 к.с.) 4Matic,,204,diesel,,AWD
+130929,3688,280 G-tronic (231 к.с.) 4Matic,,231,,,AWD
+159251,3688,320 CDI G-tronic (224 к.с.) 4Matic,,224,diesel,,AWD
+159253,3688,350 BE G-tronic (306 к.с.) 4Matic,,306,,,AWD
+130931,3688,350 CDI G-tronic (224 к.с.) 4Matic,,224,diesel,,AWD
+159252,3688,350 CDI G-tronic (231 к.с.) 4Matic,,231,diesel,,AWD
+130930,3688,350 G-tronic (272 к.с.) 4Matic,,272,,,AWD
+118883,203,350 G-tronic (258 к.с.) 4Matic,,258,,,AWD
+250836,203,350d G-tronic (243 к.с.) 4Matic,,243,diesel,,AWD
+125688,203,350d G-tronic (255 к.с.) 4Matic,,255,diesel,,AWD
+116368,203,350d G-tronic (258 к.с.) 4Matic,,258,diesel,,AWD
+116369,203,400 G-tronic (333 к.с.) 4Matic,,333,,,AWD
+118746,203,450 G-tronic (362 к.с.) 4Matic,,362,,,AWD
+250837,203,450 G-tronic (367 к.с.) 4Matic,,367,,,AWD
+116370,203,500 G-tronic (455 к.с.) 4Matic,,455,,,AWD
+131524,203,500 G-tronic (456 к.с.) 4Matic,,456,,,AWD
+221597,203,550 G-tronic (455 к.с.) 4Matic,,455,,,AWD
+116371,203,AMG 63 G-tronic (585 к.с.) 4Matic,,585,,,AWD
+140081,7258,350d G-tronic (286 к.с.) 4Matic,,286,diesel,,AWD
+140082,7258,400d G-tronic (330 к.с.) 4Matic,,330,diesel,,AWD
+146905,7258,450 EQ Boost G-tronic (367 к.с.) 4Matic,,367,,,AWD
+240906,7258,450d G-tronic (367 к.с.) 4Matic,,367,diesel,,AWD
+141724,7258,580 EQ Boost G-tronic (489 к.с.) 4Matic,,489,,,AWD
+141651,7258,AMG 63 EQ Boost TCT (612 к.с.) 4Matic,,612,,,AWD
+240075,17685,350d G-tronic (313 к.с.) 4Matic,,313,diesel,,AWD
+240076,17685,400d G-tronic (330 к.с.) 4Matic,,330,diesel,,AWD
+240079,17685,450 EQ Boost G-tronic (381 к.с.) 4Matic,,381,,,AWD
+240907,17685,450d G-tronic (367 к.с.) 4Matic,,367,diesel,,AWD
+240078,17685,580 EQ Boost G-tronic (517 к.с.) 4Matic,,517,,,AWD
+240077,17685,AMG 63 EQ Boost TCT (612 к.с.) 4Matic,,612,,,AWD
+263242,21802,350d EQ Boost 9G-Tronic (313 к.с.) 4Matic,,313,diesel,,AWD
+263244,21802,450 EQ Boost 9G-Tronic (381 к.с.) 4Matic,,381,,,AWD
+263243,21802,450d EQ Boost 9G-Tronic (367 к.с.) 4Matic,,367,diesel,,AWD
+264453,21802,580 EQ Boost 9G-Tronic (537 к.с.) 4Matic,,537,,,AWD
+264454,21802,AMG 63 EQ Boost 9G-Tronic (612 к.с.) 4Matic+,,612,,,AWD
+27145,204,250 BlueTEC G-tronic (204 к.с.) 4Matic,,204,diesel,,AWD
+157038,204,350 BlueEFFICIENCY G-tronic (306 к.с.) 4Matic,,306,,,AWD
+21498,204,350 BlueTEC G-tronic (258 к.с.) 4Matic,,258,diesel,,AWD
+43902,204,400 G-tronic (333 к.с.) 4Matic,,333,,,AWD
+39090,204,500 G-tronic (408 к.с.) 4Matic,,408,,,AWD
+973,204,AMG 63 G-tronic (523 к.с.) 4Matic,,523,,,AWD
+157027,3690,280 CDI G-tronic (190 к.с.) 4Matic,,190,diesel,,AWD
+157028,3690,300 CDI BlueEFFICIENCY G-tronic (190 к.с.) 4Matic,,190,diesel,,AWD
+157029,3690,300 CDI BlueEFFICIENCY G-tronic (204 к.с.) 4Matic,,204,diesel,,AWD
+157030,3690,320 CDI G-tronic (224 к.с.) 4Matic,,224,diesel,,AWD
+157031,3690,350 BlueTEC G-tronic (211 к.с.) 4Matic,,211,diesel,,AWD
+157032,3690,350 CDI G-tronic (224 к.с.) 4Matic,,224,diesel,,AWD
+157033,3690,350 CDI G-tronic (231 к.с.) 4Matic,,231,diesel,,AWD
+130936,3690,350 G-tronic (272 к.с.) 4Matic,,272,,,AWD
+157034,3690,420 CDI G-tronic (306 к.с.) 4Matic,,306,diesel,,AWD
+157036,3690,450 CDI G-tronic (306 к.с.) 4Matic,,306,diesel,,AWD
+157035,3690,450 Hybrid CVT (340 к.с.) 4Matic,,340,hybrid,cvt,AWD
+157037,3690,500 G-tronic (388 к.с.) 4Matic,,388,,,AWD
+130933,3690,AMG 63 G-tronic (510 к.с.) 4Matic,,510,,,AWD
+263170,9642,270 CDI AT (163 к.с.) 4Matic,,163,diesel,auto,AWD
+157013,9642,270 CDI MT (163 к.с.) 4Matic,,163,diesel,manual,AWD
+157014,9642,350 G-tronic (235 к.с.) 4Matic,,235,,,AWD
+157015,9642,350 G-tronic (245 к.с.) 4Matic,,245,,,AWD
+157016,9642,400 CDI G-tronic (250 к.с.) 4Matic,,250,diesel,,AWD
+157017,9642,500 G-tronic (292 к.с.) 4Matic,,292,,,AWD
+157018,9642,AMG 55 G-tronic (347 к.с.) 4Matic,,347,,,AWD
 186080,3467,3.5 МТ (280 к.с.),3.5,280,petrol,manual,
 186271,3467,3.5 МТ (280 к.с.),3.5,280,petrol,manual,
 186278,12201,3.5 МТ (313 к.с.),3.5,313,petrol,manual,
@@ -28170,6 +28303,426 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 190361,12657,1.2 МТ (75 к.с.),1.2,75,petrol,manual,
 190363,12657,1.2 МТ (80 к.с.),1.2,80,petrol,manual,
 190365,12657,1.3 CDTI (70 к.с.),1.3,70,petrol,,
+190390,12660,1.0 LPG ecoFlex МТ (65 к.с.),1.0,65,petrol,manual,
+190392,12660,1.0 ecoFlex МТ (65 к.с.),1.0,65,petrol,manual,
+190393,12660,1.0 ecoFlex МТ (68 к.с.),1.0,68,petrol,manual,
+190391,12660,1.0 МТ (65 к.с.),1.0,65,petrol,manual,
+190395,12660,1.2 AT (86 к.с.),1.2,86,petrol,auto,
+190401,12660,1.2 AT (94 к.с.),1.2,94,petrol,auto,
+190397,12660,1.2 LPG ecoFlex MT (86 к.с.),1.2,86,petrol,manual,
+190398,12660,1.2 MT (86 л. с.),1.2,86,petrol,manual,
+190402,12660,1.2 МT (94 к.с.),1.2,94,petrol,manual,
+190404,12660,1.3 CDTI (75 к.с.),1.3,75,petrol,,
+190422,12665,1.4 PHEV CVT (150 к.с.),1.4,150,phev,cvt,
+190437,12667,60 kWh (204 к.с.),,204,electric,auto,
+260713,12667,64 kWh (204 к.с.),,204,electric,auto,
+190520,3240,2.0 CDTI MT (127 к.с.),2.0,127,petrol,manual,
+190521,3240,2.0 CDTI MT (127 к.с.) 4WD,2.0,127,petrol,manual,AWD
+190524,3240,2.0 CDTI MT (150 к.с.),2.0,150,petrol,manual,
+190526,3240,2.0 CDTI MT (150 к.с.) 4WD,2.0,150,petrol,manual,AWD
+190527,3240,2.0 CDTI АT (150 к.с.),2.0,150,petrol,auto,
+190528,3240,2.0 CDTI АT (150 к.с.) 4WD,2.0,150,petrol,auto,AWD
+190529,3240,2.4 MT (140 к.с.),2.4,140,petrol,manual,
+190531,3240,2.4 MT (140 к.с.) 4WD,2.4,140,petrol,manual,AWD
+190530,3240,2.4 АT (140 к.с.) 4WD,2.4,140,petrol,auto,AWD
+190537,3240,3.2 АТ (224 к.с.) 4WD,3.2,224,petrol,auto,AWD
+190538,3240,3.2 АТ (227 к.с.) 4WD,3.2,227,petrol,auto,AWD
+245147,12676,2.0 CDTI MT (125 к.с.) 4WD,2.0,125,petrol,manual,AWD
+190549,12676,2.2 CDTI MT (163 к.с.),2.2,163,petrol,manual,
+190550,12676,2.2 CDTI MT (163 к.с.) 4WD,2.2,163,petrol,manual,AWD
+190553,12676,2.2 CDTI MT (184 к.с.) 4WD,2.2,184,petrol,manual,AWD
+190551,12676,2.2 CDTI АT (163 к.с.),2.2,163,petrol,auto,
+190552,12676,2.2 CDTI АT (163 к.с.) 4WD,2.2,163,petrol,auto,AWD
+190554,12676,2.2 CDTI АT (184 к.с.) 4WD,2.2,184,petrol,auto,AWD
+190555,12676,2.4 MT (167 к.с.),2.4,167,petrol,manual,
+190556,12676,2.4 MT (167 к.с.) 4WD,2.4,167,petrol,manual,AWD
+190557,12676,2.4 АT (167 к.с.) 4WD,2.4,167,petrol,auto,AWD
+190558,12676,3.0 AT (249 к.с.) 4WD,3.0,249,petrol,auto,AWD
+191711,3128,1.2 МТ (75 к.с.),1.2,75,petrol,manual,
+567,3128,1.4 MT (90 к.с.),1.4,90,petrol,manual,
+191610,3128,1.4 АT (90 к.с.),1.4,90,petrol,auto,
+191789,3128,1.4 АТ (90 к.с.),1.4,90,petrol,auto,
+191787,3128,1.4 МТ (90 к.с.),1.4,90,petrol,manual,
+191617,3128,1.6 АТ (100 к.с.),1.6,100,petrol,auto,
+191715,3128,1.6 АТ (100 к.с.),1.6,100,petrol,auto,
+191640,3128,1.6 АТ (103 к.с.),1.6,103,petrol,auto,
+191612,3128,1.6 АТ (75 к.с.),1.6,75,petrol,auto,
+191777,3128,1.6 АТ (75 к.с.),1.6,75,petrol,auto,
+191614,3128,1.6 АТ (84 к.с.),1.6,84,petrol,auto,
+191713,3128,1.6 АТ (85 к.с.),1.6,85,petrol,auto,
+191616,3128,1.6 МТ (100 к.с.),1.6,100,petrol,manual,
+191714,3128,1.6 МТ (100 к.с.),1.6,100,petrol,manual,
+191545,3128,1.6 МТ (100 к.с.),1.6,100,petrol,manual,
+191639,3128,1.6 МТ (103 к.с.),1.6,103,petrol,manual,
+191716,3128,1.6 МТ (103 к.с.),1.6,103,petrol,manual,
+191496,3128,1.6 МТ (103 к.с.),1.6,103,petrol,manual,
+191546,3128,1.6 МТ (103 к.с.),1.6,103,petrol,manual,
+191611,3128,1.6 МТ (75 к.с.),1.6,75,petrol,manual,
+191776,3128,1.6 МТ (75 к.с.),1.6,75,petrol,manual,
+191899,3128,1.6 МТ (75 к.с.),1.6,75,petrol,manual,
+191899,3128,1.6 МТ (75 к.с.),1.6,75,petrol,manual,
+191899,3128,1.6 МТ (75 к.с.),1.6,75,petrol,manual,
+191899,3128,1.6 МТ (75 к.с.),1.6,75,petrol,manual,
+191899,3128,1.6 МТ (75 к.с.),1.6,75,petrol,manual,
+191613,3128,1.6 МТ (84 к.с.),1.6,84,petrol,manual,
+191712,3128,1.6 МТ (85 к.с.),1.6,85,petrol,manual,
+191719,3128,1.7 CDTI МТ (80 к.с.),1.7,80,petrol,manual,
+191641,3128,1.7 DTI МТ (75 к.с.),1.7,75,petrol,manual,
+191717,3128,1.7 DTI МТ (75 к.с.),1.7,75,petrol,manual,
+191905,3128,1.7D МТ (68 к.с.),1.7,68,diesel,manual,
+191905,3128,1.7D МТ (68 к.с.),1.7,68,diesel,manual,
+191905,3128,1.7D МТ (68 к.с.),1.7,68,diesel,manual,
+191905,3128,1.7D МТ (68 к.с.),1.7,68,diesel,manual,
+191905,3128,1.7D МТ (68 к.с.),1.7,68,diesel,manual,
+191644,3128,1.8 АТ (116 к.с.),1.8,116,petrol,auto,
+191786,3128,1.8 АТ (116 к.с.),1.8,116,petrol,auto,
+191619,3128,1.8 АТ (125 к.с.),1.8,125,petrol,auto,
+191732,3128,1.8 АТ (125 к.с.),1.8,125,petrol,auto,
+191643,3128,1.8 МТ (116 к.с.),1.8,116,petrol,manual,
+191728,3128,1.8 МТ (116 к.с.),1.8,116,petrol,manual,
+191497,3128,1.8 МТ (116 к.с.),1.8,116,petrol,manual,
+191618,3128,1.8 МТ (125 к.с.),1.8,125,petrol,manual,
+191731,3128,1.8 МТ (125 к.с.),1.8,125,petrol,manual,
+191501,3128,1.8 МТ (125 к.с.),1.8,125,petrol,manual,
+191547,3128,1.8 МТ (125 к.с.),1.8,125,petrol,manual,
+191693,3128,2.0 DTI АТ (100 к.с.),2.0,100,petrol,auto,
+191742,3128,2.0 DTI АТ (100 к.с.),2.0,100,petrol,auto,
+191645,3128,2.0 DTI АТ (82 к.с.),2.0,82,petrol,auto,
+191735,3128,2.0 DTI АТ (82 к.с.),2.0,82,petrol,auto,
+191692,3128,2.0 DTI МТ (100 к.с.),2.0,100,petrol,manual,
+191737,3128,2.0 DTI МТ (100 к.с.),2.0,100,petrol,manual,
+191915,3128,2.0 DTI МТ (82 к.с.),2.0,82,petrol,manual,
+191915,3128,2.0 DTI МТ (82 к.с.),2.0,82,petrol,manual,
+191915,3128,2.0 DTI МТ (82 к.с.),2.0,82,petrol,manual,
+191915,3128,2.0 DTI МТ (82 к.с.),2.0,82,petrol,manual,
+191915,3128,2.0 DTI МТ (82 к.с.),2.0,82,petrol,manual,
+191751,3128,2.0 МТ (160 к.с.),2.0,160,petrol,manual,
+191506,3128,2.0 МТ (190 к.с.),2.0,190,petrol,manual,
+191510,3128,2.0 МТ (192 к.с.),2.0,192,petrol,manual,
+191548,3128,2.0 МТ (192 к.с.),2.0,192,petrol,manual,
+191754,3128,2.0 МТ (200 к.с.),2.0,200,petrol,manual,
+191514,3128,2.0 МТ (200 к.с.),2.0,200,petrol,manual,
+191549,3128,2.0 МТ (200 к.с.),2.0,200,petrol,manual,
+191522,3128,2.2 DTI (125 к.с.),2.2,125,petrol,,
+191550,3128,2.2 DTI (125 к.с.),2.2,125,petrol,,
+191757,3128,2.2 DTI АТ (125 к.с.),2.2,125,petrol,auto,
+191694,3128,2.2 DTI МТ (125 к.с.),2.2,125,petrol,manual,
+191756,3128,2.2 DTI МТ (125 к.с.),2.2,125,petrol,manual,
+191699,3128,2.2 АТ (147 к.с.),2.2,147,petrol,auto,
+191761,3128,2.2 АТ (147 к.с.),2.2,147,petrol,auto,
+191534,3128,2.2 АТ (147 к.с.),2.2,147,petrol,auto,
+191552,3128,2.2 АТ (147 к.с.),2.2,147,petrol,auto,
+191696,3128,2.2 МТ (147 к.с.),2.2,147,petrol,manual,
+191759,3128,2.2 МТ (147 к.с.),2.2,147,petrol,manual,
+191530,3128,2.2 МТ (147 к.с.),2.2,147,petrol,manual,
+191551,3128,2.2 МТ (147 к.с.),2.2,147,petrol,manual,
+191588,3128,Caravan 1.4 АТ (90 к.с.),1.4,90,petrol,auto,
+191586,3128,Caravan 1.4 МТ (90 к.с.),1.4,90,petrol,manual,
+191557,3128,Caravan 1.6 LPG (97 к.с.),1.6,97,petrol,,
+191554,3128,Caravan 1.6 АТ (100 к.с.),1.6,100,petrol,auto,
+191556,3128,Caravan 1.6 АТ (103 к.с.),1.6,103,petrol,auto,
+191590,3128,Caravan 1.6 АТ (75 к.с.),1.6,75,petrol,auto,
+191592,3128,Caravan 1.6 АТ (84 к.с.),1.6,84,petrol,auto,
+191553,3128,Caravan 1.6 МТ (100 к.с.),1.6,100,petrol,manual,
+191555,3128,Caravan 1.6 МТ (103 к.с.),1.6,103,petrol,manual,
+191589,3128,Caravan 1.6 МТ (75 к.с.),1.6,75,petrol,manual,
+191591,3128,Caravan 1.6 МТ (84 к.с.),1.6,84,petrol,manual,
+191558,3128,Caravan 1.7 DTI МТ (75 к.с.),1.7,75,petrol,manual,
+191560,3128,Caravan 1.8 АТ (116 к.с.),1.8,116,petrol,auto,
+191562,3128,Caravan 1.8 АТ (125 к.с.),1.8,125,petrol,auto,
+191559,3128,Caravan 1.8 МТ (116 к.с.),1.8,116,petrol,manual,
+191561,3128,Caravan 1.8 МТ (125 к.с.),1.8,125,petrol,manual,
+191565,3128,Caravan 2.0 DTI АТ (100 к.с.),2.0,100,petrol,auto,
+191563,3128,Caravan 2.0 DTI АТ (82 к.с.),2.0,82,petrol,auto,
+191564,3128,Caravan 2.0 DTI МТ (100 к.с.),2.0,100,petrol,manual,
+191569,3128,Caravan 2.0 МТ (200 к.с.),2.0,200,petrol,manual,
+191571,3128,Caravan 2.2 DTI (125 к.с.),2.2,125,petrol,,
+191574,3128,Caravan 2.2 АТ (147 к.с.),2.2,147,petrol,auto,
+191572,3128,Caravan 2.2 МТ (147 к.с.),2.2,147,petrol,manual,
+191986,9352,1.3 CDTI Easytronic (90 к.с.),1.3,90,petrol,,
+191983,9352,1.3 CDTI МТ (90 к.с.),1.3,90,petrol,manual,
+191972,9352,1.3 CDTI МТ (90 к.с.),1.3,90,petrol,manual,
+191951,9352,1.3 CDTI МТ (90 к.с.),1.3,90,petrol,manual,
+191951,9352,1.3 CDTI МТ (90 к.с.),1.3,90,petrol,manual,
+191951,9352,1.3 CDTI МТ (90 к.с.),1.3,90,petrol,manual,
+191951,9352,1.3 CDTI МТ (90 к.с.),1.3,90,petrol,manual,
+191951,9352,1.3 CDTI МТ (90 к.с.),1.3,90,petrol,manual,
+191997,9352,1.4 Easytronic (90 к.с.),1.4,90,petrol,,
+191973,9352,1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+191952,9352,1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+191952,9352,1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+191952,9352,1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+191952,9352,1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+191952,9352,1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+191992,9352,1.4 МТ (75 к.с.),1.4,75,petrol,manual,
+191993,9352,1.4 МТ (90 к.с.),1.4,90,petrol,manual,
+192507,9352,1.6 Easytronic (103 к.с.),1.6,103,petrol,,
+192020,9352,1.6 Easytronic (105 к.с.),1.6,105,petrol,,
+192506,9352,1.6 МТ (103 к.с.),1.6,103,petrol,manual,
+192002,9352,1.6 МТ (105 к.с.),1.6,105,petrol,manual,
+192025,9352,1.7 CDTI МТ (100 к.с.),1.7,100,petrol,manual,
+191974,9352,1.7 CDTI МТ (100 к.с.),1.7,100,petrol,manual,
+191953,9352,1.7 CDTI МТ (100 к.с.),1.7,100,petrol,manual,
+191953,9352,1.7 CDTI МТ (100 к.с.),1.7,100,petrol,manual,
+191953,9352,1.7 CDTI МТ (100 к.с.),1.7,100,petrol,manual,
+191953,9352,1.7 CDTI МТ (100 к.с.),1.7,100,petrol,manual,
+191953,9352,1.7 CDTI МТ (100 к.с.),1.7,100,petrol,manual,
+192024,9352,1.7 CDTI МТ (80 к.с.),1.7,80,petrol,manual,
+192030,9352,1.8 АТ (125 к.с.),1.8,125,petrol,auto,
+192044,9352,1.8 АТ (140 к.с.),1.8,140,petrol,auto,
+192028,9352,1.8 МТ (125 к.с.),1.8,125,petrol,manual,
+192033,9352,1.8 МТ (140 к.с.),1.8,140,petrol,manual,
+192046,9352,1.9 CDTI MT (100 к.с.),1.9,100,petrol,manual,
+192047,9352,1.9 CDTI MT (120 к.с.),1.9,120,petrol,manual,
+191975,9352,1.9 CDTI MT (120 к.с.),1.9,120,petrol,manual,
+191954,9352,1.9 CDTI MT (120 к.с.),1.9,120,petrol,manual,
+191954,9352,1.9 CDTI MT (120 к.с.),1.9,120,petrol,manual,
+191954,9352,1.9 CDTI MT (120 к.с.),1.9,120,petrol,manual,
+191954,9352,1.9 CDTI MT (120 к.с.),1.9,120,petrol,manual,
+191954,9352,1.9 CDTI MT (120 к.с.),1.9,120,petrol,manual,
+192048,9352,1.9 CDTI АT (120 к.с.),1.9,120,petrol,auto,
+191976,9352,1.9 CDTI АT (120 к.с.),1.9,120,petrol,auto,
+191968,9352,1.9 CDTI АT (120 к.с.),1.9,120,petrol,auto,
+191968,9352,1.9 CDTI АT (120 к.с.),1.9,120,petrol,auto,
+191968,9352,1.9 CDTI АT (120 к.с.),1.9,120,petrol,auto,
+191968,9352,1.9 CDTI АT (120 к.с.),1.9,120,petrol,auto,
+191968,9352,1.9 CDTI АT (120 к.с.),1.9,120,petrol,auto,
+192049,9352,1.9 CDTI МТ (150 к.с.),1.9,150,petrol,manual,
+192050,9352,2.0 МТ (170 к.с.),2.0,170,petrol,manual,
+192051,9352,2.0 МТ (200 к.с.),2.0,200,petrol,manual,
+192509,9352,Caravan 1.3 CDTI Easytronic (90 к.с.),1.3,90,petrol,,
+192508,9352,Caravan 1.3 CDTI МТ (90 к.с.),1.3,90,petrol,manual,
+192512,9352,Caravan 1.4 Easytronic (90 к.с.),1.4,90,petrol,,
+192510,9352,Caravan 1.4 МТ (75 к.с.),1.4,75,petrol,manual,
+192511,9352,Caravan 1.4 МТ (90 к.с.),1.4,90,petrol,manual,
+192514,9352,Caravan 1.6 Easytronic (105 к.с.),1.6,105,petrol,,
+192513,9352,Caravan 1.6 МТ (105 к.с.),1.6,105,petrol,manual,
+192516,9352,Caravan 1.7 CDTI МТ (100 к.с.),1.7,100,petrol,manual,
+192515,9352,Caravan 1.7 CDTI МТ (80 к.с.),1.7,80,petrol,manual,
+192518,9352,Caravan 1.8 АТ (125 к.с.),1.8,125,petrol,auto,
+192520,9352,Caravan 1.8 АТ (140 к.с.),1.8,140,petrol,auto,
+192517,9352,Caravan 1.8 МТ (125 к.с.),1.8,125,petrol,manual,
+192519,9352,Caravan 1.8 МТ (140 к.с.),1.8,140,petrol,manual,
+192521,9352,Caravan 1.9 CDTI MT (100 к.с.),1.9,100,petrol,manual,
+192522,9352,Caravan 1.9 CDTI MT (120 к.с.),1.9,120,petrol,manual,
+192523,9352,Caravan 1.9 CDTI АT (120 к.с.),1.9,120,petrol,auto,
+192524,9352,Caravan 1.9 CDTI МТ (150 к.с.),1.9,150,petrol,manual,
+192526,9352,Caravan 2.0 МТ (170 к.с.),2.0,170,petrol,manual,
+192528,9352,Caravan 2.0 МТ (200 к.с.),2.0,200,petrol,manual,
+192480,12747,1.3 CDTI Easytronic (90 к.с.),1.3,90,petrol,,
+192479,12747,1.3 CDTI МТ (90 к.с.),1.3,90,petrol,manual,
+191977,12747,1.3 CDTI МТ (90 к.с.),1.3,90,petrol,manual,
+191977,12747,1.3 CDTI МТ (90 к.с.),1.3,90,petrol,manual,
+191977,12747,1.3 CDTI МТ (90 к.с.),1.3,90,petrol,manual,
+191977,12747,1.3 CDTI МТ (90 к.с.),1.3,90,petrol,manual,
+191977,12747,1.3 CDTI МТ (90 к.с.),1.3,90,petrol,manual,
+192483,12747,1.4 Easytronic (90 к.с.),1.4,90,petrol,,
+191978,12747,1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+191978,12747,1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+191978,12747,1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+191978,12747,1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+191978,12747,1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+192482,12747,1.4 МТ (90 к.с.),1.4,90,petrol,manual,
+192485,12747,1.6 Easytronic (105 к.с.),1.6,105,petrol,,
+192696,12747,1.6 Easytronic (115 к.с.),1.6,115,petrol,,
+192499,12747,1.6 Easytronic (115 к.с.),1.6,115,petrol,,
+192484,12747,1.6 МТ (105 к.с.),1.6,105,petrol,manual,
+192572,12747,1.6 МТ (105 к.с.),1.6,105,petrol,manual,
+192691,12747,1.6 МТ (115 к.с.),1.6,115,petrol,manual,
+192498,12747,1.6 МТ (115 к.с.),1.6,115,petrol,manual,
+192573,12747,1.6 МТ (115 к.с.),1.6,115,petrol,manual,
+192486,12747,1.6 МТ (180 к.с.),1.6,180,petrol,manual,
+192574,12747,1.6 МТ (180 к.с.),1.6,180,petrol,manual,
+192705,12747,1.7 CDTI MT (110 к.с.),1.7,110,petrol,manual,
+191979,12747,1.7 CDTI МТ (100 к.с.),1.7,100,petrol,manual,
+191979,12747,1.7 CDTI МТ (100 к.с.),1.7,100,petrol,manual,
+191979,12747,1.7 CDTI МТ (100 к.с.),1.7,100,petrol,manual,
+191979,12747,1.7 CDTI МТ (100 к.с.),1.7,100,petrol,manual,
+191979,12747,1.7 CDTI МТ (100 к.с.),1.7,100,petrol,manual,
+192487,12747,1.7 CDTI МТ (110 к.с.),1.7,110,petrol,manual,
+192488,12747,1.7 CDTI МТ (125 к.с.),1.7,125,petrol,manual,
+192703,12747,1.8 АТ (140 к.с.),1.8,140,petrol,auto,
+192491,12747,1.8 АТ (140 к.с.),1.8,140,petrol,auto,
+192576,12747,1.8 АТ (140 к.с.),1.8,140,petrol,auto,
+192701,12747,1.8 МТ (140 к.с.),1.8,140,petrol,manual,
+192490,12747,1.8 МТ (140 к.с.),1.8,140,petrol,manual,
+192575,12747,1.8 МТ (140 к.с.),1.8,140,petrol,manual,
+192492,12747,1.9 CDTI MT (100 к.с.),1.9,100,petrol,manual,
+192493,12747,1.9 CDTI MT (120 к.с.),1.9,120,petrol,manual,
+191980,12747,1.9 CDTI MT (120 к.с.),1.9,120,petrol,manual,
+191980,12747,1.9 CDTI MT (120 к.с.),1.9,120,petrol,manual,
+191980,12747,1.9 CDTI MT (120 к.с.),1.9,120,petrol,manual,
+191980,12747,1.9 CDTI MT (120 к.с.),1.9,120,petrol,manual,
+191980,12747,1.9 CDTI MT (120 к.с.),1.9,120,petrol,manual,
+192494,12747,1.9 CDTI АT (120 к.с.),1.9,120,petrol,auto,
+191981,12747,1.9 CDTI АT (120 к.с.),1.9,120,petrol,auto,
+191981,12747,1.9 CDTI АT (120 к.с.),1.9,120,petrol,auto,
+191981,12747,1.9 CDTI АT (120 к.с.),1.9,120,petrol,auto,
+191981,12747,1.9 CDTI АT (120 к.с.),1.9,120,petrol,auto,
+191981,12747,1.9 CDTI АT (120 к.с.),1.9,120,petrol,auto,
+192495,12747,1.9 CDTI МТ (150 к.с.),1.9,150,petrol,manual,
+192577,12747,1.9 CDTI МТ (150 к.с.),1.9,150,petrol,manual,
+192497,12747,2.0 МТ (200 к.с.),2.0,200,petrol,manual,
+192578,12747,2.0 МТ (200 к.с.),2.0,200,petrol,manual,
+192708,12747,Caravan 1.3 CDTI МТ (90 к.с.),1.3,90,petrol,manual,
+192709,12747,Caravan 1.4 МТ (90 к.с.),1.4,90,petrol,manual,
+192729,12747,Caravan 1.6 Easytronic (105 к.с.),1.6,105,petrol,,
+192735,12747,Caravan 1.6 Easytronic (115 к.с.),1.6,115,petrol,,
+192710,12747,Caravan 1.6 МТ (105 к.с.),1.6,105,petrol,manual,
+192732,12747,Caravan 1.6 МТ (115 к.с.),1.6,115,petrol,manual,
+192737,12747,Caravan 1.6 МТ (180 к.с.),1.6,180,petrol,manual,
+192740,12747,Caravan 1.7 CDTI МТ (110 к.с.),1.7,110,petrol,manual,
+192742,12747,Caravan 1.7 CDTI МТ (125 к.с.),1.7,125,petrol,manual,
+192747,12747,Caravan 1.8 АТ (140 к.с.),1.8,140,petrol,auto,
+192745,12747,Caravan 1.8 МТ (140 к.с.),1.8,140,petrol,manual,
+192750,12747,Caravan 1.9 CDTI MT (100 к.с.),1.9,100,petrol,manual,
+192753,12747,Caravan 1.9 CDTI MT (120 к.с.),1.9,120,petrol,manual,
+192755,12747,Caravan 1.9 CDTI MT (150 к.с.),1.9,150,petrol,manual,
+192784,12747,Caravan 2.0 МТ (200 к.с.),2.0,200,petrol,manual,
+229771,12747,OPC 2.0 МТ (200 к.с.),2.0,200,petrol,manual,
+192850,12771,1.3 CDTI (95 к.с.),1.3,95,petrol,,
+192854,12771,1.4 LPG МТ (140 к.с.),1.4,140,petrol,manual,
+192853,12771,1.4 АТ (140 к.с.),1.4,140,petrol,auto,
+192856,12771,1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+192851,12771,1.4 МТ (120 к.с.),1.4,120,petrol,manual,
+192852,12771,1.4 МТ (140 к.с.),1.4,140,petrol,manual,
+192855,12771,1.4 МТ (87 к.с.),1.4,87,petrol,manual,
+192858,12771,1.6 АТ (115 к.с.),1.6,115,petrol,auto,
+192860,12771,1.6 АТ (180 к.с.),1.6,180,petrol,auto,
+192857,12771,1.6 МТ (115 к.с.),1.6,115,petrol,manual,
+192859,12771,1.6 МТ (180 к.с.),1.6,180,petrol,manual,
+192861,12771,1.7 CDTI МТ (110 к.с.),1.7,110,petrol,manual,
+192862,12771,1.7 CDTI МТ (125 к.с.),1.7,125,petrol,manual,
+192863,12771,1.7 CDTI МТ (130 к.с.),1.7,130,petrol,manual,
+192864,12771,2.0 CDTI MT (160 к.с.),2.0,160,petrol,manual,
+192866,12771,2.0 CDTI MT (165 к.с.),2.0,165,petrol,manual,
+192865,12771,2.0 CDTI АT (160 к.с.),2.0,160,petrol,auto,
+192867,12771,2.0 CDTI АT (165 к.с.),2.0,165,petrol,auto,
+192953,12771,Sports Tourer 1.6 АТ (180 к.с.),1.6,180,petrol,auto,
+192952,12771,Sports Tourer 1.6 МТ (180 к.с.),1.6,180,petrol,manual,
+192954,12771,Sports Tourer 1.7 CDTI МТ (110 к.с.),1.7,110,petrol,manual,
+192955,12771,Sports Tourer 1.7 CDTI МТ (125 к.с.),1.7,125,petrol,manual,
+192956,12771,Sports Tourer 1.7 CDTI МТ (130 к.с.),1.7,130,petrol,manual,
+192957,12771,Sports Tourer 2.0 CDTI MT (160 к.с.),2.0,160,petrol,manual,
+192959,12771,Sports Tourer 2.0 CDTI MT (165 к.с.),2.0,165,petrol,manual,
+192958,12771,Sports Tourer 2.0 CDTI АT (160 к.с.),2.0,160,petrol,auto,
+192960,12771,Sports Tourer 2.0 CDTI АT (165 к.с.),2.0,165,petrol,auto,
+192944,12771,Sports Tourer1.3 CDTI (95 к.с.),1.3,95,petrol,,
+192948,12771,Sports Tourer1.4 LPG МТ (140 к.с.),1.4,140,petrol,manual,
+192947,12771,Sports Tourer1.4 АТ (140 к.с.),1.4,140,petrol,auto,
+192949,12771,Sports Tourer1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+192945,12771,Sports Tourer1.4 МТ (120 к.с.),1.4,120,petrol,manual,
+192946,12771,Sports Tourer1.4 МТ (140 к.с.),1.4,140,petrol,manual,
+192951,12771,Sports Tourer1.6 АТ (115 к.с.),1.6,115,petrol,auto,
+192950,12771,Sports Tourer1.6 МТ (115 к.с.),1.6,115,petrol,manual,
+193004,12780,1.3 CDTI (95 к.с.),1.3,95,petrol,,
+192975,12780,1.4 LPG МТ (140 к.с.),1.4,140,petrol,manual,
+193008,12780,1.4 LPG МТ (140 к.с.),1.4,140,petrol,manual,
+192974,12780,1.4 АТ (140 к.с.),1.4,140,petrol,auto,
+193007,12780,1.4 АТ (140 к.с.),1.4,140,petrol,auto,
+193010,12780,1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+193005,12780,1.4 МТ (120 к.с.),1.4,120,petrol,manual,
+192973,12780,1.4 МТ (140 к.с.),1.4,140,petrol,manual,
+193006,12780,1.4 МТ (140 к.с.),1.4,140,petrol,manual,
+193009,12780,1.4 МТ (87 к.с.),1.4,87,petrol,manual,
+193023,12780,1.6 CDTI MT (110 к.с.),1.6,110,petrol,manual,
+192984,12780,1.6 CDTI МТ (110 к.с.),1.6,110,petrol,manual,
+192981,12780,1.6 SIDI АТ (170 к.с.),1.6,170,petrol,auto,
+193015,12780,1.6 SIDI АТ (170 к.с.),1.6,170,petrol,auto,
+192978,12780,1.6 SIDI МТ (170 к.с.),1.6,170,petrol,manual,
+193013,12780,1.6 SIDI МТ (170 к.с.),1.6,170,petrol,manual,
+192977,12780,1.6 АТ (115 к.с.),1.6,115,petrol,auto,
+193012,12780,1.6 АТ (115 к.с.),1.6,115,petrol,auto,
+193021,12780,1.6 АТ (180 к.с.),1.6,180,petrol,auto,
+192976,12780,1.6 МТ (115 к.с.),1.6,115,petrol,manual,
+193011,12780,1.6 МТ (115 к.с.),1.6,115,petrol,manual,
+192996,12780,1.6 МТ (180 к.с.),1.6,180,petrol,manual,
+193019,12780,1.6 МТ (180 к.с.),1.6,180,petrol,manual,
+192986,12780,1.7 CDTI МТ (110 к.с.),1.7,110,petrol,manual,
+193026,12780,1.7 CDTI МТ (110 к.с.),1.7,110,petrol,manual,
+192988,12780,1.7 CDTI МТ (130 к.с.),1.7,130,petrol,manual,
+193027,12780,1.7 CDTI МТ (130 к.с.),1.7,130,petrol,manual,
+192989,12780,1.7 CDTI МТ (136 к.с.),1.7,136,petrol,manual,
+193028,12780,1.7 CDTI МТ (136 к.с.),1.7,136,petrol,manual,
+193032,12780,2.0 CDTI АТ (165 к.с.),2.0,165,petrol,auto,
+193029,12780,2.0 CDTI МТ (165 к.с.),2.0,165,petrol,manual,
+193036,12780,2.0 МТ (195 к.с.),2.0,195,petrol,manual,
+193042,12780,Sports Tourer 1.3 CDTI (95 к.с.),1.3,95,petrol,,
+193046,12780,Sports Tourer 1.4 LPG МТ (140 к.с.),1.4,140,petrol,manual,
+193045,12780,Sports Tourer 1.4 АТ (140 к.с.),1.4,140,petrol,auto,
+193047,12780,Sports Tourer 1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+193043,12780,Sports Tourer 1.4 МТ (120 к.с.),1.4,120,petrol,manual,
+193044,12780,Sports Tourer 1.4 МТ (140 к.с.),1.4,140,petrol,manual,
+193056,12780,Sports Tourer 1.6 CDTI МТ (110 к.с.),1.6,110,petrol,manual,
+193052,12780,Sports Tourer 1.6 SIDI АТ (170 к.с.),1.6,170,petrol,auto,
+193051,12780,Sports Tourer 1.6 SIDI МТ (170 к.с.),1.6,170,petrol,manual,
+193049,12780,Sports Tourer 1.6 АТ (115 к.с.),1.6,115,petrol,auto,
+193055,12780,Sports Tourer 1.6 АТ (180 к.с.),1.6,180,petrol,auto,
+193048,12780,Sports Tourer 1.6 МТ (115 к.с.),1.6,115,petrol,manual,
+260383,12780,Sports Tourer 1.6 МТ (136 к.с.),1.6,136,petrol,manual,
+193054,12780,Sports Tourer 1.6 МТ (180 к.с.),1.6,180,petrol,manual,
+193057,12780,Sports Tourer 1.7 CDTI МТ (110 к.с.),1.7,110,petrol,manual,
+193058,12780,Sports Tourer 1.7 CDTI МТ (130 к.с.),1.7,130,petrol,manual,
+193059,12780,Sports Tourer 1.7 CDTI МТ (136 к.с.),1.7,136,petrol,manual,
+193060,12780,Sports Tourer 2.0 CDTI MT (165 к.с.),2.0,165,petrol,manual,
+193061,12780,Sports Tourer 2.0 CDTI АT (165 к.с.),2.0,165,petrol,auto,
+193062,12780,Sports Tourer 2.0 MT (195 к.с.),2.0,195,petrol,manual,
+193063,12780,Sports Tourer 2.0D АТ (130 к.с.),2.0,130,diesel,auto,
+193079,12784,1.0 Easytronic (105 к.с.),1.0,105,petrol,,
+193077,12784,1.0 МТ (105 к.с.),1.0,105,petrol,manual,
+193081,12784,1.4 АТ (150 к.с.),1.4,150,petrol,auto,
+193082,12784,1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+193084,12784,1.4 МТ (125 к.с.),1.4,125,petrol,manual,
+193080,12784,1.4 МТ (150 к.с.),1.4,150,petrol,manual,
+193087,12784,1.6 CDTI MT (95 к.с.),1.6,95,petrol,manual,
+193090,12784,1.6 CDTI АТ (136 к.с.),1.6,136,petrol,auto,
+193088,12784,1.6 CDTI МТ (110 к.с.),1.6,110,petrol,manual,
+193089,12784,1.6 CDTI МТ (136 к.с.),1.6,136,petrol,manual,
+193091,12784,1.6 CDTI МТ (150 к.с.),1.6,150,petrol,manual,
+193092,12784,1.6 CDTI МТ (160 к.с.),1.6,160,petrol,manual,
+193086,12784,1.6 АТ (200 к.с.),1.6,200,petrol,auto,
+193085,12784,1.6 МТ (200 к.с.),1.6,200,petrol,manual,
+193098,12784,Sports Tourer 1.0 Easytronic (105 к.с.),1.0,105,petrol,,
+193097,12784,Sports Tourer 1.0 МТ (105 к.с.),1.0,105,petrol,manual,
+193100,12784,Sports Tourer 1.4 АТ (150 к.с.),1.4,150,petrol,auto,
+193101,12784,Sports Tourer 1.4 МТ (100 к.с.),1.4,100,petrol,manual,
+193102,12784,Sports Tourer 1.4 МТ (125 к.с.),1.4,125,petrol,manual,
+193099,12784,Sports Tourer 1.4 МТ (150 к.с.),1.4,150,petrol,manual,
+193105,12784,Sports Tourer 1.6 CDTI MT (95 к.с.),1.6,95,petrol,manual,
+193108,12784,Sports Tourer 1.6 CDTI АТ (136 к.с.),1.6,136,petrol,auto,
+193106,12784,Sports Tourer 1.6 CDTI МТ (110 к.с.),1.6,110,petrol,manual,
+193107,12784,Sports Tourer 1.6 CDTI МТ (136 к.с.),1.6,136,petrol,manual,
+193109,12784,Sports Tourer 1.6 CDTI МТ (150 к.с.),1.6,150,petrol,manual,
+193110,12784,Sports Tourer 1.6 CDTI МТ (160 к.с.),1.6,160,petrol,manual,
+193104,12784,Sports Tourer 1.6 АТ (200 к.с.),1.6,200,petrol,auto,
+193103,12784,Sports Tourer 1.6 МТ (200 к.с.),1.6,200,petrol,manual,
+193157,12785,1.2 МТ (110 к.с.),1.2,110,petrol,manual,
+193159,12785,1.2 МТ (130 к.с.),1.2,130,petrol,manual,
+193162,12785,1.2 МТ (145 к.с.),1.2,145,petrol,manual,
+193163,12785,1.4 CVT (145 к.с.),1.4,145,petrol,cvt,
+193166,12785,1.5D АТ (122 к.с.),1.5,122,diesel,auto,
+193164,12785,1.5D МТ (105 к.с.),1.5,105,diesel,manual,
+193165,12785,1.5D МТ (122 к.с.),1.5,122,diesel,manual,
+193167,12785,Sports Tourer 1.2 МТ (110 к.с.),1.2,110,petrol,manual,
+193168,12785,Sports Tourer 1.2 МТ (130 к.с.),1.2,130,petrol,manual,
+193169,12785,Sports Tourer 1.2 МТ (145 к.с.),1.2,145,petrol,manual,
+193170,12785,Sports Tourer 1.4 CVT (145 к.с.),1.4,145,petrol,cvt,
+193173,12785,Sports Tourer 1.5D АТ (122 к.с.),1.5,122,diesel,auto,
+193171,12785,Sports Tourer 1.5D МТ (105 к.с.),1.5,105,diesel,manual,
+193172,12785,Sports Tourer 1.5D МТ (122 к.с.),1.5,122,diesel,manual,
+193441,12788,1.2 PureTech АТ (130 к.с.),1.2,130,petrol,auto,
+193439,12788,1.2 МТ (110 к.с.),1.2,110,petrol,manual,
+193440,12788,1.2 МТ (130 к.с.),1.2,130,petrol,manual,
+193469,12788,1.5 BlueHDi АТ (130 к.с.),1.5,130,diesel,auto,
+193456,12788,1.5D МТ (130 к.с.),1.5,130,diesel,manual,
+193495,12788,1.6 PHEV АТ (180 к.с.),1.6,180,phev,auto,
+214750,12788,Sports Tourer 1.2 PureTech АТ (130 к.с.),1.2,130,petrol,auto,
+214747,12788,Sports Tourer 1.2 МТ (110 к.с.),1.2,110,petrol,manual,
+214748,12788,Sports Tourer 1.2 МТ (130 к.с.),1.2,130,petrol,manual,
+214752,12788,Sports Tourer 1.5 BlueHDi АТ (130 к.с.),1.5,130,diesel,auto,
+214751,12788,Sports Tourer 1.5D МТ (130 к.с.),1.5,130,diesel,manual,
+214753,12788,Sports Tourer 1.6 PHEV АТ (180 к.с.),1.6,180,phev,auto,
+260825,21174,54 kWh (156 к.с.),,156,electric,auto,
 194047,12842,1.4 2-Tronic (75 к.с),1.4,75,petrol,,
 194046,12842,1.4 2-Tronic HDi (70 к.с),1.4,70,diesel,,
 194044,12842,1.4 MT (75 к.с),1.4,75,petrol,manual,
@@ -33014,6 +33567,117 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 231463,16790,3.6R AT (256 к.с.) AWD,3.6,256,petrol,auto,AWD
 231467,16791,2.4T CVT Lineartronic (260 к.с.) 4x4,2.4,260,petrol,cvt,AWD
 231466,16791,2.5i CVT Lineartronic (185 к.с.) 4x4,2.5,185,petrol,cvt,AWD
+121688,1714,1.6 AT (170 к.с.) AWD,1.6,170,petrol,auto,AWD
+121689,1714,2.0 AT (300 к.с.) AWD,2.0,300,petrol,auto,AWD
+231556,16797,1.6 Lineartronic (170 к.с.) AWD,1.6,170,petrol,cvt,AWD
+231557,16797,GT 2.0 Lineartronic (150 к.с.) AWD,2.0,150,petrol,cvt,AWD
+231558,16797,GT-S 2.0 Lineartronic (268 к.с.) AWD,2.0,268,petrol,cvt,AWD
+231559,16798,1.8 DIT Lineartronic (177 к.с.) AWD,1.8,177,petrol,cvt,AWD
+231560,16798,2.4 DIT CVT (275 к.с.) AWD,2.4,275,petrol,cvt,AWD
+262923,21703,1.8 DIT Lineartronic (177 к.с.) AWD,1.8,177,petrol,cvt,AWD
+231662,16814,2.0R AT (165 к.с.) 4WD,2.0,165,petrol,auto,AWD
+231661,16814,2.0R AT (165 к.с.) 4WD,2.0,165,petrol,auto,AWD
+231660,16814,2.0R MT (165 к.с.) 4WD,2.0,165,petrol,manual,AWD
+231659,16814,2.0R MT (165 к.с.) 4WD,2.0,165,petrol,manual,AWD
+231664,16814,2.0i AT (138 к.с.) 4WD,2.0,138,petrol,auto,AWD
+231663,16814,2.0i AT (138 к.с.) 4WD,2.0,138,petrol,auto,AWD
+231658,16814,2.0i MT (138 к.с.) 4WD,2.0,138,petrol,manual,AWD
+231657,16814,2.0i MT (138 к.с.) 4WD,2.0,138,petrol,manual,AWD
+231668,16814,2.5i AT (165 к.с.) 4WD,2.5,165,petrol,auto,AWD
+231667,16814,2.5i AT (165 к.с.) 4WD,2.5,165,petrol,auto,AWD
+231666,16814,2.5i MT (165 к.с.) 4WD,2.5,165,petrol,manual,AWD
+231665,16814,2.5i MT (165 к.с.) 4WD,2.5,165,petrol,manual,AWD
+231672,16814,3.0i AT (245 к.с.) 4WD,3.0,245,petrol,auto,AWD
+231671,16814,3.0i AT (245 к.с.) 4WD,3.0,245,petrol,auto,AWD
+231670,16814,3.0i MT (245 к.с.) 4WD,3.0,245,petrol,manual,AWD
+231669,16814,3.0i MT (245 к.с.) 4WD,3.0,245,petrol,manual,AWD
+231680,16815,2.0R AT (165 к.с.) 4WD,2.0,165,petrol,auto,AWD
+231679,16815,2.0R AT (165 к.с.) 4WD,2.0,165,petrol,auto,AWD
+231678,16815,2.0R MT (165 к.с.) 4WD,2.0,165,petrol,manual,AWD
+231677,16815,2.0R MT (165 к.с.) 4WD,2.0,165,petrol,manual,AWD
+231682,16815,2.0i AT (138 к.с.) 4WD,2.0,138,petrol,auto,AWD
+231681,16815,2.0i AT (138 к.с.) 4WD,2.0,138,petrol,auto,AWD
+231674,16815,2.0i MT (138 к.с.) 4WD,2.0,138,petrol,manual,AWD
+231673,16815,2.0i MT (138 к.с.) 4WD,2.0,138,petrol,manual,AWD
+231686,16815,2.5i AT (165 к.с.) 4WD,2.5,165,petrol,auto,AWD
+231685,16815,2.5i AT (165 к.с.) 4WD,2.5,165,petrol,auto,AWD
+231684,16815,2.5i MT (165 к.с.) 4WD,2.5,165,petrol,manual,AWD
+231683,16815,2.5i MT (165 к.с.) 4WD,2.5,165,petrol,manual,AWD
+231690,16815,3.0i AT (245 к.с.) 4WD,3.0,245,petrol,auto,AWD
+231689,16815,3.0i AT (245 к.с.) 4WD,3.0,245,petrol,auto,AWD
+231688,16815,3.0i MT (245 к.с.) 4WD,3.0,245,petrol,manual,AWD
+231687,16815,3.0i MT (245 к.с.) 4WD,3.0,245,petrol,manual,AWD
+231692,16816,2.0i AT (150 к.с.) AWD,2.0,150,petrol,auto,AWD
+231691,16816,2.0i AT (150 к.с.) AWD,2.0,150,petrol,auto,AWD
+231701,16816,2.0i AT (165 к.с.) AWD,2.0,165,petrol,auto,AWD
+231700,16816,2.0i AT (165 к.с.) AWD,2.0,165,petrol,auto,AWD
+231695,16816,2.0i MT (150 к.с.) AWD,2.0,150,petrol,manual,AWD
+231693,16816,2.0i MT (150 к.с.) AWD,2.0,150,petrol,manual,AWD
+231705,16816,2.0i MT (165 к.с.) AWD,2.0,165,petrol,manual,AWD
+231704,16816,2.0i MT (165 к.с.) AWD,2.0,165,petrol,manual,AWD
+231697,16816,2.5 CVT (167 к.с.) AWD,2.5,167,petrol,cvt,AWD
+231696,16816,2.5 CVT (167 к.с.) AWD,2.5,167,petrol,cvt,AWD
+231699,16816,2.5GT AT (265 к.с.) AWD,2.5,265,petrol,auto,AWD
+231698,16816,2.5GT AT (265 к.с.) AWD,2.5,265,petrol,auto,AWD
+231703,16816,2.5i AT (173 к.с.) AWD,2.5,173,petrol,auto,AWD
+231702,16816,2.5i AT (173 к.с.) AWD,2.5,173,petrol,auto,AWD
+231707,16816,2.5i MT (173 к.с.) AWD,2.5,173,petrol,manual,AWD
+231706,16816,2.5i MT (173 к.с.) AWD,2.5,173,petrol,manual,AWD
+231709,16816,3.6R AT (256 к.с.) AWD,3.6,256,petrol,auto,AWD
+231708,16816,3.6R AT (256 к.с.) AWD,3.6,256,petrol,auto,AWD
+231710,16817,2.0i AT (150 к.с.) AWD,2.0,150,petrol,auto,AWD
+231714,16817,2.0i AT (165 к.с.) AWD,2.0,165,petrol,auto,AWD
+231711,16817,2.0i MT (150 к.с.) AWD,2.0,150,petrol,manual,AWD
+231716,16817,2.0i MT (165 к.с.) AWD,2.0,165,petrol,manual,AWD
+231712,16817,2.5 CVT (167 к.с.) AWD,2.5,167,petrol,cvt,AWD
+231713,16817,2.5GT AT (265 к.с.) AWD,2.5,265,petrol,auto,AWD
+231715,16817,2.5i AT (173 к.с.) AWD,2.5,173,petrol,auto,AWD
+231717,16817,2.5i MT (173 к.с.) AWD,2.5,173,petrol,manual,AWD
+231718,16817,3.6R AT (256 к.с.) AWD,3.6,256,petrol,auto,AWD
+231719,16818,2.0i AT (150 к.с.) AWD,2.0,150,petrol,auto,AWD
+231720,16818,2.0i MT (150 к.с.) AWD,2.0,150,petrol,manual,AWD
+231723,16818,2.5GT-S AT (265 к.с.) AWD,2.5,265,petrol,auto,AWD
+231721,16818,2.5i MT (167 к.с.) AWD,2.5,167,petrol,manual,AWD
+231722,16818,2.5i-S CVT (167 к.с.) AWD,2.5,167,petrol,cvt,AWD
+231724,16818,2.5i-S CVT (175 к.с.) AWD,2.5,175,petrol,cvt,AWD
+231725,16818,3.6R AT (256 к.с.) AWD,3.6,256,petrol,auto,AWD
+231726,16819,2.5i-S CVT (175 к.с.) AWD,2.5,175,petrol,cvt,AWD
+231727,16819,3.6R AT (256 к.с.) AWD,3.6,256,petrol,auto,AWD
+231617,16810,0.7 CVT (52 к.с.),0.7,52,petrol,cvt,
+231618,16810,0.7 CVT (52 к.с.) AWD,0.7,52,petrol,cvt,AWD
+231619,16810,0.7 CVT (58 к.с.),0.7,58,petrol,cvt,
+231620,16810,0.7 CVT (58 к.с.) AWD,0.7,58,petrol,cvt,AWD
+231621,16810,0.7 CVT (64 к.с.),0.7,64,petrol,cvt,
+231622,16810,0.7 CVT (64 к.с.) AWD,0.7,64,petrol,cvt,AWD
+231601,1156,2.5i AT (167 к.с.) AWD,2.5,167,petrol,auto,AWD
+131109,1156,2.5i AT (173 к.с.) AWD,2.5,173,petrol,auto,AWD
+231600,1156,2.5i MT (167 к.с.) AWD,2.5,167,petrol,manual,AWD
+231599,1156,2.5i MT (173 к.с.) AWD,2.5,173,petrol,manual,AWD
+3885,1156,3.6R AT (249 к.с.) 4WD,3.6,249,petrol,auto,AWD
+27081,1157,2.0D CVT (150 к.с.) 4WD,2.0,150,diesel,cvt,AWD
+125677,1157,2.0D CVT (153 к.с.) AWD,2.0,153,diesel,cvt,AWD
+114897,1157,2.0D MT (150 к.с.) AWD,2.0,150,diesel,manual,AWD
+122517,1157,2.5 CVT (167 к.с.) AWD,2.5,167,petrol,cvt,AWD
+808,1157,2.5i AT (173 к.с.) AWD,2.5,173,petrol,auto,AWD
+231608,1157,2.5i MT (173 к.с.) AWD,2.5,173,petrol,manual,AWD
+43918,1157,2.5i-S CVT (175 к.с.) AWD,2.5,175,petrol,cvt,AWD
+43920,1157,3.6R-S CVT (260 к.с.) AWD,3.6,260,petrol,cvt,AWD
+134201,3681,2.0D CVT (150 к.с.) 4WD,2.0,150,diesel,cvt,AWD
+134202,3681,2.0D MT (150 к.с.) AWD,2.0,150,diesel,manual,AWD
+132170,3681,2.5i-S CVT Lineartronic (175 к.с.) AWD,2.5,175,petrol,cvt,AWD
+231609,3681,3.6R-S CVT (256 к.с.) AWD,3.6,256,petrol,cvt,AWD
+232171,9022,2.4 Turbo CVT Lineartronic (249 к.с.) AWD,2.4,249,petrol,cvt,AWD
+258865,9022,2.4 Turbo CVT Lineartronic (260 к.с.) AWD,2.4,260,petrol,cvt,AWD
+151861,9022,2.5i CVT Lineartronic (175 к.с.) AWD,2.5,175,petrol,cvt,AWD
+152154,9022,2.5i CVT Lineartronic (188 к.с.) AWD,2.5,188,petrol,cvt,AWD
+231584,16805,2.0Ti AT (250 к.с.) 4WD,2.0,250,petrol,auto,AWD
+231583,16805,2.0Ti MT (250 к.с.) 4WD,2.0,250,petrol,manual,AWD
+231586,16805,2.5i AT (165 к.с.) 4WD,2.5,165,petrol,auto,AWD
+231588,16805,2.5i AT (173 к.с.) 4WD,2.5,173,petrol,auto,AWD
+231585,16805,2.5i MT (165 к.с.) 4WD,2.5,165,petrol,manual,AWD
+231587,16805,2.5i MT (173 к.с.) 4WD,2.5,173,petrol,manual,AWD
+231590,16805,3.0R AT (245 к.с.) 4WD,3.0,245,petrol,auto,AWD
+231589,16805,3.0R MT (245 к.с.) 4WD,3.0,245,petrol,manual,AWD
 38486,8,2.0 BiTDI MT (180 к.с.),2.0,180,petrol,manual,
 121475,8,2.0 MT (160 к.с.),2.0,160,petrol,manual,
 13110,8,2.0D MT (122 к.с.),2.0,122,diesel,manual,
@@ -38080,3 +38744,134 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 262198,21498,1.4 TSI AT (150 к.с.),1.4,150,petrol,auto,
 262196,21498,1.5 TSI AT (174 к.с.),1.5,174,petrol,auto,
 262197,21498,1.5 TSI AT (174 к.с.) 4Motion,1.5,174,petrol,auto,AWD
+204307,13811,330 TSI DSG (186 к.с.),,186,petrol,robot,
+260690,13811,330 TSI DSG (186 к.с.),,186,petrol,robot,
+204299,13811,330 TSI DSG (186 к.с.) 4Motion,,186,petrol,robot,AWD
+260689,13811,330 TSI DSG (186 к.с.) 4Motion,,186,petrol,robot,AWD
+204316,13811,380 TSI DSG (220 к.с.) 4Motion,,220,petrol,robot,AWD
+260691,13811,380 TSI DSG (220 к.с.) 4Motion,,220,petrol,robot,AWD
+260697,21144,1.5 eHybrid TSI DSG (204 к.с.),1.5,204,petrol,robot,
+260696,21144,1.5 eHybrid TSI DSG (272 к.с.),1.5,272,petrol,robot,
+260698,21144,1.5 eTSI Mild Hybrid DSG (150 к.с.),1.5,150,hybrid,robot,
+260695,21144,2.0 TDI DSG (150 к.с.),2.0,150,diesel,robot,
+260694,21144,2.0 TDI DSG (193 к.с.) 4Motion,2.0,193,diesel,robot,AWD
+260693,21144,2.0 TSI DSG (204 к.с.) 4Motion,2.0,204,petrol,robot,AWD
+260692,21144,2.0 TSI DSG (265 к.с.) 4Motion,2.0,265,petrol,robot,AWD
+143322,8044,2.0 TSI AT (220 к.с.) 4Motion,2.0,220,petrol,auto,AWD
+204402,8044,3.6 FSI AT (249 к.с.) 4Motion,3.6,249,petrol,auto,AWD
+143324,8044,3.6 FSI AT (280 к.с.),3.6,280,petrol,auto,
+143323,8044,3.6 FSI AT (280 к.с.) 4Motion,3.6,280,petrol,auto,AWD
+204403,13821,2.0 AT (135 к.с.),2.0,135,petrol,auto,
+204404,13821,2.0 AT (135 к.с.) 4Motion,2.0,135,petrol,auto,AWD
+204405,13821,3.6 AT (276 к.с.),3.6,276,petrol,auto,
+204406,13821,3.6 AT (276 к.с.) 4Motion,3.6,276,petrol,auto,AWD
+262217,21499,450 TSI DSG (272 к.с.) 4Motion,,272,petrol,robot,AWD
+262218,21500,380 TSI DSG (220 к.с.) 4Motion,,220,petrol,robot,AWD
+262219,21500,530 TSI DSG (299 к.с.) 4Motion,,299,petrol,robot,AWD
+204453,13824,280 TSI DSG (150 к.с.),,150,petrol,robot,
+204460,13824,330 TSI DSG (186 к.с.) 4Motion,,186,petrol,robot,AWD
+30093,54,1.4 I TSI АТ (160 к.с.),1.4,160,petrol,auto,
+12811,54,1.4 I TSI МТ (122 к.с.),1.4,122,petrol,manual,
+12815,54,1.4 I TSI МТ (160 к.с.),1.4,160,petrol,manual,
+12816,54,1.4 I TSI МТ (160 к.с.) 4Motion,1.4,160,petrol,manual,AWD
+123999,54,1.4 TSI AT (150 к.с.),1.4,150,petrol,auto,
+125039,54,1.4 TSI AT (180 к.с.),1.4,180,petrol,auto,
+3461,54,1.4 TSI MT (150 к.с.),1.4,150,petrol,manual,
+125040,54,1.4 TSI MT (150 к.с.) 4Motion,1.4,150,petrol,manual,AWD
+120183,54,2.0 TDI 6G (110 к.с.),2.0,110,diesel,,
+121419,54,2.0 TDI 6G (140 к.с.) 4Motion,2.0,140,diesel,,AWD
+263166,54,2.0 TDI DSG (177 к.с),2.0,177,diesel,robot,
+121422,54,2.0 TDI MT (140 к.с.),2.0,140,diesel,manual,
+258867,54,2.0 TDI МТ (170 к.с.) 4Motion,2.0,170,diesel,manual,AWD
+120182,54,2.0 TSI 6-DSG (180 к.с.) 4Motion,2.0,180,petrol,robot,AWD
+120255,54,2.0 TSI AT (180 к.с.),2.0,180,petrol,auto,
+36773,54,2.0 TSI AT (210 к.с.) 4Motion,2.0,210,petrol,auto,AWD
+257685,54,2.0 TSI AТ (200 к.с.),2.0,200,petrol,auto,
+12823,54,2.0 TSI AТ (200 к.с.) 4Motion,2.0,200,petrol,auto,AWD
+124766,54,2.0 TSI MT (140 к.с.),2.0,140,petrol,manual,
+12812,54,2.0 TSI АТ (170 к.с.) 4Motion,2.0,170,petrol,auto,AWD
+12818,54,2.0 TSI МТ (180 к.с.) 4Motion,2.0,180,petrol,manual,AWD
+12825,54,2.0 TSI МТ (210 к.с.) 4Motion,2.0,210,petrol,manual,AWD
+12820,54,2.0D AТ (140 к.с.) 4Motion,2.0,140,diesel,auto,AWD
+119622,54,2.0TDI МТ (140 к.с.),2.0,140,diesel,manual,
+131049,54,2.0TDI МТ (180 к.с.),2.0,180,diesel,manual,
+204560,55,1.4 TSI MT (125 к.с.),1.4,125,petrol,manual,
+118556,55,1.4 TSI MT (150 к.с.),1.4,150,petrol,manual,
+118557,55,1.4 TSI АT (150 к.с.),1.4,150,petrol,auto,
+121379,55,2.0 TDI DSG (150 к.с.),2.0,150,diesel,robot,
+118560,55,2.0 TDI DSG (190 к.с.) 4Мotion,2.0,190,diesel,robot,AWD
+122513,55,2.0 TDI MT (150 к.с.),2.0,150,diesel,manual,
+122514,55,2.0 TDI MT (150 к.с.) 4Мotion,2.0,150,diesel,manual,AWD
+118559,55,2.0 TDI АT (150 к.с.) 4Мotion,2.0,150,diesel,auto,AWD
+124843,55,2.0 TDI АT (180 к.с.) 4Мotion,2.0,180,diesel,auto,AWD
+122656,55,2.0 TDI АT (190 к.с.),2.0,190,diesel,auto,
+118595,55,2.0 TDI МT (110 к.с.),2.0,110,diesel,manual,
+122512,55,2.0 TDI МT (115 к.с.),2.0,115,diesel,manual,
+262886,55,2.0 TSI AT (186 к.с.) 4Motion,2.0,186,petrol,auto,AWD
+261579,55,2.0 TSI DSG (180 к.с.),2.0,180,petrol,robot,
+126810,55,2.0 TSI DSG (180 к.с.) 4Motion,2.0,180,petrol,robot,AWD
+118558,55,2.0 TSI DSG (180 к.с.) 4Мotion,2.0,180,petrol,robot,AWD
+261581,55,2.0 TSI АT (184 к.с.),2.0,184,petrol,auto,
+262095,55,2.0 TSI АT (184 к.с.) 4Motion,2.0,184,petrol,auto,AWD
+122249,55,2.0 TSI АT (220 к.с.),2.0,220,petrol,auto,
+121377,55,2.0 TSI АT (220 к.с.) 4Мotion,2.0,220,petrol,auto,AWD
+121378,55,2.0TDI АT (240 к.с.) 4Мotion,2.0,240,diesel,auto,AWD
+149784,8795,1.5 TSI DSG (150 к.с.),1.5,150,petrol,robot,
+150946,8795,1.5 TSI MT (130 к.с.),1.5,130,petrol,manual,
+149783,8795,1.5 TSI MT (150 к.с.),1.5,150,petrol,manual,
+204561,8795,2.0 TDI DSG (122 к.с.),2.0,122,diesel,robot,
+149785,8795,2.0 TDI DSG (150 к.с.),2.0,150,diesel,robot,
+149786,8795,2.0 TDI DSG (150 к.с.) 4motion,2.0,150,diesel,robot,AWD
+149787,8795,2.0 TDI DSG (200 к.с.) 4motion,2.0,200,diesel,robot,AWD
+204562,8795,2.0 TDI MT (150 к.с.),2.0,150,diesel,manual,
+150947,8795,2.0 TSI DSG (190 к.с.) 4Motion,2.0,190,petrol,robot,AWD
+149782,8795,2.0 TSI DSG (220 к.с.) 4Motion,2.0,220,petrol,robot,AWD
+150948,8795,2.0 TSI DSG (245 к.с.) 4Motion,2.0,245,petrol,robot,AWD
+260759,8795,2.0I I-4 Tiptronic (184 к.с.),2.0,184,petrol,auto,
+260758,8795,2.0I I-4 Tiptronic (184 к.с.) 4Motion,2.0,184,petrol,auto,AWD
+262343,8795,L 1.4 PHEV (265 к.с.),1.4,265,phev,,
+150949,8795,R 2.0 TSI DSG (320 к.с.) 4Motion,2.0,320,petrol,robot,AWD
+204478,13826,1.4 TSI MT (122 к.с.),1.4,122,petrol,manual,
+204483,13826,1.4 TSI MT (150 к.с.),1.4,150,petrol,manual,
+204485,13826,1.4 TSI MT (150 к.с.) 4Motion,1.4,150,petrol,manual,AWD
+204500,13826,2.0 TDI AT (140 к.с.) 4Motion,2.0,140,diesel,auto,AWD
+204497,13826,2.0 TDI MT (110 к.с.),2.0,110,diesel,manual,
+204498,13826,2.0 TDI MT (140 к.с.),2.0,140,diesel,manual,
+204499,13826,2.0 TDI MT (140 к.с.) 4Motion,2.0,140,diesel,manual,AWD
+204501,13826,2.0 TDI MT (170 к.с.) 4Motion,2.0,170,diesel,manual,AWD
+257035,13826,2.0 TSI AT (110 к.с.),2.0,110,petrol,auto,
+204503,13826,2.0 TSI AT (170 к.с.) 4Motion,2.0,170,petrol,auto,AWD
+259191,13826,2.0 TSI AT (200 к.с.),2.0,200,petrol,auto,
+204505,13826,2.0 TSI AT (200 к.с.) 4Motion,2.0,200,petrol,auto,AWD
+204502,13826,2.0 TSI MT (170 к.с.) 4Motion,2.0,170,petrol,manual,AWD
+204504,13826,2.0 TSI MT (200 к.с.) 4Motion,2.0,200,petrol,manual,AWD
+228316,15626,2.0 TDI DSG (150 к.с.),2.0,150,diesel,robot,
+228317,15626,2.0 TDI DSG (193 к.с.) 4motion,2.0,193,diesel,robot,AWD
+262468,15626,2.0 TSI AT (204 к.с.) 4Motion,2.0,204,petrol,auto,AWD
+262467,15626,2.0 TSI DSG (186 к.с.) 4motion,2.0,186,petrol,robot,AWD
+261102,15626,2.0 TSI DSG (265 к.с.) 4motion,2.0,265,petrol,robot,AWD
+130676,3626,1.4 TSI DSG (150 к.с.)	,1.4,150,petrol,robot,
+130675,3626,1.4 TSI MT (150 к.с.)	,1.4,150,petrol,manual,
+246161,3626,2.0 BiTDI АT (240 к.с.) 4Мotion,2.0,240,petrol,auto,AWD
+259749,3626,2.0 TDI DSG (150 к.с.),2.0,150,diesel,robot,
+253749,3626,2.0 TDI DSG (150 к.с.) 4Мotion,2.0,150,diesel,robot,AWD
+261008,3626,2.0 TDI DSG (200 к.с.) 4Мotion,2.0,200,diesel,robot,AWD
+232746,3626,2.0 TDI DSG (220 к.с.),2.0,220,diesel,robot,
+236905,3626,2.0 TDI АT (190 к.с.) 4Мotion,2.0,190,diesel,auto,AWD
+249214,3626,2.0 TSI AT (170 к.с.),2.0,170,petrol,auto,
+250220,3626,2.0 TSI AT (180 к.с.),2.0,180,petrol,auto,
+262971,3626,2.0 TSI AT (186 к.с.) 4Motion,2.0,186,petrol,auto,AWD
+249213,3626,2.0 TSI DSG (170 к.с.),2.0,170,petrol,robot,
+130677,3626,2.0 TSI DSG (180 к.с.) 4Motion		,2.0,180,petrol,robot,AWD
+130678,3626,2.0 TSI DSG (220 к.с.) 4Motion		,2.0,220,petrol,robot,AWD
+261080,3626,2.0 TSI АТ (184 к.с.),2.0,184,petrol,auto,
+248588,19311,1.4 TSI DSG (150 к.с.),1.4,150,petrol,robot,
+248587,19311,1.4 TSI MT (150 к.с.),1.4,150,petrol,manual,
+262668,19311,2.0 TDI AT (200 к.с.) 4Motion,2.0,200,diesel,auto,AWD
+263160,19311,2.0 TDI DSG (150 к.с.),2.0,150,diesel,robot,
+262651,19311,2.0 TDI DSG (150 к.с.) 4Мotion,2.0,150,diesel,robot,AWD
+248591,19311,2.0 TDI DSG (220 к.с.),2.0,220,diesel,robot,
+248592,19311,2.0 TDI АT (190 к.с.) 4Мotion,2.0,190,diesel,auto,AWD
+248589,19311,2.0 TSI DSG (180 к.с.) 4Motion,2.0,180,petrol,robot,AWD
+250475,19311,2.0 TSI DSG (220 к.с.),2.0,220,petrol,robot,
+248590,19311,2.0 TSI DSG (220 к.с.) 4Motion,2.0,220,petrol,robot,AWD
