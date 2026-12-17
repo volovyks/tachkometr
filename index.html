@@ -146,7 +146,7 @@ button{font:inherit}
 .tag.g-popular{border-color:var(--f-phev); color:var(--ink)}
 .tag.perf{font-variant-numeric:tabular-nums}
 .star{display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; flex:none; background:transparent; border:1.5px solid var(--field-border); border-radius:10px; padding:0; font-size:1.35rem; line-height:1; color:var(--muted); cursor:pointer}
-.star.on{background:var(--accent-soft); border-color:var(--accent); color:var(--ink)}
+.star.on{background:transparent; border-color:var(--accent); color:var(--accent)}
 @media (pointer:coarse){ .star{width:44px; height:44px} }
 .lx{background:none; border:0; color:var(--muted); cursor:pointer; font-size:1rem; line-height:1; padding:.2rem .35rem; margin-left:.1rem; border-radius:4px}
 .lx:hover{color:var(--ink); background:var(--track)}
@@ -533,10 +533,8 @@ h2 .hq{vertical-align:.25em}
   dialog.details{max-width:100vw; width:100vw; max-height:100dvh; height:100dvh; margin:0; border:0; border-radius:0; box-shadow:none}
   .dt{padding:0 1rem 1.25rem}
   .dtbar{display:flex; align-items:center; gap:.6rem; position:sticky; top:0; z-index:2; margin:0 -1rem .9rem; padding:.55rem 1rem; padding-top:calc(.55rem + env(safe-area-inset-top,0px)); background:var(--surface); border-bottom:1px solid var(--line)}
-  .dtbar .star{width:36px; height:36px; font-size:1.15rem}
   .dtbn{flex:1 1 auto; min-width:0; font-weight:650; font-size:.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .dtx{flex:none; width:36px; height:36px; border:0; border-radius:50%; background:var(--track); color:var(--ink); font-size:1rem; cursor:pointer}
-  .dt .head > .star{display:none}
   .dt .head{align-items:flex-start}
   .dt .head .cicon{width:64px; height:auto}
   .dt h3{font-size:1.1rem}
@@ -1149,8 +1147,8 @@ h2 .hq{vertical-align:.25em}
     var ria = riaLink(c);
     var q = encodeURIComponent(label(c).replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim());
     $("dtBody").innerHTML =
-      '<div class="dtbar">' + starBtn(c) + '<span class="dtbn">' + esc(label(c)) + '</span><button type="button" class="dtx" data-dt-close aria-label="Закрити">✕</button></div>' +
-      '<div class="head">' + starBtn(c) + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span><button type="button" class="copy" data-copy="' + esc(label(c)) + '">Копіювати назву</button></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span>' + tagChips(c) + '' + '</div>' +
+      '<div class="dtbar"><span class="dtbn">' + esc(label(c)) + '</span><button type="button" class="dtx" data-dt-close aria-label="Закрити">✕</button></div>' +
+      '<div class="head">' + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span><button type="button" class="copy" data-copy="' + esc(label(c)) + '">Копіювати назву</button></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span>' + tagChips(c) + '' + '</div>' +
       '</div></div>' + pickerHtml(c) +
       '<p class="big">' + esc(money(x.total)) + ' <span style="font-size:1rem; font-weight:400; color:var(--muted); font-stretch:100%">на рік</span></p>' +
       '<p class="sub">' + esc(money(x.total/12)) + ' на місяць' + (x.perKm !== null ? ', ' + esc(money(x.perKm, 2)) + ' за км' : '') + '. ' + diff + '</p>' +
