@@ -1807,9 +1807,9 @@ h2 .hq{vertical-align:.25em}
     });
     out.push('<g class="hov"></g>');
     svg.innerHTML = out.join("");
-    var xsC = TS.map(X);
-    svg._hover = {type:"lines", top:m.t, bottom:m.t+ih, xs:xsC, xlabel:function(j){ return j === 0 ? "Покупка: ціна й разові витрати" : j === L ? "Перед продажем, через " + yearsUa(TS[j]) : "Після " + TS[j] + "-го року"; },
-      series:sel.map(function(c, i){ var v = cashOf(c); return {c:c, col:colorFor(i), vals:v, ys:v.map(Y)}; }), fmt:function(v){ return money(v); }};
+    var xsC = TS.map(X).concat([xs]); // the last hover stop is the sale point
+    svg._hover = {type:"lines", top:m.t, bottom:m.t+ih, xs:xsC, xlabel:function(j){ return j === 0 ? "Покупка: ціна й разові витрати" : j > L ? "Після продажу: скільки авто коштувало насправді" : j === L ? "Перед продажем, через " + yearsUa(TS[j]) : "Після " + TS[j] + "-го року"; },
+      series:sel.map(function(c, i){ var v = cashOf(c).concat([netOf(c)]); return {c:c, col:colorFor(i), vals:v, ys:v.map(Y)}; }), fmt:function(v){ return money(v); }};
     $("cumLegend").innerHTML = sel.map(function(c, i){ return '<li><span class="chip round" style="background:' + colorFor(i) + '"></span>' + esc(label(c)) + ' <span style="font-variant-numeric:tabular-nums">' + esc(shortMoney(netOf(c))) + ' після продажу</span></li>'; }).join("");
   }
 
