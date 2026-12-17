@@ -635,6 +635,147 @@ ria_model_id,ria_brand_id,brand,model
 64084,23,Fiat,Vivace
 64085,23,Fiat,Weekend
 233,23,Fiat,X1/9
+1178,24,Ford,Aerostar
+1179,24,Ford,Aspire
+40406,24,Ford,B-Max
+2776,24,Ford,Bronco
+63563,24,Ford,Bronco II
+63432,24,Ford,Bronco Sport
+2036,24,Ford,C-Max
+234,24,Ford,Capri
+63566,24,Ford,Capri Barchetta
+69254,24,Ford,Capri EV
+1167,24,Ford,Consul
+63565,24,Ford,Consul Capri
+1180,24,Ford,Contour
+3133,24,Ford,Corsair
+235,24,Ford,Cortina
+236,24,Ford,Cougar
+1679,24,Ford,Courier
+1181,24,Ford,Crown Victoria
+3134,24,Ford,E-150
+3135,24,Ford,E-250
+3244,24,Ford,E-350
+3110,24,Ford,E-450
+30783,24,Ford,E-series
+69654,24,Ford,E-Tourneo Courier
+67259,24,Ford,E-Tourneo Courier Active
+67263,24,Ford,E-Tourneo Custom
+67260,24,Ford,E-Transit Courier
+67264,24,Ford,E-Transit Custom
+1182,24,Ford,Econoline
+1168,24,Ford,Econovan
+45099,24,Ford,EcoSport
+1945,24,Ford,Edge
+33418,24,Ford,Eifel
+63568,24,Ford,Equator
+1183,24,Ford,Escape
+237,24,Ford,Escort
+63567,24,Ford,Everest
+63570,24,Ford,Evos
+1169,24,Ford,Excursion
+1170,24,Ford,Expedition
+238,24,Ford,Explorer
+68682,24,Ford,Explorer EV
+63592,24,Ford,Explorer Sport Trac
+63569,24,Ford,F-1
+63571,24,Ford,F-100
+63574,24,Ford,F-110
+2103,24,Ford,F-150
+70708,24,Ford,F-150 Lightning
+71128,24,Ford,F-150 Raptor
+63572,24,Ford,F-2
+2291,24,Ford,F-250
+63582,24,Ford,F-260
+63573,24,Ford,F-3
+3771,24,Ford,F-350
+63581,24,Ford,F-360
+3770,24,Ford,F-450
+63580,24,Ford,F-47
+63576,24,Ford,F-5
+35934,24,Ford,F-550
+63577,24,Ford,F-6
+63584,24,Ford,F-600
+33329,24,Ford,F-650
+63578,24,Ford,F-7
+51332,24,Ford,F-700
+63585,24,Ford,F-7000
+63583,24,Ford,F-750
+63579,24,Ford,F-8
+63587,24,Ford,F-800
+36929,24,Ford,Fairlane
+38970,24,Ford,Fairmont
+40037,24,Ford,Falcon
+31824,24,Ford,Festiva
+239,24,Ford,Fiesta
+61789,24,Ford,Fiesta Active
+40515,24,Ford,Figo
+1186,24,Ford,Five Hundred
+3111,24,Ford,Flex
+240,24,Ford,Focus
+61790,24,Ford,Focus Active
+60475,24,Ford,Focus C-Max
+1188,24,Ford,Freestar
+39771,24,Ford,Freestyle
+241,24,Ford,Fusion
+53600,24,Ford,Futura
+33116,24,Ford,Galaxie
+242,24,Ford,Galaxy
+37289,24,Ford,Gran Torino
+243,24,Ford,Granada
+33614,24,Ford,Grand C-Max
+67257,24,Ford,Grand Tourneo Connect
+1189,24,Ford,GT
+244,24,Ford,KA
+3051,24,Ford,Ka+ Active
+2874,24,Ford,Kuga
+30472,24,Ford,Laser
+37655,24,Ford,LTD
+60327,24,Ford,Mainline
+245,24,Ford,Maverick
+28799,24,Ford,Mercury
+3132,24,Ford,Model 48
+36861,24,Ford,Model A
+41936,24,Ford,Model T
+246,24,Ford,Mondeo
+2047,24,Ford,Mustang
+60585,24,Ford,Mustang Mach-E
+247,24,Ford,Orion
+18506,24,Ford,Otosan P100
+3113,24,Ford,Perfect
+248,24,Ford,Probe
+249,24,Ford,Puma
+69538,24,Ford,Puma Gen-E
+34469,24,Ford,Ranch Wagon
+1173,24,Ford,Ranchero
+1171,24,Ford,Ranger
+68057,24,Ford,Ranger Raptor
+2037,24,Ford,S-Max
+250,24,Ford,Scorpio
+2970,24,Ford,Sierra
+1172,24,Ford,SportKa
+253,24,Ford,StreetKa
+1174,24,Ford,Taunus
+1193,24,Ford,Taurus
+63588,24,Ford,Taurus X
+30471,24,Ford,Telstar
+1175,24,Ford,Tempo
+62808,24,Ford,Territory
+254,24,Ford,Think
+1194,24,Ford,Thunderbird
+52140,24,Ford,Torino
+1176,24,Ford,Tourneo Connect
+67258,24,Ford,Tourneo Connect Active
+45251,24,Ford,Tourneo Courier
+67261,24,Ford,Tourneo Courier Active
+41503,24,Ford,Tourneo Custom
+67262,24,Ford,Tourneo Custom Active
+35396,24,Ford,Transit
+72082,24,Ford,Transit City
+35397,24,Ford,Transit Connect
+41234,24,Ford,Transit Custom
+41753,24,Ford,V8
+1682,24,Ford,Windstar
 63643,28,Honda,1300
 63641,28,Honda,145
 262,28,Honda,Accord
@@ -742,6 +883,184 @@ ria_model_id,ria_brand_id,brand,model
 1256,28,Honda,Z
 63674,28,Honda,Zest
 63675,28,Honda,ZR-V
+1258,29,Hyundai,Accent
+284,29,Hyundai,Amica
+63607,29,Hyundai,Aslan
+285,29,Hyundai,Atos
+63608,29,Hyundai,Atos Prime
+2386,29,Hyundai,Avante
+2497,29,Hyundai,Azera
+63616,29,Hyundai,Bayon
+63617,29,Hyundai,Casper
+63618,29,Hyundai,Celesta
+1259,29,Hyundai,Centennial
+63619,29,Hyundai,Click
+286,29,Hyundai,Coupe
+49259,29,Hyundai,Creta
+63606,29,Hyundai,Custo
+1260,29,Hyundai,Dynasty
+3086,29,Hyundai,Elantra
+65955,29,Hyundai,Elantra GT
+71345,29,Hyundai,Elantra N
+62853,29,Hyundai,Encino EV
+18481,29,Hyundai,Entourage
+63609,29,Hyundai,Eon
+36796,29,Hyundai,Equus
+33898,29,Hyundai,Excel
+1261,29,Hyundai,Galloper
+2834,29,Hyundai,Genesis
+3082,29,Hyundai,Genesis Coupe
+35223,29,Hyundai,Getz
+43651,29,Hyundai,Grand Santa Fe
+41439,29,Hyundai,Grand Starex
+2186,29,Hyundai,Grandeur
+63620,29,Hyundai,H 100
+55769,29,Hyundai,H 200
+64500,29,Hyundai,H 300
+43940,29,Hyundai,H-1
+63626,29,Hyundai,HB20
+2770,29,Hyundai,i10
+2771,29,Hyundai,i20
+70480,29,Hyundai,i20 Active
+2772,29,Hyundai,i30
+63418,29,Hyundai,i30 Wagon
+38715,29,Hyundai,i40
+63611,29,Hyundai,i45
+64504,29,Hyundai,i800
+63614,29,Hyundai,iLoad
+63615,29,Hyundai,iMax
+69291,29,Hyundai,Inster EV
+50018,29,Hyundai,Ioniq
+72346,29,Hyundai,Ioniq 3
+62845,29,Hyundai,Ioniq 5
+69103,29,Hyundai,Ioniq 5 N
+71131,29,Hyundai,Ioniq 5 XRT
+64263,29,Hyundai,Ioniq 6
+69104,29,Hyundai,Ioniq 9
+63115,29,Hyundai,Ioniq Electric
+48040,29,Hyundai,ix20
+63621,29,Hyundai,ix25
+3901,29,Hyundai,ix35
+3670,29,Hyundai,ix55
+51933,29,Hyundai,Kona
+63077,29,Hyundai,Kona Electric
+63623,29,Hyundai,Lafesta
+62243,29,Hyundai,Lafesta EV
+289,29,Hyundai,Lantra
+38006,29,Hyundai,Lavita
+33550,29,Hyundai,Marcia
+290,29,Hyundai,Matrix
+43519,29,Hyundai,Maxcruz
+63630,29,Hyundai,Mistra
+54015,29,Hyundai,NEXO
+63631,29,Hyundai,NF
+60031,29,Hyundai,Palisade
+291,29,Hyundai,Pony
+2353,29,Hyundai,Presto
+63633,29,Hyundai,Reina
+294,29,Hyundai,S-Coupe
+63622,29,Hyundai,Santa Cruz
+293,29,Hyundai,Santa FE
+1266,29,Hyundai,Santamo
+63627,29,Hyundai,Santro
+35041,29,Hyundai,Solaris
+295,29,Hyundai,Sonata
+63634,29,Hyundai,Sonica
+28531,29,Hyundai,Starex
+63028,29,Hyundai,Staria
+296,29,Hyundai,Stellar
+1267,29,Hyundai,Terracan
+2824,29,Hyundai,Tiburon
+297,29,Hyundai,Trajet
+1268,29,Hyundai,Tucson
+36174,29,Hyundai,Tuscani
+36447,29,Hyundai,Veloster
+58455,29,Hyundai,Venue
+36010,29,Hyundai,Veracruz
+55610,29,Hyundai,Verna
+63646,29,Hyundai,Xcent
+1269,29,Hyundai,XG
+34912,37,Land Rover,Defender
+348,37,Land Rover,Discovery
+45955,37,Land Rover,Discovery Sport
+349,37,Land Rover,Freelander
+72158,37,Land Rover,Freelander 8
+351,37,Land Rover,Range Rover
+72147,37,Land Rover,Range Rover Electric
+35857,37,Land Rover,Range Rover Evoque
+3117,37,Land Rover,Range Rover Sport
+72148,37,Land Rover,Range Rover Sport Electric
+51016,37,Land Rover,Range Rover Velar
+64092,37,Land Rover,Series I
+64093,37,Land Rover,Series II
+64094,37,Land Rover,Series III
+37443,58,Peugeot,1007
+517,58,Peugeot,104
+518,58,Peugeot,106
+2110,58,Peugeot,107
+47614,58,Peugeot,108
+43047,58,Peugeot,2008
+64518,58,Peugeot,202
+38058,58,Peugeot,203
+1525,58,Peugeot,204
+519,58,Peugeot,205
+520,58,Peugeot,206
+49387,58,Peugeot,206+
+2108,58,Peugeot,207
+40486,58,Peugeot,208
+32556,58,Peugeot,3008
+40472,58,Peugeot,301
+522,58,Peugeot,304
+523,58,Peugeot,305
+524,58,Peugeot,306
+526,58,Peugeot,307
+2109,58,Peugeot,308
+528,58,Peugeot,309
+2658,58,Peugeot,4007
+37764,58,Peugeot,4008
+39469,58,Peugeot,403
+1911,58,Peugeot,404
+529,58,Peugeot,405
+530,58,Peugeot,406
+1526,58,Peugeot,407
+39506,58,Peugeot,408
+37765,58,Peugeot,5008
+531,58,Peugeot,504
+532,58,Peugeot,505
+37293,58,Peugeot,508
+43348,58,Peugeot,508 RXH
+533,58,Peugeot,604
+534,58,Peugeot,605
+535,58,Peugeot,607
+536,58,Peugeot,806
+537,58,Peugeot,807
+61202,58,Peugeot,Bipper
+35447,58,Peugeot,Boxer
+63842,58,Peugeot,D3/D4
+60346,58,Peugeot,e-2008
+60345,58,Peugeot,e-208
+67769,58,Peugeot,e-3008
+64942,58,Peugeot,e-308
+70776,58,Peugeot,e-408
+69139,58,Peugeot,e-5008
+68422,58,Peugeot,e-Expert
+64850,58,Peugeot,E-Partner
+63269,58,Peugeot,e-Rifter
+64941,58,Peugeot,e-Traveller
+59956,58,Peugeot,Expert
+63844,58,Peugeot,Hoggar
+46661,58,Peugeot,iOn
+63870,58,Peugeot,Landtrek
+40505,58,Peugeot,P4
+1920,58,Peugeot,Pars
+63875,58,Peugeot,Partner
+63840,58,Peugeot,Partner Rapid
+63841,58,Peugeot,Pick Up
+40304,58,Peugeot,Ranch
+30538,58,Peugeot,RCZ
+53749,58,Peugeot,Rifter
+63846,58,Peugeot,Roa
+50335,58,Peugeot,Traveller
 1573,70,Skoda,100
 49044,70,Skoda,1000
 645,70,Skoda,105
