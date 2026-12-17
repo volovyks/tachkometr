@@ -1022,6 +1022,30 @@ ria_model_id,ria_brand_id,brand,model
 1301,30,Isuzu,VehiCross
 67762,30,Isuzu,WFR
 67797,30,Isuzu,Wizard
+67638,36,Lancia,2000
+1330,36,Lancia,A 112
+337,36,Lancia,Beta
+338,36,Lancia,Dedra
+339,36,Lancia,Delta
+67660,36,Lancia,Flavia
+1331,36,Lancia,Fulvia
+340,36,Lancia,Gamma
+67661,36,Lancia,Hyena
+1332,36,Lancia,Kappa
+1333,36,Lancia,Lybra
+341,36,Lancia,Monte Carlo
+1334,36,Lancia,Musa
+1335,36,Lancia,Phedra
+342,36,Lancia,Prisma
+67665,36,Lancia,Rally 037
+67666,36,Lancia,Stratos
+343,36,Lancia,Thema
+1336,36,Lancia,Thesis
+344,36,Lancia,Trevi
+60558,36,Lancia,Voyager
+345,36,Lancia,Y10
+3184,36,Lancia,Ypsilon
+1338,36,Lancia,Zeta
 34912,37,Land Rover,Defender
 348,37,Land Rover,Discovery
 45955,37,Land Rover,Discovery Sport
@@ -1036,6 +1060,28 @@ ria_model_id,ria_brand_id,brand,model
 64092,37,Land Rover,Series I
 64093,37,Land Rover,Series II
 64094,37,Land Rover,Series III
+34355,38,Lexus,CT
+1343,38,Lexus,ES
+352,38,Lexus,GS
+68531,38,Lexus,GS-F
+1895,38,Lexus,GX
+3900,38,Lexus,HS
+354,38,Lexus,IS
+65499,38,Lexus,LBX
+52329,38,Lexus,LC
+35247,38,Lexus,LF
+63700,38,Lexus,LFA
+58674,38,Lexus,LM
+356,38,Lexus,LS
+1344,38,Lexus,LX
+44191,38,Lexus,NX
+44709,38,Lexus,RC
+62810,38,Lexus,RC-F
+358,38,Lexus,RX
+63701,38,Lexus,RZ
+359,38,Lexus,SC
+65524,38,Lexus,TX
+53871,38,Lexus,UX
 37443,58,Peugeot,1007
 517,58,Peugeot,104
 518,58,Peugeot,106
