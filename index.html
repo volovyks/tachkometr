@@ -252,7 +252,7 @@ dialog.details::backdrop{background:rgba(20,24,28,.45)}
 
 .subh{font-size:.9rem; font-weight:600; margin:1.2rem 0 .6rem}
 .slider{margin-top:.9rem}
-.slider input[type=range]{width:100%; accent-color:var(--ink); height:28px}
+.slider input[type=range]{width:100%; accent-color:var(--ink); height:28px; margin:0}
 .sliderlbl{display:flex; justify-content:space-between; font-size:.85rem; font-weight:600; font-variant-numeric:tabular-nums}
 .slider .saved{margin-top:.3rem}
 
@@ -522,7 +522,16 @@ h2 .hq{vertical-align:.25em}
 .curpick .field{padding:0 .5rem}
 .curpick select{padding:.4rem 1.2rem .4rem 0; font-size:.88rem; text-align:left}
 .vh{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
-@media (max-width:699px){ .setbar .curpick{flex:none} .setbar .btn.armed{border-color:var(--seg-dep); color:var(--seg-dep)}
+@media (max-width:699px){ .setbar .curpick{flex:none} .segs{flex-wrap:nowrap; width:100%; gap:.3rem} .segs button{flex:1 1 0; min-width:0; padding:.55rem .2rem; font-size:.85rem} .segrow{flex-direction:column; align-items:stretch} .kmfield{width:auto} .setbar .saved{display:none} .setbar{justify-content:flex-end; gap:.5rem} }
+.split{--home:#E6B422; --pub:#3F6E9A; -webkit-appearance:none; appearance:none; background:transparent}
+.split::-webkit-slider-runnable-track{height:12px; border-radius:6px; background:linear-gradient(90deg, var(--home) 0 var(--p,60%), var(--pub) var(--p,60%) 100%)}
+.split::-moz-range-track{height:12px; border-radius:6px; background:linear-gradient(90deg, var(--home) 0 var(--p,60%), var(--pub) var(--p,60%) 100%)}
+.split::-webkit-slider-thumb{-webkit-appearance:none; width:22px; height:22px; margin-top:-5px; border-radius:50%; background:var(--surface); border:2px solid var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.25); cursor:grab}
+.split::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--surface); border:2px solid var(--ink); cursor:grab}
+.sliderlbl .sw{display:inline-block; width:.7rem; height:.7rem; border-radius:3px; vertical-align:-1px; margin:0 .35rem}
+.sliderlbl .sw-home{background:#E6B422; margin-left:0} .sliderlbl .sw-pub{background:#3F6E9A; margin-right:0}
+.sliderlbl{font-weight:500; margin-bottom:.35rem} .sliderlbl b{font-weight:700}
+.setbar .btn.armed{border-color:var(--seg-dep); color:var(--seg-dep)}
 .chips .lbl{flex-basis:100%; margin:0 0 .1rem; font-weight:600; color:var(--ink)}
 /* ---- mobile ---- */
 .sbar{display:block} .fbtn,.qhelp,.fdone,.dtbar{display:none}
@@ -730,8 +739,8 @@ h2 .hq{vertical-align:.25em}
             <div class="field kmfield"><input id="km" type="number" inputmode="decimal" step="any" min="0" aria-label="Свій пробіг, км на рік"><span class="unit">км</span></div></div></div>
           <div class="f slider" data-f="homeShare">
             <label for="homeShare">Де заряджаєте електромобіль чи плагін-гібрид<button type="button" class="hq" data-help="charge" aria-label="Пояснення">?</button></label>
-            <input id="homeShare" type="range" min="0" max="100" step="5" aria-describedby="blendOut">
             <div class="sliderlbl"><span id="homeLbl"></span><span id="pubLbl"></span></div>
+            <input id="homeShare" class="split" type="range" min="0" max="100" step="5" aria-describedby="blendOut">
             <p class="saved" id="blendOut"></p>
           </div>
           <label class="chkrow" for="night" data-f="night"><input id="night" type="checkbox"><span>Нічний тариф удома (лічильник день-ніч)</span></label>
@@ -1989,7 +1998,7 @@ h2 .hq{vertical-align:.25em}
     if (!$("pane-compare").hidden){ renderStarred(results); renderRanking(results); renderCumulative(results); renderRadar(results); }
     var hs = Math.round(Math.min(Math.max(+state.shared.homeShare, 0), 100));
     if (!$("pane-settings").hidden) renderSettingsState(results);
-    $("homeLbl").textContent = hs + "% вдома"; $("pubLbl").textContent = (100 - hs) + "% на станціях";
+    $("homeLbl").innerHTML = '<i class="sw sw-home"></i>Вдома <b>' + hs + '%</b>'; $("pubLbl").innerHTML = 'На станціях <b>' + (100 - hs) + '%</b><i class="sw sw-pub"></i>'; $("homeShare").style.setProperty("--p", hs + "%");
     $("blendOut").textContent = "У середньому ви платите " + unitPrice(elecBlend(state.shared)) + " за кВт·год";
     var nSt = state.cars.filter(function(c){ return c.star; }).length;
     $("tabCount").textContent = nSt ? String(nSt) : "";
@@ -2042,7 +2051,7 @@ h2 .hq{vertical-align:.25em}
     document.querySelectorAll("#yearsSeg button").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-years") === +sh.years)); });
     document.querySelectorAll("#kmSeg button").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-km") === +sh.km)); });
     var hs = Math.round(Math.min(Math.max(+sh.homeShare, 0), 100));
-    $("homeLbl").textContent = hs + "% вдома"; $("pubLbl").textContent = (100 - hs) + "% на станціях";
+    $("homeLbl").innerHTML = '<i class="sw sw-home"></i>Вдома <b>' + hs + '%</b>'; $("pubLbl").innerHTML = 'На станціях <b>' + (100 - hs) + '%</b><i class="sw sw-pub"></i>'; $("homeShare").style.setProperty("--p", hs + "%");
     $("blendOut").textContent = "У середньому ви платите " + unitPrice(elecBlend(sh)) + " за кВт·год";
     describeBuiltIn();
     var nCh = 0;
