@@ -1163,6 +1163,7 @@ h2 .hq{vertical-align:.25em}
   function plural(n, one, few, many){ var m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; }
   var TRIM_WORDS = "hybrid phev plug-in e-hybrid hev mhev ev electric recharge long standard extended performance max pro plus awd 4wd 4x4 rwd fwd quattro 4matic 4motion tdi tfsi tsi fsi dci hdi cdi crdi tce turbo v6 v8 v10 v12 hemi e-tech gti dual single twin ecoboost skyactiv vti i-vtec mild limited e-power diesel tdci jtd jtdm multijet bluehdi puretech ecoblue t-gdi gdi mpi vvt-i d-4d dynamic e-hdi blue cng lpg biturbo amg competition gt st rs vz ss trd xlt r/t plaid highland sr+ rex premium ultra launch advanced endurance x-pro latitude trailhawk titanium energi powerboost lightning shs em-p dm-i dm-p erev you we xpower e+ sv a-spec se all4 n r si type / quad-motor dual-motor".split(" ");
   var TRIM_SET = {}; TRIM_WORDS.forEach(function(w){ TRIM_SET[w] = 1; });
+  function isGenTok(x){ if (/^(LPG|CNG|EREV|PHEV|EV)$/.test(x)) return false; return /покоління$/.test(x) || /^[A-Z0-9][A-Za-z0-9\/]{0,7}( LCI)?$/.test(x) && !/^\d+$/.test(x) || /^[A-Z][a-z]+ \d$/.test(x) || /^\d{3}$/.test(x); }
   // Groups the catalogue's rows ("Renault Scenic 1.5 dCi (3-го покоління)", one per year) into models ("Renault Scenic").
   function modelInfo(c){
     if (c._mi && c._min === c.name) return c._mi;
@@ -1181,13 +1182,16 @@ h2 .hq{vertical-align:.25em}
         var t = toks[j], tl = t.toLowerCase();
         if (j === 1 && /^(model|ioniq)$/i.test(toks[0]) && /^\d$|^[A-Z]$/.test(t)){ mt.push(t); used++; continue; }
         if (j === 1 && /^\d$/.test(t) && !gen){ gen = toks[0] + " " + t; used++; break; }
+        if (/^\d/.test(t) || TRIM_SET[tl] || /^[xse]Drive\d/i.test(t) || /^[BTDPQ]\d{1,3}$/.test(t)) break;
         if (/^[A-Z]{1,2}\d{1,3}$/.test(t) || /^(IX|X|ND)$/.test(t)){ if (!gen){ gen = t; used++; } break; }
-        if (/^\d/.test(t) || TRIM_SET[tl] || /^[xse]Drive\d/i.test(t) || /^[BTD]\d$/.test(t)) break;
         mt.push(t); used++;
       }
       if (pre === "Mercedes" && /^[ABCEGSV]$/.test(mt[0]) && mt.length === 1) mt[0] += "-Class";
     }
     var ver = (pre === "BMW" && bm) ? toks.join(" ") : toks.slice(used).join(" ");
+    // «(3-го покоління, США)»: only the generation itself picks the generation; «США», «ранній», «рестайлінг» and the like stay with the version
+    var gq = gen.split(/\s*,\s*/).filter(Boolean), gg = gq.filter(isGenTok);
+    if (gq.length !== gg.length){ ver = (ver + " " + gq.filter(function(x){ return !isGenTok(x); }).join(", ")).trim(); gen = gg.join(", "); }
     ver = ver.replace(/(^|\s)(універсал|седан|хетчбек|ліфтбек|купе)(?=\s|$)/gi, " ").replace(/\s+/g, " ").trim(); // the body has its own picker row
     c._mi = {key: (pre + " " + mt.join(" ")).trim().toLowerCase(), model: (pre + " " + mt.join(" ")).trim(), ver: ver, gen: gen}; c._min = c.name;
     return c._mi;
@@ -1201,6 +1205,23 @@ h2 .hq{vertical-align:.25em}
     return MODELS;
   }
   function modelCars(c){ return modelsIndex()[modelKey(c)] || [c]; }
+  // rows with no generation in their name join the named generation of the same model that covers their year (the newest one, where two overlap)
+  function genOf(c){
+    if (c._g !== undefined && c._gn === c.name) return c._g;
+    var g = modelInfo(c).gen;
+    if (!g){
+      var spans = {};
+      modelCars(c).forEach(function(o){ var og = modelInfo(o).gen; if (!og) return; var s = spans[og] || (spans[og] = [o.year, o.year]); s[0] = Math.min(s[0], o.year); s[1] = Math.max(s[1], o.year); });
+      var best = null; Object.keys(spans).forEach(function(k){ var sp = spans[k]; if (c.year >= sp[0] && c.year <= sp[1] && (!best || sp[0] > spans[best][0])) best = k; });
+      // a facelift without a generation in its name continues the newest generation that started before it
+      if (!best && /рестайлінг/.test(modelInfo(c).ver)) Object.keys(spans).forEach(function(k){ if (spans[k][0] <= c.year && (!best || spans[k][0] > spans[best][0])) best = k; });
+      if (best) g = best;
+    }
+    c._g = g; c._gn = c.name; return g;
+  }
+  function otherGenLabel(cars, pool){ var named = pool.filter(function(o){ return genOf(o); }).map(function(o){ return o.year; }); if (!named.length) return "Інші";
+    var lo = Math.min.apply(null, cars.map(function(o){ return o.year; })), hi = Math.max.apply(null, cars.map(function(o){ return o.year; }));
+    return lo > Math.max.apply(null, named) ? "Новіше" : hi < Math.min.apply(null, named) ? "Старіше" : "Інші"; }
   function genLabel(g, cars){ if (g) return g; var ys = cars.map(function(o){ return o.year; }); return Math.min.apply(null, ys) + "–" + Math.max.apply(null, ys); }
   function verLabel(c){ var v = modelInfo(c).ver || String(c.engine || "").split(",")[0] || FUELS[c.fuel]; return v + (c.hp > 0 ? " · " + c.hp + " к.с." : ""); }
   function yearSpan(cars){ var a = Math.min.apply(null, cars.map(function(o){ return o.year; })), b = Math.max.apply(null, cars.map(function(o){ return o.year; })); return a === b ? String(a) : a + "–" + b; }
@@ -1211,7 +1232,7 @@ h2 .hq{vertical-align:.25em}
     if (c.fuel === "ev") return "Без коробки (редуктор)"; return "Не вказано"; }
   var pickAll = false, pickModel = "";
   var PICK_DIMS = [
-    {k:"gen", t:"Покоління", v:function(c){ return modelInfo(c).gen; }},
+    {k:"gen", t:"Покоління", v:genOf},
     {k:"ver", t:"Двигун", v:function(c){ return modelInfo(c).ver + "|" + c.fuel + "|" + (c.hp || 0); }},
     {k:"body", t:"Кузов", v:function(c){ return BODIES[c.body] || c.body; }},
     {k:"gear", t:"Коробка", v:gearOf},
@@ -1247,9 +1268,9 @@ h2 .hq{vertical-align:.25em}
         prev.push(d); return;
       }
       html += '<div class="chips vpick"><span class="lbl">' + d.t + '</span>' + vals.map(function(v){
-        var o = first(v), lbl = d.k === "gen" ? genLabel(v, groups[v]) : d.k === "ver" ? verLabel(o) : v;
+        var o = first(v), lbl = d.k === "gen" ? (v ? v : otherGenLabel(groups[v], pool)) : d.k === "ver" ? verLabel(o) : v;
         var cheap = Math.min.apply(null, groups[v].map(function(x){ return lastResults[x.id] ? lastResults[x.id].total : Infinity; }));
-        return '<button type="button" data-pick="' + d.k + '" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '"' + (d.k !== "year" && isFinite(cheap) ? ' title="' + esc("від " + money(cheap) + " на рік") + '"' : '') + '>' + esc(lbl) + (d.k === "year" && lastResults[o.id] ? '<small>' + esc(shortMoney(lastResults[o.id].total)) + '</small>' : '') + '</button>';
+        return '<button type="button" data-pick="' + d.k + '" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '"' + (d.k !== "year" && isFinite(cheap) ? ' title="' + esc("від " + money(cheap) + " на рік") + '"' : '') + '>' + esc(lbl) + (d.k === "gen" ? '<small>' + esc(yearSpan(modelCars(c).filter(function(x){ return genOf(x) === v; }))) + '</small>' : d.k === "year" && lastResults[o.id] ? '<small>' + esc(shortMoney(lastResults[o.id].total)) + '</small>' : '') + '</button>';
       }).join("") + '</div>';
       prev.push(d);
     });
