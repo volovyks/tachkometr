@@ -51,20 +51,41 @@ def year(v, default):
         return default
 
 
+MODEL_ALIASES = {"ml": "m", "gl": "gl", "johncooperworks": "cooper", "sealion": "sealion07", "emgrand7": "emgrand7ec7"}
+# у RIA немає відповідника або збіг за назвою хибний: лишаємо без id
+NO_MATCH = {"rs", "ram", "passatcc"}
+
+
+def mnorm(s):
+    n = norm(s)
+    return re.sub(r"class$", "", n) if n.endswith("class") and len(n) > 5 else n
+
+
 def match_model(our, ria_models):
     """our: наша назва моделі; ria_models: список рядків RIA цієї марки."""
-    by = {norm(m["model"]): m for m in ria_models}
+    by = {}
+    for m in ria_models:
+        by.setdefault(mnorm(m["model"]), m)
     n = norm(our)
+    n = MODEL_ALIASES.get(n, n)
+    if n in NO_MATCH:
+        return None
     if n in by:
         return by[n]
-    # "Junior Elettrica" -> "Junior", "Model 3 Highland" -> "Model 3": найдовша назва RIA, з якої починається наша
-    cands = [m for k, m in by.items() if k and n.startswith(k) and len(k) >= 2]
+    # "Junior Elettrica" -> "Junior", "DS 7 E-Tense" -> "7": найдовша назва RIA, з якої починається наша
+    cands = [(k, m) for k, m in by.items() if k and n.startswith(k)]
     if cands:
-        return max(cands, key=lambda m: len(norm(m["model"])))
-    # наша назва коротша: "ID.4" у RIA "ID.4 Crozz"? лише якщо кандидат один
-    cands = [m for k, m in by.items() if k.startswith(n) and len(n) >= 3]
-    if len(cands) == 1:
-        return cands[0]
+        return max(cands, key=lambda x: len(x[0]))[1]
+    # "GR Yaris" -> "Yaris"
+    cands = [(k, m) for k, m in by.items() if len(k) >= 3 and n.endswith(k)]
+    if cands:
+        return max(cands, key=lambda x: len(x[0]))[1]
+    # наша назва коротша: "Hummer" -> "Hummer EV", "595" -> "Fiat 595": найкоротша
+    cands = [(k, m) for k, m in by.items() if len(n) >= 2 and (k.startswith(n) or k.endswith(n))]
+    if len(cands) > 1 and len({re.sub(r"(ev|plus|pro)$", "", k) for k, _ in cands}) > 1:
+        return None  # кілька різних моделей ("Arrizo 3/5/7"): вирішуємо вручну
+    if cands:
+        return min(cands, key=lambda x: len(x[0]))[1]
     return None
 
 
