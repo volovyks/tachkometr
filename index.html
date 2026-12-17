@@ -1117,7 +1117,7 @@ h2 .hq{vertical-align:.25em}
     var dash = "\u2014";
     var carData = [
       ["Потужність", c.hp > 0 ? c.hp + " к.с." : dash], ["0–100 км/год", c.acc > 0 ? plain(c.acc) + " с" : dash], [energyLabel, energyVal],
-      ["Привід", driveUa(c.drive) || dash], ["Двигун", c.engine || dash],
+      ["Привід", driveUa(c.drive) || dash], ["Коробка", gearOf(c) === "Не вказано" ? dash : gearOf(c)], ["Двигун", c.engine || dash],
       ["Батарея", c.batt > 0 ? plain(c.batt) + " кВт·год" : dash], ["Реальний запас ходу", c.range > 0 ? c.range + " км" + (c.fuel === "phev" ? " на електриці" : "") : dash],
       ["Кліренс", c.clear > 0 ? c.clear + " мм" : dash], ["Місць", c.seats > 0 ? String(c.seats) : dash], ["Довжина", c.len > 0 ? plain(c.len) + " м" : dash],
       ["Клас", classLabel(c)], ["Марка", brandOf(c) + " (" + (COUNTRY_UA[countryOf(c)] || countryOf(c)) + ")"]
@@ -1175,6 +1175,7 @@ h2 .hq{vertical-align:.25em}
       if (pre === "Mercedes" && /^[ABCEGSV]$/.test(mt[0]) && mt.length === 1) mt[0] += "-Class";
     }
     var ver = (pre === "BMW" && bm) ? toks.join(" ") : toks.slice(used).join(" ");
+    ver = ver.replace(/(^|\s)(універсал|седан|хетчбек|ліфтбек|купе)(?=\s|$)/gi, " ").replace(/\s+/g, " ").trim(); // the body has its own picker row
     c._mi = {key: (pre + " " + mt.join(" ")).trim().toLowerCase(), model: (pre + " " + mt.join(" ")).trim(), ver: ver, gen: gen}; c._min = c.name;
     return c._mi;
   }
@@ -1191,10 +1192,16 @@ h2 .hq{vertical-align:.25em}
   function verLabel(c){ var v = modelInfo(c).ver || String(c.engine || "").split(",")[0] || FUELS[c.fuel]; return v + (c.hp > 0 ? " · " + c.hp + " к.с." : ""); }
   function yearSpan(cars){ var a = Math.min.apply(null, cars.map(function(o){ return o.year; })), b = Math.max.apply(null, cars.map(function(o){ return o.year; })); return a === b ? String(a) : a + "–" + b; }
   // ---- variant picker inside a model card: generation → engine/version → drive → year ----
+  // gearbox type from the engine description: «1.5 dCi, 6-ст. механіка» → «Механіка»
+  function gearOf(c){ var e = String(c.engine || "").toLowerCase();
+    if (/механік/.test(e)) return "Механіка"; if (/робот|dsg|dct|s tronic|powershift|pdk/.test(e)) return "Робот"; if (/варіатор|cvt/.test(e)) return "Варіатор"; if (/автомат/.test(e)) return "Автомат";
+    if (c.fuel === "ev") return "Без коробки (редуктор)"; return "Не вказано"; }
   var pickAll = false, pickModel = "";
   var PICK_DIMS = [
     {k:"gen", t:"Покоління", v:function(c){ return modelInfo(c).gen; }},
     {k:"ver", t:"Двигун", v:function(c){ return modelInfo(c).ver + "|" + c.fuel + "|" + (c.hp || 0); }},
+    {k:"body", t:"Кузов", v:function(c){ return BODIES[c.body] || c.body; }},
+    {k:"gear", t:"Коробка", v:gearOf},
     {k:"drive", t:"Привід", v:function(c){ return driveUa(c.drive) || "—"; }},
     {k:"year", t:"Рік", v:function(c){ return String(c.year); }}
   ];
