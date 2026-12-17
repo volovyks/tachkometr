@@ -414,7 +414,7 @@ modely-p,,,Tesla Model Y Performance,2022,ev,suv,mid,31000,,11.0,,17,,,,,380,,45
 models,,,Tesla Model S Long Range,2021,ev,liftback,large,45000,,12.8,,18,,,193,,425,,670,3.2,AWD,"Електро, два мотори, пневмопідвіска",100,560,120,5,5.02,,80400,,,Tesla,Model S,,Long Range,none
 models-raven,,,Tesla Model S 100D (версія Raven),2019,ev,liftback,large,25000,2026-12-16,10.2,,19,,,,,515,,518,4.2,AWD,"Електро, два мотори, пневмопідвіска",100,480,120,5,4.98,,51600,,,Tesla,Model S,,100D версія Raven,none
 modelx-plaid,,,Tesla Model X Plaid,2022,ev,suv,large,65000,,11.9,,22,,,243,,380,,1020,2.6,AWD,"Електро, три мотори, пневмопідвіска",100,480,170,6,5.06,,104800,,,Tesla,Model X,,Plaid,none
-cybertruck,yes,,Tesla Cybertruck AWD,2024,ev,pickup,large,78500,2026-12-16,11.1,,30,,,,,290,,600,4.3,AWD,"Електро, два мотори, пневмопідвіска, електронне кермо",123,480,300,5,5.68,,103300,,,Tesla,Cybertruck,,AWD,none
+cybertruck,,,Tesla Cybertruck AWD,2024,ev,pickup,large,78500,2026-12-16,11.1,,30,,,,,290,,600,4.3,AWD,"Електро, два мотори, пневмопідвіска, електронне кермо",123,480,300,5,5.68,,103300,,,Tesla,Cybertruck,,AWD,none
 x1-23,,,BMW X1 sDrive20i (U11),2023,petrol,suv,compact,31000,,7.9,,7,,,,,616,,170,8.9,FWD,"1.5 турбо бензин м'який гібрид, 7-ст. робот DCT",,,190,5,4.5,,45600,1500,,BMW,X1,U11,sDrive20i,robot
 ix1,,,BMW iX1 xDrive30,2023,ev,suv,compact,33000,,11.2,,17,,,163,,536,,313,5.6,AWD,"Електро, два мотори",64.7,400,190,5,4.5,,48500,,,BMW,iX1,,xDrive30,none
 x2,,,BMW X2 sDrive20i,2020,petrol,suv,compact,20000,,7.9,,7,,,,,832,,192,7.7,FWD,"2.0 турбо бензин, 7-ст. робот DCT",,,180,5,4.36,,38400,2000,,BMW,X2,,sDrive20i,robot
@@ -1281,7 +1281,7 @@ x3-19,,,BMW X3 xDrive30i (G01),2019,petrol,suv,mid,25400,,9.3,,9,,,,,905,,248,6.
 x3-21,,,BMW X3 xDrive30i (G01),2021,petrol,suv,mid,30900,,9.3,,9,,,,,760,,248,6.3,AWD,"2.0 турбо бензин, 8-ст. автомат",,,204,5,4.71,,54700,2000,,BMW,X3,G01,xDrive30i,auto
 x3-23,,,BMW X3 xDrive30i (G01),2023,petrol,suv,mid,38600,,9.3,,9,,,,,620,,248,6.3,AWD,"2.0 турбо бензин, 8-ст. автомат",,,204,5,4.71,,56200,2000,,BMW,X3,G01,xDrive30i,auto
 x3-24,,,BMW X3 xDrive30i (G01),2024,petrol,suv,mid,42600,,9.3,,9,,,,,545,,248,6.3,AWD,"2.0 турбо бензин, 8-ст. автомат",,,204,5,4.71,,56100,2000,,BMW,X3,G01,xDrive30i,auto
-bmw-x5-e53-04,,,BMW X5 3.0d (E53),2004,diesel,suv,large,8550,,5,,10.5,,,,,1985,,218,8.3,AWD,"3.0 рядний 6-цил. дизель, 6-ст. автомат",,,200,5,4.67,,28700,3000,,BMW,X5,E53,3.0d,auto
+bmw-x5-e53-04,yes,,BMW X5 3.0d (E53),2004,diesel,suv,large,8550,,5,,10.5,,,,,1985,,218,8.3,AWD,"3.0 рядний 6-цил. дизель, 6-ст. автомат",,,200,5,4.67,,28700,3000,,BMW,X5,E53,3.0d,auto
 bmw-x5-e53-05,,,BMW X5 3.0d (E53),2005,diesel,suv,large,9000,,5,,10.5,,,,,1910,,218,8.3,AWD,"3.0 рядний 6-цил. дизель, 6-ст. автомат",,,200,5,4.67,,28700,3000,,BMW,X5,E53,3.0d,auto
 bmw-x5-e53-06,,,BMW X5 3.0d (E53),2006,diesel,suv,large,9500,,5,,10.5,,,,,1840,,218,8.3,AWD,"3.0 рядний 6-цил. дизель, 6-ст. автомат",,,200,5,4.67,,28800,3000,,BMW,X5,E53,3.0d,auto
 bmw-x5-e70-06,,,BMW X5 xDrive30d (E70),2006,diesel,suv,large,11000,,5.9,,9,,,,,1835,,245,7.6,AWD,"3.0 дизель, 6-ст. автомат",,,210,5,4.86,,40300,3000,,BMW,X5,E70,xDrive30d,auto
@@ -5073,7 +5073,7 @@ octavia-a7-13,,,Skoda Octavia 1.6 TDI (A7),2013,diesel,liftback,compact,10600,,5
 octavia-a7-14,,,Skoda Octavia 1.6 TDI (A7),2014,diesel,liftback,compact,11300,2026-12-16,5.5,,5,,,,,790,,110,10.6,FWD,"1.6 дизель, 7-ст. робот DSG",,,155,5,4.67,"Найпопулярніший клас вживаних авто в Україні: величезний багажник, 5 л/100 км, запчастини всюди. На дизелі перевірте сажовий фільтр і EGR, а також історію обслуговування DSG; більшість — авто з ЄС з великим пробігом.",24200,1600,,Skoda,Octavia,3-го покоління (A7),1.6 TDI,robot
 octavia-a7-15,,,Skoda Octavia 1.6 TDI (A7),2015,diesel,liftback,compact,12000,,5.5,,5,,,,,745,,110,10.6,FWD,"1.6 дизель, 7-ст. робот DSG",,,155,5,4.67,,24300,1600,,Skoda,Octavia,3-го покоління (A7),1.6 TDI,robot
 octavia-a7-16,,,Skoda Octavia 1.6 TDI (A7),2016,diesel,liftback,compact,12100,,5.5,,5,,,,,700,,110,10.6,FWD,"1.6 дизель, 7-ст. робот DSG",,,155,5,4.67,,23200,1600,,Skoda,Octavia,3-го покоління (A7),1.6 TDI,robot
-octavia-a7-17,yes,,Skoda Octavia 1.6 TDI (A7),2017,diesel,liftback,compact,12200,2026-12-16,5.5,,5,,,,,655,,110,10.6,FWD,"1.6 дизель, 7-ст. робот DSG",,,155,5,4.67,,22100,1600,,Skoda,Octavia,3-го покоління (A7),1.6 TDI,robot
+octavia-a7-17,,,Skoda Octavia 1.6 TDI (A7),2017,diesel,liftback,compact,12200,2026-12-16,5.5,,5,,,,,655,,110,10.6,FWD,"1.6 дизель, 7-ст. робот DSG",,,155,5,4.67,,22100,1600,,Skoda,Octavia,3-го покоління (A7),1.6 TDI,robot
 octavia-a7-18,,,Skoda Octavia 1.6 TDI (A7),2018,diesel,liftback,compact,13900,,5.5,,5,,,,,610,,110,10.6,FWD,"1.6 дизель, 7-ст. робот DSG",,,155,5,4.67,,23800,1600,,Skoda,Octavia,3-го покоління (A7),1.6 TDI,robot
 octavia-a7-20,,,Skoda Octavia 1.6 TDI (A7),2020,diesel,liftback,compact,16000,,5.5,,5,,,,,520,,110,10.6,FWD,"1.6 дизель, 7-ст. робот DSG",,,155,5,4.67,,24400,1600,,Skoda,Octavia,3-го покоління (A7),1.6 TDI,robot
 octavia-a7-18-13,,,Skoda Octavia 1.8 TSI (A7),2013,petrol,liftback,compact,11300,,6,,7,,,,,835,,180,7.4,FWD,"1.8 турбо бензин, 7-ст. робот DSG",,,145,5,4.67,,27500,1800,,Skoda,Octavia,3-го покоління (A7),1.8 TSI,robot

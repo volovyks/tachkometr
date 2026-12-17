@@ -512,7 +512,7 @@ h2 .hq{vertical-align:.25em}
 .adv > summary h2{margin:0; display:inline-flex; align-items:center; gap:.4rem}
 .settings .subh + .grid > .f label{min-height:0}
 .adv > summary .saved{font-weight:400}
-.how.panel{max-width:none; margin-top:0; padding:1.25rem 1.4rem 1.35rem; border:1px solid var(--line)}
+.how.panel{max-width:none; margin-top:0; border:1px solid var(--line)}
 .how.panel > :not(summary){max-width:74ch}
 .adv > summary h2::after{content:""; width:.45em; height:.45em; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .15s}
 .adv[open] > summary h2::after{transform:rotate(-135deg) translateY(-1px)}
@@ -549,6 +549,19 @@ h2 .hq{vertical-align:.25em}
 .sliderlbl .sw{display:inline-block; width:.7rem; height:.7rem; border-radius:3px; vertical-align:-1px; margin:0 .35rem}
 .sliderlbl .sw-home{background:#E6B422; margin-left:0} .sliderlbl .sw-pub{background:#3F6E9A; margin-right:0}
 .sliderlbl{font-weight:500; margin-bottom:.35rem} .sliderlbl b{font-weight:700}
+/* settings: one rhythm and one control height */
+.settings .panel > :not(summary):not(h2) + :not(.defb){margin-top:1.15rem}
+.settings .panel > h2 + *, .settings .adv[open] > summary + *{margin-top:0}
+.settings .panel > .subh{margin-bottom:.55rem}
+.settings .panel > .subh + .grid{margin-top:0}
+.settings .slider, .settings .chkrow{margin-top:1.15rem}
+.settings .panel > .pnote + .pnote{margin-top:.5rem}
+.settings .field{min-height:2.75rem}
+.settings .segs button{height:2.75rem; padding-top:0; padding-bottom:0}
+.settings .tgl{height:2.75rem; box-sizing:border-box}
+.settings .tgl button{padding-top:0; padding-bottom:0}
+.settings .f > label{margin-bottom:.4rem}
+@media (max-width:699px){ .settings .grid{grid-template-columns:1fr 1fr; gap:.8rem .7rem} .settings .f.slider > label{display:block} }
 .setbar .btn.armed{border-color:var(--seg-dep); color:var(--seg-dep)}
 .chips .lbl{flex-basis:100%; margin:0 0 .1rem; font-weight:600; color:var(--ink)}
 /* ---- mobile ---- */
@@ -621,7 +634,7 @@ h2 .hq{vertical-align:.25em}
   .cmp td.txt{min-width:6.3rem}
   /* 8 legends to the left */
   #pane-compare .legend{justify-content:flex-start; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:.35rem}
-  #pane-compare #segLegend{grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem .8rem}
+  #pane-compare #segLegend{grid-template-columns:minmax(0,1fr); gap:.35rem}
   #pane-compare .legend li{align-items:flex-start}
   #pane-compare .legend li .chip{margin-top:.28em}
 }
@@ -757,7 +770,7 @@ h2 .hq{vertical-align:.25em}
             <div class="field kmfield"><input id="km" type="number" inputmode="decimal" step="any" min="0" aria-label="Свій пробіг, км на рік"><span class="unit">км</span></div></div></div>
           <div class="f segf"><label id="gboL">Газ (ГБО) на бензинових авто<button type="button" class="hq" data-help="gbo" aria-label="Пояснення">?</button></label><div class="tgl" role="group" aria-labelledby="gboL" data-for="gbo"><button type="button" data-v="0">Без газу</button><button type="button" data-v="1">Вже стоїть</button><button type="button" data-v="2">Поставлю</button></div><select id="gbo" hidden><option value="0">Без газу</option><option value="1">Вже стоїть</option><option value="2">Поставлю</option></select></div>
           <div class="f slider" data-f="homeShare">
-            <label for="homeShare">Де заряджаєте електромобіль чи плагін-гібрид<button type="button" class="hq" data-help="charge" aria-label="Пояснення">?</button></label>
+            <label for="homeShare">Де заряджаєте електро й PHEV<button type="button" class="hq" data-help="charge" aria-label="Пояснення">?</button></label>
             <div class="sliderlbl"><span id="homeLbl"></span><span id="pubLbl"></span></div>
             <input id="homeShare" class="split" type="range" min="0" max="100" step="5" aria-describedby="blendOut">
             <p class="saved" id="blendOut"></p>
@@ -769,7 +782,7 @@ h2 .hq{vertical-align:.25em}
           <div class="f segf"><label id="kaskoL">КАСКО<button type="button" class="hq" data-help="kasko" aria-label="Пояснення">?</button><small class="lnote">обов’язкову ОСЦПВ рахуємо завжди</small></label><div class="tgl" role="group" aria-labelledby="kaskoL" data-for="kasko"><button type="button" data-v="0">Ні</button><button type="button" data-v="1">Міні</button><button type="button" data-v="2">Повне</button></div><select id="kasko" hidden><option value="0">Ні</option><option value="1">Міні-КАСКО</option><option value="2">Повне КАСКО</option></select></div>
           <div class="grid">
             <div class="f"><label for="parkMonth">Паркування<button type="button" class="hq" data-help="park" aria-label="Пояснення">?</button></label><div class="field"><input id="parkMonth" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="міс">$/міс</span></div></div>
-            <div class="f"><label for="misc">Мийка, штрафи, інше<button type="button" class="hq" data-help="misc" aria-label="Пояснення">?</button></label><div class="field"><input id="misc" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="міс">$/міс</span></div></div>
+            <div class="f"><label for="misc">Мийка, штрафи<button type="button" class="hq" data-help="misc" aria-label="Пояснення">?</button></label><div class="field"><input id="misc" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="міс">$/міс</span></div></div>
           </div>
         </div>
         <div class="panel">
@@ -913,6 +926,7 @@ h2 .hq{vertical-align:.25em}
     if (!ev && c.cc > R.bigEngineCc) m *= R.bigEngine;
     return Math.round(base * m);
   }
+  var PREV_STARRED_10 = ["leaf", "cybertruck", "octavia-a7-17"]; // default stars in format 10
   var PREV_STARRED = []; // default stars before format 10; browsers saved before then keep them
   function applyBackendDefaults(d){
     if (!d || typeof d !== "object") return false;
@@ -1453,6 +1467,8 @@ h2 .hq{vertical-align:.25em}
       });
       // saves older than format 10 stored stars relative to the old default shortlist
       if (fmt >= 8 && fmt < 10 && !("star" in o)) c.star = PREV_STARRED.indexOf(c.id) >= 0;
+      // format 10 saved stars against the 16 Dec 2026 default shortlist
+      if (fmt === 10 && !("star" in o)) c.star = PREV_STARRED_10.indexOf(c.id) >= 0;
       splitYear(c);
       st.cars.push(c); ids.push(c.id);
     });
@@ -1476,7 +1492,7 @@ h2 .hq{vertical-align:.25em}
   function save(){
     try {
       var sh = {}; Object.keys(state.shared).forEach(function(k){ if (state.shared[k] !== DEFAULTS.shared[k]) sh[k] = state.shared[k]; });
-      var out = {fmt:10, shared:sh, filter:state.filter, editing:state.editing};
+      var out = {fmt:11, shared:sh, filter:state.filter, editing:state.editing};
       if (state.currency !== DEFAULTS.currency) out.currency = state.currency;
       if (state.period === "month") out.period = "month";
       out.cars = state.cars.map(function(c){
@@ -1870,7 +1886,8 @@ h2 .hq{vertical-align:.25em}
     var out = ['<g class="grid">'];
     for (var i = 0; i <= 5; i++){ var v = minY + (maxY - minY)*i/5, y = Y(v); out.push('<line x1="' + m.l + '" x2="' + (m.l+iw) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (m.l-8) + '" y="' + (y+4) + '" text-anchor="end">' + esc(shortMoney(v)) + '</text>'); }
     out.push('</g><g class="axis"><path d="M' + m.l + ' ' + Y(0) + 'H' + (m.l+iw) + '"/>');
-    for (var t = 0; t <= L; t++){ var tt = TS[t]; out.push('<text x="' + X(tt) + '" y="' + (m.t+ih+18) + '" text-anchor="middle">' + (t === 0 ? "покупка" : Number.isInteger(tt) ? tt + "-й рік" : yearsUa(tt)) + '</text>'); }
+    // on a narrow chart the last year's label would collide with «продаж», which marks the same moment
+    for (var t = 0; t <= L; t++){ var tt = TS[t]; if (!wide && t === L && t > 0 && X(HZ + 0.35) - X(tt) < 60) continue; out.push('<text x="' + X(tt) + '" y="' + (m.t+ih+18) + '" text-anchor="middle">' + (t === 0 ? "покупка" : Number.isInteger(tt) ? tt + "-й рік" : yearsUa(tt)) + '</text>'); }
     out.push('<text x="' + X(HZ + 0.35) + '" y="' + (m.t+ih+18) + '" text-anchor="middle">продаж</text></g>');
     var ends = sel.map(function(c){ return {c:c, y:Y(netOf(c))}; }).sort(function(a,b){ return a.y - b.y; });
     for (var k = 1; k < ends.length; k++){ if (ends[k].y - ends[k-1].y < 13) ends[k].y = ends[k-1].y + 13; }
