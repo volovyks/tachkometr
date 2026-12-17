@@ -775,17 +775,6 @@ h2 .hq{vertical-align:.25em}
           <p class="saved pnote" id="pricesNote"></p>
           <p class="saved pnote" id="rateNote"></p>
         </div>
-        <details class="panel adv" id="advPanel">
-          <summary><h2>Припущення</h2><span class="saved">Однакові для всіх авто. Змінюйте, якщо знаєте краще.</span></summary>
-          <div class="grid">
-            <div class="f"><label for="rate">Депозит, % на рік<button type="button" class="hq" data-help="opp" aria-label="Пояснення">?</button></label><div class="field"><input id="rate" type="number" inputmode="decimal" step="any" min="0"><span class="unit">%</span></div></div>
-            <div class="f"><label for="sellPct">Знижка при продажу<button type="button" class="hq" data-help="sell" aria-label="Пояснення">?</button></label><div class="field"><input id="sellPct" type="number" inputmode="decimal" step="any" min="0"><span class="unit">%</span></div></div>
-            <div class="f"><label for="swapIce">Разово при купівлі</label><div class="field"><input id="swapIce" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-cur></span></div></div>
-            <div class="f"><label for="swapEv">Разово для EV і PHEV, з домашньою зарядкою</label><div class="field"><input id="swapEv" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-cur></span></div></div>
-            <div class="f"><label for="evLoss">Втрати при зарядці<button type="button" class="hq" data-help="evloss" aria-label="Пояснення">?</button></label><div class="field"><input id="evLoss" type="number" inputmode="decimal" step="any" min="0"><span class="unit">%</span></div></div>
-            <div class="f"><label for="evWinter">Надбавка взимку<button type="button" class="hq" data-help="evloss" aria-label="Пояснення">?</button></label><div class="field"><input id="evWinter" type="number" inputmode="decimal" step="any" min="0"><span class="unit">%</span></div></div>
-          </div>
-        </details>
         <details class="how panel adv" id="how">
           <summary><h2>Як ми рахуємо</h2><span class="saved">Що входить у вартість і звідки цифри.</span></summary>
           <div class="howsum" id="how-what"><strong>Що це за число?</strong> Скільки грошей авто реально забирає у вас щороку, а не лише ціна в оголошенні.
@@ -820,7 +809,7 @@ h2 .hq{vertical-align:.25em}
 <script>
 (function(){
   var KEY = "car-true-cost-v4";
-  var SHARED_IDS = ["years","km","gbo","fuelPrice","dieselPrice","lpgPrice","elecPrice","pubPrice","homeShare","night","kasko","parkMonth","misc","rate","sellPct","swapIce","swapEv","evLoss","evWinter"]; // the only settings a user changes; everything else in state.shared is a fixed default
+  var SHARED_IDS = ["years","km","gbo","fuelPrice","dieselPrice","lpgPrice","elecPrice","pubPrice","homeShare","night","kasko","parkMonth","misc"]; // the only settings a user changes; everything else in state.shared is a fixed default
   var AUTO_FIELDS = {ins:1, maint:1, tires:1, swap:1}; // blank in the table = filled in by rule
   var FUELS = {petrol:"Бензин", diesel:"Дизель", lpg:"Газ", hybrid:"Гібрид", phev:"Плагін-гібрид", ev:"Електро"};
   var FUEL_COLOR = {petrol:"var(--f-petrol)", diesel:"var(--f-diesel)", lpg:"var(--f-lpg)", hybrid:"var(--f-hybrid)", phev:"var(--f-phev)", ev:"var(--f-ev)"};
@@ -925,7 +914,7 @@ h2 .hq{vertical-align:.25em}
   }
   function describeBuiltIn(){
     var b = (typeof state !== "undefined" && state && state.shared) || DEFAULTS.shared;
-    $("builtInText").textContent = "депозит, з яким порівнюємо, дає " + plain(b.rate) + "% на рік; при купівлі ви разово витрачаєте " + money(b.swapIce) + " (переоформлення й перші дрібниці), для електромобіля чи плагін-гібрида " + money(b.swapEv) + ", бо сюди входить домашня зарядка" + (b.tolls || b.tax || b.loan ? "; платні дороги " + money(b.tolls) + ", податки " + money(b.tax) + " і відсотки за кредитом " + money(b.loan) + " на рік" : "; без платних доріг і кредиту") + ".";
+    $("builtInText").textContent = "депозит, з яким порівнюємо, дає " + plain(b.rate) + "% на рік; при купівлі ви разово витрачаєте " + money(b.swapIce) + " (переоформлення й перші дрібниці), для електромобіля чи плагін-гібрида " + money(b.swapEv) + ", бо сюди входить домашня зарядна станція; при продажі втрачаєте " + plain(b.sellPct) + "% ціни на торгу чи перекупі; електромобіль бере з розетки на " + plain(b.evLoss) + "% більше за паспорт через втрати при зарядці, а в холодні місяці (≈" + plain(b.winterMonths) + " міс. на рік) ще на " + plain(b.evWinter) + "% більше на обігрів" + (b.tolls || b.tax || b.loan ? "; платні дороги " + money(b.tolls) + ", податки " + money(b.tax) + " і відсотки за кредитом " + money(b.loan) + " на рік" : "; без платних доріг і кредиту") + ".";
   }
   function ruleCost(c, k){
     var p = c.value || 0, ev = c.fuel === "ev";
@@ -1391,7 +1380,7 @@ h2 .hq{vertical-align:.25em}
   function priceOf(c){ return (c.checked ? "" : "≈\u00A0") + money(c.value); }
   function unitPrice(n){ var c = cur(); return money(n, c === "UAH" ? 2 : 3); }
   // inputs: shown in the chosen currency, stored in dollars
-  var MONEY_INPUTS = {parkMonth:1, misc:1, swapIce:1, swapEv:1, fuelPrice:1, dieselPrice:1, lpgPrice:1, elecPrice:1, pubPrice:1};
+  var MONEY_INPUTS = {parkMonth:1, misc:1, fuelPrice:1, dieselPrice:1, lpgPrice:1, elecPrice:1, pubPrice:1};
   function toShown(k, v){ if (!MONEY_INPUTS[k]) return v; var x = v*rate(); return +x.toFixed(cur() === "UAH" ? 2 : 3); }
   function fromShown(k, v){ return MONEY_INPUTS[k] ? v/rate() : v; }
   function carById(id){ for (var i = 0; i < state.cars.length; i++) if (state.cars[i].id === id) return state.cars[i]; return null; }
