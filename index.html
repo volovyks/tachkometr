@@ -208,6 +208,19 @@ dialog.details::backdrop{background:rgba(20,24,28,.45)}
 .dt .acts{display:flex; flex-wrap:wrap; gap:.4rem; justify-content:flex-end; margin-top:1.1rem; padding-top:1rem; border-top:1px solid var(--line)}
 .dt .acts .btn{padding:.55rem 1.4rem; font-weight:600}
 .dt .dttags{margin-top:.4rem}
+/* user tags: a soft tint of one of eight hues, picked from the tag's text so a tag keeps its colour everywhere */
+.utag{--tc:var(--c1); display:inline-flex; align-items:center; gap:.3rem; font-size:.72rem; line-height:1.3; padding:.08rem .5rem; border-radius:999px; color:var(--ink); background:color-mix(in srgb, var(--tc) 18%, transparent); border:1px solid color-mix(in srgb, var(--tc) 55%, transparent); margin-left:.35rem; vertical-align:middle; white-space:nowrap}
+.utag::before{content:""; width:.45rem; height:.45rem; border-radius:50%; background:var(--tc); flex:none}
+.tagbox{display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; min-height:2.75rem; padding:.35rem .5rem; border:1px solid var(--field-border); border-radius:8px; background:var(--field); cursor:text}
+.tagbox:focus-within{border-color:var(--ink); box-shadow:0 0 0 3px color-mix(in srgb, var(--ink) 12%, transparent)}
+.tagbox .utag{margin:0; font-size:.82rem; padding:.2rem .3rem .2rem .55rem}
+.tagbox .utag button{display:inline-grid; place-items:center; width:1.15rem; height:1.15rem; padding:0; border:0; border-radius:50%; background:transparent; color:var(--muted); font-size:.95rem; line-height:1; cursor:pointer}
+.tagbox .utag button:hover{background:color-mix(in srgb, var(--tc) 35%, transparent); color:var(--ink)}
+.tagbox input{flex:1 1 8rem; min-width:6rem; border:0; outline:0; background:transparent; color:var(--ink); font:inherit; font-size:.9rem; padding:.25rem .15rem}
+.tagsugg{display:flex; flex-wrap:wrap; gap:.3rem; margin-top:.45rem; align-items:center; font-size:.78rem; color:var(--muted)}
+.tagsugg button.utag{margin:0; cursor:pointer; font:inherit; font-size:.78rem; opacity:.8}
+.tagsugg button.utag:hover{opacity:1; border-color:var(--tc)}
+.chips button .tdot{display:inline-block; width:.5rem; height:.5rem; border-radius:50%; margin-right:.35rem; vertical-align:.05em}
 
 /* ranking */
 .rank{display:grid; gap:.35rem; margin-top:.75rem}
@@ -610,7 +623,7 @@ h2 .hq{vertical-align:.25em}
   .list li:not(.starred) .row{grid-template-columns:minmax(0,1fr)}
   .list li:not(.starred) .row .dot{display:none}
   .row .nm{white-space:normal; font-size:.9rem; line-height:1.3}
-  .row .nm .tag{display:none}
+  .row .nm .tag{display:none} .row .nm .utag{font-size:.66rem; padding:0 .4rem}
   .row .meta{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:.74rem; margin-top:.1rem}
   .list .price{font-size:.88rem; text-align:right}
   .fhint{font-size:.74rem}
@@ -1261,7 +1274,7 @@ h2 .hq{vertical-align:.25em}
     var q = encodeURIComponent(label(c).replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim());
     $("dtBody").innerHTML =
       '<div class="dtbar"><span class="dtbn">' + esc(label(c)) + '</span><button type="button" class="dtx" data-dt-close aria-label="Закрити">✕</button></div>' +
-      '<div class="head">' + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span><button type="button" class="copy" data-copy="' + esc(label(c)) + '">Копіювати назву</button></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span>' + tagChips(c) + '' + '</div>' +
+      '<div class="head">' + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span><button type="button" class="copy" data-copy="' + esc(label(c)) + '">Копіювати назву</button></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span>' + '</div>' +
       '</div></div>' + pickerHtml(c) +
       '<div class="resrow"><div class="resn"><p class="big">' + esc(pm(x.total)) + ' <span style="font-size:1rem; font-weight:400; color:var(--muted); font-stretch:100%">' + perW() + '</span></p>' +
       '<p class="sub">' + (perN() === 12 ? esc(money(x.total)) + ' на рік' : esc(money(x.total/12)) + ' на місяць') + (x.perKm !== null ? ', ' + esc(money(x.perKm, 2)) + ' за км' : '') + '. ' + diff + '</p></div>' +
@@ -1273,7 +1286,7 @@ h2 .hq{vertical-align:.25em}
       (gboRow ? '<p class="gborow"><strong>ГБО' + hq("gbo") + '</strong> ' + esc(gboRow) + '</p>' : '') +
       (NOTES[c.id] ? '<p class="notes">' + esc(NOTES[c.id]) + '</p>' : '') +
       similarHtml(c) +
-      '<div class="f dttags"><label for="dtTags">Ваші теги, через кому</label><div class="field"><input id="dtTags" type="text" autocomplete="off" value="' + esc((c.tags || []).join(", ")) + '" placeholder="напр. тест-драйв, замала"></div></div>' +
+      '<div class="f dttags"><label for="dtTags">Ваші теги <span class="muted">— Enter або кома, щоб додати</span></label>' + tagEditor(c) + '</div>' +
       '<div class="acts"><button type="button" class="btn primary" data-dt-close>Закрити</button></div>';
     var dlg = $("details");
     if (dlg.showModal && !dlg.open) dlg.showModal(); else dlg.setAttribute("open", "");
@@ -1698,7 +1711,7 @@ h2 .hq{vertical-align:.25em}
         var top = keys.slice().sort(function(a, b){ return counts[b] - counts[a]; }).slice(0, 20);
         var kept = keys.filter(function(v){ return top.indexOf(v) >= 0 || f.brand.indexOf(v) >= 0; }); hidden = keys.length - kept.length; keys = kept;
       }
-      keys.forEach(function(v){ var ic = key === "type" ? carIcon(TYPES[v][1], "currentColor", false, TYPES[v][2], null, .75) : ""; html += '<button type="button" data-f="' + key + '" data-v="' + esc(v) + '" aria-pressed="' + (f[key].indexOf(v) >= 0) + '">' + ic + esc(opts[v]) + '<small>' + counts[v] + '</small></button>'; });
+      keys.forEach(function(v){ var ic = key === "type" ? carIcon(TYPES[v][1], "currentColor", false, TYPES[v][2], null, .75) : ""; html += '<button type="button" data-f="' + key + '" data-v="' + esc(v) + '" aria-pressed="' + (f[key].indexOf(v) >= 0) + '">' + ic + (key === "tags" ? '<i class="tdot" style="background:' + tagHue(v) + '"></i>' : '') + esc(opts[v]) + '<small>' + counts[v] + '</small></button>'; });
       if (key === "brand" && (hidden || showAllBrands) && Object.keys(opts).filter(function(v){ return counts[v]; }).length > 24) html += '<button type="button" class="more" data-more-brands>' + (hidden ? '+' + hidden + ' марок' : 'Менше') + '<svg class="chev' + (hidden ? '' : ' up') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
       $(id).innerHTML = html;
     }
@@ -1733,7 +1746,17 @@ h2 .hq{vertical-align:.25em}
   function colorFor(idx){ return "var(--c" + ((idx % 12) + 1) + ")"; }
   var REST_PAGE = 60, restShown = 60;
   var showAllBrands = false;
-  function tagChips(c){ return (c.tags || []).map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join(""); }
+  var TAG_HUES = 8;
+  function tagHue(t){ var h = 0, k = String(t).toLowerCase(); for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return "var(--c" + (h % TAG_HUES + 1) + ")"; }
+  function tagPill(t, inner){ return '<span class="utag" style="--tc:' + tagHue(t) + '">' + esc(t) + (inner || "") + '</span>'; }
+  function tagChips(c){ return (c.tags || []).map(function(t){ return tagPill(t); }).join(""); }
+  function allTags(){ var m = {}; state.cars.forEach(function(c){ (c.tags || []).forEach(function(t){ var k = t.toLowerCase(); if (!m[k]) m[k] = t; }); }); return m; }
+  function tagEditor(c){
+    var mine = {}; (c.tags || []).forEach(function(t){ mine[t.toLowerCase()] = 1; });
+    var pills = (c.tags || []).map(function(t, i){ return tagPill(t, '<button type="button" data-untag="' + i + '" aria-label="Прибрати тег ' + esc(t) + '">×</button>'); }).join("");
+    var all = allTags(), sugg = Object.keys(all).filter(function(k){ return !mine[k]; }).slice(0, 12);
+    return '<div class="tagbox" id="tagBox">' + pills + '<input id="dtTags" type="text" autocomplete="off" enterkeyhint="done" aria-label="Додати тег" placeholder="' + ((c.tags || []).length ? 'Ще тег…' : 'напр. тест-драйв, замала') + '"></div>' +
+      (sugg.length ? '<div class="tagsugg">Ваші теги: ' + sugg.map(function(k){ return '<button type="button" class="utag" style="--tc:' + tagHue(k) + '" data-addtag="' + esc(all[k]) + '">' + esc(all[k]) + '</button>'; }).join("") + '</div>' : ''); }
   function perfText(c){ var p = []; if (c.hp > 0) p.push(c.hp + " к.с."); if (c.acc > 0) p.push(plain(c.acc) + " с"); return p.join(", "); }
   var lastResults = {};
   var BSORTS = {
@@ -1761,6 +1784,7 @@ h2 .hq{vertical-align:.25em}
       return '<span class="price">' + esc(byYear ? year : buy) + (year ? '<small>' + esc(byYear ? buy + " покупка" : year) + '</small>' : '') + '</span>';
     }
     // one row per model: the variants that pass the filters and search are folded into it, and the row shows the best of them for the chosen sort
+    function modelTags(vs){ var seen = {}, out = []; vs.forEach(function(o){ (o.tags || []).forEach(function(t){ var k = t.toLowerCase(); if (!seen[k]){ seen[k] = 1; out.push(t); } }); }); return out.map(function(t){ return tagPill(t); }).join(""); }
     function mitem(g){
       var c = g.rep, vs = g.cars;
       var one = vs.length === 1;
@@ -1774,7 +1798,7 @@ h2 .hq{vertical-align:.25em}
       var badge = nSt ? '<span class="mst" title="' + esc("У порівнянні: " + nSt + " " + plural(nSt, "версія", "версії", "версій")) + '">★' + (nSt > 1 ? "\u00A0" + nSt : "") + '</span>' : '';
       return '<li class="mrow">' +
         '<button type="button" class="row' + (ed ? ' editing' : '') + '" data-edit="' + esc(c.id) + '" data-model="1">' +
-        '<span class="nm">' + iconFor(c) + esc(modelInfo(c).model) + '<span class="yr">' + esc(yearSpan(vs)) + '</span>' + badge + '<span class="meta">' + esc(meta) + '</span></span></button>' +
+        '<span class="nm">' + iconFor(c) + esc(modelInfo(c).model) + '<span class="yr">' + esc(yearSpan(vs)) + '</span>' + badge + modelTags(vs) + '<span class="meta">' + esc(meta) + '</span></span></button>' +
         priceCell(one ? priceOf(c) : (lo === hi ? "" : "від ") + money(lo), isFinite(loT) ? (one ? "" : "від ") + pm(loT) + perU() : "") + '</li>';
     }
     var cmp = BSORTS[state.filter.bsort] || BSORTS.total;
@@ -2190,10 +2214,24 @@ h2 .hq{vertical-align:.25em}
       else { var r2 = document.createRange(); r2.selectNodeContents(cb.previousSibling); var sel2 = window.getSelection(); sel2.removeAllRanges(); sel2.addRange(r2); try { document.execCommand("copy"); done(); } catch(err){} }
       return; }
   });
-  document.addEventListener("change", function(e){
-    if (!e.target || e.target.id !== "dtTags") return;
+  // tag editor: Enter, comma or Tab adds, Backspace on an empty field removes the last, × removes one
+  function setTags(c, tags){ c.tags = parseTags(tags); save(); render(); openCar(c.id);
+    var inp = $("dtTags"); if (inp) inp.focus(); }
+  function commitTag(inp){ var c = carById(state.editing), v = inp.value.trim(); if (!c || !v) return false;
+    inp.value = ""; setTags(c, (c.tags || []).concat(v.split(/[;,]/))); return true; }
+  document.addEventListener("keydown", function(e){
+    var inp = e.target; if (!inp || inp.id !== "dtTags") return;
+    if (e.key === "Enter" || e.key === "," || e.key === ";" || (e.key === "Tab" && inp.value.trim())){ if (e.isComposing) return; e.preventDefault(); commitTag(inp); }
+    else if (e.key === "Backspace" && !inp.value){ var c = carById(state.editing); if (c && c.tags && c.tags.length){ e.preventDefault(); setTags(c, c.tags.slice(0, -1)); } }
+  });
+  document.addEventListener("input", function(e){ var inp = e.target; if (inp && inp.id === "dtTags" && /[;,]/.test(inp.value)) commitTag(inp); });
+  document.addEventListener("focusout", function(e){ var inp = e.target; if (inp && inp.id === "dtTags" && inp.value.trim()){ var c = carById(state.editing); if (c){ var v = inp.value; inp.value = ""; c.tags = parseTags((c.tags || []).concat(v.split(/[;,]/))); save(); render(); openCar(c.id); } } });
+  document.addEventListener("click", function(e){
+    var t = e.target.closest && e.target.closest("[data-untag],[data-addtag],#tagBox"); if (!t) return;
     var c = carById(state.editing); if (!c) return;
-    c.tags = parseTags(e.target.value); render();
+    if (t.hasAttribute("data-untag")){ var i = +t.getAttribute("data-untag"); setTags(c, c.tags.filter(function(_, j){ return j !== i; })); }
+    else if (t.hasAttribute("data-addtag")) setTags(c, (c.tags || []).concat([t.getAttribute("data-addtag")]));
+    else if (e.target === t) $("dtTags").focus();
   });
   $("restList").addEventListener("click", function(e){ if (e.target && e.target.id === "showMore"){ restShown += REST_PAGE; renderList(); } });
 
