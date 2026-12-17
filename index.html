@@ -435,7 +435,7 @@ h2 .hq{vertical-align:.25em}
 .list li.mrow{grid-template-columns:minmax(0,1fr) auto}
 .list li.mrow .row{grid-template-columns:minmax(0,1fr)}
 .mst{display:inline-block; margin-left:.4rem; font-size:.8rem; font-weight:650; color:var(--accent); vertical-align:middle}
-.resrow{display:flex; align-items:center; justify-content:space-between; gap:.75rem 1rem; flex-wrap:wrap}
+.resrow{display:flex; align-items:center; justify-content:space-between; gap:.75rem 1rem; flex-wrap:wrap; margin-bottom:1rem}
 .resn{min-width:0}
 .cmpb{flex:none; display:inline-flex; align-items:center; gap:.6rem; min-height:42px; padding:.5rem 1.1rem; border-radius:10px; border:1.5px solid var(--accent); background:var(--accent); color:#1b1b1b; font:inherit; font-weight:650; font-size:.95rem; cursor:pointer}
 .cmpb:hover{filter:brightness(1.06)}
@@ -1334,7 +1334,7 @@ h2 .hq{vertical-align:.25em}
 
   // ---- persistence ----
   // ids of duplicate rows removed from cars.csv, and the row of the same car and year that replaced each
-  var MERGED_IDS = {"mini-f56":"mini-f56-20", "outlander":"outlander3-20", "outback-19":"outback5-19", "highlander-19":"highlander3-19", "tesla-3-new-26":"model3-h-26"};
+  var MERGED_IDS = {"mini-f56":"mini-f56-20", "outlander":"outlander3-20", "outback-19":"outback5-19", "highlander-19":"highlander3-19", "tesla-3-new-26":"model3-h-26", "rogue":"rogue2-20", "rogue-19":"rogue2-19"};
   var KEEP_KEYS = ["star","tags"]; // car data comes from cars.csv; a viewer keeps only their stars and tags
   function load(){
     var s = null;
