@@ -402,3 +402,391 @@ ria_model_id,ria_brand_id,brand,model
 127,15,Citroen,BX
 3451,15,Citroen,C-Crosser
 40442,15,Citroen,C-Elysee
+44826,15,Citroen,C-Zero
+2599,15,Citroen,C1
+1085,15,Citroen,C15
+1084,15,Citroen,C2
+37581,15,Citroen,C25
+128,15,Citroen,C3
+53478,15,Citroen,C3 Aircross
+32931,15,Citroen,C3 Picasso
+62038,15,Citroen,C3 Pluriel
+1082,15,Citroen,C4
+47790,15,Citroen,C4 Aircross
+45630,15,Citroen,C4 Cactus
+3487,15,Citroen,C4 Picasso
+63555,15,Citroen,C4 SpaceTourer
+64484,15,Citroen,C4 X
+63554,15,Citroen,C4L
+129,15,Citroen,C5
+53270,15,Citroen,C5 Aircross
+63561,15,Citroen,C5 Cross
+63433,15,Citroen,C5 X
+1081,15,Citroen,C6
+130,15,Citroen,C8
+131,15,Citroen,CX
+41526,15,Citroen,Dispatch
+63553,15,Citroen,DS
+31084,15,Citroen,DS3
+37583,15,Citroen,DS4
+38211,15,Citroen,DS5
+136,15,Citroen,Dyane
+57400,15,Citroen,e-Berlingo
+67256,15,Citroen,e-C3
+67272,15,Citroen,e-C3 Aircross
+63122,15,Citroen,e-C4
+64851,15,Citroen,e-C4 X
+72274,15,Citroen,e-Jumper
+68046,15,Citroen,e-Jumpy
+63556,15,Citroen,E-Mehari
+63562,15,Citroen,e-SpaceTourer
+63558,15,Citroen,Elysee
+1079,15,Citroen,Evasion
+3486,15,Citroen,Grand C4 Picasso
+62523,15,Citroen,Grand C4 SpaceTourer
+1078,15,Citroen,GS
+137,15,Citroen,GSA
+1077,15,Citroen,ID
+59442,15,Citroen,Jumper
+59443,15,Citroen,Jumpy
+63557,15,Citroen,LN
+138,15,Citroen,LNA
+64928,15,Citroen,Mehari
+59444,15,Citroen,Nemo
+63559,15,Citroen,Relay
+46861,15,Citroen,Rosalie
+140,15,Citroen,Saxo
+63560,15,Citroen,SM
+50383,15,Citroen,SpaceTourer
+141,15,Citroen,Synergie
+48209,15,Citroen,Traction Avant
+142,15,Citroen,Visa
+143,15,Citroen,Xantia
+144,15,Citroen,XM
+145,15,Citroen,Xsara
+146,15,Citroen,Xsara Picasso
+147,15,Citroen,ZX
+69140,15,Citroen,е-Dispatch
+65531,17,Dacia,1100
+1090,17,Dacia,1300
+43303,17,Dacia,1304
+65533,17,Dacia,1307
+65532,17,Dacia,1309
+1091,17,Dacia,1310
+1092,17,Dacia,1325
+1093,17,Dacia,1410
+71534,17,Dacia,Bigster
+48542,17,Dacia,Dokker
+65535,17,Dacia,Dokker Pick-Up
+65534,17,Dacia,Dokker Stepway
+157,17,Dacia,Duster
+63439,17,Dacia,Jogger
+45771,17,Dacia,Lodgy
+65536,17,Dacia,Lodgy Stepway
+1890,17,Dacia,Logan
+53103,17,Dacia,Logan MCV
+65537,17,Dacia,Logan MCV Stepway
+53900,17,Dacia,Logan Pick-up
+1094,17,Dacia,Nova
+3166,17,Dacia,Sandero
+50820,17,Dacia,Sandero StepWay
+1095,17,Dacia,Solenza
+63603,17,Dacia,Spring
+1669,17,Dacia,SuperNova
+61294,18,Daewoo,Alpheon
+1096,18,Daewoo,Arcadia
+42060,18,Daewoo,Brougham
+1097,18,Daewoo,Chairman
+43776,18,Daewoo,Cielo
+2510,18,Daewoo,Damas
+158,18,Daewoo,Espero
+1098,18,Daewoo,Evanda
+42642,18,Daewoo,Gentra
+159,18,Daewoo,Kalos
+160,18,Daewoo,Korando
+1099,18,Daewoo,Lacetti
+161,18,Daewoo,Lanos
+3004,18,Daewoo,Lanos Cargo
+1100,18,Daewoo,LE Mans
+162,18,Daewoo,Leganza
+31130,18,Daewoo,Lublin
+1101,18,Daewoo,Magnus
+163,18,Daewoo,Matiz
+2120,18,Daewoo,Musso
+165,18,Daewoo,Nexia
+166,18,Daewoo,Nubira
+2624,18,Daewoo,Prince
+1641,18,Daewoo,Racer
+53152,18,Daewoo,Rezzo
+37592,18,Daewoo,Royale
+1642,18,Daewoo,Sens
+36104,18,Daewoo,Super Salon
+167,18,Daewoo,Tacuma
+1643,18,Daewoo,Tico
+45509,18,Daewoo,Tosca
+164,18,Daewoo,Winstorm
+60039,23,Fiat,1100
+2672,23,Fiat,1100B
+64043,23,Fiat,1100T
+64044,23,Fiat,1200
+1151,23,Fiat,124
+3733,23,Fiat,125
+206,23,Fiat,126
+207,23,Fiat,127
+208,23,Fiat,128
+1152,23,Fiat,130
+53002,23,Fiat,1300
+1153,23,Fiat,131 (Mirafiori)
+210,23,Fiat,132
+42890,23,Fiat,133
+64046,23,Fiat,1400
+64036,23,Fiat,147
+46307,23,Fiat,1500
+64048,23,Fiat,1500 L
+64045,23,Fiat,1600
+64049,23,Fiat,1800
+64051,23,Fiat,1900
+64050,23,Fiat,2100
+3378,23,Fiat,2300
+1154,23,Fiat,238
+64038,23,Fiat,241
+1155,23,Fiat,242
+1156,23,Fiat,500
+36376,23,Fiat,500C
+56590,23,Fiat,500e
+43013,23,Fiat,500L
+46210,23,Fiat,500X
+45027,23,Fiat,508
+41917,23,Fiat,600
+64039,23,Fiat,600 T
+68411,23,Fiat,600e
+40947,23,Fiat,850
+64025,23,Fiat,8V
+1157,23,Fiat,900
+1158,23,Fiat,Albea
+212,23,Fiat,Argenta
+64040,23,Fiat,Argo
+64042,23,Fiat,Avventura
+213,23,Fiat,Barchetta
+214,23,Fiat,Brava
+215,23,Fiat,Bravo
+31823,23,Fiat,Campagnola
+216,23,Fiat,Cinquecento
+217,23,Fiat,Coupe
+2822,23,Fiat,Croma
+64059,23,Fiat,Cronos
+64060,23,Fiat,Dino
+219,23,Fiat,Doblo
+3208,23,Fiat,Doblo Panorama
+35365,23,Fiat,Ducato
+1160,23,Fiat,Duna
+64832,23,Fiat,E-Doblo
+70371,23,Fiat,E-Scudo
+64064,23,Fiat,Egea
+37496,23,Fiat,Elba
+64067,23,Fiat,ESV
+64068,23,Fiat,Fastback
+40443,23,Fiat,Fiorino
+37037,23,Fiat,Freemont
+51275,23,Fiat,Fullback
+69441,23,Fiat,Grande Panda
+2635,23,Fiat,Grande Punto
+1162,23,Fiat,Idea
+2003,23,Fiat,Linea
+220,23,Fiat,Marea
+64062,23,Fiat,Marengo
+64063,23,Fiat,Mille
+64065,23,Fiat,Mobi
+222,23,Fiat,Multipla
+64066,23,Fiat,Ottimo
+1163,23,Fiat,Palio
+223,23,Fiat,Panda
+68095,23,Fiat,Panda Cross
+64070,23,Fiat,Penny
+64071,23,Fiat,Perla
+65512,23,Fiat,Pick-up
+64075,23,Fiat,Pratico
+64077,23,Fiat,Pulse
+224,23,Fiat,Punto
+46712,23,Fiat,Punto Evo
+60435,23,Fiat,Qubo
+225,23,Fiat,Regata (138)
+64081,23,Fiat,Regatta
+1164,23,Fiat,Ritmo
+35398,23,Fiat,Scudo
+2018,23,Fiat,Sedici
+226,23,Fiat,Seicento
+1166,23,Fiat,Siena
+64078,23,Fiat,Spazio
+64079,23,Fiat,Spider
+227,23,Fiat,Stilo
+228,23,Fiat,Strada
+57588,23,Fiat,Talento
+229,23,Fiat,Tempra
+230,23,Fiat,Tipo
+62754,23,Fiat,Tipo Cross
+71303,23,Fiat,Titano
+2971,23,Fiat,Topolino
+63880,23,Fiat,Toro
+231,23,Fiat,Ulysse
+232,23,Fiat,Uno
+64082,23,Fiat,Urban Cross
+64083,23,Fiat,Viaggio
+64084,23,Fiat,Vivace
+64085,23,Fiat,Weekend
+233,23,Fiat,X1/9
+63643,28,Honda,1300
+63641,28,Honda,145
+262,28,Honda,Accord
+34307,28,Honda,Acty
+263,28,Honda,Aerodeck
+63638,28,Honda,Airwave
+63640,28,Honda,Amaze
+1251,28,Honda,Ascot
+63648,28,Honda,Ascot Innova
+1230,28,Honda,Avancier
+63649,28,Honda,AZ600
+264,28,Honda,Ballade
+41561,28,Honda,Beat
+63656,28,Honda,BR-V
+63657,28,Honda,Breeze
+63658,28,Honda,Brio
+1231,28,Honda,Capa
+1232,28,Honda,City
+265,28,Honda,Civic
+267,28,Honda,Civic Shuttle
+54839,28,Honda,Clarity
+268,28,Honda,Concerto
+63677,28,Honda,Coupe
+269,28,Honda,CR-V
+270,28,Honda,CR-X
+62183,28,Honda,CR-X del Sol
+30566,28,Honda,CR-Z
+63655,28,Honda,Crider
+63651,28,Honda,Crossroad
+3896,28,Honda,Crosstour
+1233,28,Honda,Domani
+59938,28,Honda,e
+68396,28,Honda,e:NP2
+68395,28,Honda,e:NS2
+65501,28,Honda,e:Ny1
+63639,28,Honda,EA6
+63654,28,Honda,Edix
+1234,28,Honda,Element
+47418,28,Honda,Elysion
+65059,28,Honda,eNP1
+64096,28,Honda,eNS1
+63652,28,Honda,Envix
+63653,28,Honda,EV Plus
+63297,28,Honda,Everus VE-1
+1236,28,Honda,Fit
+1237,28,Honda,Fit Aria
+63660,28,Honda,Fit Shuttle
+1238,28,Honda,FR-V
+62469,28,Honda,Freed
+63661,28,Honda,Gienia
+63659,28,Honda,Grace
+63664,28,Honda,Horizon
+271,28,Honda,HR-V
+272,28,Honda,Insight
+1239,28,Honda,Inspire
+273,28,Honda,Integra
+31976,28,Honda,Jade
+274,28,Honda,Jazz
+62971,28,Honda,Jazz Crosstar
+1240,28,Honda,Lagreat
+275,28,Honda,Legend
+1241,28,Honda,Life
+276,28,Honda,Logo
+62906,28,Honda,M-NV
+63681,28,Honda,MDX
+1242,28,Honda,Mobilio
+63662,28,Honda,N-Box
+63666,28,Honda,N-One
+63668,28,Honda,N-Van
+63667,28,Honda,N-WGN
+63686,28,Honda,N360
+63684,28,Honda,N600 
+277,28,Honda,NSX
+1243,28,Honda,Odyssey
+1244,28,Honda,Orthia
+70839,28,Honda,P7
+1245,28,Honda,Partner
+1246,28,Honda,Passport
+1247,28,Honda,Pilot
+278,28,Honda,Prelude
+66604,28,Honda,Prologue
+279,28,Honda,Quintet
+37349,28,Honda,Rafaga
+2724,28,Honda,Ridgeline
+63663,28,Honda,S-MX
+280,28,Honda,S2000
+63665,28,Honda,S660
+70956,28,Honda,S7
+1248,28,Honda,Saber
+281,28,Honda,Shuttle
+1249,28,Honda,SM-X
+63671,28,Honda,Spirior
+1250,28,Honda,Stepwgn
+282,28,Honda,Stream
+62166,28,Honda,Street
+63670,28,Honda,That's
+1253,28,Honda,Torneo
+63669,28,Honda,UR-V
+1254,28,Honda,Vamos
+63672,28,Honda,Vezel
+1255,28,Honda,Vigor
+63679,28,Honda,WR-V
+62480,28,Honda,X-NV
+63673,28,Honda,XR-V
+1256,28,Honda,Z
+63674,28,Honda,Zest
+63675,28,Honda,ZR-V
+1573,70,Skoda,100
+49044,70,Skoda,1000
+645,70,Skoda,105
+1574,70,Skoda,110
+63635,70,Skoda,1100
+646,70,Skoda,120
+63636,70,Skoda,1200
+43362,70,Skoda,1201
+34434,70,Skoda,1202
+37145,70,Skoda,1203
+647,70,Skoda,130
+35596,70,Skoda,1500 Taz
+42137,70,Skoda,440
+63632,70,Skoda,450
+42275,70,Skoda,Citigo
+68304,70,Skoda,e-Jumper
+69138,70,Skoda,Elroq
+70205,70,Skoda,Enyaq
+61730,70,Skoda,Enyaq iV
+649,70,Skoda,Fabia
+62633,70,Skoda,Fabia Scout
+650,70,Skoda,Favorit
+651,70,Skoda,Felicia
+1651,70,Skoda,Forman
+63642,70,Skoda,Garde
+56023,70,Skoda,Kamiq
+63949,70,Skoda,Kamiq Scout
+51759,70,Skoda,Karoq
+63950,70,Skoda,Karoq Scout
+49223,70,Skoda,Kodiaq
+63952,70,Skoda,Kodiaq Scout
+63647,70,Skoda,Kushaq
+63650,70,Skoda,Laura
+652,70,Skoda,Octavia
+3009,70,Skoda,Octavia Scout
+41958,70,Skoda,Pickup
+39557,70,Skoda,Popular
+31132,70,Skoda,Praktik
+1575,70,Skoda,Rapid
+2038,70,Skoda,Roomster
+62632,70,Skoda,Roomster Scout
+59874,70,Skoda,Scala
+63637,70,Skoda,Slavia
+43718,70,Skoda,Spaceback
+3167,70,Skoda,Superb
+63961,70,Skoda,Superb Scout
+3721,70,Skoda,Yeti
+63963,70,Skoda,Yeti Scout
