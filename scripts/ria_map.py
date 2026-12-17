@@ -15,6 +15,7 @@ import argparse
 import csv
 import json
 import re
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -28,7 +29,8 @@ FUEL = {"petrol": "petrol", "diesel": "diesel", "electric": "ev", "phev": "phev"
 
 
 def norm(s):
-    s = s.lower().replace("ë", "e").replace("é", "e")
+    s = unicodedata.normalize("NFKD", s.lower())
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
     return re.sub(r"[^a-z0-9а-яіїєґ]", "", s)
 
 
@@ -52,8 +54,11 @@ def year(v, default):
 
 
 MODEL_ALIASES = {"ml": "m", "gl": "gl", "johncooperworks": "cooper", "sealion": "sealion07", "emgrand7": "emgrand7ec7"}
+# наша модель -> точна назва в RIA, де автоматичний збіг неоднозначний
+MANUAL = {("Chevrolet", "Bolt"): "Bolt EV", ("Volvo", "C40"): "C40 Recharge", ("GMC", "Hummer"): "Hummer EV",
+          ("VW", "Passat CC"): "CC / Passat CC", ("Dodge", "Ram"): "RAM 1500"}
 # у RIA немає відповідника або збіг за назвою хибний: лишаємо без id
-NO_MATCH = {"rs", "ram", "passatcc"}
+NO_MATCH = {"rs"}
 
 
 def mnorm(s):
@@ -150,7 +155,8 @@ def main():
             if m["ria_model_id"]:
                 rep["models_kept"] += 1
             continue
-        hit = match_model(m["model"], rm_by_brand[bid])
+        want = MANUAL.get((m["brand"], m["model"]))
+        hit = next((r for r in rm_by_brand[bid] if r["model"] == want), None) if want else match_model(m["model"], rm_by_brand[bid])
         if hit:
             m["ria_model_id"] = hit["ria_model_id"]
             rep["models_mapped"] += 1

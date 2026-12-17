@@ -9,7 +9,7 @@ nissan-leaf-2-ho-pokolinnia--40-kwh,nissan-leaf-2-ho-pokolinnia,40 kWh,ev,hatch,
 vw-golf-7-ho-pokolinnia--e-golf-elektro,vw-golf-7-ho-pokolinnia,e-Golf Електро,ev,hatch,compact,"Електро, один мотор",,136,none,FWD,15,,,36,200,9.6,140,5,4.27,,9.6,,,
 renault-zoe-ze50--elektro,renault-zoe-ze50,Електро,ev,hatch,small,"Електро, один мотор",,135,none,FWD,16,,,52,320,9.5,120,5,4.09,,10.2,auto;none,FWD,144090
 hyundai-ioniq--electric,hyundai-ioniq,Electric,ev,liftback,compact,"Електро, один мотор",,136,none,FWD,14,,,38,280,9.9,150,5,4.47,,10.2,auto;none,FWD,144358
-chevrolet-bolt--66-kwh,chevrolet-bolt,66 kWh,ev,hatch,small,"Електро, один мотор",,200,none,FWD,17,,,66,380,6.5,160,5,4.17,,9.6,,,
+chevrolet-bolt--66-kwh,chevrolet-bolt,66 kWh,ev,hatch,small,"Електро, один мотор",,200,none,FWD,17,,,66,380,6.5,160,5,4.17,,9.6,auto;none,FWD,125247;167136;167141;261701
 vw-id3--58-kwh,vw-id3,58 kWh,ev,hatch,compact,"Електро, один мотор",,204,none,RWD,17,,,58,380,7.3,150,5,4.26,,10.1,auto;none,RWD,203497;203498;261840;261870
 hyundai-kona-1-ho-pokolinnia--electric-64-kwh,hyundai-kona-1-ho-pokolinnia,Electric 64 kWh,ev,suv,small,"Електро, один мотор",,204,none,FWD,15,,,64,400,7.6,155,5,4.18,,9.5,auto;none,FWD,134778;139969;176156
 kia-niro-1-ho-pokolinnia--e-niro-64-kwh,kia-niro-1-ho-pokolinnia,e-Niro 64 kWh,ev,suv,compact,"Електро, один мотор",,204,none,FWD,16,,,64,420,7.8,160,5,4.38,,10.2,auto;none,FWD,138610;138615
@@ -237,7 +237,7 @@ bmw-ix--xdrive40,bmw-ix,xDrive40,ev,suv,large,"Електро, два мотор
 tesla-model-x--100d,tesla-model-x,100D,ev,suv,large,"Електро, два мотори, пневмопідвіска",,518,none,AWD,21,,,100,450,4.9,170,7,5.04,,9,auto;none,AWD,147355
 volvo-ex30--single-extended-range,volvo-ex30,Single Extended Range,ev,suv,small,"Електро, один мотор",,272,none,RWD,16,,,69,400,5.3,175,5,4.23,,10.6,auto;none,RWD,238705;238706
 volvo-ex30--twin-performance,volvo-ex30,Twin Performance,ev,suv,small,"Електро, два мотори",,428,none,AWD,17.5,,,69,380,3.6,175,5,4.23,,10.6,auto;none,AWD,238707
-volvo-c40--recharge-twin,volvo-c40,Recharge Twin,ev,suv,compact,"Електро, два мотори",,408,none,AWD,21,,,78,380,4.7,175,5,4.43,,11.0,,,
+volvo-c40--recharge-twin,volvo-c40,Recharge Twin,ev,suv,compact,"Електро, два мотори",,408,none,AWD,21,,,78,380,4.7,175,5,4.43,,11.0,auto;none,AWD,153435;250341
 byd-song-l--ev,byd-song-l,EV,ev,suv,mid,"Електро, один мотор",,313,none,RWD,17,,,87,530,5.9,160,5,4.84,,11.8,auto;none,RWD,252034
 vw-id6-crozz--7-mists,vw-id6-crozz,7 місць,ev,suv,large,"Електро, один мотор",,204,none,FWD,19,,,77,400,9.4,170,7,4.88,,10.1,auto;none,FWD,152625;181136
 cupra-tavascan--endurance,cupra-tavascan,Endurance,ev,suv,mid,"Електро, один мотор",,286,none,RWD,17,,,77,500,6.8,170,5,4.64,,13.1,auto;none,RWD,239917
@@ -549,7 +549,7 @@ ds-4--12-puretech,ds-4,1.2 PureTech,petrol,hatch,compact,"1.2 турбо бен�
 fiat-tipo--14,fiat-tipo,1.4,petrol,sedan,compact,"1.4 бензин, 6-ст. механіка",1400,95,manual,FWD,6.5,,,,,12.1,145,5,4.53,,7.6,manual,FWD,118720;126531;152780;259654
 fiat-500x--13-firefly-turbo,fiat-500x,1.3 FireFly Turbo,petrol,suv,small,"1.3 турбо бензин, 6-ст. робот DCT",1300,150,robot,FWD,6.5,,,,,9.1,175,5,4.27,,7.7,auto;robot,AWD;FWD,148670;207581;208167;208173;208175;208184;208243;208249
 fiat-600e--elektro,fiat-600e,Електро,ev,suv,small,"Електро, один мотор",,156,none,FWD,15.5,,,54,350,9,175,5,4.17,,10.2,auto;none,FWD,260365
-fiat-dobl-3-ho-pokolinnia--15-bluehdi,fiat-dobl-3-ho-pokolinnia,1.5 BlueHDi,diesel,mpv,compact,"1.5 турбо дизель, 8-ст. автомат",1500,130,auto,FWD,5.5,,,,,11.5,175,5,4.4,,8.0,,,
+fiat-dobl-3-ho-pokolinnia--15-bluehdi,fiat-dobl-3-ho-pokolinnia,1.5 BlueHDi,diesel,mpv,compact,"1.5 турбо дизель, 8-ст. автомат",1500,130,auto,FWD,5.5,,,,,11.5,175,5,4.4,,8.0,auto,FWD,238678;238679;249246;249247
 alfa-romeo-stelvio--22-diesel-q4,alfa-romeo-stelvio,2.2 Diesel Q4,diesel,suv,mid,"2.2 турбо дизель, 8-ст. автомат",2200,210,auto,AWD,6.5,,,,,6.6,200,5,4.69,,10.0,auto,AWD,145517;226640;226643
 alfa-romeo-stelvio--20-q4-restailinh,alfa-romeo-stelvio,2.0 Q4 рестайлінг,petrol,suv,mid,"2.0 турбо бензин, 8-ст. автомат",2000,280,auto,AWD,9.5,,,,,5.7,200,5,4.69,,10.6,auto,AWD,127373;226641;226644
 alfa-romeo-stelvio--quadrifoglio-29-biturbo-v6-benzyn,alfa-romeo-stelvio,Quadrifoglio 2.9 бітурбо V6 бензин,petrol,suv,mid,"2.9 бітурбо V6 бензин, 8-ст. автомат",2900,510,auto,AWD,13,,,,,3.8,190,5,4.7,,10.0,auto,AWD,145511;259678
@@ -798,7 +798,7 @@ smart-fortwo-453--10,smart-fortwo-453,1.0,petrol,hatch,small,"1.0 бензин, 
 tesla-model-x--75d,tesla-model-x,75D,ev,suv,large,"Електро, два мотори",,333,none,AWD,23,,,75,330,6.0,160,7,5.04,,3,auto;none,AWD,258793
 chevrolet-cruze--14t,chevrolet-cruze,1.4T,petrol,sedan,compact,"1.4 турбо бензин, 6-ст. автомат",1400,153,auto,FWD,7.5,,,,,8.0,150,5,4.66,,10.1,auto,FWD,167931;167935;167938
 chevrolet-volt-2-ho-pokolinnia--15-benzyn-elektromotory-rozshyriuvach-zapasu-khodu,chevrolet-volt-2-ho-pokolinnia,1.5 бензин + електромотори (розширювач запасу ходу),phev,liftback,compact,1.5 бензин + електромотори (розширювач запасу ходу),1500,149,cvt,FWD,6,18,80,18.4,85,8.4,140,5,4.58,,9,,,
-chevrolet-bolt--60-kwh,chevrolet-bolt,60 kWh,ev,hatch,compact,"Електро, один мотор",,200,none,FWD,16,,,60,320,6.5,145,5,4.17,,10.6,,,
+chevrolet-bolt--60-kwh,chevrolet-bolt,60 kWh,ev,hatch,compact,"Електро, один мотор",,200,none,FWD,16,,,60,320,6.5,145,5,4.17,,10.6,auto;none,FWD,125247;167136;167141;261701
 dacia-logan--mcv-15-dci,dacia-logan,MCV 1.5 dCi,diesel,wagon,compact,"1.5 дизель, 5-ст. механіка",1500,90,manual,FWD,4.5,,,,,11.9,155,5,4.49,,6.7,manual,FWD,239117;239142
 mazda-mx-5-nd--20-benzyn,mazda-mx-5-nd,2.0 бензин,petrol,coupe,small,"2.0 бензин, 6-ст. механіка",2000,160,manual,RWD,7,,,,,7.3,140,2,3.92,,6,manual,RWD,181897
 toyota-gt86--20,toyota-gt86,2.0,petrol,coupe,compact,,2000,200,manual,RWD,8.5,,,,,7.6,,,,,7,auto;manual,RWD,134920;134921
@@ -874,9 +874,9 @@ daewoo-nexia--15,daewoo-nexia,1.5,petrol,sedan,compact,"1.5 бензин, 5-ст
 daewoo-sens--13,daewoo-sens,1.3,petrol,sedan,compact,"1.3 бензин, 5-ст. механіка",1300,70,manual,FWD,7.5,,,,,14.5,160,5,4.24,,4.3,manual,FWD,237434
 dodge-avenger--24,dodge-avenger,2.4,petrol,sedan,mid,"2.4 бензин, 4-ст. автомат",2400,173,auto,FWD,9.5,,,,,9.8,145,5,4.85,,5.1,auto,FWD,212150;212158;212164;212172
 dodge-caliber--20,dodge-caliber,2.0,petrol,hatch,compact,"2.0 бензин, варіатор",2000,156,cvt,FWD,9,,,,,10.0,165,5,4.42,,4.2,auto;cvt;manual,FWD,217048;217049;217076;217077
-dodge-ram-4-ho-pokolinnia--1500-57-hemi,dodge-ram-4-ho-pokolinnia,1500 5.7 Hemi,petrol,pickup,large,"5.7 V8 бензин, 6-ст. автомат",5700,390,auto,AWD,16,,,,,7.0,230,5,5.81,,5.1,,,
-fiat-dobl-1-ho-pokolinnia--14,fiat-dobl-1-ho-pokolinnia,1.4,petrol,mpv,compact,"1.4 бензин, 5-ст. механіка",1400,77,manual,FWD,8,,,,,16.0,165,5,4.26,,4.1,,,
-fiat-dobl-2-ho-pokolinnia--16-multijet,fiat-dobl-2-ho-pokolinnia,1.6 Multijet,diesel,mpv,compact,"1.6 дизель, 6-ст. механіка",1600,105,manual,FWD,5.8,,,,,13.4,175,5,4.39,,6.0,,,
+dodge-ram-4-ho-pokolinnia--1500-57-hemi,dodge-ram-4-ho-pokolinnia,1500 5.7 Hemi,petrol,pickup,large,"5.7 V8 бензин, 6-ст. автомат",5700,390,auto,AWD,16,,,,,7.0,230,5,5.81,,5.1,auto,AWD,249167;249168;249171;249172;249175;249176;249191;249192;249195;249196;249199;249200
+fiat-dobl-1-ho-pokolinnia--14,fiat-dobl-1-ho-pokolinnia,1.4,petrol,mpv,compact,"1.4 бензин, 5-ст. механіка",1400,77,manual,FWD,8,,,,,16.0,165,5,4.26,,4.1,manual,FWD,209089;209091
+fiat-dobl-2-ho-pokolinnia--16-multijet,fiat-dobl-2-ho-pokolinnia,1.6 Multijet,diesel,mpv,compact,"1.6 дизель, 6-ст. механіка",1600,105,manual,FWD,5.8,,,,,13.4,175,5,4.39,,6.0,manual,FWD,209119;209122;209123;209167
 fiat-grande-punto--14,fiat-grande-punto,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,77,manual,FWD,6.8,,,,,13.2,140,5,4.03,,6,manual,FWD,248520
 fiat-linea--14,fiat-linea,1.4,petrol,sedan,compact,"1.4 бензин, 5-ст. механіка",1400,77,manual,FWD,7,,,,,14.0,150,5,4.56,,4.2,manual,FWD,1800;131093
 fiat-panda-2-ho-pokolinnia--12,fiat-panda-2-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,60,manual,FWD,5.8,,,,,14.0,155,4,3.54,,6,manual,AWD;FWD,209670;209673;209675;209677
@@ -1329,7 +1329,7 @@ vw-multivan-t6--20-tdi,vw-multivan-t6,2.0 TDI,diesel,mpv,large,"2.0 дизель
 vw-passat-b6--20-tdi,vw-passat-b6,2.0 TDI,diesel,sedan,mid,"2.0 дизель, 6-ст. робот DSG",2000,140,robot,FWD,6.5,,,,,9.8,145,5,4.77,,5.2,robot,AWD;FWD,467;210053;210055;210082
 vw-passat-b7--20-tdi,vw-passat-b7,2.0 TDI,diesel,wagon,mid,"2.0 дизель, 6-ст. робот DSG",2000,140,robot,FWD,5.5,,,,,9.8,145,5,4.77,,5.1,auto;robot,AWD;FWD,9621;9804;210366;210390;231743;231762
 vw-passat-b8--14-tsi,vw-passat-b8,1.4 TSI,petrol,sedan,mid,"1.4 турбо бензин, 7-ст. робот DSG",1400,150,robot,FWD,6.5,,,,,8.4,145,5,4.77,,6.8,auto;robot,FWD,43362;43371;153758;210477;210499;210553;229289;231783
-vw-passat-cc--18-tsi,vw-passat-cc,1.8 TSI,petrol,sedan,mid,"1.8 турбо бензин, 7-ст. робот DSG",1800,160,robot,FWD,8,,,,,8.6,145,4,4.80,,5.1,,,
+vw-passat-cc--18-tsi,vw-passat-cc,1.8 TSI,petrol,sedan,mid,"1.8 турбо бензин, 7-ст. робот DSG",1800,160,robot,FWD,8,,,,,8.6,145,4,4.80,,5.1,auto;robot,FWD,3079;15943;210641;210750
 vw-polo-4-ho-pokolinnia--12,vw-polo-4-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,64,manual,FWD,6.0,,,,,15.3,140,5,3.92,,6,manual,FWD,206643;206649;206652
 vw-polo-5-ho-pokolinnia--12-tdi,vw-polo-5-ho-pokolinnia,1.2 TDI,diesel,hatch,small,"1.2 турбодизель, 5-ст. механіка",1200,75,manual,FWD,3.8,,,,,13.9,140,5,3.97,,6,manual,FWD,4171
 vw-polo-5-ho-pokolinnia--12-tsi,vw-polo-5-ho-pokolinnia,1.2 TSI,petrol,hatch,small,"1.2 турбо бензин, 7-ст. робот DSG",1200,90,robot,FWD,5.0,,,,,10.8,140,5,3.97,,6,auto;robot,FWD,35938;40848
@@ -1807,7 +1807,7 @@ audi-a5-b8-8t--30-dyzel-245-ks,audi-a5-b8-8t,3.0 дизель 245 к.с.,diesel,
 audi-a5-b8-8t--18-benzyn-160-ks,audi-a5-b8-8t,1.8 бензин 160 к.с.,petrol,,,,1800,160,manual,,,,,,,,,,,,,manual;auto;cvt,2WD,10638;164815;164818;164965
 audi-a5-b8-8t--18-benzyn-170-ks,audi-a5-b8-8t,1.8 бензин 170 к.с.,petrol,,,,1800,170,manual,,,,,,,,,,,,,manual;auto;cvt,2WD,20620;20857;44917;164966
 audi-a5-b8-8t--20-benzyn-180-ks,audi-a5-b8-8t,2.0 бензин 180 к.с.,petrol,,,,2000,180,manual,,,,,,,,,,,,,manual;auto;cvt,2WD,5566;164826;164827;164969
-audi-a5-b8-8t--20-benzyn-211-ks,audi-a5-b8-8t,2.0 бензин 211 к.с.,petrol,,,,2000,211,manual,,,,,,,,,,,,,manual;auto;robot;cvt,2WD;AWD,2508;2509;2529;5564;5565;5569;20858;164970
+audi-a5-b8-8t--20-benzyn-211-ks,audi-a5-b8-8t,2.0 бензин 211 к.с.,petrol,,,2.0 бензин 211 к.с.,2000,211,manual,,9.4,,,,,,,,,,7.5,manual;auto;robot;cvt,2WD;AWD,2508;2509;2529;5564;5565;5569;20858;164970
 audi-a5-b8-8t--20-benzyn-225-ks,audi-a5-b8-8t,2.0 бензин 225 к.с.,petrol,,,,2000,225,auto,,,,,,,,,,,,,auto,2WD;AWD,40872;40876
 audi-a5-b8-8t--30-benzyn-272-ks,audi-a5-b8-8t,3.0 бензин 272 к.с.,petrol,,,,3000,272,auto,AWD,,,,,,,,,,,,auto,AWD,39318
 audi-a5-b8-8t--32-benzyn-265-ks,audi-a5-b8-8t,3.2 бензин 265 к.с.,petrol,,,,3200,265,cvt,,,,,,,,,,,,,manual;auto;cvt,2WD;AWD,164831;164833;164834;164976;164977;164978
@@ -1821,7 +1821,7 @@ audi-a5-b8-8t-fl--18-benzyn-170-ks,audi-a5-b8-8t-fl,1.8 бензин 170 к.с.,
 audi-a5-b8-8t-fl--18-benzyn-177-ks,audi-a5-b8-8t-fl,1.8 бензин 177 к.с.,petrol,,,,1800,177,auto,,,,,,,,,,,,,manual;auto,2WD,164981;164982;165008;165009
 audi-a5-b8-8t-fl--20-benzyn-211-ks,audi-a5-b8-8t-fl,2.0 бензин 211 к.с.,petrol,,,,2000,211,manual,,,,,,,,,,,,,manual;robot,2WD,258739;258740;258741;258742
 audi-a5-b8-8t-fl--20-benzyn-225-ks,audi-a5-b8-8t-fl,2.0 бензин 225 к.с.,petrol,,,,2000,225,manual,,,,,,,,,,,,,manual;auto;robot,2WD;AWD,164992;164993;164994;164995;165019;165020;165021;165022
-audi-a5-b8-8t-fl--20-benzyn-230-ks,audi-a5-b8-8t-fl,2.0 бензин 230 к.с.,petrol,,,,2000,230,manual,,,,,,,,,,,,,manual;auto;robot,2WD;AWD,164996;164997;164998;164999;165023;165024;165025;165026
+audi-a5-b8-8t-fl--20-benzyn-230-ks,audi-a5-b8-8t-fl,2.0 бензин 230 к.с.,petrol,,,2.0 бензин 230 к.с.,2000,230,manual,,9.4,,,,,,,,,,7.5,manual;auto;robot,2WD;AWD,164996;164997;164998;164999;165023;165024;165025;165026
 audi-a5-b8-8t-fl--30-benzyn-272-ks,audi-a5-b8-8t-fl,3.0 бензин 272 к.с.,petrol,,,,3000,272,robot,AWD,,,,,,,,,,,,robot,AWD,165005;165032
 audi-a5-b9-f5--dyzel-150-ks,audi-a5-b9-f5,дизель 150 к.с.,diesel,,,,,150,robot,,,,,,,,,,,,,robot,2WD,165094;165132
 audi-a5-b9-f5--dyzel-163-ks,audi-a5-b9-f5,дизель 163 к.с.,diesel,,,,,163,robot,,,,,,,,,,,,,robot,2WD,165095;165133
@@ -1829,7 +1829,7 @@ audi-a5-b9-f5--dyzel-190-ks,audi-a5-b9-f5,дизель 190 к.с.,diesel,,,,,190
 audi-a5-b9-f5--dyzel-231-ks,audi-a5-b9-f5,дизель 231 к.с.,diesel,,,,,231,auto,AWD,,,,,,,,,,,,auto,AWD,165116;165140
 audi-a5-b9-f5--dyzel-286-ks,audi-a5-b9-f5,дизель 286 к.с.,diesel,,,,,286,auto,AWD,,,,,,,,,,,,auto,AWD,165119;165143
 audi-a5-b9-f5--20-dyzel-150-ks,audi-a5-b9-f5,2.0 дизель 150 к.с.,diesel,,,,2000,150,manual,,,,,,,,,,,,,manual;robot,2WD,165081;165083;165123;165124
-audi-a5-b9-f5--20-dyzel-190-ks,audi-a5-b9-f5,2.0 дизель 190 к.с.,diesel,,,,2000,190,robot,,,,,,,,,,,,,manual;robot,2WD;AWD,123515;123516;134469;134473;165084;165125
+audi-a5-b9-f5--20-dyzel-190-ks,audi-a5-b9-f5,2.0 дизель 190 к.с.,diesel,,,2.0 дизель 190 к.с.,2000,190,robot,,6.6,,,,,,,,,,6.8,manual;robot,2WD;AWD,123515;123516;134469;134473;165084;165125
 audi-a5-b9-f5--30-dyzel-218-ks,audi-a5-b9-f5,3.0 дизель 218 к.с.,diesel,,,,3000,218,robot,,,,,,,,,,,,,robot,2WD;AWD,165089;165090;165128;165129
 audi-a5-b9-f5--30-dyzel-272-ks,audi-a5-b9-f5,3.0 дизель 272 к.с.,diesel,,,,3000,272,auto,AWD,,,,,,,,,,,,auto,AWD,165091;165130
 audi-a5-b9-f5--30-dyzel-286-ks,audi-a5-b9-f5,3.0 дизель 286 к.с.,diesel,,,,3000,286,auto,AWD,,,,,,,,,,,,auto,AWD,134474;165093
@@ -1845,7 +1845,7 @@ audi-a5-b9-f5-fl--dyzel-231-ks,audi-a5-b9-f5-fl,дизель 231 к.с.,diesel,,
 audi-a5-b9-f5-fl--dyzel-286-ks,audi-a5-b9-f5-fl,дизель 286 к.с.,diesel,,,,,286,auto,AWD,,,,,,,,,,,,auto,AWD,144789;144818
 audi-a5-b9-f5-fl--benzyn-150-ks,audi-a5-b9-f5-fl,бензин 150 к.с.,petrol,,,,,150,robot,,,,,,,,,,,,,manual;robot,2WD,144817;151614;151635
 audi-a5-b9-f5-fl--benzyn-190-ks,audi-a5-b9-f5-fl,бензин 190 к.с.,petrol,,,,,190,robot,,,,,,,,,,,,,robot,2WD,144784;144790;151631;151637
-audi-a5-b9-f5-fl--benzyn-204-ks,audi-a5-b9-f5-fl,бензин 204 к.с.,petrol,,,,,204,robot,,,,,,,,,,,,,robot,2WD;AWD,151632;151633;151638;151639
+audi-a5-b9-f5-fl--benzyn-204-ks,audi-a5-b9-f5-fl,бензин 204 к.с.,petrol,,,бензин 204 к.с.,,204,robot,,8,,,,,,,,,,7.5,robot,2WD;AWD,151632;151633;151638;151639
 audi-a5-b9-f5-fl--benzyn-245-ks,audi-a5-b9-f5-fl,бензин 245 к.с.,petrol,,,,,245,robot,AWD,,,,,,,,,,,,robot,AWD,144785;144791
 audi-a5-b9-f5-fl--benzyn-265-ks,audi-a5-b9-f5-fl,бензин 265 к.с.,petrol,,,,,265,robot,AWD,,,,,,,,,,,,robot,AWD,151634;151640
 audi-a5-b10--20-dyzel-204-ks,audi-a5-b10,2.0 дизель 204 к.с.,diesel,,,,2000,204,robot,,,,,,,,,,,,,robot,2WD;AWD,259887;259888;259892;259893
@@ -1853,7 +1853,7 @@ audi-a5-b10--20-hibryd-272-ks,audi-a5-b10,2.0 гібрид 272 к.с.,hybrid,,,,
 audi-a5-b10--20-hibryd-299-ks,audi-a5-b10,2.0 гібрид 299 к.с.,hybrid,,,,2000,299,robot,AWD,,,,,,,,,,,,robot,AWD,262511;262512
 audi-a5-b10--20-hibryd-367-ks,audi-a5-b10,2.0 гібрид 367 к.с.,hybrid,,,,2000,367,robot,AWD,,,,,,,,,,,,robot,AWD,262513;262514
 audi-a5-b10--20-benzyn-150-ks,audi-a5-b10,2.0 бензин 150 к.с.,petrol,,,,2000,150,robot,,,,,,,,,,,,,robot,2WD,259886;259891
-audi-a5-b10--20-benzyn-204-ks,audi-a5-b10,2.0 бензин 204 к.с.,petrol,,,,2000,204,robot,,,,,,,,,,,,,robot,2WD;AWD,259884;259885;259889;259890
+audi-a5-b10--20-benzyn-204-ks,audi-a5-b10,2.0 бензин 204 к.с.,petrol,,,2.0 бензин 204 к.с.,2000,204,robot,,9.4,,,,,,,,,,7.5,robot,2WD;AWD,259884;259885;259889;259890
 audi-a5-b10--20-benzyn-272-ks,audi-a5-b10,2.0 бензин 272 к.с.,petrol,,,,2000,272,robot,AWD,,,,,,,,,,,,robot,AWD,262516;262517
 audi-a5-sportback-b8-8t--20-dyzel-143-ks,audi-a5-sportback-b8-8t,2.0 дизель 143 к.с.,diesel,,,,2000,143,cvt,,,,,,,,,,,,,manual;cvt,2WD,164863;164867
 audi-a5-sportback-b8-8t--20-dyzel-170-ks,audi-a5-sportback-b8-8t,2.0 дизель 170 к.с.,diesel,,,,2000,170,manual,,,,,,,,,,,,,manual,2WD;AWD,164861;164862
@@ -1949,7 +1949,7 @@ audi-a6-e-tron-sportback-i-pokolenie--elektro-428-ks,audi-a6-e-tron-sportback-i-
 audi-a6-e-tron-sportback-i-pokolenie--elektro-462-ks,audi-a6-e-tron-sportback-i-pokolenie,електро 462 к.с.,ev,,,,,462,none,AWD,,,,,,,,,,,,none,AWD,260843
 audi-a7-sportback-c7--30-dyzel-204-ks,audi-a7-sportback-c7,3.0 дизель 204 к.с.,diesel,,,,3000,204,cvt,,,,,,,,,,,,,robot;cvt,2WD;AWD,164352;164353
 audi-a7-sportback-c7--30-dyzel-245-ks,audi-a7-sportback-c7,3.0 дизель 245 к.с.,diesel,,,,3000,245,robot,AWD,,,,,,,,,,,,robot,AWD,133181
-audi-a7-sportback-c7--28-benzyn-204-ks,audi-a7-sportback-c7,2.8 бензин 204 к.с.,petrol,,,,2800,204,cvt,,,,,,,,,,,,,robot;cvt,2WD;AWD,8819;133178
+audi-a7-sportback-c7--28-benzyn-204-ks,audi-a7-sportback-c7,2.8 бензин 204 к.с.,petrol,,,2.8 бензин 204 к.с.,2800,204,cvt,,11.2,,,,,,,,,,7.5,robot;cvt,2WD;AWD,8819;133178
 audi-a7-sportback-c7--30-benzyn-300-ks,audi-a7-sportback-c7,3.0 бензин 300 к.с.,petrol,,,,3000,300,robot,AWD,,,,,,,,,,,,robot,AWD,164354
 audi-a7-sportback-c7--30-benzyn-310-ks,audi-a7-sportback-c7,3.0 бензин 310 к.с.,petrol,,,,3000,310,robot,AWD,,,,,,,,,,,,robot,AWD,164355
 audi-a7-sportback-c7--30-benzyn-313-ks,audi-a7-sportback-c7,3.0 бензин 313 к.с.,petrol,,,,3000,313,auto,AWD,,,,,,,,,,,,auto,AWD,164351
@@ -1965,13 +1965,13 @@ audi-a7-sportback-c7-fl--30-benzyn-300-ks,audi-a7-sportback-c7-fl,3.0 бензи
 audi-a7-sportback-c7-fl--30-benzyn-310-ks,audi-a7-sportback-c7-fl,3.0 бензин 310 к.с.,petrol,,,,3000,310,robot,AWD,,,,,,,,,,,,robot,AWD,38996
 audi-a7-sportback-c7-fl--30-benzyn-320-ks,audi-a7-sportback-c7-fl,3.0 бензин 320 к.с.,petrol,,,,3000,320,auto,AWD,,,,,,,,,,,,auto,AWD,120048
 audi-a7-sportback-c7-fl--30-benzyn-326-ks,audi-a7-sportback-c7-fl,3.0 бензин 326 к.с.,petrol,,,,3000,326,auto,AWD,,,,,,,,,,,,auto,AWD,164359
-audi-a7-sportback-c7-fl--30-benzyn-333-ks,audi-a7-sportback-c7-fl,3.0 бензин 333 к.с.,petrol,,,,3000,333,robot,AWD,,,,,,,,,,,,auto;robot,AWD,44413;120047
+audi-a7-sportback-c7-fl--30-benzyn-333-ks,audi-a7-sportback-c7-fl,3.0 бензин 333 к.с.,petrol,,,3.0 бензин 333 к.с.,3000,333,robot,AWD,11.6,,,,,,,,,,7.5,auto;robot,AWD,44413;120047
 audi-a7-sportback-c7-fl--30-benzyn-347-ks,audi-a7-sportback-c7-fl,3.0 бензин 347 к.с.,petrol,,,,3000,347,auto,AWD,,,,,,,,,,,,auto,AWD,164360
 audi-a7-sportback-c8--dyzel-204-ks,audi-a7-sportback-c8,дизель 204 к.с.,diesel,,,,,204,robot,,,,,,,,,,,,,robot,2WD;AWD,134095;151703
 audi-a7-sportback-c8--dyzel-231-ks,audi-a7-sportback-c8,дизель 231 к.с.,diesel,,,,,231,auto,AWD,,,,,,,,,,,,auto,AWD,151704
 audi-a7-sportback-c8--dyzel-286-ks,audi-a7-sportback-c8,дизель 286 к.с.,diesel,,,,,286,auto,AWD,,,,,,,,,,,,auto,AWD,151705
 audi-a7-sportback-c8--benzyn-245-ks,audi-a7-sportback-c8,бензин 245 к.с.,petrol,,,,,245,robot,,,,,,,,,,,,,robot,2WD;AWD,134096;144865
-audi-a7-sportback-c8--benzyn-265-ks,audi-a7-sportback-c8,бензин 265 к.с.,petrol,,,,,265,robot,,,,,,,,,,,,,robot,2WD;AWD,164361;164362
+audi-a7-sportback-c8--benzyn-265-ks,audi-a7-sportback-c8,бензин 265 к.с.,petrol,,,бензин 265 к.с.,,265,robot,,8,,,,,,,,,,7.5,robot,2WD;AWD,164361;164362
 audi-a7-sportback-c8--benzyn-340-ks,audi-a7-sportback-c8,бензин 340 к.с.,petrol,,,,,340,robot,AWD,,,,,,,,,,,,robot,AWD,133877
 audi-a7-sportback-c8--plahin-hibryd-299-ks,audi-a7-sportback-c8,плагін-гібрид 299 к.с.,phev,,,,,299,robot,AWD,,,,,,,,,,,,robot,AWD,133878
 audi-a7-sportback-c8--plahin-hibryd-367-ks,audi-a7-sportback-c8,плагін-гібрид 367 к.с.,phev,,,,,367,robot,AWD,,,,,,,,,,,,robot,AWD,144869
@@ -2546,7 +2546,7 @@ bmw-3-series-gt-f34-fl--benzyn-326-ks,bmw-3-series-gt-f34-fl,бензин 326 к
 bmw-4-series-f32--dyzel-143-ks,bmw-4-series-f32,дизель 143 к.с.,diesel,,,,,143,manual,,,,,,,,,,,,,manual,2WD,118933
 bmw-4-series-f32--dyzel-150-ks,bmw-4-series-f32,дизель 150 к.с.,diesel,,,,,150,auto,,,,,,,,,,,,,manual;auto,2WD,122366;122367
 bmw-4-series-f32--dyzel-184-ks,bmw-4-series-f32,дизель 184 к.с.,diesel,,,,,184,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,30719;166340;166342
-bmw-4-series-f32--dyzel-190-ks,bmw-4-series-f32,дизель 190 к.с.,diesel,,,,,190,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,122368;122369;122370;133898
+bmw-4-series-f32--dyzel-190-ks,bmw-4-series-f32,дизель 190 к.с.,diesel,,,дизель 190 к.с.,,190,auto,,6.2,,,,,,,,,,6.8,manual;auto,2WD;AWD,122368;122369;122370;133898
 bmw-4-series-f32--dyzel-218-ks,bmw-4-series-f32,дизель 218 к.с.,diesel,,,,,218,auto,,,,,,,,,,,,,manual;auto,2WD,38008;166345
 bmw-4-series-f32--dyzel-224-ks,bmw-4-series-f32,дизель 224 к.с.,diesel,,,,,224,auto,,,,,,,,,,,,,manual;auto,2WD,122372;122373
 bmw-4-series-f32--dyzel-258-ks,bmw-4-series-f32,дизель 258 к.с.,diesel,,,,,258,auto,,,,,,,,,,,,,auto,2WD;AWD,30720;133900
@@ -2576,17 +2576,17 @@ bmw-4-series-f32-fl--benzyn-184-ks,bmw-4-series-f32-fl,бензин 184 к.с.,p
 bmw-4-series-f32-fl--benzyn-245-ks,bmw-4-series-f32-fl,бензин 245 к.с.,petrol,,,,,245,manual,,,,,,,,,,,,,manual,2WD;AWD,145684;145685
 bmw-4-series-f32-fl--benzyn-252-ks,bmw-4-series-f32-fl,бензин 252 к.с.,petrol,,,,,252,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,133902;133906;166402
 bmw-4-series-f32-fl--benzyn-306-ks,bmw-4-series-f32-fl,бензин 306 к.с.,petrol,,,,,306,manual,,,,,,,,,,,,,manual,2WD;AWD,145687;145688
-bmw-4-series-f32-fl--benzyn-326-ks,bmw-4-series-f32-fl,бензин 326 к.с.,petrol,,,,,326,manual,,,,,,,,,,,,,manual;auto,2WD;AWD,118931;133905;145689;145691
+bmw-4-series-f32-fl--benzyn-326-ks,bmw-4-series-f32-fl,бензин 326 к.с.,petrol,,,бензин 326 к.с.,,326,manual,,8,,,,,,,,,,7.5,manual;auto,2WD;AWD,118931;133905;145689;145691
 bmw-4-series-f33-fl--dyzel-184-ks,bmw-4-series-f33-fl,дизель 184 к.с.,diesel,,,,,184,manual,,,,,,,,,,,,,manual;auto,2WD,145678;145679
 bmw-4-series-f33-fl--dyzel-190-ks,bmw-4-series-f33-fl,дизель 190 к.с.,diesel,,,,,190,manual,,,,,,,,,,,,,manual;auto,2WD,133910;145680
 bmw-4-series-f33-fl--dyzel-258-ks,bmw-4-series-f33-fl,дизель 258 к.с.,diesel,,,,,258,auto,,,,,,,,,,,,,auto,2WD,133912
 bmw-4-series-f33-fl--dyzel-313-ks,bmw-4-series-f33-fl,дизель 313 к.с.,diesel,,,,,313,auto,AWD,,,,,,,,,,,,auto,AWD,145681
 bmw-4-series-f33-fl--benzyn-184-ks,bmw-4-series-f33-fl,бензин 184 к.с.,petrol,,,,,184,manual,,,,,,,,,,,,,manual;auto,2WD,133911;145671
 bmw-4-series-f33-fl--benzyn-245-ks,bmw-4-series-f33-fl,бензин 245 к.с.,petrol,,,,,245,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,145672;145673;145674
-bmw-4-series-f33-fl--benzyn-252-ks,bmw-4-series-f33-fl,бензин 252 к.с.,petrol,,,,,252,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,133913;133916;145675
+bmw-4-series-f33-fl--benzyn-252-ks,bmw-4-series-f33-fl,бензин 252 к.с.,petrol,,,бензин 252 к.с.,,252,auto,,8,,,,,,,,,,7.5,manual;auto,2WD;AWD,133913;133916;145675
 bmw-4-series-f33-fl--benzyn-306-ks,bmw-4-series-f33-fl,бензин 306 к.с.,petrol,,,,,306,manual,,,,,,,,,,,,,manual;auto,2WD,145676;145677
 bmw-4-series-f33-fl--benzyn-326-ks,bmw-4-series-f33-fl,бензин 326 к.с.,petrol,,,,,326,auto,,,,,,,,,,,,,auto,2WD;AWD,133914;133915
-bmw-4-series-g22--dyzel-190-ks,bmw-4-series-g22,дизель 190 к.с.,diesel,,,,,190,auto,,,,,,,,,,,,,auto,2WD;AWD,147416;147417
+bmw-4-series-g22--dyzel-190-ks,bmw-4-series-g22,дизель 190 к.с.,diesel,,,дизель 190 к.с.,,190,auto,,6.2,,,,,,,,,,6.8,auto,2WD;AWD,147416;147417
 bmw-4-series-g22--dyzel-286-ks,bmw-4-series-g22,дизель 286 к.с.,diesel,,,,,286,auto,AWD,,,,,,,,,,,,auto,AWD,152906
 bmw-4-series-g22--dyzel-340-ks,bmw-4-series-g22,дизель 340 к.с.,diesel,,,,,340,auto,AWD,,,,,,,,,,,,auto,AWD,152907
 bmw-4-series-g22--benzyn-184-ks,bmw-4-series-g22,бензин 184 к.с.,petrol,,,,,184,auto,,,,,,,,,,,,,auto,2WD,147413
@@ -2603,7 +2603,7 @@ bmw-4-series-g22-fl--dyzel-340-ks,bmw-4-series-g22-fl,дизель 340 к.с.,di
 bmw-4-series-g22-fl--benzyn-184-ks,bmw-4-series-g22-fl,бензин 184 к.с.,petrol,,,,,184,auto,,,,,,,,,,,,,auto,2WD,252025
 bmw-4-series-g22-fl--benzyn-245-ks,bmw-4-series-g22-fl,бензин 245 к.с.,petrol,,,,,245,auto,,,,,,,,,,,,,auto,2WD;AWD,260872;260873
 bmw-4-series-g22-fl--benzyn-258-ks,bmw-4-series-g22-fl,бензин 258 к.с.,petrol,,,,,258,auto,,,,,,,,,,,,,auto,2WD,252026
-bmw-4-series-g22-fl--benzyn-374-ks,bmw-4-series-g22-fl,бензин 374 к.с.,petrol,,,,,374,auto,,,,,,,,,,,,,auto,2WD;AWD,252027;252032
+bmw-4-series-g22-fl--benzyn-374-ks,bmw-4-series-g22-fl,бензин 374 к.с.,petrol,,,бензин 374 к.с.,,374,auto,,8,,,,,,,,,,7.5,auto,2WD;AWD,252027;252032
 bmw-4-series-g23-fl--dyzel-190-ks,bmw-4-series-g23-fl,дизель 190 к.с.,diesel,,,,,190,auto,,,,,,,,,,,,,auto,2WD,257076
 bmw-4-series-g23-fl--dyzel-286-ks,bmw-4-series-g23-fl,дизель 286 к.с.,diesel,,,,,286,auto,,,,,,,,,,,,,auto,2WD,257077
 bmw-4-series-g23-fl--benzyn-184-ks,bmw-4-series-g23-fl,бензин 184 к.с.,petrol,,,,,184,auto,,,,,,,,,,,,,auto,2WD,257073
@@ -3464,9 +3464,6 @@ chevrolet-blazer-ii-pokolenie-2nd-fl--43-benzyn-190-ks,chevrolet-blazer-ii-pokol
 chevrolet-blazer-ev-i-pokolenie--elektro-288-ks,chevrolet-blazer-ev-i-pokolenie,електро 288 к.с.,ev,,,,,288,none,,,,,,,,,,,,,none,2WD;AWD,260104;262631
 chevrolet-blazer-ev-i-pokolenie--elektro-360-ks,chevrolet-blazer-ev-i-pokolenie,електро 360 к.с.,ev,,,,,360,none,,,,,,,,,,,,,none,2WD,260105
 chevrolet-blazer-ev-i-pokolenie--elektro-410-ks,chevrolet-blazer-ev-i-pokolenie,електро 410 к.с.,ev,,,,,410,none,AWD,,,,,,,,,,,,none,AWD,260134
-chevrolet-bolt-ev-i-pokolenie--elektro-200-ks,chevrolet-bolt-ev-i-pokolenie,електро 200 к.с.,ev,,,,,200,none,,,,,,,,,,,,,none,2WD,167136;261701
-chevrolet-bolt-ev-i-pokolenie--elektro-204-ks,chevrolet-bolt-ev-i-pokolenie,електро 204 к.с.,ev,,,,,204,none,,,,,,,,,,,,,none,2WD,125247
-chevrolet-bolt-ev-i-pokolenie-fl--elektro-200-ks,chevrolet-bolt-ev-i-pokolenie-fl,електро 200 к.с.,ev,,,,,200,none,,,,,,,,,,,,,none,2WD,167141
 chevrolet-camaro-v-pokolinnya-1fl--36-benzyn-304-ks,chevrolet-camaro-v-pokolinnya-1fl,3.6 бензин 304 к.с.,petrol,,,,3600,304,auto,,,,,,,,,,,,,auto,2WD,2025
 chevrolet-camaro-v-pokolinnya-1fl--36-benzyn-312-ks,chevrolet-camaro-v-pokolinnya-1fl,3.6 бензин 312 к.с.,petrol,,,,3600,312,auto,,,,,,,,,,,,,manual;auto,2WD,167386;167387
 chevrolet-camaro-v-pokolinnya-1fl--36-benzyn-323-ks,chevrolet-camaro-v-pokolinnya-1fl,3.6 бензин 323 к.с.,petrol,,,,3600,323,auto,,,,,,,,,,,,,manual;auto,2WD,21795;27220
@@ -4712,20 +4709,6 @@ dodge-nitro-i-pokolenie-fl--28-dyzel-177-ks,dodge-nitro-i-pokolenie-fl,2.8 ди�
 dodge-nitro-i-pokolenie-fl--37-benzyn-205-ks,dodge-nitro-i-pokolenie-fl,3.7 бензин 205 к.с.,petrol,,,,3700,205,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,213717;213718
 dodge-nitro-i-pokolenie-fl--37-benzyn-213-ks,dodge-nitro-i-pokolenie-fl,3.7 бензин 213 к.с.,petrol,,,,3700,213,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,213719;213720;213721;213722
 dodge-nitro-i-pokolenie-fl--40-benzyn-258-ks,dodge-nitro-i-pokolenie-fl,4.0 бензин 258 к.с.,petrol,,,,4000,258,auto,,,,,,,,,,,,,auto,2WD;AWD,213723;213724
-dodge-ram-1500-ii-pokolenie--37-benzyn-215-ks,dodge-ram-1500-ii-pokolenie,3.7 бензин 215 к.с.,petrol,,,,3700,215,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249045;249046;249047;249048;249049;249050;249051;249052;249053;249054;249055;249056
-dodge-ram-1500-ii-pokolenie--47-benzyn-235-ks,dodge-ram-1500-ii-pokolenie,4.7 бензин 235 к.с.,petrol,,,,4700,235,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249057;249058;249059;249060;249061;249062;249063;249064;249065;249066;249067;249068
-dodge-ram-1500-ii-pokolenie--57-benzyn-345-ks,dodge-ram-1500-ii-pokolenie,5.7 бензин 345 к.с.,petrol,,,,5700,345,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249081;249082;249083;249084;249085;249086;249087;249088;249089;249090;249091;249092
-dodge-ram-1500-ii-pokolenie--59-benzyn-245-ks,dodge-ram-1500-ii-pokolenie,5.9 бензин 245 к.с.,petrol,,,,5900,245,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249069;249070;249071;249072;249073;249074;249075;249076;249077;249078;249079;249080
-dodge-ram-1500-ii-pokolenie-fl--37-benzyn-215-ks,dodge-ram-1500-ii-pokolenie-fl,3.7 бензин 215 к.с.,petrol,,,,3700,215,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249093;249094;249095;249096;249097;249098;249099;249100;249101;249102;249103;249104
-dodge-ram-1500-ii-pokolenie-fl--47-benzyn-235-ks,dodge-ram-1500-ii-pokolenie-fl,4.7 бензин 235 к.с.,petrol,,,,4700,235,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249105;249106;249107;249108;249109;249110;249111;249112;249113;249114;249115;249116
-dodge-ram-1500-ii-pokolenie-fl--47-benzyn-310-ks,dodge-ram-1500-ii-pokolenie-fl,4.7 бензин 310 к.с.,petrol,,,,4700,310,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249117;249118;249119;249120;249121;249122;249123;249124;249125;249126;249127;249128
-dodge-ram-1500-ii-pokolenie-fl--57-benzyn-345-ks,dodge-ram-1500-ii-pokolenie-fl,5.7 бензин 345 к.с.,petrol,,,,5700,345,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249129;249130;249131;249132;249133;249134;249135;249136;249137;249138;249139;249140
-dodge-ram-1500-iii-pokolenie--37-benzyn-215-ks,dodge-ram-1500-iii-pokolenie,3.7 бензин 215 к.с.,petrol,,,,3700,215,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249141;249142;249143;249144;249145;249146;249147;249148;249149;249150;249151;249152
-dodge-ram-1500-iii-pokolenie--47-benzyn-310-ks,dodge-ram-1500-iii-pokolenie,4.7 бензин 310 к.с.,petrol,,,,4700,310,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249153;249154;249155;249156;249157;249158;249159;249160;249161;249162;249163;249164
-dodge-ram-1500-iii-pokolenie--57-benzyn-390-ks,dodge-ram-1500-iii-pokolenie,5.7 бензин 390 к.с.,petrol,,,,5700,390,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249165;249166;249167;249168;249169;249170;249171;249172;249173;249174;249175;249176
-dodge-ram-1500-iii-pokolenie-fl--30-dyzel-240-ks,dodge-ram-1500-iii-pokolenie-fl,3.0 дизель 240 к.с.,diesel,,,,3000,240,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249201;249202;249203;249204;249205;249206;249207;249208;249209;249210;249211;249212
-dodge-ram-1500-iii-pokolenie-fl--36-benzyn-305-ks,dodge-ram-1500-iii-pokolenie-fl,3.6 бензин 305 к.с.,petrol,,,,3600,305,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249177;249178;249179;249180;249181;249182;249183;249184;249185;249186;249187;249188
-dodge-ram-1500-iii-pokolenie-fl--57-benzyn-395-ks,dodge-ram-1500-iii-pokolenie-fl,5.7 бензин 395 к.с.,petrol,,,,5700,395,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249189;249190;249191;249192;249193;249194;249195;249196;249197;249198;249199;249200
 dodge-ram-2500-ii-pokolenie--59-benzyn-250-ks,dodge-ram-2500-ii-pokolenie,5.9 бензин 250 к.с.,petrol,,,,5900,250,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,248806;248807;248808;248809;248810;248811;248824;248825;248826;248827;248828;248829
 dodge-ram-2500-ii-pokolenie--59-benzyn-325-ks,dodge-ram-2500-ii-pokolenie,5.9 бензин 325 к.с.,petrol,,,,5900,325,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,248818;248819;248820;248821;248822;248823;248836;248837;248838;248839;248840;248841
 dodge-ram-2500-ii-pokolenie--80-benzyn-310-ks,dodge-ram-2500-ii-pokolenie,8.0 бензин 310 к.с.,petrol,,,,8000,310,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,248812;248813;248814;248815;248816;248817;248830;248831;248832;248833;248834;248835
@@ -4856,7 +4839,7 @@ fiat-doblo-i-pokolenie--19-dyzel-63-ks,fiat-doblo-i-pokolenie,1.9 дизель 6
 fiat-doblo-i-pokolenie--19-dyzel-105-ks,fiat-doblo-i-pokolenie,1.9 дизель 105 к.с.,diesel,,,,1900,105,manual,,,,,,,,,,,,,manual,2WD,209058;209070
 fiat-doblo-i-pokolenie--12-benzyn-65-ks,fiat-doblo-i-pokolenie,1.2 бензин 65 к.с.,petrol,,,,1200,65,manual,,,,,,,,,,,,,manual,2WD,209051;209061
 fiat-doblo-i-pokolenie--16-benzyn-103-ks,fiat-doblo-i-pokolenie,1.6 бензин 103 к.с.,petrol,,,,1600,103,manual,,,,,,,,,,,,,manual,2WD,209052;209062
-fiat-doblo-i-pokolenie--16-benzyn-107-ks,fiat-doblo-i-pokolenie,1.6 бензин 107 к.с.,petrol,,,,1600,107,manual,,,,,,,,,,,,,manual,2WD,209056;209065
+fiat-doblo-i-pokolenie--16-benzyn-107-ks,fiat-doblo-i-pokolenie,1.6 бензин 107 к.с.,petrol,,,1.6 бензин 107 к.с.,1600,107,manual,,8.5,,,,,,,,,,7.5,manual,2WD,209056;209065
 fiat-doblo-i-pokolenie--18-benzyn-103-ks,fiat-doblo-i-pokolenie,1.8 бензин 103 к.с.,petrol,,,,1800,103,manual,,,,,,,,,,,,,manual,2WD,209057;209067
 fiat-doblo-i-pokolenie-fl--13-dyzel-70-ks,fiat-doblo-i-pokolenie-fl,1.3 дизель 70 к.с.,diesel,,,,1300,70,manual,,,,,,,,,,,,,manual,2WD,209090
 fiat-doblo-i-pokolenie-fl--13-dyzel-75-ks,fiat-doblo-i-pokolenie-fl,1.3 дизель 75 к.с.,diesel,,,,1300,75,manual,,,,,,,,,,,,,manual,2WD,209093;209098
@@ -4864,7 +4847,7 @@ fiat-doblo-i-pokolenie-fl--13-dyzel-85-ks,fiat-doblo-i-pokolenie-fl,1.3 дизе
 fiat-doblo-i-pokolenie-fl--19-dyzel-120-ks,fiat-doblo-i-pokolenie-fl,1.9 дизель 120 к.с.,diesel,,,,1900,120,manual,,,,,,,,,,,,,manual,2WD,209094;209099
 fiat-doblo-i-pokolenie-fl--14-benzyn-77-ks,fiat-doblo-i-pokolenie-fl,1.4 бензин 77 к.с.,petrol,,,,1400,77,manual,,,,,,,,,,,,,manual,2WD,209089;209091
 fiat-doblo-i-pokolenie-fl--14-benzyn-95-ks,fiat-doblo-i-pokolenie-fl,1.4 бензин 95 к.с.,petrol,,,,1400,95,manual,,,,,,,,,,,,,manual,2WD,209084;209095
-fiat-doblo-i-pokolenie-fl--16-benzyn-103-ks,fiat-doblo-i-pokolenie-fl,1.6 бензин 103 к.с.,petrol,,,,1600,103,manual,,,,,,,,,,,,,manual,2WD,209092;209097
+fiat-doblo-i-pokolenie-fl--16-benzyn-103-ks,fiat-doblo-i-pokolenie-fl,1.6 бензин 103 к.с.,petrol,,,1.6 бензин 103 к.с.,1600,103,manual,,8.5,,,,,,,,,,7.5,manual,2WD,209092;209097
 fiat-doblo-i-pokolenie-fl--16-benzyn-105-ks,fiat-doblo-i-pokolenie-fl,1.6 бензин 105 к.с.,petrol,,,,1600,105,manual,,,,,,,,,,,,,manual,2WD,209085
 fiat-doblo-i-pokolenie-fl--19-benzyn-105-ks,fiat-doblo-i-pokolenie-fl,1.9 бензин 105 к.с.,petrol,,,,1900,105,manual,,,,,,,,,,,,,manual,2WD,209088
 fiat-doblo-i-pokolenie-fl--20-benzyn-135-ks,fiat-doblo-i-pokolenie-fl,2.0 бензин 135 к.с.,petrol,,,,2000,135,manual,,,,,,,,,,,,,manual,2WD,209086
@@ -4872,7 +4855,7 @@ fiat-doblo-ii-pokolenie--13-dyzel-75-ks,fiat-doblo-ii-pokolenie,1.3 дизель
 fiat-doblo-ii-pokolenie--13-dyzel-85-ks,fiat-doblo-ii-pokolenie,1.3 дизель 85 к.с.,diesel,,,,1300,85,manual,,,,,,,,,,,,,manual,2WD,209156
 fiat-doblo-ii-pokolenie--13-dyzel-90-ks,fiat-doblo-ii-pokolenie,1.3 дизель 90 к.с.,diesel,,,,1300,90,manual,,,,,,,,,,,,,manual,2WD,209118;209121;209163
 fiat-doblo-ii-pokolenie--16-dyzel-90-ks,fiat-doblo-ii-pokolenie,1.6 дизель 90 к.с.,diesel,,,,1600,90,manual,,,,,,,,,,,,,manual,2WD,209165
-fiat-doblo-ii-pokolenie--16-dyzel-105-ks,fiat-doblo-ii-pokolenie,1.6 дизель 105 к.с.,diesel,,,,1600,105,manual,,,,,,,,,,,,,manual,2WD,209122;209123;209167
+fiat-doblo-ii-pokolenie--16-dyzel-105-ks,fiat-doblo-ii-pokolenie,1.6 дизель 105 к.с.,diesel,,,1.6 дизель 105 к.с.,1600,105,manual,,6,,,,,,,,,,6.8,manual,2WD,209122;209123;209167
 fiat-doblo-ii-pokolenie--19-dyzel-105-ks,fiat-doblo-ii-pokolenie,1.9 дизель 105 к.с.,diesel,,,,1900,105,manual,,,,,,,,,,,,,manual,2WD,209119
 fiat-doblo-ii-pokolenie--19-dyzel-120-ks,fiat-doblo-ii-pokolenie,1.9 дизель 120 к.с.,diesel,,,,1900,120,manual,,,,,,,,,,,,,manual,2WD,209157
 fiat-doblo-ii-pokolenie--20-dyzel-131-ks,fiat-doblo-ii-pokolenie,2.0 дизель 131 к.с.,diesel,,,,2000,131,manual,,,,,,,,,,,,,manual,2WD,243662
@@ -4883,7 +4866,7 @@ fiat-doblo-ii-pokolenie--16-benzyn-105-ks,fiat-doblo-ii-pokolenie,1.6 бензи
 fiat-doblo-ii-pokolenie-fl--13-dyzel-90-ks,fiat-doblo-ii-pokolenie-fl,1.3 дизель 90 к.с.,diesel,,,,1300,90,manual,,,,,,,,,,,,,manual,2WD,209179;209181;209188;209191
 fiat-doblo-ii-pokolenie-fl--16-dyzel-90-ks,fiat-doblo-ii-pokolenie-fl,1.6 дизель 90 к.с.,diesel,,,,1600,90,robot,,,,,,,,,,,,,robot,2WD,209216
 fiat-doblo-ii-pokolenie-fl--16-dyzel-95-ks,fiat-doblo-ii-pokolenie-fl,1.6 дизель 95 к.с.,diesel,,,,1600,95,manual,,,,,,,,,,,,,manual,2WD,209194;209197
-fiat-doblo-ii-pokolenie-fl--16-dyzel-105-ks,fiat-doblo-ii-pokolenie-fl,1.6 дизель 105 к.с.,diesel,,,,1600,105,manual,,,,,,,,,,,,,manual,2WD,209180;209183;209187;209195;259208
+fiat-doblo-ii-pokolenie-fl--16-dyzel-105-ks,fiat-doblo-ii-pokolenie-fl,1.6 дизель 105 к.с.,diesel,,,1.6 дизель 105 к.с.,1600,105,manual,,6,,,,,,,,,,6.8,manual,2WD,209180;209183;209187;209195;259208
 fiat-doblo-ii-pokolenie-fl--20-dyzel-135-ks,fiat-doblo-ii-pokolenie-fl,2.0 дизель 135 к.с.,diesel,,,,2000,135,manual,,,,,,,,,,,,,manual,2WD,209217
 fiat-doblo-ii-pokolenie-fl--14-benzyn-95-ks,fiat-doblo-ii-pokolenie-fl,1.4 бензин 95 к.с.,petrol,,,,1400,95,manual,,,,,,,,,,,,,manual,2WD,209178;209182;209189;209190;209196
 fiat-doblo-ii-pokolenie-fl--14-benzyn-120-ks,fiat-doblo-ii-pokolenie-fl,1.4 бензин 120 к.с.,petrol,,,,1400,120,manual,,,,,,,,,,,,,manual,2WD,209185;209186;209198
@@ -5872,7 +5855,6 @@ gmc-canyon-2-pokolenie--36-benzyn-305-ks,gmc-canyon-2-pokolenie,3.6 бензин
 gmc-envoy-ii-pokolenie--42-benzyn-273-ks,gmc-envoy-ii-pokolenie,4.2 бензин 273 к.с.,petrol,,,,4200,273,auto,,,,,,,,,,,,,auto,2WD;AWD,246269;246270;246271;246272
 gmc-envoy-ii-pokolenie--42-benzyn-279-ks,gmc-envoy-ii-pokolenie,4.2 бензин 279 к.с.,petrol,,,,4200,279,auto,,,,,,,,,,,,,auto,2WD;AWD,246265;246266
 gmc-envoy-ii-pokolenie--53-benzyn-294-ks,gmc-envoy-ii-pokolenie,5.3 бензин 294 к.с.,petrol,,,,5300,294,auto,,,,,,,,,,,,,auto,2WD;AWD,246267;246268;246273;246274
-gmc-hummer-ev-i-pokolenie--elektro-1000-ks,gmc-hummer-ev-i-pokolenie,електро 1000 к.с.,ev,,,,,1000,none,,,,,,,,,,,,,none,2WD,232795
 gmc-hummer-ev-suv-i-pokolenie--elektro-1000-ks,gmc-hummer-ev-suv-i-pokolenie,електро 1000 к.с.,ev,,,,,1000,none,,,,,,,,,,,,,none,2WD,232796
 gmc-safari-ii-pokolenie--43-benzyn-192-ks,gmc-safari-ii-pokolenie,4.3 бензин 192 к.с.,petrol,,,,4300,192,auto,,,,,,,,,,,,,auto,2WD;AWD,246794;246795
 gmc-savana-2-pokolenie--66-dyzel-253-ks,gmc-savana-2-pokolenie,6.6 дизель 253 к.с.,diesel,,,,6600,253,auto,,,,,,,,,,,,,auto,2WD,246784;259048
@@ -9141,7 +9123,7 @@ mitsubishi-endeavor-i-pokolenie-2nd-fl--38-benzyn-218-ks,mitsubishi-endeavor-i-p
 mitsubishi-endeavor-i-pokolenie-2nd-fl--38-benzyn-225-ks,mitsubishi-endeavor-i-pokolenie-2nd-fl,3.8 бензин 225 к.с.,petrol,,,,3800,225,auto,,,,,,,,,,,,,auto,2WD;AWD,184118;184119
 mitsubishi-galant-ix-pokolenie--24-benzyn-160-ks,mitsubishi-galant-ix-pokolenie,2.4 бензин 160 к.с.,petrol,,,,2400,160,auto,,,,,,,,,,,,,auto,2WD,184212
 mitsubishi-galant-ix-pokolenie--38-benzyn-230-ks,mitsubishi-galant-ix-pokolenie,3.8 бензин 230 к.с.,petrol,,,,3800,230,auto,,,,,,,,,,,,,auto,2WD,184215
-mitsubishi-galant-ix-pokolenie--38-benzyn-260-ks,mitsubishi-galant-ix-pokolenie,3.8 бензин 260 к.с.,petrol,,,,3800,260,auto,,,,,,,,,,,,,auto,2WD,184228
+mitsubishi-galant-ix-pokolenie--38-benzyn-260-ks,mitsubishi-galant-ix-pokolenie,3.8 бензин 260 к.с.,petrol,,,3.8 бензин 260 к.с.,3800,260,auto,,13.4,,,,,,,,,,7.5,auto,2WD,184228
 mitsubishi-galant-fortis-i-pokolenie--18-benzyn-139-ks,mitsubishi-galant-fortis-i-pokolenie,1.8 бензин 139 к.с.,petrol,,,,1800,139,cvt,,,,,,,,,,,,,cvt,2WD;AWD,183275;183276;183293;183294
 mitsubishi-galant-fortis-i-pokolenie--20-benzyn-154-ks,mitsubishi-galant-fortis-i-pokolenie,2.0 бензин 154 к.с.,petrol,,,,2000,154,cvt,,,,,,,,,,,,,manual;cvt,2WD;AWD,183277;183278;183279;183295;183296
 mitsubishi-galant-fortis-i-pokolenie--20-benzyn-240-ks,mitsubishi-galant-fortis-i-pokolenie,2.0 бензин 240 к.с.,petrol,,,,2000,240,robot,AWD,,,,,,,,,,,,robot,AWD,183280;183297
@@ -9268,7 +9250,7 @@ mitsubishi-pajero-iii-pokolenie-fl--25-dyzel-105-ks,mitsubishi-pajero-iii-pokole
 mitsubishi-pajero-iii-pokolenie-fl--25-dyzel-115-ks,mitsubishi-pajero-iii-pokolenie-fl,2.5 дизель 115 к.с.,diesel,,,,2500,115,manual,,,,,,,,,,,,,manual,2WD,185224
 mitsubishi-pajero-iii-pokolenie-fl--28-dyzel-125-ks,mitsubishi-pajero-iii-pokolenie-fl,2.8 дизель 125 к.с.,diesel,,,,2800,125,auto,,,,,,,,,,,,,manual;auto,2WD,185225;185226;185254;185255
 mitsubishi-pajero-iii-pokolenie-fl--30-dyzel-173-ks,mitsubishi-pajero-iii-pokolenie-fl,3.0 дизель 173 к.с.,diesel,,,,3000,173,auto,,,,,,,,,,,,,manual;auto,2WD,185256;185257
-mitsubishi-pajero-iii-pokolenie-fl--32-dyzel-165-ks,mitsubishi-pajero-iii-pokolenie-fl,3.2 дизель 165 к.с.,diesel,,,,3200,165,auto,,,,,,,,,,,,,manual;auto,2WD,185229;185230;185258;185259
+mitsubishi-pajero-iii-pokolenie-fl--32-dyzel-165-ks,mitsubishi-pajero-iii-pokolenie-fl,3.2 дизель 165 к.с.,diesel,,,3.2 дизель 165 к.с.,3200,165,auto,,8.4,,,,,,,,,,6.8,manual;auto,2WD,185229;185230;185258;185259
 mitsubishi-pajero-iii-pokolenie-fl--35-dyzel-194-ks,mitsubishi-pajero-iii-pokolenie-fl,3.5 дизель 194 к.с.,diesel,,,,3500,194,auto,,,,,,,,,,,,,manual;auto,2WD,185260;185261
 mitsubishi-pajero-iii-pokolenie-fl--35-dyzel-202-ks,mitsubishi-pajero-iii-pokolenie-fl,3.5 дизель 202 к.с.,diesel,,,,3500,202,auto,,,,,,,,,,,,,manual;auto,2WD,185262;185263
 mitsubishi-pajero-iii-pokolenie-fl--35-dyzel-220-ks,mitsubishi-pajero-iii-pokolenie-fl,3.5 дизель 220 к.с.,diesel,,,,3500,220,auto,,,,,,,,,,,,,manual;auto,2WD,185264;185265
@@ -9279,7 +9261,7 @@ mitsubishi-pajero-iii-pokolenie-fl--35-benzyn-220-ks,mitsubishi-pajero-iii-pokol
 mitsubishi-pajero-iii-pokolenie-fl--38-benzyn-204-ks,mitsubishi-pajero-iii-pokolenie-fl,3.8 бензин 204 к.с.,petrol,,,,3800,204,auto,,,,,,,,,,,,,auto,2WD,185239
 mitsubishi-pajero-iv-pokolenie--28-dyzel-125-ks,mitsubishi-pajero-iv-pokolenie,2.8 дизель 125 к.с.,diesel,,,,2800,125,auto,,,,,,,,,,,,,manual;auto,2WD,185273;185274;185293;185294
 mitsubishi-pajero-iv-pokolenie--32-dyzel-165-ks,mitsubishi-pajero-iv-pokolenie,3.2 дизель 165 к.с.,diesel,,,,3200,165,auto,,,,,,,,,,,,,auto,2WD,185290
-mitsubishi-pajero-iv-pokolenie--32-dyzel-170-ks,mitsubishi-pajero-iv-pokolenie,3.2 дизель 170 к.с.,diesel,,,,3200,170,auto,,,,,,,,,,,,,manual;auto,2WD,185280;185281;185291;185295
+mitsubishi-pajero-iv-pokolenie--32-dyzel-170-ks,mitsubishi-pajero-iv-pokolenie,3.2 дизель 170 к.с.,diesel,,,3.2 дизель 170 к.с.,3200,170,auto,,8.4,,,,,,,,,,6.8,manual;auto,2WD,185280;185281;185291;185295
 mitsubishi-pajero-iv-pokolenie--32-dyzel-190-ks,mitsubishi-pajero-iv-pokolenie,3.2 дизель 190 к.с.,diesel,,,,3200,190,auto,,,,,,,,,,,,,manual;auto,2WD,185287;185288
 mitsubishi-pajero-iv-pokolenie--38-dyzel-247-ks,mitsubishi-pajero-iv-pokolenie,3.8 дизель 247 к.с.,diesel,,,,3800,247,auto,,,,,,,,,,,,,auto,2WD,185289
 mitsubishi-pajero-iv-pokolenie--38-dyzel-250-ks,mitsubishi-pajero-iv-pokolenie,3.8 дизель 250 к.с.,diesel,,,,3800,250,auto,,,,,,,,,,,,,auto,2WD,185292
@@ -9832,7 +9814,7 @@ nissan-primera-iii-pokolenie--19-dyzel-120-ks,nissan-primera-iii-pokolenie,1.9 �
 nissan-primera-iii-pokolenie--22-dyzel-138-ks,nissan-primera-iii-pokolenie,2.2 дизель 138 к.с.,diesel,,,,2200,138,manual,,,,,,,,,,,,,manual,2WD,188381;188420;188479
 nissan-primera-iii-pokolenie--16-benzyn-109-ks,nissan-primera-iii-pokolenie,1.6 бензин 109 к.с.,petrol,,,,1600,109,manual,,,,,,,,,,,,,manual,2WD,188387;188459;188491
 nissan-primera-iii-pokolenie--18-benzyn-116-ks,nissan-primera-iii-pokolenie,1.8 бензин 116 к.с.,petrol,,,,1800,116,auto,,,,,,,,,,,,,manual;auto,2WD,188386;188454;188456;188487;188489;263277
-nissan-primera-iii-pokolenie--20-benzyn-140-ks,nissan-primera-iii-pokolenie,2.0 бензин 140 к.с.,petrol,,,,2000,140,cvt,,,,,,,,,,,,,manual;cvt,2WD,188382;188384;188449;188451;188480;188481
+nissan-primera-iii-pokolenie--20-benzyn-140-ks,nissan-primera-iii-pokolenie,2.0 бензин 140 к.с.,petrol,,,2.0 бензин 140 к.с.,2000,140,cvt,,9.4,,,,,,,,,,7.5,manual;cvt,2WD,188382;188384;188449;188451;188480;188481
 nissan-primera-iii-pokolenie--22-benzyn-126-ks,nissan-primera-iii-pokolenie,2.2 бензин 126 к.с.,petrol,,,,2200,126,manual,,,,,,,,,,,,,manual,2WD,188380;188419;188478
 nissan-primera-iii-pokolenie--25-benzyn-170-ks,nissan-primera-iii-pokolenie,2.5 бензин 170 к.с.,petrol,,,,2500,170,manual,,,,,,,,,,,,,manual,2WD,188371;188414;188477
 nissan-pulsar-vi-pokolenie-fl--15-dyzel-82-ks,nissan-pulsar-vi-pokolenie-fl,1.5 дизель 82 к.с.,diesel,,,,1500,82,manual,,,,,,,,,,,,,manual,2WD,188541
@@ -9853,7 +9835,7 @@ nissan-qashqai-2-i-pokolenie--20-dyzel-150-ks,nissan-qashqai-2-i-pokolenie,2.0 �
 nissan-qashqai-2-i-pokolenie--16-benzyn-114-ks,nissan-qashqai-2-i-pokolenie,1.6 бензин 114 к.с.,petrol,,,,1600,114,manual,,,,,,,,,,,,,manual,2WD,164
 nissan-qashqai-2-i-pokolenie--20-benzyn-114-ks,nissan-qashqai-2-i-pokolenie,2.0 бензин 114 к.с.,petrol,,,,2000,114,cvt,AWD,,,,,,,,,,,,cvt,AWD,165
 nissan-qashqai-2-i-pokolenie--20-benzyn-116-ks,nissan-qashqai-2-i-pokolenie,2.0 бензин 116 к.с.,petrol,,,,2000,116,manual,AWD,,,,,,,,,,,,manual,AWD,166
-nissan-qashqai-2-i-pokolenie--20-benzyn-141-ks,nissan-qashqai-2-i-pokolenie,2.0 бензин 141 к.с.,petrol,,,,2000,141,cvt,,,,,,,,,,,,,manual;cvt,2WD;AWD,167;3979
+nissan-qashqai-2-i-pokolenie--20-benzyn-141-ks,nissan-qashqai-2-i-pokolenie,2.0 бензин 141 к.с.,petrol,,,2.0 бензин 141 к.с.,2000,141,cvt,,9.4,,,,,,,,,,7.5,manual;cvt,2WD;AWD,167;3979
 nissan-qashqai-2-i-pokolenie--20-benzyn-150-ks,nissan-qashqai-2-i-pokolenie,2.0 бензин 150 к.с.,petrol,,,,2000,150,auto,,,,,,,,,,,,,auto,2WD,229290
 nissan-qashqai-2-i-pokolenie--20-benzyn-163-ks,nissan-qashqai-2-i-pokolenie,2.0 бензин 163 к.с.,petrol,,,,2000,163,auto,AWD,,,,,,,,,,,,auto,AWD,229055
 nissan-quest-3-pokolenie--35-benzyn-240-ks,nissan-quest-3-pokolenie,3.5 бензин 240 к.с.,petrol,,,,3500,240,auto,,,,,,,,,,,,,auto,2WD,189664
@@ -9862,8 +9844,8 @@ nissan-quest-4-pokolenie--35-benzyn-260-ks,nissan-quest-4-pokolenie,3.5 бенз
 nissan-rogue-1-pokolenie--25-benzyn-170-ks,nissan-rogue-1-pokolenie,2.5 бензин 170 к.с.,petrol,,,,2500,170,cvt,,,,,,,,,,,,,cvt,2WD;AWD,189745;189746
 nissan-rogue-1-pokolinnya-restajling--25-benzyn-170-ks,nissan-rogue-1-pokolinnya-restajling,2.5 бензин 170 к.с.,petrol,,,,2500,170,cvt,,,,,,,,,,,,,cvt,2WD;AWD,1126;189754
 nissan-rogue-sport-i-pokolenie--16-dyzel-130-ks,nissan-rogue-sport-i-pokolenie,1.6 дизель 130 к.с.,diesel,,,,1600,130,cvt,,,,,,,,,,,,,manual;cvt,2WD,222244;222245
-nissan-rogue-sport-i-pokolenie--20-benzyn-144-ks,nissan-rogue-sport-i-pokolenie,2.0 бензин 144 к.с.,petrol,,,,2000,144,manual,,,,,,,,,,,,,manual;cvt,2WD;AWD,208370;208371;208372;208373
-nissan-rogue-sport-i-pokolenie-fl--20-benzyn-144-ks,nissan-rogue-sport-i-pokolenie-fl,2.0 бензин 144 к.с.,petrol,,,,2000,144,manual,,,,,,,,,,,,,manual;cvt,2WD;AWD,208374;208375;208376;208377
+nissan-rogue-sport-i-pokolenie--20-benzyn-144-ks,nissan-rogue-sport-i-pokolenie,2.0 бензин 144 к.с.,petrol,,,2.0 бензин 144 к.с.,2000,144,manual,,9.4,,,,,,,,,,7.5,manual;cvt,2WD;AWD,208370;208371;208372;208373
+nissan-rogue-sport-i-pokolenie-fl--20-benzyn-144-ks,nissan-rogue-sport-i-pokolenie-fl,2.0 бензин 144 к.с.,petrol,,,2.0 бензин 144 к.с.,2000,144,manual,,9.4,,,,,,,,,,7.5,manual;cvt,2WD;AWD,208374;208375;208376;208377
 nissan-roox-i-pokolenie--07-benzyn-54-ks,nissan-roox-i-pokolenie,0.7 бензин 54 к.с.,petrol,,,,700,54,cvt,,,,,,,,,,,,,cvt,2WD;AWD,188119;188120
 nissan-roox-i-pokolenie--07-benzyn-64-ks,nissan-roox-i-pokolenie,0.7 бензин 64 к.с.,petrol,,,,700,64,cvt,,,,,,,,,,,,,cvt,2WD;AWD,188121;188122
 nissan-roox-i-pokolenie-fl--07-benzyn-54-ks,nissan-roox-i-pokolenie-fl,0.7 бензин 54 к.с.,petrol,,,,700,54,cvt,,,,,,,,,,,,,cvt,2WD;AWD,188125;188126
@@ -10215,9 +10197,9 @@ opel-meriva-a--14-benzyn-90-ks,opel-meriva-a,1.4 бензин 90 к.с.,petrol,,
 opel-meriva-a--16-benzyn-87-ks,opel-meriva-a,1.6 бензин 87 к.с.,petrol,,,,1600,87,auto,,,,,,,,,,,,,manual;auto,2WD,193347;193348
 opel-meriva-a--16-benzyn-100-ks,opel-meriva-a,1.6 бензин 100 к.с.,petrol,,,,1600,100,auto,,,,,,,,,,,,,manual;auto,2WD,515;543
 opel-meriva-a--17-benzyn-75-ks,opel-meriva-a,1.7 бензин 75 к.с.,petrol,,,,1700,75,auto,,,,,,,,,,,,,manual;auto,2WD,193349;193350
-opel-meriva-a--18-benzyn-125-ks,opel-meriva-a,1.8 бензин 125 к.с.,petrol,,,,1800,125,auto,,,,,,,,,,,,,manual;auto,2WD,193351;193352
+opel-meriva-a--18-benzyn-125-ks,opel-meriva-a,1.8 бензин 125 к.с.,petrol,,,1.8 бензин 125 к.с.,1800,125,auto,,9,,,,,,,,,,7.5,manual;auto,2WD,193351;193352
 opel-meriva-1-pokolenie-a-fl--13-benzyn-75-ks,opel-meriva-1-pokolenie-a-fl,1.3 бензин 75 к.с.,petrol,,,,1300,75,auto,,,,,,,,,,,,,manual;auto,2WD,193353;193354
-opel-meriva-1-pokolenie-a-fl--14-benzyn-90-ks,opel-meriva-1-pokolenie-a-fl,1.4 бензин 90 к.с.,petrol,,,,1400,90,auto,,,,,,,,,,,,,manual;auto,2WD,193355;193356;193357;193358
+opel-meriva-1-pokolenie-a-fl--14-benzyn-90-ks,opel-meriva-1-pokolenie-a-fl,1.4 бензин 90 к.с.,petrol,,,1.4 бензин 90 к.с.,1400,90,auto,,8.1,,,,,,,,,,7.5,manual;auto,2WD,193355;193356;193357;193358
 opel-meriva-1-pokolenie-a-fl--16-benzyn-105-ks,opel-meriva-1-pokolenie-a-fl,1.6 бензин 105 к.с.,petrol,,,,1600,105,auto,,,,,,,,,,,,,manual;auto,2WD,193359;193360
 opel-meriva-1-pokolenie-a-fl--16-benzyn-180-ks,opel-meriva-1-pokolenie-a-fl,1.6 бензин 180 к.с.,petrol,,,,1600,180,auto,,,,,,,,,,,,,manual;auto,2WD,193367;193368
 opel-meriva-1-pokolenie-a-fl--17-benzyn-101-ks,opel-meriva-1-pokolenie-a-fl,1.7 бензин 101 к.с.,petrol,,,,1700,101,auto,,,,,,,,,,,,,manual;auto,2WD,193361;193362
@@ -10228,7 +10210,7 @@ opel-meriva-2-pokolinnya--13-benzyn-95-ks,opel-meriva-2-pokolinnya,1.3 бенз�
 opel-meriva-2-pokolinnya--14-benzyn-90-ks,opel-meriva-2-pokolinnya,1.4 бензин 90 к.с.,petrol,,,,1400,90,auto,,,,,,,,,,,,,manual;auto,2WD,3279;193379
 opel-meriva-2-pokolinnya--14-benzyn-100-ks,opel-meriva-2-pokolinnya,1.4 бензин 100 к.с.,petrol,,,,1400,100,auto,,,,,,,,,,,,,manual;auto,2WD,193380;193381
 opel-meriva-2-pokolinnya--14-benzyn-120-ks,opel-meriva-2-pokolinnya,1.4 бензин 120 к.с.,petrol,,,,1400,120,auto,,,,,,,,,,,,,manual;auto,2WD,33604;193372;193373;193377
-opel-meriva-2-pokolinnya--14-benzyn-140-ks,opel-meriva-2-pokolinnya,1.4 бензин 140 к.с.,petrol,,,,1400,140,auto,,,,,,,,,,,,,manual;auto,2WD,193374;193375;193376;193378
+opel-meriva-2-pokolinnya--14-benzyn-140-ks,opel-meriva-2-pokolinnya,1.4 бензин 140 к.с.,petrol,,,1.4 бензин 140 к.с.,1400,140,auto,,8.1,,,,,,,,,,7.5,manual;auto,2WD,193374;193375;193376;193378
 opel-meriva-2-pokolinnya--17-benzyn-100-ks,opel-meriva-2-pokolinnya,1.7 бензин 100 к.с.,petrol,,,,1700,100,auto,,,,,,,,,,,,,manual;auto,2WD,6599;193383
 opel-meriva-2-pokolinnya--17-benzyn-110-ks,opel-meriva-2-pokolinnya,1.7 бензин 110 к.с.,petrol,,,,1700,110,auto,,,,,,,,,,,,,manual;auto,2WD,31571;193384
 opel-meriva-2-pokolinnya--17-benzyn-130-ks,opel-meriva-2-pokolinnya,1.7 бензин 130 к.с.,petrol,,,,1700,130,auto,,,,,,,,,,,,,manual;auto,2WD,31572;193385
@@ -10238,7 +10220,7 @@ opel-meriva-ii-pokolenie-fl--16-dyzel-110-ks,opel-meriva-ii-pokolenie-fl,1.6 д�
 opel-meriva-ii-pokolenie-fl--16-dyzel-135-ks,opel-meriva-ii-pokolenie-fl,1.6 дизель 135 к.с.,diesel,,,,1600,135,manual,,,,,,,,,,,,,manual,2WD,38960
 opel-meriva-ii-pokolenie-fl--16-dyzel-136-ks,opel-meriva-ii-pokolenie-fl,1.6 дизель 136 к.с.,diesel,,,,1600,136,manual,,,,,,,,,,,,,manual,2WD,122661
 opel-meriva-ii-pokolenie-fl--14-benzyn-100-ks,opel-meriva-ii-pokolenie-fl,1.4 бензин 100 к.с.,petrol,,,,1400,100,manual,,,,,,,,,,,,,manual;auto,2WD,6597;120897;123188;123189;193386
-opel-meriva-ii-pokolenie-fl--14-benzyn-120-ks,opel-meriva-ii-pokolenie-fl,1.4 бензин 120 к.с.,petrol,,,,1400,120,manual,,,,,,,,,,,,,manual;auto,2WD,11632;26616;27018;43208;120898;122663;122838;122839;122865;123194;123195
+opel-meriva-ii-pokolenie-fl--14-benzyn-120-ks,opel-meriva-ii-pokolenie-fl,1.4 бензин 120 к.с.,petrol,,,1.4 бензин 120 к.с.,1400,120,manual,,8.1,,,,,,,,,,7.5,manual;auto,2WD,11632;26616;27018;43208;120898;122663;122838;122839;122865;123194;123195
 opel-meriva-ii-pokolenie-fl--14-benzyn-140-ks,opel-meriva-ii-pokolenie-fl,1.4 бензин 140 к.с.,petrol,,,,1400,140,manual,,,,,,,,,,,,,manual;auto,2WD,6598;11850;122662;123192;123196
 opel-meriva-ii-pokolenie-fl--16-benzyn-95-ks,opel-meriva-ii-pokolenie-fl,1.6 бензин 95 к.с.,petrol,,,,1600,95,manual,,,,,,,,,,,,,manual,2WD,120899
 opel-meriva-ii-pokolenie-fl--17-benzyn-110-ks,opel-meriva-ii-pokolenie-fl,1.7 бензин 110 к.с.,petrol,,,,1700,110,auto,,,,,,,,,,,,,auto,2WD,38971
@@ -13255,25 +13237,6 @@ vw-bora-1-pokolenie--28-benzyn-204-ks,vw-bora-1-pokolenie,2.8 бензин 204 �
 vw-bora-ii-pokolenie--12-benzyn-112-ks,vw-bora-ii-pokolenie,1.2 бензин 112 к.с.,petrol,,,,1200,112,robot,,,,,,,,,,,,,robot,2WD,249242
 vw-c-trek-1-pokolenie--14-benzyn-131-ks,vw-c-trek-1-pokolenie,1.4 бензин 131 к.с.,petrol,,,,1400,131,robot,,,,,,,,,,,,,manual;robot,2WD,201861;201862
 vw-c-trek-1-pokolenie--16-benzyn-110-ks,vw-c-trek-1-pokolenie,1.6 бензин 110 к.с.,petrol,,,,1600,110,auto,,,,,,,,,,,,,manual;auto,2WD,201859;201860
-vw-cc-passat-cc-i-pokolenie--20-dyzel-140-ks,vw-cc-passat-cc-i-pokolenie,2.0 дизель 140 к.с.,diesel,,,,2000,140,robot,,,,,,,,,,,,,manual;robot,2WD,3080;14928
-vw-cc-passat-cc-i-pokolenie--20-dyzel-170-ks,vw-cc-passat-cc-i-pokolenie,2.0 дизель 170 к.с.,diesel,,,,2000,170,robot,,,,,,,,,,,,,manual;robot,2WD,210648;210649
-vw-cc-passat-cc-i-pokolenie--18-benzyn-152-ks,vw-cc-passat-cc-i-pokolenie,1.8 бензин 152 к.с.,petrol,,,,1800,152,robot,,,,,,,,,,,,,manual;robot,2WD,210642;210643
-vw-cc-passat-cc-i-pokolenie--18-benzyn-160-ks,vw-cc-passat-cc-i-pokolenie,1.8 бензин 160 к.с.,petrol,,,,1800,160,auto,,,,,,,,,,,,,manual;auto;robot,2WD,585;3079;210641
-vw-cc-passat-cc-i-pokolenie--20-benzyn-200-ks,vw-cc-passat-cc-i-pokolenie,2.0 бензин 200 к.с.,petrol,,,,2000,200,robot,,,,,,,,,,,,,manual;robot,2WD,210652;210653
-vw-cc-passat-cc-i-pokolenie--20-benzyn-210-ks,vw-cc-passat-cc-i-pokolenie,2.0 бензин 210 к.с.,petrol,,,,2000,210,robot,,,,,,,,,,,,,manual;robot,2WD,586;588
-vw-cc-passat-cc-i-pokolenie--36-benzyn-300-ks,vw-cc-passat-cc-i-pokolenie,3.6 бензин 300 к.с.,petrol,,,,3600,300,robot,AWD,,,,,,,,,,,,robot,AWD,210655
-vw-cc-passat-cc-i-pokolinnya-1-restajling--20-dyzel-140-ks,vw-cc-passat-cc-i-pokolinnya-1-restajling,2.0 дизель 140 к.с.,diesel,,,,2000,140,robot,,,,,,,,,,,,,manual;robot,2WD;AWD,15946;15947;210751;210752
-vw-cc-passat-cc-i-pokolinnya-1-restajling--20-dyzel-150-ks,vw-cc-passat-cc-i-pokolinnya-1-restajling,2.0 дизель 150 к.с.,diesel,,,,2000,150,robot,,,,,,,,,,,,,manual;robot,2WD;AWD,210755;210756;210757;210758
-vw-cc-passat-cc-i-pokolinnya-1-restajling--20-dyzel-170-ks,vw-cc-passat-cc-i-pokolinnya-1-restajling,2.0 дизель 170 к.с.,diesel,,,,2000,170,robot,,,,,,,,,,,,,manual;robot,2WD;AWD,37001;37004;210753;210754
-vw-cc-passat-cc-i-pokolinnya-1-restajling--20-dyzel-177-ks,vw-cc-passat-cc-i-pokolinnya-1-restajling,2.0 дизель 177 к.с.,diesel,,,,2000,177,robot,,,,,,,,,,,,,manual;robot,2WD;AWD,126327;210746;210759;210760
-vw-cc-passat-cc-i-pokolinnya-1-restajling--20-dyzel-184-ks,vw-cc-passat-cc-i-pokolinnya-1-restajling,2.0 дизель 184 к.с.,diesel,,,,2000,184,robot,,,,,,,,,,,,,manual;robot,2WD;AWD,210761;210762;210763;210764
-vw-cc-passat-cc-i-pokolinnya-1-restajling--14-benzyn-150-ks,vw-cc-passat-cc-i-pokolinnya-1-restajling,1.4 бензин 150 к.с.,petrol,,,,1400,150,robot,,,,,,,,,,,,,manual;robot,2WD,210747;210748
-vw-cc-passat-cc-i-pokolinnya-1-restajling--14-benzyn-160-ks,vw-cc-passat-cc-i-pokolinnya-1-restajling,1.4 бензин 160 к.с.,petrol,,,,1400,160,robot,,,,,,,,,,,,,manual;robot,2WD,210749;210750
-vw-cc-passat-cc-i-pokolinnya-1-restajling--18-benzyn-160-ks,vw-cc-passat-cc-i-pokolinnya-1-restajling,1.8 бензин 160 к.с.,petrol,,,,1800,160,robot,,,,,,,,,,,,,manual;robot,2WD,15942;15943
-vw-cc-passat-cc-i-pokolinnya-1-restajling--18-benzyn-180-ks,vw-cc-passat-cc-i-pokolinnya-1-restajling,1.8 бензин 180 к.с.,petrol,,,,1800,180,robot,,,,,,,,,,,,,manual;robot,2WD,126002;126003
-vw-cc-passat-cc-i-pokolinnya-1-restajling--20-benzyn-210-ks,vw-cc-passat-cc-i-pokolinnya-1-restajling,2.0 бензин 210 к.с.,petrol,,,,2000,210,robot,,,,,,,,,,,,,manual;robot,2WD;AWD,15944;15945;210765;210766
-vw-cc-passat-cc-i-pokolinnya-1-restajling--20-benzyn-220-ks,vw-cc-passat-cc-i-pokolinnya-1-restajling,2.0 бензин 220 к.с.,petrol,,,,2000,220,robot,,,,,,,,,,,,,manual;robot,2WD,126004;126005
-vw-cc-passat-cc-i-pokolinnya-1-restajling--36-benzyn-300-ks,vw-cc-passat-cc-i-pokolinnya-1-restajling,3.6 бензин 300 к.с.,petrol,,,,3600,300,robot,,,,,,,,,,,,,robot,2WD;AWD,10594;40679
 vw-caddy-iv-pokolenie-fl--20-dyzel-102-ks,vw-caddy-iv-pokolenie-fl,2.0 дизель 102 к.с.,diesel,,,,2000,102,manual,,,,,,,,,,,,,manual,2WD,264404;264409;264415;264420
 vw-caddy-iv-pokolenie-fl--20-dyzel-122-ks,vw-caddy-iv-pokolenie-fl,2.0 дизель 122 к.с.,diesel,,,,2000,122,robot,,,,,,,,,,,,,robot,2WD,264405;264410;264416;264421
 vw-caddy-iv-pokolenie-fl--15-benzyn-116-ks,vw-caddy-iv-pokolenie-fl,1.5 бензин 116 к.с.,petrol,,,,1500,116,robot,,,,,,,,,,,,,manual;robot,2WD,264401;264402;264406;264407;264411;264413;264417;264418
@@ -13558,7 +13521,7 @@ vw-golf-plus-v-pokolinnya-restajling--14-benzyn-75-ks,vw-golf-plus-v-pokolinnya-
 vw-golf-plus-v-pokolinnya-restajling--14-benzyn-80-ks,vw-golf-plus-v-pokolinnya-restajling,1.4 бензин 80 к.с.,petrol,,,,1400,80,robot,,,,,,,,,,,,,manual;robot,2WD,208831;223063
 vw-golf-plus-v-pokolinnya-restajling--14-benzyn-122-ks,vw-golf-plus-v-pokolinnya-restajling,1.4 бензин 122 к.с.,petrol,,,,1400,122,robot,,,,,,,,,,,,,manual;robot,2WD,208832;208834
 vw-golf-plus-v-pokolinnya-restajling--14-benzyn-140-ks,vw-golf-plus-v-pokolinnya-restajling,1.4 бензин 140 к.с.,petrol,,,,1400,140,robot,,,,,,,,,,,,,manual;robot,2WD,208835;208836
-vw-golf-plus-v-pokolinnya-restajling--14-benzyn-160-ks,vw-golf-plus-v-pokolinnya-restajling,1.4 бензин 160 к.с.,petrol,,,,1400,160,robot,,,,,,,,,,,,,manual;robot,2WD,208838;208841
+vw-golf-plus-v-pokolinnya-restajling--14-benzyn-160-ks,vw-golf-plus-v-pokolinnya-restajling,1.4 бензин 160 к.с.,petrol,,,1.4 бензин 160 к.с.,1400,160,robot,,8.1,,,,,,,,,,7.5,manual;robot,2WD,208838;208841
 vw-golf-plus-v-pokolinnya-restajling--16-benzyn-102-ks,vw-golf-plus-v-pokolinnya-restajling,1.6 бензин 102 к.с.,petrol,,,,1600,102,auto,,,,,,,,,,,,,manual;auto,2WD,208848;208849
 vw-golf-plus-v-pokolinnya-restajling--16-benzyn-115-ks,vw-golf-plus-v-pokolinnya-restajling,1.6 бензин 115 к.с.,petrol,,,,1600,115,robot,,,,,,,,,,,,,manual;robot,2WD,223066;223067
 vw-golf-plus-v-pokolinnya-restajling--20-benzyn-150-ks,vw-golf-plus-v-pokolinnya-restajling,2.0 бензин 150 к.с.,petrol,,,,2000,150,auto,,,,,,,,,,,,,manual;auto,2WD,208850;208851
@@ -13566,7 +13529,7 @@ vw-golf-plus-v-pokolenie--16-dyzel-90-ks,vw-golf-plus-v-pokolenie,1.6 дизел
 vw-golf-plus-v-pokolenie--16-dyzel-105-ks,vw-golf-plus-v-pokolenie,1.6 дизель 105 к.с.,diesel,,,,1600,105,robot,,,,,,,,,,,,,manual;robot,2WD,223091;223092
 vw-golf-plus-v-pokolenie--19-dyzel-105-ks,vw-golf-plus-v-pokolenie,1.9 дизель 105 к.с.,diesel,,,,1900,105,robot,,,,,,,,,,,,,manual;robot,2WD,208863;208864
 vw-golf-plus-v-pokolenie--20-dyzel-110-ks,vw-golf-plus-v-pokolenie,2.0 дизель 110 к.с.,diesel,,,,2000,110,robot,,,,,,,,,,,,,manual;robot,2WD,208865;208866
-vw-golf-plus-v-pokolenie--20-dyzel-140-ks,vw-golf-plus-v-pokolenie,2.0 дизель 140 к.с.,diesel,,,,2000,140,robot,,,,,,,,,,,,,manual;robot,2WD,208867;208868
+vw-golf-plus-v-pokolenie--20-dyzel-140-ks,vw-golf-plus-v-pokolenie,2.0 дизель 140 к.с.,diesel,,,2.0 дизель 140 к.с.,2000,140,robot,,6.6,,,,,,,,,,6.8,manual;robot,2WD,208867;208868
 vw-golf-plus-v-pokolenie--12-benzyn-105-ks,vw-golf-plus-v-pokolenie,1.2 бензин 105 к.с.,petrol,,,,1200,105,robot,,,,,,,,,,,,,manual;robot,2WD,208852;208853
 vw-golf-plus-v-pokolenie--14-benzyn-80-ks,vw-golf-plus-v-pokolenie,1.4 бензин 80 к.с.,petrol,,,,1400,80,manual,,,,,,,,,,,,,manual,2WD,208854
 vw-golf-plus-v-pokolenie--14-benzyn-122-ks,vw-golf-plus-v-pokolenie,1.4 бензин 122 к.с.,petrol,,,,1400,122,robot,,,,,,,,,,,,,manual;robot,2WD,208855;208856
@@ -14015,8 +13978,8 @@ vw-e-crafter-i-pokolenie--elektro-136-ks,vw-e-crafter-i-pokolenie,електро
 vw-e-crafter-i-pokolenie-fl--elektro-136-ks,vw-e-crafter-i-pokolenie-fl,електро 136 к.с.,ev,,,,,136,none,,,,,,,,,,,,,none,2WD,263314;263315
 vw-e-golf-vii-pokolenie--elektro-115-ks,vw-e-golf-vii-pokolenie,електро 115 к.с.,ev,,,,,115,none,,,,,,,,,,,,,none,2WD,43764
 vw-e-golf-vii-pokolenie--elektro-116-ks,vw-e-golf-vii-pokolenie,електро 116 к.с.,ev,,,,,116,none,,,,,,,,,,,,,none,2WD,125624
-vw-e-golf-vii-pokolenie--elektro-136-ks,vw-e-golf-vii-pokolenie,електро 136 к.с.,ev,,,,,136,none,,,,,,,,,,,,,none,2WD,146468
-vw-e-golf-i-pokolenie-fl-typ-5g--elektro-136-ks,vw-e-golf-i-pokolenie-fl-typ-5g,електро 136 к.с.,ev,,,,,136,none,,,,,,,,,,,,,none,2WD,222805
+vw-e-golf-vii-pokolenie--elektro-136-ks,vw-e-golf-vii-pokolenie,електро 136 к.с.,ev,,,електро 136 к.с.,,136,none,,17,,,,,,,,,,11.1,none,2WD,146468
+vw-e-golf-i-pokolenie-fl-typ-5g--elektro-136-ks,vw-e-golf-i-pokolenie-fl-typ-5g,електро 136 к.с.,ev,,,електро 136 к.с.,,136,none,,17,,,,,,,,,,11.1,none,2WD,222805
 vw-e-lavida-1-pokolenie--elektro-136-ks,vw-e-lavida-1-pokolenie,електро 136 к.с.,ev,,,,,136,none,,,,,,,,,,,,,none,2WD,205746
 vw-e-transporter-i-pokolenie-t6-1--elektro-110-ks,vw-e-transporter-i-pokolenie-t6-1,електро 110 к.с.,ev,,,,,110,none,,,,,,,,,,,,,none,2WD,263316;263317;263318
 vw-e-transporter-ii-pokolenie-t7--elektro-116-ks,vw-e-transporter-ii-pokolenie-t7,електро 116 к.с.,ev,,,,,116,none,,,,,,,,,,,,,none,2WD,263319;263321;263331
@@ -14043,9 +14006,6 @@ volvo-c30-ii-pokolenie--16-benzyn-100-ks,volvo-c30-ii-pokolenie,1.6 бензин
 volvo-c30-ii-pokolenie--16-benzyn-114-ks,volvo-c30-ii-pokolenie,1.6 бензин 114 к.с.,petrol,,,,1600,114,,,,,,,,,,,,,,,2WD,211560
 volvo-c30-ii-pokolenie--20-benzyn-145-ks,volvo-c30-ii-pokolenie,2.0 бензин 145 к.с.,petrol,,,,2000,145,auto,,,,,,,,,,,,,manual;auto,2WD,1830;10262
 volvo-c30-ii-pokolenie--25-benzyn-230-ks,volvo-c30-ii-pokolenie,2.5 бензин 230 к.с.,petrol,,,,2500,230,auto,,,,,,,,,,,,,manual;auto,2WD,211556;211557
-volvo-c40-recharge-i-pokolenie--elektro-238-ks,volvo-c40-recharge-i-pokolenie,електро 238 к.с.,ev,,,,,238,none,,,,,,,,,,,,,none,2WD,178345;250342
-volvo-c40-recharge-i-pokolenie--elektro-252-ks,volvo-c40-recharge-i-pokolenie,електро 252 к.с.,ev,,,,,252,none,,,,,,,,,,,,,none,2WD,250339
-volvo-c40-recharge-i-pokolenie--elektro-408-ks,volvo-c40-recharge-i-pokolenie,електро 408 к.с.,ev,,,,,408,none,AWD,,,,,,,,,,,,none,AWD,153435;250341
 volvo-c70-i-pokolinnya-fl--20-benzyn-163-ks,volvo-c70-i-pokolinnya-fl,2.0 бензин 163 к.с.,petrol,,,,2000,163,,,,,,,,,,,,,,,2WD,211702;211736
 volvo-c70-i-pokolinnya-fl--20-benzyn-180-ks,volvo-c70-i-pokolinnya-fl,2.0 бензин 180 к.с.,petrol,,,,2000,180,,,,,,,,,,,,,,,2WD,211707;211739
 volvo-c70-i-pokolinnya-fl--20-benzyn-225-ks,volvo-c70-i-pokolinnya-fl,2.0 бензин 225 к.с.,petrol,,,,2000,225,auto,,,,,,,,,,,,,auto,2WD,211703;211706;211737;211738
@@ -14176,7 +14136,7 @@ volvo-v50-i-pokolenie--16-benzyn-101-ks,volvo-v50-i-pokolenie,1.6 бензин 1
 volvo-v50-i-pokolenie--18-benzyn-125-ks,volvo-v50-i-pokolenie,1.8 бензин 125 к.с.,petrol,,,,1800,125,manual,,,,,,,,,,,,,manual,2WD,212227
 volvo-v50-i-pokolenie--24-benzyn-140-ks,volvo-v50-i-pokolenie,2.4 бензин 140 к.с.,petrol,,,,2400,140,auto,,,,,,,,,,,,,manual;auto,2WD,212224;212225
 volvo-v50-i-pokolenie--24-benzyn-170-ks,volvo-v50-i-pokolenie,2.4 бензин 170 к.с.,petrol,,,,2400,170,auto,,,,,,,,,,,,,manual;auto,2WD,212222;212223
-volvo-v50-i-pokolenie--25-benzyn-220-ks,volvo-v50-i-pokolenie,2.5 бензин 220 к.с.,petrol,,,,2500,220,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,212213;212214;212216;212217
+volvo-v50-i-pokolenie--25-benzyn-220-ks,volvo-v50-i-pokolenie,2.5 бензин 220 к.с.,petrol,,,2.5 бензин 220 к.с.,2500,220,auto,,10.5,,,,,,,,,,7.5,manual;auto,2WD;AWD,212213;212214;212216;212217
 volvo-v50-ii-pokolenie--16-dyzel-109-ks,volvo-v50-ii-pokolenie,1.6 дизель 109 к.с.,diesel,,,,1600,109,manual,,,,,,,,,,,,,manual,2WD,212236
 volvo-v50-ii-pokolenie--20-dyzel-136-ks,volvo-v50-ii-pokolenie,2.0 дизель 136 к.с.,diesel,,,,2000,136,manual,,,,,,,,,,,,,manual;auto,2WD,2004;10216
 volvo-v50-ii-pokolenie--16-benzyn-100-ks,volvo-v50-ii-pokolenie,1.6 бензин 100 к.с.,petrol,,,,1600,100,manual,,,,,,,,,,,,,manual,2WD,212237
@@ -14186,7 +14146,7 @@ volvo-v50-ii-pokolenie--20-benzyn-150-ks,volvo-v50-ii-pokolenie,2.0 бензин
 volvo-v50-ii-pokolenie--24-benzyn-140-ks,volvo-v50-ii-pokolenie,2.4 бензин 140 к.с.,petrol,,,,2400,140,auto,,,,,,,,,,,,,auto,2WD,10182
 volvo-v50-ii-pokolenie--24-benzyn-170-ks,volvo-v50-ii-pokolenie,2.4 бензин 170 к.с.,petrol,,,,2400,170,auto,,,,,,,,,,,,,manual;auto,2WD,2001;10190
 volvo-v50-ii-pokolenie--24-benzyn-180-ks,volvo-v50-ii-pokolenie,2.4 бензин 180 к.с.,petrol,,,,2400,180,auto,,,,,,,,,,,,,manual;auto,2WD,10225;10233
-volvo-v50-ii-pokolenie--25-benzyn-230-ks,volvo-v50-ii-pokolenie,2.5 бензин 230 к.с.,petrol,,,,2500,230,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,212230;212231;212232;212233
+volvo-v50-ii-pokolenie--25-benzyn-230-ks,volvo-v50-ii-pokolenie,2.5 бензин 230 к.с.,petrol,,,2.5 бензин 230 к.с.,2500,230,auto,,10.5,,,,,,,,,,7.5,manual;auto,2WD;AWD,212230;212231;212232;212233
 volvo-v50-i-pokolenie-2-nd-fl--16-dyzel-109-ks,volvo-v50-i-pokolenie-2-nd-fl,1.6 дизель 109 к.с.,diesel,,,,1600,109,manual,,,,,,,,,,,,,manual,2WD,212261
 volvo-v50-i-pokolenie-2-nd-fl--16-dyzel-114-ks,volvo-v50-i-pokolenie-2-nd-fl,1.6 дизель 114 к.с.,diesel,,,,1600,114,manual,,,,,,,,,,,,,manual,2WD,260117
 volvo-v50-i-pokolenie-2-nd-fl--20-dyzel-136-ks,volvo-v50-i-pokolenie-2-nd-fl,2.0 дизель 136 к.с.,diesel,,,,2000,136,manual,,,,,,,,,,,,,manual;auto,2WD,212239;212242
@@ -14197,7 +14157,7 @@ volvo-v50-i-pokolenie-2-nd-fl--20-benzyn-150-ks,volvo-v50-i-pokolenie-2-nd-fl,2.
 volvo-v50-i-pokolenie-2-nd-fl--24-benzyn-140-ks,volvo-v50-i-pokolenie-2-nd-fl,2.4 бензин 140 к.с.,petrol,,,,2400,140,auto,,,,,,,,,,,,,auto,2WD,212240
 volvo-v50-i-pokolenie-2-nd-fl--24-benzyn-170-ks,volvo-v50-i-pokolenie-2-nd-fl,2.4 бензин 170 к.с.,petrol,,,,2400,170,auto,,,,,,,,,,,,,manual;auto,2WD,212238;212241
 volvo-v50-i-pokolenie-2-nd-fl--24-benzyn-180-ks,volvo-v50-i-pokolenie-2-nd-fl,2.4 бензин 180 к.с.,petrol,,,,2400,180,auto,,,,,,,,,,,,,manual;auto,2WD,212243;212249
-volvo-v50-i-pokolenie-2-nd-fl--25-benzyn-230-ks,volvo-v50-i-pokolenie-2-nd-fl,2.5 бензин 230 к.с.,petrol,,,,2500,230,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,212252;212254;212255;212257
+volvo-v50-i-pokolenie-2-nd-fl--25-benzyn-230-ks,volvo-v50-i-pokolenie-2-nd-fl,2.5 бензин 230 к.с.,petrol,,,2.5 бензин 230 к.с.,2500,230,auto,,10.5,,,,,,,,,,7.5,manual;auto,2WD;AWD,212252;212254;212255;212257
 volvo-v60-1-pokolinnya--16-dyzel-115-ks,volvo-v60-1-pokolinnya,1.6 дизель 115 к.с.,diesel,,,,1600,115,auto,,,,,,,,,,,,,manual;auto,2WD,13766;19745
 volvo-v60-1-pokolinnya--16-benzyn-150-ks,volvo-v60-1-pokolinnya,1.6 бензин 150 к.с.,petrol,,,,1600,150,manual,,,,,,,,,,,,,manual;auto,2WD,130958;130962
 volvo-v60-1-pokolinnya--16-benzyn-180-ks,volvo-v60-1-pokolinnya,1.6 бензин 180 к.с.,petrol,,,,1600,180,auto,,,,,,,,,,,,,manual;auto,2WD,130925;130926
@@ -14405,3 +14365,7 @@ zeekr-8x-i-pokolenie--20-hibryd-1401-ks,zeekr-8x-i-pokolenie,2.0 гібрид 14
 zeekr-9x-i-pokolenie--20-hibryd-898-ks,zeekr-9x-i-pokolenie,2.0 гібрид 898 к.с.,hybrid,,,,2000,898,,AWD,,,,,,,,,,,,,AWD,261863;262106
 zeekr-9x-i-pokolenie--20-hibryd-1400-ks,zeekr-9x-i-pokolenie,2.0 гібрид 1400 к.с.,hybrid,,,,2000,1400,,AWD,,,,,,,,,,,,,AWD,261864
 zeekr-mix-i-pokolenie--elektro-422-ks,zeekr-mix-i-pokolenie,електро 422 к.с.,ev,,,,,422,none,,,,,,,,,,,,,none,2WD,260099;260100
+dodge-ram-ii-pokolenie--37-benzyn-215-ks,dodge-ram-ii-pokolenie,3.7 бензин 215 к.с.,petrol,,,,3700,215,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249045;249046;249047;249048;249049;249050;249051;249052;249053;249054;249055;249056
+dodge-ram-ii-pokolenie--47-benzyn-235-ks,dodge-ram-ii-pokolenie,4.7 бензин 235 к.с.,petrol,,,,4700,235,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249057;249058;249059;249060;249061;249062;249063;249064;249065;249066;249067;249068
+dodge-ram-ii-pokolenie--57-benzyn-345-ks,dodge-ram-ii-pokolenie,5.7 бензин 345 к.с.,petrol,,,,5700,345,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249081;249082;249083;249084;249085;249086;249087;249088;249089;249090;249091;249092
+dodge-ram-ii-pokolenie--59-benzyn-245-ks,dodge-ram-ii-pokolenie,5.9 бензин 245 к.с.,petrol,,,,5900,245,auto,,,,,,,,,,,,,manual;auto,2WD;AWD,249069;249070;249071;249072;249073;249074;249075;249076;249077;249078;249079;249080

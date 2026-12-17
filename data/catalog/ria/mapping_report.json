@@ -1,27 +1,23 @@
 {
  "counts": {
-  "models_kept": 227,
-  "models_mapped": 391,
-  "generations_kept": 308,
-  "generations_mapped": 565,
-  "engines_kept": 401,
-  "engines_mapped": 780
+  "models_kept": 2310,
+  "models_mapped": 6,
+  "generations_kept": 4879,
+  "generations_mapped": 8,
+  "engines_kept": 14128,
+  "engines_mapped": 8
  },
  "unmatched_counts": {
-  "models": 24,
+  "models": 18,
   "generations": 10,
-  "engines": 133
+  "engines": 134
  },
- "missing_models_since_2004": 1697,
+ "missing_models_since_2004": 0,
  "unmatched": {
   "models": [
-   "Chevrolet Bolt",
    "Changan CS55",
-   "Volvo C40",
    "Nio EL6",
-   "GMC Hummer",
    "Audi RS",
-   "Fiat Doblò",
    "Geely Tugella",
    "Chery Arrizo",
    "Ora 03",
@@ -36,9 +32,7 @@
    "Wuling Bingo",
    "Geely Galaxy",
    "BYD Leopard",
-   "Dodge Ram",
-   "Geely EX5",
-   "VW Passat CC"
+   "Geely EX5"
   ],
   "generations": [
    "rivian-r1t 2022-2022",
@@ -92,6 +86,7 @@
    "nissan-armada--56 (400 к.с.)",
    "chevrolet-silverado--ev-rst (754 к.с.)",
    "gmc-acadia-3-ho-pokolinnia--25t (328 к.с.)",
+   "gmc-hummer--ev-suv (830 к.с.)",
    "buick-envision--20t (228 к.с.)",
    "buick-enclave--36 (310 к.с.)",
    "ram-2500--67-cummins (370 к.с.)",

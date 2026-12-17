@@ -9,7 +9,7 @@ nissan-leaf,Nissan,Leaf,36565
 vw-golf,VW,Golf,35449
 renault-zoe,Renault,Zoe,42148
 hyundai-ioniq,Hyundai,Ioniq,50018
-chevrolet-bolt,Chevrolet,Bolt,
+chevrolet-bolt,Chevrolet,Bolt,51091
 vw-id3,VW,ID.3,60005
 hyundai-kona,Hyundai,Kona,51933
 kia-niro,Kia,Niro,50175
@@ -205,7 +205,7 @@ bmw-ix3,BMW,iX3,61275
 bmw-ix,BMW,iX,62701
 tesla-model-x,Tesla,Model X,37711
 volvo-ex30,Volvo,EX30,65513
-volvo-c40,Volvo,C40,
+volvo-c40,Volvo,C40,63235
 byd-song-l,BYD,Song L,67764
 vw-id6-crozz,VW,ID.6 Crozz,63030
 cupra-tavascan,Cupra,Tavascan,65616
@@ -286,7 +286,7 @@ gmc-terrain,GMC,Terrain,35077
 gmc-acadia,GMC,Acadia,2265
 gmc-sierra,GMC,Sierra,1203
 gmc-yukon,GMC,Yukon,1205
-gmc-hummer,GMC,Hummer,
+gmc-hummer,GMC,Hummer,65145
 buick-encore-gx,Buick,Encore GX,2324
 buick-envision,Buick,Envision,51411
 buick-enclave,Buick,Enclave,2740
@@ -394,7 +394,7 @@ ds-4,DS,4,47399
 fiat-tipo,Fiat,Tipo,230
 fiat-500x,Fiat,500X,46210
 fiat-600e,Fiat,600e,68411
-fiat-dobl,Fiat,Doblò,
+fiat-dobl,Fiat,Doblò,219
 mazda-2,Mazda,2,391
 mazda-cx-3,Mazda,CX-3,48041
 mazda-cx-50,Mazda,CX-50,63726
@@ -556,7 +556,7 @@ daewoo-nexia,Daewoo,Nexia,165
 daewoo-sens,Daewoo,Sens,1642
 dodge-avenger,Dodge,Avenger,1119
 dodge-caliber,Dodge,Caliber,1944
-dodge-ram,Dodge,Ram,
+dodge-ram,Dodge,Ram,58283
 fiat-grande-punto,Fiat,Grande Punto,2635
 fiat-linea,Fiat,Linea,2003
 fiat-punto,Fiat,Punto,224
@@ -638,7 +638,7 @@ toyota-aygo,Toyota,Aygo,2011
 toyota-iq,Toyota,iQ,3752
 vw-fox,VW,Fox,33951
 vw-id4,VW,ID.4,62188
-vw-passat-cc,VW,Passat CC,
+vw-passat-cc,VW,Passat CC,3006
 vw-transporter,VW,Transporter,64461
 volvo-s80,Volvo,S80,817
 volvo-xc70,Volvo,XC70,823
@@ -940,7 +940,6 @@ chevrolet-avalanche,Chevrolet,Avalanche,1854
 chevrolet-beat,Chevrolet,Beat,63544
 chevrolet-beat-activ,Chevrolet,Beat Activ,64515
 chevrolet-blazer-ev,Chevrolet,Blazer EV,68831
-chevrolet-bolt-ev,Chevrolet,Bolt EV,51091
 chevrolet-caprice,Chevrolet,Caprice,1042
 chevrolet-cavalier,Chevrolet,Cavalier,1043
 chevrolet-celta,Chevrolet,Celta,1044
@@ -1093,7 +1092,6 @@ dodge-jcuv-r-t,Dodge,JCUV R/T,64139
 dodge-magnum,Dodge,Magnum,1124
 dodge-neon,Dodge,Neon,1126
 dodge-nitro,Dodge,Nitro,2223
-dodge-ram-1500,Dodge,RAM 1500,58283
 dodge-ram-2500,Dodge,RAM 2500,57652
 dodge-ram-3500,Dodge,RAM 3500,48983
 dodge-ram-van,Dodge,Ram Van,2224
@@ -1210,7 +1208,6 @@ ford-tourneo-custom-active,Ford,Tourneo Custom Active,67262
 ford-transit-connect,Ford,Transit Connect,35397
 gmc-canyon,GMC,Canyon,2878
 gmc-envoy,GMC,Envoy,1199
-gmc-hummer-ev,GMC,Hummer EV,65145
 gmc-hummer-ev-suv,GMC,Hummer EV SUV,65146
 gmc-safari,GMC,Safari,1201
 gmc-savana,GMC,Savana,1202
@@ -2230,7 +2227,6 @@ vw-atlas-cross-sport,VW,Atlas Cross Sport,62190
 vw-beetle,VW,Beetle,780
 vw-bora,VW,Bora,781
 vw-c-trek,VW,C-Trek,63975
-vw-cc-passat-cc,VW,CC / Passat CC,3006
 vw-caddy-alltrack,VW,Caddy Alltrack,57466
 vw-california,VW,California,59267
 vw-carat,VW,Carat,38134
@@ -2306,7 +2302,6 @@ vw-e-lavida,VW,e-Lavida,62267
 vw-e-transporter,VW,e-Transporter,68303
 vw-e-up,VW,e-Up,67974
 volvo-c30,Volvo,C30,2705
-volvo-c40-recharge,Volvo,C40 Recharge,63235
 volvo-c70,Volvo,C70,813
 volvo-ec40,Volvo,EC40,69293
 volvo-em90,Volvo,EM90,69000

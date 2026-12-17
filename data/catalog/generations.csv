@@ -9,7 +9,7 @@ nissan-leaf-2-ho-pokolinnia,nissan-leaf,2-го покоління,2018,2023,3674
 vw-golf-7-ho-pokolinnia,vw-golf,7-го покоління,2013,2020,26;27;3283,
 renault-zoe-ze50,renault-zoe,ZE50,2019,2024,8189,
 hyundai-ioniq,hyundai-ioniq,,2016,2022,2909;8230,
-chevrolet-bolt,chevrolet-bolt,,2017,2023,,
+chevrolet-bolt,chevrolet-bolt,,2017,2023,3010;10183,
 vw-id3,vw-id3,,2020,2025,7678;19318,
 hyundai-kona-1-ho-pokolinnia,hyundai-kona,1-го покоління,2018,2023,3550;7865,
 kia-niro-1-ho-pokolinnia,kia-niro,1-го покоління,2017,2021,1812;6911,
@@ -209,7 +209,7 @@ bmw-ix3-rwd,bmw-ix3,RWD,2021,2021,8233;10118,
 bmw-ix,bmw-ix,,2022,2022,9215,
 tesla-model-x,tesla-model-x,,2016,2022,89;9124,
 volvo-ex30,volvo-ex30,,2024,2024,17378,
-volvo-c40,volvo-c40,,2022,2022,,
+volvo-c40,volvo-c40,,2022,2022,9320,
 byd-song-l,byd-song-l,,2024,2024,19804,
 vw-id6-crozz,vw-id6-crozz,,2021,2025,9153,
 cupra-tavascan,cupra-tavascan,,2024,2024,17623,
@@ -301,7 +301,7 @@ gmc-terrain,gmc-terrain,,2021,2021,8684;19073,
 gmc-acadia-3-ho-pokolinnia,gmc-acadia,3-го покоління,2024,2024,8686,
 gmc-sierra,gmc-sierra,,2020,2020,7626,
 gmc-yukon,gmc-yukon,,2021,2021,8687,
-gmc-hummer,gmc-hummer,,2024,2024,,
+gmc-hummer,gmc-hummer,,2024,2024,16989,
 buick-encore-gx,buick-encore-gx,,2021,2021,18814,
 buick-envision,buick-envision,,2021,2021,3362;8567,
 buick-enclave,buick-enclave,,2020,2020,8568,
@@ -425,7 +425,7 @@ ds-4,ds-4,,2022,2022,9348,
 fiat-tipo,fiat-tipo,,2016,2023,742;743;9166;9167,
 fiat-500x,fiat-500x,,2020,2020,8669,
 fiat-600e,fiat-600e,,2024,2024,20751,
-fiat-dobl-3-ho-pokolinnia,fiat-dobl,3-го покоління,2023,2023,,
+fiat-dobl-3-ho-pokolinnia,fiat-dobl,3-го покоління,2023,2023,17369,
 mazda-2-dj,mazda-2,DJ,2015,2024,1747;11599;11600,
 mazda-cx-3,mazda-cx-3,,2015,2021,926;5433,
 mazda-cx-50,mazda-cx-50,,2023,2023,11715,
@@ -658,9 +658,9 @@ daewoo-nexia,daewoo-nexia,,2004,2016,574;3239,
 daewoo-sens,daewoo-sens,,2004,2008,17210,
 dodge-avenger,dodge-avenger,,2008,2014,14356;14357,
 dodge-caliber,dodge-caliber,,2006,2012,3366;14660,
-dodge-ram-4-ho-pokolinnia,dodge-ram,4-го покоління,2009,2018,,
-fiat-dobl-1-ho-pokolinnia,fiat-dobl,1-го покоління,2004,2010,,
-fiat-dobl-2-ho-pokolinnia,fiat-dobl,2-го покоління,2012,2012,,
+dodge-ram-4-ho-pokolinnia,dodge-ram,4-го покоління,2009,2018,19327;19328;19329,
+fiat-dobl-1-ho-pokolinnia,fiat-dobl,1-го покоління,2004,2010,14104;14116,
+fiat-dobl-2-ho-pokolinnia,fiat-dobl,2-го покоління,2012,2012,14117,
 fiat-grande-punto,fiat-grande-punto,,2006,2012,3194,
 fiat-linea,fiat-linea,,2007,2014,735;736,
 fiat-panda-2-ho-pokolinnia,fiat-panda,2-го покоління,2004,2012,738;3203;14164,
@@ -906,7 +906,7 @@ vw-id4,vw-id4,,2021,2025,9693,
 vw-jetta-5-ho-pokolinnia,vw-jetta,5-го покоління,2005,2010,3113,
 vw-multivan-t6,vw-multivan,T6,2016,2022,38;8069;9458,
 vw-passat-b6,vw-passat,B6,2005,2010,3204;3263,
-vw-passat-cc,vw-passat-cc,,2008,2016,,
+vw-passat-cc,vw-passat-cc,,2008,2016,43;3130,
 vw-polo-4-ho-pokolinnia,vw-polo,4-го покоління,2004,2009,13955;13956,
 vw-polo-5-ho-pokolinnia,vw-polo,5-го покоління,2009,2017,44;45;46,
 vw-tiguan-3-ho-pokolinnia,vw-tiguan,3-го покоління,2025,2026,15626,
@@ -1610,8 +1610,6 @@ chevrolet-beat-i-pokolenie,chevrolet-beat,I покоління,2011,2015,15470,�
 chevrolet-beat-activ-i-pokolenie,chevrolet-beat-activ,I покоління,2015,,15471,мало даних
 chevrolet-blazer-ii-pokolenie-2nd-fl,chevrolet-blazer,II покоління (2nd FL),2000,2005,10178,мало даних
 chevrolet-blazer-ev-i-pokolenie,chevrolet-blazer-ev,I покоління,2023,,20932,мало даних
-chevrolet-bolt-ev-i-pokolenie,chevrolet-bolt-ev,І покоління,2016,,3010,мало даних
-chevrolet-bolt-ev-i-pokolenie-fl,chevrolet-bolt-ev,"I покоління, рестайлінг",2021,,10183,мало даних
 chevrolet-camaro-v-pokolinnya-1fl,chevrolet-camaro,"V покоління, рестайлінг",2008,2013,577,мало даних
 chevrolet-camaro-v-pokolinnya,chevrolet-camaro,V покоління,2009,2011,10216,мало даних
 chevrolet-camaro-v-pokolenie-2nd-fl,chevrolet-camaro,V покоління (2nd FL),2013,2015,578,мало даних
@@ -1957,10 +1955,6 @@ dodge-neon-ii-pokolenie-fl,dodge-neon,"II покоління, рестайлін
 dodge-neon-iii-pokolenie,dodge-neon,III покоління,2016,,14511,мало даних
 dodge-nitro-i-pokolenie,dodge-nitro,I покоління,2006,2010,14512,мало даних
 dodge-nitro-i-pokolenie-fl,dodge-nitro,"I покоління, рестайлінг",2010,2011,14513,мало даних
-dodge-ram-1500-ii-pokolenie,dodge-ram-1500,II покоління,2002,2005,19326,мало даних
-dodge-ram-1500-ii-pokolenie-fl,dodge-ram-1500,"II покоління, рестайлінг",2005,2010,19327,мало даних
-dodge-ram-1500-iii-pokolenie,dodge-ram-1500,III покоління,2009,2012,19328,мало даних
-dodge-ram-1500-iii-pokolenie-fl,dodge-ram-1500,"III покоління, рестайлінг",2013,2021,19329,мало даних
 dodge-ram-2500-ii-pokolenie,dodge-ram-2500,II покоління,2002,2005,19321,мало даних
 dodge-ram-2500-ii-pokolenie-fl,dodge-ram-2500,"II покоління, рестайлінг",2005,2009,19322,мало даних
 dodge-ram-2500-iii-pokolenie,dodge-ram-2500,III покоління,2010,2012,19323,мало даних
@@ -2263,7 +2257,6 @@ gmc-canyon-i-pokolenie,gmc-canyon,I покоління,2004,2013,18913,мало 
 gmc-canyon-2-pokolenie,gmc-canyon,II поколiння,2013,,3363,мало даних
 gmc-canyon-iii-pokolenie,gmc-canyon,III покоління,2023,,18955,мало даних
 gmc-envoy-ii-pokolenie,gmc-envoy,II покоління,2001,2009,18961,мало даних
-gmc-hummer-ev-i-pokolenie,gmc-hummer-ev,I покоління,2023,,16989,мало даних
 gmc-hummer-ev-suv-i-pokolenie,gmc-hummer-ev-suv,I покоління,2023,,16990,мало даних
 gmc-safari-ii-pokolenie,gmc-safari,II покоління,1995,2005,19061,мало даних
 gmc-savana-2-pokolenie,gmc-savana,II поколiння,2003,,3364,мало даних
@@ -4684,8 +4677,6 @@ vw-beetle-a5-fejslift,vw-beetle,"III покоління, рестайлінг",2
 vw-bora-1-pokolenie,vw-bora,I покоління,1998,2005,13786,мало даних
 vw-bora-ii-pokolenie,vw-bora,II покоління,2018,,19331,мало даних
 vw-c-trek-1-pokolenie,vw-c-trek,I покоління,2016,,13642,мало даних
-vw-cc-passat-cc-i-pokolenie,vw-cc-passat-cc,I покоління,2008,2012,3130,мало даних
-vw-cc-passat-cc-i-pokolinnya-1-restajling,vw-cc-passat-cc,"I покоління, рестайлінг",2012,2016,43,мало даних
 vw-caddy-iv-pokolenie-fl,vw-caddy,"IV покоління, рестайлінг",2026,,21996,мало даних
 vw-caddy-alltrack-iii-pokolenie-fl,vw-caddy-alltrack,"III покоління, рестайлінг",2012,2015,15215,мало даних
 vw-caddy-alltrack-iii-pokolenie-2nd-fl,vw-caddy-alltrack,III покоління (2nd FL),2015,2020,15216,мало даних
@@ -4868,7 +4859,6 @@ vw-e-up-i-pokolenie-fl,vw-e-up,"I покоління, рестайлінг",2016
 vw-e-up-i-pokolenie-2nd-fl,vw-e-up,I покоління (2nd FL),2019,,20484,мало даних
 volvo-c30-i-pokolinnya,volvo-c30,I покоління,2006,2009,14321,мало даних
 volvo-c30-ii-pokolenie,volvo-c30,"I покоління, рестайлінг",2009,2013,3192,мало даних
-volvo-c40-recharge-i-pokolenie,volvo-c40-recharge,I покоління,2021,,9320,мало даних
 volvo-c70-i-pokolinnya-fl,volvo-c70,"I покоління, рестайлінг",2002,2005,14329,мало даних
 volvo-c70-ii-pokolinnya,volvo-c70,II покоління,2005,2010,14330,мало даних
 volvo-c70-ii-pokolenie,volvo-c70,"II покоління, рестайлінг",2010,2013,3278,мало даних
@@ -4942,3 +4932,4 @@ zeekr-7x-i-pokolenie-fl,zeekr-7x,"I покоління, рестайлінг",20
 zeekr-8x-i-pokolenie,zeekr-8x,I покоління,2026,,21635,мало даних
 zeekr-9x-i-pokolenie,zeekr-9x,I покоління,2024,,21398,мало даних
 zeekr-mix-i-pokolenie,zeekr-mix,I покоління,2024,,20929,мало даних
+dodge-ram-ii-pokolenie,dodge-ram,II покоління,2002,2005,19326,мало даних
