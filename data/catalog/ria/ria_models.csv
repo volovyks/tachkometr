@@ -1022,6 +1022,29 @@ ria_model_id,ria_brand_id,brand,model
 1301,30,Isuzu,VehiCross
 67762,30,Isuzu,WFR
 67797,30,Isuzu,Wizard
+65894,31,Jaguar,420
+53223,31,Jaguar,E-Pace
+1302,31,Jaguar,E-Type
+47194,31,Jaguar,F-Pace
+41406,31,Jaguar,F-Type
+53878,31,Jaguar,I-Pace
+2701,31,Jaguar,Mark 1
+65922,31,Jaguar,Mark 2
+65923,31,Jaguar,Mark IV
+65924,31,Jaguar,Mark IX
+65925,31,Jaguar,Mark V
+65926,31,Jaguar,Mark VII
+65927,31,Jaguar,Mark VIII
+65928,31,Jaguar,Mark X
+301,31,Jaguar,S-Type
+303,31,Jaguar,X-Type
+45713,31,Jaguar,XE
+2264,31,Jaguar,XF
+304,31,Jaguar,XJ
+307,31,Jaguar,XJ220
+308,31,Jaguar,XJ6
+311,31,Jaguar,XJS
+3190,31,Jaguar,XK
 65087,32,Jeep,Avenger
 314,32,Jeep,Cherokee
 1304,32,Jeep,CJ
@@ -1103,6 +1126,159 @@ ria_model_id,ria_brand_id,brand,model
 359,38,Lexus,SC
 65524,38,Lexus,TX
 53871,38,Lexus,UX
+35961,55,Nissan,100NS
+474,55,Nissan,100NX
+480,55,Nissan,180SX
+1494,55,Nissan,200SX
+31528,55,Nissan,240SX
+29432,55,Nissan,300ZX
+486,55,Nissan,350Z
+24931,55,Nissan,370Z
+30789,55,Nissan,70
+475,55,Nissan,AD
+487,55,Nissan,Almera
+3104,55,Nissan,Almera Classic
+488,55,Nissan,Almera Tino
+1495,55,Nissan,Altima
+63762,55,Nissan,Altra EV
+63763,55,Nissan,Aprio
+63425,55,Nissan,Ariya
+2481,55,Nissan,Armada
+33636,55,Nissan,Auster
+2868,55,Nissan,Avenir
+477,55,Nissan,Axxess
+31812,55,Nissan,Bassara
+63784,55,Nissan,Be-1
+489,55,Nissan,Bluebird
+63783,55,Nissan,Bluebird Sylphy
+63789,55,Nissan,Caball
+47955,55,Nissan,Caravan
+2928,55,Nissan,Cedric
+2320,55,Nissan,Cefiro
+490,55,Nissan,Cherry
+2329,55,Nissan,Cima
+37464,55,Nissan,Clipper
+63822,55,Nissan,Crew
+41512,55,Nissan,Cube
+63786,55,Nissan,Dayz
+63787,55,Nissan,Dayz Roox
+63791,55,Nissan,Dualis
+45255,55,Nissan,e-NV200
+3150,55,Nissan,Elgrand
+479,55,Nissan,Exa
+63785,55,Nissan,Expert
+42682,55,Nissan,Fairlady Z
+63790,55,Nissan,Figaro
+2612,55,Nissan,Frontier
+46893,55,Nissan,Fuga
+34847,55,Nissan,Gazelle
+2985,55,Nissan,Gloria
+2651,55,Nissan,GT-R
+63794,55,Nissan,Hardbody
+37032,55,Nissan,Homy
+63788,55,Nissan,Hypermini
+2076,55,Nissan,Interstar
+24932,55,Nissan,Juke
+63793,55,Nissan,Junior
+54621,55,Nissan,Kicks
+31502,55,Nissan,King Cab
+63795,55,Nissan,Kix
+2691,55,Nissan,Kubistar
+63797,55,Nissan,Lafesta
+3365,55,Nissan,Langley
+63796,55,Nissan,Lannia
+36420,55,Nissan,Largo
+63799,55,Nissan,Latio
+491,55,Nissan,Laurel
+63798,55,Nissan,Laurel Spirit
+36565,55,Nissan,Leaf
+3447,55,Nissan,Leopard
+18496,55,Nissan,Liberta Villa
+48212,55,Nissan,Liberty
+63807,55,Nissan,Livina
+63808,55,Nissan,Lucino
+63809,55,Nissan,Magnite
+35059,55,Nissan,March
+492,55,Nissan,Maxima
+494,55,Nissan,Micra
+2671,55,Nissan,Mistral
+63802,55,Nissan,Moco
+1730,55,Nissan,Murano
+70771,55,Nissan,N6
+70201,55,Nissan,N7
+2472,55,Nissan,Navara
+1975,55,Nissan,Note
+63801,55,Nissan,NP200
+2798,55,Nissan,NP300
+62946,55,Nissan,NV1500
+54339,55,Nissan,NV200
+63803,55,Nissan,NV250
+54340,55,Nissan,NV300
+63810,55,Nissan,NV350
+54341,55,Nissan,NV400
+63804,55,Nissan,NX
+70884,55,Nissan,NX 8
+63805,55,Nissan,Otti
+3372,55,Nissan,Paladin
+63806,55,Nissan,Pao
+1835,55,Nissan,Pathfinder
+495,55,Nissan,Patrol
+30337,55,Nissan,Pickup
+63812,55,Nissan,Pino
+31596,55,Nissan,Pintara
+33504,55,Nissan,Pixo
+63811,55,Nissan,Platina
+497,55,Nissan,Prairie
+38092,55,Nissan,Presage
+3366,55,Nissan,Presea
+63813,55,Nissan,President
+59690,55,Nissan,Primastar
+498,55,Nissan,Primera
+2954,55,Nissan,Pulsar
+2197,55,Nissan,Qashqai
+63407,55,Nissan,Qashqai e-Power
+2774,55,Nissan,Qashqai+2
+3266,55,Nissan,Quest
+3722,55,Nissan,R'nessa
+63829,55,Nissan,Rasheen
+2228,55,Nissan,Rogue
+60521,55,Nissan,Rogue Sport
+63814,55,Nissan,Roox
+50271,55,Nissan,S-Cargo
+63815,55,Nissan,Sabre
+50733,55,Nissan,Safari
+63816,55,Nissan,Sakura
+2689,55,Nissan,Sentra
+3139,55,Nissan,Serena
+501,55,Nissan,Silvia
+502,55,Nissan,Skyline
+63821,55,Nissan,Skyline Crossover
+33480,55,Nissan,Stagea
+503,55,Nissan,Stanza
+504,55,Nissan,Sunny
+3105,55,Nissan,Sylphy
+2034,55,Nissan,Teana
+56868,55,Nissan,Terra
+505,55,Nissan,Terrano
+506,55,Nissan,Terrano II
+2775,55,Nissan,TIIDA
+65711,55,Nissan,Tiida Latio
+2937,55,Nissan,Titan
+63823,55,Nissan,Townstar Combi
+2361,55,Nissan,Trade
+63825,55,Nissan,Truck
+63826,55,Nissan,Tsuru
+2662,55,Nissan,Urvan
+63827,55,Nissan,V-Drive
+56205,55,Nissan,Vanette
+2979,55,Nissan,Versa
+63828,55,Nissan,Versa Note
+476,55,Nissan,Violet
+40042,55,Nissan,Wingroad
+507,55,Nissan,X-Trail
+65129,55,Nissan,X-Trail e-Power
+1836,55,Nissan,Xterra
+63833,55,Nissan,Z
 37443,58,Peugeot,1007
 517,58,Peugeot,104
 518,58,Peugeot,106
