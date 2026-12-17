@@ -523,6 +523,12 @@ h2 .hq{vertical-align:.25em}
 .defb:hover{color:var(--ink)}
 .chkrow.chg{flex-wrap:wrap}
 .chkrow .defb{margin:0 0 0 .3rem}
+.tgl{position:relative; display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:3px; border-radius:999px; background:var(--field); border:1px solid var(--field-border)}
+.tgl::before{content:""; position:absolute; top:3px; bottom:3px; left:3px; width:calc((100% - 6px)/var(--n,2)); border-radius:999px; background:var(--ink); transform:translateX(calc(100% * var(--i,0))); transition:transform .18s ease}
+.tgl button{position:relative; z-index:1; padding:.5rem 1.1rem; border:0; background:none; color:var(--muted); font:inherit; font-weight:600; border-radius:999px; cursor:pointer; white-space:nowrap; transition:color .18s}
+.tgl button[aria-pressed="true"]{color:var(--bg)}
+@media (prefers-reduced-motion:reduce){ .tgl::before,.tgl button{transition:none} }
+@media (max-width:699px){ .prefs .f{flex:1 1 100%} .prefs .tgl{display:grid; width:100%} .tgl button{padding:.5rem .4rem} }
 .prefs{display:flex; flex-wrap:wrap; gap:1rem 1.5rem; align-items:flex-end}
 .prefs .f{min-width:11rem}
 .prefs .field select{text-align:left}
@@ -765,8 +771,8 @@ h2 .hq{vertical-align:.25em}
         <div class="panel">
           <h2>Вподобання</h2>
           <div class="prefs">
-            <div class="f"><label for="currency">Валюта</label><div class="field"><select id="currency"><option value="USD">$ Долар (USD)</option><option value="UAH">₴ Гривня (UAH)</option><option value="EUR">€ Євро (EUR)</option></select></div></div>
-            <div class="f"><label id="perL">Показувати витрати</label><div class="segs" role="group" aria-labelledby="perL" id="perSeg"><button type="button" data-period="month">На місяць</button><button type="button" data-period="year">На рік</button></div></div>
+            <div class="f"><label id="curL">Валюта</label><div class="tgl" role="group" aria-labelledby="curL" id="curSeg"><button type="button" data-currency="UAH">₴ Гривня</button><button type="button" data-currency="USD">$ Долар</button><button type="button" data-currency="EUR">€ Євро</button></div><select id="currency" hidden><option value="USD">$ Долар (USD)</option><option value="UAH">₴ Гривня (UAH)</option><option value="EUR">€ Євро (EUR)</option></select></div>
+            <div class="f"><label id="perL">Показувати витрати</label><div class="tgl" role="group" aria-labelledby="perL" id="perSeg"><button type="button" data-period="month">На місяць</button><button type="button" data-period="year">На рік</button></div></div>
           </div>
         </div>
         <details class="panel adv" id="pricePanel">
@@ -2065,7 +2071,11 @@ h2 .hq{vertical-align:.25em}
   function sameNum(a, b){ return Math.abs(+a - +b) < 1e-9 * Math.max(1, Math.abs(+b)); }
   function renderSettingsState(results){
     var sh = state.shared;
-    document.querySelectorAll("#perSeg button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-period") === (state.period === "month" ? "month" : "year"))); });
+    [["perSeg", "data-period", state.period === "month" ? "month" : "year"], ["curSeg", "data-currency", cur()]].forEach(function(t){
+      var bs = $(t[0]).querySelectorAll("button"), on = 0;
+      bs.forEach(function(b, i){ var p = b.getAttribute(t[1]) === t[2]; b.setAttribute("aria-pressed", String(p)); if (p) on = i; });
+      $(t[0]).style.setProperty("--n", bs.length); $(t[0]).style.setProperty("--i", on);
+    });
     document.querySelectorAll("#yearsSeg button").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-years") === +sh.years)); });
     document.querySelectorAll("#kmSeg button").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-km") === +sh.km)); });
     var hs = Math.round(Math.min(Math.max(+sh.homeShare, 0), 100));
@@ -2087,7 +2097,8 @@ h2 .hq{vertical-align:.25em}
     $("priceSum").textContent = pch ? "Змінено цін: " + pch + "." : "Ціни в Україні на грудень 2026. Змініть, якщо платите інакше.";
   }
   document.addEventListener("click", function(e){
-    var t = e.target.closest && e.target.closest("[data-years],[data-km],[data-def],[data-period]"); if (!t) return;
+    var t = e.target.closest && e.target.closest("[data-years],[data-km],[data-def],[data-period],[data-currency]"); if (!t) return;
+    if (t.hasAttribute("data-currency")){ $("currency").value = t.getAttribute("data-currency"); $("currency").dispatchEvent(new Event("change")); return; }
     if (t.hasAttribute("data-period")){ state.period = t.getAttribute("data-period") === "month" ? "month" : "year"; render(); return; }
     if (t.hasAttribute("data-years")) state.shared.years = +t.getAttribute("data-years");
     else if (t.hasAttribute("data-km")) state.shared.km = +t.getAttribute("data-km");
