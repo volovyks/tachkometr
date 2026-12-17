@@ -228,3 +228,177 @@ ria_model_id,ria_brand_id,brand,model
 1022,11,Cadillac,Catera
 35636,11,Cadillac,Cimarron
 35775,11,Cadillac,Convertible
+61690,11,Cadillac,CT4
+61691,11,Cadillac,CT4-V
+61692,11,Cadillac,CT5
+61693,11,Cadillac,CT5-V
+48788,11,Cadillac,CT6
+61694,11,Cadillac,CT6-V
+1023,11,Cadillac,CTS
+33947,11,Cadillac,CTS-V 
+1024,11,Cadillac,DE Ville
+31602,11,Cadillac,DTS
+1025,11,Cadillac,Eldorado
+43826,11,Cadillac,ELR
+1026,11,Cadillac,Escalade
+69378,11,Cadillac,Escalade IQ
+42680,11,Cadillac,Eureka
+1027,11,Cadillac,Evoq
+32737,11,Cadillac,Fleetwood
+1028,11,Cadillac,LSE
+66852,11,Cadillac,Lyriq
+60872,11,Cadillac,Series 62
+107,11,Cadillac,Seville
+1029,11,Cadillac,SRX
+2374,11,Cadillac,STS
+72140,11,Cadillac,Vistiq
+1030,11,Cadillac,Vizon
+1031,11,Cadillac,XLR
+54122,11,Cadillac,XT4
+47630,11,Cadillac,XT5
+59871,11,Cadillac,XT6
+39212,11,Cadillac,XTS
+63539,13,Chevrolet,1700
+63540,13,Chevrolet,2500
+63541,13,Chevrolet,Agile
+1035,13,Chevrolet,Alero
+63542,13,Chevrolet,Apache
+63543,13,Chevrolet,Ascona
+1036,13,Chevrolet,Astra
+62143,13,Chevrolet,Astro
+1854,13,Chevrolet,Avalanche
+1038,13,Chevrolet,Aveo
+63544,13,Chevrolet,Beat
+64515,13,Chevrolet,Beat Activ
+44318,13,Chevrolet,Beauville
+32247,13,Chevrolet,Bel Air
+1039,13,Chevrolet,Beretta
+110,13,Chevrolet,Blazer
+68831,13,Chevrolet,Blazer EV
+63545,13,Chevrolet,Bolt EUV
+51091,13,Chevrolet,Bolt EV
+52935,13,Chevrolet,C/K Series
+111,13,Chevrolet,Camaro
+1042,13,Chevrolet,Caprice
+2544,13,Chevrolet,Captiva
+69933,13,Chevrolet,Captiva Sport
+1043,13,Chevrolet,Cavalier
+32727,13,Chevrolet,Celebrity
+1044,13,Chevrolet,Celta
+45785,13,Chevrolet,Chevelle
+33621,13,Chevrolet,Citation
+57731,13,Chevrolet,City Express
+1045,13,Chevrolet,Classic
+1046,13,Chevrolet,Cobalt
+1856,13,Chevrolet,Colorado
+1047,13,Chevrolet,Corsa
+1048,13,Chevrolet,Corsica
+112,13,Chevrolet,Corvette
+3588,13,Chevrolet,Cruze
+30266,13,Chevrolet,DeLuxe
+35380,13,Chevrolet,El Camino
+2145,13,Chevrolet,Epica
+1049,13,Chevrolet,Equinox
+69174,13,Chevrolet,Equinox EV
+1050,13,Chevrolet,Evanda
+62145,13,Chevrolet,Express
+1857,13,Chevrolet,HHR
+1051,13,Chevrolet,Impala
+49145,13,Chevrolet,Kalos
+1052,13,Chevrolet,Lacetti
+3658,13,Chevrolet,Lanos
+1053,13,Chevrolet,Lumina
+63548,13,Chevrolet,Lumina APV
+1054,13,Chevrolet,Malibu
+43680,13,Chevrolet,Master
+1055,13,Chevrolet,Matiz
+62535,13,Chevrolet,Menlo
+1056,13,Chevrolet,Metro
+1057,13,Chevrolet,Monte Carlo
+1058,13,Chevrolet,Monza
+62902,13,Chevrolet,Nexia
+1059,13,Chevrolet,Niva
+55972,13,Chevrolet,Nova
+1060,13,Chevrolet,Nubira
+1061,13,Chevrolet,Omega
+30662,13,Chevrolet,Opala
+60513,13,Chevrolet,Optra
+35248,13,Chevrolet,Orlando
+64516,13,Chevrolet,Prisma
+31143,13,Chevrolet,Prizm
+35055,13,Chevrolet,R3500
+45178,13,Chevrolet,Rezzo
+2619,13,Chevrolet,S-10
+1853,13,Chevrolet,Silverado
+63538,13,Chevrolet,Silverado EV
+49816,13,Chevrolet,Sonic
+33345,13,Chevrolet,Spark
+68205,13,Chevrolet,Spark EV
+41017,13,Chevrolet,Spectrum
+43122,13,Chevrolet,SS
+1848,13,Chevrolet,SSR
+62148,13,Chevrolet,Starcraft
+1855,13,Chevrolet,Suburban
+1663,13,Chevrolet,Tacuma
+2070,13,Chevrolet,Tahoe
+42012,13,Chevrolet,Tracker
+32143,13,Chevrolet,TrailBlazer
+39774,13,Chevrolet,Trans Sport
+3229,13,Chevrolet,Traverse
+49443,13,Chevrolet,Trax
+37651,13,Chevrolet,Uplander
+2714,13,Chevrolet,Venture
+33783,13,Chevrolet,Volt
+51432,14,Chrysler,160
+113,14,Chrysler,180
+40508,14,Chrysler,200
+43394,14,Chrysler,300
+44297,14,Chrysler,300 S
+43386,14,Chrysler,300C
+3230,14,Chrysler,300M
+3107,14,Chrysler,Aspen
+115,14,Chrysler,Avenger
+1063,14,Chrysler,Cirrus
+1064,14,Chrysler,Concorde
+1065,14,Chrysler,Crossfire
+1066,14,Chrysler,Daytona
+3477,14,Chrysler,De Soto
+42158,14,Chrysler,Dynasty
+39779,14,Chrysler,ES
+116,14,Chrysler,Grand Voyager
+36434,14,Chrysler,HHR
+47319,14,Chrysler,Horizon
+33361,14,Chrysler,Imperial
+1668,14,Chrysler,Intrepid
+1665,14,Chrysler,Jeep Cherokee
+42494,14,Chrysler,Laser
+1067,14,Chrysler,LE Baron
+71524,14,Chrysler,Le Baron GTS
+1068,14,Chrysler,LHS
+1069,14,Chrysler,Neon
+118,14,Chrysler,New Yorker
+1070,14,Chrysler,Pacifica
+41951,14,Chrysler,Phantom
+1071,14,Chrysler,Prowler
+119,14,Chrysler,PT Cruiser
+3799,14,Chrysler,Reliant
+45840,14,Chrysler,Royal
+2737,14,Chrysler,Saratoga
+2322,14,Chrysler,Sebring
+3381,14,Chrysler,Simca
+1072,14,Chrysler,Stratus
+33194,14,Chrysler,Sunbeam
+40938,14,Chrysler,Tolbot
+1073,14,Chrysler,Town & Country
+121,14,Chrysler,Viper
+1074,14,Chrysler,Vision
+122,14,Chrysler,Voyager
+39591,15,Citroen,2CV
+1087,15,Citroen,Acadiane
+1086,15,Citroen,AMI
+125,15,Citroen,AX
+44403,15,Citroen,Axel
+59440,15,Citroen,Berlingo
+127,15,Citroen,BX
+3451,15,Citroen,C-Crosser
+40442,15,Citroen,C-Elysee
