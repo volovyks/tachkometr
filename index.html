@@ -432,12 +432,18 @@ h2 .hq{vertical-align:.25em}
 .ybars em{font-style:normal; font-size:.62rem; color:var(--muted); font-variant-numeric:tabular-nums}
 .ybars button.low em{color:#2E7D4F; font-weight:700}
 .ybars{height:8.4rem}
-.vact{margin:.1rem 0 .5rem}
 .list li.mrow{grid-template-columns:minmax(0,1fr) auto}
 .list li.mrow .row{grid-template-columns:minmax(0,1fr)}
 .mst{display:inline-block; margin-left:.4rem; font-size:.8rem; font-weight:650; color:var(--accent); vertical-align:middle}
-.vstar{display:inline-flex; align-items:center; gap:.3rem; font-weight:600; margin:0 .4rem .45rem 0; padding:.35rem .7rem}
-.vstar.on{border-color:var(--accent)}
+.resrow{display:flex; align-items:center; justify-content:space-between; gap:.75rem 1rem; flex-wrap:wrap}
+.resn{min-width:0}
+.cmpb{flex:none; display:inline-flex; align-items:center; gap:.6rem; min-height:42px; padding:.5rem 1.1rem; border-radius:10px; border:1.5px solid var(--accent); background:var(--accent); color:#1b1b1b; font:inherit; font-weight:650; font-size:.95rem; cursor:pointer}
+.cmpb:hover{filter:brightness(1.06)}
+.cmpb.on{background:transparent; color:var(--ink)}
+.cmpb.on .x{color:var(--muted); font-size:.85rem}
+.cmpb.on:hover .x{color:var(--ink)}
+.cmpb:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+@media (max-width:699px){ .cmpb{width:100%; justify-content:center} }
 .ychart .lbl{display:block; font-size:.78rem; font-weight:600; margin-bottom:.3rem}
 .ychart .lbl small{font-weight:400; color:var(--muted); margin-left:.3rem}
 .ybars{display:flex; gap:3px; align-items:stretch; overflow-x:auto; scrollbar-width:none}
@@ -600,7 +606,7 @@ h2 .hq{vertical-align:.25em}
     <p class="slogan">Скільки авто коштує насправді, а не на ціннику</p>
   </div></a>
   <div class="brand-desc">
-    <p class="lede"><b>Як почати:</b> у <button type="button" class="hlink" data-goto="browse">Каталозі</button> відкрийте модель і позначте ☆ версії, що подобаються, а в <button type="button" class="hlink" data-goto="compare">Порівнянні</button> побачите, скільки кожне коштує на рік і за десять років.</p>
+    <p class="lede"><b>Як почати:</b> у <button type="button" class="hlink" data-goto="browse">Каталозі</button> відкрийте модель і додайте до порівняння версії, що подобаються, а в <button type="button" class="hlink" data-goto="compare">Порівнянні</button> побачите, скільки кожне коштує на рік і за десять років.</p>
     <a class="fbhead" data-fb data-goatcounter-click="feedback" data-goatcounter-title="Відгук" href="#" target="_blank" rel="noopener" aria-label="Залишити відгук" hidden>💬<span class="fbt"> Відгук</span></a>
     <p class="saved" id="dataStatus">Завантаження авто…</p>
   </div>
@@ -634,7 +640,7 @@ h2 .hq{vertical-align:.25em}
         <div class="bmain">
           <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount"></span><button type="button" class="freset" data-freset hidden>Скинути фільтри</button></h3>
             <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="total">Витрати/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
-          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель. Відкрийте її, оберіть покоління, модифікацію і рік, і натисніть ☆, щоб додати цю версію до порівняння. Обрані версії стоять угорі. Знак ≈ означає орієнтовну ціну.</p>
+          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель. Відкрийте її, оберіть покоління, модифікацію і рік, і натисніть «До порівняння». Обрані версії стоять угорі. Знак ≈ означає орієнтовну ціну.</p>
           <div id="carList"><div id="restList"></div></div>
         </div>
       </div>
@@ -646,7 +652,7 @@ h2 .hq{vertical-align:.25em}
 <g transform="translate(214 18)"><rect width="34" height="34" rx="7" fill="#1F4E9B"/><text x="17" y="26" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Arial,Helvetica,sans-serif">P</text><rect x="15" y="34" width="4" height="62" fill="var(--muted)" opacity=".6"/></g>
 <g transform="translate(144 55)"><path d="M2 24 Q2 14 10 12 L16 4 Q18 2 22 2 H34 Q38 2 40 5 L45 12 Q52 13 52 22 V26 H2Z" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="13" cy="27" r="5" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="3 3"/><circle cx="41" cy="27" r="5" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="3 3"/></g></svg>
         <p class="ejoke">Тут порожньо, як на парковці о п’ятій ранку.</p>
-        <p class="ehint">Відкрийте кілька моделей у Каталозі й додайте ☆ версії, що подобаються, і ТачкоМетр порахує, у скільки кожне обійдеться за рік і за десять років.</p>
+        <p class="ehint">Відкрийте кілька моделей у Каталозі й додайте до порівняння версії, що подобаються, і ТачкоМетр порахує, у скільки кожне обійдеться за рік і за десять років.</p>
         <button type="button" class="btn primary" data-goto="browse">Перейти в Каталог</button></div>
       <div class="viz" id="vizArea" aria-live="polite">
       <div class="panel full">
@@ -1150,8 +1156,9 @@ h2 .hq{vertical-align:.25em}
       '<div class="dtbar"><span class="dtbn">' + esc(label(c)) + '</span><button type="button" class="dtx" data-dt-close aria-label="Закрити">✕</button></div>' +
       '<div class="head">' + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span><button type="button" class="copy" data-copy="' + esc(label(c)) + '">Копіювати назву</button></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span>' + tagChips(c) + '' + '</div>' +
       '</div></div>' + pickerHtml(c) +
-      '<p class="big">' + esc(money(x.total)) + ' <span style="font-size:1rem; font-weight:400; color:var(--muted); font-stretch:100%">на рік</span></p>' +
-      '<p class="sub">' + esc(money(x.total/12)) + ' на місяць' + (x.perKm !== null ? ', ' + esc(money(x.perKm, 2)) + ' за км' : '') + '. ' + diff + '</p>' +
+      '<div class="resrow"><div class="resn"><p class="big">' + esc(money(x.total)) + ' <span style="font-size:1rem; font-weight:400; color:var(--muted); font-stretch:100%">на рік</span></p>' +
+      '<p class="sub">' + esc(money(x.total/12)) + ' на місяць' + (x.perKm !== null ? ', ' + esc(money(x.perKm, 2)) + ' за км' : '') + '. ' + diff + '</p></div>' +
+      '<button type="button" class="cmpb' + (c.star ? ' on' : '') + '" data-star="' + esc(c.id) + '" aria-pressed="' + !!c.star + '" title="' + (c.star ? 'Натисніть, щоб прибрати з порівняння' : 'Додати цю версію до порівняння') + '">' + (c.star ? '<span>✓ У порівнянні</span><span class="x" aria-hidden="true">✕</span>' : '+ До порівняння') + '</button></div>' +
       '<h4>Авто</h4><ul class="specs">' + carData.map(function(sp){ return '<li>' + esc(sp[0]) + '<strong>' + esc(sp[1]) + '</strong></li>'; }).join("") + '</ul>' +
       '<p class="links">' + (ria ? '<a href="' + esc(ria.url) + '" target="_blank" rel="noopener">' + (ria.exact ? 'Оголошення на AUTO.RIA' : 'Усі ' + esc(brandOf(c)) + (c.year > 0 ? ' ' + c.year : '') + ' на AUTO.RIA') + '</a> · ' : '') + '<a href="https://www.google.com/search?q=' + q + '" target="_blank" rel="noopener">Пошук в інтернеті</a></p>' +
       '<h4>Скільки коштує' + hq("total") + '</h4><div class="rbar">' + bar + '</div><ul class="rows">' + rows + '</ul>' +
@@ -1252,7 +1259,6 @@ h2 .hq{vertical-align:.25em}
     var pr = pool.map(function(o){ return o.value; });
     return '<div class="vpicker"><p class="vsum">' + esc(modelInfo(c).model) + ': ' + pool.length + ' ' + plural(pool.length, "версія", "версії", "версій") + ', ' + esc(yearSpan(pool)) + ', ' + esc(money(Math.min.apply(null, pr))) + (Math.max.apply(null, pr) > Math.min.apply(null, pr) ? '–' + esc(money(Math.max.apply(null, pr))) : '') + '.' +
       (best && best !== c ? ' <button type="button" class="linkb" data-pick-id="' + esc(best.id) + '">Найдешевша у володінні: ' + esc(modelInfo(best).ver || "") + ' ' + best.year + '</button>' : (best === c && pool.length > 1 ? ' <span class="okb">Це найдешевша у володінні.</span>' : '')) + '</p>' + html +
-      '<p class="vact"><button type="button" class="btn vstar' + (c.star ? ' on' : '') + '" data-star="' + esc(c.id) + '">' + (c.star ? '★ У порівнянні · прибрати' : '☆ Додати цю версію до порівняння') + '</button></p>' +
       (hiddenN || pickAll ? '<p class="vsum"><button type="button" class="linkb" data-pick-all>' + (pickAll ? 'Лише ті, що підходять під фільтри' : 'Показати ще ' + hiddenN + ', які не підходять під фільтри') + '</button></p>' : '') + '</div>';
   }
   function pickVariant(c, dimK, val){
@@ -1658,7 +1664,7 @@ h2 .hq{vertical-align:.25em}
   function renderStarred(results){
     var cars = sortCars(state.cars.filter(function(c){ return c.star; }), results);
     var starredN = cars.length;
-    if (!starredN){ $("starSub").textContent = "Відкрийте модель у каталозі й натисніть «☆ Додати цю версію до порівняння», і вона з’явиться тут."; $("starCmp").innerHTML = '<div class="empty">Поки немає позначених авто.</div>'; return; }
+    if (!starredN){ $("starSub").textContent = "Відкрийте модель у каталозі й натисніть «До порівняння», і вона з’явиться тут."; $("starCmp").innerHTML = '<div class="empty">Поки немає позначених авто.</div>'; return; }
     $("starSub").textContent = "Позначено: " + starredN + ", у тому ж порядку, що й рейтинг. Зеленим — найкраще в кожному рядку. Натисніть на назву, щоб відкрити авто; якщо авто багато, гортайте вбік.";
     var R = cars.map(function(c){ return results[c.id]; }), minTotal = Math.min.apply(null, R.map(function(x){ return x.total; }));
     var dash = "\u2014";
