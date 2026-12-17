@@ -20,7 +20,9 @@
 <meta name="twitter:title" content="ТачкоМетр — скільки авто коштує насправді">
 <meta name="twitter:description" content="Скільки авто коштує насправді: пальне, страховка, ремонти й знецінення — сума на рік і за 10 років для 6 000+ авто 2004–2026 років з українського ринку.">
 <meta name="twitter:image" content="https://volovyks.github.io/tachkometr/og-image.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='#1F2A33'/%3E%3Cg transform='translate(-1.5 -2)'%3E%3Cpath d='M12 44A20 20 0 0 1 25.2 25.2' fill='none' stroke='#5B6875' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M29 24.2A20 20 0 0 1 42 26.7' fill='none' stroke='#E6B422' stroke-width='5.5' stroke-linecap='round'/%3E%3Ccircle cx='49.5' cy='34' r='9' fill='#E6B422'/%3E%3Ctext x='49.5' y='38.3' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='12.5' font-weight='700' fill='#1F2A33'%3E%E2%82%B4%3C/text%3E%3Cpath d='M32 44L41.5 38.5' stroke='#E6B422' stroke-width='3.6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='44' r='4.6' fill='#E6B422'/%3E%3Ccircle cx='32' cy='44' r='1.8' fill='#1F2A33'/%3E%3C/g%3E%3C/svg%3E%0A">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="ТачкоМетр: an interactive Ukrainian-language calculator of the true yearly cost of owning a car (fuel or charging, insurance, servicing, depreciation, one-off buying costs and investment returns forgone). Browse 6,000+ cars from model years 2004–2026, star the ones you like and compare their yearly and ten-year costs, performance and specs side by side.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,6 +170,7 @@ button{font:inherit}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cmp td.best{color:#6DB38A} }
 .cicon{display:inline-block; vertical-align:-2px; margin-right:.4rem; flex:none}
 .chips button .cicon{vertical-align:-1px; margin-right:.25rem}
+.list .row .nm > .cicon, .simlist .cicon{width:44px !important}
 .cicon[data-car]{cursor:pointer; border-radius:4px}
 .row .nm,.rrow .nm{-webkit-user-select:text; user-select:text}
 .dt h3 .nmtext{-webkit-user-select:all; user-select:all; cursor:text}
@@ -191,7 +194,8 @@ dialog.details::backdrop{background:rgba(20,24,28,.45)}
 .dt .tags .tag{margin-left:0; margin-right:.3rem}
 .dt .big{font-size:2rem; font-weight:700; font-stretch:75%; letter-spacing:-.01em; font-variant-numeric:tabular-nums; line-height:1.1; margin:.2rem 0 .1rem}
 .dt .sub{margin:0 0 .9rem}
-.simlist .price small{font-weight:400; color:var(--muted); margin-left:.1rem}
+.simlist .price{white-space:nowrap}
+.dt .simlist .price small{display:inline; font-weight:400; color:var(--muted); margin-left:.1rem}
 .simlist .cicon{pointer-events:none}
 .simlist .row .nm{white-space:normal}
 @media (max-width:520px){ .simlist .cicon{display:none} }
@@ -208,6 +212,8 @@ dialog.details::backdrop{background:rgba(20,24,28,.45)}
 .dt .acts{display:flex; flex-wrap:wrap; gap:.4rem; justify-content:flex-end; margin-top:1.1rem; padding-top:1rem; border-top:1px solid var(--line)}
 .dt .acts .btn{padding:.55rem 1.4rem; font-weight:600}
 .dt .dttags{margin-top:.4rem}
+.dt .dttags > label{font-size:.85rem; font-weight:600; color:var(--muted); margin:.2rem 0 .4rem}
+.dt .dttags > label .muted{font-weight:400}
 /* user tags: a soft tint of one of eight hues, picked from the tag's text so a tag keeps its colour everywhere */
 .utag{--tc:var(--c1); display:inline-flex; align-items:center; gap:.3rem; font-size:.72rem; line-height:1.3; padding:.08rem .5rem; border-radius:999px; color:var(--ink); background:color-mix(in srgb, var(--tc) 18%, transparent); border:1px solid color-mix(in srgb, var(--tc) 55%, transparent); margin-left:.35rem; vertical-align:middle; white-space:nowrap}
 .utag::before{content:""; width:.45rem; height:.45rem; border-radius:50%; background:var(--tc); flex:none}
@@ -273,7 +279,7 @@ dialog.details::backdrop{background:rgba(20,24,28,.45)}
 .sliderlbl{display:flex; justify-content:space-between; font-size:.85rem; font-weight:600; font-variant-numeric:tabular-nums}
 .slider .saved{margin-top:.3rem}
 
-.browse{display:grid; gap:1rem}
+.browse{display:grid; grid-template-columns:minmax(0,1fr); gap:1rem}
 @media (min-width:900px){
   .browse{grid-template-columns:320px minmax(0,1fr); gap:2.5rem; align-items:start}
   .bside{position:sticky; top:4.2rem; max-height:calc(100dvh - 5rem); overflow-y:auto; padding-right:.4rem}
@@ -394,10 +400,10 @@ h2 .hq{vertical-align:.25em}
 .panel h2{font-size:1.12rem; font-weight:700; letter-spacing:-.005em}
 .viz{display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem; position:static; max-height:none; overflow:visible; padding:0}
 .viz .panel{grid-column:auto}
-.settings{display:grid; gap:1.25rem; margin:0 auto}
+.settings{display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem; margin:0 auto}
 .how{border-top:0; padding-top:.4rem}
 .cmp th:first-child,.cmp td:first-child{background:var(--surface)}
-#pane-compare .legend{justify-content:center}
+#pane-compare .legend{justify-content:flex-start; padding:0}
 #pane-compare .sub{max-width:80ch}
 .cmpEmpty{text-align:center; padding:3rem 1rem; background:var(--surface)}
 .filters summary{gap:.75rem} .filters summary .cnt{text-align:right}
@@ -510,9 +516,11 @@ h2 .hq{vertical-align:.25em}
 @media (max-width:699px){ .setbar{justify-content:space-between; flex-wrap:nowrap} .setbar .saved{flex:1 1 auto; min-width:0; font-size:.78rem} .setbar .btn{flex:none} }
 .setbar .btn{font-weight:600; display:inline-flex; align-items:center; gap:.45rem}
 .setbar .btn .ri{width:1.15em; height:1.15em; flex:none}
-.segs{display:flex; flex-wrap:wrap; gap:.35rem}
-.segs button{min-width:2.6rem; padding:.5rem .75rem; border:1px solid var(--field-border); background:var(--field); color:var(--ink); border-radius:8px; font:inherit; font-weight:600; font-variant-numeric:tabular-nums; cursor:pointer}
-.segs button:hover{border-color:var(--ink)}
+#fbWrap:not([hidden]){display:block; margin-top:.3rem}
+/* choices share one look: a pill track with the chosen option filled (years, km, toggles); typed values stay in square fields */
+.segs{display:inline-flex; flex-wrap:wrap; gap:2px; padding:3px; border-radius:999px; background:var(--field); border:1px solid var(--field-border); box-sizing:border-box}
+.segs button{min-width:2.6rem; padding:.5rem .85rem; border:0; background:none; color:var(--muted); border-radius:999px; font:inherit; font-weight:600; font-variant-numeric:tabular-nums; cursor:pointer}
+.segs button:hover{color:var(--ink)}
 .segs button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 .segf + .segf{margin-top:1.1rem}
 .segrow{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
@@ -529,12 +537,13 @@ h2 .hq{vertical-align:.25em}
 .adv > summary h2{margin:0; display:inline-flex; align-items:center; gap:.4rem}
 .settings .subh + .grid > .f label{min-height:0}
 .adv > summary .saved{font-weight:400}
-.how.panel{max-width:none; margin-top:0; border:1px solid var(--line)}
+.how.panel{max-width:none; margin-top:0; border:1px solid var(--line); padding-top:1.25rem}
+@media (max-width:699px){ .how.panel{padding-top:1rem} }
 .how.panel > :not(summary){max-width:74ch}
 .adv > summary h2::after{content:""; width:.45em; height:.45em; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .15s}
 .adv[open] > summary h2::after{transform:rotate(-135deg) translateY(-1px)}
 .adv[open] > summary{margin-bottom:1rem}
-.f.chg .field, .f.chg .segs button[aria-pressed="true"]{box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent)}
+.f.chg .field, .f.chg .segs{box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent)}
 .f.chg > label, .chkrow.chg span{color:var(--ink); font-weight:600}
 .defb{display:inline-block; align-self:flex-start; margin-top:.35rem; padding:0; border:0; background:none; color:var(--muted); font:inherit; font-size:.76rem; cursor:pointer; text-decoration:underline dotted; text-underline-offset:2px}
 .defb:hover{color:var(--ink)}
@@ -576,7 +585,8 @@ h2 .hq{vertical-align:.25em}
 .settings .slider, .settings .chkrow{margin-top:1.15rem}
 .settings .panel > .pnote + .pnote{margin-top:.5rem}
 .settings .field{min-height:2.75rem}
-.settings .segs button{height:2.75rem; padding-top:0; padding-bottom:0}
+.settings .segs{height:2.75rem; flex-wrap:nowrap}
+.settings .segs button{height:100%; padding-top:0; padding-bottom:0}
 .settings .tgl{height:2.75rem; box-sizing:border-box}
 .settings .tgl button{padding-top:0; padding-bottom:0}
 .settings .f > label{margin-bottom:.4rem}
@@ -804,7 +814,7 @@ h2 .hq{vertical-align:.25em}
         <div class="panel">
           <h2>Інші типові витрати</h2>
           <div class="f segf"><label id="kaskoL">КАСКО<button type="button" class="hq" data-help="kasko" aria-label="Пояснення">?</button><small class="lnote">обов’язкову ОСЦПВ рахуємо завжди</small></label><div class="tgl" role="group" aria-labelledby="kaskoL" data-for="kasko"><button type="button" data-v="0">Ні</button><button type="button" data-v="1">Міні</button><button type="button" data-v="2">Повне</button></div><select id="kasko" hidden><option value="0">Ні</option><option value="1">Міні-КАСКО</option><option value="2">Повне КАСКО</option></select></div>
-          <div class="f segf"><label id="svcL">Де обслуговуєте авто<button type="button" class="hq" data-help="svcMode" aria-label="Пояснення">?</button></label><div class="tgl" role="group" aria-labelledby="svcL" data-for="svcMode"><button type="button" data-v="1">Дилер</button><button type="button" data-v="0">Незалежне СТО</button><button type="button" data-v="2">Сам</button></div><select id="svcMode" hidden><option value="0">Незалежне СТО</option><option value="1">Дилер</option><option value="2">Сам</option></select></div>
+          <div class="f segf"><label id="svcL">Де обслуговуєте авто<button type="button" class="hq" data-help="svcMode" aria-label="Пояснення">?</button></label><div class="tgl" role="group" aria-labelledby="svcL" data-for="svcMode"><button type="button" data-v="1">Дилер</button><button type="button" data-v="0">СТО</button><button type="button" data-v="2">Сам</button></div><select id="svcMode" hidden><option value="0">СТО</option><option value="1">Дилер</option><option value="2">Сам</option></select></div>
           <div class="grid one">
             <div class="f"><label for="parkMonth">Паркування, мийка, штрафи<button type="button" class="hq" data-help="park" aria-label="Пояснення">?</button></label><div class="field"><input id="parkMonth" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="міс">$/міс</span></div></div>
           </div>
@@ -861,7 +871,7 @@ h2 .hq{vertical-align:.25em}
   <dialog class="details" id="details" aria-label="Деталі авто"><div class="dt" id="dtBody"></div>
   </dialog>
 
-  <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на 16 грудня 2026 року. Перед покупкою перевіряйте конкретне авто.<span id="fbWrap" hidden> · <a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
+  <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на 16 грудня 2026 року. Перед покупкою перевіряйте конкретне авто.<span id="fbWrap" hidden><a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
 </main>
 <script>
 (function(){
@@ -1110,7 +1120,7 @@ h2 .hq{vertical-align:.25em}
     sell: ["Скільки ви втратите при продажі на торгу чи на перекупі, у відсотках від ринкової ціни авто наприкінці.", "dep"],
     evloss: ["Електромобіль бере з розетки більше, ніж показує паспорт: частина енергії губиться при зарядці. Взимку ще більше йде на обігрів салону й батареї, тому додаємо надбавку на холодні місяці.", "energy"],
     city: ["Яку частку кілометрів ви проїжджаєте містом, а яку трасою. У таблиці — змішана витрата (50/50). У місті бензинове чи дизельне авто їсть до 20% більше, на трасі до 15% менше. Гібрид і електромобіль навпаки: у місті економніші (рекуперація), на трасі витрачають більше — електромобіль до 20%.", "km"],
-    svcMode: ["Де робите планове ТО і ремонти. Незалежне СТО — базові ціни. Дилер: ТО ≈1,6 раза дорожче, ремонти ≈1,3 раза. Сам: ТО ≈0,6 (платите лише за запчастини й оливу), ремонти ≈0,8 — складне все одно везете на СТО.", "maint"],
+    svcMode: ["Де робите планове ТО і ремонти. СТО (незалежний сервіс) — базові ціни. Дилер: ТО ≈1,6 раза дорожче, ремонти ≈1,3 раза. Сам: ТО ≈0,6 (платите лише за запчастини й оливу), ремонти ≈0,8 — складне все одно везете на СТО.", "maint"],
     gbo: ["Вже стоїть — рахуємо дешевший газ і обслуговування. Поставлю — ще й установку ≈{gboCost} (≈{gboCostDI} для безпосереднього уприскування), поділену на роки. Дизелі, гібриди й електромобілі не змінюються.", "gbo"],
     years: ["Скільки років ви плануєте їздити цим авто, перш ніж продати. Що довше, то менше на рік припадає втрати вартості й разових витрат, але ремонти з роками дорожчають, а податок на розкіш може зникнути.", "dep"],
     prices: ["Ціни, за якими ми рахуємо пальне й зарядку. Поставте свої, якщо у вас інші.", "assume"],
@@ -1415,7 +1425,7 @@ h2 .hq{vertical-align:.25em}
     var sim = similarCars(c, 5); if (!sim.length) return "";
     return '<h4>Схожі авто</h4><p class="sub" style="margin:-.2rem 0 .5rem">Той самий тип кузова; спершу найближчі за ціною, далі за розміром, потужністю, розгоном і кількістю місць. Натисніть, щоб відкрити цю версію.</p><ul class="list simlist">' + sim.map(function(o){
       var x = calc(o), g = genOf(o), meta = [g, modLabel(o, [o]), priceOf(o) + " покупка"].filter(Boolean).join(", ");
-      return '<li class="mrow"><button type="button" class="row" data-select="' + esc(o.id) + '"><span class="nm">' + iconFor(o) + esc(modelInfo(o).model) + '<span class="yr">' + esc(o.year || "") + '</span><span class="meta">' + esc(meta) + '</span></span></button><span class="price">' + esc(money(x.total)) + '<small>/рік</small></span></li>';
+      return '<li class="mrow"><button type="button" class="row" data-select="' + esc(o.id) + '"><span class="nm">' + iconFor(o) + esc(modelInfo(o).model) + '<span class="yr">' + esc(o.year || "") + '</span><span class="meta">' + esc(meta) + '</span></span></button><span class="price">' + esc(pm(x.total)) + '<small>' + perU() + '</small></span></li>';
     }).join("") + '</ul>';
   }
   function closeDetails(){ var dlg = $("details"); if (dlg.close && dlg.open) dlg.close(); else dlg.removeAttribute("open"); }
