@@ -57192,6 +57192,225 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 200220,13398,1.5 АТ (109 к.с.),1.5,109,petrol,auto,
 200218,13398,1.5 АТ (109 к.с.) 4WD,1.5,109,petrol,auto,AWD
 200215,13398,1.5 МТ (109 к.с.) 4WD,1.5,109,petrol,manual,AWD
+200253,13399,1.5 АТ (105 к.с.),1.5,105,petrol,auto,
+200252,13399,1.5 МТ (105 к.с.),1.5,105,petrol,manual,
+200302,13401,2.4 FHEV CVT (150 к.с.),2.4,150,hybrid,cvt,
+200327,13405,2.4 FHEV CVT (150 к.с.),2.4,150,hybrid,cvt,
+200432,276,4.6 АТ (310 к.с.),4.6,310,petrol,auto,
+200431,276,4.6 АТ (310 к.с.) 4WD,4.6,310,petrol,auto,AWD
+200446,276,4.7 АТ (273 к.с.),4.7,273,petrol,auto,
+200445,276,4.7 АТ (273 к.с.) 4WD,4.7,273,petrol,auto,AWD
+200449,276,5.7 АТ (381 к.с.),5.7,381,petrol,auto,
+200448,276,5.7 АТ (381 к.с.) 4WD,5.7,381,petrol,auto,AWD
+131145,3686,5.7 AT (381 к.с.),5.7,381,petrol,auto,
+200462,3686,5.7 AT (381 к.с.) 4WD,5.7,381,petrol,auto,AWD
+200482,9437,3.5 i-FORCE MAX ECT-i (437 к.с.),3.5,437,petrol,,
+200515,9437,3.5 i-FORCE MAX ECT-i (437 к.с.) 4WD,3.5,437,petrol,,AWD
+200434,13423,4.7 АТ (240 к.с.),4.7,240,petrol,auto,
+200435,13423,4.7 АТ (240 к.с.) 4WD,4.7,240,petrol,auto,AWD
+200439,13426,4.7 АТ (282 к.с.),4.7,282,petrol,auto,
+200440,13426,4.7 АТ (282 к.с.) 4WD,4.7,282,petrol,auto,AWD
+200613,277,2.7 АТ (187 к.с.),2.7,187,petrol,auto,
+200610,277,3.5 AT (266 к.с.),3.5,266,petrol,auto,
+1138,277,3.5 AT (266 к.с.) 4WD,3.5,266,petrol,auto,AWD
+200660,3727,3.5 АТ (266 к.с.),3.5,266,petrol,auto,
+200661,3727,3.5 АТ (266 к.с.) 4WD,3.5,266,petrol,auto,AWD
+200664,3727,3.5 АТ (296 к.с.),3.5,296,petrol,auto,
+200665,3727,3.5 АТ (296 к.с.) 4WD,3.5,296,petrol,auto,AWD
+138676,3728,3.5 AT (296 к.с.),3.5,296,petrol,auto,
+138677,3728,3.5 AT (296 к.с.) AWD,3.5,296,petrol,auto,AWD
+200709,9399,2.5 FHEV eCVT (245 к.с.),2.5,245,hybrid,,
+200718,9399,2.5 FHEV eCVT (245 к.с.) AWD,2.5,245,hybrid,,AWD
+200569,13448,3.3 АТ (215 к.с.),3.3,215,petrol,auto,
+200572,13448,3.3 АТ (215 к.с.) 4WD,3.3,215,petrol,auto,AWD
+200584,13448,3.3 АТ (230 к.с.),3.3,230,petrol,auto,
+200586,13448,3.3 АТ (230 к.с.) 4WD,3.3,230,petrol,auto,AWD
+200597,13451,3.5 АТ (266 к.с.),3.5,266,petrol,auto,
+200598,13451,3.5 АТ (266 к.с.) 4WD,3.5,266,petrol,auto,AWD
+200756,13468,1.5 CVT (110 к.с.),1.5,110,petrol,cvt,
+200755,13468,1.5 АТ (105 к.с.) 4WD,1.5,105,petrol,auto,AWD
+200766,13470,1.5 CVT (110 к.с.),1.5,110,petrol,cvt,
+200765,13470,1.5 АТ (105 к.с.) 4WD,1.5,105,petrol,auto,AWD
+200774,13473,1.5 CVT (110 к.с.),1.5,110,petrol,cvt,
+200773,13473,1.5 АТ (105 к.с.) 4WD,1.5,105,petrol,auto,AWD
+200776,13474,1.5 CVT (103 к.с.) 4WD,1.5,103,petrol,cvt,AWD
+200777,13474,1.5 CVT (109 к.с.),1.5,109,petrol,cvt,
+200775,13474,1.5 FHEV CVT (74 к.с.),1.5,74,hybrid,cvt,
+200783,13476,1.5 CVT (109 к.с.),1.5,109,petrol,cvt,
+200782,13476,1.5 CVT-i (103 к.с.) 4WD,1.5,103,petrol,cvt,AWD
+200780,13476,1.5 FHEV CVT (74 к.с.),1.5,74,hybrid,cvt,
+200902,13492,4.3 АТ (280 к.с.),4.3,280,petrol,auto,
+200952,13499,1.3 CVT (95 к.с.),1.3,95,petrol,cvt,
+200953,13499,1.3 CVT (95 к.с.) 4WD,1.3,95,petrol,cvt,AWD
+200984,13499,1.5 CVT (109 к.с.),1.5,109,petrol,cvt,
+200990,13509,1.3 CVT (95 к.с.),1.3,95,petrol,cvt,
+200991,13509,1.3 CVT (95 к.с.) 4WD,1.3,95,petrol,cvt,AWD
+200992,13509,1.5 CVT (109 к.с.),1.5,109,petrol,cvt,
+203680,13775,1.4L (92 к.с),1.4,92,petrol,,
+203681,13775,1.4L АТ (92 к.с),1.4,92,petrol,auto,
+203696,13776,1.4L (92 к.с),1.4,92,petrol,,
+203697,13776,1.4L АТ (92 к.с),1.4,92,petrol,auto,
+200559,13449,1.4d MT (72 к.с),1.4,72,diesel,manual,
+200561,13449,1.5 AT (105 к.с) 4WD,1.5,105,petrol,auto,AWD
+200563,13449,1.5 AT (109 к.с),1.5,109,petrol,auto,
+200560,13449,1.5 MT (105 к.с) 4WD,1.5,105,petrol,manual,AWD
+200562,13449,1.5 MT (109 к.с),1.5,109,petrol,manual,
+200589,13450,1.5 CVT (103 к.с) 4WD,1.5,103,petrol,cvt,AWD
+200594,13450,1.5 CVT (109 к.с),1.5,109,petrol,cvt,
+200779,13475,2.0 AT (197 к.с),2.0,197,petrol,auto,
+200781,13475,2.0 AT (258 к.с),2.0,258,petrol,auto,
+200778,13475,3.0 AT (340 к.с),3.0,340,petrol,auto,
+200784,13475,3.0 AT (387 к.с),3.0,387,petrol,auto,
+200785,13475,3.0 MT (387 к.с),3.0,387,petrol,manual,
+201172,13524,2.5G MT (144 к.с),2.5,144,petrol,manual,
+201174,13524,2.7 AT (158 к.с),2.7,158,petrol,auto,
+201173,13524,2.7 AT (158 к.с) 4WD,2.7,158,petrol,auto,AWD
+201175,13524,2.7 MT (158 к.с),2.7,158,petrol,manual,
+201176,13524,2.7 MT (158 к.с) 4WD,2.7,158,petrol,manual,AWD
+201178,13524,3.0 AT (163 к.с),3.0,163,petrol,auto,
+201177,13524,3.0 AT (163 к.с) 4WD,3.0,163,petrol,auto,AWD
+201179,13524,4.0 AT (235 к.с) 4WD,4.0,235,petrol,auto,AWD
+201180,13524,4.0 MT (235 к.с) 4WD,4.0,235,petrol,manual,AWD
+201183,13555,2.5 MT TD (102 к.с),2.5,102,diesel,manual,
+201182,13555,2.5 TD MT (102 к.с) 4WD,2.5,102,diesel,manual,AWD
+201184,13555,2.7 AT (160 к.с),2.7,160,petrol,auto,
+201185,13555,2.7 AT (160 к.с) 4WD,2.7,160,petrol,auto,AWD
+201187,13555,3.0d MT (163 к.с) AWD,3.0,163,diesel,manual,AWD
+201188,13555,4.0 MT (238 к.с),4.0,238,petrol,manual,
+201189,13555,4.0 MT (238 к.с) 4WD,4.0,238,petrol,manual,AWD
+201190,13557,2.5G MT (144 к.с),2.5,144,petrol,manual,
+201191,13557,2.7 AT (158 к.с),2.7,158,petrol,auto,
+201192,13557,2.7 AT (158 к.с) 4WD,2.7,158,petrol,auto,AWD
+201193,13557,2.7 MT (158 к.с),2.7,158,petrol,manual,
+201194,13557,2.7 MT (158 к.с) 4WD,2.7,158,petrol,manual,AWD
+201196,13557,3.0 AT (163 к.с),3.0,163,petrol,auto,
+201195,13557,3.0 AT (163 к.с) 4WD,3.0,163,petrol,auto,AWD
+201197,13557,4.0 AT (235 к.с) 4WD,4.0,235,petrol,auto,AWD
+201198,13557,4.0 MT (235 к.с) 4WD,4.0,235,petrol,manual,AWD
+201206,13558,2.4d AT (150 к.с),2.4,150,diesel,auto,
+201207,13558,2.4d MT (150 к.с),2.4,150,diesel,manual,
+201201,13558,2.7 AT (166 к.с),2.7,166,petrol,auto,
+201200,13558,2.7 AT (166 к.с) 4WD,2.7,166,petrol,auto,AWD
+201199,13558,2.7 MT (166 к.с) 4WD,2.7,166,petrol,manual,AWD
+201205,13558,2.8d AT (177 к.с),2.8,177,diesel,auto,
+201203,13558,2.8d AT (177 к.с) 4WD,2.8,177,diesel,auto,AWD
+201204,13558,2.8d MT (177 к.с) 4WD,2.8,177,diesel,manual,AWD
+201212,13559,2.7 AT (166 к.с) 4WD,2.7,166,petrol,auto,AWD
+201211,13559,2.7 MT (166 к.с) 4WD,2.7,166,petrol,manual,AWD
+201213,13559,2.8d AT (200 к.с) 4WD,2.8,200,diesel,auto,AWD
+200963,278,2.7 AT (159 к.с),2.7,159,petrol,auto,
+200962,278,2.7 AT (159 к.с) 4WD,2.7,159,petrol,auto,AWD
+200961,278,2.7 MT (159 к.с),2.7,159,petrol,manual,
+39615,278,2.7i MT (159 к.с.) 4WD,2.7,159,petrol,manual,AWD
+200966,278,4.0 AT (236 к.с),4.0,236,petrol,auto,
+200965,278,4.0 MT (236 к.с),4.0,236,petrol,manual,
+200964,278,4.0 MT (236 к.с) 4WD,4.0,236,petrol,manual,AWD
+39614,278,4.0 TRd AT (236 к.с.) 4WD,4.0,236,petrol,auto,AWD
+200971,279,2.7 AT (159 к.с),2.7,159,petrol,auto,
+200970,279,2.7 AT (159 к.с) 4WD,2.7,159,petrol,auto,AWD
+200969,279,2.7 MT (159 к.с) 4WD,2.7,159,petrol,manual,AWD
+200974,279,3.5 AT (278 к.с),3.5,278,petrol,auto,
+117883,279,3.5 AT (278 к.с.) 4WD,3.5,278,petrol,auto,AWD
+200973,279,3.5 MT (278 к.с),3.5,278,petrol,manual,
+200972,279,3.5 MT (278 к.с) 4WD,3.5,278,petrol,manual,AWD
+200908,13494,2.4 AT Overdrive (142 к.с),2.4,142,petrol,auto,
+200910,13494,2.4 MT Overdrive (142 к.с,2.4,142,petrol,manual,
+200912,13494,2.7 AT Overdrive (150 к.с),2.7,150,petrol,auto,
+200913,13494,2.7 AT Overdrive (150 к.с) 4x4,2.7,150,petrol,auto,AWD
+200914,13494,2.7 MT Overdrive (150 к.с) 4x4,2.7,150,petrol,manual,AWD
+200915,13494,3.4 AT Overdrive (190 к.с),3.4,190,petrol,auto,
+200916,13494,3.4 AT Overdrive (190 к.с) 4x4,3.4,190,petrol,auto,AWD
+200917,13494,3.4 MT Overdrive (190 к.с) 4x4,3.4,190,petrol,manual,AWD
+200918,13496,2.7 AT Overdrive (159 к.с),2.7,159,petrol,auto,
+200919,13496,2.7 AT Overdrive (164 к.с),2.7,164,petrol,auto,
+200920,13496,2.7 MT (159 к.с),2.7,159,petrol,manual,
+200922,13496,2.7 MT (159 к.с) 4x4,2.7,159,petrol,manual,AWD
+200921,13496,2.7 MT (164 к.с),2.7,164,petrol,manual,
+200923,13496,2.7 MT (164 к.с) 4x4,2.7,164,petrol,manual,AWD
+200924,13496,4.0 AT Overdrive (236 к.с),4.0,236,petrol,auto,
+200925,13496,4.0 AT Overdrive (236 к.с) 4x4,4.0,236,petrol,auto,AWD
+200927,13496,4.0 AT Overdrive (245 к.с),4.0,245,petrol,auto,
+200926,13496,4.0 AT Overdrive (245 к.с) 4x4,4.0,245,petrol,auto,AWD
+200928,13496,4.0 MT (236 к.с),4.0,236,petrol,manual,
+200930,13496,4.0 MT (236 к.с) 4x4,4.0,236,petrol,manual,AWD
+200931,13496,4.0 MT (245 к.с),4.0,245,petrol,manual,
+200929,13496,4.0 MT (245 к.с) 4x4,4.0,245,petrol,manual,AWD
+200977,13506,2.7 AT (159 к.с) 4WD,2.7,159,petrol,auto,AWD
+200976,13506,2.7 MT (159 к.с),2.7,159,petrol,manual,
+200975,13506,2.7 MT (159 к.с) 4WD,2.7,159,petrol,manual,AWD
+200980,13506,3.5 AT (278 к.с),3.5,278,petrol,auto,
+200979,13506,3.5 AT (278 к.с) 4WD,3.5,278,petrol,auto,AWD
+200978,13506,3.5 MT (278 к.с) 4WD,3.5,278,petrol,manual,AWD
+237792,17292,2.4T AT (231 к.с.),2.4,231,petrol,auto,
+237793,17292,2.4T MT (231 к.с.),2.4,231,petrol,manual,
+237788,17292,2.4T i-Force AT (282 к.с.) AWD,2.4,282,petrol,auto,AWD
+237789,17292,2.4T i-Force MT (274 к.с.) AWD,2.4,274,petrol,manual,AWD
+237804,17292,2.4T i-Force Max MHEV AT (331 к.с.) AWD,2.4,331,petrol,auto,AWD
+237794,17292,DC 2.4T AT (231 к.с.),2.4,231,petrol,auto,
+237795,17292,DC 2.4T MT (231 к.с.),2.4,231,petrol,manual,
+237790,17292,DC 2.4T i-Force AT (282 к.с.) AWD,2.4,282,petrol,auto,AWD
+237791,17292,DC 2.4T i-Force MT (274 к.с.) AWD,2.4,274,petrol,manual,AWD
+237805,17292,DC 2.4T i-Force Max MHEV AT (331 к.с.) AWD,2.4,331,petrol,auto,AWD
+237802,17292,DC TRD Pro 2.4T i-Force AT (282 к.с.) AWD,2.4,282,petrol,auto,AWD
+237803,17292,DC TRD Pro 2.4T i-Force MT (274 к.с.) AWD,2.4,274,petrol,manual,AWD
+237798,17292,DC TRD Sport 2.4T i-Force AT (282 к.с.) AWD,2.4,282,petrol,auto,AWD
+237799,17292,DC TRD Sport 2.4T i-Force MT (274 к.с.) AWD,2.4,274,petrol,manual,AWD
+237800,17292,TRD Pro 2.4T i-Force AT (282 к.с.) AWD,2.4,282,petrol,auto,AWD
+237801,17292,TRD Pro 2.4T i-Force MT (274 к.с.) AWD,2.4,274,petrol,manual,AWD
+237796,17292,TRD Sport 2.4T i-Force AT (282 к.с.) AWD,2.4,282,petrol,auto,AWD
+237797,17292,TRD Sport 2.4T i-Force MT (274 к.с.) AWD,2.4,274,petrol,manual,AWD
+201306,13573,1.0 CVT (69 к.с.),1.0,69,petrol,cvt,
+201307,13573,1.0 CVT (69 к.с.) 4WD,1.0,69,petrol,cvt,AWD
+201308,13573,1.0 CVT (98 к.с.),1.0,98,petrol,cvt,
+201309,13573,1.0 CVT (98 к.с.) 4WD,1.0,98,petrol,cvt,AWD
+202065,13674,2.0D AT (116 к.с.),2.0,116,diesel,auto,
+202069,13674,2.0D AT (116 к.с.) 4WD,2.0,116,diesel,auto,AWD
+202066,13674,2.0D MT (116 к.с.),2.0,116,diesel,manual,
+202070,13674,2.0D MT (116 к.с.) 4WD,2.0,116,diesel,manual,AWD
+202067,13674,2.4 AT (156 к.с.),2.4,156,petrol,auto,
+202071,13674,2.4 AT (156 к.с.) 4WD,2.4,156,petrol,auto,AWD
+202068,13674,2.4 MT (156 к.с.),2.4,156,petrol,manual,
+202072,13674,2.4 MT (156 к.с.) 4WD,2.4,156,petrol,manual,AWD
+202073,13674,3.0 AT (220 к.с.),3.0,220,petrol,auto,
+202075,13674,3.0 AT (220 к.с.) 4WD,3.0,220,petrol,auto,AWD
+202074,13674,3.0 MT (220 к.с.),3.0,220,petrol,manual,
+202076,13674,3.0 MT (220 к.с.) 4WD,3.0,220,petrol,manual,AWD
+202077,13675,2.0D AT (116 к.с.),2.0,116,diesel,auto,
+202081,13675,2.0D AT (116 к.с.) 4WD,2.0,116,diesel,auto,AWD
+202078,13675,2.0D MT (116 к.с.),2.0,116,diesel,manual,
+202082,13675,2.0D MT (116 к.с.) 4WD,2.0,116,diesel,manual,AWD
+202079,13675,2.4 AT (156 к.с.),2.4,156,petrol,auto,
+202083,13675,2.4 AT (156 к.с.) 4WD,2.4,156,petrol,auto,AWD
+202080,13675,2.4 MT (156 к.с.),2.4,156,petrol,manual,
+202084,13675,2.4 MT (156 к.с.) 4WD,2.4,156,petrol,manual,AWD
+202085,13675,3.0 AT (220 к.с.),3.0,220,petrol,auto,
+202087,13675,3.0 AT (220 к.с.) 4WD,3.0,220,petrol,auto,AWD
+202086,13675,3.0 MT (220 к.с.),3.0,220,petrol,manual,
+202088,13675,3.0 MT (220 к.с.) 4WD,3.0,220,petrol,manual,AWD
+202089,13676,2.0D AT (116 к.с.),2.0,116,diesel,auto,
+202093,13676,2.0D AT (116 к.с.) 4WD,2.0,116,diesel,auto,AWD
+202090,13676,2.0D MT (116 к.с.),2.0,116,diesel,manual,
+202094,13676,2.0D MT (116 к.с.) 4WD,2.0,116,diesel,manual,AWD
+202091,13676,2.4 AT (156 к.с.),2.4,156,petrol,auto,
+202095,13676,2.4 AT (156 к.с.) 4WD,2.4,156,petrol,auto,AWD
+202092,13676,2.4 MT (156 к.с.),2.4,156,petrol,manual,
+202096,13676,2.4 MT (156 к.с.) 4WD,2.4,156,petrol,manual,AWD
+202097,13676,3.0 AT (220 к.с.),3.0,220,petrol,auto,
+202099,13676,3.0 AT (220 к.с.) 4WD,3.0,220,petrol,auto,AWD
+202098,13676,3.0 MT (220 к.с.),3.0,220,petrol,manual,
+202100,13676,3.0 MT (220 к.с.) 4WD,3.0,220,petrol,manual,AWD
+202101,13677,2.0D AT (116 к.с.),2.0,116,diesel,auto,
+202105,13677,2.0D AT (116 к.с.) 4WD,2.0,116,diesel,auto,AWD
+202102,13677,2.0D MT (116 к.с.),2.0,116,diesel,manual,
+202106,13677,2.0D MT (116 к.с.) 4WD,2.0,116,diesel,manual,AWD
+202103,13677,2.4 AT (156 к.с.),2.4,156,petrol,auto,
+202107,13677,2.4 AT (156 к.с.) 4WD,2.4,156,petrol,auto,AWD
+202104,13677,2.4 MT (156 к.с.),2.4,156,petrol,manual,
+202108,13677,2.4 MT (156 к.с.) 4WD,2.4,156,petrol,manual,AWD
+202109,13677,3.0 AT (220 к.с.),3.0,220,petrol,auto,
+202111,13677,3.0 AT (220 к.с.) 4WD,3.0,220,petrol,auto,AWD
+202110,13677,3.0 MT (220 к.с.),3.0,220,petrol,manual,
+202112,13677,3.0 MT (220 к.с.) 4WD,3.0,220,petrol,manual,AWD
 38486,8,2.0 BiTDI MT (180 к.с.),2.0,180,petrol,manual,
 121475,8,2.0 MT (160 к.с.),2.0,160,petrol,manual,
 13110,8,2.0D MT (122 к.с.),2.0,122,diesel,manual,
