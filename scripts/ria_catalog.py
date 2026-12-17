@@ -60,6 +60,7 @@ class Client:
             if gap > 0:
                 time.sleep(gap)
         sep = "&" if "?" in path else "?"
+        started = time.time()
         for attempt in range(3):
             try:
                 with urllib.request.urlopen(f"{BASE}/{path}{sep}api_key={self.key}", timeout=30) as r:
@@ -82,7 +83,7 @@ class Client:
                     raise
                 time.sleep(5)
         self.used += 1
-        self.stamps.append(time.time())
+        self.stamps.append(started)
         self._log(name, code)
         CACHE.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps(data, ensure_ascii=False))

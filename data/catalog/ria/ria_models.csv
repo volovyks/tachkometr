@@ -1,0 +1,230 @@
+ria_model_id,ria_brand_id,brand,model
+1683,3,Alfa Romeo,1333
+10,3,Alfa Romeo,145
+11,3,Alfa Romeo,146
+12,3,Alfa Romeo,147
+1962,3,Alfa Romeo,149
+13,3,Alfa Romeo,155
+14,3,Alfa Romeo,156
+1959,3,Alfa Romeo,159
+16,3,Alfa Romeo,164
+17,3,Alfa Romeo,166
+1961,3,Alfa Romeo,169
+1956,3,Alfa Romeo,2600
+18,3,Alfa Romeo,33
+66038,3,Alfa Romeo,33 Stradale
+44307,3,Alfa Romeo,4C
+40529,3,Alfa Romeo,6 (119)
+19,3,Alfa Romeo,75
+3174,3,Alfa Romeo,8C Competizione
+20,3,Alfa Romeo,90
+21,3,Alfa Romeo,Alfasud
+22,3,Alfa Romeo,Alfetta
+1952,3,Alfa Romeo,AR6
+23,3,Alfa Romeo,Arna
+1960,3,Alfa Romeo,Brera
+32646,3,Alfa Romeo,Crosswagon Q4
+1709,3,Alfa Romeo,Das
+1954,3,Alfa Romeo,Giulia
+24,3,Alfa Romeo,Giulietta
+25,3,Alfa Romeo,Gold Cloverleaf
+961,3,Alfa Romeo,GT
+1955,3,Alfa Romeo,GTA
+26,3,Alfa Romeo,GTV
+1638,3,Alfa Romeo,Imola
+1963,3,Alfa Romeo,Junior
+66039,3,Alfa Romeo,Milano
+3176,3,Alfa Romeo,MiTo
+1958,3,Alfa Romeo,Montreal
+66040,3,Alfa Romeo,R.Z.
+30,3,Alfa Romeo,S.Z.
+28,3,Alfa Romeo,Spider
+66041,3,Alfa Romeo,Sport Sedan
+66042,3,Alfa Romeo,Sport Wagon
+29,3,Alfa Romeo,Sprint
+49962,3,Alfa Romeo,Stelvio
+63271,3,Alfa Romeo,Tonale
+39,6,Audi,100
+41,6,Audi,200
+61284,6,Audi,4000
+43274,6,Audi,50
+61285,6,Audi,5000
+63476,6,Audi,60
+63517,6,Audi,75
+43,6,Audi,80
+44,6,Audi,90
+31914,6,Audi,A1
+63470,6,Audi,A1 Allstreet
+63480,6,Audi,A1 Citycarver
+45,6,Audi,A2
+46,6,Audi,A3
+68424,6,Audi,A3 Allstreet
+59425,6,Audi,A3 Sportback
+47,6,Audi,A4
+3457,6,Audi,A4 Allroad
+2032,6,Audi,A5
+62310,6,Audi,A5 Sportback
+71025,6,Audi,A5L
+49,6,Audi,A6
+3460,6,Audi,A6 Allroad
+68755,6,Audi,A6 e-tron
+68756,6,Audi,A6 e-tron Sportback
+32378,6,Audi,A7 Sportback
+51,6,Audi,A8
+63516,6,Audi,Cabriolet
+52863,6,Audi,Coupe
+56328,6,Audi,e-tron
+60267,6,Audi,e-tron GT
+48010,6,Audi,e-tron S
+48011,6,Audi,e-tron S Sportback
+60665,6,Audi,e-tron Sportback
+70061,6,Audi,E5 Sportback
+71026,6,Audi,E7X
+63515,6,Audi,Fox
+61287,6,Audi,Front
+49591,6,Audi,Q2
+62950,6,Audi,Q2L e-tron
+35548,6,Audi,Q3
+62596,6,Audi,Q3 Sportback
+60289,6,Audi,Q4 e-tron
+62601,6,Audi,Q4 Sportback e-tron
+3222,6,Audi,Q5
+63514,6,Audi,Q5 e-tron
+62612,6,Audi,Q5 Sportback
+68426,6,Audi,Q6 e-tron
+68757,6,Audi,Q6 Sportback e-tron
+70045,6,Audi,Q6L e-tron
+1943,6,Audi,Q7
+65758,6,Audi,Q7 e-tron
+54664,6,Audi,Q8
+64480,6,Audi,Q8 e-tron
+64479,6,Audi,Q8 Sportback e-tron
+71451,6,Audi,Q9
+2263,6,Audi,R8
+62387,6,Audi,RS e-tron GT
+44182,6,Audi,RS Q3
+62609,6,Audi,RS Q3 Sportback
+61203,6,Audi,RS Q8
+54303,6,Audi,RS2
+35281,6,Audi,RS3
+63424,6,Audi,RS3 Sportback
+60,6,Audi,RS4
+32945,6,Audi,RS5
+63513,6,Audi,RS5 Sportback
+58,6,Audi,RS6
+44161,6,Audi,RS7 Sportback
+68425,6,Audi,S e-tron GT
+63481,6,Audi,S1
+63482,6,Audi,S1 Sportback
+30336,6,Audi,S2
+61,6,Audi,S3
+33407,6,Audi,S3 Sportback
+62,6,Audi,S4
+2814,6,Audi,S5
+63479,6,Audi,S5 Sportback
+64,6,Audi,S6
+68758,6,Audi,S6 e-tron
+68759,6,Audi,S6 Sportback e-tron
+40988,6,Audi,S7 Sportback
+66,6,Audi,S8
+63471,6,Audi,Sport Quattro
+56346,6,Audi,SQ2
+44183,6,Audi,SQ5
+32946,6,Audi,SQ5 Sportback
+68433,6,Audi,SQ6 e-tron
+68760,6,Audi,SQ6 Sportback e-tron
+49206,6,Audi,SQ7
+59400,6,Audi,SQ8
+64482,6,Audi,SQ8 e-tron
+64481,6,Audi,SQ8 Sportback e-tron
+71457,6,Audi,SQ9
+63478,6,Audi,Super 90
+1837,6,Audi,TT
+33483,6,Audi,TT RS
+3452,6,Audi,TT S
+69,6,Audi,V8
+2161,9,BMW,1 Series
+63521,9,BMW,1500
+48926,9,BMW,1502
+63518,9,BMW,1600
+63526,9,BMW,1600 GT
+47380,9,BMW,1602
+63519,9,BMW,1800
+63520,9,BMW,1802
+43023,9,BMW,2 Series
+44594,9,BMW,2 Series Active Tourer
+60508,9,BMW,2 Series Gran Coupe
+61149,9,BMW,2 Series Gran Tourer
+48925,9,BMW,2000
+47386,9,BMW,2002
+3219,9,BMW,3 Series
+63522,9,BMW,3 Series Compact
+43029,9,BMW,3 Series GT
+37454,9,BMW,315
+63527,9,BMW,3200 CS
+42495,9,BMW,4 Series
+44037,9,BMW,4 Series Gran Coupe
+2319,9,BMW,5 Series
+44727,9,BMW,5 Series GT
+3218,9,BMW,6 Series
+39420,9,BMW,6 Series Gran Coupe
+52144,9,BMW,6 Series GT
+18490,9,BMW,7 Series
+63523,9,BMW,700
+94,9,BMW,8 Series
+59451,9,BMW,8 Series Gran Coupe
+33383,9,BMW,Dixi
+63525,9,BMW,E3
+63524,9,BMW,E9
+44838,9,BMW,I3
+63123,9,BMW,i3S
+63124,9,BMW,i4
+65411,9,BMW,i5
+63477,9,BMW,i7
+44537,9,BMW,i8
+32380,9,BMW,Isetta
+62701,9,BMW,iX
+63528,9,BMW,iX1
+66901,9,BMW,iX2
+61275,9,BMW,iX3
+72149,9,BMW,iX4
+63529,9,BMW,iX5
+95,9,BMW,M1
+44856,9,BMW,M2
+3292,9,BMW,M3
+63530,9,BMW,M3 Compact
+44857,9,BMW,M4
+3213,9,BMW,M5
+3592,9,BMW,M6
+59544,9,BMW,M6 Gran Coupe
+59450,9,BMW,M8
+60512,9,BMW,M8 Gran Coupe
+47379,9,BMW,Neue Klasse
+3597,9,BMW,X1
+42029,9,BMW,X2
+1866,9,BMW,X3
+57774,9,BMW,X3 M
+43735,9,BMW,X4
+57775,9,BMW,X4 M
+96,9,BMW,X5
+3158,9,BMW,X5 M
+2153,9,BMW,X6
+3442,9,BMW,X6 M
+49169,9,BMW,X7
+64483,9,BMW,XM
+97,9,BMW,Z1
+98,9,BMW,Z3
+3223,9,BMW,Z3 M
+99,9,BMW,Z4
+59518,9,BMW,Z4 M
+100,9,BMW,Z8
+69828,11,Cadillac, Optiq
+1020,11,Cadillac,Allante
+40104,11,Cadillac,ATS
+61982,11,Cadillac,ATS-V
+37499,11,Cadillac,BLS
+1021,11,Cadillac,Brougham
+54556,11,Cadillac,Calais
+1022,11,Cadillac,Catera
+35636,11,Cadillac,Cimarron
+35775,11,Cadillac,Convertible
