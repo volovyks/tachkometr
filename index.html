@@ -251,6 +251,7 @@ dialog.details::backdrop{background:rgba(20,24,28,.45)}
 .list .price small{display:block; font-weight:400; color:var(--muted); font-size:.76rem; text-align:right}
 
 .subh{font-size:.9rem; font-weight:600; margin:1.2rem 0 .6rem}
+.settings h2 + .subh{margin-top:0}
 .slider{margin-top:.9rem}
 .slider input[type=range]{width:100%; accent-color:var(--ink); height:28px; margin:0}
 .sliderlbl{display:flex; justify-content:space-between; font-size:.85rem; font-weight:600; font-variant-numeric:tabular-nums}
@@ -509,6 +510,10 @@ h2 .hq{vertical-align:.25em}
 .adv > summary{list-style:none; cursor:pointer; display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .8rem}
 .adv > summary::-webkit-details-marker{display:none}
 .adv > summary h2{margin:0; display:inline-flex; align-items:center; gap:.4rem}
+.settings .subh + .grid > .f label{min-height:0}
+.adv > summary .saved{font-weight:400}
+.how.panel{max-width:none; margin-top:0; padding:1.25rem 1.4rem 1.35rem; border:1px solid var(--line)}
+.how.panel > :not(summary){max-width:74ch}
 .adv > summary h2::after{content:""; width:.45em; height:.45em; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .15s}
 .adv[open] > summary h2::after{transform:rotate(-135deg) translateY(-1px)}
 .adv[open] > summary{margin-bottom:1rem}
@@ -756,12 +761,16 @@ h2 .hq{vertical-align:.25em}
         </div>
         <div class="panel">
           <h2>Ціни на пальне та електрику</h2>
+          <h3 class="subh">Пальне</h3>
           <div class="grid">
             <div class="f"><label for="fuelPrice">Бензин</label><div class="field"><input id="fuelPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="л">$/л</span></div></div>
             <div class="f"><label for="dieselPrice">Дизель</label><div class="field"><input id="dieselPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="л">$/л</span></div></div>
             <div class="f"><label for="lpgPrice">Газ (LPG)</label><div class="field"><input id="lpgPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="л">$/л</span></div></div>
-            <div class="f"><label for="elecPrice">Електрика вдома</label><div class="field"><input id="elecPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="кВт·год">$/кВт·год</span></div></div>
-            <div class="f"><label for="pubPrice">Швидка зарядка</label><div class="field"><input id="pubPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="кВт·год">$/кВт·год</span></div></div>
+          </div>
+          <h3 class="subh">Електрика</h3>
+          <div class="grid">
+            <div class="f"><label for="elecPrice">Вдома</label><div class="field"><input id="elecPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="кВт·год">$/кВт·год</span></div></div>
+            <div class="f"><label for="pubPrice">На швидких станціях</label><div class="field"><input id="pubPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="кВт·год">$/кВт·год</span></div></div>
           </div>
           <p class="saved pnote" id="pricesNote"></p>
           <p class="saved pnote" id="rateNote"></p>
@@ -772,13 +781,13 @@ h2 .hq{vertical-align:.25em}
             <div class="f"><label for="rate">Депозит, % на рік<button type="button" class="hq" data-help="opp" aria-label="Пояснення">?</button></label><div class="field"><input id="rate" type="number" inputmode="decimal" step="any" min="0"><span class="unit">%</span></div></div>
             <div class="f"><label for="sellPct">Знижка при продажу<button type="button" class="hq" data-help="sell" aria-label="Пояснення">?</button></label><div class="field"><input id="sellPct" type="number" inputmode="decimal" step="any" min="0"><span class="unit">%</span></div></div>
             <div class="f"><label for="swapIce">Разово при купівлі</label><div class="field"><input id="swapIce" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-cur></span></div></div>
-            <div class="f"><label for="swapEv">Разово при купівлі електро чи PHEV</label><div class="field"><input id="swapEv" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-cur></span></div></div>
+            <div class="f"><label for="swapEv">Разово для EV і PHEV, з домашньою зарядкою</label><div class="field"><input id="swapEv" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-cur></span></div></div>
             <div class="f"><label for="evLoss">Втрати при зарядці<button type="button" class="hq" data-help="evloss" aria-label="Пояснення">?</button></label><div class="field"><input id="evLoss" type="number" inputmode="decimal" step="any" min="0"><span class="unit">%</span></div></div>
             <div class="f"><label for="evWinter">Надбавка взимку<button type="button" class="hq" data-help="evloss" aria-label="Пояснення">?</button></label><div class="field"><input id="evWinter" type="number" inputmode="decimal" step="any" min="0"><span class="unit">%</span></div></div>
           </div>
         </details>
-        <details class="how" id="how">
-          <summary>Як ми рахуємо<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <details class="how panel adv" id="how">
+          <summary><h2>Як ми рахуємо</h2><span class="saved">Що входить у вартість і звідки цифри.</span></summary>
           <div class="howsum" id="how-what"><strong>Що це за число?</strong> Скільки грошей авто реально забирає у вас щороку, а не лише ціна в оголошенні.
             <ul><li>Сюди входять пальне, страховка, ремонти й шини, те, на скільки авто подешевшає, дохід, який ці гроші принесли б на депозиті, і разові витрати при купівлі й продажі.</li><li>Наприклад, <span data-dv="total4"></span> на рік означає приблизно <span data-dv="month4"></span> на місяць.</li><li>Що менше число, то дешевше авто для вашого гаманця.</li></ul></div>
           <p id="how-total"><strong>З чого складається сума.</strong> Ми додаємо п’ять частин, і кожну рахуємо на рік:
