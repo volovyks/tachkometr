@@ -303,6 +303,11 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
 .radar-axis{stroke:var(--line); stroke-width:1}
 .radar-lbl{fill:var(--muted); font-size:11px}
 .radar-pt{stroke:var(--bg); stroke-width:2}
+.payback{list-style:none; margin:.5rem 0 .9rem; padding:0; display:grid; gap:.45rem}
+.payback li{padding:.55rem .75rem; border-left:3px solid var(--accent); background:var(--bg); border-radius:0 8px 8px 0; font-size:.92rem; line-height:1.45}
+.cumd summary{cursor:pointer; color:var(--muted); font-size:.85rem; margin-top:.3rem}
+.cumd[open] summary{margin-bottom:.4rem}
+.payback li.more{border-left-color:var(--line); color:var(--muted); font-size:.85rem}
 .chart text{font-family:inherit; fill:var(--muted); font-size:12px}
 .chart .axis line,.chart .grid line{stroke:var(--grid)}
 .chart .axis path{stroke:var(--line); fill:none}
@@ -671,11 +676,14 @@ h2 .hq{vertical-align:.25em}
         <ul class="legend" id="radarLegend"></ul></div>
         <div class="radars" id="radarGrid"></div>
       </div>
-      <div class="panel">
-        <h2>Накопичені витрати за десять років<button type="button" class="hq" data-help="cum" aria-label="Пояснення">?</button></h2>
+      <div class="panel" id="cumPanel">
+        <h2>Коли дорожче авто окупається<button type="button" class="hq" data-help="payback" aria-label="Пояснення">?</button></h2>
+        <ul class="payback" id="payback"></ul>
+        <p class="sub">Окупність рахуємо від ціни покупки й щорічних витрат на пальне, страховку та обслуговування, без втрати вартості.</p>
+        <details class="cumd"><summary>Графік накопичених витрат за 10 років</summary>
         <p class="sub">Скільки загалом коштуватиме кожне авто з роками, разом зі втратою вартості й недоотриманим доходом. Пунктир — коли ви плануєте продати.</p>
         <svg class="chart" id="cumChart" role="img" aria-label="Накопичені витрати по роках"></svg>
-        <ul class="legend" id="cumLegend"></ul>
+        <ul class="legend" id="cumLegend"></ul></details>
       </div>
       <div class="panel full" id="starPanel">
         <h2>Позначені авто поруч</h2>
@@ -1001,6 +1009,7 @@ h2 .hq{vertical-align:.25em}
     night: ["Лічильник «день-ніч»: з 23:00 до 07:00 електрика коштує вдвічі менше. Увімкніть, якщо заряджаєте авто вночі.", "charge"],
     cur: ["У якій валюті показувати суми. На розрахунок не впливає.", ""],
     radar: ["Що далі точка від центру, то краще авто за цією характеристикою порівняно з усіма авто в каталозі.", ""],
+    payback: ["Беремо кожну пару позначених авто, де одне дорожче в покупці, але дешевше щороку на пальне чи зарядку, страховку й обслуговування. Різницю в ціні ділимо на щорічну економію, і виходить, за скільки років дорожче авто окупиться. Втрату вартості тут не враховано: її видно у «Вартість на рік».", ""],
     cum: ["Скільки загалом ви витратите на авто за кожен рік. Кожна точка вже включає витрати на продаж, якщо продати авто того року. Там, де лінії перетинаються, одне авто стає вигіднішим за інше.", "total"],
     kasko: ["Обов’язкову ОСЦПВ рахуємо завжди. КАСКО — добровільне: міні (≈{kaskoMini} на рік) або повне (≈{kaskoPct}% вартості авто на рік). Його зазвичай беруть на нові, дорогі чи кредитні авто.", "ins"],
     ins: ["Обов’язкова «автоцивілка» (ОСЦПВ). Ціна залежить від об’єму двигуна, від 6 376 до 10 499 грн на рік.", "ins"],
@@ -1748,6 +1757,20 @@ h2 .hq{vertical-align:.25em}
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     if (!sel.length){ svg.innerHTML = '<text x="' + (W/2) + '" y="' + (H/2) + '" text-anchor="middle">Позначте авто, щоб побачити, як ростуть витрати.</text>'; $("cumLegend").innerHTML = ""; return; }
     if (tooMany(svg, "cumLegend", sel.length, W, H)) return;
+    // payback: a car that costs more to buy but less to run (fuel or charging, insurance, servicing) earns back the difference in some years
+    var pays = [], runOf = function(c){ var x = results[c.id]; return Math.max(x.energy, 0) + Math.max(x.other, 0); };
+    sel.forEach(function(a){ sel.forEach(function(b){
+      var dp = a.value - b.value, dr = runOf(b) - runOf(a);
+      if (a === b || !(dp > 0) || !(dr > 0)) return;
+      var yrs = dp/dr; if (yrs <= HORIZON) pays.push({a:a, b:b, dp:dp, dr:dr, yrs:yrs});
+    }); });
+    pays.sort(function(x, y){ return x.yrs - y.yrs; });
+    var nm = function(c){ return '<b>' + esc(c.name) + ' ' + esc(String(c.year || "")) + '</b>'; };
+    var yrsTxt = function(y){ return y < 1 ? "менш ніж за рік" : "за " + yearsUa(Math.round(y*2)/2); };
+    $("payback").innerHTML = sel.length < 2 ? '<li>Позначте щонайменше два авто, щоб побачити, чи окупається дорожче.</li>' : pays.length ? pays.slice(0, 5).map(function(p){
+      return '<li>' + nm(p.a) + ' дорожче за ' + nm(p.b) + ' на ' + esc(money(p.dp)) + ', але щороку економить ' + esc(money(p.dr)) + ' на пальному й утриманні. Різниця окупиться <b>' + yrsTxt(p.yrs) + '</b>.</li>';
+    }).join("") + (pays.length > 5 ? '<li class="more">І ще ' + (pays.length - 5) + ' ' + plural(pays.length - 5, "пара", "пари", "пар") + '.</li>' : '') :
+      '<li>Серед позначених авто жодне дорожче не окупається за 10 років: дешевші в покупці ще й дешевші або не набагато дорожчі в утриманні.</li>';
     var maxY = niceMax(rate()*Math.max.apply(null, sel.map(function(c){ return results[c.id].cum[HORIZON]; })))/rate();
     var X = function(t){ return m.l + t/HORIZON*iw; }, Y = function(v){ return m.t + ih - v/maxY*ih; };
     var out = ['<g class="grid">'];
@@ -1775,6 +1798,9 @@ h2 .hq{vertical-align:.25em}
   }
 
 
+
+  // the chart sits in a closed <details>, so it is drawn again at full width when opened
+  document.addEventListener("toggle", function(e){ if (e.target.classList && e.target.classList.contains("cumd") && e.target.open) renderCumulative(lastResults); }, true);
 
   // ---- render all ----
 
