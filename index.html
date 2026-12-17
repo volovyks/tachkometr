@@ -1334,7 +1334,7 @@ h2 .hq{vertical-align:.25em}
 
   // ---- persistence ----
   // ids of duplicate rows removed from cars.csv, and the row of the same car and year that replaced each
-  var MERGED_IDS = {"mini-f56":"mini-f56-20", "outlander":"outlander3-20", "outback-19":"outback5-19", "highlander-19":"highlander3-19", "tesla-3-new-26":"model3-h-26", "rogue":"rogue2-20", "rogue-19":"rogue2-19"};
+  var MERGED_IDS = {"mini-f56":"mini-f56-20", "outlander":"outlander3-20", "outback-19":"outback5-19", "highlander-19":"highlander3-19", "tesla-3-new-26":"model3-h-26", "rogue":"rogue2-20", "rogue-19":"rogue2-19", "id4":"id4-pro-21", "id4-22":"id4-pro-22", "id4-23":"id4-pro-23", "id4-24":"id4-pro-24", "id4-25":"id4-pro-25", "modely-rwd":"modely-sr-23", "niro-h17-17":"niro-17", "eniro-22":"niro-ev2-22", "lexus-ct-12-11":"ct200h-11", "lexus-ct-12-12":"ct200h-12", "lexus-ct-12-13":"ct200h-13"};
   var KEEP_KEYS = ["star","tags"]; // car data comes from cars.csv; a viewer keeps only their stars and tags
   function load(){
     var s = null;
@@ -1616,13 +1616,19 @@ h2 .hq{vertical-align:.25em}
       return '<li' + (c.star ? ' class="starred"' : '') + '>' + starBtn(c) +
         '<button type="button" class="row' + (c.id === state.editing ? ' editing' : '') + '" data-edit="' + esc(c.id) + '"><span class="dot" style="background:' + dot + '"></span>' +
         '<span class="nm">' + iconFor(c) + esc(c.name) + '<span class="yr">' + esc(c.year || "") + '</span>' + tagChips(c) + '<span class="meta">' + esc(meta) + '</span></span></button>' +
-        '<span class="price">' + esc(priceOf(c)) + (lastResults[c.id] ? '<small>' + esc(money(lastResults[c.id].total)) + '/рік</small>' : '') + '</span></li>';
+        priceCell(priceOf(c), lastResults[c.id] ? money(lastResults[c.id].total) + "/рік" : "") + '</li>';
+    }
+    // the figure the list is sorted by goes first: yearly cost when sorting by it, the purchase price otherwise
+    function priceCell(buy, year){
+      var byYear = (state.filter.bsort || "total") === "total" && year;
+      return '<span class="price">' + esc(byYear ? year : buy) + (year ? '<small>' + esc(byYear ? buy + " покупка" : year) + '</small>' : '') + '</span>';
     }
     // one row per model: the variants that pass the filters and search are folded into it, and the row shows the best of them for the chosen sort
     function mitem(g){
       var c = g.rep, vs = g.cars;
       var one = vs.length === 1;
       var pr = vs.map(function(o){ return o.value; }), lo = Math.min.apply(null, pr), hi = Math.max.apply(null, pr);
+      var loT = Math.min.apply(null, vs.map(function(o){ return lastResults[o.id] ? lastResults[o.id].total : Infinity; }));
       var fuels = []; vs.forEach(function(o){ var f = fuelLabel(o); if (fuels.indexOf(f) < 0) fuels.push(f); });
       var hps = vs.map(function(o){ return o.hp; }).filter(function(h){ return h > 0; }), hpT = hps.length ? (Math.min.apply(null, hps) === Math.max.apply(null, hps) ? hps[0] : Math.min.apply(null, hps) + "–" + Math.max.apply(null, hps)) + " к.с." : "";
       var meta = (one ? [classLabel(c), fuelLabel(c), perfText(c)] : [vs.length + " " + plural(vs.length, "версія", "версії", "версій"), classLabel(c), fuels.join(" / "), hpT]).filter(Boolean).join(", ");
@@ -1632,7 +1638,7 @@ h2 .hq{vertical-align:.25em}
       return '<li class="mrow">' +
         '<button type="button" class="row' + (ed ? ' editing' : '') + '" data-edit="' + esc(c.id) + '" data-model="1">' +
         '<span class="nm">' + iconFor(c) + esc(modelInfo(c).model) + '<span class="yr">' + esc(yearSpan(vs)) + '</span>' + badge + '<span class="meta">' + esc(meta) + '</span></span></button>' +
-        '<span class="price">' + esc(one ? priceOf(c) : (lo === hi ? "" : "від ") + money(lo)) + (lastResults[c.id] ? '<small>' + esc((one ? "" : "від ") + money(lastResults[c.id].total)) + '/рік</small>' : '') + '</span></li>';
+        priceCell(one ? priceOf(c) : (lo === hi ? "" : "від ") + money(lo), isFinite(loT) ? (one ? "" : "від ") + money(loT) + "/рік" : "") + '</li>';
     }
     var cmp = BSORTS[state.filter.bsort] || BSORTS.total;
     // starred cars are pinned to the top as single versions, except in search results, which follow the chosen sort only
@@ -1650,7 +1656,7 @@ h2 .hq{vertical-align:.25em}
     var shown = restShown, page = entries.slice(0, shown), nS = 0;
     while (nS < page.length && page[nS].star) nS++;
     var body = page.map(function(e){ return e.star ? item(e.c) : mitem(e.g); });
-    if (nS && nS < page.length){ body.splice(nS, 0, '<li class="lsep" aria-hidden="true"><span>Інші моделі</span></li>'); body.unshift('<li class="lsep" aria-hidden="true"><span>Обрані · ' + nS + '</span></li>'); }
+    if (nS && nS < page.length){ body.splice(nS, 0, '<li class="lsep" aria-hidden="true"><span>Усі моделі</span></li>'); body.unshift('<li class="lsep" aria-hidden="true"><span>Обрані · ' + nS + '</span></li>'); }
     $("restList").innerHTML = entries.length ? '<ul class="list">' + body.join("") + '</ul>' +
       (entries.length > shown ? '<p class="more"><button type="button" class="btn" id="showMore">Показати ще ' + Math.min(REST_PAGE, entries.length - shown) + '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button> <span class="saved">показано ' + shown + ' з ' + entries.length + '</span></p>' : '') :
       empty(searching ? 'Немає авто за запитом «' + esc(state.filter.q) + '»' + (filtering ? ' з цими фільтрами' : '') + '.' : 'Немає авто з цими фільтрами.');
