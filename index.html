@@ -441,9 +441,10 @@ h2 .hq{vertical-align:.25em}
 .ychart .lbl{display:block; font-size:.78rem; font-weight:600; margin-bottom:.3rem}
 .ychart .lbl small{font-weight:400; color:var(--muted); margin-left:.3rem}
 .ybars{display:flex; gap:3px; align-items:stretch; overflow-x:auto; scrollbar-width:none}
-.ybars button{flex:1 0 2rem; min-width:2rem; max-width:4rem; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:2px; background:none; border:0; padding:0 0 .1rem; border-radius:6px; cursor:pointer; color:var(--ink); font:inherit}
+.ybars button{flex:1 1 0; min-width:1.55rem; max-width:4rem; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:2px; background:none; border:0; padding:0 0 .1rem; border-radius:6px; cursor:pointer; color:var(--ink); font:inherit}
 .ybars button:hover{background:var(--bg)}
-.ybars i{display:block; width:70%; min-height:4px; border-radius:3px 3px 0 0; background:var(--track)}
+.ybars .bw{display:block; position:relative; flex:1 1 auto; width:100%; min-height:0}
+.ybars i{position:absolute; left:15%; right:15%; bottom:0; min-height:4px; border-radius:3px 3px 0 0; background:var(--track)}
 .ybars small{font-size:.62rem; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
 .ybars span{font-size:.72rem; font-variant-numeric:tabular-nums}
 .ybars button.low i{background:#2E7D4F}
@@ -601,7 +602,7 @@ h2 .hq{vertical-align:.25em}
     <p class="slogan">Скільки авто коштує насправді, а не на ціннику</p>
   </div></a>
   <div class="brand-desc">
-    <p class="lede"><b>Як почати:</b> у <button type="button" class="hlink" data-goto="browse">Каталозі</button> позначте ☆ авто, що подобаються, а в <button type="button" class="hlink" data-goto="compare">Порівнянні</button> побачите, скільки кожне коштує на рік і за десять років.</p>
+    <p class="lede"><b>Як почати:</b> у <button type="button" class="hlink" data-goto="browse">Каталозі</button> відкрийте модель і позначте ☆ версії, що подобаються, а в <button type="button" class="hlink" data-goto="compare">Порівнянні</button> побачите, скільки кожне коштує на рік і за десять років.</p>
     <a class="fbhead" data-fb data-goatcounter-click="feedback" data-goatcounter-title="Відгук" href="#" target="_blank" rel="noopener" aria-label="Залишити відгук" hidden>💬<span class="fbt"> Відгук</span></a>
     <p class="saved" id="dataStatus">Завантаження авто…</p>
   </div>
@@ -635,7 +636,7 @@ h2 .hq{vertical-align:.25em}
         <div class="bmain">
           <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount"></span><button type="button" class="freset" data-freset hidden>Скинути фільтри</button></h3>
             <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="total">Витрати/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
-          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель. Відкрийте її, оберіть покоління, двигун і рік, і натисніть ☆, щоб додати цю версію до порівняння. Обрані версії стоять угорі. Знак ≈ означає орієнтовну ціну.</p>
+          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель одного покоління. Відкрийте її, оберіть двигун і рік, і натисніть ☆, щоб додати цю версію до порівняння. Обрані версії стоять угорі. Знак ≈ означає орієнтовну ціну.</p>
           <div id="carList"><div id="restList"></div></div>
         </div>
       </div>
@@ -1214,6 +1215,14 @@ h2 .hq{vertical-align:.25em}
     return MODELS;
   }
   function modelCars(c){ return modelsIndex()[modelKey(c)] || [c]; }
+  // a card in the list is one model generation: «Skoda Octavia A7», «Renault Scenic · 3-го покоління»
+  function groupKey(c){ return modelKey(c) + "|" + genOf(c); }
+  function groupName(c){ var g = genOf(c), m = modelInfo(c).model; return !g ? m : /покоління/.test(g) ? m + " · " + g : m + " " + g; }
+  var GROUPS = null, GROUPS_N = -1;
+  function groupCars(c){
+    if (!GROUPS || GROUPS_N !== state.cars.length){ GROUPS = {}; GROUPS_N = state.cars.length; state.cars.forEach(function(o){ var k = groupKey(o); (GROUPS[k] = GROUPS[k] || []).push(o); }); }
+    return GROUPS[groupKey(c)] || [c];
+  }
   // rows with no generation in their name join the named generation of the same model that covers their year (the newest one, where two overlap)
   function genOf(c){
     if (c._g !== undefined && c._gn === c.name) return c._g;
@@ -1241,7 +1250,6 @@ h2 .hq{vertical-align:.25em}
     if (c.fuel === "ev") return "Без коробки (редуктор)"; return "Не вказано"; }
   var pickAll = false, pickModel = "";
   var PICK_DIMS = [
-    {k:"gen", t:"Покоління", v:genOf},
     {k:"ver", t:"Двигун", v:function(c){ return modelInfo(c).ver + "|" + c.fuel + "|" + (c.hp || 0); }},
     {k:"body", t:"Кузов", v:function(c){ return BODIES[c.body] || c.body; }},
     {k:"gear", t:"Коробка", v:gearOf},
@@ -1250,8 +1258,8 @@ h2 .hq{vertical-align:.25em}
   ];
   function kNum(n){ var k = n*rate()/1000; return k >= 100 ? String(Math.round(k)) : k.toFixed(1); }
   function pickerHtml(c){
-    var all = modelCars(c); if (all.length < 2) return "";
-    if (pickModel !== modelKey(c)){ pickModel = modelKey(c); pickAll = false; }
+    var all = groupCars(c); if (all.length < 2) return "";
+    if (pickModel !== groupKey(c)){ pickModel = groupKey(c); pickAll = false; }
     var ok = all.filter(function(o){ return visible(o) && matchesSearch(o); });
     var pool = pickAll ? all : all.filter(function(o){ return o === c || ok.indexOf(o) >= 0; });
     var hiddenN = all.length - pool.length;
@@ -1273,7 +1281,7 @@ h2 .hq{vertical-align:.25em}
         var prc = vals.map(function(v){ return first(v).value; }), pHi = Math.max.apply(null, prc);
         html += '<div class="ychart"><span class="lbl">Рік <small>стовпчик — ціна покупки; під роком — вартість на рік, ' + esc(kUnit) + '; зелений — найдешевший у володінні</small></span><div class="ybars">' + vals.map(function(v, i){
           var h = pHi > 0 ? Math.max(prc[i], 0)/pHi*100 : 0;
-          return '<button type="button" data-pick="year" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '" class="' + (tot[i] === lo ? 'low' : '') + '" title="' + esc(v + ": ціна " + money(prc[i]) + ", " + money(tot[i]) + " на рік") + '"><small>' + esc(kNum(prc[i])) + '</small><i style="height:' + h.toFixed(0) + '%"></i><span>' + (vals.length > 8 ? "’" + String(v).slice(2) : esc(v)) + '</span><em>' + esc(kNum(tot[i])) + '</em></button>';
+          return '<button type="button" data-pick="year" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '" class="' + (tot[i] === lo ? 'low' : '') + '" title="' + esc(v + ": ціна " + money(prc[i]) + ", " + money(tot[i]) + " на рік") + '"><small>' + esc(kNum(prc[i])) + '</small><b class="bw"><i style="height:' + h.toFixed(0) + '%"></i></b><span>' + (vals.length > 8 ? "’" + String(v).slice(2) : esc(v)) + '</span><em>' + esc(kNum(tot[i])) + '</em></button>';
         }).join("") + '</div></div>';
         prev.push(d); return;
       }
@@ -1286,13 +1294,13 @@ h2 .hq{vertical-align:.25em}
     });
     var best = pool.slice().sort(function(a, b){ return (lastResults[a.id] ? lastResults[a.id].total : 0) - (lastResults[b.id] ? lastResults[b.id].total : 0); })[0];
     var pr = pool.map(function(o){ return o.value; });
-    return '<div class="vpicker"><p class="vsum">' + esc(modelInfo(c).model) + ': ' + pool.length + ' ' + plural(pool.length, "версія", "версії", "версій") + ', ' + esc(yearSpan(pool)) + ', ' + esc(money(Math.min.apply(null, pr))) + (Math.max.apply(null, pr) > Math.min.apply(null, pr) ? '–' + esc(money(Math.max.apply(null, pr))) : '') + '.' +
+    return '<div class="vpicker"><p class="vsum">' + esc(groupName(c)) + ': ' + pool.length + ' ' + plural(pool.length, "версія", "версії", "версій") + ', ' + esc(yearSpan(pool)) + ', ' + esc(money(Math.min.apply(null, pr))) + (Math.max.apply(null, pr) > Math.min.apply(null, pr) ? '–' + esc(money(Math.max.apply(null, pr))) : '') + '.' +
       (best && best !== c ? ' <button type="button" class="linkb" data-pick-id="' + esc(best.id) + '">Найдешевша у володінні: ' + esc(modelInfo(best).ver || "") + ' ' + best.year + '</button>' : (best === c && pool.length > 1 ? ' <span class="okb">Це найдешевша у володінні.</span>' : '')) + '</p>' + html +
       '<p class="vact"><button type="button" class="btn vstar' + (c.star ? ' on' : '') + '" data-star="' + esc(c.id) + '">' + (c.star ? '★ У порівнянні · прибрати' : '☆ Додати цю версію до порівняння') + '</button></p>' +
       (hiddenN || pickAll ? '<p class="vsum"><button type="button" class="linkb" data-pick-all>' + (pickAll ? 'Лише ті, що підходять під фільтри' : 'Показати ще ' + hiddenN + ', які не підходять під фільтри') + '</button></p>' : '') + '</div>';
   }
   function pickVariant(c, dimK, val){
-    var all = modelCars(c), ok = all.filter(function(o){ return pickAll || o === c || (visible(o) && matchesSearch(o)); });
+    var all = groupCars(c), ok = all.filter(function(o){ return pickAll || o === c || (visible(o) && matchesSearch(o)); });
     var di = PICK_DIMS.map(function(d){ return d.k; }).indexOf(dimK), d = PICK_DIMS[di];
     var cand = ok.filter(function(o){ return d.v(o) === val && PICK_DIMS.slice(0, di).every(function(p){ return p.v(o) === p.v(c); }); });
     if (!cand.length) cand = ok.filter(function(o){ return d.v(o) === val; });
@@ -1655,7 +1663,7 @@ h2 .hq{vertical-align:.25em}
       var nSt = vs.filter(function(o){ return o.star; }).length;
       return '<li class="mrow">' + '<span class="mstar' + (nSt ? ' on' : '') + '" title="' + (nSt ? 'У порівнянні: ' + nSt + ' ' + plural(nSt, "версія", "версії", "версій") : 'Відкрийте модель, щоб додати версію до порівняння') + '" aria-hidden="true">' + (nSt ? '★' + (nSt > 1 ? '<small>' + nSt + '</small>' : '') : '') + '</span>' +
         '<button type="button" class="row' + (ed ? ' editing' : '') + '" data-edit="' + esc(c.id) + '" data-model="1"><span class="dot" style="background:var(--track)"></span>' +
-        '<span class="nm">' + iconFor(c) + esc(modelInfo(c).model) + '<span class="yr">' + esc(yearSpan(vs)) + '</span><span class="meta">' + esc(meta) + '</span></span></button>' +
+        '<span class="nm">' + iconFor(c) + esc(groupName(c)) + '<span class="yr">' + esc(yearSpan(vs)) + '</span><span class="meta">' + esc(meta) + '</span></span></button>' +
         '<span class="price">' + esc((lo === hi ? "" : "від ") + money(lo)) + (lastResults[c.id] ? '<small>' + esc("від " + money(lastResults[c.id].total)) + '/рік</small>' : '') + '</span></li>';
     }
     var cmp = BSORTS[state.filter.bsort] || BSORTS.total;
@@ -1664,10 +1672,10 @@ h2 .hq{vertical-align:.25em}
     var match = state.cars.filter(function(c){ return visible(c) && matchesSearch(c); });
     var starred = pin ? match.filter(function(c){ return c.star; }).sort(cmp) : [];
     var groups = {}, order = [];
-    match.forEach(function(c){ var k = modelKey(c); if (!groups[k]){ groups[k] = {cars:[]}; order.push(k); } groups[k].cars.push(c); });
+    match.forEach(function(c){ var k = groupKey(c); if (!groups[k]){ groups[k] = {cars:[]}; order.push(k); } groups[k].cars.push(c); });
     var models = order.map(function(k){ var g = groups[k]; g.rep = g.cars.slice().sort(cmp)[0]; return g; }).sort(function(a, b){ return cmp(a.rep, b.rep); });
     var entries = starred.map(function(c){ return {star:true, c:c}; }).concat(models.map(function(g){ return {g:g}; }));
-    var nModels = Object.keys(modelsIndex()).length;
+    groupCars(state.cars[0]); var nModels = Object.keys(GROUPS).length;
     var filtering = activeFilterCount() > 0, searching = !!state.filter.q;
     function empty(t){ return '<p class="sub" style="margin:.2rem 0 .6rem">' + t + '</p>'; }
     $("restCount").textContent = models.length + (models.length !== nModels ? " з " + nModels : "") + " " + plural(nModels, "модель", "моделі", "моделей") + " · " + match.length + " " + plural(match.length, "версія", "версії", "версій");
