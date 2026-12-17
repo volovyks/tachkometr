@@ -636,7 +636,7 @@ h2 .hq{vertical-align:.25em}
         <div class="bmain">
           <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount"></span><button type="button" class="freset" data-freset hidden>Скинути фільтри</button></h3>
             <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="total">Витрати/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
-          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель одного покоління. Відкрийте її, оберіть двигун і рік, і натисніть ☆, щоб додати цю версію до порівняння. Обрані версії стоять угорі. Знак ≈ означає орієнтовну ціну.</p>
+          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель. Відкрийте її, оберіть покоління, модифікацію і рік, і натисніть ☆, щоб додати цю версію до порівняння. Обрані версії стоять угорі. Знак ≈ означає орієнтовну ціну.</p>
           <div id="carList"><div id="restList"></div></div>
         </div>
       </div>
@@ -1190,8 +1190,7 @@ h2 .hq{vertical-align:.25em}
       mt.push(toks[0]); used = 1;
       for (var j = 1; j < toks.length && mt.length < 3; j++){
         var t = toks[j], tl = t.toLowerCase();
-        if (j === 1 && /^(model|ioniq)$/i.test(toks[0]) && /^\d$|^[A-Z]$/.test(t)){ mt.push(t); used++; continue; }
-        if (j === 1 && /^\d$/.test(t) && !gen){ gen = toks[0] + " " + t; used++; break; }
+        if (j === 1 && /^(model|ioniq|tiggo|emgrand)$/i.test(toks[0]) && /^\d$|^[A-Z]$/.test(t)){ mt.push(t); used++; continue; }
         if (/^\d/.test(t) || TRIM_SET[tl] || /^[xse]Drive\d/i.test(t) || /^[BTDPQ]\d{1,3}$/.test(t)) break;
         if (/^[A-Z]{1,2}\d{1,3}$/.test(t) || /^(IX|X|ND)$/.test(t)){ if (!gen){ gen = t; used++; } break; }
         mt.push(t); used++;
@@ -1202,6 +1201,7 @@ h2 .hq{vertical-align:.25em}
     // «(3-го покоління, США)»: only the generation itself picks the generation; «США», «ранній», «рестайлінг» and the like stay with the version
     var gq = gen.split(/\s*,\s*/).filter(Boolean), gg = gq.filter(isGenTok);
     if (gq.length !== gg.length){ ver = (ver + " " + gq.filter(function(x){ return !isGenTok(x); }).join(", ")).trim(); gen = gg.join(", "); }
+    ver = ver.replace(/\s+,/g, ",").replace(/,\s*$/, "");
     ver = ver.replace(/(^|\s)(універсал|седан|хетчбек|ліфтбек|купе)(?=\s|$)/gi, " ").replace(/\s+/g, " ").trim(); // the body has its own picker row
     c._mi = {key: (pre + " " + mt.join(" ")).trim().toLowerCase(), model: (pre + " " + mt.join(" ")).trim(), ver: ver, gen: gen}; c._min = c.name;
     return c._mi;
@@ -1216,8 +1216,8 @@ h2 .hq{vertical-align:.25em}
   }
   function modelCars(c){ return modelsIndex()[modelKey(c)] || [c]; }
   // a card in the list is one model generation: «Skoda Octavia A7», «Renault Scenic · 3-го покоління»
-  function groupKey(c){ return modelKey(c) + "|" + genOf(c); }
-  function groupName(c){ var g = genOf(c), m = modelInfo(c).model; return !g ? m : /покоління/.test(g) ? m + " · " + g : m + " " + g; }
+  function groupKey(c){ return modelKey(c); }
+  function groupName(c){ return modelInfo(c).model; }
   var GROUPS = null, GROUPS_N = -1;
   function groupCars(c){
     if (!GROUPS || GROUPS_N !== state.cars.length){ GROUPS = {}; GROUPS_N = state.cars.length; state.cars.forEach(function(o){ var k = groupKey(o); (GROUPS[k] = GROUPS[k] || []).push(o); }); }
@@ -1237,6 +1237,7 @@ h2 .hq{vertical-align:.25em}
     }
     c._g = g; c._gn = c.name; return g;
   }
+  function named(pool){ return pool.some(function(o){ return genOf(o); }); }
   function otherGenLabel(cars, pool){ var named = pool.filter(function(o){ return genOf(o); }).map(function(o){ return o.year; }); if (!named.length) return "Інші";
     var lo = Math.min.apply(null, cars.map(function(o){ return o.year; })), hi = Math.max.apply(null, cars.map(function(o){ return o.year; }));
     return lo > Math.max.apply(null, named) ? "Новіше" : hi < Math.min.apply(null, named) ? "Старіше" : "Інші"; }
@@ -1249,11 +1250,20 @@ h2 .hq{vertical-align:.25em}
     if (/механік/.test(e)) return "Механіка"; if (/робот|dsg|dct|s tronic|powershift|pdk/.test(e)) return "Робот"; if (/варіатор|cvt/.test(e)) return "Варіатор"; if (/автомат/.test(e)) return "Автомат";
     if (c.fuel === "ev") return "Без коробки (редуктор)"; return "Не вказано"; }
   var pickAll = false, pickModel = "";
+  // AUTO.RIA's order: generation → modification (engine, gearbox, power, drive, body in one line) → year
+  function modKey(c){ return [modelInfo(c).ver, c.fuel, c.hp || 0, gearOf(c), c.drive || "", c.body].join("|"); }
+  function modLabel(c, pool){
+    var bodies = {}; pool.forEach(function(o){ bodies[o.body] = 1; });
+    var g = gearOf(c), p = [modelInfo(c).ver || String(c.engine || "").split(",")[0] || FUELS[c.fuel]];
+    if (g !== "Не вказано" && !/^Без коробки/.test(g)) p.push(g.toLowerCase());
+    if (c.hp > 0) p.push(c.hp + " к.с.");
+    if (/^(AWD|4WD)$/i.test(c.drive || "")) p.push("повний привід");
+    if (Object.keys(bodies).length > 1) p.push((BODIES[c.body] || c.body).toLowerCase());
+    return p.join(" · ");
+  }
   var PICK_DIMS = [
-    {k:"ver", t:"Двигун", v:function(c){ return modelInfo(c).ver + "|" + c.fuel + "|" + (c.hp || 0); }},
-    {k:"body", t:"Кузов", v:function(c){ return BODIES[c.body] || c.body; }},
-    {k:"gear", t:"Коробка", v:gearOf},
-    {k:"drive", t:"Привід", v:function(c){ return driveUa(c.drive) || "—"; }},
+    {k:"gen", t:"Покоління", v:genOf},
+    {k:"ver", t:"Модифікація", v:modKey},
     {k:"year", t:"Рік", v:function(c){ return String(c.year); }}
   ];
   function kNum(n){ var k = n*rate()/1000; return k >= 100 ? String(Math.round(k)) : k.toFixed(1); }
@@ -1266,7 +1276,7 @@ h2 .hq{vertical-align:.25em}
     var html = '', prev = [], kUnit = cur() === "UAH" ? "тис. грн" : "тис. " + CUR_SYM[cur()];
     PICK_DIMS.forEach(function(d){
       var allVals = {}; pool.forEach(function(o){ allVals[d.v(o)] = 1; });
-      if (Object.keys(allVals).length < 2 && d.k !== "year") { prev.push(d); return; }
+      if (Object.keys(allVals).length < 2 && d.k === "ver") { prev.push(d); return; }
       var compat = pool.filter(function(o){ return prev.every(function(p){ return p.v(o) === p.v(c); }); });
       var groups = {}; compat.forEach(function(o){ var v = d.v(o); (groups[v] = groups[v] || []).push(o); });
       var vals = Object.keys(groups);
@@ -1286,7 +1296,7 @@ h2 .hq{vertical-align:.25em}
         prev.push(d); return;
       }
       html += '<div class="chips vpick"><span class="lbl">' + d.t + '</span>' + vals.map(function(v){
-        var o = first(v), lbl = d.k === "gen" ? (v ? v : otherGenLabel(groups[v], pool)) : d.k === "ver" ? verLabel(o) : v;
+        var o = first(v), lbl = d.k === "gen" ? (v ? v : (named(pool) ? otherGenLabel(groups[v], pool) : "Усі роки")) : d.k === "ver" ? modLabel(o, compat) : v;
         var cheap = Math.min.apply(null, groups[v].map(function(x){ return lastResults[x.id] ? lastResults[x.id].total : Infinity; }));
         return '<button type="button" data-pick="' + d.k + '" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '"' + (d.k !== "year" && isFinite(cheap) ? ' title="' + esc("від " + money(cheap) + " на рік") + '"' : '') + '>' + esc(lbl) + (d.k === "gen" ? '<small>' + esc(yearSpan(modelCars(c).filter(function(x){ return genOf(x) === v; }))) + '</small>' : d.k === "year" && lastResults[o.id] ? '<small>' + esc(shortMoney(lastResults[o.id].total)) + '</small>' : '') + '</button>';
       }).join("") + '</div>';
