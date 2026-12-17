@@ -1328,6 +1328,8 @@ h2 .hq{vertical-align:.25em}
   function truncate(s, n){ return s.length > n ? s.slice(0, n-1) + "…" : s; }
 
   // ---- persistence ----
+  // ids of duplicate rows removed from cars.csv, and the row of the same car and year that replaced each
+  var MERGED_IDS = {"mini-f56":"mini-f56-20", "outlander":"outlander3-20", "outback-19":"outback5-19", "highlander-19":"highlander3-19", "tesla-3-new-26":"model3-h-26"};
   var KEEP_KEYS = ["star","tags"]; // car data comes from cars.csv; a viewer keeps only their stars and tags
   function load(){
     var s = null;
@@ -1340,7 +1342,14 @@ h2 .hq{vertical-align:.25em}
     var ids = [];
     st.cars = [];
     s.cars.forEach(function(o, i){
-      if (!o || !o.id || ids.indexOf(String(o.id)) >= 0) return;
+      if (o && MERGED_IDS[o.id]){ // a duplicate row was merged into another one: its star moves there
+        var to = MERGED_IDS[o.id], j = ids.indexOf(to);
+        if (j >= 0){ if (o.star && fmt >= 8) st.cars[j].star = true; return; }
+        o = Object.assign({}, o, {id: to});
+      }
+      if (!o || !o.id) return;
+      var seen = ids.indexOf(String(o.id));
+      if (seen >= 0){ if (o.star && fmt >= 8) st.cars[seen].star = true; return; }
       var d = DEFAULT_BY[o.id]; if (!d) return; // cars no longer in the table, or added by hand in older versions, are dropped
       var c = clone(d);
       // saves older than format 5 hold full car records: keep only your ticks and stars from them
