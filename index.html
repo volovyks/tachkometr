@@ -677,7 +677,7 @@ h2 .hq{vertical-align:.25em}
       <div class="panel" id="cumPanel">
         <h2>Скільки грошей забере авто<button type="button" class="hq" data-help="payback" aria-label="Пояснення">?</button></h2>
         <ul class="payback" id="payback" hidden></ul>
-        <p class="sub">Старт — ціна покупки й разові витрати, далі щороку додаються пальне, страховка, обслуговування й ремонти. Пунктир у кінці — продаж: точка показує, скільки авто коштувало вам насправді. Де лінії перетинаються, дорожче авто окупилося. Строк володіння — <span id="cumYrs">3 роки</span>, змінюється в Налаштуваннях.</p>
+        <p class="sub">Старт — ціна покупки й разові витрати, далі щороку додаються пальне, страховка, обслуговування, ремонти й недоотриманий дохід від грошей, вкладених в авто. Пунктир у кінці — продаж: точка показує, скільки авто коштувало вам насправді. Де лінії перетинаються, дорожче авто окупилося. Строк володіння — <span id="cumYrs">3 роки</span>, змінюється в Налаштуваннях.</p>
         <svg class="chart" id="cumChart" role="img" aria-label="Гроші з кишені по роках володіння"></svg>
         <ul class="legend" id="cumLegend"></ul>
       </div>
@@ -1005,7 +1005,7 @@ h2 .hq{vertical-align:.25em}
     night: ["Лічильник «день-ніч»: з 23:00 до 07:00 електрика коштує вдвічі менше. Увімкніть, якщо заряджаєте авто вночі.", "charge"],
     cur: ["У якій валюті показувати суми. На розрахунок не впливає.", ""],
     radar: ["Що далі точка від центру, то краще авто за цією характеристикою порівняно з усіма авто в каталозі.", ""],
-    payback: ["Лінії показують, скільки грошей ви віддали за авто на кожен момент: ціна покупки й разові витрати, плюс пальне, страховка, обслуговування й ремонти. Де лінія дорожчого авто перетинає лінію дешевшого, там дорожче окупилося. Після продажу ви отримуєте назад його ринкову ціну мінус витрати на продаж, і кінцева точка — це скільки авто реально коштувало. Недоотриманий дохід від грошей тут не враховано.", ""],
+    payback: ["Лінії показують, скільки грошей ви віддали за авто на кожен момент: ціна покупки й разові витрати, плюс пальне, страховка, обслуговування, ремонти й недоотриманий дохід від грошей, вкладених в авто. Де лінія дорожчого авто перетинає лінію дешевшого, там дорожче окупилося. Після продажу ви отримуєте назад його ринкову ціну мінус витрати на продаж, і кінцева точка — це скільки авто реально коштувало. Кінцева точка дорівнює «Вартість на рік», помноженій на строк володіння.", ""],
     cum: ["Скільки загалом ви витратите на авто за кожен рік. Кожна точка вже включає витрати на продаж, якщо продати авто того року. Там, де лінії перетинаються, одне авто стає вигіднішим за інше.", "total"],
     kasko: ["Обов’язкову ОСЦПВ рахуємо завжди. КАСКО — добровільне: міні (≈{kaskoMini} на рік) або повне (≈{kaskoPct}% вартості авто на рік). Його зазвичай беруть на нові, дорогі чи кредитні авто.", "ins"],
     ins: ["Обов’язкова «автоцивілка» (ОСЦПВ). Ціна залежить від об’єму двигуна, від 6 376 до 10 499 грн на рік.", "ins"],
@@ -1484,11 +1484,17 @@ h2 .hq{vertical-align:.25em}
     // each point is what you have spent if you sell in that year, so it includes that year's selling cost
     var cum = [swap], w = c.value, acc = swap;
     for (var y = 0; y < HORIZON; y++){ var nw = w*(1 - rateY(y)); acc += energy + fixed + taxAt(y) + kaskoAt(w, nw) + repAt(y, w, nw) + s.loan + (w - nw) + ((w + nw)/2)*r; cum.push(acc + (s.sellPct || 0)/100 * nw); w = nw; }
-    // money out of pocket, year by year: the price and buying costs at the start, then the running costs;
-    // resale[y] is what you get back if you sell after y years, less the selling cost
-    var cash = [c.value + swap], resale = [c.value*(1 - (s.sellPct || 0)/100)], cw = c.value;
-    for (var y2 = 0; y2 < HORIZON; y2++){ var cn = cw*(1 - rateY(y2)); cash.push(cash[y2] + energy + fixed + taxAt(y2) + kaskoAt(cw, cn) + repAt(y2, cw, cn) + s.loan); resale.push(cn*(1 - (s.sellPct || 0)/100)); cw = cn; }
-    return {cash:cash, resale:resale, N:N, energy:energy, other:other, running:running, endValue:endValue, depYr:depYr, opp:opp, extra:extra, total:total, swap:swap,
+    // money spent, point by point over the ownership period (whole years, then the last part-year):
+    // the price and buying costs at the start, then the running costs and the income the money could have earned;
+    // at the end you get back the car's value less the selling cost, so cashT[last] - back equals total*N
+    var cashT = [0], cash = [c.value + swap], cw = c.value;
+    for (var y2 = 0; y2 < N; y2++){
+      var f2 = Math.min(1, N - y2), cn = cw * Math.pow(1 - rateY(y2), f2);
+      cash.push(cash[cash.length - 1] + (energy + fixed + taxAt(y2) + kaskoAt(cw, cn) + repAt(y2, cw, cn) + s.loan + ((cw + cn)/2)*r) * f2);
+      cashT.push(y2 + f2); cw = cn;
+    }
+    var back = endValue - sell;
+    return {cash:cash, cashT:cashT, back:back, N:N, energy:energy, other:other, running:running, endValue:endValue, depYr:depYr, opp:opp, extra:extra, total:total, swap:swap,
             levy:levy, sell:sell, tires:tires, maint:maint, rep:rep, ins:ins, kasko:kasko, tax:tax, luxury:luxury, d0:d0*100, gbo:gbo, gboSvc:gboSvc, gboInst:gboInst,
             perKm: km > 0 ? total/km : null, cum:cum};
   }
@@ -1752,22 +1758,23 @@ h2 .hq{vertical-align:.25em}
   function renderCumulative(results){
     var svg = $("cumChart"), sel = selectedCars();
     // the chart and the payback cover the years you plan to own the car, not a fixed ten
-    var HZ = Math.max(1, Math.min(HORIZON, Math.ceil(state.shared.years) || HORIZON));
-    $("cumYrs").textContent = yearsUa(HZ);
+    var NY = state.shared.years > 0 ? state.shared.years : 1;
+    $("cumYrs").textContent = yearsUa(NY);
     var W = chartWidth(svg), wide = W >= 600, H = wide ? 360 : 320;
     var m = {l:66, r: wide ? 150 : 16, t:16, b:36};
     var iw = W - m.l - m.r, ih = H - m.t - m.b;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     if (!sel.length){ svg.innerHTML = '<text x="' + (W/2) + '" y="' + (H/2) + '" text-anchor="middle">Позначте авто, щоб побачити, скільки грошей вони заберуть.</text>'; $("cumLegend").innerHTML = ""; $("payback").innerHTML = ""; return; }
     if (tooMany(svg, "cumLegend", sel.length, W, H)) return;
-    var cashOf = function(c){ return results[c.id].cash.slice(0, HZ + 1); }, netOf = function(c){ return results[c.id].cash[HZ] - results[c.id].resale[HZ]; };
+    var cashOf = function(c){ return results[c.id].cash; }, netOf = function(c){ var x = results[c.id]; return x.cash[x.cash.length - 1] - x.back; };
+    var TS = results[sel[0].id].cashT, L = TS.length - 1, HZ = TS[L];
     // payback: a car that takes more money at the start but less each year catches up with the cheaper one; where the lines cross
     var pays = [];
     sel.forEach(function(a){ sel.forEach(function(b){
       var ca = cashOf(a), cb = cashOf(b);
       if (a === b || !(ca[0] > cb[0])) return;
-      for (var t = 1; t <= HZ; t++){ var d0 = ca[t-1] - cb[t-1], d1 = ca[t] - cb[t];
-        if (d1 <= 0){ pays.push({a:a, b:b, dp:ca[0] - cb[0], yrs:t - 1 + d0/(d0 - d1), net:netOf(b) - netOf(a)}); break; } }
+      for (var t = 1; t <= L; t++){ var d0 = ca[t-1] - cb[t-1], d1 = ca[t] - cb[t];
+        if (d1 <= 0){ pays.push({a:a, b:b, dp:ca[0] - cb[0], yrs:TS[t-1] + (TS[t] - TS[t-1])*d0/(d0 - d1), net:netOf(b) - netOf(a)}); break; } }
     }); });
     pays.sort(function(x, y){ return x.yrs - y.yrs; });
     var nm = function(c){ return '<b>' + esc(c.name) + ' ' + esc(String(c.year || "")) + '</b>'; };
@@ -1777,13 +1784,13 @@ h2 .hq{vertical-align:.25em}
         'Після продажу через ' + esc(yearsUa(HZ)) + ' ' + (p.net >= 0 ? 'обійдеться на ' + esc(money(p.net)) + ' дешевше.' : 'все одно обійдеться на ' + esc(money(-p.net)) + ' дорожче, бо втратить більше у вартості.') + '</li>';
     }).join("") + (pays.length > 5 ? '<li class="more">І ще ' + (pays.length - 5) + ' ' + plural(pays.length - 5, "пара", "пари", "пар") + ' на графіку.</li>' : '') :
       '<li>Жодне дорожче авто не окупається за ' + esc(yearsUa(HZ)) + ', поки ви ним володієте: дешевші на старті залишаються дешевшими.</li>';
-    var hi = Math.max.apply(null, sel.map(function(c){ return results[c.id].cash[HZ]; })), lo = Math.min.apply(null, sel.map(netOf).concat([0]));
+    var hi = Math.max.apply(null, sel.map(function(c){ return results[c.id].cash[L]; })), lo = Math.min.apply(null, sel.map(netOf).concat([0]));
     var maxY = niceMax(rate()*hi)/rate(), minY = lo < 0 ? -niceMax(-rate()*lo)/rate() : 0;
     var X = function(t){ return m.l + t/(HZ + 0.35)*iw; }, Y = function(v){ return m.t + ih - (v - minY)/(maxY - minY)*ih; };
     var out = ['<g class="grid">'];
     for (var i = 0; i <= 5; i++){ var v = minY + (maxY - minY)*i/5, y = Y(v); out.push('<line x1="' + m.l + '" x2="' + (m.l+iw) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (m.l-8) + '" y="' + (y+4) + '" text-anchor="end">' + esc(shortMoney(v)) + '</text>'); }
     out.push('</g><g class="axis"><path d="M' + m.l + ' ' + Y(0) + 'H' + (m.l+iw) + '"/>');
-    for (var t = 0; t <= HZ; t++){ out.push('<text x="' + X(t) + '" y="' + (m.t+ih+18) + '" text-anchor="middle">' + (t === 0 ? "покупка" : t + "-й рік") + '</text>'); }
+    for (var t = 0; t <= L; t++){ var tt = TS[t]; out.push('<text x="' + X(tt) + '" y="' + (m.t+ih+18) + '" text-anchor="middle">' + (t === 0 ? "покупка" : Number.isInteger(tt) ? tt + "-й рік" : yearsUa(tt)) + '</text>'); }
     out.push('<text x="' + X(HZ + 0.35) + '" y="' + (m.t+ih+18) + '" text-anchor="middle">продаж</text></g>');
     var ends = sel.map(function(c){ return {c:c, y:Y(netOf(c))}; }).sort(function(a,b){ return a.y - b.y; });
     for (var k = 1; k < ends.length; k++){ if (ends[k].y - ends[k-1].y < 13) ends[k].y = ends[k-1].y + 13; }
@@ -1791,17 +1798,17 @@ h2 .hq{vertical-align:.25em}
     var xs = X(HZ + 0.35);
     sel.forEach(function(c, i){
       var cash = cashOf(c), col = colorFor(i), net = netOf(c);
-      var d = cash.map(function(v, t){ return (t ? "L" : "M") + X(t).toFixed(1) + " " + Y(v).toFixed(1); }).join("");
+      var d = cash.map(function(v, t){ return (t ? "L" : "M") + X(TS[t]).toFixed(1) + " " + Y(v).toFixed(1); }).join("");
       out.push('<path class="ln" d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round"/>');
       // the sale: the money you get back
-      out.push('<path d="M' + X(HZ).toFixed(1) + ' ' + Y(cash[HZ]).toFixed(1) + 'L' + xs.toFixed(1) + ' ' + Y(net).toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-dasharray="4 3"/>');
+      out.push('<path d="M' + X(HZ).toFixed(1) + ' ' + Y(cash[L]).toFixed(1) + 'L' + xs.toFixed(1) + ' ' + Y(net).toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-dasharray="4 3"/>');
       out.push('<circle cx="' + xs.toFixed(1) + '" cy="' + Y(net).toFixed(1) + '" r="4" fill="' + col + '" stroke="var(--surface)" stroke-width="2"/>');
       if (wide && sel.length <= 14) out.push('<text class="lbl" x="' + (xs+8) + '" y="' + (endY[c.id]+4) + '" style="fill:var(--ink)">' + esc(truncate(c.name, 18)) + '</text>');
     });
     out.push('<g class="hov"></g>');
     svg.innerHTML = out.join("");
-    var xsC = []; for (var t2 = 0; t2 <= HZ; t2++) xsC.push(X(t2));
-    svg._hover = {type:"lines", top:m.t, bottom:m.t+ih, xs:xsC, xlabel:function(j){ return j === 0 ? "Покупка: ціна й разові витрати" : j === HZ ? "Перед продажем, " + yearsUa(j) : "Після " + j + "-го року"; },
+    var xsC = TS.map(X);
+    svg._hover = {type:"lines", top:m.t, bottom:m.t+ih, xs:xsC, xlabel:function(j){ return j === 0 ? "Покупка: ціна й разові витрати" : j === L ? "Перед продажем, через " + yearsUa(TS[j]) : "Після " + TS[j] + "-го року"; },
       series:sel.map(function(c, i){ var v = cashOf(c); return {c:c, col:colorFor(i), vals:v, ys:v.map(Y)}; }), fmt:function(v){ return money(v); }};
     $("cumLegend").innerHTML = sel.map(function(c, i){ return '<li><span class="chip round" style="background:' + colorFor(i) + '"></span>' + esc(label(c)) + ' <span style="font-variant-numeric:tabular-nums">' + esc(shortMoney(netOf(c))) + ' після продажу</span></li>'; }).join("");
   }
