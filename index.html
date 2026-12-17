@@ -424,6 +424,12 @@ h2 .hq{vertical-align:.25em}
 .list li.starred{background:color-mix(in srgb, var(--accent) 7%, transparent)}
 .list li.lsep{display:block; padding:.7rem 0 .3rem; border:0; background:none; font-size:.72rem; font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
 .list li.lsep:first-child{padding-top:.2rem}
+.vpicker{margin:.2rem 0 .8rem; padding:.6rem .7rem .2rem; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+.vpicker .vsum{margin:0 0 .55rem; font-size:.82rem; color:var(--muted)}
+.vpicker .chips{margin:0 0 .5rem; padding:0; flex-wrap:wrap; overflow:visible}
+.vpicker .chips .lbl{flex-basis:auto; min-width:5.2rem; margin:0 .2rem 0 0; font-weight:600; color:var(--ink)}
+.linkb{background:none; border:0; padding:0; color:var(--accent); font:inherit; text-decoration:underline; text-underline-offset:2px; cursor:pointer}
+.okb{color:var(--ink)}
 .brand-home{display:flex; gap:1.1rem; align-items:center; color:inherit; text-decoration:none; flex:none; min-width:0}
 @media (max-width:699px){ .brand-home{gap:.8rem; flex:1 1 0} }
 .disclaimer a{color:inherit; text-decoration:underline}
@@ -1089,9 +1095,9 @@ h2 .hq{vertical-align:.25em}
   }
   function fillT(t){ var d = dynVals(); return String(t).replace(/\{(\w+)\}/g, function(m, k){ return d[k] != null ? d[k] : m; }); }
   function fillDyn(){ var d = dynVals(); document.querySelectorAll("[data-dv]").forEach(function(el){ var v = d[el.getAttribute("data-dv")]; if (v != null) el.textContent = v; }); }
-  function openDetails(id){
+  function openDetails(id, how){
     var c = carById(id); if (!c) return;
-    if (!$("details").open || state.editing !== id) track("open", c);
+    if (!$("details").open || state.editing !== id) track(how || "open", c);
     if (state.editing !== id){ state.editing = id; render(); }
     var x = calc(c);
     var yrs = yearsUa(x.N);
@@ -1121,7 +1127,7 @@ h2 .hq{vertical-align:.25em}
     $("dtBody").innerHTML =
       '<div class="dtbar">' + starBtn(c) + '<span class="dtbn">' + esc(label(c)) + '</span><button type="button" class="dtx" data-dt-close aria-label="Закрити">✕</button></div>' +
       '<div class="head">' + starBtn(c) + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span><button type="button" class="copy" data-copy="' + esc(label(c)) + '">Копіювати назву</button></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span>' + tagChips(c) + '' + '</div>' +
-      '</div></div>' +
+      '</div></div>' + pickerHtml(c) +
       '<p class="big">' + esc(money(x.total)) + ' <span style="font-size:1rem; font-weight:400; color:var(--muted); font-stretch:100%">на рік</span></p>' +
       '<p class="sub">' + esc(money(x.total/12)) + ' на місяць' + (x.perKm !== null ? ', ' + esc(money(x.perKm, 2)) + ' за км' : '') + '. ' + diff + '</p>' +
       '<h4>Авто</h4><ul class="specs">' + carData.map(function(sp){ return '<li>' + esc(sp[0]) + '<strong>' + esc(sp[1]) + '</strong></li>'; }).join("") + '</ul>' +
@@ -1140,7 +1146,103 @@ h2 .hq{vertical-align:.25em}
   // ---- similar cars: same kind of car at a similar price and power ----
   var SIZE_ORDER = {small:0, compact:1, mid:2, large:3, offroad:3};
   function fuelGroup(f){ return f === "ev" ? "ev" : f === "phev" ? "phev" : "ice"; }
-  function modelKey(c){ return c.name.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").trim().split(/\s+/).slice(0, 2).join(" "); }
+  var FUEL_ORDER = {petrol:0, lpg:1, diesel:2, hybrid:3, phev:4, ev:5};
+  function plural(n, one, few, many){ var m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; }
+  var TRIM_WORDS = "hybrid phev plug-in e-hybrid hev mhev ev electric recharge long standard extended performance max pro plus awd 4wd 4x4 rwd fwd quattro 4matic 4motion tdi tfsi tsi fsi dci hdi cdi crdi tce turbo v6 v8 v10 v12 hemi e-tech gti dual single twin ecoboost skyactiv vti i-vtec mild limited e-power diesel tdci jtd jtdm multijet bluehdi puretech ecoblue t-gdi gdi mpi vvt-i d-4d dynamic e-hdi blue cng lpg biturbo amg competition gt st rs vz ss trd xlt r/t plaid highland sr+ rex premium ultra launch advanced endurance x-pro latitude trailhawk titanium energi powerboost lightning shs em-p dm-i dm-p erev you we xpower e+ sv a-spec se all4 n r si type / quad-motor dual-motor".split(" ");
+  var TRIM_SET = {}; TRIM_WORDS.forEach(function(w){ TRIM_SET[w] = 1; });
+  // Groups the catalogue's rows ("Renault Scenic 1.5 dCi (3-го покоління)", one per year) into models ("Renault Scenic").
+  function modelInfo(c){
+    if (c._mi && c._min === c.name) return c._mi;
+    var n = String(c.name), gen = "", m = n.match(/\(([^()]*)\)/);
+    if (m){ gen = m[1].trim(); n = (n.slice(0, m.index) + " " + n.slice(m.index + m[0].length)).replace(/\s+/g, " ").trim(); }
+    var pre = "";
+    for (var i = 0; i < BRANDS_SORTED.length; i++){ var b = BRANDS_SORTED[i]; if (n.indexOf(b) === 0 && (n.length === b.length || /[\s,/]/.test(n.charAt(b.length)) || (b === "MG" && /\d/.test(n.charAt(2))))){ pre = b; break; } }
+    if (!pre) pre = n.split(/\s+/)[0];
+    var toks = n.slice(pre.length).trim().split(/\s+/).filter(Boolean), mt = [], used = 0;
+    var bm = toks.length ? /^([1-8])\d{2}[a-z]{0,2}$/i.exec(toks[0]) : null;
+    if (pre === "BMW" && bm) mt = [bm[1] + " Series"];
+    else if (pre === "Range Rover" && toks.length && !/^(Sport|Evoque|Velar)$/i.test(toks[0])) mt = [];
+    else if (toks.length){
+      mt.push(toks[0]); used = 1;
+      for (var j = 1; j < toks.length && mt.length < 3; j++){
+        var t = toks[j], tl = t.toLowerCase();
+        if (j === 1 && /^(model|ioniq)$/i.test(toks[0]) && /^\d$|^[A-Z]$/.test(t)){ mt.push(t); used++; continue; }
+        if (j === 1 && /^\d$/.test(t) && !gen){ gen = toks[0] + " " + t; used++; break; }
+        if (/^[A-Z]{1,2}\d{1,3}$/.test(t) || /^(IX|X|ND)$/.test(t)){ if (!gen){ gen = t; used++; } break; }
+        if (/^\d/.test(t) || TRIM_SET[tl] || /^[xse]Drive\d/i.test(t) || /^[BTD]\d$/.test(t)) break;
+        mt.push(t); used++;
+      }
+      if (pre === "Mercedes" && /^[ABCEGSV]$/.test(mt[0]) && mt.length === 1) mt[0] += "-Class";
+    }
+    var ver = (pre === "BMW" && bm) ? toks.join(" ") : toks.slice(used).join(" ");
+    c._mi = {key: (pre + " " + mt.join(" ")).trim().toLowerCase(), model: (pre + " " + mt.join(" ")).trim(), ver: ver, gen: gen}; c._min = c.name;
+    return c._mi;
+  }
+  function modelKey(c){ return modelInfo(c).key; }
+  var MODELS = null, MODELS_N = -1;
+  function modelsIndex(){
+    if (MODELS && MODELS_N === state.cars.length) return MODELS;
+    MODELS = {}; MODELS_N = state.cars.length;
+    state.cars.forEach(function(c){ var k = modelKey(c); (MODELS[k] = MODELS[k] || []).push(c); });
+    return MODELS;
+  }
+  function modelCars(c){ return modelsIndex()[modelKey(c)] || [c]; }
+  function genLabel(g, cars){ if (g) return g; var ys = cars.map(function(o){ return o.year; }); return Math.min.apply(null, ys) + "–" + Math.max.apply(null, ys); }
+  function verLabel(c){ var v = modelInfo(c).ver || String(c.engine || "").split(",")[0] || FUELS[c.fuel]; return v + (c.hp > 0 ? " · " + c.hp + " к.с." : ""); }
+  function yearSpan(cars){ var a = Math.min.apply(null, cars.map(function(o){ return o.year; })), b = Math.max.apply(null, cars.map(function(o){ return o.year; })); return a === b ? String(a) : a + "–" + b; }
+  // ---- variant picker inside a model card: generation → engine/version → drive → year ----
+  var pickAll = false, pickModel = "";
+  var PICK_DIMS = [
+    {k:"gen", t:"Покоління", v:function(c){ return modelInfo(c).gen; }},
+    {k:"ver", t:"Двигун", v:function(c){ return modelInfo(c).ver + "|" + c.fuel + "|" + (c.hp || 0); }},
+    {k:"drive", t:"Привід", v:function(c){ return driveUa(c.drive) || "—"; }},
+    {k:"year", t:"Рік", v:function(c){ return String(c.year); }}
+  ];
+  function pickerHtml(c){
+    var all = modelCars(c); if (all.length < 2) return "";
+    if (pickModel !== modelKey(c)){ pickModel = modelKey(c); pickAll = false; }
+    var ok = all.filter(function(o){ return visible(o) && matchesSearch(o); });
+    var pool = pickAll ? all : all.filter(function(o){ return o === c || ok.indexOf(o) >= 0; });
+    var hiddenN = all.length - pool.length;
+    var html = '', prev = [];
+    PICK_DIMS.forEach(function(d){
+      var allVals = {}; pool.forEach(function(o){ allVals[d.v(o)] = 1; });
+      if (Object.keys(allVals).length < 2 && d.k !== "year") { prev.push(d); return; }
+      var compat = pool.filter(function(o){ return prev.every(function(p){ return p.v(o) === p.v(c); }); });
+      var groups = {}; compat.forEach(function(o){ var v = d.v(o); (groups[v] = groups[v] || []).push(o); });
+      var vals = Object.keys(groups);
+      var first = function(v){ return groups[v].slice().sort(function(a, b){ return a.year - b.year; })[0]; };
+      if (d.k === "year") vals.sort(function(a, b){ return a - b; });
+      else if (d.k === "gen") vals.sort(function(a, b){ return first(a).year - first(b).year || a.localeCompare(b); });
+      else if (d.k === "ver") vals.sort(function(a, b){ var x = first(a), y = first(b); return (FUEL_ORDER[x.fuel] || 0) - (FUEL_ORDER[y.fuel] || 0) || (x.hp || 0) - (y.hp || 0) || a.localeCompare(b); });
+      else vals.sort();
+      var cur = d.v(c);
+      html += '<div class="chips vpick"><span class="lbl">' + d.t + '</span>' + vals.map(function(v){
+        var o = first(v), lbl = d.k === "gen" ? genLabel(v, groups[v]) : d.k === "ver" ? verLabel(o) : v;
+        var cheap = Math.min.apply(null, groups[v].map(function(x){ return lastResults[x.id] ? lastResults[x.id].total : Infinity; }));
+        return '<button type="button" data-pick="' + d.k + '" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '"' + (d.k !== "year" && isFinite(cheap) ? ' title="' + esc("від " + money(cheap) + " на рік") + '"' : '') + '>' + esc(lbl) + (d.k === "year" && lastResults[o.id] ? '<small>' + esc(shortMoney(lastResults[o.id].total)) + '</small>' : '') + '</button>';
+      }).join("") + '</div>';
+      prev.push(d);
+    });
+    var best = pool.slice().sort(function(a, b){ return (lastResults[a.id] ? lastResults[a.id].total : 0) - (lastResults[b.id] ? lastResults[b.id].total : 0); })[0];
+    var pr = pool.map(function(o){ return o.value; });
+    return '<div class="vpicker"><p class="vsum">' + esc(modelInfo(c).model) + ': ' + pool.length + ' ' + plural(pool.length, "версія", "версії", "версій") + ', ' + esc(yearSpan(pool)) + ', ' + esc(money(Math.min.apply(null, pr))) + (Math.max.apply(null, pr) > Math.min.apply(null, pr) ? '–' + esc(money(Math.max.apply(null, pr))) : '') + '.' +
+      (best && best !== c ? ' <button type="button" class="linkb" data-pick-id="' + esc(best.id) + '">Найдешевша у володінні: ' + esc(modelInfo(best).ver || "") + ' ' + best.year + '</button>' : (best === c && pool.length > 1 ? ' <span class="okb">Це найдешевша у володінні.</span>' : '')) + '</p>' + html +
+      (hiddenN || pickAll ? '<p class="vsum"><button type="button" class="linkb" data-pick-all>' + (pickAll ? 'Лише ті, що підходять під фільтри' : 'Показати ще ' + hiddenN + ', які не підходять під фільтри') + '</button></p>' : '') + '</div>';
+  }
+  function pickVariant(c, dimK, val){
+    var all = modelCars(c), ok = all.filter(function(o){ return pickAll || o === c || (visible(o) && matchesSearch(o)); });
+    var di = PICK_DIMS.map(function(d){ return d.k; }).indexOf(dimK), d = PICK_DIMS[di];
+    var cand = ok.filter(function(o){ return d.v(o) === val && PICK_DIMS.slice(0, di).every(function(p){ return p.v(o) === p.v(c); }); });
+    if (!cand.length) cand = ok.filter(function(o){ return d.v(o) === val; });
+    if (!cand.length) return null;
+    cand.sort(function(a, b){
+      var sa = 0, sb = 0;
+      PICK_DIMS.forEach(function(p, i){ if (i <= di || p.k === "year") return; if (p.v(a) === p.v(c)) sa += 10; if (p.v(b) === p.v(c)) sb += 10; });
+      return (sb - Math.abs(b.year - c.year)) - (sa - Math.abs(a.year - c.year)) || a.year - b.year;
+    });
+    return cand[0];
+  }
   // Same body type only; price closeness weighs most (within about ±30%), then size (length), power and 0–100, seats; fuel is a light factor.
   function similarCars(c, n){
     var p0 = Math.max(c.value, 1), mk = modelKey(c), seen = {};
@@ -1480,18 +1582,39 @@ h2 .hq{vertical-align:.25em}
         '<span class="nm">' + iconFor(c) + esc(c.name) + '<span class="yr">' + esc(c.year || "") + '</span>' + tagChips(c) + '<span class="meta">' + esc(meta) + '</span></span></button>' +
         '<span class="price">' + esc(priceOf(c)) + (lastResults[c.id] ? '<small>' + esc(money(lastResults[c.id].total)) + '/рік</small>' : '') + '</span></li>';
     }
+    // one row per model: the variants that pass the filters and search are folded into it, and the row shows the best of them for the chosen sort
+    function mitem(g){
+      var c = g.rep, vs = g.cars;
+      if (vs.length < 2) return item(c);
+      var pr = vs.map(function(o){ return o.value; }), lo = Math.min.apply(null, pr), hi = Math.max.apply(null, pr);
+      var fuels = []; vs.forEach(function(o){ var f = fuelLabel(o); if (fuels.indexOf(f) < 0) fuels.push(f); });
+      var hps = vs.map(function(o){ return o.hp; }).filter(function(h){ return h > 0; }), hpT = hps.length ? (Math.min.apply(null, hps) === Math.max.apply(null, hps) ? hps[0] : Math.min.apply(null, hps) + "–" + Math.max.apply(null, hps)) + " к.с." : "";
+      var meta = [vs.length + " " + plural(vs.length, "версія", "версії", "версій"), classLabel(c), fuels.join(" / "), hpT].filter(Boolean).join(", ");
+      var ed = vs.some(function(o){ return o.id === state.editing; });
+      return '<li class="mrow">' + starBtn(c) +
+        '<button type="button" class="row' + (ed ? ' editing' : '') + '" data-edit="' + esc(c.id) + '" data-model="1"><span class="dot" style="background:var(--track)"></span>' +
+        '<span class="nm">' + iconFor(c) + esc(modelInfo(c).model) + '<span class="yr">' + esc(yearSpan(vs)) + '</span><span class="meta">' + esc(meta) + '</span></span></button>' +
+        '<span class="price">' + esc((lo === hi ? "" : "від ") + money(lo)) + (lastResults[c.id] ? '<small>' + esc("від " + money(lastResults[c.id].total)) + '/рік</small>' : '') + '</span></li>';
+    }
     var cmp = BSORTS[state.filter.bsort] || BSORTS.total;
-    // starred cars are pinned to the top, except in search results, which follow the chosen sort only
+    // starred cars are pinned to the top as single versions, except in search results, which follow the chosen sort only
     var pin = !state.filter.q;
-    var rest = state.cars.filter(function(c){ return visible(c) && matchesSearch(c); }).sort(function(a, b){ return (pin ? (b.star ? 1 : 0) - (a.star ? 1 : 0) : 0) || cmp(a, b); });
-    var nRest = state.cars.length;
+    var match = state.cars.filter(function(c){ return visible(c) && matchesSearch(c); });
+    var starred = pin ? match.filter(function(c){ return c.star; }).sort(cmp) : [];
+    var groups = {}, order = [];
+    match.forEach(function(c){ var k = modelKey(c); if (!groups[k]){ groups[k] = {cars:[]}; order.push(k); } groups[k].cars.push(c); });
+    var models = order.map(function(k){ var g = groups[k]; g.rep = g.cars.slice().sort(cmp)[0]; return g; }).sort(function(a, b){ return cmp(a.rep, b.rep); });
+    var entries = starred.map(function(c){ return {star:true, c:c}; }).concat(models.map(function(g){ return {g:g}; }));
+    var nModels = Object.keys(modelsIndex()).length;
     var filtering = activeFilterCount() > 0, searching = !!state.filter.q;
-    function cnt(n, total){ return n + (n !== total ? ' з ' + total : '') + ' авто'; }
     function empty(t){ return '<p class="sub" style="margin:.2rem 0 .6rem">' + t + '</p>'; }
-    $("restCount").textContent = cnt(rest.length, nRest);
-    var shown = restShown;
-    $("restList").innerHTML = rest.length ? '<ul class="list">' + (pin ? listHtml(rest.slice(0, shown), item) : rest.slice(0, shown).map(item).join("")) + '</ul>' +
-      (rest.length > shown ? '<p class="more"><button type="button" class="btn" id="showMore">Показати ще ' + Math.min(REST_PAGE, rest.length - shown) + '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button> <span class="saved">показано ' + shown + ' з ' + rest.length + '</span></p>' : '') :
+    $("restCount").textContent = models.length + (models.length !== nModels ? " з " + nModels : "") + " " + plural(nModels, "модель", "моделі", "моделей") + " · " + match.length + " " + plural(match.length, "версія", "версії", "версій");
+    var shown = restShown, page = entries.slice(0, shown), nS = 0;
+    while (nS < page.length && page[nS].star) nS++;
+    var body = page.map(function(e){ return e.star ? item(e.c) : mitem(e.g); });
+    if (nS && nS < page.length){ body.splice(nS, 0, '<li class="lsep" aria-hidden="true"><span>Інші моделі</span></li>'); body.unshift('<li class="lsep" aria-hidden="true"><span>Обрані · ' + nS + '</span></li>'); }
+    $("restList").innerHTML = entries.length ? '<ul class="list">' + body.join("") + '</ul>' +
+      (entries.length > shown ? '<p class="more"><button type="button" class="btn" id="showMore">Показати ще ' + Math.min(REST_PAGE, entries.length - shown) + '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button> <span class="saved">показано ' + shown + ' з ' + entries.length + '</span></p>' : '') :
       empty(searching ? 'Немає авто за запитом «' + esc(state.filter.q) + '»' + (filtering ? ' з цими фільтрами' : '') + '.' : 'Немає авто з цими фільтрами.');
   }
 
@@ -1793,6 +1916,12 @@ h2 .hq{vertical-align:.25em}
   $("details").addEventListener("click", function(e){
     var t = e.target;
     if (t.closest("[data-dt-close]") || t === $("details")) { closeDetails(); return; }
+    var pk = t.closest("[data-pick],[data-pick-id],[data-pick-all]");
+    if (pk){ var cur0 = carById(state.editing); if (!cur0) return;
+      if (pk.hasAttribute("data-pick-all")){ pickAll = !pickAll; openDetails(cur0.id); return; }
+      var nx = pk.hasAttribute("data-pick-id") ? carById(pk.getAttribute("data-pick-id")) : pickVariant(cur0, pk.getAttribute("data-pick"), pk.getAttribute("data-v"));
+      if (nx && nx.id !== cur0.id){ var sc = $("details").scrollTop; openDetails(nx.id, "variant"); $("details").scrollTop = sc; }
+      return; }
     var cb = t.closest("[data-copy]"); if (cb){ var txt = cb.getAttribute("data-copy"); var done = function(){ cb.textContent = "Скопійовано"; cb.classList.add("done"); setTimeout(function(){ cb.textContent = "Копіювати назву"; cb.classList.remove("done"); }, 1500); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function(){ var r = document.createRange(); r.selectNodeContents(cb.previousSibling); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); });
       else { var r2 = document.createRange(); r2.selectNodeContents(cb.previousSibling); var sel2 = window.getSelection(); sel2.removeAllRanges(); sel2.addRange(r2); try { document.execCommand("copy"); done(); } catch(err){} }
