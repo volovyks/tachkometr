@@ -428,6 +428,19 @@ h2 .hq{vertical-align:.25em}
 .vpicker .vsum{margin:0 0 .55rem; font-size:.82rem; color:var(--muted)}
 .vpicker .chips{margin:0 0 .5rem; padding:0; flex-wrap:wrap; overflow:visible}
 .vpicker .chips .lbl{flex-basis:auto; min-width:5.2rem; margin:0 .2rem 0 0; font-weight:600; color:var(--ink)}
+.ychart{margin:.1rem 0 .6rem}
+.ychart .lbl{display:block; font-size:.78rem; font-weight:600; margin-bottom:.3rem}
+.ychart .lbl small{font-weight:400; color:var(--muted); margin-left:.3rem}
+.ybars{display:flex; gap:3px; align-items:stretch; height:7.2rem; overflow-x:auto; scrollbar-width:none}
+.ybars button{flex:1 0 2rem; min-width:2rem; max-width:4rem; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:2px; background:none; border:0; padding:0 0 .1rem; border-radius:6px; cursor:pointer; color:var(--ink); font:inherit}
+.ybars button:hover{background:var(--bg)}
+.ybars i{display:block; width:70%; min-height:4px; border-radius:3px 3px 0 0; background:var(--track)}
+.ybars small{font-size:.62rem; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
+.ybars span{font-size:.72rem; font-variant-numeric:tabular-nums}
+.ybars button.low i{background:#2E7D4F}
+.ybars button[aria-pressed="true"] i{background:var(--ink)}
+.ybars button[aria-pressed="true"] span{font-weight:700}
+.ybars button[aria-pressed="true"] small{color:var(--ink); font-weight:600}
 .linkb{background:none; border:0; padding:0; color:var(--accent); font:inherit; text-decoration:underline; text-underline-offset:2px; cursor:pointer}
 .okb{color:var(--ink)}
 .brand-home{display:flex; gap:1.1rem; align-items:center; color:inherit; text-decoration:none; flex:none; min-width:0}
@@ -1205,13 +1218,14 @@ h2 .hq{vertical-align:.25em}
     {k:"drive", t:"Привід", v:function(c){ return driveUa(c.drive) || "—"; }},
     {k:"year", t:"Рік", v:function(c){ return String(c.year); }}
   ];
+  function kNum(n){ var k = n*rate()/1000; return k >= 100 ? String(Math.round(k)) : k.toFixed(1); }
   function pickerHtml(c){
     var all = modelCars(c); if (all.length < 2) return "";
     if (pickModel !== modelKey(c)){ pickModel = modelKey(c); pickAll = false; }
     var ok = all.filter(function(o){ return visible(o) && matchesSearch(o); });
     var pool = pickAll ? all : all.filter(function(o){ return o === c || ok.indexOf(o) >= 0; });
     var hiddenN = all.length - pool.length;
-    var html = '', prev = [];
+    var html = '', prev = [], kUnit = cur() === "UAH" ? "тис. грн" : "тис. " + CUR_SYM[cur()];
     PICK_DIMS.forEach(function(d){
       var allVals = {}; pool.forEach(function(o){ allVals[d.v(o)] = 1; });
       if (Object.keys(allVals).length < 2 && d.k !== "year") { prev.push(d); return; }
@@ -1224,6 +1238,14 @@ h2 .hq{vertical-align:.25em}
       else if (d.k === "ver") vals.sort(function(a, b){ var x = first(a), y = first(b); return (FUEL_ORDER[x.fuel] || 0) - (FUEL_ORDER[y.fuel] || 0) || (x.hp || 0) - (y.hp || 0) || a.localeCompare(b); });
       else vals.sort();
       var cur = d.v(c);
+      if (d.k === "year" && vals.length > 1){
+        var tot = vals.map(function(v){ var r = lastResults[first(v).id]; return r ? r.total : 0; }), lo = Math.min.apply(null, tot), hi = Math.max.apply(null, tot);
+        html += '<div class="ychart"><span class="lbl">Рік <small>вартість на рік, ' + esc(kUnit) + '</small></span><div class="ybars">' + vals.map(function(v, i){
+          var h = hi > 0 ? Math.max(tot[i], 0)/hi*100 : 0;
+          return '<button type="button" data-pick="year" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '" class="' + (tot[i] === lo ? 'low' : '') + '" title="' + esc(v + ": " + money(tot[i]) + " на рік") + '"><small>' + esc(kNum(tot[i])) + '</small><i style="height:' + h.toFixed(0) + '%"></i><span>' + (vals.length > 8 ? "’" + String(v).slice(2) : esc(v)) + '</span></button>';
+        }).join("") + '</div></div>';
+        prev.push(d); return;
+      }
       html += '<div class="chips vpick"><span class="lbl">' + d.t + '</span>' + vals.map(function(v){
         var o = first(v), lbl = d.k === "gen" ? genLabel(v, groups[v]) : d.k === "ver" ? verLabel(o) : v;
         var cheap = Math.min.apply(null, groups[v].map(function(x){ return lastResults[x.id] ? lastResults[x.id].total : Infinity; }));
