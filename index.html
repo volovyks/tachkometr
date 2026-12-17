@@ -33,7 +33,7 @@
   color-scheme:light;
   --bg:#F1F2EF; --surface:#FFFFFF; --ink:#1F2A33; --muted:#5F6C78; --line:#D8DBD6; --grid:#E4E7E2;
   --accent:#E6B422; --accent-soft:rgba(230,180,34,.32);
-  --seg-fuel:#2F4858; --seg-run:#6E8597; --seg-dep:#A89F91; --seg-opp:#E6B422; --seg-loan:#B0563F;
+  --seg-fuel:#2F4858; --seg-svc:#8DA85A; --seg-run:#6E8597; --seg-dep:#A89F91; --seg-opp:#E6B422; --seg-loan:#B0563F;
   --f-petrol:#2F4858; --f-diesel:#7B6B3A; --f-hybrid:#3E7C59; --f-ev:#E6B422; --f-lpg:#2B7A99; --f-phev:#8A6BBE;
   --c1:#2F4858; --c2:#E6B422; --c3:#B0563F; --c4:#3E7C59; --c5:#6E4B9E; --c6:#C27C2B; --c7:#2B7A99; --c8:#8A8A3A; --c9:#A0506B; --c10:#557A95; --c11:#7B6B3A; --c12:#4B8B8B;
   --field:#FAFAF8; --field-border:#C7CCC6; --track:#E3E6E1;
@@ -43,7 +43,7 @@
     color-scheme:dark;
     --bg:#1B1D20; --surface:#232629; --ink:#ECEEEF; --muted:#A2ABB3; --line:#353A3F; --grid:#2E3236;
     --accent:#E9B93A; --accent-soft:rgba(233,185,58,.3);
-    --seg-fuel:#8FB0C9; --seg-run:#5E7A90; --seg-dep:#8C847A; --seg-opp:#E9B93A; --seg-loan:#C96E57;
+    --seg-fuel:#8FB0C9; --seg-svc:#A6C27A; --seg-run:#5E7A90; --seg-dep:#8C847A; --seg-opp:#E9B93A; --seg-loan:#C96E57;
     --f-petrol:#8FB0C9; --f-diesel:#B9B96A; --f-hybrid:#6DB38A; --f-ev:#E9B93A; --f-lpg:#5FB3D1; --f-phev:#B59BE0;
     --c1:#8FB0C9; --c2:#E9B93A; --c3:#C96E57; --c4:#6DB38A; --c5:#A98BD6; --c6:#E0A058; --c7:#5FB3D1; --c8:#B9B96A; --c9:#D27E9A; --c10:#7FA3C4; --c11:#C9B072; --c12:#6FBDBD;
     --field:#1F2225; --field-border:#434950; --track:#2E3236;
@@ -53,7 +53,7 @@
   color-scheme:dark;
   --bg:#1B1D20; --surface:#232629; --ink:#ECEEEF; --muted:#A2ABB3; --line:#353A3F; --grid:#2E3236;
   --accent:#E9B93A; --accent-soft:rgba(233,185,58,.3);
-  --seg-fuel:#8FB0C9; --seg-run:#5E7A90; --seg-dep:#8C847A; --seg-opp:#E9B93A; --seg-loan:#C96E57;
+  --seg-fuel:#8FB0C9; --seg-svc:#A6C27A; --seg-run:#5E7A90; --seg-dep:#8C847A; --seg-opp:#E9B93A; --seg-loan:#C96E57;
   --f-petrol:#8FB0C9; --f-diesel:#B9B96A; --f-hybrid:#6DB38A; --f-ev:#E9B93A; --f-lpg:#5FB3D1; --f-phev:#B59BE0;
   --c1:#8FB0C9; --c2:#E9B93A; --c3:#C96E57; --c4:#6DB38A; --c5:#A98BD6; --c6:#E0A058; --c7:#5FB3D1; --c8:#B9B96A; --c9:#D27E9A; --c10:#7FA3C4; --c11:#C9B072; --c12:#6FBDBD;
   --field:#1F2225; --field-border:#434950; --track:#2E3236;
@@ -990,6 +990,8 @@ h2 .hq{vertical-align:.25em}
   var HELP = {
     total: ["Скільки авто реально коштує вам щороку: пальне, утримання, втрата вартості, дохід, який ви не отримали з цих грошей, і разові витрати при купівлі й продажі. {total4} на рік ≈ {month4} на місяць.", "what"],
     energy: ["Скільки ви витратите на бензин, дизель, газ чи електрику за рік. Наприклад, {km} км × 7 л на 100 км × {fuelL} ≈ {fuelEx}.", "charge"],
+    svc: ["Усе, щоб авто було справним: планове ТО, позапланові ремонти, шини, а також обслуговування ГБО, якщо обрано. Залежить від класу й марки авто, віку і пробігу.", "maint"],
+    fees: ["Обов’язкові й побутові платежі: «автоцивілка» (і КАСКО, якщо обрано), податок, паркування, мийка, штрафи та інше з ваших налаштувань.", "ins"],
     other: ["Усе, що треба платити, щоб авто їздило: страховка (і КАСКО, якщо обрано), ТО, ремонти, шини, обслуговування ГБО, податок, а також паркування й мийка, штрафи та інше з ваших налаштувань.", "ins"],
     dep: ["Скільки авто втратить у ціні, поки ви ним їздите, у розрахунку на рік. % беремо з цін тієї ж моделі різних років; нове авто за перший рік втрачає щонайменше 16%. Купили за {depBuy}, через {years} продали за {depSell}, отже {depYr} на рік.", "dep"],
     opp: ["Гроші, які ви могли б заробити, якби не купували авто, а поклали суму на депозит під {rate}%. Рахуємо від середньої вартості авто, поки ви ним володієте: для авто за {depBuy} це ≈{oppEx} на рік.", "assume"],
@@ -1476,6 +1478,7 @@ h2 .hq{vertical-align:.25em}
     var depYr = (c.value - endValue)/N;
     var opp = oppSum/N, tax = taxSum/N, kasko = kaskoSum/N, rep = repSum/N;
     var other = fixed + tax + kasko + rep;
+    var svc = maint + tires + gboSvc + rep, fees = other - svc;
     var running = energy + other;
     var sell = (s.sellPct || 0)/100 * endValue; // selling: haggling or a dealer's margin
     var extra = s.loan + (swap + sell)/N;
@@ -1494,13 +1497,14 @@ h2 .hq{vertical-align:.25em}
       cashT.push(y2 + f2); cw = cn;
     }
     var back = endValue - sell;
-    return {cash:cash, cashT:cashT, back:back, N:N, energy:energy, other:other, running:running, endValue:endValue, depYr:depYr, opp:opp, extra:extra, total:total, swap:swap,
+    return {cash:cash, cashT:cashT, back:back, N:N, energy:energy, other:other, svc:svc, fees:fees, running:running, endValue:endValue, depYr:depYr, opp:opp, extra:extra, total:total, swap:swap,
             levy:levy, sell:sell, tires:tires, maint:maint, rep:rep, ins:ins, kasko:kasko, tax:tax, luxury:luxury, d0:d0*100, gbo:gbo, gboSvc:gboSvc, gboInst:gboInst,
             perKm: km > 0 ? total/km : null, cum:cum};
   }
   var SEGS = [
     {k:"energy", name:"Пальне чи зарядка", c:"var(--seg-fuel)", h:"energy"},
-    {k:"other",  name:"Страховка, обслуговування, паркування та інше", c:"var(--seg-run)", h:"other"},
+    {k:"svc",    name:"ТО, ремонти й шини", c:"var(--seg-svc)", h:"svc"},
+    {k:"fees",   name:"Страховка, податок, паркування та інше", c:"var(--seg-run)", h:"fees"},
     {k:"depYr",  name:"Втрата вартості", c:"var(--seg-dep)", h:"dep"},
     {k:"opp",    name:"Недоотриманий дохід від грошей", c:"var(--seg-opp)", h:"opp"},
     {k:"extra",  name:"Разові витрати: купівля й продаж", c:"var(--seg-loan)", h:"extra"}
