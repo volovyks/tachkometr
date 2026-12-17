@@ -1,25 +1,25 @@
 engine_id,generation_id,modification,fuel,body,size,engine,engine_cc,hp,gearbox,drive,fuel_use_per_100km,phev_kwh_per_100km,phev_electric_share_pct,battery_kwh,range_km,accel_0_100_s,clearance_mm,seats,length_m,lux_tax_max_age,depreciation_pct_per_year,gearboxes,drives,ria_modification_ids
-alfa-romeo-stelvio--20-q4,alfa-romeo-stelvio,2.0 Q4,petrol,suv,mid,"2.0 турбо бензин, 8-ст. автомат",2000,280,auto,AWD,10,,,,,5.7,200,5,4.69,,10.2,,,
+alfa-romeo-stelvio--20-q4,alfa-romeo-stelvio,2.0 Q4,petrol,suv,mid,"2.0 турбо бензин, 8-ст. автомат",2000,280,auto,AWD,10,,,,,5.7,200,5,4.69,,10.2,auto,AWD,127373;226641;226644
 jeep-renegade--trailhawk,jeep-renegade,Trailhawk,petrol,suv,small,"1.3 турбо бензин, 9-ст. автомат",1300,177,auto,AWD,9.5,,,,,9,210,5,4.24,,7.6,,,
 fiat-500e--42-kwh,fiat-500e,42 kWh,ev,hatch,small,"Електро, один мотор",,118,none,FWD,17,,,42,250,9,150,4,3.63,,10.5,,,
 nissan-qashqai-j12--13-mhev,nissan-qashqai-j12,1.3 MHEV,petrol,suv,compact,"1.3 турбо бензин м'який гібрид, варіатор",1300,158,cvt,FWD,7.5,,,,,9.2,185,5,4.43,,8.8,,,
-bmw-3-series-g20--330i,bmw-3-series-g20,330i,petrol,sedan,mid,"2.0 турбо бензин, 8-ст. автомат",2000,255,auto,RWD,8.5,,,,,5.8,140,5,4.71,,8.6,,,
-hyundai-ioniq-5--77-kwh-awd,hyundai-ioniq-5,77 kWh AWD,ev,suv,mid,"Електро, два мотори, 800 V",,320,none,AWD,20,,,77,400,5.2,160,5,4.64,,9.7,,,
+bmw-3-series-g20--330i,bmw-3-series-g20,330i,petrol,sedan,mid,"2.0 турбо бензин, 8-ст. автомат",2000,255,auto,RWD,8.5,,,,,5.8,140,5,4.71,,8.6,auto,AWD;RWD,135909;141698;141726;141727;166175;166176
+hyundai-ioniq-5--77-kwh-awd,hyundai-ioniq-5,77 kWh AWD,ev,suv,mid,"Електро, два мотори, 800 V",,320,none,AWD,20,,,77,400,5.2,160,5,4.64,,9.7,auto;none,AWD,175792;260028
 nissan-leaf-2-ho-pokolinnia--40-kwh,nissan-leaf-2-ho-pokolinnia,40 kWh,ev,hatch,compact,"Електро, один мотор, пасивне охолодження батареї",,150,none,FWD,16,,,40,220,7.9,155,5,4.49,,9.6,,,
 vw-golf-7-ho-pokolinnia--e-golf-elektro,vw-golf-7-ho-pokolinnia,e-Golf Електро,ev,hatch,compact,"Електро, один мотор",,136,none,FWD,15,,,36,200,9.6,140,5,4.27,,9.6,,,
 renault-zoe-ze50--elektro,renault-zoe-ze50,Електро,ev,hatch,small,"Електро, один мотор",,135,none,FWD,16,,,52,320,9.5,120,5,4.09,,10.2,,,
-hyundai-ioniq--electric,hyundai-ioniq,Electric,ev,liftback,compact,"Електро, один мотор",,136,none,FWD,14,,,38,280,9.9,150,5,4.47,,10.2,,,
+hyundai-ioniq--electric,hyundai-ioniq,Electric,ev,liftback,compact,"Електро, один мотор",,136,none,FWD,14,,,38,280,9.9,150,5,4.47,,10.2,auto;none,FWD,144358
 chevrolet-bolt--66-kwh,chevrolet-bolt,66 kWh,ev,hatch,small,"Електро, один мотор",,200,none,FWD,17,,,66,380,6.5,160,5,4.17,,9.6,,,
 vw-id3--58-kwh,vw-id3,58 kWh,ev,hatch,compact,"Електро, один мотор",,204,none,RWD,17,,,58,380,7.3,150,5,4.26,,10.1,,,
-hyundai-kona-1-ho-pokolinnia--electric-64-kwh,hyundai-kona-1-ho-pokolinnia,Electric 64 kWh,ev,suv,small,"Електро, один мотор",,204,none,FWD,15,,,64,400,7.6,155,5,4.18,,9.5,,,
+hyundai-kona-1-ho-pokolinnia--electric-64-kwh,hyundai-kona-1-ho-pokolinnia,Electric 64 kWh,ev,suv,small,"Електро, один мотор",,204,none,FWD,15,,,64,400,7.6,155,5,4.18,,9.5,auto;none,FWD,134778;139969;176156
 kia-niro-1-ho-pokolinnia--e-niro-64-kwh,kia-niro-1-ho-pokolinnia,e-Niro 64 kWh,ev,suv,compact,"Електро, один мотор",,204,none,FWD,16,,,64,420,7.8,160,5,4.38,,10.2,,,
 tesla-model-3--sr,tesla-model-3,SR+,ev,sedan,mid,"Електро, один мотор",,283,none,RWD,15,,,54,350,5.6,140,5,4.69,,9.5,,,
 toyota-prius-4-ho-pokolinnia--prime-phev,toyota-prius-4-ho-pokolinnia,Prime PHEV,phev,liftback,compact,,1800,122,cvt,FWD,4.5,16,70,,,11.1,140,5,4.54,,7.3,,,
-hyundai-ioniq--phev,hyundai-ioniq,PHEV,phev,liftback,compact,,1600,141,auto,FWD,4.8,15,60,,,10.6,140,5,4.47,,7.5,,,
+hyundai-ioniq--phev,hyundai-ioniq,PHEV,phev,liftback,compact,,1600,141,auto,FWD,4.8,15,60,,,10.6,140,5,4.47,,7.5,auto;robot,FWD,175781;175782;261334
 kia-niro-1-ho-pokolinnia--phev,kia-niro-1-ho-pokolinnia,PHEV,phev,suv,compact,"1.6 бензин + електромотор, плагін-гібрид",1600,141,auto,FWD,5,16,60,8.9,45,10.8,160,5,4.36,,6.7,,,
 mitsubishi-outlander-3-ho-pokolinnia--phev,mitsubishi-outlander-3-ho-pokolinnia,PHEV,phev,suv,mid,,2000,224,cvt,AWD,8,22,60,,,10.5,215,7,4.70,,9,,,
 toyota-yaris-xp130--hybrid,toyota-yaris-xp130,Hybrid,hybrid,hatch,small,,1500,116,cvt,FWD,4.2,,,,,9.7,140,5,3.95,,6.7,,,
-hyundai-ioniq--hybrid,hyundai-ioniq,Hybrid,hybrid,liftback,compact,,1600,141,auto,FWD,4.5,,,,,10.8,140,5,4.47,,7.6,,,
+hyundai-ioniq--hybrid,hyundai-ioniq,Hybrid,hybrid,liftback,compact,,1600,141,auto,FWD,4.5,,,,,10.8,140,5,4.47,,7.6,auto;robot,FWD,175781;175782;261334
 toyota-prius-4-ho-pokolinnia--18-benzyn-hibryd,toyota-prius-4-ho-pokolinnia,1.8 бензин гібрид,hybrid,liftback,compact,"1.8 бензин гібрид, e-CVT",1800,122,cvt,FWD,4.5,,,,,10.6,140,5,4.54,,8,,,
 kia-niro-1-ho-pokolinnia--hybrid,kia-niro-1-ho-pokolinnia,Hybrid,hybrid,suv,compact,"1.6 бензин гібрид, 6-ст. робот DCT",1600,141,robot,FWD,5,,,,,11.5,160,5,4.36,,7.6,,,
 toyota-corolla-e210--hybrid,toyota-corolla-e210,Hybrid,hybrid,sedan,compact,,1800,122,cvt,FWD,4.5,,,,,10.9,,,,,6.9,,,
@@ -28,122 +28,122 @@ toyota-camry-xv70--hybrid-restailinh,toyota-camry-xv70,Hybrid рестайлін
 renault-logan-2-ho-pokolinnia--15-dci,renault-logan-2-ho-pokolinnia,1.5 dCi,diesel,sedan,compact,,1500,95,manual,FWD,4.8,,,,,11.9,155,5,4.35,,7,,,
 renault-duster-2-ho-pokolinnia--15-dci,renault-duster-2-ho-pokolinnia,1.5 dCi,diesel,suv,compact,"1.5 дизель, 6-ст. механіка",1500,115,manual,FWD,5.5,,,,,11.8,210,5,4.34,,7.2,,,
 kia-forte--20,kia-forte,2.0,petrol,sedan,compact,,2000,147,cvt,FWD,7.5,,,,,8.6,,,,,8.0,,,
-hyundai-elantra-ad--20,hyundai-elantra-ad,2.0,petrol,sedan,compact,"2.0 бензин, 6-ст. автомат",2000,147,auto,FWD,7.5,,,,,9.9,150,5,4.57,,6.2,,,
-hyundai-accent-yc--16,hyundai-accent-yc,1.6,petrol,sedan,small,,1600,120,auto,FWD,7,,,,,9.6,,,,,8,,,
-dacia-sandero--10-tce,dacia-sandero,1.0 TCe,petrol,hatch,small,,1000,90,manual,FWD,6,,,,,11.7,174,5,4.1,,8,,,
-skoda-fabia-3-ho-pokolinnia--10-tsi,skoda-fabia-3-ho-pokolinnia,1.0 TSI,petrol,hatch,small,"1.0 турбо бензин, 7-ст. робот DSG",1000,95,robot,FWD,5.8,,,,,10.8,140,5,4.00,,8,,,
+hyundai-elantra-ad--20,hyundai-elantra-ad,2.0,petrol,sedan,compact,"2.0 бензин, 6-ст. автомат",2000,147,auto,FWD,7.5,,,,,9.9,150,5,4.57,,6.2,auto,FWD,175886
+hyundai-accent-yc--16,hyundai-accent-yc,1.6,petrol,sedan,small,,1600,120,auto,FWD,7,,,,,9.6,,,,,8,auto,FWD,126265
+dacia-sandero--10-tce,dacia-sandero,1.0 TCe,petrol,hatch,small,,1000,90,manual,FWD,6,,,,,11.7,174,5,4.1,,8,manual,FWD,239212;239213
+skoda-fabia-3-ho-pokolinnia--10-tsi,skoda-fabia-3-ho-pokolinnia,1.0 TSI,petrol,hatch,small,"1.0 турбо бензин, 7-ст. робот DSG",1000,95,robot,FWD,5.8,,,,,10.8,140,5,4.00,,8,manual;robot,FWD,133826;133829;135629;135633;176762
 vw-golf-7-ho-pokolinnia--14-tsi-dsg,vw-golf-7-ho-pokolinnia,1.4 TSI DSG,petrol,hatch,compact,,1400,150,robot,FWD,6.5,,,,,8.2,140,5,4.26,,7.4,,,
-honda-civic-10-ho-pokolinnia--20,honda-civic-10-ho-pokolinnia,2.0,petrol,sedan,compact,,2000,158,cvt,FWD,7.5,,,,,8.5,,,,,6.1,,,
+honda-civic-10-ho-pokolinnia--20,honda-civic-10-ho-pokolinnia,2.0,petrol,sedan,compact,,2000,158,cvt,FWD,7.5,,,,,8.5,,,,,6.1,cvt,FWD,134576;178858;178947
 mazda-3-bp--20,mazda-3-bp,2.0,petrol,sedan,compact,,2000,186,auto,FWD,7,,,,,7.6,,,,,7.2,,,
 toyota-corolla-e210--16,toyota-corolla-e210,1.6,petrol,sedan,compact,,1600,132,cvt,FWD,7,,,,,10.5,,,,,5.6,,,
-hyundai-tucson-3-ho-pokolinnia-tl--20-restailinh,hyundai-tucson-3-ho-pokolinnia-tl,2.0 рестайлінг,petrol,suv,compact,"2.0 бензин, 6-ст. автомат",2000,161,auto,AWD,9,,,,,9.5,175,5,4.48,,6.7,,,
+hyundai-tucson-3-ho-pokolinnia-tl--20-restailinh,hyundai-tucson-3-ho-pokolinnia-tl,2.0 рестайлінг,petrol,suv,compact,"2.0 бензин, 6-ст. автомат",2000,161,auto,AWD,9,,,,,9.5,175,5,4.48,,6.7,auto,AWD,122288;176746;176747
 skoda-octavia-3-ho-pokolinnia-a7--16-mpi,skoda-octavia-3-ho-pokolinnia-a7,1.6 MPI,petrol,liftback,compact,"1.6 бензин, 6-ст. автомат",1600,110,auto,FWD,7,,,,,10.6,140,5,4.67,,7.7,,,
 toyota-c-hr-1-ho-pokolinnia--hybrid,toyota-c-hr-1-ho-pokolinnia,Hybrid,hybrid,suv,small,,1800,122,cvt,FWD,5,,,,,11,150,5,4.36,,7.7,,,
 suzuki-vitara--16,suzuki-vitara,1.6,petrol,suv,small,,1600,117,manual,FWD,6.5,,,,,11.5,185,5,4.18,,7.6,,,
 mazda-cx-5-2-ho-pokolinnia--25,mazda-cx-5-2-ho-pokolinnia,2.5,petrol,suv,compact,"2.5 бензин, 6-ст. автомат",2500,187,auto,AWD,8,,,,,8.2,195,5,4.55,,7.2,,,
 toyota-rav4-5-ho-pokolinnia-xa50--hybrid,toyota-rav4-5-ho-pokolinnia-xa50,Hybrid,hybrid,suv,compact,"2.5 бензин гібрид, e-CVT, електрична задня вісь",2500,219,cvt,AWD,5.5,,,,,8.1,195,5,4.6,,6.4,,,
-honda-hr-v-2-ho-pokolinnia--18,honda-hr-v-2-ho-pokolinnia,1.8,petrol,suv,small,,1800,141,cvt,FWD,7.5,,,,,9.5,170,5,4.29,,7.6,,,
-honda-cr-v-5-ho-pokolinnia--15t-awd,honda-cr-v-5-ho-pokolinnia,1.5T AWD,petrol,suv,compact,"1.5 турбо бензин, варіатор",1500,190,cvt,AWD,8.5,,,,,7.5,208,5,4.62,,6.2,,,
-honda-cr-v-6-ho-pokolinnia--15t,honda-cr-v-6-ho-pokolinnia,1.5T,petrol,suv,compact,"1.5 турбо бензин, варіатор",1500,190,cvt,AWD,8,,,,,8.5,208,5,4.69,,7.6,,,
-honda-cr-v-5-ho-pokolinnia--hybrid,honda-cr-v-5-ho-pokolinnia,Hybrid,hybrid,suv,compact,"2.0 бензин гібрид, e-CVT",2000,212,cvt,AWD,6,,,,,7.8,198,5,4.62,,6,,,
-honda-cr-v-6-ho-pokolinnia--hybrid,honda-cr-v-6-ho-pokolinnia,Hybrid,hybrid,suv,compact,"2.0 бензин гібрид, e-CVT",2000,204,cvt,AWD,6,,,,,8,198,5,4.69,,7.6,,,
-alfa-romeo-tonale--15-hybrid,alfa-romeo-tonale,1.5 Hybrid,hybrid,suv,compact,"1.5 турбо бензин м'який гібрид, 7-ст. робот DCT",1500,160,robot,FWD,6.5,,,,,8.8,160,5,4.53,,9.5,,,
-alfa-romeo-tonale--phev-q4,alfa-romeo-tonale,PHEV Q4,phev,suv,compact,"1.3 турбо бензин + задній електромотор, 6-ст. автомат",1300,280,auto,AWD,7,20,60,15.5,60,6.2,160,5,4.53,,9.5,,,
-alfa-romeo-junior-elettrica--elektro,alfa-romeo-junior-elettrica,Електро,ev,suv,small,"Електро, один мотор",,156,none,FWD,16,,,54,350,9,180,5,4.17,,12.0,,,
+honda-hr-v-2-ho-pokolinnia--18,honda-hr-v-2-ho-pokolinnia,1.8,petrol,suv,small,,1800,141,cvt,FWD,7.5,,,,,9.5,170,5,4.29,,7.6,cvt,AWD;FWD,178458;178461;178474;178476;178480;178481
+honda-cr-v-5-ho-pokolinnia--15t-awd,honda-cr-v-5-ho-pokolinnia,1.5T AWD,petrol,suv,compact,"1.5 турбо бензин, варіатор",1500,190,cvt,AWD,8.5,,,,,7.5,208,5,4.62,,6.2,cvt,AWD,116238;135100;144872;147339;147340;177655;177657;220632
+honda-cr-v-6-ho-pokolinnia--15t,honda-cr-v-6-ho-pokolinnia,1.5T,petrol,suv,compact,"1.5 турбо бензин, варіатор",1500,190,cvt,AWD,8,,,,,8.5,208,5,4.69,,7.6,cvt,AWD,147339;147340;177655;177657;220632
+honda-cr-v-5-ho-pokolinnia--hybrid,honda-cr-v-5-ho-pokolinnia,Hybrid,hybrid,suv,compact,"2.0 бензин гібрид, e-CVT",2000,212,cvt,AWD,6,,,,,7.8,198,5,4.62,,6,cvt,AWD,177645;177647;177648;177649;177650
+honda-cr-v-6-ho-pokolinnia--hybrid,honda-cr-v-6-ho-pokolinnia,Hybrid,hybrid,suv,compact,"2.0 бензин гібрид, e-CVT",2000,204,cvt,AWD,6,,,,,8,198,5,4.69,,7.6,cvt,AWD,238621
+alfa-romeo-tonale--15-hybrid,alfa-romeo-tonale,1.5 Hybrid,hybrid,suv,compact,"1.5 турбо бензин м'який гібрид, 7-ст. робот DCT",1500,160,robot,FWD,6.5,,,,,8.8,160,5,4.53,,9.5,robot,FWD,259196
+alfa-romeo-tonale--phev-q4,alfa-romeo-tonale,PHEV Q4,phev,suv,compact,"1.3 турбо бензин + задній електромотор, 6-ст. автомат",1300,280,auto,AWD,7,20,60,15.5,60,6.2,160,5,4.53,,9.5,auto,AWD,154245
+alfa-romeo-junior-elettrica--elektro,alfa-romeo-junior-elettrica,Електро,ev,suv,small,"Електро, один мотор",,156,none,FWD,16,,,54,350,9,180,5,4.17,,12.0,auto;none,FWD,260677
 suzuki-swift-5-ho-pokolinnia--sport-14t,suzuki-swift-5-ho-pokolinnia,Sport 1.4T,petrol,hatch,small,,1400,140,manual,FWD,6,,,,,8.1,120,5,3.84,,8,,,
 abarth-595--,abarth-595,,petrol,hatch,small,,1400,165,manual,FWD,6.5,,,,,7.3,,,,,9.0,,,
-honda-civic-10-ho-pokolinnia--si,honda-civic-10-ho-pokolinnia,Si,petrol,coupe,compact,"1.5 турбо бензин, 6-ст. механіка, самоблок",1500,205,manual,FWD,6.5,,,,,6.8,135,5,4.52,,6.9,,,
+honda-civic-10-ho-pokolinnia--si,honda-civic-10-ho-pokolinnia,Si,petrol,coupe,compact,"1.5 турбо бензин, 6-ст. механіка, самоблок",1500,205,manual,FWD,6.5,,,,,6.8,135,5,4.52,,6.9,manual,FWD,179014;179030
 mini-cooper-f56--se,mini-cooper-f56,SE,ev,hatch,small,"Електро, один мотор",,184,none,FWD,15,,,32.6,180,7.3,140,4,3.85,,11.1,,,
 suzuki-jimny--15-benzyn,suzuki-jimny,1.5 бензин,petrol,suv,offroad,"1.5 бензин, 4-ст. автомат, знижена передача",1500,102,auto,AWD,7.5,,,,,12.5,210,4,3.65,,4.3,,,
 tesla-model-3--performance,tesla-model-3,Performance,ev,sedan,mid,"Електро, два мотори",,450,none,AWD,17,,,75,420,3.4,140,5,4.69,,11.1,,,
-alfa-romeo-giulia--20,alfa-romeo-giulia,2.0,petrol,sedan,mid,"2.0 турбо бензин, 8-ст. автомат",2000,280,auto,RWD,8.5,,,,,5.7,120,5,4.64,,9.3,,,
-ford-fusion-2-ho-pokolinnia--hybrid,ford-fusion-2-ho-pokolinnia,Hybrid,hybrid,sedan,mid,"2.0 бензин гібрид, e-CVT",2000,188,cvt,FWD,5.5,,,,,8.8,145,5,4.87,,9,,,
-chevrolet-bolt-euv--elektro,chevrolet-bolt-euv,Електро,ev,suv,small,"Електро, один мотор",,200,none,FWD,17,,,65,380,7,175,5,4.31,,10.2,,,
-ford-mustang-mach-e--elektro,ford-mustang-mach-e,Електро,ev,suv,mid,"Електро, два мотори",,266,none,AWD,19,,,88,420,6.1,150,5,4.71,,9.7,,,
-ford-escape-4-ho-pokolinnia--phev,ford-escape-4-ho-pokolinnia,PHEV,phev,suv,compact,,2500,221,cvt,AWD,6,20,60,,,8.5,200,5,4.59,,6.8,,,
-ford-maverick--hybrid,ford-maverick,Hybrid,hybrid,pickup,compact,,2500,191,cvt,AWD,6.5,,,,,8.4,210,5,5.07,,7.6,,,
-chevrolet-camaro--20t,chevrolet-camaro,2.0T,petrol,coupe,mid,,2000,275,auto,RWD,9.5,,,,,5.7,110,4,4.78,,7.9,,,
+alfa-romeo-giulia--20,alfa-romeo-giulia,2.0,petrol,sedan,mid,"2.0 турбо бензин, 8-ст. автомат",2000,280,auto,RWD,8.5,,,,,5.7,120,5,4.64,,9.3,auto,AWD;RWD,127374;226434;262115;262972
+ford-fusion-2-ho-pokolinnia--hybrid,ford-fusion-2-ho-pokolinnia,Hybrid,hybrid,sedan,mid,"2.0 бензин гібрид, e-CVT",2000,188,cvt,FWD,5.5,,,,,8.8,145,5,4.87,,9,cvt,FWD,172455;172547;229305
+chevrolet-bolt-euv--elektro,chevrolet-bolt-euv,Електро,ev,suv,small,"Електро, один мотор",,200,none,FWD,17,,,65,380,7,175,5,4.31,,10.2,auto;none,FWD,167284
+ford-mustang-mach-e--elektro,ford-mustang-mach-e,Електро,ev,suv,mid,"Електро, два мотори",,266,none,AWD,19,,,88,420,6.1,150,5,4.71,,9.7,auto;none,AWD,173770;173771
+ford-escape-4-ho-pokolinnia--phev,ford-escape-4-ho-pokolinnia,PHEV,phev,suv,compact,,2500,221,cvt,AWD,6,20,60,,,8.5,200,5,4.59,,6.8,cvt,AWD,171378
+ford-maverick--hybrid,ford-maverick,Hybrid,hybrid,pickup,compact,,2500,191,cvt,AWD,6.5,,,,,8.4,210,5,5.07,,7.6,cvt,AWD,173377
+chevrolet-camaro--20t,chevrolet-camaro,2.0T,petrol,coupe,mid,,2000,275,auto,RWD,9.5,,,,,5.7,110,4,4.78,,7.9,auto,RWD,115511;125645;125648;126093;167337;167358
 jeep-wrangler--4xe,jeep-wrangler,4xe,phev,suv,offroad,,2000,375,auto,AWD,10,30,40,,,6.4,250,4,4.33,,7.5,,,
 kia-soul--ev-64-kwh,kia-soul,EV 64 kWh,ev,hatch,small,,,204,none,FWD,16,,,,,7.9,150,5,4.14,,10.4,,,
 kia-ev6--long-range,kia-ev6,Long Range,ev,suv,mid,"Електро, два мотори, 800 V",,229,none,AWD,17,,,77,420,7.3,160,5,4.68,,11.1,,,
-hyundai-ioniq-6--,hyundai-ioniq-6,,ev,sedan,mid,,,229,none,AWD,15,,,,,7.4,135,5,4.94,,11.1,,,
+hyundai-ioniq-6--,hyundai-ioniq-6,,ev,sedan,mid,,,229,none,AWD,15,,,,,7.4,135,5,4.94,,11.1,auto;none,AWD,227521
 hyundai-tucson-4-ho-pokolinnia-nx4--hybrid,hyundai-tucson-4-ho-pokolinnia-nx4,Hybrid,hybrid,suv,compact,"1.6 турбо бензин гібрид, 6-ст. автомат",1600,230,auto,AWD,6,,,,,8,185,5,4.63,,7.7,,,
 kia-sorento-4-ho-pokolinnia--hybrid,kia-sorento-4-ho-pokolinnia,Hybrid,hybrid,suv,mid,,1600,230,auto,AWD,6.5,,,,,9,176,7,4.81,,7.7,,,
 kia-stinger--20t,kia-stinger,2.0T,petrol,liftback,large,,2000,255,auto,RWD,9.5,,,,,6,130,5,4.83,,8.5,,,
 genesis-g70--20t,genesis-g70,2.0T,petrol,sedan,mid,,2000,252,auto,AWD,9.5,,,,,6.1,,,,,9.5,,,
-hyundai-elantra-cn7--n,hyundai-elantra-cn7,N,petrol,sedan,compact,,2000,276,manual,FWD,8.5,,,,,5.3,,,,,8.0,,,
+hyundai-elantra-cn7--n,hyundai-elantra-cn7,N,petrol,sedan,compact,,2000,276,manual,FWD,8.5,,,,,5.3,,,,,8.0,manual,FWD,175940
 tesla-model-y--long-range,tesla-model-y,Long Range,ev,suv,mid,"Електро, два мотори",,384,none,AWD,17,,,75,450,5,167,5,4.75,,8.5,,,
 vw-t-roc--15-tsi,vw-t-roc,1.5 TSI,petrol,suv,small,,1500,150,robot,FWD,6.5,,,,,8.4,,,,,7.7,,,
-peugeot-208-2-ho-pokolinnia--12-puretech,peugeot-208-2-ho-pokolinnia,1.2 PureTech,petrol,hatch,small,,1200,100,manual,FWD,5.5,,,,,10.9,,,,,9,,,
+peugeot-208-2-ho-pokolinnia--12-puretech,peugeot-208-2-ho-pokolinnia,1.2 PureTech,petrol,hatch,small,,1200,100,manual,FWD,5.5,,,,,10.9,,,,,9,manual,FWD,142891;263276
 renault-clio-5-ho-pokolinnia--10-tce,renault-clio-5-ho-pokolinnia,1.0 TCe,petrol,hatch,small,,1000,100,manual,FWD,5.5,,,,,11.8,,,,,9,,,
 toyota-yaris-cross--hybrid,toyota-yaris-cross,Hybrid,hybrid,suv,small,,1500,116,cvt,FWD,4.5,,,,,11.2,,,,,6.8,,,
 vw-tiguan-2-ho-pokolinnia--20-tsi,vw-tiguan-2-ho-pokolinnia,2.0 TSI,petrol,suv,compact,"2.0 турбо бензин, 8-ст. автомат",2000,184,auto,AWD,8.5,,,,,8.2,200,5,4.49,,9,,,
 opel-corsa-f--12,opel-corsa-f,1.2,petrol,hatch,small,,1200,100,manual,FWD,5.5,,,,,10.8,135,5,4.06,,9,,,
-ford-puma--10-ecoboost-mhev,ford-puma,1.0 EcoBoost MHEV,petrol,suv,small,,1000,125,manual,FWD,6,,,,,9.8,165,5,4.21,,7.7,,,
-peugeot-2008--12-puretech,peugeot-2008,1.2 PureTech,petrol,suv,small,,1200,130,auto,FWD,6,,,,,9.3,170,5,4.3,,7.7,,,
-fiat-500--10-hybrid,fiat-500,1.0 Hybrid,petrol,hatch,small,,1000,70,manual,FWD,5.5,,,,,13.8,130,4,3.55,,9,,,
+ford-puma--10-ecoboost-mhev,ford-puma,1.0 EcoBoost MHEV,petrol,suv,small,,1000,125,manual,FWD,6,,,,,9.8,165,5,4.21,,7.7,manual,FWD,142981;262347
+peugeot-2008--12-puretech,peugeot-2008,1.2 PureTech,petrol,suv,small,,1200,130,auto,FWD,6,,,,,9.3,170,5,4.3,,7.7,auto,FWD,145335;151717;247103
+fiat-500--10-hybrid,fiat-500,1.0 Hybrid,petrol,hatch,small,,1000,70,manual,FWD,5.5,,,,,13.8,130,4,3.55,,9,manual,FWD,207498;207499;264083
 vw-polo-6-ho-pokolinnia--10-tsi,vw-polo-6-ho-pokolinnia,1.0 TSI,petrol,hatch,small,,1000,95,manual,FWD,5.5,,,,,10.8,,,,,7.7,,,
-hyundai-kona-1-ho-pokolinnia--16t,hyundai-kona-1-ho-pokolinnia,1.6T,petrol,suv,small,,1600,177,robot,AWD,7.5,,,,,7.9,155,5,4.18,,7.7,,,
-bmw-x1-f48--xdrive28i,bmw-x1-f48,xDrive28i,petrol,suv,compact,,2000,228,auto,AWD,8.5,,,,,6.6,185,5,4.44,,8.4,,,
+hyundai-kona-1-ho-pokolinnia--16t,hyundai-kona-1-ho-pokolinnia,1.6T,petrol,suv,small,,1600,177,robot,AWD,7.5,,,,,7.9,155,5,4.18,,7.7,auto;robot,AWD,128043;142914;142915;151983;175793;175794
+bmw-x1-f48--xdrive28i,bmw-x1-f48,xDrive28i,petrol,suv,compact,,2000,228,auto,AWD,8.5,,,,,6.6,185,5,4.44,,8.4,auto,AWD,118955;142614;264528;264529
 mercedes-glc-x253--300-4matic,mercedes-glc-x253,300 4Matic,petrol,suv,mid,"2.0 турбо бензин, 9-ст. автомат",2000,255,auto,AWD,9,,,,,6.3,180,5,4.66,,8.8,,,
-audi-a3-8v--35-tfsi,audi-a3-8v,35 TFSI,petrol,sedan,compact,,1500,150,robot,FWD,6.5,,,,,8.4,140,5,4.46,,8.6,,,
+audi-a3-8v--35-tfsi,audi-a3-8v,35 TFSI,petrol,sedan,compact,,1500,150,robot,FWD,6.5,,,,,8.4,140,5,4.46,,8.6,auto;robot,FWD,119975;119976;144623;144631;163427;163451;163473;163512;163552;163605;163607
 mercedes-a-class-v177--220,mercedes-a-class-v177,220,petrol,sedan,compact,,2000,188,robot,FWD,7,,,,,7.1,130,5,4.55,,11,,,
-audi-q3--45-tfsi,audi-q3,45 TFSI,petrol,suv,compact,,2000,228,robot,AWD,8.5,,,,,7,,,,,9.3,,,
+audi-q3--45-tfsi,audi-q3,45 TFSI,petrol,suv,compact,,2000,228,robot,AWD,8.5,,,,,7,,,,,9.3,robot,AWD,142125
 skoda-kodiaq-1-ho-pokolinnia--20-tsi,skoda-kodiaq-1-ho-pokolinnia,2.0 TSI,petrol,suv,mid,"2.0 турбо бензин, 7-ст. робот DCT",2000,190,robot,AWD,8.5,,,,,7.7,194,7,4.7,,8.2,,,
 skoda-kamiq--10-tsi,skoda-kamiq,1.0 TSI,petrol,suv,small,,1000,110,robot,FWD,5.8,,,,,10.5,,,,,7.7,,,
-dacia-jogger--10-tce,dacia-jogger,1.0 TCe,petrol,mpv,compact,,1000,110,manual,FWD,6,,,,,11.2,,,,,7.7,,,
+dacia-jogger--10-tce,dacia-jogger,1.0 TCe,petrol,mpv,compact,,1000,110,manual,FWD,6,,,,,11.2,,,,,7.7,manual,FWD,154344;154345;239042;239043
 toyota-aygo-x--,toyota-aygo-x,,petrol,hatch,small,,1000,72,manual,FWD,5,,,,,14.9,,,,,8,,,
-citro-n-c3-3-ho-pokolinnia--12-puretech,citro-n-c3-3-ho-pokolinnia,1.2 PureTech,petrol,hatch,small,,1200,83,manual,FWD,5.5,,,,,12.9,,,,,9,,,
-peugeot-3008-2-ho-pokolinnia--16-puretech,peugeot-3008-2-ho-pokolinnia,1.6 PureTech,petrol,suv,compact,,1600,180,auto,FWD,7,,,,,8.9,190,5,4.45,,7.7,,,
+citro-n-c3-3-ho-pokolinnia--12-puretech,citro-n-c3-3-ho-pokolinnia,1.2 PureTech,petrol,hatch,small,,1200,83,manual,FWD,5.5,,,,,12.9,,,,,9,manual,FWD,125249;147601;169780
+peugeot-3008-2-ho-pokolinnia--16-puretech,peugeot-3008-2-ho-pokolinnia,1.6 PureTech,petrol,suv,compact,,1600,180,auto,FWD,7,,,,,8.9,190,5,4.45,,7.7,auto,FWD,142011;150217
 renault-captur--13-tce,renault-captur,1.3 TCe,petrol,suv,small,,1300,130,robot,FWD,6,,,,,10.6,,,,,7.6,,,
 volvo-xc40--t4,volvo-xc40,T4,petrol,suv,compact,,2000,190,auto,FWD,7.5,,,,,8.5,175,5,4.43,,9.4,,,
 volvo-xc60-2-ho-pokolinnia--t5,volvo-xc60-2-ho-pokolinnia,T5,petrol,suv,mid,"2.0 турбо бензин, 8-ст. автомат",2000,250,auto,AWD,9,,,,,6.8,216,5,4.69,,8.8,,,
-bmw-x3-g01--xdrive30i,bmw-x3-g01,xDrive30i,petrol,suv,mid,"2.0 турбо бензин, 8-ст. автомат",2000,248,auto,AWD,9,,,,,6.3,204,5,4.71,,9.3,,,
+bmw-x3-g01--xdrive30i,bmw-x3-g01,xDrive30i,petrol,suv,mid,"2.0 турбо бензин, 8-ст. автомат",2000,248,auto,AWD,9,,,,,6.3,204,5,4.71,,9.3,auto,AWD,127687;152974;258033;260129
 mercedes-c-class-w205--300,mercedes-c-class-w205,300,petrol,sedan,mid,,2000,255,auto,RWD,8.5,,,,,5.9,135,5,4.69,,8.9,,,
-audi-a4-b9--45-tfsi-quattro,audi-a4-b9,45 TFSI quattro,petrol,sedan,mid,,2000,248,robot,AWD,8,,,,,5.8,140,5,4.73,,8.9,,,
+audi-a4-b9--45-tfsi-quattro,audi-a4-b9,45 TFSI quattro,petrol,sedan,mid,,2000,248,robot,AWD,8,,,,,5.8,140,5,4.73,,8.9,robot,AWD,117588;117589;119981;120489;144713;144740;151578;151591
 skoda-superb-3-ho-pokolinnia--20-tsi,skoda-superb-3-ho-pokolinnia,2.0 TSI,petrol,liftback,mid,,2000,190,robot,FWD,7.5,,,,,7.7,150,5,4.86,,7.9,,,
 vw-passat-b8--20-tsi,vw-passat-b8,2.0 TSI,petrol,sedan,mid,,2000,174,auto,FWD,7.5,,,,,7.9,145,5,4.77,,8.1,,,
 kia-ceed-cd--14-t-gdi,kia-ceed-cd,1.4 T-GDI,petrol,hatch,compact,,1400,140,robot,FWD,6.5,,,,,9,,,,,7.6,,,
-hyundai-i30-pd--14-t-gdi,hyundai-i30-pd,1.4 T-GDI,petrol,hatch,compact,,1400,140,robot,FWD,6.5,,,,,8.9,135,5,4.34,,7.5,,,
+hyundai-i30-pd--14-t-gdi,hyundai-i30-pd,1.4 T-GDI,petrol,hatch,compact,,1400,140,robot,FWD,6.5,,,,,8.9,135,5,4.34,,7.5,auto;robot,FWD,127932;134074;176576
 nissan-juke--10-dig-t,nissan-juke,1.0 DIG-T,petrol,suv,small,,1000,117,manual,FWD,6,,,,,10.4,180,5,4.14,,6.5,,,
 mg-zs--ev,mg-zs,EV,ev,suv,small,"Електро, один мотор",,156,none,FWD,18,,,72,380,8.2,165,5,4.32,,12.2,,,
 cupra-formentor--15-tsi,cupra-formentor,1.5 TSI,petrol,suv,compact,,1500,150,robot,FWD,6.5,,,,,8.9,170,5,4.45,,9.7,,,
-bmw-1-series--118i,bmw-1-series,118i,petrol,hatch,compact,,1500,140,auto,FWD,6.5,,,,,8.5,,,,,7.8,,,
-dacia-spring--,dacia-spring,,ev,hatch,small,,,45,none,FWD,14,,,,,19.1,,,,,10.2,,,
+bmw-1-series--118i,bmw-1-series,118i,petrol,hatch,compact,,1500,140,auto,FWD,6.5,,,,,8.5,,,,,7.8,auto,FWD,141690;145592;165767
+dacia-spring--,dacia-spring,,ev,hatch,small,,,45,none,FWD,14,,,,,19.1,,,,,10.2,auto;none,FWD,239251;239252
 renault-megane-4-ho-pokolinnia--e-tech-ev60,renault-megane-4-ho-pokolinnia,E-Tech EV60,ev,hatch,compact,,,218,none,FWD,16,,,,,7.4,140,5,4.36,,10.4,,,
-skoda-enyaq--iv-80,skoda-enyaq,iV 80,ev,suv,mid,"Електро, один мотор",,204,none,RWD,18,,,77,480,8.5,190,5,4.65,,11,,,
+skoda-enyaq--iv-80,skoda-enyaq,iV 80,ev,suv,mid,"Електро, один мотор",,204,none,RWD,18,,,77,480,8.5,190,5,4.65,,11,auto;none,RWD,262026;262029
 peugeot-208-2-ho-pokolinnia--e-208,peugeot-208-2-ho-pokolinnia,e-208,ev,hatch,small,,,136,none,FWD,16,,,,,8.1,,,,,10.5,,,
-fiat-panda-3-ho-pokolinnia--12,fiat-panda-3-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,69,manual,FWD,5.5,,,,,14.5,155,4,3.54,,9,,,
-ford-focus-4-ho-pokolinnia--10-ecoboost,ford-focus-4-ho-pokolinnia,1.0 EcoBoost,petrol,hatch,compact,,1000,125,manual,FWD,6,,,,,10,130,5,4.39,,7.5,,,
+fiat-panda-3-ho-pokolinnia--12,fiat-panda-3-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,69,manual,FWD,5.5,,,,,14.5,155,4,3.54,,9,manual,FWD,24898;210105;210114;210115;258751;258752;258829
+ford-focus-4-ho-pokolinnia--10-ecoboost,ford-focus-4-ho-pokolinnia,1.0 EcoBoost,petrol,hatch,compact,,1000,125,manual,FWD,6,,,,,10,130,5,4.39,,7.5,manual,FWD,138040;138564;139665;153637;153638;153648;153649;174688;174810;174852;175129;175133
 opel-astra-l--12,opel-astra-l,1.2,petrol,hatch,compact,,1200,130,manual,FWD,5.8,,,,,9.7,,,,,7.6,,,
 mercedes-gla-h247--200,mercedes-gla-h247,200,petrol,suv,small,,1300,163,robot,FWD,7,,,,,8.7,145,5,4.41,,9.3,,,
-bmw-5-series-g30--530i,bmw-5-series-g30,530i,petrol,sedan,large,,2000,248,auto,RWD,8.5,,,,,6.1,145,5,4.94,,8.8,,,
+bmw-5-series-g30--530i,bmw-5-series-g30,530i,petrol,sedan,large,,2000,248,auto,RWD,8.5,,,,,6.1,145,5,4.94,,8.8,auto,AWD;RWD,122186;122187;125253;127681;147419;147420;147433;147434;167161
 mercedes-e-class-w213--300,mercedes-e-class-w213,300,petrol,sedan,large,,2000,241,auto,RWD,8.5,,,,,6.4,135,5,4.92,,9.6,,,
-audi-q5-2-ho-pokolinnia-fy--45-tfsi-quattro,audi-q5-2-ho-pokolinnia-fy,45 TFSI quattro,petrol,suv,mid,"2.0 турбо бензин, 7-ст. робот DCT",2000,248,robot,AWD,9,,,,,6.1,200,5,4.66,,9.7,,,
-land-rover-range-rover-evoque-2-ho-pokolinnia--p250,land-rover-range-rover-evoque-2-ho-pokolinnia,P250,petrol,suv,compact,,2000,249,auto,AWD,9.5,,,,,7.5,212,5,4.37,,10.9,,,
+audi-q5-2-ho-pokolinnia-fy--45-tfsi-quattro,audi-q5-2-ho-pokolinnia-fy,45 TFSI quattro,petrol,suv,mid,"2.0 турбо бензин, 7-ст. робот DCT",2000,248,robot,AWD,9,,,,,6.1,200,5,4.66,,9.7,robot,AWD,123512;145342;260168
+land-rover-range-rover-evoque-2-ho-pokolinnia--p250,land-rover-range-rover-evoque-2-ho-pokolinnia,P250,petrol,suv,compact,,2000,249,auto,AWD,9.5,,,,,7.5,212,5,4.37,,10.9,auto,AWD,138340;139830
 jeep-compass-2-ho-pokolinnia--13t,jeep-compass-2-ho-pokolinnia,1.3T,petrol,suv,compact,,1300,177,auto,AWD,8,,,,,9.7,210,5,4.39,,7,,,
 lexus-nx--300h,lexus-nx,300h,hybrid,suv,compact,"2.5 бензин гібрид, e-CVT, електрична задня вісь",2500,197,cvt,AWD,6,,,,,9.2,185,5,4.64,,6.8,,,
 lexus-rx-4-ho-pokolinnia--450h,lexus-rx-4-ho-pokolinnia,450h,hybrid,suv,large,,3500,308,cvt,AWD,7,,,,,7.7,200,5,4.89,,9.4,,,
-ford-f-150--35-ecoboost,ford-f-150,3.5 EcoBoost,petrol,pickup,large,,3500,375,auto,AWD,12,,,,,6.2,220,5,5.91,,6.8,,,
-chevrolet-silverado--1500-53,chevrolet-silverado,1500 5.3,petrol,pickup,large,,5300,355,auto,AWD,13,,,,,6.9,230,5,5.92,,6.0,,,
+ford-f-150--35-ecoboost,ford-f-150,3.5 EcoBoost,petrol,pickup,large,,3500,375,auto,AWD,12,,,,,6.2,220,5,5.91,,6.8,auto,AWD,142096;173239;173240;173247;173248;173259;173260;173568;173584;173589;173597;173602
+chevrolet-silverado--1500-53,chevrolet-silverado,1500 5.3,petrol,pickup,large,,5300,355,auto,AWD,13,,,,,6.9,230,5,5.92,,6.0,auto,AWD,147592;147593;147594;147595;169122;169123;169124;169125;169134;169135;169136;169137;169144;169145;169152;169153
 ram-1500--57-hemi,ram-1500,5.7 Hemi,petrol,pickup,large,,5700,395,auto,AWD,13.5,,,,,6.4,215,5,5.82,,8.0,,,
 toyota-rav4-5-ho-pokolinnia-xa50--25,toyota-rav4-5-ho-pokolinnia-xa50,2.5,petrol,suv,compact,,2500,203,auto,AWD,8,,,,,8.4,195,5,4.6,,6.5,,,
-chevrolet-equinox--15t,chevrolet-equinox,1.5T,petrol,suv,compact,,1500,170,auto,FWD,8,,,,,9.5,190,5,4.84,,7.7,,,
+chevrolet-equinox--15t,chevrolet-equinox,1.5T,petrol,suv,compact,,1500,170,auto,FWD,8,,,,,9.5,190,5,4.84,,7.7,auto,AWD;FWD,134466;134467;167917;167918
 toyota-tacoma--35,toyota-tacoma,3.5,petrol,pickup,mid,,3500,278,auto,AWD,11.5,,,,,7.7,240,5,5.41,,5.9,,,
-ford-explorer-6-ho-pokolinnia--23-ecoboost,ford-explorer-6-ho-pokolinnia,2.3 EcoBoost,petrol,suv,large,,2300,300,auto,RWD,10.5,,,,,6.8,200,7,5.05,,7.8,,,
+ford-explorer-6-ho-pokolinnia--23-ecoboost,ford-explorer-6-ho-pokolinnia,2.3 EcoBoost,petrol,suv,large,,2300,300,auto,RWD,10.5,,,,,6.8,200,7,5.05,,7.8,auto,AWD;RWD,148786;148787;171819;171820;263078;263079
 jeep-grand-cherokee-wk2--36,jeep-grand-cherokee-wk2,3.6,petrol,suv,mid,"3.6 V6 бензин, 8-ст. автомат",3600,295,auto,AWD,12,,,,,8.2,210,5,4.82,,8,,,
 subaru-xv--crosstrek-20,subaru-xv,Crosstrek 2.0,petrol,suv,compact,,2000,152,cvt,AWD,7.5,,,,,9.6,220,5,4.45,,7.6,,,
-honda-accord-10-ho-pokolinnia--15t,honda-accord-10-ho-pokolinnia,1.5T,petrol,sedan,mid,,1500,192,cvt,FWD,7,,,,,7.5,145,5,4.88,,6.8,,,
-ford-escape-4-ho-pokolinnia--15-ecoboost,ford-escape-4-ho-pokolinnia,1.5 EcoBoost,petrol,suv,compact,,1500,181,auto,FWD,8,,,,,8.9,200,5,4.59,,8.2,,,
+honda-accord-10-ho-pokolinnia--15t,honda-accord-10-ho-pokolinnia,1.5T,petrol,sedan,mid,,1500,192,cvt,FWD,7,,,,,7.5,145,5,4.88,,6.8,cvt,FWD,134566;178243
+ford-escape-4-ho-pokolinnia--15-ecoboost,ford-escape-4-ho-pokolinnia,1.5 EcoBoost,petrol,suv,compact,,1500,181,auto,FWD,8,,,,,8.9,200,5,4.59,,8.2,auto,AWD;FWD,171383;171384;264224;264225
 subaru-outback-bt--25,subaru-outback-bt,2.5,petrol,wagon,mid,,2500,182,cvt,AWD,8.5,,,,,9,220,5,4.87,,8.5,,,
 toyota-highlander-4-ho-pokolinnia--35,toyota-highlander-4-ho-pokolinnia,3.5,petrol,suv,large,,3500,295,auto,AWD,10.5,,,,,7.3,203,7,4.95,,7.3,,,
 nissan-sentra--20,nissan-sentra,2.0,petrol,sedan,compact,,2000,149,cvt,FWD,7,,,,,9.2,150,5,4.63,,8.1,,,
-hyundai-santa-fe-4-ho-pokolinnia--25,hyundai-santa-fe-4-ho-pokolinnia,2.5,petrol,suv,mid,,2500,191,auto,AWD,9,,,,,8.5,185,7,4.77,,6.6,,,
+hyundai-santa-fe-4-ho-pokolinnia--25,hyundai-santa-fe-4-ho-pokolinnia,2.5,petrol,suv,mid,,2500,191,auto,AWD,9,,,,,8.5,185,7,4.77,,6.6,auto;robot,AWD,135086;176498;176499
 kia-telluride--38,kia-telluride,3.8,petrol,suv,large,,3800,291,auto,AWD,11,,,,,7.2,220,8,5,,6.8,,,
-ford-bronco-sport--15,ford-bronco-sport,1.5,petrol,suv,compact,,1500,181,auto,AWD,8.5,,,,,8.7,,,,,7.7,,,
+ford-bronco-sport--15,ford-bronco-sport,1.5,petrol,suv,compact,,1500,181,auto,AWD,8.5,,,,,8.7,,,,,7.7,auto,AWD,154277
 toyota-tundra--57,toyota-tundra,5.7,petrol,pickup,large,,5700,381,auto,AWD,15,,,,,6.7,260,5,5.93,,6,,,
 mazda-cx-30--25,mazda-cx-30,2.5,petrol,suv,small,,2500,186,auto,AWD,7.5,,,,,8.3,,,,,7.6,,,
-chevrolet-malibu--15t,chevrolet-malibu,1.5T,petrol,sedan,mid,"1.5 турбо бензин, 6-ст. автомат",1500,160,auto,FWD,7.5,,,,,8.6,145,5,4.92,,7.6,,,
+chevrolet-malibu--15t,chevrolet-malibu,1.5T,petrol,sedan,mid,"1.5 турбо бензин, 6-ст. автомат",1500,160,auto,FWD,7.5,,,,,8.6,145,5,4.92,,7.6,auto,FWD,168489
 dodge-charger--36,dodge-charger,3.6,petrol,sedan,large,,3600,292,auto,RWD,11,,,,,6.4,,,,,7.6,,,
 toyota-sienna--hybrid,toyota-sienna,Hybrid,hybrid,mpv,large,,2500,245,cvt,FWD,6.5,,,,,7.7,160,8,5.09,,7.3,,,
 honda-odyssey--35,honda-odyssey,3.5,petrol,mpv,large,,3500,280,auto,FWD,11,,,,,6.7,,,,,6.9,,,
@@ -152,28 +152,28 @@ jeep-cherokee-kl--24,jeep-cherokee-kl,2.4,petrol,suv,compact,,2400,180,auto,AWD,
 nissan-altima--25,nissan-altima,2.5,petrol,sedan,mid,,2500,188,cvt,FWD,7.5,,,,,7.6,,,,,7.5,,,
 vw-jetta-7-ho-pokolinnia--14-tsi,vw-jetta-7-ho-pokolinnia,1.4 TSI,petrol,sedan,compact,,1400,147,auto,FWD,6.5,,,,,8.5,,,,,6.9,,,
 vw-atlas--36,vw-atlas,3.6,petrol,suv,large,,3600,276,auto,AWD,11.5,,,,,7.9,,,,,7.6,,,
-hyundai-sonata-dn8--25,hyundai-sonata-dn8,2.5,petrol,sedan,mid,,2500,191,auto,FWD,7.5,,,,,8,,,,,9,,,
+hyundai-sonata-dn8--25,hyundai-sonata-dn8,2.5,petrol,sedan,mid,,2500,191,auto,FWD,7.5,,,,,8,,,,,9,auto,AWD;FWD,149076;176212;256860;263237
 kia-k5--16t,kia-k5,1.6T,petrol,sedan,mid,,1600,180,auto,FWD,7.5,,,,,7.6,135,5,4.9,,9,,,
 toyota-4runner--40,toyota-4runner,4.0,petrol,suv,offroad,,4000,270,auto,AWD,13,,,,,7.7,235,5,4.95,,5.1,,,
 subaru-forester-sk--25,subaru-forester-sk,2.5,petrol,suv,compact,,2500,182,cvt,AWD,8.5,,,,,8.5,,,,,8,,,
-chevrolet-traverse--36,chevrolet-traverse,3.6,petrol,suv,large,,3600,310,auto,FWD,11.5,,,,,6.9,,,,,8.8,,,
-ford-edge-2-ho-pokolinnia--20-ecoboost,ford-edge-2-ho-pokolinnia,2.0 EcoBoost,petrol,suv,mid,"2.0 турбо бензин, 6-ст. автомат",2000,250,auto,AWD,9.5,,,,,7.5,200,5,4.78,,9,,,
-lexus-es-7-ho-pokolinnia--300h,lexus-es-7-ho-pokolinnia,300h,hybrid,sedan,large,,2500,215,cvt,AWD,5.5,,,,,8.1,140,5,4.98,,6.8,,,
+chevrolet-traverse--36,chevrolet-traverse,3.6,petrol,suv,large,,3600,310,auto,FWD,11.5,,,,,6.9,,,,,8.8,auto,AWD;FWD,134463;134464
+ford-edge-2-ho-pokolinnia--20-ecoboost,ford-edge-2-ho-pokolinnia,2.0 EcoBoost,petrol,suv,mid,"2.0 турбо бензин, 6-ст. автомат",2000,250,auto,AWD,9.5,,,,,7.5,200,5,4.78,,9,auto,AWD,115548;171373;171374;171376;171377
+lexus-es-7-ho-pokolinnia--300h,lexus-es-7-ho-pokolinnia,300h,hybrid,sedan,large,,2500,215,cvt,AWD,5.5,,,,,8.1,140,5,4.98,,6.8,cvt,AWD,145844;180106;230089
 jeep-wrangler--36,jeep-wrangler,3.6,petrol,suv,offroad,,3600,285,auto,AWD,12,,,,,7,250,4,4.33,,6.2,,,
-honda-pilot-3-ho-pokolinnia--35,honda-pilot-3-ho-pokolinnia,3.5,petrol,suv,large,,3500,280,auto,AWD,11,,,,,7,,,,,6.8,,,
-hyundai-palisade--38,hyundai-palisade,3.8,petrol,suv,large,,3800,291,auto,AWD,11,,,,,7.2,200,8,5.06,,7.6,,,
+honda-pilot-3-ho-pokolinnia--35,honda-pilot-3-ho-pokolinnia,3.5,petrol,suv,large,,3500,280,auto,AWD,11,,,,,7,,,,,6.8,auto,AWD,115449;179227;179228;179229;179230;179231;262021
+hyundai-palisade--38,hyundai-palisade,3.8,petrol,suv,large,,3800,291,auto,AWD,11,,,,,7.2,200,8,5.06,,7.6,auto,AWD,149009;236379;245985
 kia-soul--20,kia-soul,2.0,petrol,hatch,small,,2000,147,cvt,FWD,7.5,,,,,8.5,150,5,4.14,,8.9,,,
 toyota-camry-xv70--25,toyota-camry-xv70,2.5,petrol,sedan,mid,,2500,203,auto,FWD,7.5,,,,,7.8,145,5,4.88,,8,,,
 toyota-corolla-cross--18-hybrid,toyota-corolla-cross,1.8 Hybrid,hybrid,suv,compact,"1.8 бензин гібрид, e-CVT",1798,122,cvt,AWD,5,,,,,11,175,5,4.46,,6.8,,,
 toyota-land-cruiser-prado--28-d,toyota-land-cruiser-prado,2.8 D,diesel,suv,offroad,,2800,177,auto,AWD,9,,,,,12.7,215,7,4.78,,6,,,
 toyota-hilux--24-d,toyota-hilux,2.4 D,diesel,pickup,mid,,2400,150,manual,AWD,8.5,,,,,12.8,,,,,6.4,,,
-honda-jazz-3-ho-pokolinnia--fit-15,honda-jazz-3-ho-pokolinnia,Fit 1.5,petrol,hatch,small,,1500,130,cvt,FWD,5.5,,,,,9.5,,,,,6.8,,,
+honda-jazz-3-ho-pokolinnia--fit-15,honda-jazz-3-ho-pokolinnia,Fit 1.5,petrol,hatch,small,,1500,130,cvt,FWD,5.5,,,,,9.5,,,,,6.8,cvt,FWD,178568
 nissan-note-e12--e-power,nissan-note-e12,e-Power,hybrid,hatch,small,,1200,116,cvt,FWD,4.5,,,,,9.5,,,,,8,,,
 mazda-6-gj--25,mazda-6-gj,2.5,petrol,sedan,mid,"2.5 бензин, 6-ст. автомат",2500,187,auto,FWD,8,,,,,8.2,165,5,4.87,,8,,,
 mitsubishi-eclipse-cross--15t,mitsubishi-eclipse-cross,1.5T,petrol,suv,compact,,1500,152,cvt,AWD,8,,,,,9.3,,,,,7.7,,,
 suzuki-sx4-2-ho-pokolinnia--s-cross-14t,suzuki-sx4-2-ho-pokolinnia,S-Cross 1.4T,petrol,suv,small,,1400,140,auto,AWD,6,,,,,9.5,180,5,4.30,,7.6,,,
-hyundai-creta--16,hyundai-creta,1.6,petrol,suv,small,,1600,123,auto,FWD,7.5,,,,,11.5,,,,,7.7,,,
-hyundai-grandeur--33,hyundai-grandeur,3.3,petrol,sedan,large,,3300,290,auto,FWD,9,,,,,6.9,,,,,8.8,,,
+hyundai-creta--16,hyundai-creta,1.6,petrol,suv,small,,1600,123,auto,FWD,7.5,,,,,11.5,,,,,7.7,auto,AWD;FWD,120463;124790;128001;132184;132185;175891;175892
+hyundai-grandeur--33,hyundai-grandeur,3.3,petrol,sedan,large,,3300,290,auto,FWD,9,,,,,6.9,,,,,8.8,auto,FWD,148437;176185
 kia-carnival-4-ho-pokolinnia--35,kia-carnival-4-ho-pokolinnia,3.5,petrol,mpv,large,,3500,290,auto,FWD,11,,,,,7.6,170,8,5.16,,7.6,,,
 kia-seltos--16t,kia-seltos,1.6T,petrol,suv,small,,1600,175,robot,AWD,7.5,,,,,7.8,,,,,7.7,,,
 hyundai-venue--16,hyundai-venue,1.6,petrol,suv,small,,1600,121,cvt,FWD,7,,,,,10.5,,,,,7.6,,,
@@ -191,30 +191,30 @@ geely-coolray--15t,geely-coolray,1.5T,petrol,suv,small,"1.5 турбо бенз�
 changan-cs55--plus-15t,changan-cs55,Plus 1.5T,petrol,suv,compact,,1500,160,robot,FWD,8,,,,,9.5,,,,,9.7,,,
 mg-hs-1-ho-pokolinnia--15t,mg-hs-1-ho-pokolinnia,1.5T,petrol,suv,compact,,1500,162,robot,FWD,8,,,,,9.5,165,5,4.57,,9.7,,,
 chery-tiggo-4--pro-15,chery-tiggo-4,Pro 1.5,petrol,suv,small,,1500,113,cvt,FWD,7.5,,,,,12.5,,,,,9.3,,,
-isuzu-d-max--19-d,isuzu-d-max,1.9 D,diesel,pickup,mid,,1900,163,manual,AWD,8,,,,,12,,,,,8.8,,,
+isuzu-d-max--19-d,isuzu-d-max,1.9 D,diesel,pickup,mid,,1900,163,manual,AWD,8,,,,,12,,,,,8.8,manual,AWD,252391;252392;252396;252397;252400;252401
 lexus-ux--250h,lexus-ux,250h,hybrid,suv,small,,2000,181,cvt,FWD,5.5,,,,,8.5,160,5,4.5,,6.8,,,
 infiniti-qx50--20t,infiniti-qx50,2.0T,petrol,suv,compact,,2000,268,cvt,AWD,9.5,,,,,6.7,,,,,9.3,,,
 kia-ev3--long-range,kia-ev3,Long Range,ev,suv,small,"Електро, один мотор",,204,none,FWD,15,,,81,500,7.5,170,5,4.3,,10.1,,,
 nissan-ariya--87-kwh,nissan-ariya,87 kWh,ev,suv,mid,"Електро, два мотори",,242,none,AWD,18,,,87,450,7.5,180,5,4.6,,11.1,,,
 toyota-bz4x--elektro,toyota-bz4x,Електро,ev,suv,mid,"Електро, два мотори",,204,none,AWD,17,,,71,380,7.5,210,5,4.69,,11.1,,,
 toyota-venza-harrier--hybrid,toyota-venza-harrier,Hybrid,hybrid,suv,mid,,2500,219,cvt,AWD,6,,,,,7.8,,,,,6.8,,,
-honda-accord-10-ho-pokolinnia--hybrid,honda-accord-10-ho-pokolinnia,Hybrid,hybrid,sedan,mid,,2000,212,cvt,FWD,5.5,,,,,7.5,145,5,4.88,,6.9,,,
+honda-accord-10-ho-pokolinnia--hybrid,honda-accord-10-ho-pokolinnia,Hybrid,hybrid,sedan,mid,,2000,212,cvt,FWD,5.5,,,,,7.5,145,5,4.88,,6.9,auto;cvt,FWD,178229;178253
 hyundai-kona-2-ho-pokolinnia--electric-65-kwh,hyundai-kona-2-ho-pokolinnia,Electric 65 kWh,ev,suv,small,"Електро, один мотор",,218,none,FWD,15,,,65,420,7.8,170,5,4.36,,10.1,,,
 genesis-gv70--25t-awd,genesis-gv70,2.5T AWD,petrol,suv,mid,"2.5 турбо бензин, 8-ст. автомат",2500,300,auto,AWD,10,,,,,6.1,185,5,4.72,,10.2,,,
 genesis-gv60--advanced-awd,genesis-gv60,Advanced AWD,ev,suv,compact,"Електро, два мотори, 800 V",,314,none,AWD,19,,,77,400,5.5,160,5,4.52,,13.0,,,
-audi-q4-e-tron--40,audi-q4-e-tron,40,ev,suv,compact,"Електро, один мотор",,204,none,RWD,19,,,77,420,8.5,180,5,4.59,,11.1,,,
+audi-q4-e-tron--40,audi-q4-e-tron,40,ev,suv,compact,"Електро, один мотор",,204,none,RWD,19,,,77,420,8.5,180,5,4.59,,11.1,auto;none,RWD,151931;257120
 polestar-2--long-range-dual,polestar-2,Long Range Dual,ev,liftback,mid,"Електро, два мотори",,408,none,AWD,20,,,78,400,4.7,150,5,4.61,,10.2,,,
 polestar-3--long-range-dual,polestar-3,Long Range Dual,ev,suv,large,"Електро, два мотори, пневмопідвіска",,489,none,AWD,22,,,111,530,4.9,210,5,4.9,,13.1,,,
 volvo-xc40--recharge-twin,volvo-xc40,Recharge Twin,ev,suv,compact,"Електро, два мотори",,408,none,AWD,22,,,78,380,4.9,211,5,4.43,,11.0,,,
 lincoln-corsair--20t-awd,lincoln-corsair,2.0T AWD,petrol,suv,compact,"2.0 турбо бензин, 8-ст. автомат",2000,250,auto,AWD,9.5,,,,,7.5,200,5,4.59,,9.7,,,
 acura-rdx-3-ho-pokolinnia--20t-sh-awd,acura-rdx-3-ho-pokolinnia,2.0T SH-AWD,petrol,suv,compact,"2.0 турбо бензин, 10-ст. автомат, SH-AWD",2000,272,auto,AWD,9.5,,,,,6.6,205,5,4.75,,9.7,,,
-hyundai-santa-fe-4-ho-pokolinnia--hybrid,hyundai-santa-fe-4-ho-pokolinnia,Hybrid,hybrid,suv,mid,"1.6 турбо бензин гібрид, 6-ст. автомат",1600,230,auto,AWD,6.5,,,,,8.5,175,5,4.79,,9.4,,,
+hyundai-santa-fe-4-ho-pokolinnia--hybrid,hyundai-santa-fe-4-ho-pokolinnia,Hybrid,hybrid,suv,mid,"1.6 турбо бензин гібрид, 6-ст. автомат",1600,230,auto,AWD,6.5,,,,,8.5,175,5,4.79,,9.4,auto,AWD,176501;176502;176503
 lexus-nx--350h-awd,lexus-nx,350h AWD,hybrid,suv,compact,"2.5 бензин гібрид, e-CVT",2500,244,cvt,AWD,6,,,,,7.7,195,5,4.66,,8.2,,,
 mazda-cx-60--phev,mazda-cx-60,PHEV,phev,suv,mid,"2.5 бензин + електромотор, 8-ст. автомат",2500,327,auto,AWD,8,22,60,17.8,60,5.8,180,5,4.75,,8.8,,,
 jaguar-i-pace-ev400--elektro,jaguar-i-pace-ev400,Електро,ev,suv,mid,"Електро, два мотори, пневмопідвіска",,400,none,AWD,24,,,90,380,4.8,140,5,4.68,,12,,,
-land-rover-discovery-sport--p250,land-rover-discovery-sport,P250,petrol,suv,compact,"2.0 турбо бензин, 9-ст. автомат",2000,249,auto,AWD,9.5,,,,,7.3,212,7,4.6,,10.7,,,
-land-rover-range-rover-velar--p250,land-rover-range-rover-velar,P250,petrol,suv,mid,"2.0 турбо бензин, 8-ст. автомат",2000,247,auto,AWD,9.5,,,,,7.1,213,5,4.8,,10.1,,,
-land-rover-defender--110-p300,land-rover-defender,110 P300,petrol,suv,offroad,"3.0 турбо бензин м'який гібрид, 8-ст. автомат, знижена передача",3000,296,auto,AWD,11.5,,,,,8.1,218,5,4.76,3,7.7,,,
+land-rover-discovery-sport--p250,land-rover-discovery-sport,P250,petrol,suv,compact,"2.0 турбо бензин, 9-ст. автомат",2000,249,auto,AWD,9.5,,,,,7.3,212,7,4.6,,10.7,auto,AWD,142633;211084;211087;239261;239276;239277
+land-rover-range-rover-velar--p250,land-rover-range-rover-velar,P250,petrol,suv,mid,"2.0 турбо бензин, 8-ст. автомат",2000,247,auto,AWD,9.5,,,,,7.1,213,5,4.8,,10.1,auto,AWD,126925;152199;232173
+land-rover-defender--110-p300,land-rover-defender,110 P300,petrol,suv,offroad,"3.0 турбо бензин м'який гібрид, 8-ст. автомат, знижена передача",3000,296,auto,AWD,11.5,,,,,8.1,218,5,4.76,3,7.7,auto,AWD,142622;142626;210740
 rivian-r1t--quad-motor-large,rivian-r1t,Quad-Motor Large,ev,pickup,large,"Електро, чотири мотори, пневмопідвіска",,835,none,AWD,30,,,135,480,3,200,5,5.51,,13.0,,,
 rivian-r1s--dual-motor-large,rivian-r1s,Dual-Motor Large,ev,suv,large,"Електро, два мотори, пневмопідвіска",,533,none,AWD,29,,,135,500,4.5,200,7,5.1,,13.1,,,
 ford-f-150--lightning-xlt-er,ford-f-150,Lightning XLT ER,ev,pickup,large,"Електро, два мотори",,580,none,AWD,32,,,131,450,4.5,220,5,5.91,,11.0,,,
@@ -222,18 +222,18 @@ kia-ev9--long-range-awd,kia-ev9,Long Range AWD,ev,suv,large,"Електро, д�
 chevrolet-blazer--ev-rs-awd,chevrolet-blazer,EV RS AWD,ev,suv,mid,"Електро, два мотори",,288,none,AWD,21,,,85,450,6.3,190,5,4.9,,11.1,,,
 chevrolet-equinox--ev-awd,chevrolet-equinox,EV AWD,ev,suv,mid,"Електро, два мотори",,288,none,AWD,19,,,85,450,6,190,5,4.84,,11.1,,,
 subaru-solterra--awd,subaru-solterra,AWD,ev,suv,mid,"Електро, два мотори",,218,none,AWD,18,,,71,350,6.8,210,5,4.69,,11.1,,,
-honda-e-ns1--688-kwh,honda-e-ns1,68.8 kWh,ev,suv,compact,"Електро, один мотор",,204,none,FWD,16,,,68.8,420,7.7,170,5,4.39,,10.9,,,
-honda-e-np1--688-kwh,honda-e-np1,68.8 kWh,ev,suv,compact,"Електро, один мотор",,204,none,FWD,16,,,68.8,420,7.7,170,5,4.39,,10.9,,,
+honda-e-ns1--688-kwh,honda-e-ns1,68.8 kWh,ev,suv,compact,"Електро, один мотор",,204,none,FWD,16,,,68.8,420,7.7,170,5,4.39,,10.9,auto;none,FWD,225589
+honda-e-np1--688-kwh,honda-e-np1,68.8 kWh,ev,suv,compact,"Електро, один мотор",,204,none,FWD,16,,,68.8,420,7.7,170,5,4.39,,10.9,auto;none,FWD,230069
 zeekr-x--rwd-66-kwh,zeekr-x,RWD 66 kWh,ev,suv,small,"Електро, один мотор",,272,none,RWD,17,,,66,400,5.6,180,5,4.43,,12.2,,,
 zeekr-x--awd-428-hp,zeekr-x,AWD 428 hp,ev,suv,small,"Електро, два мотори",,428,none,AWD,18,,,66,380,3.8,180,5,4.43,,12.2,,,
-audi-e-tron--55-quattro,audi-e-tron,55 quattro,ev,suv,large,"Електро, два мотори, пневмопідвіска",,408,none,AWD,24,,,95,360,5.7,170,5,4.9,,12,,,
-audi-q8-e-tron--55,audi-q8-e-tron,55,ev,suv,large,"Електро, два мотори, пневмопідвіска",,408,none,AWD,23,,,114,500,5.6,170,5,4.92,,11.6,,,
+audi-e-tron--55-quattro,audi-e-tron,55 quattro,ev,suv,large,"Електро, два мотори, пневмопідвіска",,408,none,AWD,24,,,95,360,5.7,170,5,4.9,,12,auto;none,AWD,136524
+audi-q8-e-tron--55,audi-q8-e-tron,55,ev,suv,large,"Електро, два мотори, пневмопідвіска",,408,none,AWD,23,,,114,500,5.6,170,5,4.92,,11.6,auto;none,AWD,225559
 mercedes-eqc--400-4matic,mercedes-eqc,400 4Matic,ev,suv,mid,"Електро, два мотори",,408,none,AWD,22,,,80,370,5.1,140,5,4.76,,6.8,,,
 mercedes-eqa--250,mercedes-eqa,250,ev,suv,small,"Електро, один мотор",,190,none,FWD,17.5,,,66.5,380,8.9,150,5,4.46,,8,,,
 mercedes-eqb--300-4matic,mercedes-eqb,300 4Matic,ev,suv,compact,"Електро, два мотори",,228,none,AWD,19,,,66.5,360,8,160,7,4.68,,13,,,
 mercedes-eqe--350-4matic-suv,mercedes-eqe,350 4Matic SUV,ev,suv,large,"Електро, два мотори, пневмопідвіска",,292,none,AWD,20,,,90.6,500,6.6,170,5,4.86,,15,,,
-bmw-ix3-rwd--elektro,bmw-ix3-rwd,Електро,ev,suv,mid,"Електро, один мотор",,286,none,RWD,18,,,80,400,6.8,180,5,4.73,,11.3,,,
-bmw-ix--xdrive40,bmw-ix,xDrive40,ev,suv,large,"Електро, два мотори",,326,none,AWD,21,,,76.6,380,6.1,200,5,4.95,,12.2,,,
+bmw-ix3-rwd--elektro,bmw-ix3-rwd,Електро,ev,suv,mid,"Електро, один мотор",,286,none,RWD,18,,,80,400,6.8,180,5,4.73,,11.3,auto;none,RWD,144369;166651;260358
+bmw-ix--xdrive40,bmw-ix,xDrive40,ev,suv,large,"Електро, два мотори",,326,none,AWD,21,,,76.6,380,6.1,200,5,4.95,,12.2,auto;none,AWD,152962
 tesla-model-x--100d,tesla-model-x,100D,ev,suv,large,"Електро, два мотори, пневмопідвіска",,518,none,AWD,21,,,100,450,4.9,170,7,5.04,,9,,,
 volvo-ex30--single-extended-range,volvo-ex30,Single Extended Range,ev,suv,small,"Електро, один мотор",,272,none,RWD,16,,,69,400,5.3,175,5,4.23,,10.6,,,
 volvo-ex30--twin-performance,volvo-ex30,Twin Performance,ev,suv,small,"Електро, два мотори",,428,none,AWD,17.5,,,69,380,3.6,175,5,4.23,,10.6,,,
@@ -246,7 +246,7 @@ smart-1--premium,smart-1,Premium,ev,suv,small,"Електро, один мото
 nio-el6-es6--100-kwh,nio-el6-es6,100 kWh,ev,suv,mid,"Електро, два мотори",,490,none,AWD,20,,,100,500,4.5,180,5,4.85,,13.1,,,
 avatr-11--awd,avatr-11,AWD,ev,suv,mid,"Електро, два мотори",,578,none,AWD,20,,,116,550,4,180,5,4.88,,13.1,,,
 kia-niro-2-ho-pokolinnia--ev,kia-niro-2-ho-pokolinnia,EV,ev,suv,compact,"Електро, один мотор",,204,none,FWD,16,,,64.8,420,7.8,155,5,4.42,,10.2,,,
-hyundai-ioniq-5--n,hyundai-ioniq-5,N,ev,suv,mid,"Електро, два мотори, 800 V",,650,none,AWD,22,,,84,380,3.4,160,5,4.72,,11.0,,,
+hyundai-ioniq-5--n,hyundai-ioniq-5,N,ev,suv,mid,"Електро, два мотори, 800 V",,650,none,AWD,22,,,84,380,3.4,160,5,4.72,,11.0,auto;none,AWD,252265
 genesis-gv70-gv70--electrified,genesis-gv70-gv70,Electrified,ev,suv,mid,"Електро, два мотори",,489,none,AWD,21,,,77,380,4.5,185,5,4.72,,13.1,,,
 lexus-rz--450e,lexus-rz,450e,ev,suv,mid,"Електро, два мотори",,313,none,AWD,19,,,71.4,350,5.3,180,5,4.81,,11.0,,,
 cadillac-lyriq--rwd,cadillac-lyriq,RWD,ev,suv,large,"Електро, один мотор",,340,none,RWD,21,,,102,480,6.5,160,5,5,,13.1,,,
@@ -299,15 +299,15 @@ vw-id-buzz--pro,vw-id-buzz,Pro,ev,mpv,large,"Електро, один мотор
 vw-multivan-t7--15-tsi,vw-multivan-t7,1.5 TSI,petrol,mpv,large,"1.5 турбо бензин, 7-ст. робот DSG",1500,136,robot,FWD,8,,,,,13,165,7,4.97,,7.0,,,
 vw-caddy-5-ho-pokolinnia--20-tdi,vw-caddy-5-ho-pokolinnia,2.0 TDI,diesel,mpv,compact,"2.0 турбо дизель, 7-ст. робот DSG",2000,122,robot,FWD,5.5,,,,,11.5,165,5,4.5,,8,,,
 vw-amarok--30-tdi,vw-amarok,3.0 TDI,diesel,pickup,mid,"3.0 турбо дизель V6, 8-ст. автомат",3000,258,auto,AWD,9,,,,,7.6,192,5,5.25,,8,,,
-hyundai-i10-3-ho-pokolinnia--12,hyundai-i10-3-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. автомат",1200,84,auto,FWD,5.3,,,,,12.6,150,5,3.67,,9,,,
-hyundai-i20-3-ho-pokolinnia--10-t-gdi,hyundai-i20-3-ho-pokolinnia,1.0 T-GDI,petrol,hatch,small,"1.0 турбо бензин м'який гібрид, 7-ст. робот DCT",1000,100,robot,FWD,5.5,,,,,10.4,150,5,4.04,,9,,,
-hyundai-i30-pd--n,hyundai-i30-pd,N,petrol,hatch,compact,"2.0 турбо бензин, 8-ст. робот DCT",2000,280,robot,FWD,8,,,,,5.9,135,5,4.34,,7.5,,,
-hyundai-bayon--10-t-gdi,hyundai-bayon,1.0 T-GDI,petrol,suv,small,"1.0 турбо бензин м'який гібрид, 7-ст. робот DCT",1000,100,robot,FWD,5.8,,,,,10.7,183,5,4.18,,7.6,,,
-hyundai-kona-1-ho-pokolinnia--hybrid,hyundai-kona-1-ho-pokolinnia,Hybrid,hybrid,suv,small,"1.6 бензин гібрид, 6-ст. робот DCT",1600,141,robot,FWD,4.8,,,,,11.3,170,5,4.21,,6.7,,,
+hyundai-i10-3-ho-pokolinnia--12,hyundai-i10-3-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. автомат",1200,84,auto,FWD,5.3,,,,,12.6,150,5,3.67,,9,auto;robot,FWD,151114;243586
+hyundai-i20-3-ho-pokolinnia--10-t-gdi,hyundai-i20-3-ho-pokolinnia,1.0 T-GDI,petrol,hatch,small,"1.0 турбо бензин м'який гібрид, 7-ст. робот DCT",1000,100,robot,FWD,5.5,,,,,10.4,150,5,4.04,,9,robot,FWD,149043;149044;175655
+hyundai-i30-pd--n,hyundai-i30-pd,N,petrol,hatch,compact,"2.0 турбо бензин, 8-ст. робот DCT",2000,280,robot,FWD,8,,,,,5.9,135,5,4.34,,7.5,manual;robot,FWD,176568;176573
+hyundai-bayon--10-t-gdi,hyundai-bayon,1.0 T-GDI,petrol,suv,small,"1.0 турбо бензин м'який гібрид, 7-ст. робот DCT",1000,100,robot,FWD,5.8,,,,,10.7,183,5,4.18,,7.6,robot,FWD,175813;175815
+hyundai-kona-1-ho-pokolinnia--hybrid,hyundai-kona-1-ho-pokolinnia,Hybrid,hybrid,suv,small,"1.6 бензин гібрид, 6-ст. робот DCT",1600,141,robot,FWD,4.8,,,,,11.3,170,5,4.21,,6.7,robot,FWD,175791;176042
 hyundai-kona-2-ho-pokolinnia--16t,hyundai-kona-2-ho-pokolinnia,1.6T,petrol,suv,small,"1.6 турбо бензин, 8-ст. автомат",1600,190,auto,AWD,7.5,,,,,8.3,180,5,4.35,,7.6,,,
 hyundai-tucson-4-ho-pokolinnia-nx4--phev,hyundai-tucson-4-ho-pokolinnia-nx4,PHEV,phev,suv,compact,"1.6 турбо бензин + електромотор, 6-ст. автомат",1600,265,auto,AWD,6.5,19,60,13.8,50,8.2,185,5,4.5,,9.4,,,
-hyundai-santa-fe-5-ho-pokolinnia--25t,hyundai-santa-fe-5-ho-pokolinnia,2.5T,petrol,suv,mid,"2.5 турбо бензин, 8-ст. робот DCT",2500,277,robot,AWD,9.5,,,,,7.5,180,7,4.83,,8.7,,,
-hyundai-staria--22-d,hyundai-staria,2.2 D,diesel,mpv,large,"2.2 турбо дизель, 8-ст. автомат",2200,177,auto,FWD,8,,,,,12,185,9,5.25,,6.9,,,
+hyundai-santa-fe-5-ho-pokolinnia--25t,hyundai-santa-fe-5-ho-pokolinnia,2.5T,petrol,suv,mid,"2.5 турбо бензин, 8-ст. робот DCT",2500,277,robot,AWD,9.5,,,,,7.5,180,7,4.83,,8.7,auto;robot,AWD,176473;176496;176497;243954
+hyundai-staria--22-d,hyundai-staria,2.2 D,diesel,mpv,large,"2.2 турбо дизель, 8-ст. автомат",2200,177,auto,FWD,8,,,,,12,185,9,5.25,,6.9,auto,AWD;FWD,152721;152722;262013;262159
 kia-picanto-3-ho-pokolinnia--12,kia-picanto-3-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 4-ст. автомат",1200,84,auto,FWD,5.3,,,,,12,140,5,3.6,,9,,,
 kia-rio-4-ho-pokolinnia--16,kia-rio-4-ho-pokolinnia,1.6,petrol,hatch,small,"1.6 бензин, варіатор",1600,120,cvt,FWD,6.5,,,,,10.3,140,5,4.07,,7.6,,,
 kia-stonic--10-t-gdi,kia-stonic,1.0 T-GDI,petrol,suv,small,"1.0 турбо бензин м'який гібрид, 7-ст. робот DCT",1000,100,robot,FWD,5.8,,,,,10.7,183,5,4.14,,7.6,,,
@@ -322,35 +322,35 @@ kia-ev6--gt,kia-ev6,GT,ev,suv,mid,"Електро, два мотори, 800 V",,
 kia-k5--gt-25t,kia-k5,GT 2.5T,petrol,sedan,mid,"2.5 турбо бензин, 8-ст. робот DCT",2500,290,robot,FWD,8.5,,,,,5.8,135,5,4.9,,7.9,,,
 kia-stinger--gt-33tt,kia-stinger,GT 3.3TT,petrol,liftback,large,"3.3 бітурбо V6 бензин, 8-ст. автомат",3300,365,auto,AWD,11,,,,,4.9,130,5,4.83,,8.4,,,
 kia-telluride--x-pro,kia-telluride,X-Pro,petrol,suv,large,"3.8 V6 бензин, 8-ст. автомат",3800,291,auto,AWD,11,,,,,7.3,220,8,5,,9.2,,,
-ford-fiesta-7-ho-pokolinnia--10-ecoboost,ford-fiesta-7-ho-pokolinnia,1.0 EcoBoost,petrol,hatch,small,"1.0 турбо бензин, 6-ст. механіка",1000,100,manual,FWD,5.5,,,,,10.5,140,5,4.07,,9,,,
-ford-focus-4-ho-pokolinnia--st-23,ford-focus-4-ho-pokolinnia,ST 2.3,petrol,hatch,compact,"2.3 турбо бензин, 6-ст. механіка",2300,280,manual,FWD,8,,,,,5.7,130,5,4.39,,7.6,,,
-ford-focus-4-ho-pokolinnia--active-10-ecoboost,ford-focus-4-ho-pokolinnia,Active 1.0 EcoBoost,petrol,hatch,compact,"1.0 турбо бензин м'який гібрид, 7-ст. робот DCT",1000,155,robot,FWD,6,,,,,8.9,165,5,4.4,,7.6,,,
-ford-kuga-3-ho-pokolinnia--phev,ford-kuga-3-ho-pokolinnia,PHEV,phev,suv,compact,"2.5 бензин + електромотор, e-CVT",2500,225,cvt,FWD,6,19,60,14.4,50,9.2,190,5,4.61,,6.8,,,
-ford-escape-4-ho-pokolinnia--hybrid,ford-escape-4-ho-pokolinnia,Hybrid,hybrid,suv,compact,"2.5 бензин гібрид, e-CVT",2500,200,cvt,AWD,6,,,,,8.7,200,5,4.59,,6.8,,,
+ford-fiesta-7-ho-pokolinnia--10-ecoboost,ford-fiesta-7-ho-pokolinnia,1.0 EcoBoost,petrol,hatch,small,"1.0 турбо бензин, 6-ст. механіка",1000,100,manual,FWD,5.5,,,,,10.5,140,5,4.07,,9,manual,FWD,21943;131426;154264;227881;248582
+ford-focus-4-ho-pokolinnia--st-23,ford-focus-4-ho-pokolinnia,ST 2.3,petrol,hatch,compact,"2.3 турбо бензин, 6-ст. механіка",2300,280,manual,FWD,8,,,,,5.7,130,5,4.39,,7.6,manual,FWD,146325;153645;153656;175092;175144
+ford-focus-4-ho-pokolinnia--active-10-ecoboost,ford-focus-4-ho-pokolinnia,Active 1.0 EcoBoost,petrol,hatch,compact,"1.0 турбо бензин м'який гібрид, 7-ст. робот DCT",1000,155,robot,FWD,6,,,,,8.9,165,5,4.4,,7.6,robot,FWD,153641;153652
+ford-kuga-3-ho-pokolinnia--phev,ford-kuga-3-ho-pokolinnia,PHEV,phev,suv,compact,"2.5 бензин + електромотор, e-CVT",2500,225,cvt,FWD,6,19,60,14.4,50,9.2,190,5,4.61,,6.8,cvt,FWD,147368
+ford-escape-4-ho-pokolinnia--hybrid,ford-escape-4-ho-pokolinnia,Hybrid,hybrid,suv,compact,"2.5 бензин гібрид, e-CVT",2500,200,cvt,AWD,6,,,,,8.7,200,5,4.59,,6.8,cvt,AWD,171379;171380;264556
 ford-bronco--27-badlands,ford-bronco,2.7 Badlands,petrol,suv,offroad,"2.7 бітурбо V6 бензин, 10-ст. автомат, знижена передача",2700,330,auto,AWD,12,,,,,6.5,290,5,4.81,1,6.0,,,
-ford-explorer-6-ho-pokolinnia--hybrid,ford-explorer-6-ho-pokolinnia,Hybrid,hybrid,suv,large,"3.3 V6 бензин гібрид, 10-ст. автомат",3300,318,auto,AWD,9,,,,,7,200,7,5.05,,7.6,,,
-ford-expedition--35-ecoboost,ford-expedition,3.5 EcoBoost,petrol,suv,large,"3.5 бітурбо V6 бензин, 10-ст. автомат",3500,375,auto,AWD,13.5,,,,,6.2,250,8,5.33,,9.3,,,
+ford-explorer-6-ho-pokolinnia--hybrid,ford-explorer-6-ho-pokolinnia,Hybrid,hybrid,suv,large,"3.3 V6 бензин гібрид, 10-ст. автомат",3300,318,auto,AWD,9,,,,,7,200,7,5.05,,7.6,auto,AWD,148789;148790;263075
+ford-expedition--35-ecoboost,ford-expedition,3.5 EcoBoost,petrol,suv,large,"3.5 бітурбо V6 бензин, 10-ст. автомат",3500,375,auto,AWD,13.5,,,,,6.2,250,8,5.33,,9.3,auto,AWD,134561;134562
 ford-ranger--20-ecoblue,ford-ranger,2.0 EcoBlue,diesel,pickup,mid,"2.0 бітурбо дизель, 10-ст. автомат",2000,213,auto,AWD,8.5,,,,,9,230,5,5.36,,6.8,,,
 ford-ranger--30-v6,ford-ranger,3.0 V6,diesel,pickup,mid,"3.0 турбо дизель V6, 10-ст. автомат",3000,240,auto,AWD,9.5,,,,,8.5,235,5,5.37,,6.9,,,
-ford-maverick--20-ecoboost-awd,ford-maverick,2.0 EcoBoost AWD,petrol,pickup,compact,"2.0 турбо бензин, 8-ст. автомат",2000,250,auto,AWD,9,,,,,6.9,210,5,5.07,,7.7,,,
-ford-f-150--powerboost-hybrid,ford-f-150,PowerBoost Hybrid,hybrid,pickup,large,"3.5 бітурбо V6 бензин гібрид, 10-ст. автомат",3500,430,auto,AWD,10,,,,,5.6,240,5,5.91,,7.6,,,
-ford-mustang-mach-e--gt,ford-mustang-mach-e,GT,ev,suv,mid,"Електро, два мотори",,480,none,AWD,22,,,91,400,3.8,150,5,4.74,,11.1,,,
+ford-maverick--20-ecoboost-awd,ford-maverick,2.0 EcoBoost AWD,petrol,pickup,compact,"2.0 турбо бензин, 8-ст. автомат",2000,250,auto,AWD,9,,,,,6.9,210,5,5.07,,7.7,auto,AWD,173379;173382
+ford-f-150--powerboost-hybrid,ford-f-150,PowerBoost Hybrid,hybrid,pickup,large,"3.5 бітурбо V6 бензин гібрид, 10-ст. автомат",3500,430,auto,AWD,10,,,,,5.6,240,5,5.91,,7.6,auto,AWD,174109;174111
+ford-mustang-mach-e--gt,ford-mustang-mach-e,GT,ev,suv,mid,"Електро, два мотори",,480,none,AWD,22,,,91,400,3.8,150,5,4.74,,11.1,auto;none,AWD,173766;259310;263065
 ford-explorer-6-ho-pokolinnia--ev-ievropa,ford-explorer-6-ho-pokolinnia,EV Європа,ev,suv,compact,"Електро, один мотор",,286,none,RWD,17,,,77,480,6.4,180,5,4.47,,11.0,,,
-ford-mustang--gt-50,ford-mustang,GT 5.0,petrol,coupe,mid,"5.0 V8 бензин, 10-ст. автомат",5000,460,auto,RWD,13,,,,,4.3,130,4,4.79,,6.8,,,
+ford-mustang--gt-50,ford-mustang,GT 5.0,petrol,coupe,mid,"5.0 V8 бензин, 10-ст. автомат",5000,460,auto,RWD,13,,,,,4.3,130,4,4.79,,6.8,auto,RWD,134456
 ford-tourneo-custom--20-d,ford-tourneo-custom,2.0 D,diesel,mpv,large,"2.0 турбо дизель, 6-ст. автомат",2000,170,auto,FWD,8,,,,,12,170,8,4.97,,7.0,,,
-honda-civic-11-ho-pokolinnia--15t,honda-civic-11-ho-pokolinnia,1.5T,petrol,sedan,compact,"1.5 турбо бензин, варіатор",1500,180,cvt,FWD,6.5,,,,,7.5,135,5,4.67,,8.0,,,
-honda-civic-11-ho-pokolinnia--e-hev-20-benzyn-hibryd,honda-civic-11-ho-pokolinnia,e:HEV 2.0 бензин гібрид,hybrid,hatch,compact,"2.0 бензин гібрид, e-CVT",2000,184,cvt,FWD,4.7,,,,,7.8,135,5,4.55,,7.6,,,
+honda-civic-11-ho-pokolinnia--15t,honda-civic-11-ho-pokolinnia,1.5T,petrol,sedan,compact,"1.5 турбо бензин, варіатор",1500,180,cvt,FWD,6.5,,,,,7.5,135,5,4.67,,8.0,cvt,FWD,154347;154351;179024;179037;179038
+honda-civic-11-ho-pokolinnia--e-hev-20-benzyn-hibryd,honda-civic-11-ho-pokolinnia,e:HEV 2.0 бензин гібрид,hybrid,hatch,compact,"2.0 бензин гібрид, e-CVT",2000,184,cvt,FWD,4.7,,,,,7.8,135,5,4.55,,7.6,cvt,FWD,258277
 honda-civic-11-ho-pokolinnia--type-r-fl5,honda-civic-11-ho-pokolinnia,Type R FL5,petrol,hatch,compact,"2.0 турбо бензин, 6-ст. механіка, самоблок",2000,329,manual,FWD,8.5,,,,,5.4,125,4,4.59,,7.5,,,
-honda-jazz-4-ho-pokolinnia--e-hev-15-benzyn-hibryd,honda-jazz-4-ho-pokolinnia,e:HEV 1.5 бензин гібрид,hybrid,hatch,small,"1.5 бензин гібрид, e-CVT",1500,109,cvt,FWD,4.5,,,,,9.4,135,5,4.04,,8,,,
-honda-hr-v-3-ho-pokolinnia--e-hev-15-benzyn-hibryd,honda-hr-v-3-ho-pokolinnia,e:HEV 1.5 бензин гібрид,hybrid,suv,small,"1.5 бензин гібрид, e-CVT",1500,131,cvt,FWD,5.2,,,,,10.6,188,5,4.34,,6.7,,,
+honda-jazz-4-ho-pokolinnia--e-hev-15-benzyn-hibryd,honda-jazz-4-ho-pokolinnia,e:HEV 1.5 бензин гібрид,hybrid,hatch,small,"1.5 бензин гібрид, e-CVT",1500,109,cvt,FWD,4.5,,,,,9.4,135,5,4.04,,8,cvt,FWD,147220
+honda-hr-v-3-ho-pokolinnia--e-hev-15-benzyn-hibryd,honda-hr-v-3-ho-pokolinnia,e:HEV 1.5 бензин гібрид,hybrid,suv,small,"1.5 бензин гібрид, e-CVT",1500,131,cvt,FWD,5.2,,,,,10.6,188,5,4.34,,6.7,cvt,FWD,153486
 honda-hr-v-3-ho-pokolinnia--20-ssha,honda-hr-v-3-ho-pokolinnia,2.0 США,petrol,suv,small,"2.0 бензин, варіатор",2000,158,cvt,AWD,7.5,,,,,9.4,180,5,4.57,,7.6,,,
-honda-zr-v--e-hev-20-benzyn-hibryd,honda-zr-v,e:HEV 2.0 бензин гібрид,hybrid,suv,compact,"2.0 бензин гібрид, e-CVT",2000,184,cvt,FWD,5.5,,,,,8,190,5,4.57,,7.6,,,
-honda-passport--35,honda-passport,3.5,petrol,suv,mid,"3.5 V6 бензин, 9-ст. автомат",3500,280,auto,AWD,11,,,,,7,210,5,4.84,,8.1,,,
-honda-pilot-4-ho-pokolinnia--35,honda-pilot-4-ho-pokolinnia,3.5,petrol,suv,large,"3.5 V6 бензин, 10-ст. автомат",3500,285,auto,AWD,10.5,,,,,7.3,210,8,5.07,,9.2,,,
-honda-ridgeline--35,honda-ridgeline,3.5,petrol,pickup,mid,"3.5 V6 бензин, 9-ст. автомат",3500,280,auto,AWD,11,,,,,7.3,200,5,5.34,,6.7,,,
-honda-e--elektro,honda-e,Електро,ev,hatch,small,"Електро, один мотор",,154,none,RWD,17,,,35.5,180,8.3,140,4,3.89,,10.4,,,
-honda-prologue--awd,honda-prologue,AWD,ev,suv,mid,"Електро, два мотори (GM Ultium)",,288,none,AWD,20,,,85,430,6,190,5,4.88,,11.0,,,
-honda-accord-11-ho-pokolinnia--hybrid,honda-accord-11-ho-pokolinnia,Hybrid,hybrid,sedan,mid,"2.0 бензин гібрид, e-CVT",2000,204,cvt,FWD,5.5,,,,,7.5,135,5,4.97,,8,,,
+honda-zr-v--e-hev-20-benzyn-hibryd,honda-zr-v,e:HEV 2.0 бензин гібрид,hybrid,suv,compact,"2.0 бензин гібрид, e-CVT",2000,184,cvt,FWD,5.5,,,,,8,190,5,4.57,,7.6,cvt,AWD;FWD,238623;238624
+honda-passport--35,honda-passport,3.5,petrol,suv,mid,"3.5 V6 бензин, 9-ст. автомат",3500,280,auto,AWD,11,,,,,7,210,5,4.84,,8.1,auto,AWD,148884;148885
+honda-pilot-4-ho-pokolinnia--35,honda-pilot-4-ho-pokolinnia,3.5,petrol,suv,large,"3.5 V6 бензин, 10-ст. автомат",3500,285,auto,AWD,10.5,,,,,7.3,210,8,5.07,,9.2,auto,AWD,228170;228171;228172
+honda-ridgeline--35,honda-ridgeline,3.5,petrol,pickup,mid,"3.5 V6 бензин, 9-ст. автомат",3500,280,auto,AWD,11,,,,,7.3,200,5,5.34,,6.7,auto,AWD,178234
+honda-e--elektro,honda-e,Електро,ev,hatch,small,"Електро, один мотор",,154,none,RWD,17,,,35.5,180,8.3,140,4,3.89,,10.4,auto;none,RWD,142196
+honda-prologue--awd,honda-prologue,AWD,ev,suv,mid,"Електро, два мотори (GM Ultium)",,288,none,AWD,20,,,85,430,6,190,5,4.88,,11.0,auto;none,AWD,247096
+honda-accord-11-ho-pokolinnia--hybrid,honda-accord-11-ho-pokolinnia,Hybrid,hybrid,sedan,mid,"2.0 бензин гібрид, e-CVT",2000,204,cvt,FWD,5.5,,,,,7.5,135,5,4.97,,8,cvt,FWD,228166;228167
 nissan-micra-k14--10-ig-t,nissan-micra-k14,1.0 IG-T,petrol,hatch,small,"1.0 турбо бензин, варіатор",1000,100,cvt,FWD,5.5,,,,,10.9,140,5,4,,9,,,
 nissan-kicks--16,nissan-kicks,1.6,petrol,suv,small,"1.6 бензин, варіатор",1600,122,cvt,FWD,7,,,,,10.5,180,5,4.3,,7.7,,,
 nissan-qashqai-j12--e-power,nissan-qashqai-j12,e-Power,hybrid,suv,compact,1.5 турбо бензин генератор + електропривод,1500,190,cvt,FWD,5.3,,,,,7.9,185,5,4.43,,7.7,,,
@@ -365,16 +365,16 @@ nissan-maxima--35,nissan-maxima,3.5,petrol,sedan,large,"3.5 V6 бензин, в�
 nissan-leaf-2-ho-pokolinnia--e-62-kwh,nissan-leaf-2-ho-pokolinnia,e+ 62 kWh,ev,hatch,compact,"Електро, один мотор, пасивне охолодження батареї",,217,none,FWD,17,,,62,330,7,155,5,4.49,,10.4,,,
 nissan-juke--hybrid,nissan-juke,Hybrid,hybrid,suv,small,"1.6 бензин гібрид, багаторежимний автомат",1600,143,auto,FWD,5.2,,,,,10.1,180,5,4.21,,7.7,,,
 nissan-z--30tt,nissan-z,3.0TT,petrol,coupe,mid,"3.0 бітурбо V6 бензин, 6-ст. механіка",3000,400,manual,RWD,11,,,,,4.5,120,2,4.38,,8.0,,,
-chevrolet-spark-m400--14,chevrolet-spark-m400,1.4,petrol,hatch,small,"1.4 бензин, варіатор",1400,98,cvt,FWD,6,,,,,11,150,5,3.64,,9,,,
-chevrolet-trax-2-ho-pokolinnia--12t,chevrolet-trax-2-ho-pokolinnia,1.2T,petrol,suv,small,"1.2 турбо бензин, 6-ст. автомат",1200,137,auto,FWD,7.5,,,,,9.8,175,5,4.54,,8.5,,,
-chevrolet-trailblazer--13t,chevrolet-trailblazer,1.3T,petrol,suv,small,"1.3 турбо бензин, 9-ст. автомат",1300,155,auto,AWD,7.5,,,,,9.3,200,5,4.41,,7.7,,,
-chevrolet-blazer--36-rs,chevrolet-blazer,3.6 RS,petrol,suv,mid,"3.6 V6 бензин, 9-ст. автомат",3600,308,auto,AWD,11,,,,,6.4,190,5,4.86,,8.2,,,
-chevrolet-tahoe--53,chevrolet-tahoe,5.3,petrol,suv,large,"5.3 V8 бензин, 10-ст. автомат",5300,355,auto,AWD,14,,,,,7,200,8,5.35,2,9.3,,,
-chevrolet-suburban--53,chevrolet-suburban,5.3,petrol,suv,large,"5.3 V8 бензин, 10-ст. автомат",5300,355,auto,AWD,14,,,,,7.3,200,8,5.73,5,9.3,,,
-chevrolet-colorado--27t,chevrolet-colorado,2.7T,petrol,pickup,mid,"2.7 турбо бензин, 8-ст. автомат",2700,310,auto,AWD,11,,,,,7,240,5,5.4,,8.0,,,
+chevrolet-spark-m400--14,chevrolet-spark-m400,1.4,petrol,hatch,small,"1.4 бензин, варіатор",1400,98,cvt,FWD,6,,,,,11,150,5,3.64,,9,auto;cvt;manual,FWD,212173;212174
+chevrolet-trax-2-ho-pokolinnia--12t,chevrolet-trax-2-ho-pokolinnia,1.2T,petrol,suv,small,"1.2 турбо бензин, 6-ст. автомат",1200,137,auto,FWD,7.5,,,,,9.8,175,5,4.54,,8.5,auto,FWD,258178
+chevrolet-trailblazer--13t,chevrolet-trailblazer,1.3T,petrol,suv,small,"1.3 турбо бензин, 9-ст. автомат",1300,155,auto,AWD,7.5,,,,,9.3,200,5,4.41,,7.7,auto,AWD,148648
+chevrolet-blazer--36-rs,chevrolet-blazer,3.6 RS,petrol,suv,mid,"3.6 V6 бензин, 9-ст. автомат",3600,308,auto,AWD,11,,,,,6.4,190,5,4.86,,8.2,auto,AWD,143871;167102;167104;167124;167126
+chevrolet-tahoe--53,chevrolet-tahoe,5.3,petrol,suv,large,"5.3 V8 бензин, 10-ст. автомат",5300,355,auto,AWD,14,,,,,7,200,8,5.35,2,9.3,auto,AWD,147579;147580;168128;168129
+chevrolet-suburban--53,chevrolet-suburban,5.3,petrol,suv,large,"5.3 V8 бензин, 10-ст. автомат",5300,355,auto,AWD,14,,,,,7.3,200,8,5.73,5,9.3,auto,AWD,147584;147585;236906;236907
+chevrolet-colorado--27t,chevrolet-colorado,2.7T,petrol,pickup,mid,"2.7 турбо бензин, 8-ст. автомат",2700,310,auto,AWD,11,,,,,7,240,5,5.4,,8.0,auto,AWD,132033;146463
 chevrolet-silverado--ev-rst,chevrolet-silverado,EV RST,ev,pickup,large,"Електро, два мотори",,754,none,AWD,35,,,205,650,4.5,230,5,5.92,,11.1,,,
-chevrolet-corvette-c8--stingray,chevrolet-corvette-c8,Stingray,petrol,coupe,mid,"6.2 V8 бензин, 8-ст. робот DCT",6200,495,robot,RWD,12.5,,,,,3,100,2,4.63,5,7.7,,,
-chevrolet-camaro--ss-62,chevrolet-camaro,SS 6.2,petrol,coupe,mid,"6.2 V8 бензин, 10-ст. автомат",6200,455,auto,RWD,13,,,,,4,110,4,4.78,,7.9,,,
+chevrolet-corvette-c8--stingray,chevrolet-corvette-c8,Stingray,petrol,coupe,mid,"6.2 V8 бензин, 8-ст. робот DCT",6200,495,robot,RWD,12.5,,,,,3,100,2,4.63,5,7.7,robot,RWD,148649;148650;148651;148652
+chevrolet-camaro--ss-62,chevrolet-camaro,SS 6.2,petrol,coupe,mid,"6.2 V8 бензин, 10-ст. автомат",6200,455,auto,RWD,13,,,,,4,110,4,4.78,,7.9,auto,RWD,115512;125647;134728;167333;167342;167370
 gmc-terrain--15t,gmc-terrain,1.5T,petrol,suv,compact,"1.5 турбо бензин, 9-ст. автомат",1500,170,auto,AWD,8,,,,,9.5,200,5,4.65,,9.7,,,
 gmc-acadia-3-ho-pokolinnia--25t,gmc-acadia-3-ho-pokolinnia,2.5T,petrol,suv,large,"2.5 турбо бензин, 8-ст. автомат",2500,328,auto,AWD,10.5,,,,,6.8,200,7,5.12,,11.3,,,
 gmc-sierra--1500-53,gmc-sierra,1500 5.3,petrol,pickup,large,"5.3 V8 бензин, 10-ст. автомат",5300,355,auto,AWD,13,,,,,6.8,230,5,5.89,,9.7,,,
@@ -383,11 +383,11 @@ gmc-hummer--ev-suv,gmc-hummer,EV SUV,ev,suv,large,"Електро, три мот
 buick-encore-gx--13t,buick-encore-gx,1.3T,petrol,suv,small,"1.3 турбо бензин, 9-ст. автомат",1300,155,auto,AWD,7.5,,,,,9.3,190,5,4.37,,9.7,,,
 buick-envision--20t,buick-envision,2.0T,petrol,suv,compact,"2.0 турбо бензин, 9-ст. автомат",2000,228,auto,AWD,9,,,,,7.8,190,5,4.64,,9.7,,,
 buick-enclave--36,buick-enclave,3.6,petrol,suv,large,"3.6 V6 бензин, 9-ст. автомат",3600,310,auto,AWD,11.5,,,,,7,190,7,5.19,,11.3,,,
-cadillac-xt4--20t,cadillac-xt4,2.0T,petrol,suv,compact,"2.0 турбо бензин, 9-ст. автомат",2000,237,auto,AWD,9,,,,,7.5,170,5,4.6,,9.7,,,
-cadillac-xt5--36,cadillac-xt5,3.6,petrol,suv,mid,"3.6 V6 бензин, 9-ст. автомат",3600,310,auto,AWD,11,,,,,7,170,5,4.81,,10.2,,,
-cadillac-xt6--36,cadillac-xt6,3.6,petrol,suv,large,"3.6 V6 бензин, 9-ст. автомат",3600,310,auto,AWD,11.5,,,,,7.2,170,7,5.05,,11.3,,,
-cadillac-escalade--62,cadillac-escalade,6.2,petrol,suv,large,"6.2 V8 бензин, 10-ст. автомат, пневмопідвіска",6200,420,auto,AWD,15,,,,,6.1,200,7,5.38,5,11.3,,,
-cadillac-ct5--20t,cadillac-ct5,2.0T,petrol,sedan,mid,"2.0 турбо бензин, 10-ст. автомат",2000,237,auto,RWD,9,,,,,6.8,130,5,4.92,,10.0,,,
+cadillac-xt4--20t,cadillac-xt4,2.0T,petrol,suv,compact,"2.0 турбо бензин, 9-ст. автомат",2000,237,auto,AWD,9,,,,,7.5,170,5,4.6,,9.7,auto,AWD,147484;147485
+cadillac-xt5--36,cadillac-xt5,3.6,petrol,suv,mid,"3.6 V6 бензин, 9-ст. автомат",3600,310,auto,AWD,11,,,,,7,170,5,4.81,,10.2,auto,AWD,147508;147509
+cadillac-xt6--36,cadillac-xt6,3.6,petrol,suv,large,"3.6 V6 бензин, 9-ст. автомат",3600,310,auto,AWD,11.5,,,,,7.2,170,7,5.05,,11.3,auto,AWD,147530;147531
+cadillac-escalade--62,cadillac-escalade,6.2,petrol,suv,large,"6.2 V8 бензин, 10-ст. автомат, пневмопідвіска",6200,420,auto,AWD,15,,,,,6.1,200,7,5.38,5,11.3,auto,AWD,2055;147535;147536
+cadillac-ct5--20t,cadillac-ct5,2.0T,petrol,sedan,mid,"2.0 турбо бензин, 10-ст. автомат",2000,237,auto,RWD,9,,,,,6.8,130,5,4.92,,10.0,auto,AWD;RWD,146405;146406
 lincoln-nautilus--20t,lincoln-nautilus,2.0T,petrol,suv,mid,"2.0 турбо бензин, 8-ст. автомат",2000,250,auto,AWD,10,,,,,7.6,200,5,4.83,,10.2,,,
 lincoln-aviator--30tt,lincoln-aviator,3.0TT,petrol,suv,large,"3.0 бітурбо V6 бензин, 10-ст. автомат",3000,400,auto,AWD,12,,,,,5.6,200,7,5.06,,11.3,,,
 lincoln-navigator--35tt,lincoln-navigator,3.5TT,petrol,suv,large,"3.5 бітурбо V6 бензин, 10-ст. автомат",3500,450,auto,AWD,14,,,,,6,230,8,5.33,,11.3,,,
@@ -397,7 +397,7 @@ dodge-hornet--r-t-phev,dodge-hornet,R/T PHEV,phev,suv,compact,"1.3 турбо б
 ram-1500--classic-36,ram-1500,Classic 3.6,petrol,pickup,large,"3.6 V6 бензин, 8-ст. автомат",3600,305,auto,AWD,12,,,,,7.5,215,5,5.82,,9.7,,,
 ram-1500--trx-62-sc,ram-1500,TRX 6.2 SC,petrol,pickup,large,"6.2 компресорний V8 бензин, 8-ст. автомат",6200,702,auto,AWD,19,,,,,4.5,295,5,5.92,2,9.7,,,
 ram-2500--67-cummins,ram-2500,6.7 Cummins,diesel,pickup,large,"6.7 турбо дизель рядний 6-цил., 6-ст. автомат",6700,370,auto,AWD,14,,,,,8,220,5,6,,9.7,,,
-chrysler-pacifica--36,chrysler-pacifica,3.6,petrol,mpv,large,"3.6 V6 бензин, 9-ст. автомат",3600,287,auto,FWD,11.5,,,,,7.8,130,7,5.18,,7.6,,,
+chrysler-pacifica--36,chrysler-pacifica,3.6,petrol,mpv,large,"3.6 V6 бензин, 9-ст. автомат",3600,287,auto,FWD,11.5,,,,,7.8,130,7,5.18,,7.6,auto,FWD,118727;125650
 chrysler-300-2-ho-pokolinnia--36,chrysler-300-2-ho-pokolinnia,3.6,petrol,sedan,large,"3.6 V6 бензин, 8-ст. автомат",3600,292,auto,RWD,11,,,,,6.5,130,5,5.04,,7.6,,,
 jeep-grand-cherokee-wl--l-36,jeep-grand-cherokee-wl,L 3.6,petrol,suv,large,"3.6 V6 бензин, 8-ст. автомат",3600,293,auto,AWD,11.5,,,,,8,215,7,5.2,,9.2,,,
 jeep-grand-cherokee-wl--4xe,jeep-grand-cherokee-wl,4xe,phev,suv,mid,"2.0 турбо бензин + електромотори, 8-ст. автомат, знижена передача",2000,375,auto,AWD,10,28,50,17.3,40,6.3,215,5,4.91,,9.4,,,
@@ -412,28 +412,28 @@ tesla-model-s--long-range,tesla-model-s,Long Range,ev,liftback,large,"Елект
 tesla-model-s--100d-versiia-raven,tesla-model-s,100D версія Raven,ev,liftback,large,"Електро, два мотори, пневмопідвіска",,518,none,AWD,19,,,100,480,4.2,120,5,4.98,,10.2,,,
 tesla-model-x--plaid,tesla-model-x,Plaid,ev,suv,large,"Електро, три мотори, пневмопідвіска",,1020,none,AWD,22,,,100,480,2.6,170,6,5.06,,11.9,,,
 tesla-cybertruck--awd,tesla-cybertruck,AWD,ev,pickup,large,"Електро, два мотори, пневмопідвіска, електронне кермо",,600,none,AWD,30,,,123,480,4.3,300,5,5.68,,11.1,,,
-bmw-x1-u11--sdrive20i,bmw-x1-u11,sDrive20i,petrol,suv,compact,"1.5 турбо бензин м'який гібрид, 7-ст. робот DCT",1500,170,robot,FWD,7,,,,,8.9,190,5,4.5,,7.9,,,
-bmw-ix1--xdrive30,bmw-ix1,xDrive30,ev,suv,compact,"Електро, два мотори",,313,none,AWD,17,,,64.7,400,5.6,190,5,4.5,,11.2,,,
-bmw-x2--sdrive20i,bmw-x2,sDrive20i,petrol,suv,compact,"2.0 турбо бензин, 7-ст. робот DCT",2000,192,robot,FWD,7,,,,,7.7,180,5,4.36,,7.9,,,
-bmw-x3-g01--xdrive30e-phev,bmw-x3-g01,xDrive30e PHEV,phev,suv,mid,"2.0 турбо бензин + електромотор, 8-ст. автомат",2000,292,auto,AWD,7,21,55,12,45,6.1,204,5,4.71,,9.7,,,
-bmw-x3-g01--m40i-30-turbo-riadnyi-6-tsyl-benzyn,bmw-x3-g01,M40i 3.0 турбо рядний 6-цил. бензин,petrol,suv,mid,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",3000,360,auto,AWD,10,,,,,4.8,204,5,4.72,,8.4,,,
-bmw-x4--xdrive30i,bmw-x4,xDrive30i,petrol,suv,mid,"2.0 турбо бензин, 8-ст. автомат",2000,248,auto,AWD,9,,,,,6.3,204,5,4.75,,8.4,,,
-bmw-x5-g05--xdrive40i,bmw-x5-g05,xDrive40i,petrol,suv,large,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",3000,340,auto,AWD,11,,,,,5.5,214,5,4.92,1,9.3,,,
-bmw-x5-g05--xdrive45e-phev,bmw-x5-g05,xDrive45e PHEV,phev,suv,large,"3.0 турбо рядний 6-цил. бензин + електромотор, 8-ст. автомат",3000,394,auto,AWD,9,25,55,24,70,5.6,214,5,4.92,,7.8,,,
-bmw-x5-g05--xdrive30d,bmw-x5-g05,xDrive30d,diesel,suv,large,"3.0 турбо дизель рядний 6-цил., 8-ст. автомат",3000,265,auto,AWD,8,,,,,6.5,214,5,4.92,1,9.5,,,
-bmw-x6-g06--xdrive40i,bmw-x6-g06,xDrive40i,petrol,suv,large,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",3000,340,auto,AWD,11,,,,,5.5,215,5,4.94,1,9.3,,,
-bmw-x7--xdrive40i,bmw-x7,xDrive40i,petrol,suv,large,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат, пневмопідвіска",3000,340,auto,AWD,12,,,,,6.1,221,7,5.15,,9.5,,,
-bmw-3-series-g20--320d-xdrive,bmw-3-series-g20,320d xDrive,diesel,sedan,mid,"2.0 турбо дизель, 8-ст. автомат",2000,190,auto,AWD,5.5,,,,,6.9,140,5,4.71,,8.9,,,
-bmw-3-series-g20--330e-phev,bmw-3-series-g20,330e PHEV,phev,sedan,mid,"2.0 турбо бензин + електромотор, 8-ст. автомат",2000,292,auto,RWD,6,17,60,12,50,5.9,140,5,4.71,,7.1,,,
-bmw-3-series-g20--m340i-xdrive-30-turbo-riadnyi-6-tsyl-benzyn,bmw-3-series-g20,M340i xDrive 3.0 турбо рядний 6-цил. бензин,petrol,sedan,mid,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",3000,374,auto,AWD,8.5,,,,,4.4,140,5,4.71,,8.2,,,
-bmw-i4-m50--edrive40,bmw-i4-m50,eDrive40,ev,sedan,mid,"Електро, один мотор",,340,none,RWD,17,,,81,480,5.7,125,5,4.78,,10.4,,,
-bmw-i4-m50--elektro,bmw-i4-m50,Електро,ev,sedan,mid,"Електро, два мотори",,544,none,AWD,19,,,81,420,3.9,125,5,4.78,,10.4,,,
-bmw-5-series-g30--520d,bmw-5-series-g30,520d,diesel,sedan,large,"2.0 турбо дизель м'який гібрид, 8-ст. автомат",2000,190,auto,RWD,5.5,,,,,7.2,145,5,4.94,,8.5,,,
-bmw-i5--edrive40,bmw-i5,eDrive40,ev,sedan,large,"Електро, один мотор",,340,none,RWD,17,,,81,500,6,140,5,5.06,,13.0,,,
-bmw-7-series-g11--740i,bmw-7-series-g11,740i,petrol,sedan,large,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат, пневмопідвіска",3000,340,auto,RWD,10,,,,,5.5,140,5,5.1,,9.0,,,
-bmw-m3-g80--competition-xdrive,bmw-m3-g80,Competition xDrive,petrol,sedan,mid,"3.0 бітурбо рядний 6-цил. бензин, 8-ст. автомат",3000,510,auto,AWD,11,,,,,3.5,125,5,4.8,1,8.2,,,
-bmw-m2-g87--30-biturbo-riadnyi-6-tsyl-benzyn,bmw-m2-g87,3.0 бітурбо рядний 6-цил. бензин,petrol,coupe,compact,"3.0 бітурбо рядний 6-цил. бензин, 6-ст. механіка",3000,460,manual,RWD,10,,,,,4.1,120,4,4.58,1,8.2,,,
-bmw-z4--m40i-30-turbo-riadnyi-6-tsyl-benzyn,bmw-z4,M40i 3.0 турбо рядний 6-цил. бензин,petrol,coupe,compact,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",3000,340,auto,RWD,8.5,,,,,4.5,120,2,4.32,,7.9,,,
+bmw-x1-u11--sdrive20i,bmw-x1-u11,sDrive20i,petrol,suv,compact,"1.5 турбо бензин м'який гібрид, 7-ст. робот DCT",1500,170,robot,FWD,7,,,,,8.9,190,5,4.5,,7.9,auto;robot,FWD,258552
+bmw-ix1--xdrive30,bmw-ix1,xDrive30,ev,suv,compact,"Електро, два мотори",,313,none,AWD,17,,,64.7,400,5.6,190,5,4.5,,11.2,auto;none,AWD,166650;257836
+bmw-x2--sdrive20i,bmw-x2,sDrive20i,petrol,suv,compact,"2.0 турбо бензин, 7-ст. робот DCT",2000,192,robot,FWD,7,,,,,7.7,180,5,4.36,,7.9,robot,AWD;FWD,130650;132765
+bmw-x3-g01--xdrive30e-phev,bmw-x3-g01,xDrive30e PHEV,phev,suv,mid,"2.0 турбо бензин + електромотор, 8-ст. автомат",2000,292,auto,AWD,7,21,55,12,45,6.1,204,5,4.71,,9.7,auto,AWD,152975;166832
+bmw-x3-g01--m40i-30-turbo-riadnyi-6-tsyl-benzyn,bmw-x3-g01,M40i 3.0 турбо рядний 6-цил. бензин,petrol,suv,mid,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",3000,360,auto,AWD,10,,,,,4.8,204,5,4.72,,8.4,auto,AWD,127688;152972;166835
+bmw-x4--xdrive30i,bmw-x4,xDrive30i,petrol,suv,mid,"2.0 турбо бензин, 8-ст. автомат",2000,248,auto,AWD,9,,,,,6.3,204,5,4.75,,8.4,auto,AWD,36424;132771
+bmw-x5-g05--xdrive40i,bmw-x5-g05,xDrive40i,petrol,suv,large,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",3000,340,auto,AWD,11,,,,,5.5,214,5,4.92,1,9.3,auto,AWD,134539;259683;260432
+bmw-x5-g05--xdrive45e-phev,bmw-x5-g05,xDrive45e PHEV,phev,suv,large,"3.0 турбо рядний 6-цил. бензин + електромотор, 8-ст. автомат",3000,394,auto,AWD,9,25,55,24,70,5.6,214,5,4.92,,7.8,auto,AWD,141707
+bmw-x5-g05--xdrive30d,bmw-x5-g05,xDrive30d,diesel,suv,large,"3.0 турбо дизель рядний 6-цил., 8-ст. автомат",3000,265,auto,AWD,8,,,,,6.5,214,5,4.92,1,9.5,auto,AWD,134541
+bmw-x6-g06--xdrive40i,bmw-x6-g06,xDrive40i,petrol,suv,large,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",3000,340,auto,AWD,11,,,,,5.5,215,5,4.94,1,9.3,auto,AWD,141710
+bmw-x7--xdrive40i,bmw-x7,xDrive40i,petrol,suv,large,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат, пневмопідвіска",3000,340,auto,AWD,12,,,,,6.1,221,7,5.15,,9.5,auto,AWD,138068
+bmw-3-series-g20--320d-xdrive,bmw-3-series-g20,320d xDrive,diesel,sedan,mid,"2.0 турбо дизель, 8-ст. автомат",2000,190,auto,AWD,5.5,,,,,6.9,140,5,4.71,,8.9,auto,AWD,135907;135908;141728;141729;166191;166192;166206;166207
+bmw-3-series-g20--330e-phev,bmw-3-series-g20,330e PHEV,phev,sedan,mid,"2.0 турбо бензин + електромотор, 8-ст. автомат",2000,292,auto,RWD,6,17,60,12,50,5.9,140,5,4.71,,7.1,auto,AWD;RWD,142274;166173;166174;166186;166187;166198;166199;166213;166214
+bmw-3-series-g20--m340i-xdrive-30-turbo-riadnyi-6-tsyl-benzyn,bmw-3-series-g20,M340i xDrive 3.0 турбо рядний 6-цил. бензин,petrol,sedan,mid,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",3000,374,auto,AWD,8.5,,,,,4.4,140,5,4.71,,8.2,auto,AWD,145662;145666;166203;166218;264753
+bmw-i4-m50--edrive40,bmw-i4-m50,eDrive40,ev,sedan,mid,"Електро, один мотор",,340,none,RWD,17,,,81,480,5.7,125,5,4.78,,10.4,auto;none,AWD;RWD,152922;259790
+bmw-i4-m50--elektro,bmw-i4-m50,Електро,ev,sedan,mid,"Електро, два мотори",,544,none,AWD,19,,,81,420,3.9,125,5,4.78,,10.4,auto;none,AWD,152923
+bmw-5-series-g30--520d,bmw-5-series-g30,520d,diesel,sedan,large,"2.0 турбо дизель м'який гібрид, 8-ст. автомат",2000,190,auto,RWD,5.5,,,,,7.2,145,5,4.94,,8.5,auto,AWD;RWD,122185;122388;131435;131439;131440;147424;147425;147436;147437;264668
+bmw-i5--edrive40,bmw-i5,eDrive40,ev,sedan,large,"Електро, один мотор",,340,none,RWD,17,,,81,500,6,140,5,5.06,,13.0,auto;none,AWD;RWD,256846;257087;257089
+bmw-7-series-g11--740i,bmw-7-series-g11,740i,petrol,sedan,large,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат, пневмопідвіска",3000,340,auto,RWD,10,,,,,5.5,140,5,5.1,,9.0,auto,AWD;RWD,138568;138576;138577
+bmw-m3-g80--competition-xdrive,bmw-m3-g80,Competition xDrive,petrol,sedan,mid,"3.0 бітурбо рядний 6-цил. бензин, 8-ст. автомат",3000,510,auto,AWD,11,,,,,3.5,125,5,4.8,1,8.2,auto,AWD,152966;152967
+bmw-m2-g87--30-biturbo-riadnyi-6-tsyl-benzyn,bmw-m2-g87,3.0 бітурбо рядний 6-цил. бензин,petrol,coupe,compact,"3.0 бітурбо рядний 6-цил. бензин, 6-ст. механіка",3000,460,manual,RWD,10,,,,,4.1,120,4,4.58,1,8.2,manual,RWD,225685
+bmw-z4--m40i-30-turbo-riadnyi-6-tsyl-benzyn,bmw-z4,M40i 3.0 турбо рядний 6-цил. бензин,petrol,coupe,compact,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",3000,340,auto,RWD,8.5,,,,,4.5,120,2,4.32,,7.9,auto,AWD;RWD,135921
 bmw-2-series--220i-gran-coupe,bmw-2-series,220i Gran Coupe,petrol,sedan,compact,"2.0 турбо бензин, 7-ст. робот DCT",2000,178,robot,FWD,6.5,,,,,7.5,140,5,4.53,,8.3,,,
 mercedes-a-class-w177--180,mercedes-a-class-w177,180,petrol,hatch,compact,"1.3 турбо бензин, 7-ст. робот DCT",1300,136,robot,FWD,6,,,,,9.2,140,5,4.42,,11,,,
 mercedes-cla-c118--250,mercedes-cla-c118,250,petrol,sedan,compact,"2.0 турбо бензин, 7-ст. робот DCT",2000,224,robot,FWD,7,,,,,6.3,140,5,4.69,,11,,,
@@ -456,19 +456,19 @@ mercedes-v-class-w447--250-d,mercedes-v-class-w447,250 d,diesel,mpv,large,"2.1 �
 mercedes-sprinter-w907--316-cdi,mercedes-sprinter-w907,316 CDI,diesel,mpv,large,"2.1 турбо дизель, 6-ст. механіка",2100,163,manual,RWD,10,,,,,15,180,3,5.93,,7.5,,,
 mercedes-citan--110-cdi,mercedes-citan,110 CDI,diesel,mpv,compact,"1.5 турбо дизель, 6-ст. механіка",1500,95,manual,FWD,5.5,,,,,13,165,5,4.5,,9,,,
 audi-a1--sportback-30-tfsi,audi-a1,Sportback 30 TFSI,petrol,hatch,small,"1.0 турбо бензин, 7-ст. робот DCT",1000,116,robot,FWD,5.5,,,,,9.5,140,5,4.03,,9.5,,,
-audi-a3-8y--sportback-35-tfsi,audi-a3-8y,Sportback 35 TFSI,petrol,hatch,compact,"1.5 турбо бензин м'який гібрид, 7-ст. робот DCT",1500,150,robot,FWD,6,,,,,8.4,140,5,4.34,,8.1,,,
-audi-s3-sportback--20-turbo-benzyn,audi-s3-sportback,2.0 турбо бензин,petrol,hatch,compact,"2.0 турбо бензин, 7-ст. робот DCT",2000,310,robot,AWD,8,,,,,4.8,130,5,4.35,,8.1,,,
-audi-a5-sportback--45-tfsi,audi-a5-sportback,45 TFSI,petrol,liftback,mid,"2.0 турбо бензин м'який гібрид, 7-ст. робот DCT",2000,265,robot,AWD,7.5,,,,,5.8,135,5,4.76,,8.5,,,
-audi-a6-c8--45-tfsi-quattro,audi-a6-c8,45 TFSI quattro,petrol,sedan,large,"2.0 турбо бензин м'який гібрид, 7-ст. робот DCT",2000,265,robot,AWD,8,,,,,5.8,135,5,4.94,,8.8,,,
+audi-a3-8y--sportback-35-tfsi,audi-a3-8y,Sportback 35 TFSI,petrol,hatch,compact,"1.5 турбо бензин м'який гібрид, 7-ст. робот DCT",1500,150,robot,FWD,6,,,,,8.4,140,5,4.34,,8.1,robot,FWD,148622;151556;151561
+audi-s3-sportback--20-turbo-benzyn,audi-s3-sportback,2.0 турбо бензин,petrol,hatch,compact,"2.0 турбо бензин, 7-ст. робот DCT",2000,310,robot,AWD,8,,,,,4.8,130,5,4.35,,8.1,robot,AWD,160102
+audi-a5-sportback--45-tfsi,audi-a5-sportback,45 TFSI,petrol,liftback,mid,"2.0 турбо бензин м'який гібрид, 7-ст. робот DCT",2000,265,robot,AWD,7.5,,,,,5.8,135,5,4.76,,8.5,robot,AWD,164952;260082
+audi-a6-c8--45-tfsi-quattro,audi-a6-c8,45 TFSI quattro,petrol,sedan,large,"2.0 турбо бензин м'який гібрид, 7-ст. робот DCT",2000,265,robot,AWD,8,,,,,5.8,135,5,4.94,,8.8,robot,AWD,164703;164704;164705;164706;259454;259455;259456;259457
 audi-a6-allroad--45-tdi,audi-a6-allroad,45 TDI,diesel,wagon,large,"3.0 турбо дизель V6 м'який гібрид, 8-ст. автомат, пневмопідвіска",3000,245,auto,AWD,7,,,,,6.3,185,5,4.95,,8.2,,,
-audi-a8-d5--55-tfsi-quattro,audi-a8-d5,55 TFSI quattro,petrol,sedan,large,"3.0 турбо V6 бензин м'який гібрид, 8-ст. автомат, пневмопідвіска",3000,340,auto,AWD,9.5,,,,,5.6,130,5,5.17,,9.0,,,
-audi-q2--35-tfsi,audi-q2,35 TFSI,petrol,suv,small,"1.5 турбо бензин, 7-ст. робот DCT",1500,150,robot,FWD,6,,,,,8.6,160,5,4.21,,8.2,,,
-audi-q3-sportback--35-tfsi,audi-q3-sportback,35 TFSI,petrol,suv,compact,"1.5 турбо бензин м'який гібрид, 7-ст. робот DCT",1500,150,robot,FWD,6.5,,,,,9.4,175,5,4.5,,8.2,,,
-audi-q5-2-ho-pokolinnia-fy--55-tfsi-e-phev,audi-q5-2-ho-pokolinnia-fy,55 TFSI e PHEV,phev,suv,mid,"2.0 турбо бензин + електромотор, 7-ст. робот DCT",2000,367,robot,AWD,7,21,55,14.1,50,5.3,200,5,4.68,,10.0,,,
-audi-q5-sportback--40-tdi,audi-q5-sportback,40 TDI,diesel,suv,mid,"2.0 турбо дизель м'який гібрид, 7-ст. робот DCT",2000,204,robot,AWD,6.5,,,,,7.6,200,5,4.69,,8.7,,,
-audi-q7-4m--55-tfsi-quattro,audi-q7-4m,55 TFSI quattro,petrol,suv,large,"3.0 турбо V6 бензин м'який гібрид, 8-ст. автомат, пневмопідвіска",3000,340,auto,AWD,11,,,,,5.9,210,7,5.06,,9.8,,,
-audi-q7-4m--50-tdi-quattro,audi-q7-4m,50 TDI quattro,diesel,suv,large,"3.0 турбо дизель V6 м'який гібрид, 8-ст. автомат",3000,286,auto,AWD,8,,,,,6.3,210,7,5.06,1,8.7,,,
-audi-q8--55-tfsi-quattro,audi-q8,55 TFSI quattro,petrol,suv,large,"3.0 турбо V6 бензин м'який гібрид, 8-ст. автомат, пневмопідвіска",3000,340,auto,AWD,11,,,,,5.9,215,5,4.99,,9.8,,,
+audi-a8-d5--55-tfsi-quattro,audi-a8-d5,55 TFSI quattro,petrol,sedan,large,"3.0 турбо V6 бензин м'який гібрид, 8-ст. автомат, пневмопідвіска",3000,340,auto,AWD,9.5,,,,,5.6,130,5,5.17,,9.0,auto,AWD,131218;131219
+audi-q2--35-tfsi,audi-q2,35 TFSI,petrol,suv,small,"1.5 турбо бензин, 7-ст. робот DCT",1500,150,robot,FWD,6,,,,,8.6,160,5,4.21,,8.2,robot,FWD,148890
+audi-q3-sportback--35-tfsi,audi-q3-sportback,35 TFSI,petrol,suv,compact,"1.5 турбо бензин м'який гібрид, 7-ст. робот DCT",1500,150,robot,FWD,6.5,,,,,9.4,175,5,4.5,,8.2,robot,FWD,151924
+audi-q5-2-ho-pokolinnia-fy--55-tfsi-e-phev,audi-q5-2-ho-pokolinnia-fy,55 TFSI e PHEV,phev,suv,mid,"2.0 турбо бензин + електромотор, 7-ст. робот DCT",2000,367,robot,AWD,7,21,55,14.1,50,5.3,200,5,4.68,,10.0,robot,AWD,145350;164092
+audi-q5-sportback--40-tdi,audi-q5-sportback,40 TDI,diesel,suv,mid,"2.0 турбо дизель м'який гібрид, 7-ст. робот DCT",2000,204,robot,AWD,6.5,,,,,7.6,200,5,4.69,,8.7,robot,AWD,151971
+audi-q7-4m--55-tfsi-quattro,audi-q7-4m,55 TFSI quattro,petrol,suv,large,"3.0 турбо V6 бензин м'який гібрид, 8-ст. автомат, пневмопідвіска",3000,340,auto,AWD,11,,,,,5.9,210,7,5.06,,9.8,auto,AWD,142970;163979;252036;252044
+audi-q7-4m--50-tdi-quattro,audi-q7-4m,50 TDI quattro,diesel,suv,large,"3.0 турбо дизель V6 м'який гібрид, 8-ст. автомат",3000,286,auto,AWD,8,,,,,6.3,210,7,5.06,1,8.7,auto,AWD,140009;142976;163976;163978;252038;252043
+audi-q8--55-tfsi-quattro,audi-q8,55 TFSI quattro,petrol,suv,large,"3.0 турбо V6 бензин м'який гібрид, 8-ст. автомат, пневмопідвіска",3000,340,auto,AWD,11,,,,,5.9,215,5,4.99,,9.8,auto,AWD,135506
 audi-e-tron--gt-quattro,audi-e-tron,GT quattro,ev,sedan,large,"Електро, два мотори, 800 V",,476,none,AWD,21,,,93.4,420,4.1,120,4,4.99,,13.3,,,
 audi-rs--3-sportback,audi-rs,3 Sportback,petrol,hatch,compact,"2.5 турбо 5-цил. бензин, 7-ст. робот DCT",2500,400,robot,AWD,10,,,,,3.8,125,5,4.39,,8.1,,,
 porsche-macan-1-ho-pokolinnia--20t,porsche-macan-1-ho-pokolinnia,2.0T,petrol,suv,mid,"2.0 турбо бензин, 7-ст. робот PDK",2000,252,robot,AWD,9.5,,,,,6.7,190,5,4.7,1,8.1,,,
@@ -488,12 +488,12 @@ volvo-ex40--single-motor-extended,volvo-ex40,Single Motor Extended,ev,suv,compac
 volvo-s60-3-ho-pokolinnia--b5,volvo-s60-3-ho-pokolinnia,B5,petrol,sedan,mid,"2.0 турбо бензин м'який гібрид, 8-ст. автомат",2000,250,auto,FWD,7,,,,,6.7,135,5,4.76,,8.4,,,
 volvo-v60-cross-country--b5-awd,volvo-v60-cross-country,B5 AWD,petrol,wagon,mid,"2.0 турбо бензин м'який гібрид, 8-ст. автомат",2000,250,auto,AWD,8,,,,,7.1,210,5,4.78,,8.1,,,
 volvo-v90-cross-country--b5-awd,volvo-v90-cross-country,B5 AWD,petrol,wagon,large,"2.0 турбо бензин м'який гібрид, 8-ст. автомат",2000,250,auto,AWD,8.5,,,,,7.5,210,5,4.95,,8.1,,,
-land-rover-range-rover-sport-l494--p400,land-rover-range-rover-sport-l494,P400,petrol,suv,large,"3.0 турбо рядний 6-цил. бензин м'який гібрид, 8-ст. автомат, пневмопідвіска",3000,400,auto,AWD,11,,,,,6.2,213,5,4.88,,10.7,,,
-land-rover-range-rover-sport-l461--p400,land-rover-range-rover-sport-l461,P400,petrol,suv,large,"3.0 турбо рядний 6-цил. бензин м'який гібрид, 8-ст. автомат, пневмопідвіска",3000,400,auto,AWD,11,,,,,5.9,216,5,4.95,2,10.7,,,
-land-rover-range-rover-l460--p530,land-rover-range-rover-l460,P530,petrol,suv,large,"4.4 бітурбо V8 бензин, 8-ст. автомат, пневмопідвіска",4400,530,auto,AWD,12.5,,,,,4.6,219,5,5.05,5,10.7,,,
-land-rover-discovery-5-ho-pokolinnia--d300,land-rover-discovery-5-ho-pokolinnia,D300,diesel,suv,large,"3.0 турбо дизель рядний 6-цил. м'який гібрид, 8-ст. автомат, пневмопідвіска",3000,300,auto,AWD,8.5,,,,,7.1,283,7,4.96,,11.0,,,
-land-rover-range-rover-evoque-2-ho-pokolinnia--p300e-phev,land-rover-range-rover-evoque-2-ho-pokolinnia,P300e PHEV,phev,suv,compact,"1.5 турбо бензин + задній електромотор, 8-ст. автомат",1500,309,auto,AWD,7.5,20,55,15,55,6.4,212,5,4.37,,8.1,,,
-land-rover-defender--90-d250,land-rover-defender,90 D250,diesel,suv,offroad,"3.0 турбо дизель рядний 6-цил. м'який гібрид, 8-ст. автомат, знижена передача",3000,249,auto,AWD,9,,,,,8,225,6,4.58,3,7.7,,,
+land-rover-range-rover-sport-l494--p400,land-rover-range-rover-sport-l494,P400,petrol,suv,large,"3.0 турбо рядний 6-цил. бензин м'який гібрид, 8-ст. автомат, пневмопідвіска",3000,400,auto,AWD,11,,,,,6.2,213,5,4.88,,10.7,auto,AWD,142299;151531
+land-rover-range-rover-sport-l461--p400,land-rover-range-rover-sport-l461,P400,petrol,suv,large,"3.0 турбо рядний 6-цил. бензин м'який гібрид, 8-ст. автомат, пневмопідвіска",3000,400,auto,AWD,11,,,,,5.9,216,5,4.95,2,10.7,auto,AWD,155175;230081
+land-rover-range-rover-l460--p530,land-rover-range-rover-l460,P530,petrol,suv,large,"4.4 бітурбо V8 бензин, 8-ст. автомат, пневмопідвіска",4400,530,auto,AWD,12.5,,,,,4.6,219,5,5.05,5,10.7,auto,AWD,131661;132097;134376;138074;153142;153143;153356
+land-rover-discovery-5-ho-pokolinnia--d300,land-rover-discovery-5-ho-pokolinnia,D300,diesel,suv,large,"3.0 турбо дизель рядний 6-цил. м'який гібрид, 8-ст. автомат, пневмопідвіска",3000,300,auto,AWD,8.5,,,,,7.1,283,7,4.96,,11.0,auto,AWD,152367;152368
+land-rover-range-rover-evoque-2-ho-pokolinnia--p300e-phev,land-rover-range-rover-evoque-2-ho-pokolinnia,P300e PHEV,phev,suv,compact,"1.5 турбо бензин + задній електромотор, 8-ст. автомат",1500,309,auto,AWD,7.5,20,55,15,55,6.4,212,5,4.37,,8.1,auto,AWD,152185
+land-rover-defender--90-d250,land-rover-defender,90 D250,diesel,suv,offroad,"3.0 турбо дизель рядний 6-цил. м'який гібрид, 8-ст. автомат, знижена передача",3000,249,auto,AWD,9,,,,,8,225,6,4.58,3,7.7,auto,AWD,150259;152628;210741;210742
 jaguar-f-pace--p250,jaguar-f-pace,P250,petrol,suv,mid,"2.0 турбо бензин, 8-ст. автомат",2000,250,auto,AWD,9.5,,,,,7,213,5,4.75,,10.2,,,
 jaguar-e-pace--p250,jaguar-e-pace,P250,petrol,suv,compact,"2.0 турбо бензин, 9-ст. автомат",2000,249,auto,AWD,9,,,,,7,204,5,4.4,,9.7,,,
 jaguar-xf--p250,jaguar-xf,P250,petrol,sedan,large,"2.0 турбо бензин, 8-ст. автомат",2000,250,auto,RWD,8.5,,,,,6.9,130,5,4.96,,10.8,,,
@@ -501,7 +501,7 @@ jaguar-f-type--p300,jaguar-f-type,P300,petrol,coupe,compact,"2.0 турбо бе
 mini-countryman-f60--cooper-s-all4,mini-countryman-f60,Cooper S ALL4,petrol,suv,compact,"2.0 турбо бензин, 8-ст. автомат",2000,178,auto,AWD,7.5,,,,,7.5,165,5,4.3,,7.7,,,
 mini-countryman-u25--se-all4,mini-countryman-u25,SE ALL4,ev,suv,compact,"Електро, два мотори",,313,none,AWD,17,,,64.6,400,5.6,180,5,4.43,,11.0,,,
 mini-john-cooper-works--20-turbo-benzyn,mini-john-cooper-works,2.0 турбо бензин,petrol,hatch,small,"2.0 турбо бензин, 8-ст. автомат",2000,231,auto,FWD,7.5,,,,,6.3,130,4,3.88,,9.0,,,
-skoda-fabia-4-ho-pokolinnia--10-tsi,skoda-fabia-4-ho-pokolinnia,1.0 TSI,petrol,hatch,small,"1.0 турбо бензин, 7-ст. робот DSG",1000,110,robot,FWD,5.5,,,,,9.7,150,5,4.11,,9,,,
+skoda-fabia-4-ho-pokolinnia--10-tsi,skoda-fabia-4-ho-pokolinnia,1.0 TSI,petrol,hatch,small,"1.0 турбо бензин, 7-ст. робот DSG",1000,110,robot,FWD,5.5,,,,,9.7,150,5,4.11,,9,auto;robot,FWD,135630;135632;135634;135636
 skoda-scala--10-tsi,skoda-scala,1.0 TSI,petrol,hatch,compact,"1.0 турбо бензин, 7-ст. робот DSG",1000,110,robot,FWD,5.5,,,,,9.8,140,5,4.36,,7.6,,,
 skoda-karoq--15-tsi,skoda-karoq,1.5 TSI,petrol,suv,compact,"1.5 турбо бензин, 7-ст. робот DSG",1500,150,robot,FWD,6.5,,,,,8.9,180,5,4.38,,7.7,,,
 skoda-octavia-4-ho-pokolinnia--15-tsi,skoda-octavia-4-ho-pokolinnia,1.5 TSI,petrol,liftback,compact,"1.5 турбо бензин м'який гібрид, 7-ст. робот DSG",1500,150,robot,FWD,6,,,,,8.5,140,5,4.69,,9,,,
@@ -522,23 +522,23 @@ renault-austral--e-tech-hybrid-200,renault-austral,E-Tech Hybrid 200,hybrid,suv,
 renault-megane-4-ho-pokolinnia--13-tce,renault-megane-4-ho-pokolinnia,1.3 TCe,petrol,hatch,compact,"1.3 турбо бензин, 7-ст. робот DCT",1300,140,robot,FWD,6,,,,,9.6,140,5,4.36,,7.3,,,
 renault-kadjar--13-tce,renault-kadjar,1.3 TCe,petrol,suv,compact,"1.3 турбо бензин, 7-ст. робот DCT",1300,140,robot,FWD,6.5,,,,,10.2,190,5,4.49,,7.4,,,
 renault-koleos--20-dci-4x4,renault-koleos,2.0 dCi 4x4,diesel,suv,mid,"2.0 турбо дизель, варіатор",2000,177,cvt,AWD,6.5,,,,,9.5,210,5,4.67,,8.2,,,
-dacia-duster-3-ho-pokolinnia--12-tce-hybrid-4x4,dacia-duster-3-ho-pokolinnia,1.2 TCe Hybrid 4x4,petrol,suv,compact,"1.2 турбо бензин м'який гібрид, 6-ст. механіка",1200,130,manual,AWD,6,,,,,10.5,217,5,4.34,,7.4,,,
+dacia-duster-3-ho-pokolinnia--12-tce-hybrid-4x4,dacia-duster-3-ho-pokolinnia,1.2 TCe Hybrid 4x4,petrol,suv,compact,"1.2 турбо бензин м'який гібрид, 6-ст. механіка",1200,130,manual,AWD,6,,,,,10.5,217,5,4.34,,7.4,manual,AWD,239014
 dacia-duster-2-ho-pokolinnia--10-tce-eco-g-lpg,dacia-duster-2-ho-pokolinnia,1.0 TCe ECO-G LPG,lpg,suv,compact,"1.0 турбо бензин / газ/бензин, 6-ст. механіка",1000,100,manual,FWD,7.5,,,,,13.1,210,5,4.34,,7.4,,,
-dacia-sandero--stepway-10-tce,dacia-sandero,Stepway 1.0 TCe,petrol,hatch,small,"1.0 турбо бензин, варіатор",1000,90,cvt,FWD,5.8,,,,,12,174,5,4.1,,9,,,
+dacia-sandero--stepway-10-tce,dacia-sandero,Stepway 1.0 TCe,petrol,hatch,small,"1.0 турбо бензин, варіатор",1000,90,cvt,FWD,5.8,,,,,12,174,5,4.1,,9,auto;cvt;manual,FWD,239212;239213;239214;239219;239220
 renault-espace--e-tech-hybrid-200,renault-espace,E-Tech Hybrid 200,hybrid,suv,mid,"1.2 турбо бензин гібрид, багаторежимний автомат",1200,200,auto,FWD,5,,,,,8.8,175,7,4.72,,8.9,,,
 renault-kangoo--15-blue-dci,renault-kangoo,1.5 Blue dCi,diesel,mpv,compact,"1.5 турбо дизель, 6-ст. механіка",1500,115,manual,FWD,5.5,,,,,12,170,5,4.49,,9,,,
-peugeot-308-3-ho-pokolinnia--12-puretech,peugeot-308-3-ho-pokolinnia,1.2 PureTech,petrol,hatch,compact,"1.2 турбо бензин, 8-ст. автомат",1200,130,auto,FWD,6,,,,,9.7,140,5,4.37,,7.6,,,
+peugeot-308-3-ho-pokolinnia--12-puretech,peugeot-308-3-ho-pokolinnia,1.2 PureTech,petrol,hatch,compact,"1.2 турбо бензин, 8-ст. автомат",1200,130,auto,FWD,6,,,,,9.7,140,5,4.37,,7.6,auto,FWD,152306;194122
 peugeot-308-3-ho-pokolinnia--e-308-elektro,peugeot-308-3-ho-pokolinnia,e-308 Електро,ev,hatch,compact,"Електро, один мотор",,156,none,FWD,15.5,,,54,380,9.8,140,5,4.37,,11.1,,,
 peugeot-3008-3-ho-pokolinnia--e-3008-elektro,peugeot-3008-3-ho-pokolinnia,e-3008 Електро,ev,suv,compact,"Електро, один мотор",,213,none,FWD,17,,,73,480,8.8,170,5,4.54,,11.0,,,
-peugeot-5008--15-bluehdi,peugeot-5008,1.5 BlueHDi,diesel,suv,mid,"1.5 турбо дизель, 8-ст. автомат",1500,130,auto,FWD,5.5,,,,,11,190,7,4.64,,7.7,,,
-peugeot-508-2-ho-pokolinnia--16-puretech,peugeot-508-2-ho-pokolinnia,1.6 PureTech,petrol,liftback,mid,"1.6 турбо бензин, 8-ст. автомат",1600,180,auto,FWD,7,,,,,8.1,135,5,4.75,,7.7,,,
+peugeot-5008--15-bluehdi,peugeot-5008,1.5 BlueHDi,diesel,suv,mid,"1.5 турбо дизель, 8-ст. автомат",1500,130,auto,FWD,5.5,,,,,11,190,7,4.64,,7.7,auto,FWD,261139;264427
+peugeot-508-2-ho-pokolinnia--16-puretech,peugeot-508-2-ho-pokolinnia,1.6 PureTech,petrol,liftback,mid,"1.6 турбо бензин, 8-ст. автомат",1600,180,auto,FWD,7,,,,,8.1,135,5,4.75,,7.7,auto,FWD,135450;140058
 peugeot-rifter--15-bluehdi,peugeot-rifter,1.5 BlueHDi,diesel,mpv,compact,"1.5 турбо дизель, 8-ст. автомат",1500,130,auto,FWD,5.5,,,,,11.5,175,5,4.4,,8.0,,,
-citro-n-c3-aircross--12-puretech,citro-n-c3-aircross,1.2 PureTech,petrol,suv,small,"1.2 турбо бензин, 6-ст. механіка",1200,110,manual,FWD,6,,,,,11,175,5,4.16,,9,,,
-citro-n-c4-3-ho-pokolinnia--12-puretech,citro-n-c4-3-ho-pokolinnia,1.2 PureTech,petrol,hatch,compact,"1.2 турбо бензин, 8-ст. автомат",1200,130,auto,FWD,6,,,,,9.4,156,5,4.36,,7.6,,,
+citro-n-c3-aircross--12-puretech,citro-n-c3-aircross,1.2 PureTech,petrol,suv,small,"1.2 турбо бензин, 6-ст. механіка",1200,110,manual,FWD,6,,,,,11,175,5,4.16,,9,manual,FWD,169866;264686
+citro-n-c4-3-ho-pokolinnia--12-puretech,citro-n-c4-3-ho-pokolinnia,1.2 PureTech,petrol,hatch,compact,"1.2 турбо бензин, 8-ст. автомат",1200,130,auto,FWD,6,,,,,9.4,156,5,4.36,,7.6,auto,FWD,230082
 citro-n-c4-3-ho-pokolinnia--c4-50-kwh,citro-n-c4-3-ho-pokolinnia,ë-C4 50 kWh,ev,hatch,compact,"Електро, один мотор",,136,none,FWD,16,,,50,300,9.7,156,5,4.36,,10.4,,,
-citro-n-c5-aircross--15-bluehdi,citro-n-c5-aircross,1.5 BlueHDi,diesel,suv,compact,"1.5 турбо дизель, 8-ст. автомат",1500,130,auto,FWD,5.5,,,,,10.4,230,5,4.5,,7.7,,,
-citro-n-c5-x--16-plug-in-hybrid,citro-n-c5-x,1.6 Plug-in Hybrid,phev,sedan,mid,"1.6 турбо бензин + електромотор, 8-ст. автомат",1600,225,auto,FWD,6,18,60,12.4,50,7.8,150,5,4.81,,6.9,,,
-citro-n-berlingo-3-ho-pokolinnia--15-bluehdi,citro-n-berlingo-3-ho-pokolinnia,1.5 BlueHDi,diesel,mpv,compact,"1.5 турбо дизель, 8-ст. автомат",1500,130,auto,FWD,5.5,,,,,11.5,175,5,4.4,,8.0,,,
+citro-n-c5-aircross--15-bluehdi,citro-n-c5-aircross,1.5 BlueHDi,diesel,suv,compact,"1.5 турбо дизель, 8-ст. автомат",1500,130,auto,FWD,5.5,,,,,10.4,230,5,4.5,,7.7,auto,FWD,137635;154181;169842;169846
+citro-n-c5-x--16-plug-in-hybrid,citro-n-c5-x,1.6 Plug-in Hybrid,phev,sedan,mid,"1.6 турбо бензин + електромотор, 8-ст. автомат",1600,225,auto,FWD,6,18,60,12.4,50,7.8,150,5,4.81,,6.9,auto,FWD,154282
+citro-n-berlingo-3-ho-pokolinnia--15-bluehdi,citro-n-berlingo-3-ho-pokolinnia,1.5 BlueHDi,diesel,mpv,compact,"1.5 турбо дизель, 8-ст. автомат",1500,130,auto,FWD,5.5,,,,,11.5,175,5,4.4,,8.0,auto,FWD,169798;169815;169817;169848;169849;257689;259253
 opel-mokka-2-ho-pokolinnia--12-turbo,opel-mokka-2-ho-pokolinnia,1.2 Turbo,petrol,suv,small,"1.2 турбо бензин, 8-ст. автомат",1200,130,auto,FWD,6,,,,,9.2,170,5,4.15,,7.7,,,
 opel-crossland--12-turbo,opel-crossland,1.2 Turbo,petrol,suv,small,"1.2 турбо бензин, 6-ст. автомат",1200,130,auto,FWD,6,,,,,9.9,165,5,4.21,,7.7,,,
 opel-grandland--12-turbo,opel-grandland,1.2 Turbo,petrol,suv,compact,"1.2 турбо бензин, 8-ст. автомат",1200,130,auto,FWD,6.5,,,,,10.9,190,5,4.48,,7.6,,,
@@ -546,15 +546,15 @@ opel-insignia-b--20-cdti,opel-insignia-b,2.0 CDTI,diesel,liftback,mid,"2.0 ту�
 opel-zafira-life--20-cdti,opel-zafira-life,2.0 CDTI,diesel,mpv,large,"2.0 турбо дизель, 8-ст. автомат",2000,177,auto,FWD,7,,,,,11.2,165,8,4.96,,7.0,,,
 ds-7-e-tense--4x4-300,ds-7-e-tense,4x4 300,phev,suv,compact,"1.6 турбо бензин + два електромотори, 8-ст. автомат",1600,300,auto,AWD,6.5,20,60,13.2,50,5.9,190,5,4.59,,8.8,,,
 ds-4--12-puretech,ds-4,1.2 PureTech,petrol,hatch,compact,"1.2 турбо бензин, 8-ст. автомат",1200,130,auto,FWD,6,,,,,9.7,155,5,4.4,,9.6,,,
-fiat-tipo--14,fiat-tipo,1.4,petrol,sedan,compact,"1.4 бензин, 6-ст. механіка",1400,95,manual,FWD,6.5,,,,,12.1,145,5,4.53,,7.6,,,
-fiat-500x--13-firefly-turbo,fiat-500x,1.3 FireFly Turbo,petrol,suv,small,"1.3 турбо бензин, 6-ст. робот DCT",1300,150,robot,FWD,6.5,,,,,9.1,175,5,4.27,,7.7,,,
-fiat-600e--elektro,fiat-600e,Електро,ev,suv,small,"Електро, один мотор",,156,none,FWD,15.5,,,54,350,9,175,5,4.17,,10.2,,,
+fiat-tipo--14,fiat-tipo,1.4,petrol,sedan,compact,"1.4 бензин, 6-ст. механіка",1400,95,manual,FWD,6.5,,,,,12.1,145,5,4.53,,7.6,manual,FWD,118720;126531;152780;259654
+fiat-500x--13-firefly-turbo,fiat-500x,1.3 FireFly Turbo,petrol,suv,small,"1.3 турбо бензин, 6-ст. робот DCT",1300,150,robot,FWD,6.5,,,,,9.1,175,5,4.27,,7.7,auto;robot,AWD;FWD,148670;207581;208167;208173;208175;208184;208243;208249
+fiat-600e--elektro,fiat-600e,Електро,ev,suv,small,"Електро, один мотор",,156,none,FWD,15.5,,,54,350,9,175,5,4.17,,10.2,auto;none,FWD,260365
 fiat-dobl-3-ho-pokolinnia--15-bluehdi,fiat-dobl-3-ho-pokolinnia,1.5 BlueHDi,diesel,mpv,compact,"1.5 турбо дизель, 8-ст. автомат",1500,130,auto,FWD,5.5,,,,,11.5,175,5,4.4,,8.0,,,
-alfa-romeo-stelvio--22-diesel-q4,alfa-romeo-stelvio,2.2 Diesel Q4,diesel,suv,mid,"2.2 турбо дизель, 8-ст. автомат",2200,210,auto,AWD,6.5,,,,,6.6,200,5,4.69,,10.0,,,
-alfa-romeo-stelvio--20-q4-restailinh,alfa-romeo-stelvio,2.0 Q4 рестайлінг,petrol,suv,mid,"2.0 турбо бензин, 8-ст. автомат",2000,280,auto,AWD,9.5,,,,,5.7,200,5,4.69,,10.6,,,
-alfa-romeo-stelvio--quadrifoglio-29-biturbo-v6-benzyn,alfa-romeo-stelvio,Quadrifoglio 2.9 бітурбо V6 бензин,petrol,suv,mid,"2.9 бітурбо V6 бензин, 8-ст. автомат",2900,510,auto,AWD,13,,,,,3.8,190,5,4.7,,10.0,,,
-alfa-romeo-giulia--quadrifoglio-29-biturbo-v6-benzyn,alfa-romeo-giulia,Quadrifoglio 2.9 бітурбо V6 бензин,petrol,sedan,mid,"2.9 бітурбо V6 бензин, 8-ст. автомат",2900,510,auto,RWD,12,,,,,3.9,110,5,4.64,,9.8,,,
-alfa-romeo-giulia--20-veloce-restailinh,alfa-romeo-giulia,2.0 Veloce рестайлінг,petrol,sedan,mid,"2.0 турбо бензин, 8-ст. автомат",2000,280,auto,AWD,8.5,,,,,5.2,120,5,4.64,,10.1,,,
+alfa-romeo-stelvio--22-diesel-q4,alfa-romeo-stelvio,2.2 Diesel Q4,diesel,suv,mid,"2.2 турбо дизель, 8-ст. автомат",2200,210,auto,AWD,6.5,,,,,6.6,200,5,4.69,,10.0,auto,AWD,145517;226640;226643
+alfa-romeo-stelvio--20-q4-restailinh,alfa-romeo-stelvio,2.0 Q4 рестайлінг,petrol,suv,mid,"2.0 турбо бензин, 8-ст. автомат",2000,280,auto,AWD,9.5,,,,,5.7,200,5,4.69,,10.6,auto,AWD,127373;226641;226644
+alfa-romeo-stelvio--quadrifoglio-29-biturbo-v6-benzyn,alfa-romeo-stelvio,Quadrifoglio 2.9 бітурбо V6 бензин,petrol,suv,mid,"2.9 бітурбо V6 бензин, 8-ст. автомат",2900,510,auto,AWD,13,,,,,3.8,190,5,4.7,,10.0,auto,AWD,145511;259678
+alfa-romeo-giulia--quadrifoglio-29-biturbo-v6-benzyn,alfa-romeo-giulia,Quadrifoglio 2.9 бітурбо V6 бензин,petrol,sedan,mid,"2.9 бітурбо V6 бензин, 8-ст. автомат",2900,510,auto,RWD,12,,,,,3.9,110,5,4.64,,9.8,auto,RWD,145447;259677;263189
+alfa-romeo-giulia--20-veloce-restailinh,alfa-romeo-giulia,2.0 Veloce рестайлінг,petrol,sedan,mid,"2.0 турбо бензин, 8-ст. автомат",2000,280,auto,AWD,8.5,,,,,5.2,120,5,4.64,,10.1,auto,AWD,127374;226434;262115;262972
 mazda-2-dj--15,mazda-2-dj,1.5,petrol,hatch,small,"1.5 бензин, 6-ст. автомат",1500,90,auto,FWD,5.3,,,,,12.1,140,5,4.07,,9,,,
 mazda-cx-3--20,mazda-cx-3,2.0,petrol,suv,small,"2.0 бензин, 6-ст. автомат",2000,121,auto,FWD,6.5,,,,,9.9,160,5,4.28,,7.7,,,
 mazda-3-bp--25-turbo-awd,mazda-3-bp,2.5 Turbo AWD,petrol,hatch,compact,"2.5 турбо бензин, 6-ст. автомат",2500,250,auto,AWD,8.5,,,,,6.2,140,5,4.46,,7.5,,,
@@ -580,7 +580,7 @@ lexus-rx-5-ho-pokolinnia--350-24t,lexus-rx-5-ho-pokolinnia,350 2.4T,petrol,suv,l
 lexus-rx-5-ho-pokolinnia--450h-phev,lexus-rx-5-ho-pokolinnia,450h+ PHEV,phev,suv,large,"2.5 бензин + електромотори, e-CVT",2500,309,cvt,AWD,6.5,22,65,18.1,65,6.5,190,5,4.89,1,7.6,,,
 lexus-rx-4-ho-pokolinnia--350-35,lexus-rx-4-ho-pokolinnia,350 3.5,petrol,suv,large,"3.5 V6 бензин, 8-ст. автомат",3500,295,auto,AWD,11,,,,,7.7,200,5,4.89,,11.1,,,
 lexus-is-3-ho-pokolinnia--350-f-sport,lexus-is-3-ho-pokolinnia,350 F Sport,petrol,sedan,mid,"3.5 V6 бензин, 8-ст. автомат",3500,311,auto,RWD,10.5,,,,,5.6,130,5,4.71,,7.9,,,
-lexus-es-7-ho-pokolinnia--250-awd,lexus-es-7-ho-pokolinnia,250 AWD,petrol,sedan,large,"2.5 бензин, 8-ст. автомат",2500,203,auto,AWD,8,,,,,8.3,140,5,4.98,,8.8,,,
+lexus-es-7-ho-pokolinnia--250-awd,lexus-es-7-ho-pokolinnia,250 AWD,petrol,sedan,large,"2.5 бензин, 8-ст. автомат",2500,203,auto,AWD,8,,,,,8.3,140,5,4.98,,8.8,auto,AWD,135693;153125;180107;180108;180109
 lexus-gx--460,lexus-gx,460,petrol,suv,offroad,"4.6 V8 бензин, 6-ст. автомат, знижена передача",4600,301,auto,AWD,14,,,,,8.4,210,7,4.88,,6,,,
 lexus-gx--550-overtrail,lexus-gx,550 Overtrail,petrol,suv,offroad,"3.4 бітурбо V6 бензин, 10-ст. автомат, знижена передача",3400,349,auto,AWD,13,,,,,7,225,5,4.96,,5.8,,,
 lexus-lx--570,lexus-lx,570,petrol,suv,offroad,"5.7 V8 бензин, 8-ст. автомат, знижена передача",5700,383,auto,AWD,16,,,,,7.7,225,8,5.08,3,5.1,,,
@@ -675,11 +675,11 @@ renault-megane-4-ho-pokolinnia--15-dci,renault-megane-4-ho-pokolinnia,1.5 dCi,di
 nissan-rogue-2-ho-pokolinnia--25,nissan-rogue-2-ho-pokolinnia,2.5,petrol,suv,mid,"2.5 бензин, варіатор",2500,170,cvt,AWD,9,,,,,9.5,210,5,4.69,,7,,,
 nissan-e-nv200-evalia--40-kwh,nissan-e-nv200-evalia,40 kWh,ev,mpv,compact,"Електро, один мотор",,109,none,FWD,20,,,40,200,14.0,155,7,4.56,,9.4,,,
 lexus-rx-4-ho-pokolinnia--350-rannii,lexus-rx-4-ho-pokolinnia,350 ранній,petrol,suv,mid,"3.5 V6 бензин, 8-ст. автомат",3500,300,auto,AWD,11,,,,,7.9,200,5,4.89,,7,,,
-hyundai-tucson-3-ho-pokolinnia-tl--20,hyundai-tucson-3-ho-pokolinnia-tl,2.0,petrol,suv,compact,"2.0 бензин, 6-ст. автомат",2000,155,auto,AWD,9,,,,,10.6,175,5,4.48,,4.9,,,
-hyundai-santa-fe-4-ho-pokolinnia--22-crdi,hyundai-santa-fe-4-ho-pokolinnia,2.2 CRDi,diesel,suv,mid,"2.2 дизель, 8-ст. автомат",2200,200,auto,AWD,7.5,,,,,9.4,185,7,4.77,,6.8,,,
+hyundai-tucson-3-ho-pokolinnia-tl--20,hyundai-tucson-3-ho-pokolinnia-tl,2.0,petrol,suv,compact,"2.0 бензин, 6-ст. автомат",2000,155,auto,AWD,9,,,,,10.6,175,5,4.48,,4.9,auto,AWD,116830;118373;134790;134791
+hyundai-santa-fe-4-ho-pokolinnia--22-crdi,hyundai-santa-fe-4-ho-pokolinnia,2.2 CRDi,diesel,suv,mid,"2.2 дизель, 8-ст. автомат",2200,200,auto,AWD,7.5,,,,,9.4,185,7,4.77,,6.8,auto,AWD,135088;135089;139583;149806;149807;152011;152012
 opel-ampera-e--60-kwh,opel-ampera-e,60 kWh,ev,hatch,compact,"Електро, один мотор",,204,none,FWD,16,,,60,380,7.3,145,5,4.17,,10.2,,,
-audi-q5-2-ho-pokolinnia-fy--20-tfsi-quattro,audi-q5-2-ho-pokolinnia-fy,2.0 TFSI quattro,petrol,suv,mid,"2.0 турбо бензин, 7-ст. робот S tronic",2000,252,robot,AWD,8.5,,,,,6.3,200,5,4.66,,8.6,,,
-audi-q7-4m--30-tfsi,audi-q7-4m,3.0 TFSI,petrol,suv,large,"3.0 компресорний V6 бензин, 8-ст. автомат",3000,333,auto,AWD,11,,,,,6.1,205,7,5.05,,9.4,,,
+audi-q5-2-ho-pokolinnia-fy--20-tfsi-quattro,audi-q5-2-ho-pokolinnia-fy,2.0 TFSI quattro,petrol,suv,mid,"2.0 турбо бензин, 7-ст. робот S tronic",2000,252,robot,AWD,8.5,,,,,6.3,200,5,4.66,,8.6,robot,AWD,123512;260168
+audi-q7-4m--30-tfsi,audi-q7-4m,3.0 TFSI,petrol,suv,large,"3.0 компресорний V6 бензин, 8-ст. автомат",3000,333,auto,AWD,11,,,,,6.1,205,7,5.05,,9.4,auto,AWD,20895;120040
 jeep-compass-2-ho-pokolinnia--24-ssha,jeep-compass-2-ho-pokolinnia,2.4 США,petrol,suv,compact,"2.4 бензин, 9-ст. автомат",2400,180,auto,AWD,9,,,,,9.5,210,5,4.39,,6.7,,,
 tesla-model-3--long-range-rwd-rannii,tesla-model-3,Long Range RWD ранній,ev,sedan,mid,"Електро, один мотор",,286,none,RWD,15,,,75,450,5.6,140,5,4.69,,10.3,,,
 byd-e2--elektro,byd-e2,Електро,ev,hatch,compact,"Електро, один мотор, батарея LFP",,95,none,FWD,13,,,47,360,10.0,140,5,4.26,,11.1,,,
@@ -687,12 +687,12 @@ byd-yuan--ev-2021,byd-yuan,EV 2021,ev,suv,small,"Електро, один мот
 byd-song--plus-dm-i,byd-song,Plus DM-i,phev,suv,mid,"1.5 бензин + електромотор, плагін-гібрид",1500,197,cvt,FWD,5,17,65,18.3,100,7.9,165,5,4.71,,10.1,,,
 chery-tiggo-2--15,chery-tiggo-2,1.5,petrol,suv,small,"1.5 бензин, 4-ст. автомат",1500,106,auto,FWD,7.5,,,,,13.0,180,5,4.20,,8.5,,,
 chery-tiggo-7--15t,chery-tiggo-7,1.5T,petrol,suv,compact,"1.5 турбо бензин, варіатор",1500,147,cvt,FWD,7.5,,,,,10.5,180,5,4.50,,9.3,,,
-honda-insight--15-hybrid,honda-insight,1.5 Hybrid,hybrid,sedan,compact,"1.5 бензин гібрид, e-CVT",1500,151,cvt,FWD,4.5,,,,,8.5,135,5,4.66,,7.5,,,
+honda-insight--15-hybrid,honda-insight,1.5 Hybrid,hybrid,sedan,compact,"1.5 бензин гібрид, e-CVT",1500,151,cvt,FWD,4.5,,,,,8.5,135,5,4.66,,7.5,cvt,FWD,178376
 toyota-c-hr-1-ho-pokolinnia--20-ssha,toyota-c-hr-1-ho-pokolinnia,2.0 США,petrol,suv,compact,"2.0 бензин, варіатор",2000,144,cvt,FWD,8,,,,,11.0,155,5,4.36,,7.1,,,
-hyundai-elantra-cn7--20,hyundai-elantra-cn7,2.0,petrol,sedan,compact,,2000,147,cvt,FWD,7.5,,,,,8.6,,,,,9,,,
+hyundai-elantra-cn7--20,hyundai-elantra-cn7,2.0,petrol,sedan,compact,,2000,147,cvt,FWD,7.5,,,,,8.6,,,,,9,cvt,FWD,175967
 mercedes-c-class-w206--300,mercedes-c-class-w206,300,petrol,sedan,mid,,2000,255,auto,RWD,8.5,,,,,5.9,135,5,4.75,,8.9,,,
-bmw-i3--94ah,bmw-i3,94Ah,ev,hatch,small,"Електро, один мотор, кузов з вуглепластику",,170,none,RWD,14,,,33,180,7.3,140,4,4.01,,9.5,,,
-audi-q6-e-tron--quattro,audi-q6-e-tron,quattro,ev,suv,mid,"Електро, два мотори, 800 V",,388,none,AWD,18,,,100,550,5.9,190,5,4.77,,11.6,,,
+bmw-i3--94ah,bmw-i3,94Ah,ev,hatch,small,"Електро, один мотор, кузов з вуглепластику",,170,none,RWD,14,,,33,180,7.3,140,4,4.01,,9.5,auto;none,RWD,115480;142855;152915;152916;166642;166643;166644;229291
+audi-q6-e-tron--quattro,audi-q6-e-tron,quattro,ev,suv,mid,"Електро, два мотори, 800 V",,388,none,AWD,18,,,100,550,5.9,190,5,4.77,,11.6,auto;none,AWD,259492
 byd-sea-lion--07-rwd,byd-sea-lion,07 RWD,ev,suv,mid,"Електро, один мотор",,313,none,RWD,17,,,82.5,480,6.7,160,5,4.83,,11.8,,,
 geely-galaxy-e5--elektro,geely-galaxy-e5,Електро,ev,suv,compact,"Електро, один мотор",,218,none,FWD,15.5,,,60.2,400,7.5,170,5,4.62,,11.9,,,
 kia-ev5--long-range,kia-ev5,Long Range,ev,suv,mid,"Електро, один мотор",,218,none,FWD,17,,,88,500,8.4,170,5,4.62,,11.0,,,
@@ -711,7 +711,7 @@ vw-touran--20-tdi,vw-touran,2.0 TDI,diesel,mpv,compact,"2.0 дизель, 6-ст
 vw-sharan--20-tdi,vw-sharan,2.0 TDI,diesel,mpv,mid,"2.0 дизель, 6-ст. робот DSG",2000,140,robot,FWD,6,,,,,10.9,150,7,4.85,,7,,,
 seat-alhambra--20-tdi,seat-alhambra,2.0 TDI,diesel,mpv,mid,"2.0 дизель, 6-ст. робот DSG",2000,140,robot,FWD,6,,,,,10.9,150,7,4.85,,7,,,
 seat-leon-3-ho-pokolinnia--14-tsi,seat-leon-3-ho-pokolinnia,1.4 TSI,petrol,hatch,compact,"1.4 турбо бензин, 7-ст. робот DSG",1400,140,robot,FWD,6,,,,,8.2,140,5,4.26,,7,,,
-skoda-fabia-3-ho-pokolinnia--10-mpi,skoda-fabia-3-ho-pokolinnia,1.0 MPI,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,75,manual,FWD,5.5,,,,,14.7,140,5,4.00,,8.4,,,
+skoda-fabia-3-ho-pokolinnia--10-mpi,skoda-fabia-3-ho-pokolinnia,1.0 MPI,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,75,manual,FWD,5.5,,,,,14.7,140,5,4.00,,8.4,manual,FWD,44914;114938;176751;176753
 renault-zoe-ze40--41-kwh,renault-zoe-ze40,41 kWh,ev,hatch,small,"Електро, один мотор",,92,none,FWD,14,,,41,250,13.2,120,5,4.08,,7.7,,,
 renault-trafic-3-ho-pokolinnia--16-dci-pasazhyrskyi,renault-trafic-3-ho-pokolinnia,1.6 dCi пасажирський,diesel,mpv,large,"1.6 бітурбо дизель, 6-ст. механіка",1600,125,manual,FWD,7.5,,,,,12.5,170,9,5.00,,7,,,
 renault-sandero-2-ho-pokolinnia--15-dci,renault-sandero-2-ho-pokolinnia,1.5 dCi,diesel,hatch,small,"1.5 дизель, 5-ст. механіка",1500,90,manual,FWD,4.5,,,,,11.9,155,5,4.06,,6.9,,,
@@ -728,60 +728,60 @@ toyota-land-cruiser--200-45-d,toyota-land-cruiser,200 4.5 D,diesel,suv,offroad,"
 toyota-land-cruiser-prado--150-27,toyota-land-cruiser-prado,150 2.7,petrol,suv,offroad,"2.7 бензин, 6-ст. автомат",2700,163,auto,AWD,12.5,,,,,13.9,215,7,4.78,,6.5,,,
 toyota-avensis-t27--20,toyota-avensis-t27,2.0,petrol,sedan,mid,"2.0 бензин, варіатор",2000,152,cvt,FWD,7.5,,,,,9.7,150,5,4.71,,6.9,,,
 lexus-nx--200t,lexus-nx,200t,petrol,suv,compact,"2.0 турбо бензин, 6-ст. автомат",2000,238,auto,AWD,9,,,,,7.1,185,5,4.63,,7.9,,,
-lexus-ct--200h,lexus-ct,200h,hybrid,hatch,compact,,1800,136,cvt,FWD,5,,,,,10.3,140,5,4.32,,7,,,
+lexus-ct--200h,lexus-ct,200h,hybrid,hatch,compact,,1800,136,cvt,FWD,5,,,,,10.3,140,5,4.32,,7,cvt,FWD,180034;180035;180036
 lexus-is-3-ho-pokolinnia--300h,lexus-is-3-ho-pokolinnia,300h,hybrid,sedan,mid,,2500,223,cvt,RWD,5.5,,,,,8.4,130,5,4.71,,7,,,
-honda-hr-v-2-ho-pokolinnia--18-ssha,honda-hr-v-2-ho-pokolinnia,1.8 США,petrol,suv,small,"1.8 бензин, варіатор",1800,141,cvt,AWD,7.5,,,,,10.5,170,5,4.29,,7.5,,,
+honda-hr-v-2-ho-pokolinnia--18-ssha,honda-hr-v-2-ho-pokolinnia,1.8 США,petrol,suv,small,"1.8 бензин, варіатор",1800,141,cvt,AWD,7.5,,,,,10.5,170,5,4.29,,7.5,cvt,AWD,178458;178461;178474;178476;178480;178481
 mazda-3-bm--20,mazda-3-bm,2.0,petrol,hatch,compact,"2.0 бензин, 6-ст. автомат",2000,155,auto,FWD,7,,,,,8.9,155,5,4.46,,7,,,
 mitsubishi-outlander-3-ho-pokolinnia--24,mitsubishi-outlander-3-ho-pokolinnia,2.4,petrol,suv,mid,"2.4 бензин, варіатор",2400,167,cvt,AWD,9,,,,,10.2,215,7,4.70,,6.2,,,
 mitsubishi-pajero-wagon--32-di-d,mitsubishi-pajero-wagon,3.2 DI-D,diesel,suv,offroad,"3.2 дизель, 5-ст. автомат",3200,200,auto,AWD,10,,,,,11.1,235,7,4.90,,6,,,
-hyundai-sonata-lf--24,hyundai-sonata-lf,2.4,petrol,sedan,mid,"2.4 бензин, 6-ст. автомат",2400,185,auto,FWD,8.5,,,,,9.5,145,5,4.86,,7,,,
-hyundai-santa-fe-3-ho-pokolinnia--24,hyundai-santa-fe-3-ho-pokolinnia,2.4,petrol,suv,mid,"2.4 бензин, 6-ст. автомат",2400,185,auto,AWD,10,,,,,10.0,185,5,4.69,,7.9,,,
-hyundai-ioniq--electric-28-kwh,hyundai-ioniq,Electric 28 kWh,ev,liftback,compact,"Електро, один мотор",,120,none,FWD,12,,,28,200,9.9,140,5,4.47,,8,,,
+hyundai-sonata-lf--24,hyundai-sonata-lf,2.4,petrol,sedan,mid,"2.4 бензин, 6-ст. автомат",2400,185,auto,FWD,8.5,,,,,9.5,145,5,4.86,,7,auto,FWD,118334;176195;258826
+hyundai-santa-fe-3-ho-pokolinnia--24,hyundai-santa-fe-3-ho-pokolinnia,2.4,petrol,suv,mid,"2.4 бензин, 6-ст. автомат",2400,185,auto,AWD,10,,,,,10.0,185,5,4.69,,7.9,auto,AWD,176461;176462
+hyundai-ioniq--electric-28-kwh,hyundai-ioniq,Electric 28 kWh,ev,liftback,compact,"Електро, один мотор",,120,none,FWD,12,,,28,200,9.9,140,5,4.47,,8,auto;none,FWD,126246;259203;259296
 kia-optima-jf--24,kia-optima-jf,2.4,petrol,sedan,mid,"2.4 бензин, 6-ст. автомат",2400,185,auto,FWD,8.5,,,,,9.2,145,5,4.86,,7,,,
 kia-sorento-3-ho-pokolinnia--22-crdi,kia-sorento-3-ho-pokolinnia,2.2 CRDi,diesel,suv,mid,"2.2 дизель, 6-ст. автомат",2200,200,auto,AWD,7.5,,,,,9.6,185,7,4.78,,8,,,
 kia-sportage-4-ho-pokolinnia--20,kia-sportage-4-ho-pokolinnia,2.0,petrol,suv,compact,"2.0 бензин, 6-ст. автомат",2000,155,auto,AWD,9,,,,,10.6,172,5,4.48,,6.5,,,
 kia-soul--ev-27-kwh,kia-soul,EV 27 kWh,ev,hatch,compact,"Електро, один мотор",,110,none,FWD,15,,,27,150,11.2,150,5,4.14,,9.6,,,
-ford-focus-3-ho-pokolinnia--20-ssha,ford-focus-3-ho-pokolinnia,2.0 США,petrol,sedan,compact,"2.0 бензин, 6-ст. робот PowerShift",2000,160,robot,FWD,7.5,,,,,8.7,145,5,4.54,,7.6,,,
-ford-fusion-2-ho-pokolinnia--25-ssha,ford-fusion-2-ho-pokolinnia,2.5 США,petrol,sedan,mid,"2.5 бензин, 6-ст. автомат",2500,175,auto,FWD,8.5,,,,,9.0,145,5,4.87,,7,,,
-ford-fusion-2-ho-pokolinnia--energi-phev,ford-fusion-2-ho-pokolinnia,Energi PHEV,phev,sedan,mid,"2.0 бензин + електромотор, плагін-гібрид",2000,188,cvt,FWD,5.5,18,45,7.6,35,8.5,145,5,4.87,,9,,,
-ford-mondeo-5-ho-pokolinnia--20-tdci,ford-mondeo-5-ho-pokolinnia,2.0 TDCi,diesel,wagon,mid,"2.0 дизель, 6-ст. робот PowerShift (мокре зчеплення)",2000,150,robot,FWD,5.5,,,,,9.4,145,5,4.87,,7.2,,,
-ford-kuga-2-ho-pokolinnia--20-tdci,ford-kuga-2-ho-pokolinnia,2.0 TDCi,diesel,suv,compact,"2.0 дизель, 6-ст. робот PowerShift (мокре зчеплення)",2000,150,robot,AWD,6.5,,,,,10.0,195,5,4.52,,8,,,
-ford-escape-3-ho-pokolinnia--15-ecoboost,ford-escape-3-ho-pokolinnia,1.5 EcoBoost,petrol,suv,compact,"1.5 турбо бензин, 6-ст. автомат",1500,179,auto,FWD,9,,,,,9.0,200,5,4.52,,8.9,,,
-ford-explorer-5-ho-pokolinnia--35,ford-explorer-5-ho-pokolinnia,3.5,petrol,suv,large,"3.5 V6 бензин, 6-ст. автомат",3500,290,auto,AWD,12.5,,,,,7.6,200,7,5.04,,8,,,
+ford-focus-3-ho-pokolinnia--20-ssha,ford-focus-3-ho-pokolinnia,2.0 США,petrol,sedan,compact,"2.0 бензин, 6-ст. робот PowerShift",2000,160,robot,FWD,7.5,,,,,8.7,145,5,4.54,,7.6,auto;robot,FWD,241317;243583;255089;259354
+ford-fusion-2-ho-pokolinnia--25-ssha,ford-fusion-2-ho-pokolinnia,2.5 США,petrol,sedan,mid,"2.5 бензин, 6-ст. автомат",2500,175,auto,FWD,8.5,,,,,9.0,145,5,4.87,,7,auto,FWD,172451;172497;225161;229304;229313;229317
+ford-fusion-2-ho-pokolinnia--energi-phev,ford-fusion-2-ho-pokolinnia,Energi PHEV,phev,sedan,mid,"2.0 бензин + електромотор, плагін-гібрид",2000,188,cvt,FWD,5.5,18,45,7.6,35,8.5,145,5,4.87,,9,cvt,FWD,172455;172547;229305
+ford-mondeo-5-ho-pokolinnia--20-tdci,ford-mondeo-5-ho-pokolinnia,2.0 TDCi,diesel,wagon,mid,"2.0 дизель, 6-ст. робот PowerShift (мокре зчеплення)",2000,150,robot,FWD,5.5,,,,,9.4,145,5,4.87,,7.2,auto;robot,FWD,43668;43751;125873;142143;260816
+ford-kuga-2-ho-pokolinnia--20-tdci,ford-kuga-2-ho-pokolinnia,2.0 TDCi,diesel,suv,compact,"2.0 дизель, 6-ст. робот PowerShift (мокре зчеплення)",2000,150,robot,AWD,6.5,,,,,10.0,195,5,4.52,,8,auto;robot,AWD,117859;117860;122563
+ford-escape-3-ho-pokolinnia--15-ecoboost,ford-escape-3-ho-pokolinnia,1.5 EcoBoost,petrol,suv,compact,"1.5 турбо бензин, 6-ст. автомат",1500,179,auto,FWD,9,,,,,9.0,200,5,4.52,,8.9,auto,AWD;FWD,171348;171349;171359;171360
+ford-explorer-5-ho-pokolinnia--35,ford-explorer-5-ho-pokolinnia,3.5,petrol,suv,large,"3.5 V6 бензин, 6-ст. автомат",3500,290,auto,AWD,12.5,,,,,7.6,200,7,5.04,,8,auto,AWD,21800;39455;126114;131414;131416;171811;171815;171818;229411
 ford-transit-custom-kombi--20-tdci,ford-transit-custom-kombi,2.0 TDCi,diesel,mpv,large,"2.0 дизель, 6-ст. механіка",2000,130,manual,FWD,8,,,,,13.0,170,9,4.97,,7,,,
-ford-c-max--energi-phev,ford-c-max,Energi PHEV,phev,mpv,compact,"2.0 бензин + електромотор, плагін-гібрид",2000,188,cvt,FWD,6,18,40,7.6,30,8.5,145,5,4.41,,9,,,
-ford-mustang--ecoboost,ford-mustang,EcoBoost,petrol,coupe,mid,,2300,310,auto,RWD,9.5,,,,,5.8,130,4,4.79,,9,,,
-ford-fiesta-6-ho-pokolinnia--st,ford-fiesta-6-ho-pokolinnia,ST,petrol,hatch,small,,1500,182,manual,FWD,6.5,,,,,6.9,140,5,3.95,,8,,,
+ford-c-max--energi-phev,ford-c-max,Energi PHEV,phev,mpv,compact,"2.0 бензин + електромотор, плагін-гібрид",2000,188,cvt,FWD,6,18,40,7.6,30,8.5,145,5,4.41,,9,auto;cvt;manual,FWD,228503;228504;228505;244991
+ford-mustang--ecoboost,ford-mustang,EcoBoost,petrol,coupe,mid,,2300,310,auto,RWD,9.5,,,,,5.8,130,4,4.79,,9,auto,RWD,117550;117607;118728;173577;224319;264267
+ford-fiesta-6-ho-pokolinnia--st,ford-fiesta-6-ho-pokolinnia,ST,petrol,hatch,small,,1500,182,manual,FWD,6.5,,,,,6.9,140,5,3.95,,8,manual,FWD,117986;121529;121530
 opel-astra-k--16-cdti,opel-astra-k,1.6 CDTI,diesel,wagon,compact,"1.6 дизель, 6-ст. автомат",1600,136,auto,FWD,4.8,,,,,9.8,145,5,4.70,,7,,,
 opel-zafira-c--tourer-16-cdti,opel-zafira-c,Tourer 1.6 CDTI,diesel,mpv,mid,"1.6 дизель, 6-ст. механіка",1600,136,manual,FWD,5.2,,,,,10.9,150,7,4.66,,7,,,
 opel-vivaro--pasazhyrskyi-16-cdti,opel-vivaro,пасажирський 1.6 CDTI,diesel,mpv,large,"1.6 дизель, 6-ст. механіка",1600,120,manual,FWD,7.5,,,,,13.5,170,9,5.00,,7,,,
-peugeot-308-2-ho-pokolinnia-t9--16-bluehdi,peugeot-308-2-ho-pokolinnia-t9,1.6 BlueHDi,diesel,wagon,compact,"1.6 дизель, 6-ст. автомат",1600,120,auto,FWD,4.5,,,,,10.0,145,5,4.59,,8,,,
-peugeot-3008-2-ho-pokolinnia--16-bluehdi,peugeot-3008-2-ho-pokolinnia,1.6 BlueHDi,diesel,suv,compact,"1.6 дизель, 6-ст. автомат",1600,120,auto,FWD,5,,,,,11.0,190,5,4.45,,7.4,,,
-peugeot-expert-traveller--20-bluehdi,peugeot-expert-traveller,2.0 BlueHDi,diesel,mpv,large,"2.0 дизель, 6-ст. механіка",2000,150,manual,FWD,6.5,,,,,11.0,175,8,4.96,,7.3,,,
-peugeot-301--16,peugeot-301,1.6,petrol,sedan,compact,"1.6 бензин, 4-ст. автомат",1600,115,auto,FWD,7.5,,,,,10.8,145,5,4.44,,6,,,
-citro-n-c4-picasso--16-bluehdi,citro-n-c4-picasso,1.6 BlueHDi,diesel,mpv,compact,"1.6 дизель, 6-ст. автомат",1600,120,auto,FWD,4.8,,,,,11.8,145,5,4.43,,9.1,,,
-citro-n-c-elys-e--16,citro-n-c-elys-e,1.6,petrol,sedan,compact,"1.6 бензин, 5-ст. механіка",1600,115,manual,FWD,7,,,,,10.8,145,5,4.43,,6,,,
-fiat-500--12,fiat-500,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,69,manual,FWD,5.5,,,,,12.9,130,4,3.55,,6.5,,,
-fiat-500l--14,fiat-500l,1.4,petrol,mpv,compact,"1.4 бензин, 6-ст. механіка",1400,95,manual,FWD,7,,,,,12.8,145,5,4.15,,7,,,
-fiat-500e--24-kwh-ssha,fiat-500e,24 kWh США,ev,hatch,small,"Електро, один мотор",,111,none,FWD,13,,,24,120,8.7,130,4,3.62,,8,,,
-bmw-3-series-f30--320d,bmw-3-series-f30,320d,diesel,sedan,mid,"2.0 дизель, 8-ст. автомат",2000,184,auto,RWD,5,,,,,7.5,140,5,4.62,,9.7,,,
-bmw-x1-f48--xdrive20i,bmw-x1-f48,xDrive20i,petrol,suv,compact,"2.0 турбо бензин, 8-ст. автомат",2000,192,auto,AWD,7.5,,,,,7.4,185,5,4.44,,7.6,,,
-bmw-x5-f15--xdrive30d,bmw-x5-f15,xDrive30d,diesel,suv,large,"3.0 дизель, 8-ст. автомат",3000,258,auto,AWD,7.5,,,,,6.9,210,5,4.89,,10.5,,,
-bmw-x6-f16--xdrive35i,bmw-x6-f16,xDrive35i,petrol,suv,large,"3.0 турбо бензин, 8-ст. автомат",3000,306,auto,AWD,11,,,,,6.4,210,5,4.91,,9,,,
+peugeot-308-2-ho-pokolinnia-t9--16-bluehdi,peugeot-308-2-ho-pokolinnia-t9,1.6 BlueHDi,diesel,wagon,compact,"1.6 дизель, 6-ст. автомат",1600,120,auto,FWD,4.5,,,,,10.0,145,5,4.59,,8,auto,FWD,118218;118219;194097;194116
+peugeot-3008-2-ho-pokolinnia--16-bluehdi,peugeot-3008-2-ho-pokolinnia,1.6 BlueHDi,diesel,suv,compact,"1.6 дизель, 6-ст. автомат",1600,120,auto,FWD,5,,,,,11.0,190,5,4.45,,7.4,auto,FWD,116646
+peugeot-expert-traveller--20-bluehdi,peugeot-expert-traveller,2.0 BlueHDi,diesel,mpv,large,"2.0 дизель, 6-ст. механіка",2000,150,manual,FWD,6.5,,,,,11.0,175,8,4.96,,7.3,manual,AWD;FWD,194084;194088;194124;194126;262165;262166
+peugeot-301--16,peugeot-301,1.6,petrol,sedan,compact,"1.6 бензин, 4-ст. автомат",1600,115,auto,FWD,7.5,,,,,10.8,145,5,4.44,,6,auto,FWD,22081;125806;133869
+citro-n-c4-picasso--16-bluehdi,citro-n-c4-picasso,1.6 BlueHDi,diesel,mpv,compact,"1.6 дизель, 6-ст. автомат",1600,120,auto,FWD,4.8,,,,,11.8,145,5,4.43,,9.1,auto,FWD,121396
+citro-n-c-elys-e--16,citro-n-c-elys-e,1.6,petrol,sedan,compact,"1.6 бензин, 5-ст. механіка",1600,115,manual,FWD,7,,,,,10.8,145,5,4.43,,6,manual,FWD,32701;125809;125815
+fiat-500--12,fiat-500,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,69,manual,FWD,5.5,,,,,12.9,130,4,3.55,,6.5,manual,FWD,207498;207499;264083
+fiat-500l--14,fiat-500l,1.4,petrol,mpv,compact,"1.4 бензин, 6-ст. механіка",1400,95,manual,FWD,7,,,,,12.8,145,5,4.15,,7,manual,FWD,208190;208205;208213;208220;208222;208226;208229;208232;208234
+fiat-500e--24-kwh-ssha,fiat-500e,24 kWh США,ev,hatch,small,"Електро, один мотор",,111,none,FWD,13,,,24,120,8.7,130,4,3.62,,8,auto;none,FWD,238640
+bmw-3-series-f30--320d,bmw-3-series-f30,320d,diesel,sedan,mid,"2.0 дизель, 8-ст. автомат",2000,184,auto,RWD,5,,,,,7.5,140,5,4.62,,9.7,auto,AWD;RWD,23081;166038;166039;166074;166097;166116;166119
+bmw-x1-f48--xdrive20i,bmw-x1-f48,xDrive20i,petrol,suv,compact,"2.0 турбо бензин, 8-ст. автомат",2000,192,auto,AWD,7.5,,,,,7.4,185,5,4.44,,7.6,auto;robot,AWD,120205;120206;142638;142672;166696;166697;166704;166705
+bmw-x5-f15--xdrive30d,bmw-x5-f15,xDrive30d,diesel,suv,large,"3.0 дизель, 8-ст. автомат",3000,258,auto,AWD,7.5,,,,,6.9,210,5,4.89,,10.5,auto,AWD,31546;264734
+bmw-x6-f16--xdrive35i,bmw-x6-f16,xDrive35i,petrol,suv,large,"3.0 турбо бензин, 8-ст. автомат",3000,306,auto,AWD,11,,,,,6.4,210,5,4.91,,9,auto,AWD,8366;251961
 bmw-i3--rex-94ah-z-rozshyriuvachem-zapasu-khodu,bmw-i3,REx 94Ah з розширювачем запасу ходу,phev,hatch,small,Електро + бензиновий розширювач запасу ходу 0.65,650,170,auto,RWD,6,14,90,33,180,8.1,140,4,4.01,,13.3,,,
 mercedes-c-class-w205--200,mercedes-c-class-w205,200,petrol,sedan,mid,"2.0 турбо бензин, 7-ст. автомат",2000,184,auto,RWD,7.5,,,,,7.3,140,5,4.69,,8.4,,,
 mercedes-gle-w166--350-d,mercedes-gle-w166,350 d,diesel,suv,large,"3.0 V6 дизель, 9-ст. автомат",3000,258,auto,AWD,8,,,,,7.1,200,5,4.82,,11.3,,,
 mercedes-vito-tourer-w447--116-cdi,mercedes-vito-tourer-w447,116 CDI,diesel,mpv,large,"2.1 дизель, 7-ст. автомат",2100,163,auto,RWD,7.5,,,,,10.5,170,8,5.14,,7,,,
 mercedes-sprinter-w906--313-cdi,mercedes-sprinter-w906,313 CDI,diesel,mpv,large,"2.1 дизель, 6-ст. механіка",2100,130,manual,RWD,10,,,,,16.0,180,3,5.93,,6,,,
 mercedes-s-class-w222--350-d,mercedes-s-class-w222,350 d,diesel,sedan,large,"3.0 V6 дизель, 7-ст. автомат",3000,258,auto,RWD,7,,,,,6.8,140,5,5.25,,11,,,
-audi-a3-8v--18-tfsi,audi-a3-8v,1.8 TFSI,petrol,sedan,compact,"1.8 турбо бензин, 6-ст. робот S tronic",1800,170,robot,FWD,7,,,,,7.3,140,5,4.46,,8.6,,,
-audi-a4-b9--20-tfsi,audi-a4-b9,2.0 TFSI,petrol,sedan,mid,"2.0 турбо бензин, 7-ст. робот S tronic",2000,190,robot,FWD,7,,,,,7.3,140,5,4.73,,9,,,
-audi-a6-c7--20-tdi,audi-a6-c7,2.0 TDI,diesel,sedan,mid,"2.0 дизель, 7-ст. робот S tronic",2000,190,robot,FWD,5.5,,,,,7.9,140,5,4.93,,8.7,,,
+audi-a3-8v--18-tfsi,audi-a3-8v,1.8 TFSI,petrol,sedan,compact,"1.8 турбо бензин, 6-ст. робот S tronic",1800,170,robot,FWD,7,,,,,7.3,140,5,4.46,,8.6,robot,FWD,259023
+audi-a4-b9--20-tfsi,audi-a4-b9,2.0 TFSI,petrol,sedan,mid,"2.0 турбо бензин, 7-ст. робот S tronic",2000,190,robot,FWD,7,,,,,7.3,140,5,4.73,,9,robot,FWD,117587;117593;144712;144722;151577;151588
+audi-a6-c7--20-tdi,audi-a6-c7,2.0 TDI,diesel,sedan,mid,"2.0 дизель, 7-ст. робот S tronic",2000,190,robot,FWD,5.5,,,,,7.9,140,5,4.93,,8.7,robot,AWD;FWD,118801;118802;118807;118808
 volvo-xc90-2-ho-pokolinnia--d5,volvo-xc90-2-ho-pokolinnia,D5,diesel,suv,large,"2.0 дизель, 8-ст. автомат",2000,235,auto,AWD,7,,,,,7.8,230,7,4.95,,10,,,
 volvo-s60-2-ho-pokolinnia--t5,volvo-s60-2-ho-pokolinnia,T5,petrol,sedan,mid,"2.0 турбо бензин, 8-ст. автомат",2000,245,auto,FWD,8,,,,,6.3,135,5,4.64,,8.4,,,
 volvo-v40--d2,volvo-v40,D2,diesel,hatch,compact,"1.6 дизель, 6-ст. автомат",1600,120,auto,FWD,4.5,,,,,12.3,145,5,4.37,,8.6,,,
-land-rover-range-rover-evoque-1-ho-pokolinnia--22-sd4,land-rover-range-rover-evoque-1-ho-pokolinnia,2.2 SD4,diesel,suv,compact,"2.2 дизель, 9-ст. автомат",2200,190,auto,AWD,7,,,,,8.5,210,5,4.36,,8.4,,,
-land-rover-range-rover-sport-l494--30-sdv6-rannii,land-rover-range-rover-sport-l494,3.0 SDV6 ранній,diesel,suv,large,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",3000,292,auto,AWD,8.5,,,,,7.2,215,5,4.85,2,10.4,,,
+land-rover-range-rover-evoque-1-ho-pokolinnia--22-sd4,land-rover-range-rover-evoque-1-ho-pokolinnia,2.2 SD4,diesel,suv,compact,"2.2 дизель, 9-ст. автомат",2200,190,auto,AWD,7,,,,,8.5,210,5,4.36,,8.4,auto,AWD,12607;12622;44344;44349;120274
+land-rover-range-rover-sport-l494--30-sdv6-rannii,land-rover-range-rover-sport-l494,3.0 SDV6 ранній,diesel,suv,large,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",3000,292,auto,AWD,8.5,,,,,7.2,215,5,4.85,2,10.4,auto,AWD,41085
 porsche-macan-1-ho-pokolinnia--s-30-v6-biturbo-benzyn,porsche-macan-1-ho-pokolinnia,S 3.0 V6 бітурбо бензин,petrol,suv,mid,"3.0 V6 бітурбо бензин, 7-ст. робот PDK",3000,340,robot,AWD,10,,,,,5.4,195,5,4.68,,9,,,
 jeep-cherokee-kl--24-rannii,jeep-cherokee-kl,2.4 ранній,petrol,suv,compact,"2.4 бензин, 9-ст. автомат",2400,184,auto,AWD,9.5,,,,,9.5,200,5,4.62,,8.6,,,
 jeep-renegade--24,jeep-renegade,2.4,petrol,suv,small,"2.4 бензин, 9-ст. автомат",2400,180,auto,AWD,9,,,,,9.5,200,5,4.24,,8.9,,,
@@ -796,42 +796,42 @@ suzuki-sx4-2-ho-pokolinnia--16-allgrip,suzuki-sx4-2-ho-pokolinnia,1.6 AllGrip,pe
 smart-fortwo-453--electric-drive,smart-fortwo-453,Electric Drive,ev,hatch,small,"Електро, один мотор",,82,none,RWD,13,,,17.6,110,11.5,150,2,2.70,,11,,,
 smart-fortwo-453--10,smart-fortwo-453,1.0,petrol,hatch,small,"1.0 бензин, 5-ст. робот",1000,71,robot,RWD,5,,,,,13.3,150,2,2.70,,8.4,,,
 tesla-model-x--75d,tesla-model-x,75D,ev,suv,large,"Електро, два мотори",,333,none,AWD,23,,,75,330,6.0,160,7,5.04,,3,,,
-chevrolet-cruze--14t,chevrolet-cruze,1.4T,petrol,sedan,compact,"1.4 турбо бензин, 6-ст. автомат",1400,153,auto,FWD,7.5,,,,,8.0,150,5,4.66,,10.1,,,
+chevrolet-cruze--14t,chevrolet-cruze,1.4T,petrol,sedan,compact,"1.4 турбо бензин, 6-ст. автомат",1400,153,auto,FWD,7.5,,,,,8.0,150,5,4.66,,10.1,auto,FWD,167931;167935;167938
 chevrolet-volt-2-ho-pokolinnia--15-benzyn-elektromotory-rozshyriuvach-zapasu-khodu,chevrolet-volt-2-ho-pokolinnia,1.5 бензин + електромотори (розширювач запасу ходу),phev,liftback,compact,1.5 бензин + електромотори (розширювач запасу ходу),1500,149,cvt,FWD,6,18,80,18.4,85,8.4,140,5,4.58,,9,,,
 chevrolet-bolt--60-kwh,chevrolet-bolt,60 kWh,ev,hatch,compact,"Електро, один мотор",,200,none,FWD,16,,,60,320,6.5,145,5,4.17,,10.6,,,
-dacia-logan--mcv-15-dci,dacia-logan,MCV 1.5 dCi,diesel,wagon,compact,"1.5 дизель, 5-ст. механіка",1500,90,manual,FWD,4.5,,,,,11.9,155,5,4.49,,6.7,,,
+dacia-logan--mcv-15-dci,dacia-logan,MCV 1.5 dCi,diesel,wagon,compact,"1.5 дизель, 5-ст. механіка",1500,90,manual,FWD,4.5,,,,,11.9,155,5,4.49,,6.7,manual,FWD,239117;239142
 mazda-mx-5-nd--20-benzyn,mazda-mx-5-nd,2.0 бензин,petrol,coupe,small,"2.0 бензин, 6-ст. механіка",2000,160,manual,RWD,7,,,,,7.3,140,2,3.92,,6,,,
 toyota-gt86--20,toyota-gt86,2.0,petrol,coupe,compact,,2000,200,manual,RWD,8.5,,,,,7.6,,,,,7,,,
 ssangyong-korando-c--20-e-xdi,ssangyong-korando-c,2.0 e-XDi,diesel,suv,compact,"2.0 дизель, 6-ст. автомат",2000,175,auto,AWD,7.5,,,,,9.9,180,5,4.41,,5.1,,,
 acura-mdx-2-ho-pokolinnia--37,acura-mdx-2-ho-pokolinnia,3.7,petrol,suv,large,"3.7 V6 бензин, 6-ст. автомат",3700,300,auto,AWD,13,,,,,7.6,200,7,4.84,,5,,,
 acura-rdx-2-ho-pokolinnia--35,acura-rdx-2-ho-pokolinnia,3.5,petrol,suv,mid,"3.5 V6 бензин, 6-ст. автомат",3500,273,auto,AWD,11,,,,,6.6,180,5,4.66,,6,,,
-alfa-romeo-giulietta--14-tb,alfa-romeo-giulietta,1.4 TB,petrol,hatch,compact,"1.4 турбо бензин, 6-ст. робот TCT",1400,170,robot,FWD,7,,,,,7.8,140,5,4.35,,7.6,,,
-audi-a4-b7--20-tfsi,audi-a4-b7,2.0 TFSI,petrol,sedan,mid,"2.0 турбо бензин, варіатор",2000,200,cvt,FWD,8.5,,,,,7.3,140,5,4.59,,4.5,,,
-audi-a4-b8--20-tfsi,audi-a4-b8,2.0 TFSI,petrol,sedan,mid,"2.0 турбо бензин, 8-ст. автомат",2000,211,auto,AWD,8,,,,,6.9,140,5,4.70,,6,,,
-audi-a6-c6--24,audi-a6-c6,2.4,petrol,sedan,mid,"2.4 V6 бензин, варіатор",2400,177,cvt,FWD,10,,,,,8.9,140,5,4.92,,5,,,
-audi-a6-c6--30-tdi-quattro,audi-a6-c6,3.0 TDI quattro,diesel,sedan,mid,"3.0 V6 дизель, 6-ст. автомат",3000,225,auto,AWD,8.5,,,,,7.3,140,5,4.92,,5.1,,,
-audi-a6-c7--30-tfsi-quattro,audi-a6-c7,3.0 TFSI quattro,petrol,sedan,mid,"3.0 компресорний V6 бензин, 8-ст. автомат",3000,310,auto,AWD,9.5,,,,,5.5,140,5,4.93,,6.8,,,
-audi-a8-d4--42-tdi,audi-a8-d4,4.2 TDI,diesel,sedan,large,"4.2 V8 дизель, 8-ст. автомат",4200,350,auto,AWD,9,,,,,5.5,140,5,5.14,,6.8,,,
-audi-q5-1-ho-pokolinnia-8r--20-tdi-quattro,audi-q5-1-ho-pokolinnia-8r,2.0 TDI quattro,diesel,suv,mid,"2.0 дизель, 7-ст. робот S tronic",2000,170,robot,AWD,6.5,,,,,9.5,200,5,4.63,,6,,,
-audi-q5-1-ho-pokolinnia-8r--20-tfsi-quattro,audi-q5-1-ho-pokolinnia-8r,2.0 TFSI quattro,petrol,suv,mid,"2.0 турбо бензин, 8-ст. автомат",2000,225,auto,AWD,9,,,,,7.1,200,5,4.63,,6.8,,,
-audi-q5-3-ho-pokolinnia--40-tdi,audi-q5-3-ho-pokolinnia,40 TDI,diesel,suv,mid,"2.0 дизель м'який гібрид, 7-ст. робот S tronic",2000,204,robot,AWD,6,,,,,7.6,200,5,4.72,,10.3,,,
-audi-q7-4l--30-tdi,audi-q7-4l,3.0 TDI,diesel,suv,large,"3.0 V6 дизель, 8-ст. автомат",3000,240,auto,AWD,10,,,,,8.5,210,7,5.09,,6,,,
-audi-e-tron--50-quattro,audi-e-tron,50 quattro,ev,suv,large,"Електро, два мотори",,313,none,AWD,24,,,71,300,6.8,170,5,4.90,,12.8,,,
-bmw-3-series-e90--320d,bmw-3-series-e90,320d,diesel,sedan,mid,"2.0 дизель, 6-ст. автомат",2000,177,auto,RWD,6,,,,,7.9,140,5,4.53,,4.9,,,
-bmw-3-series-e90--320i,bmw-3-series-e90,320i,petrol,sedan,mid,"2.0 бензин, 6-ст. автомат",2000,170,auto,RWD,9.5,,,,,8.2,140,5,4.53,,5.4,,,
-bmw-3-series-f30--328i,bmw-3-series-f30,328i,petrol,sedan,mid,"2.0 турбо бензин, 8-ст. автомат",2000,245,auto,RWD,8,,,,,5.9,140,5,4.62,,6.9,,,
-bmw-5-series-f10--520d,bmw-5-series-f10,520d,diesel,sedan,mid,"2.0 дизель, 8-ст. автомат",2000,184,auto,RWD,5.5,,,,,8.1,140,5,4.90,,6.5,,,
-bmw-5-series-g60--520i,bmw-5-series-g60,520i,petrol,sedan,mid,"2.0 турбо бензин м'який гібрид, 8-ст. автомат",2000,208,auto,RWD,7,,,,,7.5,140,5,5.06,,10.2,,,
-bmw-5-series-e60--525i,bmw-5-series-e60,525i,petrol,sedan,mid,"2.5 рядний 6-цил. бензин, 6-ст. автомат",2500,218,auto,RWD,10,,,,,7.5,140,5,4.84,,5.2,,,
-bmw-5-series-f10--528i,bmw-5-series-f10,528i,petrol,sedan,mid,"2.0 турбо бензин, 8-ст. автомат",2000,245,auto,RWD,8.5,,,,,6.3,140,5,4.90,,6.8,,,
-bmw-5-series-e60--530d,bmw-5-series-e60,530d,diesel,sedan,mid,"3.0 рядний 6-цил. дизель, 6-ст. автомат",3000,235,auto,RWD,7.5,,,,,6.8,140,5,4.84,,5.1,,,
-bmw-x1-e84--xdrive20d,bmw-x1-e84,xDrive20d,diesel,suv,compact,"2.0 дизель, 8-ст. автомат",2000,184,auto,AWD,6,,,,,7.8,195,5,4.48,,6.1,,,
-bmw-x3-e83--20d,bmw-x3-e83,2.0d,diesel,suv,mid,"2.0 дизель, 6-ст. автомат",2000,177,auto,AWD,7.5,,,,,8.9,200,5,4.57,,5.2,,,
-bmw-x3-f25--xdrive20d,bmw-x3-f25,xDrive20d,diesel,suv,mid,"2.0 дизель, 8-ст. автомат",2000,190,auto,AWD,6,,,,,8.1,205,5,4.66,,7.1,,,
-bmw-x5-e53--30d,bmw-x5-e53,3.0d,diesel,suv,large,"3.0 рядний 6-цил. дизель, 6-ст. автомат",3000,218,auto,AWD,10.5,,,,,8.3,200,5,4.67,,5,,,
-bmw-x5-e70--xdrive30d,bmw-x5-e70,xDrive30d,diesel,suv,large,"3.0 дизель, 6-ст. автомат",3000,245,auto,AWD,9,,,,,7.6,210,5,4.86,,5.9,,,
-bmw-x5-g05-lci--xdrive50e-phev,bmw-x5-g05-lci,xDrive50e PHEV,phev,suv,large,"3.0 турбо бензин + електромотор, плагін-гібрид",3000,489,auto,AWD,9,24,60,25.7,90,4.8,210,5,4.94,1,10.2,,,
-bmw-i3--60ah,bmw-i3,60Ah,ev,hatch,small,"Електро, один мотор, кузов з вуглепластику",,170,none,RWD,13,,,22,130,7.2,140,4,4.01,,10.5,,,
+alfa-romeo-giulietta--14-tb,alfa-romeo-giulietta,1.4 TB,petrol,hatch,compact,"1.4 турбо бензин, 6-ст. робот TCT",1400,170,robot,FWD,7,,,,,7.8,140,5,4.35,,7.6,auto;robot,FWD,19963;131074;131075;145437
+audi-a4-b7--20-tfsi,audi-a4-b7,2.0 TFSI,petrol,sedan,mid,"2.0 турбо бензин, варіатор",2000,200,cvt,FWD,8.5,,,,,7.3,140,5,4.59,,4.5,auto;cvt;manual,AWD;FWD,164064;164065;164066;164067;164081;164083;164141;164142;164143;164144;164153;164155;164179;164180
+audi-a4-b8--20-tfsi,audi-a4-b8,2.0 TFSI,petrol,sedan,mid,"2.0 турбо бензин, 8-ст. автомат",2000,211,auto,AWD,8,,,,,6.9,140,5,4.70,,6,auto,AWD,5648;5649;18271;18278;20931;132405;132407;164241;164253;164255
+audi-a6-c6--24,audi-a6-c6,2.4,petrol,sedan,mid,"2.4 V6 бензин, варіатор",2400,177,cvt,FWD,10,,,,,8.9,140,5,4.92,,5,auto;cvt;manual,AWD;FWD,164524;164525;164526;164552;164553;164554;164566;164567;164568;164569;164570;164571;164588;164589;164590;164591;164592;164593
+audi-a6-c6--30-tdi-quattro,audi-a6-c6,3.0 TDI quattro,diesel,sedan,mid,"3.0 V6 дизель, 6-ст. автомат",3000,225,auto,AWD,8.5,,,,,7.3,140,5,4.92,,5.1,auto,AWD,164575;164600
+audi-a6-c7--30-tfsi-quattro,audi-a6-c7,3.0 TFSI quattro,petrol,sedan,mid,"3.0 компресорний V6 бензин, 8-ст. автомат",3000,310,auto,AWD,9.5,,,,,5.5,140,5,4.93,,6.8,auto;robot,AWD,164644;164650;164663;164669
+audi-a8-d4--42-tdi,audi-a8-d4,4.2 TDI,diesel,sedan,large,"4.2 V8 дизель, 8-ст. автомат",4200,350,auto,AWD,9,,,,,5.5,140,5,5.14,,6.8,auto,AWD,5558;8753;133629;133631;164274
+audi-q5-1-ho-pokolinnia-8r--20-tdi-quattro,audi-q5-1-ho-pokolinnia-8r,2.0 TDI quattro,diesel,suv,mid,"2.0 дизель, 7-ст. робот S tronic",2000,170,robot,AWD,6.5,,,,,9.5,200,5,4.63,,6,auto;robot,AWD,22424;164041
+audi-q5-1-ho-pokolinnia-8r--20-tfsi-quattro,audi-q5-1-ho-pokolinnia-8r,2.0 TFSI quattro,petrol,suv,mid,"2.0 турбо бензин, 8-ст. автомат",2000,225,auto,AWD,9,,,,,7.1,200,5,4.63,,6.8,auto,AWD,40883
+audi-q5-3-ho-pokolinnia--40-tdi,audi-q5-3-ho-pokolinnia,40 TDI,diesel,suv,mid,"2.0 дизель м'який гібрид, 7-ст. робот S tronic",2000,204,robot,AWD,6,,,,,7.6,200,5,4.72,,10.3,robot,AWD,147410;151967;259896
+audi-q7-4l--30-tdi,audi-q7-4l,3.0 TDI,diesel,suv,large,"3.0 V6 дизель, 8-ст. автомат",3000,240,auto,AWD,10,,,,,8.5,210,7,5.09,,6,auto,AWD,1334
+audi-e-tron--50-quattro,audi-e-tron,50 quattro,ev,suv,large,"Електро, два мотори",,313,none,AWD,24,,,71,300,6.8,170,5,4.90,,12.8,auto;none,AWD,142634;259283;259284
+bmw-3-series-e90--320d,bmw-3-series-e90,320d,diesel,sedan,mid,"2.0 дизель, 6-ст. автомат",2000,177,auto,RWD,6,,,,,7.9,140,5,4.53,,4.9,auto,AWD;RWD,165839;165874;165881;165921;165960;165979;166057;263349
+bmw-3-series-e90--320i,bmw-3-series-e90,320i,petrol,sedan,mid,"2.0 бензин, 6-ст. автомат",2000,170,auto,RWD,9.5,,,,,8.2,140,5,4.53,,5.4,auto,RWD,165756;165758;165801;165802;165803;165807;165808;165809;165889;165986;166040;166059;166077
+bmw-3-series-f30--328i,bmw-3-series-f30,328i,petrol,sedan,mid,"2.0 турбо бензин, 8-ст. автомат",2000,245,auto,RWD,8,,,,,5.9,140,5,4.62,,6.9,auto,AWD;RWD,166104;166105;166124;166132;229241;258266;264684
+bmw-5-series-f10--520d,bmw-5-series-f10,520d,diesel,sedan,mid,"2.0 дизель, 8-ст. автомат",2000,184,auto,RWD,5.5,,,,,8.1,140,5,4.90,,6.5,auto,AWD;RWD,32344;167023;167025;167057;167118;167144;167145
+bmw-5-series-g60--520i,bmw-5-series-g60,520i,petrol,sedan,mid,"2.0 турбо бензин м'який гібрид, 8-ст. автомат",2000,208,auto,RWD,7,,,,,7.5,140,5,5.06,,10.2,auto,RWD,237461
+bmw-5-series-e60--525i,bmw-5-series-e60,525i,petrol,sedan,mid,"2.5 рядний 6-цил. бензин, 6-ст. автомат",2500,218,auto,RWD,10,,,,,7.5,140,5,4.84,,5.2,auto,AWD;RWD,166490;166597;166610;166973;166978;263113
+bmw-5-series-f10--528i,bmw-5-series-f10,528i,petrol,sedan,mid,"2.0 турбо бензин, 8-ст. автомат",2000,245,auto,RWD,8.5,,,,,6.3,140,5,4.90,,6.8,auto,AWD;RWD,39350;39351;167010;167011;167047;167048;167090;167093
+bmw-5-series-e60--530d,bmw-5-series-e60,530d,diesel,sedan,mid,"3.0 рядний 6-цил. дизель, 6-ст. автомат",3000,235,auto,RWD,7.5,,,,,6.8,140,5,4.84,,5.1,auto,RWD,166478;166583;166967;166971
+bmw-x1-e84--xdrive20d,bmw-x1-e84,xDrive20d,diesel,suv,compact,"2.0 дизель, 8-ст. автомат",2000,184,auto,AWD,6,,,,,7.8,195,5,4.48,,6.1,auto,AWD,166668;166670
+bmw-x3-e83--20d,bmw-x3-e83,2.0d,diesel,suv,mid,"2.0 дизель, 6-ст. автомат",2000,177,auto,AWD,7.5,,,,,8.9,200,5,4.57,,5.2,auto,AWD,166788
+bmw-x3-f25--xdrive20d,bmw-x3-f25,xDrive20d,diesel,suv,mid,"2.0 дизель, 8-ст. автомат",2000,190,auto,AWD,6,,,,,8.1,205,5,4.66,,7.1,auto,AWD,122422
+bmw-x5-e53--30d,bmw-x5-e53,3.0d,diesel,suv,large,"3.0 рядний 6-цил. дизель, 6-ст. автомат",3000,218,auto,AWD,10.5,,,,,8.3,200,5,4.67,,5,auto,AWD,166777
+bmw-x5-e70--xdrive30d,bmw-x5-e70,xDrive30d,diesel,suv,large,"3.0 дизель, 6-ст. автомат",3000,245,auto,AWD,9,,,,,7.6,210,5,4.86,,5.9,auto,AWD,166800
+bmw-x5-g05-lci--xdrive50e-phev,bmw-x5-g05-lci,xDrive50e PHEV,phev,suv,large,"3.0 турбо бензин + електромотор, плагін-гібрид",3000,489,auto,AWD,9,24,60,25.7,90,4.8,210,5,4.94,1,10.2,auto,AWD,229335
+bmw-i3--60ah,bmw-i3,60Ah,ev,hatch,small,"Електро, один мотор, кузов з вуглепластику",,170,none,RWD,13,,,22,130,7.2,140,4,4.01,,10.5,auto;none,RWD,115480;142855;152915;152916;166642;166643;166644;229291
 byd-f3--15,byd-f3,1.5,petrol,sedan,compact,"1.5 бензин, 5-ст. механіка",1500,107,manual,FWD,7.5,,,,,13.0,155,5,4.53,,7,,,
 byd-leopard--3-awd-fangchengbao-bao-3,byd-leopard,3 AWD Fangchengbao Bao 3,ev,suv,offroad,"Електро, два мотори, режими бездоріжжя",,429,none,AWD,20,,,72.9,420,4.9,220,5,4.6,,11.8,,,
 byd-sea-lion--06-ev,byd-sea-lion,06 EV,ev,suv,mid,"Електро, один мотор",,231,none,FWD,15.5,,,78.7,500,8.5,170,5,4.81,,11.8,,,
@@ -841,64 +841,64 @@ cadillac-optiq--awd,cadillac-optiq,AWD,ev,suv,compact,"Електро, два м
 chery-amulet--16,chery-amulet,1.6,petrol,sedan,compact,"1.6 бензин, 5-ст. механіка",1600,94,manual,FWD,8.5,,,,,14.0,160,5,4.27,,7,,,
 chery-tiggo-t11--24,chery-tiggo-t11,2.4,petrol,suv,compact,"2.4 бензин, 5-ст. механіка",2400,129,manual,FWD,10,,,,,13.5,190,5,4.29,,6.8,,,
 chery-tiggo-7--pro-max-15t,chery-tiggo-7,Pro Max 1.5T,petrol,suv,compact,"1.5 турбо бензин, варіатор",1500,156,cvt,FWD,7.5,,,,,10.0,190,5,4.55,,9.6,,,
-chevrolet-aveo-t200--15,chevrolet-aveo-t200,1.5,petrol,hatch,small,"1.5 бензин, 5-ст. механіка",1500,84,manual,FWD,7.5,,,,,12.5,150,5,3.88,,6,,,
-chevrolet-aveo-t250--15,chevrolet-aveo-t250,1.5,petrol,sedan,small,"1.5 бензин, 5-ст. механіка",1500,84,manual,FWD,7.5,,,,,12.0,155,5,4.31,,5.2,,,
-chevrolet-aveo-t300--16,chevrolet-aveo-t300,1.6,petrol,sedan,small,"1.6 бензин, 6-ст. автомат",1600,115,auto,FWD,7.5,,,,,11.3,155,5,4.40,,6,,,
-chevrolet-captiva--22-d-awd,chevrolet-captiva,2.2 D AWD,diesel,suv,mid,"2.2 дизель, 6-ст. автомат",2200,184,auto,AWD,8.5,,,,,9.6,200,7,4.67,,5.9,,,
-chevrolet-cruze--18,chevrolet-cruze,1.8,petrol,sedan,compact,"1.8 бензин, 6-ст. автомат",1800,141,auto,FWD,8,,,,,10.5,155,5,4.60,,5,,,
-chevrolet-epica--20,chevrolet-epica,2.0,petrol,sedan,mid,"2.0 рядний 6-цил. бензин, 5-ст. автомат",2000,143,auto,FWD,10,,,,,11.0,150,5,4.81,,4.1,,,
-chevrolet-lacetti--18,chevrolet-lacetti,1.8,petrol,sedan,compact,"1.8 бензин, 5-ст. механіка",1800,122,manual,FWD,8.5,,,,,9.8,160,5,4.52,,5,,,
-chevrolet-spark-m200--10,chevrolet-spark-m200,1.0,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,67,manual,FWD,5.6,,,,,15.5,150,5,3.5,,6,,,
+chevrolet-aveo-t200--15,chevrolet-aveo-t200,1.5,petrol,hatch,small,"1.5 бензин, 5-ст. механіка",1500,84,manual,FWD,7.5,,,,,12.5,150,5,3.88,,6,manual,FWD,167187;167193;167215;167218;245983
+chevrolet-aveo-t250--15,chevrolet-aveo-t250,1.5,petrol,sedan,small,"1.5 бензин, 5-ст. механіка",1500,84,manual,FWD,7.5,,,,,12.0,155,5,4.31,,5.2,manual,FWD,84;1223;167202;167208;167215;167218;245983;262670;262671
+chevrolet-aveo-t300--16,chevrolet-aveo-t300,1.6,petrol,sedan,small,"1.6 бензин, 6-ст. автомат",1600,115,auto,FWD,7.5,,,,,11.3,155,5,4.40,,6,auto,FWD,18660;167227;167233
+chevrolet-captiva--22-d-awd,chevrolet-captiva,2.2 D AWD,diesel,suv,mid,"2.2 дизель, 6-ст. автомат",2200,184,auto,AWD,8.5,,,,,9.6,200,7,4.67,,5.9,auto,AWD,20008;126254;167361
+chevrolet-cruze--18,chevrolet-cruze,1.8,petrol,sedan,compact,"1.8 бензин, 6-ст. автомат",1800,141,auto,FWD,8,,,,,10.5,155,5,4.60,,5,auto,FWD,22829;31705;118174;118176;118177;139408;139412;139418;139425;139438;139444;139469;139474;167901
+chevrolet-epica--20,chevrolet-epica,2.0,petrol,sedan,mid,"2.0 рядний 6-цил. бензин, 5-ст. автомат",2000,143,auto,FWD,10,,,,,11.0,150,5,4.81,,4.1,auto,FWD,167808;167865;167869;237583
+chevrolet-lacetti--18,chevrolet-lacetti,1.8,petrol,sedan,compact,"1.8 бензин, 5-ст. механіка",1800,122,manual,FWD,8.5,,,,,9.8,160,5,4.52,,5,manual,FWD,168050;168054;168059
+chevrolet-spark-m200--10,chevrolet-spark-m200,1.0,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,67,manual,FWD,5.6,,,,,15.5,150,5,3.5,,6,manual,FWD,168693
 chevrolet-spark-m200--12,chevrolet-spark-m200,1.2,petrol,hatch,small,"1.4 бензин, варіатор",1400,98,cvt,FWD,6.5,,,,,11.4,140,4,3.64,,7,,,
 chevrolet-spark-m300--12,chevrolet-spark-m300,1.2,petrol,hatch,small,"1.4 бензин, варіатор",1400,98,cvt,FWD,6.5,,,,,11.4,140,4,3.64,,7,,,
 chevrolet-volt-1-ho-pokolinnia--14-benzyn-elektromotory-rozshyriuvach-zapasu-khodu,chevrolet-volt-1-ho-pokolinnia,1.4 бензин + електромотори (розширювач запасу ходу),phev,liftback,compact,1.4 бензин + електромотори (розширювач запасу ходу),1400,149,cvt,FWD,6.5,19,70,16,55,9.0,140,4,4.50,,6.9,,,
-chrysler-200--24,chrysler-200,2.4,petrol,sedan,mid,"2.4 бензин, 9-ст. автомат",2400,184,auto,FWD,8.5,,,,,8.9,145,5,4.87,,6.9,,,
-chrysler-300-1-ho-pokolinnia--300c-35,chrysler-300-1-ho-pokolinnia,300C 3.5,petrol,sedan,large,"3.5 V6 бензин, 5-ст. автомат",3500,249,auto,RWD,12.5,,,,,7.9,140,5,5.00,,4.2,,,
-chrysler-town-country--36,chrysler-town-country,3.6,petrol,mpv,large,"3.6 V6 бензин, 6-ст. автомат",3600,283,auto,FWD,11.5,,,,,8.5,145,7,5.15,,5.9,,,
-citro-n-berlingo-1-ho-pokolinnia--16-hdi,citro-n-berlingo-1-ho-pokolinnia,1.6 HDi,diesel,mpv,compact,"1.6 дизель, 5-ст. механіка",1600,90,manual,FWD,6,,,,,14.5,160,5,4.14,,4.3,,,
-citro-n-berlingo-2-ho-pokolinnia--16-hdi,citro-n-berlingo-2-ho-pokolinnia,1.6 HDi,diesel,mpv,compact,"1.6 дизель, 5-ст. механіка",1600,90,manual,FWD,5.5,,,,,14.0,160,5,4.38,,6.0,,,
-citro-n-c1-1-ho-pokolinnia--10,citro-n-c1-1-ho-pokolinnia,1.0,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,68,manual,FWD,4.6,,,,,13.7,140,4,3.43,,6,,,
-citro-n-c1-2-ho-pokolinnia--10,citro-n-c1-2-ho-pokolinnia,1.0,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,69,manual,FWD,4.3,,,,,14.3,140,4,3.47,,7,,,
-citro-n-c2--14,citro-n-c2,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,75,manual,FWD,6.8,,,,,12.8,140,4,3.67,,6,,,
-citro-n-c3-4-ho-pokolinnia--12-hybrid,citro-n-c3-4-ho-pokolinnia,1.2 Hybrid,hybrid,hatch,small,"1.2 турбо бензин м’який гібрид, 6-ст. робот",1200,110,robot,FWD,5.0,,,,,10.0,165,5,4.02,,9,,,
-citro-n-c3-4-ho-pokolinnia--12-puretech,citro-n-c3-4-ho-pokolinnia,1.2 PureTech,petrol,hatch,small,"1.2 турбо бензин, 6-ст. механіка",1200,100,manual,FWD,5.6,,,,,10.6,165,5,4.02,,9,,,
-citro-n-c3-1-ho-pokolinnia--14,citro-n-c3-1-ho-pokolinnia,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,75,manual,FWD,7.0,,,,,13.8,150,5,3.85,,6,,,
-citro-n-c3-2-ho-pokolinnia--14,citro-n-c3-2-ho-pokolinnia,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,95,manual,FWD,6.4,,,,,12.3,150,5,3.94,,6,,,
-citro-n-c3-picasso--16,citro-n-c3-picasso,1.6,petrol,mpv,small,"1.6 бензин, 5-ст. механіка",1600,120,manual,FWD,7.0,,,,,11.4,150,5,4.08,,6,,,
-citro-n-c4-1-ho-pokolinnia--16,citro-n-c4-1-ho-pokolinnia,1.6,petrol,hatch,compact,"1.6 бензин, 4-ст. автомат",1600,110,auto,FWD,8,,,,,10.8,145,5,4.27,,5,,,
-citro-n-c5-2-ho-pokolinnia--20-hdi,citro-n-c5-2-ho-pokolinnia,2.0 HDi,diesel,sedan,mid,"2.0 дизель, 6-ст. автомат, підвіска Hydractive",2000,163,auto,FWD,6.5,,,,,9.2,150,5,4.78,,5.1,,,
+chrysler-200--24,chrysler-200,2.4,petrol,sedan,mid,"2.4 бензин, 9-ст. автомат",2400,184,auto,FWD,8.5,,,,,8.9,145,5,4.87,,6.9,auto,FWD,118726
+chrysler-300-1-ho-pokolinnia--300c-35,chrysler-300-1-ho-pokolinnia,300C 3.5,petrol,sedan,large,"3.5 V6 бензин, 5-ст. автомат",3500,249,auto,RWD,12.5,,,,,7.9,140,5,5.00,,4.2,auto,AWD;RWD,246622;246623;246624;246625
+chrysler-town-country--36,chrysler-town-country,3.6,petrol,mpv,large,"3.6 V6 бензин, 6-ст. автомат",3600,283,auto,FWD,11.5,,,,,8.5,145,7,5.15,,5.9,auto,FWD,115427
+citro-n-berlingo-1-ho-pokolinnia--16-hdi,citro-n-berlingo-1-ho-pokolinnia,1.6 HDi,diesel,mpv,compact,"1.6 дизель, 5-ст. механіка",1600,90,manual,FWD,6,,,,,14.5,160,5,4.14,,4.3,manual,FWD,169667;169670;169673;169676
+citro-n-berlingo-2-ho-pokolinnia--16-hdi,citro-n-berlingo-2-ho-pokolinnia,1.6 HDi,diesel,mpv,compact,"1.6 дизель, 5-ст. механіка",1600,90,manual,FWD,5.5,,,,,14.0,160,5,4.38,,6.0,manual,FWD,169706;169715
+citro-n-c1-1-ho-pokolinnia--10,citro-n-c1-1-ho-pokolinnia,1.0,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,68,manual,FWD,4.6,,,,,13.7,140,4,3.43,,6,manual,FWD,135677;169465;169466;169470;169480
+citro-n-c1-2-ho-pokolinnia--10,citro-n-c1-2-ho-pokolinnia,1.0,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,69,manual,FWD,4.3,,,,,14.3,140,4,3.47,,7,manual,FWD,23553;264685
+citro-n-c2--14,citro-n-c2,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,75,manual,FWD,6.8,,,,,12.8,140,4,3.67,,6,manual,FWD,169590
+citro-n-c3-4-ho-pokolinnia--12-hybrid,citro-n-c3-4-ho-pokolinnia,1.2 Hybrid,hybrid,hatch,small,"1.2 турбо бензин м’який гібрид, 6-ст. робот",1200,110,robot,FWD,5.0,,,,,10.0,165,5,4.02,,9,auto;manual;robot,FWD,147602;147603
+citro-n-c3-4-ho-pokolinnia--12-puretech,citro-n-c3-4-ho-pokolinnia,1.2 PureTech,petrol,hatch,small,"1.2 турбо бензин, 6-ст. механіка",1200,100,manual,FWD,5.6,,,,,10.6,165,5,4.02,,9,manual,FWD,248503
+citro-n-c3-1-ho-pokolinnia--14,citro-n-c3-1-ho-pokolinnia,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,75,manual,FWD,7.0,,,,,13.8,150,5,3.85,,6,manual,FWD,169579;169681
+citro-n-c3-2-ho-pokolinnia--14,citro-n-c3-2-ho-pokolinnia,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,95,manual,FWD,6.4,,,,,12.3,150,5,3.94,,6,manual,FWD,32709;169721;169722
+citro-n-c3-picasso--16,citro-n-c3-picasso,1.6,petrol,mpv,small,"1.6 бензин, 5-ст. механіка",1600,120,manual,FWD,7.0,,,,,11.4,150,5,4.08,,6,manual,FWD,169808;169822;169823
+citro-n-c4-1-ho-pokolinnia--16,citro-n-c4-1-ho-pokolinnia,1.6,petrol,hatch,compact,"1.6 бензин, 4-ст. автомат",1600,110,auto,FWD,8,,,,,10.8,145,5,4.27,,5,auto,FWD,169515;169532
+citro-n-c5-2-ho-pokolinnia--20-hdi,citro-n-c5-2-ho-pokolinnia,2.0 HDi,diesel,sedan,mid,"2.0 дизель, 6-ст. автомат, підвіска Hydractive",2000,163,auto,FWD,6.5,,,,,9.2,150,5,4.78,,5.1,auto,FWD,15992;170887;170951;171063
 dacia-bigster--hybrid-155,dacia-bigster,Hybrid 155,hybrid,suv,mid,"1.8 бензин гібрид, багаторежимний автомат",1800,155,auto,FWD,5.5,,,,,9.7,219,5,4.57,,8.0,,,
-daewoo-lanos--15,daewoo-lanos,1.5,petrol,sedan,compact,"1.5 бензин, 5-ст. механіка",1500,86,manual,FWD,8,,,,,12.5,160,5,4.24,,7.9,,,
-daewoo-matiz--08,daewoo-matiz,0.8,petrol,hatch,small,"0.8 бензин, 5-ст. механіка",800,51,manual,FWD,5.5,,,,,17.0,150,4,3.50,,5.1,,,
+daewoo-lanos--15,daewoo-lanos,1.5,petrol,sedan,compact,"1.5 бензин, 5-ст. механіка",1500,86,manual,FWD,8,,,,,12.5,160,5,4.24,,7.9,manual,FWD,554;577;1590;1592;237307
+daewoo-matiz--08,daewoo-matiz,0.8,petrol,hatch,small,"0.8 бензин, 5-ст. механіка",800,51,manual,FWD,5.5,,,,,17.0,150,4,3.50,,5.1,manual,FWD,530;538;122289
 daewoo-nexia--15,daewoo-nexia,1.5,petrol,sedan,compact,"1.5 бензин, 5-ст. механіка",1500,80,manual,FWD,8,,,,,12.5,160,5,4.48,,5.1,,,
-daewoo-sens--13,daewoo-sens,1.3,petrol,sedan,compact,"1.3 бензин, 5-ст. механіка",1300,70,manual,FWD,7.5,,,,,14.5,160,5,4.24,,4.3,,,
+daewoo-sens--13,daewoo-sens,1.3,petrol,sedan,compact,"1.3 бензин, 5-ст. механіка",1300,70,manual,FWD,7.5,,,,,14.5,160,5,4.24,,4.3,manual,FWD,237434
 dodge-avenger--24,dodge-avenger,2.4,petrol,sedan,mid,"2.4 бензин, 4-ст. автомат",2400,173,auto,FWD,9.5,,,,,9.8,145,5,4.85,,5.1,,,
 dodge-caliber--20,dodge-caliber,2.0,petrol,hatch,compact,"2.0 бензин, варіатор",2000,156,cvt,FWD,9,,,,,10.0,165,5,4.42,,4.2,,,
 dodge-ram-4-ho-pokolinnia--1500-57-hemi,dodge-ram-4-ho-pokolinnia,1500 5.7 Hemi,petrol,pickup,large,"5.7 V8 бензин, 6-ст. автомат",5700,390,auto,AWD,16,,,,,7.0,230,5,5.81,,5.1,,,
 fiat-dobl-1-ho-pokolinnia--14,fiat-dobl-1-ho-pokolinnia,1.4,petrol,mpv,compact,"1.4 бензин, 5-ст. механіка",1400,77,manual,FWD,8,,,,,16.0,165,5,4.26,,4.1,,,
 fiat-dobl-2-ho-pokolinnia--16-multijet,fiat-dobl-2-ho-pokolinnia,1.6 Multijet,diesel,mpv,compact,"1.6 дизель, 6-ст. механіка",1600,105,manual,FWD,5.8,,,,,13.4,175,5,4.39,,6.0,,,
-fiat-grande-punto--14,fiat-grande-punto,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,77,manual,FWD,6.8,,,,,13.2,140,5,4.03,,6,,,
-fiat-linea--14,fiat-linea,1.4,petrol,sedan,compact,"1.4 бензин, 5-ст. механіка",1400,77,manual,FWD,7,,,,,14.0,150,5,4.56,,4.2,,,
-fiat-panda-2-ho-pokolinnia--12,fiat-panda-2-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,60,manual,FWD,5.8,,,,,14.0,155,4,3.54,,6,,,
-fiat-punto-2-ho-pokolinnia--12,fiat-punto-2-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,60,manual,FWD,6.2,,,,,15.0,140,5,3.84,,6,,,
-fiat-punto-3-ho-pokolinnia-evo--14,fiat-punto-3-ho-pokolinnia-evo,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,77,manual,FWD,6.4,,,,,13.2,140,5,4.07,,6,,,
-ford-fiesta-6-ho-pokolinnia--10-ecoboost,ford-fiesta-6-ho-pokolinnia,1.0 EcoBoost,petrol,hatch,small,"1.0 турбо бензин, 5-ст. механіка",1000,100,manual,FWD,5.0,,,,,11.2,140,5,3.97,,6,,,
-ford-fiesta-6-ho-pokolinnia--125,ford-fiesta-6-ho-pokolinnia,1.25,petrol,hatch,small,"1.25 бензин, 5-ст. механіка",1250,82,manual,FWD,5.8,,,,,13.3,140,5,3.95,,6,,,
-ford-fiesta-5-ho-pokolinnia--14,ford-fiesta-5-ho-pokolinnia,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,80,manual,FWD,6.5,,,,,13.2,140,5,3.92,,6,,,
-ford-fiesta-6-ho-pokolinnia--16,ford-fiesta-6-ho-pokolinnia,1.6,petrol,hatch,small,"1.6 бензин, 6-ст. робот PowerShift",1600,120,robot,FWD,7.0,,,,,10.0,140,5,3.97,,6,,,
-ford-fiesta-6-ho-pokolinnia--16-tdci,ford-fiesta-6-ho-pokolinnia,1.6 TDCi,diesel,hatch,small,"1.6 турбодизель, 5-ст. механіка",1600,90,manual,FWD,4.2,,,,,12.3,140,5,3.95,,6,,,
-ford-focus-3-ho-pokolinnia--10-ecoboost,ford-focus-3-ho-pokolinnia,1.0 EcoBoost,petrol,hatch,compact,,1000,125,manual,FWD,6,,,,,10,,,,,7.5,,,
-ford-focus-2-ho-pokolinnia--16,ford-focus-2-ho-pokolinnia,1.6,petrol,hatch,compact,"1.6 бензин, 4-ст. автомат",1600,100,auto,FWD,8,,,,,11.9,145,5,4.34,,4.3,,,
-ford-focus-3-ho-pokolinnia--16-tdci,ford-focus-3-ho-pokolinnia,1.6 TDCi,diesel,wagon,compact,"1.6 дизель, 6-ст. механіка",1600,115,manual,FWD,4.5,,,,,11.3,145,5,4.56,,5,,,
-ford-fusion-1-ho-pokolinnia--14-ievropa,ford-fusion-1-ho-pokolinnia,1.4 Європа,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,80,manual,FWD,7.0,,,,,14.1,160,5,4.02,,6,,,
-ford-fusion-2-ho-pokolinnia--15-ecoboost,ford-fusion-2-ho-pokolinnia,1.5 EcoBoost,petrol,sedan,mid,"1.5 турбо бензин, 6-ст. автомат",1500,181,auto,FWD,8,,,,,8.5,145,5,4.87,,6.8,,,
-ford-fusion-2-ho-pokolinnia--titanium-20-ecoboost-awd,ford-fusion-2-ho-pokolinnia,Titanium 2.0 EcoBoost AWD,petrol,sedan,mid,"2.0 турбо бензин, 6-ст. автомат",2000,245,auto,AWD,9.5,,,,,7.0,145,5,4.87,,6.8,,,
-ford-ka-2-ho-pokolinnia--12,ford-ka-2-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,69,manual,FWD,5.4,,,,,13.1,140,4,3.62,,6,,,
-ford-ka-1-ho-pokolinnia--13,ford-ka-1-ho-pokolinnia,1.3,petrol,hatch,small,"1.3 бензин, 5-ст. механіка",1300,70,manual,FWD,6.9,,,,,15.3,140,4,3.62,,6,,,
-ford-ka-2-ho-pokolinnia--ka-12,ford-ka-2-ho-pokolinnia,Ka+ 1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,85,manual,FWD,5.6,,,,,13.3,150,5,3.93,,7,,,
-ford-ka-3-ho-pokolinnia--ka-12,ford-ka-3-ho-pokolinnia,Ka+ 1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,85,manual,FWD,5.6,,,,,13.3,150,5,3.93,,7,,,
-ford-kuga-1-ho-pokolinnia--20-tdci,ford-kuga-1-ho-pokolinnia,2.0 TDCi,diesel,suv,compact,"2.0 дизель, 6-ст. механіка",2000,136,manual,AWD,7,,,,,10.7,195,5,4.44,,5.2,,,
-ford-mondeo-4-ho-pokolinnia--20-tdci,ford-mondeo-4-ho-pokolinnia,2.0 TDCi,diesel,liftback,mid,"2.0 дизель, 6-ст. автомат",2000,140,auto,FWD,6.5,,,,,9.9,145,5,4.78,,4.2,,,
+fiat-grande-punto--14,fiat-grande-punto,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,77,manual,FWD,6.8,,,,,13.2,140,5,4.03,,6,manual,FWD,248520
+fiat-linea--14,fiat-linea,1.4,petrol,sedan,compact,"1.4 бензин, 5-ст. механіка",1400,77,manual,FWD,7,,,,,14.0,150,5,4.56,,4.2,manual,FWD,1800;131093
+fiat-panda-2-ho-pokolinnia--12,fiat-panda-2-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,60,manual,FWD,5.8,,,,,14.0,155,4,3.54,,6,manual,AWD;FWD,209670;209673;209675;209677
+fiat-punto-2-ho-pokolinnia--12,fiat-punto-2-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,60,manual,FWD,6.2,,,,,15.0,140,5,3.84,,6,manual,FWD,131094;210383
+fiat-punto-3-ho-pokolinnia-evo--14,fiat-punto-3-ho-pokolinnia-evo,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,77,manual,FWD,6.4,,,,,13.2,140,5,4.07,,6,manual,FWD,13140
+ford-fiesta-6-ho-pokolinnia--10-ecoboost,ford-fiesta-6-ho-pokolinnia,1.0 EcoBoost,petrol,hatch,small,"1.0 турбо бензин, 5-ст. механіка",1000,100,manual,FWD,5.0,,,,,11.2,140,5,3.97,,6,manual,FWD,21943;131426;227881;248582
+ford-fiesta-6-ho-pokolinnia--125,ford-fiesta-6-ho-pokolinnia,1.25,petrol,hatch,small,"1.25 бензин, 5-ст. механіка",1250,82,manual,FWD,5.8,,,,,13.3,140,5,3.95,,6,manual,FWD,869;27397;39319;130555;172351;172397;172412;172434;172438;227879
+ford-fiesta-5-ho-pokolinnia--14,ford-fiesta-5-ho-pokolinnia,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,80,manual,FWD,6.5,,,,,13.2,140,5,3.92,,6,manual,FWD,172313;172314
+ford-fiesta-6-ho-pokolinnia--16,ford-fiesta-6-ho-pokolinnia,1.6,petrol,hatch,small,"1.6 бензин, 6-ст. робот PowerShift",1600,120,robot,FWD,7.0,,,,,10.0,140,5,3.97,,6,robot,FWD,172354;172437
+ford-fiesta-6-ho-pokolinnia--16-tdci,ford-fiesta-6-ho-pokolinnia,1.6 TDCi,diesel,hatch,small,"1.6 турбодизель, 5-ст. механіка",1600,90,manual,FWD,4.2,,,,,12.3,140,5,3.95,,6,manual,FWD,172366;257096
+ford-focus-3-ho-pokolinnia--10-ecoboost,ford-focus-3-ho-pokolinnia,1.0 EcoBoost,petrol,hatch,compact,,1000,125,manual,FWD,6,,,,,10,,,,,7.5,manual,FWD,993;1007;131442;174065;174078;174108;174130;174244;174300;174462;174494;174552;244452;259817
+ford-focus-2-ho-pokolinnia--16,ford-focus-2-ho-pokolinnia,1.6,petrol,hatch,compact,"1.6 бензин, 4-ст. автомат",1600,100,auto,FWD,8,,,,,11.9,145,5,4.34,,4.3,auto,FWD,139732;139740;139786;174403;174490;174548
+ford-focus-3-ho-pokolinnia--16-tdci,ford-focus-3-ho-pokolinnia,1.6 TDCi,diesel,wagon,compact,"1.6 дизель, 6-ст. механіка",1600,115,manual,FWD,4.5,,,,,11.3,145,5,4.56,,5,manual,FWD,11345;13424;131447;174074;174126;174460;174505;174561
+ford-fusion-1-ho-pokolinnia--14-ievropa,ford-fusion-1-ho-pokolinnia,1.4 Європа,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,80,manual,FWD,7.0,,,,,14.1,160,5,4.02,,6,manual,FWD,172342;172403;172404
+ford-fusion-2-ho-pokolinnia--15-ecoboost,ford-fusion-2-ho-pokolinnia,1.5 EcoBoost,petrol,sedan,mid,"1.5 турбо бензин, 6-ст. автомат",1500,181,auto,FWD,8,,,,,8.5,145,5,4.87,,6.8,auto,FWD,172457;172551;229302;229304;229307;229310;229313;229315;229317
+ford-fusion-2-ho-pokolinnia--titanium-20-ecoboost-awd,ford-fusion-2-ho-pokolinnia,Titanium 2.0 EcoBoost AWD,petrol,sedan,mid,"2.0 турбо бензин, 6-ст. автомат",2000,245,auto,AWD,9.5,,,,,7.0,145,5,4.87,,6.8,auto,AWD,172452;172453
+ford-ka-2-ho-pokolinnia--12,ford-ka-2-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,69,manual,FWD,5.4,,,,,13.1,140,4,3.62,,6,manual,FWD,173563;173608
+ford-ka-1-ho-pokolinnia--13,ford-ka-1-ho-pokolinnia,1.3,petrol,hatch,small,"1.3 бензин, 5-ст. механіка",1300,70,manual,FWD,6.9,,,,,15.3,140,4,3.62,,6,manual,FWD,173551
+ford-ka-2-ho-pokolinnia--ka-12,ford-ka-2-ho-pokolinnia,Ka+ 1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,85,manual,FWD,5.6,,,,,13.3,150,5,3.93,,7,manual,FWD,173603;173609;173610
+ford-ka-3-ho-pokolinnia--ka-12,ford-ka-3-ho-pokolinnia,Ka+ 1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,85,manual,FWD,5.6,,,,,13.3,150,5,3.93,,7,manual,FWD,139660;139661;173603;173609;173610;173645
+ford-kuga-1-ho-pokolinnia--20-tdci,ford-kuga-1-ho-pokolinnia,2.0 TDCi,diesel,suv,compact,"2.0 дизель, 6-ст. механіка",2000,136,manual,AWD,7,,,,,10.7,195,5,4.44,,5.2,manual,AWD,261448
+ford-mondeo-4-ho-pokolinnia--20-tdci,ford-mondeo-4-ho-pokolinnia,2.0 TDCi,diesel,liftback,mid,"2.0 дизель, 6-ст. автомат",2000,140,auto,FWD,6.5,,,,,9.9,145,5,4.78,,4.2,auto,FWD,174001;174029;174058
 ford-puma--gen-e-elektro,ford-puma,Gen-E Електро,ev,suv,small,"Електро, один мотор",,168,none,FWD,14,,,43,300,8,165,5,4.21,,11.1,,,
 ford-transit--22-tdci-pasazhyrskyi,ford-transit,2.2 TDCi пасажирський,diesel,mpv,large,"2.2 дизель, 6-ст. механіка",2200,125,manual,RWD,10,,,,,16.0,180,9,5.68,,5.1,,,
 geely-ck--15,geely-ck,1.5,petrol,sedan,small,"1.5 бензин, 5-ст. механіка",1500,94,manual,FWD,7.5,,,,,14.0,160,5,4.20,,6.8,,,
@@ -908,51 +908,51 @@ geely-emgrand-7--18,geely-emgrand-7,1.8,petrol,sedan,compact,"1.8 бензин, 
 geely-mk--15,geely-mk,1.5,petrol,sedan,small,"1.5 бензин, 5-ст. механіка",1500,94,manual,FWD,7.5,,,,,14.0,160,5,4.34,,6.9,,,
 great-wall-haval-h5-h5--20-d,great-wall-haval-h5-h5,2.0 D,diesel,suv,mid,"2.0 дизель, 5-ст. механіка",2000,150,manual,AWD,9,,,,,15.0,200,5,4.65,,6.8,,,
 great-wall-hover-h3-h3--20,great-wall-hover-h3-h3,2.0,petrol,suv,mid,"2.0 бензин, 5-ст. механіка",2000,116,manual,AWD,11,,,,,17.0,200,5,4.65,,6.8,,,
-honda-accord-11-ho-pokolinnia--15t,honda-accord-11-ho-pokolinnia,1.5T,petrol,sedan,mid,"1.5 турбо бензин, варіатор",1500,192,cvt,FWD,7.5,,,,,7.6,135,5,4.97,,8,,,
-honda-accord-7-ho-pokolinnia--20,honda-accord-7-ho-pokolinnia,2.0,petrol,sedan,mid,"2.0 бензин, 5-ст. автомат",2000,155,auto,FWD,9.0,,,,,9.9,150,5,4.67,,6,,,
-honda-accord-8-ho-pokolinnia--20,honda-accord-8-ho-pokolinnia,2.0,petrol,sedan,mid,"2.0 бензин, 5-ст. автомат",2000,156,auto,FWD,8.8,,,,,9.8,150,5,4.73,,5.5,,,
-honda-accord-10-ho-pokolinnia--20t,honda-accord-10-ho-pokolinnia,2.0T,petrol,sedan,mid,"2.0 турбо бензин, 10-ст. автомат",2000,252,auto,FWD,9.0,,,,,5.7,145,5,4.88,,6.5,,,
-honda-accord-7-ho-pokolinnia--22-i-ctdi,honda-accord-7-ho-pokolinnia,2.2 i-CTDi,diesel,sedan,mid,"2.2 турбодизель i-CTDi, 6-ст. механіка",2200,140,manual,FWD,6.0,,,,,9.3,150,5,4.67,,6,,,
-honda-accord-8-ho-pokolinnia--22-i-dtec,honda-accord-8-ho-pokolinnia,2.2 i-DTEC,diesel,sedan,mid,"2.2 турбодизель i-DTEC, 6-ст. механіка",2200,150,manual,FWD,5.6,,,,,9.6,150,5,4.73,,6,,,
-honda-accord-7-ho-pokolinnia--24,honda-accord-7-ho-pokolinnia,2.4,petrol,sedan,mid,"2.4 бензин, 5-ст. автомат",2400,190,auto,FWD,9.8,,,,,8.6,150,5,4.67,,6,,,
-honda-accord-8-ho-pokolinnia--24,honda-accord-8-ho-pokolinnia,2.4,petrol,sedan,mid,"2.4 бензин, 5-ст. автомат",2400,201,auto,FWD,9,,,,,8.5,150,5,4.73,,5.2,,,
-honda-accord-9-ho-pokolinnia--24,honda-accord-9-ho-pokolinnia,2.4,petrol,sedan,mid,"2.4 бензин, варіатор",2400,185,cvt,FWD,8,,,,,8.6,150,5,4.86,,6,,,
+honda-accord-11-ho-pokolinnia--15t,honda-accord-11-ho-pokolinnia,1.5T,petrol,sedan,mid,"1.5 турбо бензин, варіатор",1500,192,cvt,FWD,7.5,,,,,7.6,135,5,4.97,,8,cvt,FWD,134566;178243;228165
+honda-accord-7-ho-pokolinnia--20,honda-accord-7-ho-pokolinnia,2.0,petrol,sedan,mid,"2.0 бензин, 5-ст. автомат",2000,155,auto,FWD,9.0,,,,,9.9,150,5,4.67,,6,auto,FWD,1547;178033;178043;178055;178095;178124
+honda-accord-8-ho-pokolinnia--20,honda-accord-8-ho-pokolinnia,2.0,petrol,sedan,mid,"2.0 бензин, 5-ст. автомат",2000,156,auto,FWD,8.8,,,,,9.8,150,5,4.73,,5.5,auto,FWD,1547;178095;178124;178174;178192
+honda-accord-10-ho-pokolinnia--20t,honda-accord-10-ho-pokolinnia,2.0T,petrol,sedan,mid,"2.0 турбо бензин, 10-ст. автомат",2000,252,auto,FWD,9.0,,,,,5.7,145,5,4.88,,6.5,auto,FWD,134568;178250
+honda-accord-7-ho-pokolinnia--22-i-ctdi,honda-accord-7-ho-pokolinnia,2.2 i-CTDi,diesel,sedan,mid,"2.2 турбодизель i-CTDi, 6-ст. механіка",2200,140,manual,FWD,6.0,,,,,9.3,150,5,4.67,,6,manual,FWD,178034;178056
+honda-accord-8-ho-pokolinnia--22-i-dtec,honda-accord-8-ho-pokolinnia,2.2 i-DTEC,diesel,sedan,mid,"2.2 турбодизель i-DTEC, 6-ст. механіка",2200,150,manual,FWD,5.6,,,,,9.6,150,5,4.73,,6,manual,FWD,178104;178125;178176;178193
+honda-accord-7-ho-pokolinnia--24,honda-accord-7-ho-pokolinnia,2.4,petrol,sedan,mid,"2.4 бензин, 5-ст. автомат",2400,190,auto,FWD,9.8,,,,,8.6,150,5,4.67,,6,auto,FWD,178017;178046;178058;178157;236560;259146;264468
+honda-accord-8-ho-pokolinnia--24,honda-accord-8-ho-pokolinnia,2.4,petrol,sedan,mid,"2.4 бензин, 5-ст. автомат",2400,201,auto,FWD,9,,,,,8.5,150,5,4.73,,5.2,auto,FWD,178108;178130;178170;178197
+honda-accord-9-ho-pokolinnia--24,honda-accord-9-ho-pokolinnia,2.4,petrol,sedan,mid,"2.4 бензин, варіатор",2400,185,cvt,FWD,8,,,,,8.6,150,5,4.86,,6,cvt,FWD,41089
 honda-accord-8-ho-pokolinnia--24-lpg,honda-accord-8-ho-pokolinnia,2.4 LPG,lpg,sedan,mid,"2.4 бензин на газу, 5-ст. автомат",2400,201,auto,FWD,12,,,,,7.9,150,5,4.93,,5.0,,,
-honda-accord-8-ho-pokolinnia--35-v6-ssha,honda-accord-8-ho-pokolinnia,3.5 V6 США,petrol,sedan,mid,"3.5 V6 бензин, 5-ст. автомат",3500,271,auto,FWD,11.0,,,,,6.6,150,5,4.93,,6,,,
-honda-accord-9-ho-pokolinnia--35-v6,honda-accord-9-ho-pokolinnia,3.5 V6,petrol,sedan,mid,"3.5 V6 бензин, 6-ст. автомат",3500,278,auto,FWD,10.5,,,,,6.1,145,5,4.86,,6,,,
-honda-accord-9-ho-pokolinnia--hybrid,honda-accord-9-ho-pokolinnia,Hybrid,hybrid,sedan,mid,"2.0 бензин гібрид, e-CVT",2000,196,cvt,FWD,5.0,,,,,7.6,145,5,4.86,,7,,,
-honda-cr-v-3-ho-pokolinnia--24,honda-cr-v-3-ho-pokolinnia,2.4,petrol,suv,compact,"2.4 бензин, 5-ст. автомат",2400,166,auto,AWD,10,,,,,10.2,185,5,4.53,,5.1,,,
-honda-cr-v-4-ho-pokolinnia--24,honda-cr-v-4-ho-pokolinnia,2.4,petrol,suv,compact,"2.4 бензин, 5-ст. автомат",2400,188,auto,AWD,9,,,,,9.6,170,5,4.55,,6,,,
-honda-cr-v-6-ho-pokolinnia--e-hev-20-benzyn-hibryd,honda-cr-v-6-ho-pokolinnia,e:HEV 2.0 бензин гібрид,hybrid,suv,compact,"2.0 бензин гібрид, e-CVT",2000,184,cvt,AWD,6,,,,,9.4,200,5,4.71,,8.1,,,
-honda-civic-8-ho-pokolinnia--18,honda-civic-8-ho-pokolinnia,1.8,petrol,sedan,compact,"1.8 бензин, 5-ст. автомат",1800,140,auto,FWD,7.5,,,,,9.8,150,5,4.55,,5.3,,,
-honda-civic-9-ho-pokolinnia--18,honda-civic-9-ho-pokolinnia,1.8,petrol,sedan,compact,"1.8 бензин, 5-ст. автомат",1800,142,auto,FWD,7.5,,,,,9.5,150,5,4.53,,5.2,,,
-honda-jazz-1-ho-pokolinnia--14,honda-jazz-1-ho-pokolinnia,1.4,petrol,hatch,small,"1.4 бензин, варіатор",1400,83,cvt,FWD,6.0,,,,,12.0,150,5,3.85,,6,,,
-honda-jazz-2-ho-pokolinnia--14,honda-jazz-2-ho-pokolinnia,1.4,petrol,hatch,small,"1.4 бензин, варіатор",1400,100,cvt,FWD,6,,,,,11.5,150,5,3.90,,5.1,,,
-honda-pilot-2-ho-pokolinnia--35,honda-pilot-2-ho-pokolinnia,3.5,petrol,suv,large,"3.5 V6 бензин, 5-ст. автомат",3500,250,auto,AWD,13,,,,,8.8,200,8,4.85,,5.1,,,
-hyundai-accent-mc--14,hyundai-accent-mc,1.4,petrol,sedan,small,"1.4 бензин, 4-ст. автомат",1400,97,auto,FWD,7,,,,,12.4,155,5,4.28,,4.1,,,
-hyundai-accent-rb--14,hyundai-accent-rb,1.4,petrol,sedan,small,"1.4 бензин, 4-ст. автомат",1400,107,auto,FWD,7,,,,,11.5,160,5,4.37,,5.1,,,
-hyundai-elantra-hd--16,hyundai-elantra-hd,1.6,petrol,sedan,compact,"1.6 бензин, 4-ст. автомат",1600,122,auto,FWD,8,,,,,11.0,155,5,4.51,,5.2,,,
-hyundai-elantra-md--18,hyundai-elantra-md,1.8,petrol,sedan,compact,"1.8 бензин, 6-ст. автомат",1800,148,auto,FWD,7.5,,,,,9.9,150,5,4.53,,5.2,,,
-hyundai-getz--14,hyundai-getz,1.4,petrol,hatch,small,"1.4 бензин, 4-ст. автомат",1400,97,auto,FWD,7,,,,,12.0,150,5,3.83,,4.3,,,
-hyundai-inster--49-kwh,hyundai-inster,49 kWh,ev,hatch,small,"Електро, один мотор",,115,none,FWD,14,,,49,330,10.6,160,4,3.83,,11.0,,,
-hyundai-ioniq-5--58-kwh-rwd,hyundai-ioniq-5,58 kWh RWD,ev,suv,mid,"Електро, один мотор, 800 V",,170,none,RWD,17,,,58,330,8.5,160,5,4.64,,11,,,
+honda-accord-8-ho-pokolinnia--35-v6-ssha,honda-accord-8-ho-pokolinnia,3.5 V6 США,petrol,sedan,mid,"3.5 V6 бензин, 5-ст. автомат",3500,271,auto,FWD,11.0,,,,,6.6,150,5,4.93,,6,auto,FWD,1310;178111;178160;178164;178190
+honda-accord-9-ho-pokolinnia--35-v6,honda-accord-9-ho-pokolinnia,3.5 V6,petrol,sedan,mid,"3.5 V6 бензин, 6-ст. автомат",3500,278,auto,FWD,10.5,,,,,6.1,145,5,4.86,,6,auto,FWD,178201;178204;178209;178215;178220;261517
+honda-accord-9-ho-pokolinnia--hybrid,honda-accord-9-ho-pokolinnia,Hybrid,hybrid,sedan,mid,"2.0 бензин гібрид, e-CVT",2000,196,cvt,FWD,5.0,,,,,7.6,145,5,4.86,,7,auto;cvt,FWD,178205;237321
+honda-cr-v-3-ho-pokolinnia--24,honda-cr-v-3-ho-pokolinnia,2.4,petrol,suv,compact,"2.4 бензин, 5-ст. автомат",2400,166,auto,AWD,10,,,,,10.2,185,5,4.53,,5.1,auto,AWD,177508;262948
+honda-cr-v-4-ho-pokolinnia--24,honda-cr-v-4-ho-pokolinnia,2.4,petrol,suv,compact,"2.4 бензин, 5-ст. автомат",2400,188,auto,AWD,9,,,,,9.6,170,5,4.55,,6,auto,AWD,117
+honda-cr-v-6-ho-pokolinnia--e-hev-20-benzyn-hibryd,honda-cr-v-6-ho-pokolinnia,e:HEV 2.0 бензин гібрид,hybrid,suv,compact,"2.0 бензин гібрид, e-CVT",2000,184,cvt,AWD,6,,,,,9.4,200,5,4.71,,8.1,cvt,AWD,147341;147342
+honda-civic-8-ho-pokolinnia--18,honda-civic-8-ho-pokolinnia,1.8,petrol,sedan,compact,"1.8 бензин, 5-ст. автомат",1800,140,auto,FWD,7.5,,,,,9.8,150,5,4.55,,5.3,auto,FWD,178713;178714;178715;178756;178757;178758
+honda-civic-9-ho-pokolinnia--18,honda-civic-9-ho-pokolinnia,1.8,petrol,sedan,compact,"1.8 бензин, 5-ст. автомат",1800,142,auto,FWD,7.5,,,,,9.5,150,5,4.53,,5.2,auto,FWD,1589;18466;27411;118798;120227;125613;135210;140436;178778;178802
+honda-jazz-1-ho-pokolinnia--14,honda-jazz-1-ho-pokolinnia,1.4,petrol,hatch,small,"1.4 бензин, варіатор",1400,83,cvt,FWD,6.0,,,,,12.0,150,5,3.85,,6,cvt,FWD,177971;178003
+honda-jazz-2-ho-pokolinnia--14,honda-jazz-2-ho-pokolinnia,1.4,petrol,hatch,small,"1.4 бензин, варіатор",1400,100,cvt,FWD,6,,,,,11.5,150,5,3.90,,5.1,cvt,FWD,178022
+honda-pilot-2-ho-pokolinnia--35,honda-pilot-2-ho-pokolinnia,3.5,petrol,suv,large,"3.5 V6 бензин, 5-ст. автомат",3500,250,auto,AWD,13,,,,,8.8,200,8,4.85,,5.1,auto,AWD,179128;179129;179130;179131;179225;179226
+hyundai-accent-mc--14,hyundai-accent-mc,1.4,petrol,sedan,small,"1.4 бензин, 4-ст. автомат",1400,97,auto,FWD,7,,,,,12.4,155,5,4.28,,4.1,auto,FWD,175408;175417
+hyundai-accent-rb--14,hyundai-accent-rb,1.4,petrol,sedan,small,"1.4 бензин, 4-ст. автомат",1400,107,auto,FWD,7,,,,,11.5,160,5,4.37,,5.1,auto,FWD,1204;18727;118963
+hyundai-elantra-hd--16,hyundai-elantra-hd,1.6,petrol,sedan,compact,"1.6 бензин, 4-ст. автомат",1600,122,auto,FWD,8,,,,,11.0,155,5,4.51,,5.2,auto,FWD,1213;134093;175752
+hyundai-elantra-md--18,hyundai-elantra-md,1.8,petrol,sedan,compact,"1.8 бензин, 6-ст. автомат",1800,148,auto,FWD,7.5,,,,,9.9,150,5,4.53,,5.2,auto,FWD,12524;175809;175811;175869
+hyundai-getz--14,hyundai-getz,1.4,petrol,hatch,small,"1.4 бензин, 4-ст. автомат",1400,97,auto,FWD,7,,,,,12.0,150,5,3.83,,4.3,auto;manual,FWD,1257;1260;3357;3358;175988;175989;175998;175999
+hyundai-inster--49-kwh,hyundai-inster,49 kWh,ev,hatch,small,"Електро, один мотор",,115,none,FWD,14,,,49,330,10.6,160,4,3.83,,11.0,auto;none,FWD,260864
+hyundai-ioniq-5--58-kwh-rwd,hyundai-ioniq-5,58 kWh RWD,ev,suv,mid,"Електро, один мотор, 800 V",,170,none,RWD,17,,,58,330,8.5,160,5,4.64,,11,auto;none,RWD,152352;260026
 hyundai-ioniq-6--n,hyundai-ioniq-6,N,ev,sedan,mid,"Електро, два мотори, 800 V",,650,none,AWD,22,,,84,400,3.2,135,5,4.94,,11.0,,,
 hyundai-ioniq-9--long-range-awd,hyundai-ioniq-9,Long Range AWD,ev,suv,large,"Електро, два мотори, 800 V",,422,none,AWD,22,,,110,500,5.2,190,7,5.06,,11.0,,,
-hyundai-kona-1-ho-pokolinnia--electric-39-kwh,hyundai-kona-1-ho-pokolinnia,Electric 39 kWh,ev,suv,small,"Електро, один мотор",,136,none,FWD,14,,,39,250,9.9,155,5,4.18,,10.2,,,
-hyundai-palisade--hybrid,hyundai-palisade,Hybrid,hybrid,suv,large,"2.5 турбо бензин гібрид, 6-ст. автомат",2500,329,auto,AWD,7,,,,,7.5,200,8,5.06,,8.2,,,
+hyundai-kona-1-ho-pokolinnia--electric-39-kwh,hyundai-kona-1-ho-pokolinnia,Electric 39 kWh,ev,suv,small,"Електро, один мотор",,136,none,FWD,14,,,39,250,9.9,155,5,4.18,,10.2,auto;none,FWD,138617;139968;146620
+hyundai-palisade--hybrid,hyundai-palisade,Hybrid,hybrid,suv,large,"2.5 турбо бензин гібрид, 6-ст. автомат",2500,329,auto,AWD,7,,,,,7.5,200,8,5.06,,8.2,auto,AWD,260859
 hyundai-santa-fe-2-ho-pokolinnia--22-crdi,hyundai-santa-fe-2-ho-pokolinnia,2.2 CRDi,diesel,suv,mid,"2.2 дизель, 5-ст. автомат",2200,155,auto,AWD,9,,,,,11.7,200,7,4.68,,5.1,,,
-hyundai-sonata-nf--24,hyundai-sonata-nf,2.4,petrol,sedan,mid,"2.4 бензин, 4-ст. автомат",2400,162,auto,FWD,9.5,,,,,10.1,150,5,4.80,,4.5,,,
+hyundai-sonata-nf--24,hyundai-sonata-nf,2.4,petrol,sedan,mid,"2.4 бензин, 4-ст. автомат",2400,162,auto,FWD,9.5,,,,,10.1,150,5,4.80,,4.5,auto,FWD,176120;176138
 hyundai-sonata-yf--24,hyundai-sonata-yf,2.4,petrol,sedan,mid,"2.4 бензин, 6-ст. автомат",2400,200,auto,FWD,9,,,,,8.7,145,5,4.82,,5.1,,,
 hyundai-tucson-4-ho-pokolinnia-nx4--16t-hybrid-restailinh,hyundai-tucson-4-ho-pokolinnia-nx4,1.6T Hybrid рестайлінг,hybrid,suv,compact,"1.6 турбо бензин гібрид, 6-ст. автомат",1600,215,auto,AWD,6.5,,,,,8.0,170,5,4.63,,8.2,,,
-hyundai-tucson-1-ho-pokolinnia--20,hyundai-tucson-1-ho-pokolinnia,2.0,petrol,suv,compact,"2.0 бензин, 4-ст. автомат",2000,142,auto,AWD,10,,,,,11.7,195,5,4.33,,5.1,,,
-hyundai-i10-2-ho-pokolinnia--10,hyundai-i10-2-ho-pokolinnia,1.0,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,66,manual,FWD,4.9,,,,,14.9,150,5,3.67,,7,,,
-hyundai-i10-1-ho-pokolinnia--11,hyundai-i10-1-ho-pokolinnia,1.1,petrol,hatch,small,"1.1 бензин, 4-ст. автомат",1100,66,auto,FWD,5.4,,,,,15.6,150,5,3.57,,6,,,
-hyundai-i20-2-ho-pokolinnia--10-t-gdi,hyundai-i20-2-ho-pokolinnia,1.0 T-GDI,petrol,hatch,small,"1.0 турбо бензин м'який гібрид, 7-ст. робот DCT",1000,100,robot,FWD,5.5,,,,,10.4,150,5,4.04,,9,,,
-hyundai-i20-2-ho-pokolinnia--12,hyundai-i20-2-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,84,manual,FWD,5.6,,,,,13.1,150,5,4.04,,7,,,
-hyundai-i20-1-ho-pokolinnia--14,hyundai-i20-1-ho-pokolinnia,1.4,petrol,hatch,small,"1.4 бензин, 4-ст. автомат",1400,100,auto,FWD,6.4,,,,,11.6,150,5,3.94,,6,,,
-hyundai-i30-gd--14,hyundai-i30-gd,1.4,petrol,hatch,compact,"1.4 бензин, 6-ст. механіка",1400,100,manual,FWD,6.5,,,,,12.5,150,5,4.30,,4.9,,,
-hyundai-i30-fd--16,hyundai-i30-fd,1.6,petrol,hatch,compact,"1.6 бензин, 4-ст. автомат",1600,122,auto,FWD,7.5,,,,,10.9,150,5,4.25,,4.9,,,
-hyundai-ix35--20,hyundai-ix35,2.0,petrol,suv,compact,"2.0 бензин, 6-ст. автомат",2000,163,auto,FWD,9,,,,,10.4,170,5,4.41,,5.1,,,
+hyundai-tucson-1-ho-pokolinnia--20,hyundai-tucson-1-ho-pokolinnia,2.0,petrol,suv,compact,"2.0 бензин, 4-ст. автомат",2000,142,auto,AWD,10,,,,,11.7,195,5,4.33,,5.1,auto,AWD,1315;176662;176665;256971
+hyundai-i10-2-ho-pokolinnia--10,hyundai-i10-2-ho-pokolinnia,1.0,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,66,manual,FWD,4.9,,,,,14.9,150,5,3.67,,7,manual,FWD,38757;134053
+hyundai-i10-1-ho-pokolinnia--11,hyundai-i10-1-ho-pokolinnia,1.1,petrol,hatch,small,"1.1 бензин, 4-ст. автомат",1100,66,auto,FWD,5.4,,,,,15.6,150,5,3.57,,6,auto,FWD,1214
+hyundai-i20-2-ho-pokolinnia--10-t-gdi,hyundai-i20-2-ho-pokolinnia,1.0 T-GDI,petrol,hatch,small,"1.0 турбо бензин м'який гібрид, 7-ст. робот DCT",1000,100,robot,FWD,5.5,,,,,10.4,150,5,4.04,,9,auto;robot,FWD,27587;118583;175607;175623
+hyundai-i20-2-ho-pokolinnia--12,hyundai-i20-2-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,84,manual,FWD,5.6,,,,,13.1,150,5,4.04,,7,manual,FWD,118581;175594;175613
+hyundai-i20-1-ho-pokolinnia--14,hyundai-i20-1-ho-pokolinnia,1.4,petrol,hatch,small,"1.4 бензин, 4-ст. автомат",1400,100,auto,FWD,6.4,,,,,11.6,150,5,3.94,,6,auto,FWD,175526;215647
+hyundai-i30-gd--14,hyundai-i30-gd,1.4,petrol,hatch,compact,"1.4 бензин, 6-ст. механіка",1400,100,manual,FWD,6.5,,,,,12.5,150,5,4.30,,4.9,manual,FWD,24935;25746;134062
+hyundai-i30-fd--16,hyundai-i30-fd,1.6,petrol,hatch,compact,"1.6 бензин, 4-ст. автомат",1600,122,auto,FWD,7.5,,,,,10.9,150,5,4.25,,4.9,auto,FWD,176478;176479
+hyundai-ix35--20,hyundai-ix35,2.0,petrol,suv,compact,"2.0 бензин, 6-ст. автомат",2000,163,auto,FWD,9,,,,,10.4,170,5,4.41,,5.1,auto,AWD;FWD,3541;3616;134749;175993;176014
 infiniti-fx35-s51--35-v6-benzyn,infiniti-fx35-s51,3.5 V6 бензин,petrol,suv,mid,"3.5 V6 бензин, 7-ст. автомат",3500,307,auto,AWD,13.5,,,,,6.8,185,5,4.86,,5,,,
 infiniti-g37--sedan-37-v6-benzyn,infiniti-g37,седан 3.7 V6 бензин,petrol,sedan,mid,"3.7 V6 бензин, 7-ст. автомат",3700,320,auto,AWD,11.5,,,,,5.9,140,5,4.75,,5.1,,,
 infiniti-m37-q70--37-v6-benzyn,infiniti-m37-q70,3.7 V6 бензин,petrol,sedan,mid,"3.7 V6 бензин, 7-ст. автомат",3700,320,auto,AWD,11.5,,,,,6.2,145,5,4.95,,5.9,,,
@@ -987,33 +987,33 @@ kia-sportage-5-ho-pokolinnia--16t-hev-restailinh,kia-sportage-5-ho-pokolinnia,1.
 kia-sportage-2-ho-pokolinnia--20,kia-sportage-2-ho-pokolinnia,2.0,petrol,suv,compact,"2.0 бензин, 4-ст. автомат",2000,142,auto,AWD,10,,,,,11.7,195,5,4.35,,5.3,,,
 kia-sportage-3-ho-pokolinnia--20,kia-sportage-3-ho-pokolinnia,2.0,petrol,suv,compact,"2.0 бензин, 6-ст. автомат",2000,163,auto,AWD,9.5,,,,,10.4,170,5,4.44,,5.1,,,
 kia-sportage-4-ho-pokolinnia--20-crdi,kia-sportage-4-ho-pokolinnia,2.0 CRDi,diesel,suv,compact,"2.0 дизель, 6-ст. автомат",2000,185,auto,AWD,7,,,,,9.5,172,5,4.48,,6,,,
-lancia-delta--14-t-jet,lancia-delta,1.4 T-Jet,petrol,hatch,compact,"1.4 турбо бензин, 6-ст. механіка",1400,120,manual,FWD,7.8,,,,,9.8,145,5,4.52,,6,,,
-lancia-delta--16-multijet,lancia-delta,1.6 MultiJet,diesel,hatch,compact,"1.6 турбодизель MultiJet, 6-ст. механіка",1600,120,manual,FWD,5.5,,,,,10.7,145,5,4.52,,6,,,
-lancia-delta--18-di-tbi,lancia-delta,1.8 Di TBi,petrol,hatch,compact,"1.8 турбо бензин з прямим вприском, 6-ст. автомат",1800,200,auto,FWD,8.5,,,,,7.4,145,5,4.52,,6,,,
-lancia-delta--20-multijet,lancia-delta,2.0 MultiJet,diesel,hatch,compact,"2.0 турбодизель MultiJet, 6-ст. механіка",2000,165,manual,FWD,6.0,,,,,8.5,145,5,4.52,,6,,,
-lancia-flavia--24-kabriolet,lancia-flavia,2.4 кабріолет,petrol,coupe,compact,"2.4 бензин, 6-ст. автомат",2400,170,auto,FWD,9.5,,,,,10.5,140,4,4.95,,7,,,
-lancia-musa--13-multijet,lancia-musa,1.3 MultiJet,diesel,mpv,small,"1.3 турбодизель MultiJet, 5-ст. робот",1300,90,robot,FWD,5.2,,,,,13.3,150,5,4.04,,6,,,
-lancia-musa--14,lancia-musa,1.4,petrol,mpv,small,"1.4 бензин, 5-ст. робот",1400,95,robot,FWD,7.3,,,,,12.5,150,5,4.04,,6,,,
-lancia-phedra--22-jtd,lancia-phedra,2.2 JTD,diesel,mpv,large,"2.2 турбодизель, 6-ст. механіка",2200,128,manual,FWD,7.6,,,,,12.3,150,7,4.75,,7,,,
-lancia-thema--30-multijet,lancia-thema,3.0 MultiJet,diesel,sedan,large,"3.0 V6 турбодизель, 5-ст. автомат",3000,239,auto,RWD,7.5,,,,,7.8,140,5,5.07,,8,,,
-lancia-thema--36-v6,lancia-thema,3.6 V6,petrol,sedan,large,"3.6 V6 бензин, 8-ст. автомат",3600,286,auto,RWD,11.0,,,,,7.4,140,5,5.07,,8,,,
-lancia-thesis--24,lancia-thesis,2.4,petrol,sedan,large,"2.4 бензин, 5-ст. автомат",2400,170,auto,FWD,11.5,,,,,9.4,140,5,4.89,,7,,,
-lancia-thesis--24-multijet,lancia-thesis,2.4 MultiJet,diesel,sedan,large,"2.4 турбодизель MultiJet, 5-ст. автомат",2400,185,auto,FWD,7.8,,,,,9.2,140,5,4.89,,7,,,
-lancia-voyager--28-crd,lancia-voyager,2.8 CRD,diesel,mpv,large,"2.8 турбодизель, 6-ст. автомат",2800,163,auto,FWD,9.0,,,,,12.4,145,7,5.22,,7,,,
-lancia-voyager--36-v6,lancia-voyager,3.6 V6,petrol,mpv,large,"3.6 V6 бензин, 6-ст. автомат",3600,283,auto,FWD,12.5,,,,,8.5,145,7,5.22,,7,,,
-lancia-ypsilon-3-ho-pokolinnia-846--09-twinair,lancia-ypsilon-3-ho-pokolinnia-846,0.9 TwinAir,petrol,hatch,small,"0.9 турбо TwinAir бензин, 5-ст. робот",900,85,robot,FWD,5.2,,,,,11.9,135,5,3.84,,6,,,
-lancia-ypsilon-3-ho-pokolinnia-846--10-hybrid,lancia-ypsilon-3-ho-pokolinnia-846,1.0 Hybrid,hybrid,hatch,small,"1.0 бензин м’який гібрид 12 В, 6-ст. механіка",1000,70,manual,FWD,5.0,,,,,16.4,135,5,3.84,,8,,,
-lancia-ypsilon-3-ho-pokolinnia-846--12,lancia-ypsilon-3-ho-pokolinnia-846,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,69,manual,FWD,5.8,,,,,14.5,135,5,3.84,,6,,,
+lancia-delta--14-t-jet,lancia-delta,1.4 T-Jet,petrol,hatch,compact,"1.4 турбо бензин, 6-ст. механіка",1400,120,manual,FWD,7.8,,,,,9.8,145,5,4.52,,6,manual,FWD,19343;250846
+lancia-delta--16-multijet,lancia-delta,1.6 MultiJet,diesel,hatch,compact,"1.6 турбодизель MultiJet, 6-ст. механіка",1600,120,manual,FWD,5.5,,,,,10.7,145,5,4.52,,6,manual,FWD,250852;250877
+lancia-delta--18-di-tbi,lancia-delta,1.8 Di TBi,petrol,hatch,compact,"1.8 турбо бензин з прямим вприском, 6-ст. автомат",1800,200,auto,FWD,8.5,,,,,7.4,145,5,4.52,,6,auto,FWD,250855;250878
+lancia-delta--20-multijet,lancia-delta,2.0 MultiJet,diesel,hatch,compact,"2.0 турбодизель MultiJet, 6-ст. механіка",2000,165,manual,FWD,6.0,,,,,8.5,145,5,4.52,,6,manual,FWD,250858;250872
+lancia-flavia--24-kabriolet,lancia-flavia,2.4 кабріолет,petrol,coupe,compact,"2.4 бензин, 6-ст. автомат",2400,170,auto,FWD,9.5,,,,,10.5,140,4,4.95,,7,auto,FWD,250908
+lancia-musa--13-multijet,lancia-musa,1.3 MultiJet,diesel,mpv,small,"1.3 турбодизель MultiJet, 5-ст. робот",1300,90,robot,FWD,5.2,,,,,13.3,150,5,4.04,,6,auto;robot,FWD,250993;251003
+lancia-musa--14,lancia-musa,1.4,petrol,mpv,small,"1.4 бензин, 5-ст. робот",1400,95,robot,FWD,7.3,,,,,12.5,150,5,4.04,,6,auto;robot,FWD,1764;250997
+lancia-phedra--22-jtd,lancia-phedra,2.2 JTD,diesel,mpv,large,"2.2 турбодизель, 6-ст. механіка",2200,128,manual,FWD,7.6,,,,,12.3,150,7,4.75,,7,manual,FWD,251018;251030
+lancia-thema--30-multijet,lancia-thema,3.0 MultiJet,diesel,sedan,large,"3.0 V6 турбодизель, 5-ст. автомат",3000,239,auto,RWD,7.5,,,,,7.8,140,5,5.07,,8,auto,RWD,251186
+lancia-thema--36-v6,lancia-thema,3.6 V6,petrol,sedan,large,"3.6 V6 бензин, 8-ст. автомат",3600,286,auto,RWD,11.0,,,,,7.4,140,5,5.07,,8,auto,RWD,251188
+lancia-thesis--24,lancia-thesis,2.4,petrol,sedan,large,"2.4 бензин, 5-ст. автомат",2400,170,auto,FWD,11.5,,,,,9.4,140,5,4.89,,7,auto,FWD,251212
+lancia-thesis--24-multijet,lancia-thesis,2.4 MultiJet,diesel,sedan,large,"2.4 турбодизель MultiJet, 5-ст. автомат",2400,185,auto,FWD,7.8,,,,,9.2,140,5,4.89,,7,auto,FWD,251218
+lancia-voyager--28-crd,lancia-voyager,2.8 CRD,diesel,mpv,large,"2.8 турбодизель, 6-ст. автомат",2800,163,auto,FWD,9.0,,,,,12.4,145,7,5.22,,7,auto,FWD,251233
+lancia-voyager--36-v6,lancia-voyager,3.6 V6,petrol,mpv,large,"3.6 V6 бензин, 6-ст. автомат",3600,283,auto,FWD,12.5,,,,,8.5,145,7,5.22,,7,auto,FWD,251235
+lancia-ypsilon-3-ho-pokolinnia-846--09-twinair,lancia-ypsilon-3-ho-pokolinnia-846,0.9 TwinAir,petrol,hatch,small,"0.9 турбо TwinAir бензин, 5-ст. робот",900,85,robot,FWD,5.2,,,,,11.9,135,5,3.84,,6,auto;robot,FWD,251319;251327;251340
+lancia-ypsilon-3-ho-pokolinnia-846--10-hybrid,lancia-ypsilon-3-ho-pokolinnia-846,1.0 Hybrid,hybrid,hatch,small,"1.0 бензин м’який гібрид 12 В, 6-ст. механіка",1000,70,manual,FWD,5.0,,,,,16.4,135,5,3.84,,8,manual,FWD,251336
+lancia-ypsilon-3-ho-pokolinnia-846--12,lancia-ypsilon-3-ho-pokolinnia-846,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,69,manual,FWD,5.8,,,,,14.5,135,5,3.84,,6,manual,FWD,251320;251328;251332;251334;251337
 lancia-ypsilon-4-ho-pokolinnia--12-hybrid,lancia-ypsilon-4-ho-pokolinnia,1.2 Hybrid,hybrid,hatch,small,"1.2 турбо бензин м’який гібрид 48 В, 6-ст. робот",1200,100,robot,FWD,4.8,,,,,10.0,140,5,4.08,,9,,,
 lancia-ypsilon-2-ho-pokolinnia-843--13-multijet,lancia-ypsilon-2-ho-pokolinnia-843,1.3 MultiJet,diesel,hatch,small,"1.3 турбодизель MultiJet, 5-ст. механіка",1300,75,manual,FWD,4.8,,,,,13.4,140,4,3.78,,6,,,
-lancia-ypsilon-2-ho-pokolinnia-843--14,lancia-ypsilon-2-ho-pokolinnia-843,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. робот DFN",1400,78,robot,FWD,6.8,,,,,13.1,140,4,3.78,,6,,,
+lancia-ypsilon-2-ho-pokolinnia-843--14,lancia-ypsilon-2-ho-pokolinnia-843,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. робот DFN",1400,78,robot,FWD,6.8,,,,,13.1,140,4,3.78,,6,auto;robot,FWD,251311
 lancia-ypsilon-elettrica-4-ho-pokolinnia--elektro,lancia-ypsilon-elettrica-4-ho-pokolinnia,Електро,ev,hatch,small,"Електро, один мотор",,156,none,FWD,15.5,,,51,400,8.2,140,5,4.08,,11,,,
-land-rover-defender--110-22-td4-klasychnyi,land-rover-defender,110 2.2 TD4 класичний,diesel,suv,offroad,"2.2 дизель, 6-ст. механіка",2200,122,manual,AWD,11,,,,,15.8,250,7,4.64,,4,,,
-land-rover-discovery-4-ho-pokolinnia--30-sdv6,land-rover-discovery-4-ho-pokolinnia,3.0 SDV6,diesel,suv,offroad,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",3000,245,auto,AWD,10,,,,,9.3,240,7,4.83,,7.7,,,
-land-rover-freelander--2-22-sd4,land-rover-freelander,2 2.2 SD4,diesel,suv,compact,"2.2 дизель, 6-ст. автомат",2200,190,auto,AWD,7.5,,,,,9.5,210,5,4.50,,6.8,,,
+land-rover-defender--110-22-td4-klasychnyi,land-rover-defender,110 2.2 TD4 класичний,diesel,suv,offroad,"2.2 дизель, 6-ст. механіка",2200,122,manual,AWD,11,,,,,15.8,250,7,4.64,,4,manual,AWD,210730;210731;210732;210733;210736;210737;210738;210739
+land-rover-discovery-4-ho-pokolinnia--30-sdv6,land-rover-discovery-4-ho-pokolinnia,3.0 SDV6,diesel,suv,offroad,"3.0 V6 дизель, 8-ст. автомат, пневмопідвіска",3000,245,auto,AWD,10,,,,,9.3,240,7,4.83,,7.7,auto,AWD,3318;118799;131037;210988
+land-rover-freelander--2-22-sd4,land-rover-freelander,2 2.2 SD4,diesel,suv,compact,"2.2 дизель, 6-ст. автомат",2200,190,auto,AWD,7.5,,,,,9.5,210,5,4.50,,6.8,auto,AWD,12661;211160
 lexus-es-6-ho-pokolinnia--300h,lexus-es-6-ho-pokolinnia,300h,hybrid,sedan,large,,2500,215,cvt,FWD,5.5,,,,,8.1,150,5,4.90,,6.8,,,
-lexus-es-5-ho-pokolinnia--350,lexus-es-5-ho-pokolinnia,350,petrol,sedan,mid,"3.5 V6 бензин, 6-ст. автомат",3500,272,auto,FWD,10.5,,,,,7.0,150,5,4.85,,5,,,
-lexus-es-6-ho-pokolinnia--350,lexus-es-6-ho-pokolinnia,350,petrol,sedan,mid,"3.5 V6 бензин, 6-ст. автомат",3500,268,auto,FWD,9.5,,,,,7.1,150,5,4.90,,6,,,
+lexus-es-5-ho-pokolinnia--350,lexus-es-5-ho-pokolinnia,350,petrol,sedan,mid,"3.5 V6 бензин, 6-ст. автомат",3500,272,auto,FWD,10.5,,,,,7.0,150,5,4.85,,5,auto,FWD,614;128107;131024;180076;180084;180090
+lexus-es-6-ho-pokolinnia--350,lexus-es-6-ho-pokolinnia,350,petrol,sedan,mid,"3.5 V6 бензин, 6-ст. автомат",3500,268,auto,FWD,9.5,,,,,7.1,150,5,4.90,,6,auto,FWD,180095
 lexus-gx--470,lexus-gx,470,petrol,suv,offroad,"4.7 V8 бензин, 5-ст. автомат",4700,263,auto,AWD,16,,,,,9.0,210,8,4.78,,4,,,
 lexus-is-2-ho-pokolinnia--250,lexus-is-2-ho-pokolinnia,250,petrol,sedan,mid,"2.5 V6 бензин, 6-ст. автомат",2500,208,auto,RWD,10,,,,,8.1,140,5,4.58,,5.1,,,
 lexus-is-2-ho-pokolinnia--300h,lexus-is-2-ho-pokolinnia,300h,hybrid,sedan,mid,,2500,223,cvt,RWD,5.5,,,,,8.4,140,5,4.58,,7,,,
@@ -1147,9 +1147,9 @@ opel-grandland--electric,opel-grandland,Electric,ev,suv,compact,"Електро,
 opel-insignia-a--20-cdti,opel-insignia-a,2.0 CDTI,diesel,wagon,mid,"2.0 дизель, 6-ст. автомат",2000,160,auto,FWD,6,,,,,9.9,150,5,4.91,,5.9,,,
 opel-vectra-c--18,opel-vectra-c,1.8,petrol,sedan,mid,"1.8 бензин, 5-ст. механіка",1800,140,manual,FWD,8.5,,,,,10.1,145,5,4.60,,4.1,,,
 opel-zafira-b--18,opel-zafira-b,1.8,petrol,mpv,compact,"1.8 бензин, 5-ст. механіка",1800,140,manual,FWD,8.5,,,,,11.0,145,7,4.47,,4.2,,,
-peugeot-1007--14,peugeot-1007,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. робот",1400,75,robot,FWD,7.0,,,,,15.0,145,4,3.73,,6,,,
-peugeot-107--10,peugeot-107,1.0,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,68,manual,FWD,4.6,,,,,13.7,140,4,3.43,,6,,,
-peugeot-108--10,peugeot-108,1.0,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,69,manual,FWD,4.3,,,,,14.3,140,4,3.48,,7,,,
+peugeot-1007--14,peugeot-1007,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. робот",1400,75,robot,FWD,7.0,,,,,15.0,145,4,3.73,,6,robot,FWD,194047
+peugeot-107--10,peugeot-107,1.0,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,68,manual,FWD,4.6,,,,,13.7,140,4,3.43,,6,manual,FWD,941;191940;191946
+peugeot-108--10,peugeot-108,1.0,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,69,manual,FWD,4.3,,,,,14.3,140,4,3.48,,7,auto;manual,FWD,130548;133820
 peugeot-206--11,peugeot-206,1.1,petrol,hatch,small,"1.1 бензин, 5-ст. механіка",1100,60,manual,FWD,6.5,,,,,15.6,150,5,3.84,,6,,,
 peugeot-206--14,peugeot-206,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,75,manual,FWD,7.0,,,,,13.4,150,5,3.84,,6,,,
 peugeot-206--14-hdi,peugeot-206,1.4 HDi,diesel,hatch,small,"1.4 турбодизель HDi, 5-ст. механіка",1400,68,manual,FWD,4.6,,,,,14.5,150,5,3.84,,6,,,
@@ -1157,19 +1157,19 @@ peugeot-206--16,peugeot-206,1.6,petrol,hatch,small,"1.6 бензин, 4-ст. а
 peugeot-206--sw-14,peugeot-206,SW 1.4,petrol,wagon,small,"1.4 бензин, 5-ст. механіка",1400,75,manual,FWD,7.1,,,,,14.0,150,5,4.03,,6,,,
 peugeot-206--sedan-14,peugeot-206,седан 1.4,petrol,sedan,small,"1.4 бензин, 5-ст. механіка",1400,75,manual,FWD,7.0,,,,,13.5,150,5,4.19,,6,,,
 peugeot-206--206-14,peugeot-206,206+ 1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,75,manual,FWD,6.8,,,,,13.4,150,5,3.87,,6,,,
-peugeot-207--14,peugeot-207,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,95,manual,FWD,6.8,,,,,12.7,140,5,4.03,,6,,,
-peugeot-207--16,peugeot-207,1.6,petrol,hatch,small,"1.6 бензин, 4-ст. автомат",1600,120,auto,FWD,7.6,,,,,11.0,140,5,4.03,,6,,,
-peugeot-207--16-hdi,peugeot-207,1.6 HDi,diesel,hatch,small,"1.6 турбодизель HDi, 5-ст. механіка",1600,90,manual,FWD,4.6,,,,,12.8,140,5,4.03,,6,,,
-peugeot-207--sw-14,peugeot-207,SW 1.4,petrol,wagon,small,"1.4 бензин, 5-ст. механіка",1400,95,manual,FWD,7.0,,,,,13.0,140,5,4.16,,6,,,
-peugeot-208-1-ho-pokolinnia--12-puretech,peugeot-208-1-ho-pokolinnia,1.2 PureTech,petrol,hatch,small,,1200,100,manual,FWD,5.5,,,,,10.9,140,5,3.96,,9,,,
-peugeot-208-1-ho-pokolinnia--12-vti,peugeot-208-1-ho-pokolinnia,1.2 VTi,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,82,manual,FWD,5.2,,,,,12.2,140,5,3.96,,7,,,
-peugeot-208-1-ho-pokolinnia--16-bluehdi,peugeot-208-1-ho-pokolinnia,1.6 BlueHDi,diesel,hatch,small,"1.6 турбодизель, 5-ст. механіка",1600,100,manual,FWD,3.9,,,,,10.9,140,5,3.96,,7,,,
-peugeot-3008-1-ho-pokolinnia--16-hdi,peugeot-3008-1-ho-pokolinnia,1.6 HDi,diesel,mpv,compact,"1.6 дизель, 6-ст. робот",1600,112,robot,FWD,5.5,,,,,12.5,160,5,4.37,,6.0,,,
-peugeot-307--16,peugeot-307,1.6,petrol,hatch,compact,"1.6 бензин, 4-ст. автомат",1600,109,auto,FWD,8,,,,,11.0,145,5,4.20,,5,,,
-peugeot-308-1-ho-pokolinnia-t7--16-hdi,peugeot-308-1-ho-pokolinnia-t7,1.6 HDi,diesel,hatch,compact,"1.6 дизель, 5-ст. механіка",1600,112,manual,FWD,5,,,,,11.3,145,5,4.28,,5.1,,,
-peugeot-407--20-hdi,peugeot-407,2.0 HDi,diesel,sedan,mid,"2.0 дизель, 6-ст. автомат",2000,136,auto,FWD,6.5,,,,,10.0,145,5,4.68,,4.3,,,
-peugeot-508-1-ho-pokolinnia--16-hdi,peugeot-508-1-ho-pokolinnia,1.6 HDi,diesel,sedan,mid,"1.6 дизель, 6-ст. робот",1600,112,robot,FWD,5,,,,,12.1,145,5,4.79,,5.2,,,
-peugeot-partner--16-hdi,peugeot-partner,1.6 HDi,diesel,mpv,compact,"1.6 дизель, 5-ст. механіка",1600,90,manual,FWD,5.5,,,,,14.0,160,5,4.38,,6.0,,,
+peugeot-207--14,peugeot-207,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,95,manual,FWD,6.8,,,,,12.7,140,5,4.03,,6,manual,FWD,11800;193655;193682
+peugeot-207--16,peugeot-207,1.6,petrol,hatch,small,"1.6 бензин, 4-ст. автомат",1600,120,auto,FWD,7.6,,,,,11.0,140,5,4.03,,6,auto,FWD,11798;12236;12245;26007;193625;193678;193686
+peugeot-207--16-hdi,peugeot-207,1.6 HDi,diesel,hatch,small,"1.6 турбодизель HDi, 5-ст. механіка",1600,90,manual,FWD,4.6,,,,,12.8,140,5,4.03,,6,manual,FWD,12239;12247;41312;114947;193650;193681;229678;229681;229691;229698
+peugeot-207--sw-14,peugeot-207,SW 1.4,petrol,wagon,small,"1.4 бензин, 5-ст. механіка",1400,95,manual,FWD,7.0,,,,,13.0,140,5,4.16,,6,manual,FWD,11800;193655;193682
+peugeot-208-1-ho-pokolinnia--12-puretech,peugeot-208-1-ho-pokolinnia,1.2 PureTech,petrol,hatch,small,,1200,100,manual,FWD,5.5,,,,,10.9,140,5,3.96,,9,manual,FWD,142994;193851
+peugeot-208-1-ho-pokolinnia--12-vti,peugeot-208-1-ho-pokolinnia,1.2 VTi,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,82,manual,FWD,5.2,,,,,12.2,140,5,3.96,,7,manual,FWD,22031;133993
+peugeot-208-1-ho-pokolinnia--16-bluehdi,peugeot-208-1-ho-pokolinnia,1.6 BlueHDi,diesel,hatch,small,"1.6 турбодизель, 5-ст. механіка",1600,100,manual,FWD,3.9,,,,,10.9,140,5,3.96,,7,manual,FWD,142994;193851
+peugeot-3008-1-ho-pokolinnia--16-hdi,peugeot-3008-1-ho-pokolinnia,1.6 HDi,diesel,mpv,compact,"1.6 дизель, 6-ст. робот",1600,112,robot,FWD,5.5,,,,,12.5,160,5,4.37,,6.0,auto;robot,FWD,13013;194350
+peugeot-307--16,peugeot-307,1.6,petrol,hatch,compact,"1.6 бензин, 4-ст. автомат",1600,109,auto,FWD,8,,,,,11.0,145,5,4.20,,5,auto,FWD,193442;193453;193490;193549;193603;193723;193742
+peugeot-308-1-ho-pokolinnia-t7--16-hdi,peugeot-308-1-ho-pokolinnia-t7,1.6 HDi,diesel,hatch,compact,"1.6 дизель, 5-ст. механіка",1600,112,manual,FWD,5,,,,,11.3,145,5,4.28,,5.1,manual,FWD,193753;193776;193796;193808;193815;193866;193895;193995;193997
+peugeot-407--20-hdi,peugeot-407,2.0 HDi,diesel,sedan,mid,"2.0 дизель, 6-ст. автомат",2000,136,auto,FWD,6.5,,,,,10.0,145,5,4.68,,4.3,auto,FWD,195760;196045;196096;196173
+peugeot-508-1-ho-pokolinnia--16-hdi,peugeot-508-1-ho-pokolinnia,1.6 HDi,diesel,sedan,mid,"1.6 дизель, 6-ст. робот",1600,112,robot,FWD,5,,,,,12.1,145,5,4.79,,5.2,robot,FWD,193714;193727;193766;262955
+peugeot-partner--16-hdi,peugeot-partner,1.6 HDi,diesel,mpv,compact,"1.6 дизель, 5-ст. механіка",1600,90,manual,FWD,5.5,,,,,14.0,160,5,4.38,,6.0,manual,FWD,197759;197760;197761;197762
 polestar-2--long-range-dual-performance,polestar-2,Long Range Dual Performance,ev,liftback,mid,"Електро, два мотори, пакет Performance (Öhlins, Brembo)",,476,none,AWD,20.5,,,78,480,4.2,150,5,4.61,,10,,,
 polestar-2--long-range-single-motor,polestar-2,Long Range Single Motor,ev,liftback,mid,"Електро, один мотор",,231,none,FWD,17,,,78,540,7.4,150,5,4.61,,10,,,
 polestar-2--long-range-single-motor-rwd-restailinh,polestar-2,Long Range Single Motor RWD рестайлінг,ev,liftback,mid,"Електро, один задній мотор",,299,none,RWD,16,,,82,650,6.2,150,5,4.61,,11,,,
@@ -1181,9 +1181,9 @@ porsche-cayenne-958--30-diesel,porsche-cayenne-958,3.0 Diesel,diesel,suv,large,"
 porsche-cayenne-957--s-48-v8-benzyn,porsche-cayenne-957,S 4.8 V8 бензин,petrol,suv,large,"4.8 V8 бензин, 6-ст. автомат",4800,385,auto,AWD,15,,,,,6.6,215,5,4.80,,5.1,,,
 porsche-panamera-970--4,porsche-panamera-970,4,petrol,liftback,large,"3.6 V6 бензин, 7-ст. робот PDK",3600,300,robot,AWD,11,,,,,6.1,135,4,4.97,,6.8,,,
 porsche-taycan--rwd,porsche-taycan,RWD,ev,sedan,large,"Електро, один мотор, 800 V",,408,none,RWD,20,,,79,380,5.4,130,4,4.96,2,12.7,,,
-land-rover-range-rover-l405--44-sdv8,land-rover-range-rover-l405,4.4 SDV8,diesel,suv,large,"4.4 V8 дизель, 8-ст. автомат, пневмопідвіска",4400,339,auto,AWD,10,,,,,6.9,220,5,5.00,5,8.5,,,
-land-rover-range-rover-l322--44-tdv8,land-rover-range-rover-l322,4.4 TDV8,diesel,suv,large,"4.4 V8 дизель, 8-ст. автомат, пневмопідвіска",4400,313,auto,AWD,11,,,,,7.8,220,5,4.97,,5.9,,,
-land-rover-range-rover-sport-l320--30-tdv6,land-rover-range-rover-sport-l320,3.0 TDV6,diesel,suv,large,"3.0 V6 дизель, 6-ст. автомат, пневмопідвіска",3000,245,auto,AWD,10,,,,,9.3,220,5,4.79,,5.9,,,
+land-rover-range-rover-l405--44-sdv8,land-rover-range-rover-l405,4.4 SDV8,diesel,suv,large,"4.4 V8 дизель, 8-ст. автомат, пневмопідвіска",4400,339,auto,AWD,10,,,,,6.9,220,5,5.00,5,8.5,auto,AWD,119018;122569;125619;131664;132095
+land-rover-range-rover-l322--44-tdv8,land-rover-range-rover-l322,4.4 TDV8,diesel,suv,large,"4.4 V8 дизель, 8-ст. автомат, пневмопідвіска",4400,313,auto,AWD,11,,,,,7.8,220,5,4.97,,5.9,auto,AWD,1478
+land-rover-range-rover-sport-l320--30-tdv6,land-rover-range-rover-sport-l320,3.0 TDV6,diesel,suv,large,"3.0 V6 дизель, 6-ст. автомат, пневмопідвіска",3000,245,auto,AWD,10,,,,,9.3,220,5,4.79,,5.9,auto,AWD,233065
 renault-5--e-tech-52-kwh,renault-5,E-Tech 52 kWh,ev,hatch,small,"Електро, один мотор",,150,none,FWD,15,,,52,380,8,140,5,3.92,,11.1,,,
 renault-clio-4-ho-pokolinnia--09-tce,renault-clio-4-ho-pokolinnia,0.9 TCe,petrol,hatch,small,"0.9 турбо бензин, 5-ст. механіка",900,90,manual,FWD,5.0,,,,,12.2,130,5,4.06,,7,,,
 renault-clio-4-ho-pokolinnia--10-tce,renault-clio-4-ho-pokolinnia,1.0 TCe,petrol,hatch,small,,1000,100,manual,FWD,5.5,,,,,11.8,130,5,4.06,,9,,,
@@ -1229,14 +1229,14 @@ seat-ibiza-3-ho-pokolinnia--14,seat-ibiza-3-ho-pokolinnia,1.4,petrol,hatch,small
 seat-leon-2-ho-pokolinnia--14-tsi,seat-leon-2-ho-pokolinnia,1.4 TSI,petrol,hatch,compact,"1.4 турбо бензин, 6-ст. механіка",1400,125,manual,FWD,7,,,,,9.5,145,5,4.32,,5,,,
 seat-mii--10,seat-mii,1.0,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,60,manual,FWD,4.5,,,,,14.4,140,4,3.56,,7,,,
 seat-toledo--12-tsi,seat-toledo,1.2 TSI,petrol,liftback,compact,"1.2 турбо бензин, 7-ст. робот DSG",1200,105,robot,FWD,5.5,,,,,10.6,145,5,4.48,,5.9,,,
-skoda-citigo--10,skoda-citigo,1.0,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,60,manual,FWD,4.5,,,,,14.4,140,4,3.56,,7,,,
-skoda-elroq--85,skoda-elroq,85,ev,suv,compact,"Електро, один мотор",,286,none,RWD,16.5,,,77,500,6.6,180,5,4.49,,11.1,,,
+skoda-citigo--10,skoda-citigo,1.0,petrol,hatch,small,"1.0 бензин, 5-ст. механіка",1000,60,manual,FWD,4.5,,,,,14.4,140,4,3.56,,7,manual,FWD,176333;176344;176346;176350;176353
+skoda-elroq--85,skoda-elroq,85,ev,suv,compact,"Електро, один мотор",,286,none,RWD,16.5,,,77,500,6.6,180,5,4.49,,11.1,auto;none,AWD;RWD,262054;262055
 skoda-enyaq--iv-60,skoda-enyaq,iV 60,ev,suv,mid,"Електро, один мотор",,180,none,RWD,17,,,58,360,8.7,170,5,4.65,,11.1,,,
-skoda-fabia-1-ho-pokolinnia--12,skoda-fabia-1-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,64,manual,FWD,6.3,,,,,16.5,140,5,3.97,,6,,,
-skoda-fabia-2-ho-pokolinnia--12,skoda-fabia-2-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,70,manual,FWD,6,,,,,14.9,145,5,4.00,,5.2,,,
-skoda-fabia-1-ho-pokolinnia--14,skoda-fabia-1-ho-pokolinnia,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,75,manual,FWD,6.8,,,,,14.1,140,5,3.97,,6,,,
-skoda-fabia-2-ho-pokolinnia--14,skoda-fabia-2-ho-pokolinnia,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,86,manual,FWD,6.6,,,,,12.1,150,5,4.0,,6,,,
-skoda-fabia-2-ho-pokolinnia--combi-16-tdi,skoda-fabia-2-ho-pokolinnia,Combi 1.6 TDI,diesel,wagon,small,"1.6 турбодизель, 5-ст. механіка",1600,90,manual,FWD,4.3,,,,,11.5,150,5,4.25,,6,,,
+skoda-fabia-1-ho-pokolinnia--12,skoda-fabia-1-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,64,manual,FWD,6.3,,,,,16.5,140,5,3.97,,6,manual,FWD,138707;138715;138717;138724;138729
+skoda-fabia-2-ho-pokolinnia--12,skoda-fabia-2-ho-pokolinnia,1.2,petrol,hatch,small,"1.2 бензин, 5-ст. механіка",1200,70,manual,FWD,6,,,,,14.9,145,5,4.00,,5.2,manual,FWD,644;664;131515;131517
+skoda-fabia-1-ho-pokolinnia--14,skoda-fabia-1-ho-pokolinnia,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,75,manual,FWD,6.8,,,,,14.1,140,5,3.97,,6,manual,FWD,138709;138718;138730
+skoda-fabia-2-ho-pokolinnia--14,skoda-fabia-2-ho-pokolinnia,1.4,petrol,hatch,small,"1.4 бензин, 5-ст. механіка",1400,86,manual,FWD,6.6,,,,,12.1,150,5,4.0,,6,manual,FWD,649;670;132028;132030;176826
+skoda-fabia-2-ho-pokolinnia--combi-16-tdi,skoda-fabia-2-ho-pokolinnia,Combi 1.6 TDI,diesel,wagon,small,"1.6 турбодизель, 5-ст. механіка",1600,90,manual,FWD,4.3,,,,,11.5,150,5,4.25,,6,manual,FWD,176770;261009
 skoda-kodiaq-2-ho-pokolinnia--20-tdi,skoda-kodiaq-2-ho-pokolinnia,2.0 TDI,diesel,suv,mid,"2.0 дизель, 7-ст. робот DSG",2000,193,robot,AWD,6,,,,,7.8,190,7,4.76,,9.8,,,
 skoda-kodiaq-1-ho-pokolinnia--20-tdi-4x4,skoda-kodiaq-1-ho-pokolinnia,2.0 TDI 4x4,diesel,suv,mid,"2.0 дизель, 7-ст. робот DSG",2000,190,robot,AWD,6.5,,,,,8.6,190,7,4.70,,6.8,,,
 skoda-octavia-4-ho-pokolinnia--14-tsi,skoda-octavia-4-ho-pokolinnia,1.4 TSI,petrol,liftback,compact,"1.4 турбо бензин, 8-ст. автомат",1400,150,auto,FWD,6.5,,,,,8.6,145,5,4.69,,7.7,,,
@@ -1365,15 +1365,15 @@ vw-polo-6-ho-pokolinnia--gti,vw-polo-6-ho-pokolinnia,GTI,petrol,hatch,small,"2.0
 skoda-octavia-3-ho-pokolinnia-a7--rs-20-tsi,skoda-octavia-3-ho-pokolinnia-a7,RS 2.0 TSI,petrol,liftback,compact,"2.0 турбо бензин, 6-ст. робот DSG",1984,230,robot,FWD,7,,,,,6.8,135,5,4.69,,6,,,
 skoda-octavia-3-ho-pokolinnia-a7--rs-20-tdi,skoda-octavia-3-ho-pokolinnia-a7,RS 2.0 TDI,diesel,liftback,compact,"2.0 турбодизель, 6-ст. робот DSG",1968,184,robot,FWD,5,,,,,8.0,135,5,4.69,,6,,,
 skoda-octavia-4-ho-pokolinnia--rs-20-tsi,skoda-octavia-4-ho-pokolinnia,RS 2.0 TSI,petrol,liftback,compact,"2.0 турбо бензин, 7-ст. робот DSG",1984,245,robot,FWD,7,,,,,6.7,135,5,4.7,,6.5,,,
-ford-focus-3-ho-pokolinnia--st-20,ford-focus-3-ho-pokolinnia,ST 2.0,petrol,hatch,compact,"2.0 турбо бензин, 6-ст. механіка",1999,250,manual,FWD,7.8,,,,,6.5,130,5,4.36,,8,,,
-ford-focus-3-ho-pokolinnia--rs-23,ford-focus-3-ho-pokolinnia,RS 2.3,petrol,hatch,compact,"2.3 турбо бензин, 6-ст. механіка",2261,350,manual,AWD,9.5,,,,,4.7,125,5,4.39,,7.5,,,
+ford-focus-3-ho-pokolinnia--st-20,ford-focus-3-ho-pokolinnia,ST 2.0,petrol,hatch,compact,"2.0 турбо бензин, 6-ст. механіка",1999,250,manual,FWD,7.8,,,,,6.5,130,5,4.36,,8,manual,FWD,173989;174047;174140
+ford-focus-3-ho-pokolinnia--rs-23,ford-focus-3-ho-pokolinnia,RS 2.3,petrol,hatch,compact,"2.3 турбо бензин, 6-ст. механіка",2261,350,manual,AWD,9.5,,,,,4.7,125,5,4.39,,7.5,manual,AWD,174138
 renault-megane-3-ho-pokolinnia--rs-20t,renault-megane-3-ho-pokolinnia,RS 2.0T,petrol,hatch,compact,"2.0 турбо бензин, 6-ст. механіка",1998,265,manual,FWD,8.2,,,,,6.0,125,5,4.3,,8,,,
 renault-megane-4-ho-pokolinnia--rs-18-tce,renault-megane-4-ho-pokolinnia,RS 1.8 TCe,petrol,hatch,compact,"1.8 турбо бензин, 6-ст. робот EDC",1798,280,robot,FWD,7.5,,,,,5.8,125,5,4.36,,7.5,,,
-honda-civic-10-ho-pokolinnia--type-r-fk8,honda-civic-10-ho-pokolinnia,Type R FK8,petrol,hatch,compact,"2.0 турбо бензин, 6-ст. механіка",1996,320,manual,FWD,8.5,,,,,5.8,125,5,4.56,,6.5,,,
+honda-civic-10-ho-pokolinnia--type-r-fk8,honda-civic-10-ho-pokolinnia,Type R FK8,petrol,hatch,compact,"2.0 турбо бензин, 6-ст. механіка",1996,320,manual,FWD,8.5,,,,,5.8,125,5,4.56,,6.5,manual,FWD,178884;179026
 subaru-wrx-va--sti-25t,subaru-wrx-va,STI 2.5T,petrol,sedan,compact,"2.5 турбо бензин опозитний, 6-ст. механіка",2457,300,manual,AWD,11,,,,,5.2,135,5,4.6,,6.5,,,
 mini-cooper-f56--s-20t,mini-cooper-f56,S 2.0T,petrol,hatch,small,"2.0 турбо бензин, 7-ст. робот",1998,192,robot,FWD,6,,,,,6.8,130,5,3.85,,7.6,,,
 peugeot-308-2-ho-pokolinnia-t9--gti-16-thp,peugeot-308-2-ho-pokolinnia-t9,GTi 1.6 THP,petrol,hatch,compact,"1.6 турбо бензин, 6-ст. механіка",1598,270,manual,FWD,7,,,,,6.0,120,5,4.25,,8,,,
 seat-leon-3-ho-pokolinnia--cupra-20-tsi,seat-leon-3-ho-pokolinnia,Cupra 2.0 TSI,petrol,hatch,compact,"2.0 турбо бензин, 6-ст. робот DSG",1984,290,robot,FWD,7.5,,,,,5.7,130,5,4.27,,7.5,,,
-hyundai-i30-pd--n-20t,hyundai-i30-pd,N 2.0T,petrol,hatch,compact,"2.0 турбо бензин, 6-ст. механіка",1998,275,manual,FWD,8,,,,,6.1,135,5,4.34,,7,,,
+hyundai-i30-pd--n-20t,hyundai-i30-pd,N 2.0T,petrol,hatch,compact,"2.0 турбо бензин, 6-ст. механіка",1998,275,manual,FWD,8,,,,,6.1,135,5,4.34,,7,manual,FWD,176568;176573
 kia-ceed-cd--gt-16-t-gdi,kia-ceed-cd,GT 1.6 T-GDI,petrol,hatch,compact,"1.6 турбо бензин, 7-ст. робот DCT",1591,204,robot,FWD,7.3,,,,,7.2,135,5,4.31,,7,,,
-hyundai-kona-1-ho-pokolinnia--n-20t,hyundai-kona-1-ho-pokolinnia,N 2.0T,petrol,suv,small,"2.0 турбо бензин, 8-ст. робот DCT",1998,280,robot,FWD,8.5,,,,,5.5,140,5,4.22,,7.6,,,
+hyundai-kona-1-ho-pokolinnia--n-20t,hyundai-kona-1-ho-pokolinnia,N 2.0T,petrol,suv,small,"2.0 турбо бензин, 8-ст. робот DCT",1998,280,robot,FWD,8.5,,,,,5.5,140,5,4.22,,7.6,robot,FWD,176176

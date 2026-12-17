@@ -1,17 +1,17 @@
 model_key,brand,model,ria_model_id
-alfa-romeo-stelvio,Alfa Romeo,Stelvio,
+alfa-romeo-stelvio,Alfa Romeo,Stelvio,49962
 jeep-renegade,Jeep,Renegade,
-fiat-500e,Fiat,500e,
+fiat-500e,Fiat,500e,56590
 nissan-qashqai,Nissan,Qashqai,
-bmw-3-series,BMW,3 Series,
-hyundai-ioniq-5,Hyundai,Ioniq 5,
+bmw-3-series,BMW,3 Series,3219
+hyundai-ioniq-5,Hyundai,Ioniq 5,62845
 nissan-leaf,Nissan,Leaf,
 vw-golf,VW,Golf,
 renault-zoe,Renault,Zoe,
-hyundai-ioniq,Hyundai,Ioniq,
+hyundai-ioniq,Hyundai,Ioniq,50018
 chevrolet-bolt,Chevrolet,Bolt,
 vw-id3,VW,ID.3,
-hyundai-kona,Hyundai,Kona,
+hyundai-kona,Hyundai,Kona,51933
 kia-niro,Kia,Niro,
 tesla-model-3,Tesla,Model 3,
 toyota-prius,Toyota,Prius,
@@ -22,138 +22,138 @@ toyota-camry,Toyota,Camry,
 renault-logan,Renault,Logan,
 renault-duster,Renault,Duster,
 kia-forte,Kia,Forte,
-hyundai-elantra,Hyundai,Elantra,
-hyundai-accent,Hyundai,Accent,
-dacia-sandero,Dacia,Sandero,
-skoda-fabia,Skoda,Fabia,
-honda-civic,Honda,Civic,
+hyundai-elantra,Hyundai,Elantra,3086
+hyundai-accent,Hyundai,Accent,1258
+dacia-sandero,Dacia,Sandero,3166
+skoda-fabia,Skoda,Fabia,649
+honda-civic,Honda,Civic,265
 mazda-3,Mazda,3,
-hyundai-tucson,Hyundai,Tucson,
+hyundai-tucson,Hyundai,Tucson,1268
 skoda-octavia,Skoda,Octavia,652
 toyota-c-hr,Toyota,C-HR,
 suzuki-vitara,Suzuki,Vitara,
 mazda-cx-5,Mazda,CX-5,
 toyota-rav4,Toyota,RAV4,
-honda-hr-v,Honda,HR-V,
-honda-cr-v,Honda,CR-V,
-alfa-romeo-tonale,Alfa Romeo,Tonale,
-alfa-romeo-junior-elettrica,Alfa Romeo,Junior Elettrica,
+honda-hr-v,Honda,HR-V,271
+honda-cr-v,Honda,CR-V,269
+alfa-romeo-tonale,Alfa Romeo,Tonale,63271
+alfa-romeo-junior-elettrica,Alfa Romeo,Junior Elettrica,1963
 suzuki-swift,Suzuki,Swift,
 abarth-595,Abarth,595,
 mini-cooper,Mini,Cooper,
 suzuki-jimny,Suzuki,Jimny,
-alfa-romeo-giulia,Alfa Romeo,Giulia,
-ford-fusion,Ford,Fusion,
-chevrolet-bolt-euv,Chevrolet,Bolt EUV,
-ford-mustang-mach-e,Ford,Mustang Mach-E,
-ford-escape,Ford,Escape,
-ford-maverick,Ford,Maverick,
-chevrolet-camaro,Chevrolet,Camaro,
+alfa-romeo-giulia,Alfa Romeo,Giulia,1954
+ford-fusion,Ford,Fusion,241
+chevrolet-bolt-euv,Chevrolet,Bolt EUV,63545
+ford-mustang-mach-e,Ford,Mustang Mach-E,60585
+ford-escape,Ford,Escape,1183
+ford-maverick,Ford,Maverick,245
+chevrolet-camaro,Chevrolet,Camaro,111
 jeep-wrangler,Jeep,Wrangler,
 kia-soul,Kia,Soul,
 kia-ev6,Kia,EV6,
-hyundai-ioniq-6,Hyundai,Ioniq 6,
+hyundai-ioniq-6,Hyundai,Ioniq 6,64263
 kia-sorento,Kia,Sorento,
 kia-stinger,Kia,Stinger,
 genesis-g70,Genesis,G70,
 tesla-model-y,Tesla,Model Y,
 vw-t-roc,VW,T-Roc,
-peugeot-208,Peugeot,208,
+peugeot-208,Peugeot,208,40486
 renault-clio,Renault,Clio,
 toyota-yaris-cross,Toyota,Yaris Cross,
 vw-tiguan,VW,Tiguan,
 opel-corsa,Opel,Corsa,
-ford-puma,Ford,Puma,
-peugeot-2008,Peugeot,2008,
-fiat-500,Fiat,500,
+ford-puma,Ford,Puma,249
+peugeot-2008,Peugeot,2008,43047
+fiat-500,Fiat,500,1156
 vw-polo,VW,Polo,
-bmw-x1,BMW,X1,
+bmw-x1,BMW,X1,3597
 mercedes-glc,Mercedes,GLC,
-audi-a3,Audi,A3,
+audi-a3,Audi,A3,46
 mercedes-a-class,Mercedes,A-Class,
-audi-q3,Audi,Q3,
-skoda-kodiaq,Skoda,Kodiaq,
-skoda-kamiq,Skoda,Kamiq,
-dacia-jogger,Dacia,Jogger,
+audi-q3,Audi,Q3,35548
+skoda-kodiaq,Skoda,Kodiaq,49223
+skoda-kamiq,Skoda,Kamiq,56023
+dacia-jogger,Dacia,Jogger,63439
 toyota-aygo-x,Toyota,Aygo X,
-citro-n-c3,Citroën,C3,
-peugeot-3008,Peugeot,3008,
+citro-n-c3,Citroën,C3,128
+peugeot-3008,Peugeot,3008,32556
 renault-captur,Renault,Captur,
 volvo-xc40,Volvo,XC40,
 volvo-xc60,Volvo,XC60,
-bmw-x3,BMW,X3,
+bmw-x3,BMW,X3,1866
 mercedes-c-class,Mercedes,C-Class,
-audi-a4,Audi,A4,
-skoda-superb,Skoda,Superb,
+audi-a4,Audi,A4,47
+skoda-superb,Skoda,Superb,3167
 vw-passat,VW,Passat,
 kia-ceed,Kia,Ceed,
-hyundai-i30,Hyundai,i30,
+hyundai-i30,Hyundai,i30,2772
 nissan-juke,Nissan,Juke,
 mg-zs,MG,ZS,
 cupra-formentor,Cupra,Formentor,
-bmw-1-series,BMW,1 Series,
-dacia-spring,Dacia,Spring,
+bmw-1-series,BMW,1 Series,2161
+dacia-spring,Dacia,Spring,63603
 renault-megane,Renault,Megane,
-skoda-enyaq,Skoda,Enyaq,
-fiat-panda,Fiat,Panda,
-ford-focus,Ford,Focus,
+skoda-enyaq,Skoda,Enyaq,70205
+fiat-panda,Fiat,Panda,223
+ford-focus,Ford,Focus,240
 opel-astra,Opel,Astra,
 mercedes-gla,Mercedes,GLA,
-bmw-5-series,BMW,5 Series,
+bmw-5-series,BMW,5 Series,2319
 mercedes-e-class,Mercedes,E-Class,
-audi-q5,Audi,Q5,
-land-rover-range-rover-evoque,Land Rover,Range Rover Evoque,
+audi-q5,Audi,Q5,3222
+land-rover-range-rover-evoque,Land Rover,Range Rover Evoque,35857
 jeep-compass,Jeep,Compass,
-lexus-nx,Lexus,NX,
-lexus-rx,Lexus,RX,
-ford-f-150,Ford,F-150,
-chevrolet-silverado,Chevrolet,Silverado,
+lexus-nx,Lexus,NX,44191
+lexus-rx,Lexus,RX,358
+ford-f-150,Ford,F-150,2103
+chevrolet-silverado,Chevrolet,Silverado,1853
 ram-1500,Ram,1500,
-chevrolet-equinox,Chevrolet,Equinox,
+chevrolet-equinox,Chevrolet,Equinox,1049
 toyota-tacoma,Toyota,Tacoma,
-ford-explorer,Ford,Explorer,
+ford-explorer,Ford,Explorer,238
 jeep-grand-cherokee,Jeep,Grand Cherokee,
 subaru-xv,Subaru,XV,
-honda-accord,Honda,Accord,
+honda-accord,Honda,Accord,262
 subaru-outback,Subaru,Outback,
 toyota-highlander,Toyota,Highlander,
 nissan-sentra,Nissan,Sentra,
-hyundai-santa-fe,Hyundai,Santa Fe,
+hyundai-santa-fe,Hyundai,Santa Fe,293
 kia-telluride,Kia,Telluride,
-ford-bronco-sport,Ford,Bronco Sport,
+ford-bronco-sport,Ford,Bronco Sport,63432
 toyota-tundra,Toyota,Tundra,
 mazda-cx-30,Mazda,CX-30,
-chevrolet-malibu,Chevrolet,Malibu,
+chevrolet-malibu,Chevrolet,Malibu,1054
 dodge-charger,Dodge,Charger,
 toyota-sienna,Toyota,Sienna,
-honda-odyssey,Honda,Odyssey,
-chrysler-pacifica,Chrysler,Pacifica,
+honda-odyssey,Honda,Odyssey,1243
+chrysler-pacifica,Chrysler,Pacifica,1070
 jeep-cherokee,Jeep,Cherokee,
 nissan-altima,Nissan,Altima,
 vw-jetta,VW,Jetta,
 vw-atlas,VW,Atlas,
-hyundai-sonata,Hyundai,Sonata,
+hyundai-sonata,Hyundai,Sonata,295
 kia-k5,Kia,K5,
 toyota-4runner,Toyota,4Runner,
 subaru-forester,Subaru,Forester,
-chevrolet-traverse,Chevrolet,Traverse,
-ford-edge,Ford,Edge,
-lexus-es,Lexus,ES,
-honda-pilot,Honda,Pilot,
-hyundai-palisade,Hyundai,Palisade,
+chevrolet-traverse,Chevrolet,Traverse,3229
+ford-edge,Ford,Edge,1945
+lexus-es,Lexus,ES,1343
+honda-pilot,Honda,Pilot,1247
+hyundai-palisade,Hyundai,Palisade,60031
 toyota-corolla-cross,Toyota,Corolla Cross,
 toyota-land-cruiser-prado,Toyota,Land Cruiser Prado,
 toyota-hilux,Toyota,Hilux,
-honda-jazz,Honda,Jazz,
+honda-jazz,Honda,Jazz,274
 nissan-note,Nissan,Note,
 mazda-6,Mazda,6,
 mitsubishi-eclipse-cross,Mitsubishi,Eclipse Cross,
 suzuki-sx4,Suzuki,SX4,
-hyundai-creta,Hyundai,Creta,
-hyundai-grandeur,Hyundai,Grandeur,
+hyundai-creta,Hyundai,Creta,49259
+hyundai-grandeur,Hyundai,Grandeur,2186
 kia-carnival,Kia,Carnival,
 kia-seltos,Kia,Seltos,
-hyundai-venue,Hyundai,Venue,
+hyundai-venue,Hyundai,Venue,58455
 byd-song,BYD,Song,
 byd-dolphin,BYD,Dolphin,
 byd-seagull,BYD,Seagull,
@@ -168,8 +168,8 @@ geely-coolray,Geely,Coolray,
 changan-cs55,Changan,CS55,
 mg-hs,MG,HS,
 chery-tiggo-4,Chery,Tiggo 4,
-isuzu-d-max,Isuzu,D-Max,
-lexus-ux,Lexus,UX,
+isuzu-d-max,Isuzu,D-Max,28479
+lexus-ux,Lexus,UX,53871
 infiniti-qx50,Infiniti,QX50,
 kia-ev3,Kia,EV3,
 nissan-ariya,Nissan,Ariya,
@@ -177,32 +177,32 @@ toyota-bz4x,Toyota,bZ4X,
 toyota-venza-harrier,Toyota,Venza / Harrier,
 genesis-gv70,Genesis,GV70,
 genesis-gv60,Genesis,GV60,
-audi-q4-e-tron,Audi,Q4 e-tron,
+audi-q4-e-tron,Audi,Q4 e-tron,60289
 polestar-2,Polestar,2,
 polestar-3,Polestar,3,
 lincoln-corsair,Lincoln,Corsair,
 acura-rdx,Acura,RDX,
 mazda-cx-60,Mazda,CX-60,
 jaguar-i-pace,Jaguar,I-Pace,
-land-rover-discovery-sport,Land Rover,Discovery Sport,
-land-rover-range-rover-velar,Land Rover,Range Rover Velar,
-land-rover-defender,Land Rover,Defender,
+land-rover-discovery-sport,Land Rover,Discovery Sport,45955
+land-rover-range-rover-velar,Land Rover,Range Rover Velar,51016
+land-rover-defender,Land Rover,Defender,34912
 rivian-r1t,Rivian,R1T,
 rivian-r1s,Rivian,R1S,
 kia-ev9,Kia,EV9,
-chevrolet-blazer,Chevrolet,Blazer,
+chevrolet-blazer,Chevrolet,Blazer,110
 subaru-solterra,Subaru,Solterra,
-honda-e-ns1,Honda,e:NS1,
-honda-e-np1,Honda,e:NP1,
+honda-e-ns1,Honda,e:NS1,64096
+honda-e-np1,Honda,e:NP1,65059
 zeekr-x,Zeekr,X,
-audi-e-tron,Audi,e-tron,
-audi-q8-e-tron,Audi,Q8 e-tron,
+audi-e-tron,Audi,e-tron,56328
+audi-q8-e-tron,Audi,Q8 e-tron,64480
 mercedes-eqc,Mercedes,EQC,
 mercedes-eqa,Mercedes,EQA,
 mercedes-eqb,Mercedes,EQB,
 mercedes-eqe,Mercedes,EQE,
-bmw-ix3,BMW,iX3,
-bmw-ix,BMW,iX,
+bmw-ix3,BMW,iX3,61275
+bmw-ix,BMW,iX,62701
 tesla-model-x,Tesla,Model X,
 volvo-ex30,Volvo,EX30,
 volvo-c40,Volvo,C40,
@@ -213,8 +213,8 @@ renault-scenic,Renault,Scenic,
 smart-1,Smart,#1,
 nio-el6,Nio,EL6,
 avatr-11,Avatr,11,
-lexus-rz,Lexus,RZ,
-cadillac-lyriq,Cadillac,Lyriq,
+lexus-rz,Lexus,RZ,63701
+cadillac-lyriq,Cadillac,Lyriq,66852
 porsche-macan,Porsche,Macan,
 opel-mokka,Opel,Mokka,
 mazda-mx-30,Mazda,MX-30,
@@ -243,27 +243,27 @@ vw-id-buzz,VW,ID. Buzz,
 vw-multivan,VW,Multivan,
 vw-caddy,VW,Caddy,
 vw-amarok,VW,Amarok,
-hyundai-i10,Hyundai,i10,
-hyundai-i20,Hyundai,i20,
-hyundai-bayon,Hyundai,Bayon,
-hyundai-staria,Hyundai,Staria,
+hyundai-i10,Hyundai,i10,2770
+hyundai-i20,Hyundai,i20,2771
+hyundai-bayon,Hyundai,Bayon,63616
+hyundai-staria,Hyundai,Staria,63028
 kia-picanto,Kia,Picanto,
 kia-rio,Kia,Rio,
 kia-stonic,Kia,Stonic,
 kia-xceed,Kia,XCeed,
 kia-sportage,Kia,Sportage,
-ford-fiesta,Ford,Fiesta,
-ford-kuga,Ford,Kuga,
-ford-bronco,Ford,Bronco,
-ford-expedition,Ford,Expedition,
-ford-ranger,Ford,Ranger,
-ford-mustang,Ford,Mustang,
-ford-tourneo-custom,Ford,Tourneo Custom,
-honda-zr-v,Honda,ZR-V,
-honda-passport,Honda,Passport,
-honda-ridgeline,Honda,Ridgeline,
-honda-e,Honda,e,
-honda-prologue,Honda,Prologue,
+ford-fiesta,Ford,Fiesta,239
+ford-kuga,Ford,Kuga,2874
+ford-bronco,Ford,Bronco,2776
+ford-expedition,Ford,Expedition,1170
+ford-ranger,Ford,Ranger,1171
+ford-mustang,Ford,Mustang,2047
+ford-tourneo-custom,Ford,Tourneo Custom,41503
+honda-zr-v,Honda,ZR-V,63675
+honda-passport,Honda,Passport,1246
+honda-ridgeline,Honda,Ridgeline,2724
+honda-e,Honda,e,59938
+honda-prologue,Honda,Prologue,66604
 nissan-micra,Nissan,Micra,
 nissan-kicks,Nissan,Kicks,
 nissan-x-trail,Nissan,X-Trail,
@@ -275,13 +275,13 @@ nissan-frontier,Nissan,Frontier,
 nissan-navara,Nissan,Navara,
 nissan-maxima,Nissan,Maxima,
 nissan-z,Nissan,Z,
-chevrolet-spark,Chevrolet,Spark,
-chevrolet-trax,Chevrolet,Trax,
-chevrolet-trailblazer,Chevrolet,Trailblazer,
-chevrolet-tahoe,Chevrolet,Tahoe,
-chevrolet-suburban,Chevrolet,Suburban,
-chevrolet-colorado,Chevrolet,Colorado,
-chevrolet-corvette,Chevrolet,Corvette,
+chevrolet-spark,Chevrolet,Spark,33345
+chevrolet-trax,Chevrolet,Trax,49443
+chevrolet-trailblazer,Chevrolet,Trailblazer,32143
+chevrolet-tahoe,Chevrolet,Tahoe,2070
+chevrolet-suburban,Chevrolet,Suburban,1855
+chevrolet-colorado,Chevrolet,Colorado,1856
+chevrolet-corvette,Chevrolet,Corvette,112
 gmc-terrain,GMC,Terrain,
 gmc-acadia,GMC,Acadia,
 gmc-sierra,GMC,Sierra,
@@ -290,11 +290,11 @@ gmc-hummer,GMC,Hummer,
 buick-encore-gx,Buick,Encore GX,
 buick-envision,Buick,Envision,
 buick-enclave,Buick,Enclave,
-cadillac-xt4,Cadillac,XT4,
-cadillac-xt5,Cadillac,XT5,
-cadillac-xt6,Cadillac,XT6,
-cadillac-escalade,Cadillac,Escalade,
-cadillac-ct5,Cadillac,CT5,
+cadillac-xt4,Cadillac,XT4,54122
+cadillac-xt5,Cadillac,XT5,47630
+cadillac-xt6,Cadillac,XT6,59871
+cadillac-escalade,Cadillac,Escalade,1026
+cadillac-ct5,Cadillac,CT5,61692
 lincoln-nautilus,Lincoln,Nautilus,
 lincoln-aviator,Lincoln,Aviator,
 lincoln-navigator,Lincoln,Navigator,
@@ -302,24 +302,24 @@ dodge-durango,Dodge,Durango,
 dodge-challenger,Dodge,Challenger,
 dodge-hornet,Dodge,Hornet,
 ram-2500,Ram,2500,
-chrysler-300,Chrysler,300,
+chrysler-300,Chrysler,300,43394
 jeep-wagoneer,Jeep,Wagoneer,
 jeep-gladiator,Jeep,Gladiator,
 tesla-model-s,Tesla,Model S,
 tesla-cybertruck,Tesla,Cybertruck,
-bmw-ix1,BMW,iX1,
-bmw-x2,BMW,X2,
-bmw-x4,BMW,X4,
-bmw-x5,BMW,X5,
-bmw-x6,BMW,X6,
-bmw-x7,BMW,X7,
-bmw-i4,BMW,i4,
-bmw-i5,BMW,i5,
-bmw-7-series,BMW,7 Series,
-bmw-m3,BMW,M3,
-bmw-m2,BMW,M2,
-bmw-z4,BMW,Z4,
-bmw-2-series,BMW,2 Series,
+bmw-ix1,BMW,iX1,63528
+bmw-x2,BMW,X2,42029
+bmw-x4,BMW,X4,43735
+bmw-x5,BMW,X5,96
+bmw-x6,BMW,X6,2153
+bmw-x7,BMW,X7,49169
+bmw-i4,BMW,i4,63124
+bmw-i5,BMW,i5,65411
+bmw-7-series,BMW,7 Series,18490
+bmw-m3,BMW,M3,3292
+bmw-m2,BMW,M2,44856
+bmw-z4,BMW,Z4,99
+bmw-2-series,BMW,2 Series,43023
 mercedes-cla,Mercedes,CLA,
 mercedes-s-class,Mercedes,S-Class,
 mercedes-glb,Mercedes,GLB,
@@ -330,17 +330,17 @@ mercedes-eqs,Mercedes,EQS,
 mercedes-v-class,Mercedes,V-Class,
 mercedes-sprinter,Mercedes,Sprinter,
 mercedes-citan,Mercedes,Citan,
-audi-a1,Audi,A1,
-audi-s3-sportback,Audi,S3 Sportback,
-audi-a5-sportback,Audi,A5 Sportback,
-audi-a6,Audi,A6,
-audi-a6-allroad,Audi,A6 allroad,
-audi-a8,Audi,A8,
-audi-q2,Audi,Q2,
-audi-q3-sportback,Audi,Q3 Sportback,
-audi-q5-sportback,Audi,Q5 Sportback,
-audi-q7,Audi,Q7,
-audi-q8,Audi,Q8,
+audi-a1,Audi,A1,31914
+audi-s3-sportback,Audi,S3 Sportback,33407
+audi-a5-sportback,Audi,A5 Sportback,62310
+audi-a6,Audi,A6,49
+audi-a6-allroad,Audi,A6 allroad,3460
+audi-a8,Audi,A8,51
+audi-q2,Audi,Q2,49591
+audi-q3-sportback,Audi,Q3 Sportback,62596
+audi-q5-sportback,Audi,Q5 Sportback,62612
+audi-q7,Audi,Q7,1943
+audi-q8,Audi,Q8,54664
 audi-rs,Audi,RS,
 porsche-cayenne,Porsche,Cayenne,
 porsche-panamera,Porsche,Panamera,
@@ -352,17 +352,17 @@ volvo-ex40,Volvo,EX40,
 volvo-s60,Volvo,S60,
 volvo-v60-cross-country,Volvo,V60 Cross Country,
 volvo-v90-cross-country,Volvo,V90 Cross Country,
-land-rover-range-rover-sport,Land Rover,Range Rover Sport,
-land-rover-range-rover,Land Rover,Range Rover,
-land-rover-discovery,Land Rover,Discovery,
+land-rover-range-rover-sport,Land Rover,Range Rover Sport,3117
+land-rover-range-rover,Land Rover,Range Rover,351
+land-rover-discovery,Land Rover,Discovery,348
 jaguar-f-pace,Jaguar,F-Pace,
 jaguar-e-pace,Jaguar,E-Pace,
 jaguar-xf,Jaguar,XF,
 jaguar-f-type,Jaguar,F-Type,
 mini-countryman,Mini,Countryman,
 mini-john-cooper-works,Mini,John Cooper Works,
-skoda-scala,Skoda,Scala,
-skoda-karoq,Skoda,Karoq,
+skoda-scala,Skoda,Scala,59874
+skoda-karoq,Skoda,Karoq,51759
 seat-ibiza,Seat,Ibiza,
 seat-arona,Seat,Arona,
 seat-leon,Seat,Leon,
@@ -373,27 +373,27 @@ renault-arkana,Renault,Arkana,
 renault-austral,Renault,Austral,
 renault-kadjar,Renault,Kadjar,
 renault-koleos,Renault,Koleos,
-dacia-duster,Dacia,Duster,
+dacia-duster,Dacia,Duster,157
 renault-espace,Renault,Espace,
 renault-kangoo,Renault,Kangoo,
-peugeot-308,Peugeot,308,
-peugeot-5008,Peugeot,5008,
-peugeot-508,Peugeot,508,
-peugeot-rifter,Peugeot,Rifter,
-citro-n-c3-aircross,Citroën,C3 Aircross,
-citro-n-c4,Citroën,C4,
-citro-n-c5-aircross,Citroën,C5 Aircross,
-citro-n-c5-x,Citroën,C5 X,
-citro-n-berlingo,Citroën,Berlingo,
+peugeot-308,Peugeot,308,2109
+peugeot-5008,Peugeot,5008,37765
+peugeot-508,Peugeot,508,37293
+peugeot-rifter,Peugeot,Rifter,53749
+citro-n-c3-aircross,Citroën,C3 Aircross,53478
+citro-n-c4,Citroën,C4,1082
+citro-n-c5-aircross,Citroën,C5 Aircross,53270
+citro-n-c5-x,Citroën,C5 X,63433
+citro-n-berlingo,Citroën,Berlingo,59440
 opel-crossland,Opel,Crossland,
 opel-grandland,Opel,Grandland,
 opel-insignia,Opel,Insignia,
 opel-zafira-life,Opel,Zafira Life,
 ds-7-e-tense,DS,7 E-Tense,
 ds-4,DS,4,
-fiat-tipo,Fiat,Tipo,
-fiat-500x,Fiat,500X,
-fiat-600e,Fiat,600e,
+fiat-tipo,Fiat,Tipo,230
+fiat-500x,Fiat,500X,46210
+fiat-600e,Fiat,600e,68411
 fiat-dobl,Fiat,Doblò,
 mazda-2,Mazda,2,
 mazda-cx-3,Mazda,CX-3,
@@ -407,12 +407,12 @@ mitsubishi-asx,Mitsubishi,ASX,
 mitsubishi-pajero-sport,Mitsubishi,Pajero Sport,
 mitsubishi-l200,Mitsubishi,L200,
 suzuki-ignis,Suzuki,Ignis,
-lexus-lbx,Lexus,LBX,
-lexus-is,Lexus,IS,
-lexus-gx,Lexus,GX,
-lexus-lx,Lexus,LX,
-lexus-ls,Lexus,LS,
-lexus-tx,Lexus,TX,
+lexus-lbx,Lexus,LBX,65499
+lexus-is,Lexus,IS,354
+lexus-gx,Lexus,GX,1895
+lexus-lx,Lexus,LX,1344
+lexus-ls,Lexus,LS,356
+lexus-tx,Lexus,TX,65524
 genesis-g80,Genesis,G80,
 genesis-g90,Genesis,G90,
 genesis-gv80,Genesis,GV80,
@@ -482,15 +482,15 @@ hongqi-e-hs9,Hongqi,E-HS9,
 hongqi-h5,Hongqi,H5,
 smart-3,Smart,#3,
 wuling-bingo,Wuling,Bingo,
-skoda-rapid,Skoda,Rapid,
+skoda-rapid,Skoda,Rapid,1575
 nissan-e-nv200-evalia,Nissan,e-NV200 Evalia,
 opel-ampera-e,Opel,Ampera-e,
 byd-e2,BYD,e2,
 byd-yuan,BYD,Yuan,
 chery-tiggo-2,Chery,Tiggo 2,
-honda-insight,Honda,Insight,
-bmw-i3,BMW,i3,
-audi-q6-e-tron,Audi,Q6 e-tron,
+honda-insight,Honda,Insight,272
+bmw-i3,BMW,i3,44838
+audi-q6-e-tron,Audi,Q6 e-tron,68426
 byd-sea-lion,BYD,Sea Lion,
 geely-galaxy,Geely,Galaxy,
 kia-ev5,Kia,EV5,
@@ -508,70 +508,70 @@ renault-trafic,Renault,Trafic,
 renault-sandero,Renault,Sandero,
 toyota-auris,Toyota,Auris,
 toyota-avensis,Toyota,Avensis,
-lexus-ct,Lexus,CT,
+lexus-ct,Lexus,CT,34355
 mitsubishi-pajero-wagon,Mitsubishi,Pajero Wagon,
 kia-optima,Kia,Optima,
-ford-mondeo,Ford,Mondeo,
-ford-transit-custom-kombi,Ford,Transit Custom Kombi,
-ford-c-max,Ford,C-Max,
+ford-mondeo,Ford,Mondeo,246
+ford-transit-custom-kombi,Ford,Transit Custom Kombi,41234
+ford-c-max,Ford,C-Max,2036
 opel-zafira,Opel,Zafira,
 opel-vivaro,Opel,Vivaro,
-peugeot-expert-traveller,Peugeot,Expert Traveller,
-peugeot-301,Peugeot,301,
-citro-n-c4-picasso,Citroën,C4 Picasso,
-citro-n-c-elys-e,Citroën,C-Elysée,
-fiat-500l,Fiat,500L,
+peugeot-expert-traveller,Peugeot,Expert Traveller,59956
+peugeot-301,Peugeot,301,40472
+citro-n-c4-picasso,Citroën,C4 Picasso,3487
+citro-n-c-elys-e,Citroën,C-Elysée,40442
+fiat-500l,Fiat,500L,43013
 mercedes-vito-tourer,Mercedes,Vito Tourer,
 volvo-v40,Volvo,V40,
 dodge-journey,Dodge,Journey,
 dodge-grand-caravan,Dodge,Grand Caravan,
 subaru-legacy,Subaru,Legacy,
 smart-fortwo,Smart,ForTwo,
-chevrolet-cruze,Chevrolet,Cruze,
-chevrolet-volt,Chevrolet,Volt,
-dacia-logan,Dacia,Logan,
+chevrolet-cruze,Chevrolet,Cruze,3588
+chevrolet-volt,Chevrolet,Volt,33783
+dacia-logan,Dacia,Logan,1890
 mazda-mx-5,Mazda,MX-5,
 toyota-gt86,Toyota,GT86,
-alfa-romeo-giulietta,Alfa Romeo,Giulietta,
+alfa-romeo-giulietta,Alfa Romeo,Giulietta,24
 byd-f3,BYD,F3,
 byd-leopard,BYD,Leopard,
 byd-sealion,BYD,Sealion,
-cadillac-optiq,Cadillac,Optiq,
+cadillac-optiq,Cadillac,Optiq,69828
 chery-amulet,Chery,Amulet,
 chery-tiggo,Chery,Tiggo,
-chevrolet-aveo,Chevrolet,Aveo,
-chevrolet-captiva,Chevrolet,Captiva,
-chevrolet-epica,Chevrolet,Epica,
-chevrolet-lacetti,Chevrolet,Lacetti,
-chrysler-200,Chrysler,200,
-chrysler-town-country,Chrysler,Town & Country,
-citro-n-c1,Citroën,C1,
-citro-n-c2,Citroën,C2,
-citro-n-c3-picasso,Citroën,C3 Picasso,
-citro-n-c5,Citroën,C5,
-dacia-bigster,Dacia,Bigster,
-daewoo-lanos,Daewoo,Lanos,
-daewoo-matiz,Daewoo,Matiz,
-daewoo-nexia,Daewoo,Nexia,
-daewoo-sens,Daewoo,Sens,
+chevrolet-aveo,Chevrolet,Aveo,1038
+chevrolet-captiva,Chevrolet,Captiva,2544
+chevrolet-epica,Chevrolet,Epica,2145
+chevrolet-lacetti,Chevrolet,Lacetti,1052
+chrysler-200,Chrysler,200,40508
+chrysler-town-country,Chrysler,Town & Country,1073
+citro-n-c1,Citroën,C1,2599
+citro-n-c2,Citroën,C2,1084
+citro-n-c3-picasso,Citroën,C3 Picasso,32931
+citro-n-c5,Citroën,C5,129
+dacia-bigster,Dacia,Bigster,71534
+daewoo-lanos,Daewoo,Lanos,161
+daewoo-matiz,Daewoo,Matiz,163
+daewoo-nexia,Daewoo,Nexia,165
+daewoo-sens,Daewoo,Sens,1642
 dodge-avenger,Dodge,Avenger,
 dodge-caliber,Dodge,Caliber,
 dodge-ram,Dodge,Ram,
-fiat-grande-punto,Fiat,Grande Punto,
-fiat-linea,Fiat,Linea,
-fiat-punto,Fiat,Punto,
-ford-ka,Ford,Ka,
-ford-transit,Ford,Transit,
+fiat-grande-punto,Fiat,Grande Punto,2635
+fiat-linea,Fiat,Linea,2003
+fiat-punto,Fiat,Punto,224
+ford-ka,Ford,Ka,244
+ford-transit,Ford,Transit,35396
 geely-ck,Geely,CK,
 geely-ex5,Geely,EX5,
 geely-emgrand-7,Geely,Emgrand 7,
 geely-mk,Geely,MK,
 great-wall-haval-h5,Great Wall,Haval H5,
 great-wall-hover-h3,Great Wall,Hover H3,
-hyundai-getz,Hyundai,Getz,
-hyundai-inster,Hyundai,Inster,
-hyundai-ioniq-9,Hyundai,Ioniq 9,
-hyundai-ix35,Hyundai,ix35,
+hyundai-getz,Hyundai,Getz,35223
+hyundai-inster,Hyundai,Inster,69291
+hyundai-ioniq-9,Hyundai,Ioniq 9,69104
+hyundai-ix35,Hyundai,ix35,3901
 infiniti-fx35,Infiniti,FX35,
 infiniti-g37,Infiniti,G37,
 infiniti-m37-q70,Infiniti,M37 / Q70,
@@ -580,16 +580,16 @@ jeep-patriot,Jeep,Patriot,
 jeep-wagoneer-s,Jeep,Wagoneer S,
 kia-cerato,Kia,Cerato,
 kia-ev4,Kia,EV4,
-lancia-delta,Lancia,Delta,
-lancia-flavia,Lancia,Flavia,
-lancia-musa,Lancia,Musa,
-lancia-phedra,Lancia,Phedra,
-lancia-thema,Lancia,Thema,
-lancia-thesis,Lancia,Thesis,
-lancia-voyager,Lancia,Voyager,
-lancia-ypsilon,Lancia,Ypsilon,
-lancia-ypsilon-elettrica,Lancia,Ypsilon Elettrica,
-land-rover-freelander,Land Rover,Freelander,
+lancia-delta,Lancia,Delta,339
+lancia-flavia,Lancia,Flavia,67660
+lancia-musa,Lancia,Musa,1334
+lancia-phedra,Lancia,Phedra,1335
+lancia-thema,Lancia,Thema,343
+lancia-thesis,Lancia,Thesis,1336
+lancia-voyager,Lancia,Voyager,60558
+lancia-ypsilon,Lancia,Ypsilon,3184
+lancia-ypsilon-elettrica,Lancia,Ypsilon Elettrica,3184
+land-rover-freelander,Land Rover,Freelander,349
 mazda-cx-7,Mazda,CX-7,
 mercedes-b-class,Mercedes,B-Class,
 mercedes-cls,Mercedes,CLS,
@@ -608,14 +608,14 @@ opel-agila,Opel,Agila,
 opel-antara,Opel,Antara,
 opel-combo,Opel,Combo,
 opel-vectra,Opel,Vectra,
-peugeot-1007,Peugeot,1007,
-peugeot-107,Peugeot,107,
-peugeot-108,Peugeot,108,
-peugeot-206,Peugeot,206,
-peugeot-207,Peugeot,207,
-peugeot-307,Peugeot,307,
-peugeot-407,Peugeot,407,
-peugeot-partner,Peugeot,Partner,
+peugeot-1007,Peugeot,1007,37443
+peugeot-107,Peugeot,107,2110
+peugeot-108,Peugeot,108,47614
+peugeot-206,Peugeot,206,49387
+peugeot-207,Peugeot,207,2108
+peugeot-307,Peugeot,307,526
+peugeot-407,Peugeot,407,1526
+peugeot-partner,Peugeot,Partner,63875
 renault-5,Renault,5,
 renault-clio-symbol,Renault,Clio Symbol,
 renault-fluence,Renault,Fluence,
@@ -625,10 +625,10 @@ renault-modus,Renault,Modus,
 renault-twingo,Renault,Twingo,
 seat-mii,Seat,Mii,
 seat-toledo,Seat,Toledo,
-skoda-citigo,Skoda,Citigo,
-skoda-elroq,Skoda,Elroq,
-skoda-roomster,Skoda,Roomster,
-skoda-yeti,Skoda,Yeti,
+skoda-citigo,Skoda,Citigo,42275
+skoda-elroq,Skoda,Elroq,69138
+skoda-roomster,Skoda,Roomster,2038
+skoda-yeti,Skoda,Yeti,3721
 smart-forfour,Smart,ForFour,
 ssangyong-rexton-w,SsangYong,Rexton W,
 suzuki-alto,Suzuki,Alto,

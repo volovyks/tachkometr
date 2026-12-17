@@ -105,7 +105,7 @@ GEARBOX = [
 AWD = r"(4x4|4Motion|quattro|xDrive|4MATIC|AWD|4WD|ALL4|Q4|ALL-?GRIP|e-Four|SH-AWD|Haldex)"
 FUEL = [
     (r"\b(TDI|CDI|CRDi|dCi|HDi|BlueHDi|TDCi|CRD|D-4D|JTD|JTDm|MultiJet|d|TD|SDV\d|TDV\d|diesel|дизель|i-DTEC|DID|Bluetec)\b", "diesel"),
-    (r"\b(Hybrid|гібрид|HEV|e-Power)\b", "hybrid"),
+    (r"\b(Hybrid|гібрид|HEV|FHEV|e-Power)\b", "hybrid"),
     (r"\b(PHEV|Plug-in|e-Hybrid|iPerformance|Recharge)\b", "phev"),
     (r"\b(EV|Electric|kWh|кВт)\b", "electric"),
     (r"\b(\d{2,3}(x|L)?d|\d{3}sd)\b", "diesel"),
