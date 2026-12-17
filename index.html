@@ -1098,7 +1098,7 @@ h2 .hq{vertical-align:.25em}
     var attrs = carId ? ' data-car="' + esc(carId) + '" role="button" tabindex="0" aria-label="Details"' : ' aria-hidden="true"';
     return '<svg class="cicon" style="width:' + w.toFixed(1) + 'px;height:' + h.toFixed(1) + 'px" viewBox="0 0 48 22" preserveAspectRatio="xMidYMax meet"' + attrs + '>' + (carId ? '<title>Деталі</title>' : '') + '<path d="' + p + '" fill="' + color + '"/><circle cx="11" cy="16.5" r="4.6" fill="var(--bg)"/><circle cx="37" cy="16.5" r="4.6" fill="var(--bg)"/><circle cx="11" cy="16.5" r="3.2" fill="' + color + '"/><circle cx="37" cy="16.5" r="3.2" fill="' + color + '"/><circle cx="11" cy="16.5" r="1.2" fill="var(--bg)"/><circle cx="37" cy="16.5" r="1.2" fill="var(--bg)"/>' + (plug ? '<path d="M25 6l-4 6h3l-1.5 5 5-7h-3z" fill="var(--bg)"/>' : '') + '</svg>';
   }
-  function iconFor(c){ return carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, c.id); }
+  function iconFor(c){ return carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null); } // decorative: the row or name around it already opens the car
   function openCar(id){ if (!carById(id)) return; openDetails(id); }
   // visit statistics: events such as "star/Tesla Cybertruck AWD 2024" (only where the counter is loaded)
   function gcEvent(path, title){ if (window.goatcounter && window.goatcounter.count){ try { window.goatcounter.count({path: path, title: title || path, event: true}); } catch(e){} } }
