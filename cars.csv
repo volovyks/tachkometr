@@ -226,8 +226,8 @@ equinox-ev,,,Chevrolet Equinox EV AWD,2024,ev,suv,mid,27000,,11.1,,19,,,,,290,,2
 solterra,,,Subaru Solterra AWD,2023,ev,suv,mid,23300,2026-12-17,11.1,,18,,,,,335,,218,6.8,AWD,"Електро, два мотори",71,350,210,5,4.69,Toyota bZ4X з емблемами Subaru і режимом X-Mode; кліренс 210 мм. Повільна швидка зарядка й ~350 км реального запасу ходу.,38200,,,Subaru,Solterra,,AWD,none
 ens1,,,Honda e:NS1 68.8 kWh,2023,ev,suv,compact,20000,2026-12-17,10.9,,16,,,,,335,313,204,7.7,FWD,"Електро, один мотор",68.8,420,170,5,4.39,"Електромобіль на базі Honda HR-V китайського складання: тихий, добре зібраний, 400+ км. Передній привід, кліренс ~170 мм. Ввезли тисячі, тож запчастини є.",27200,,,Honda,e:NS1,,68.8 kWh,none
 enp1,,,Honda e:NP1 68.8 kWh,2023,ev,suv,compact,20000,2026-12-17,10.9,,16,,,,,335,,204,7.7,FWD,"Електро, один мотор",68.8,420,170,5,4.39,,25700,,,Honda,e:NP1,,68.8 kWh,none
-zeekr-x,,,Zeekr X RWD 66 kWh,2024,ev,suv,small,28500,,12.2,,17,,,,,290,363,272,5.6,RWD,"Електро, один мотор",66,400,180,5,4.43,"Платформа Geely SEA, спільна зі Smart #1 і Volvo EX30; 272 к.с., задній привід, 5,6 с. На ринку багато пропозицій, сервіс близький до Geely/Volvo.",37500,,,Zeekr,X,,RWD 66 kWh,none
-zeekr-x-awd,,,Zeekr X AWD 428 hp,2024,ev,suv,small,30000,,12.2,,18,,,,,290,,428,3.8,AWD,"Електро, два мотори",66,380,180,5,4.43,,39500,,,Zeekr,X,,AWD 428 hp,none
+zeekr-x,,,Zeekr X RWD 66 kWh,2024,ev,suv,small,29200,2026-12-17,12.2,,17,,,,,290,363,272,5.6,RWD,"Електро, один мотор",66,400,180,5,4.43,"Платформа Geely SEA, спільна зі Smart #1 і Volvo EX30; 272 к.с., задній привід, 5,6 с. На ринку багато пропозицій, сервіс близький до Geely/Volvo.",37500,,,Zeekr,X,,RWD 66 kWh,none
+zeekr-x-awd,,,Zeekr X AWD 428 hp,2024,ev,suv,small,30800,2026-12-17,12.2,,18,,,,,290,,428,3.8,AWD,"Електро, два мотори",66,380,180,5,4.43,,39500,,,Zeekr,X,,AWD 428 hp,none
 etron55,,,Audi e-tron 55 quattro,2020,ev,suv,large,32000,2026-12-16,12,,24,,,143,,752,,408,5.7,AWD,"Електро, два мотори, пневмопідвіска",95,360,170,5,4.9,"95 кВт·год, але 24 кВт·год/100 км — найменш ефективний електромобіль тут. Пневмопідвіска, чудова шумоізоляція, є дилерська мережа Audi.",61400,,,Audi,e-tron,,55 quattro,none
 q8etron,,,Audi Q8 e-tron 55,2023,ev,suv,large,46500,2026-12-17,11.6,,23,,,,,536,,408,5.6,AWD,"Електро, два мотори, пневмопідвіска",114,500,170,5,4.92,,61800,,,Audi,Q8 e-tron,,55,none
 eqc,,,Mercedes EQC 400 4Matic,2020,ev,suv,mid,32500,2026-12-17,6.8,,22,,,,,752,,408,5.1,AWD,"Електро, два мотори",80,370,140,5,4.76,"Перший електромобіль Mercedes: на базі GLC, дуже тихий, 408 к.с., 22 кВт·год/100 км. На ранніх авто були проблеми з софтом і зарядкою; перевірте оновлення.",46400,,,Mercedes,EQC,,400 4Matic,none
@@ -237,8 +237,8 @@ eqe-suv,,,Mercedes EQE 350 4Matic SUV,2023,ev,suv,large,45700,2026-12-17,15,,20,
 ix3,,,BMW iX3 (RWD),2021,ev,suv,mid,32500,2026-12-17,11.3,,18,,,,,680,,286,6.8,RWD,"Електро, один мотор",80,400,180,5,4.73,,55400,,,BMW,iX3,RWD,Електро,none
 ix40,,,BMW iX xDrive40,2022,ev,suv,large,50000,2026-12-17,12.2,,21,,,,,608,,326,6.1,AWD,"Електро, два мотори",76.6,380,200,5,4.95,,61300,,,BMW,iX,,xDrive40,none
 modelx,,,Tesla Model X 100D,2018,ev,suv,large,27000,,9,,21,,,,,560,,518,4.9,AWD,"Електро, два мотори, пневмопідвіска",100,450,170,7,5.04,,59900,,,Tesla,Model X,,100D,none
-ex30,,,Volvo EX30 Single Extended Range,2024,ev,suv,small,28000,,10.6,,16,,,,,464,,272,5.3,RWD,"Електро, один мотор",69,400,175,5,4.23,,36800,,,Volvo,EX30,,Single Extended Range,none
-ex30-twin,,,Volvo EX30 Twin Performance,2024,ev,suv,small,32500,,10.6,,17.5,,,,,464,383,428,3.6,AWD,"Електро, два мотори",69,380,175,5,4.23,,42800,,,Volvo,EX30,,Twin Performance,none
+ex30,,,Volvo EX30 Single Extended Range,2024,ev,suv,small,25300,2026-12-17,10.6,,16,,,,,464,,272,5.3,RWD,"Електро, один мотор",69,400,175,5,4.23,,36800,,,Volvo,EX30,,Single Extended Range,none
+ex30-twin,,,Volvo EX30 Twin Performance,2024,ev,suv,small,29300,2026-12-17,10.6,,17.5,,,,,464,383,428,3.6,AWD,"Електро, два мотори",69,380,175,5,4.23,,42800,,,Volvo,EX30,,Twin Performance,none
 c40,,,Volvo C40 Recharge Twin,2022,ev,suv,compact,27800,2026-12-17,11.0,,21,,,,,608,,408,4.7,AWD,"Електро, два мотори",78,380,175,5,4.43,,43500,,,Volvo,C40,,Recharge Twin,none
 song-l,,,BYD Song L EV,2024,ev,suv,mid,31500,,11.8,,17,,,,,290,,313,5.9,RWD,"Електро, один мотор",87,530,160,5,4.84,,41400,,,BYD,Song L,,EV,none
 id6,,,VW ID.6 Crozz 7 місць,2022,ev,suv,large,27500,2026-12-17,10.1,,19,,,,,380,,204,9.4,FWD,"Електро, один мотор",77,400,170,7,4.88,,38700,,,VW,ID.6 Crozz,,7 місць,none
@@ -248,7 +248,7 @@ smart1,,,Smart #1 Premium,2023,ev,suv,small,22000,,11.6,,17,,,,,335,,272,6.7,RWD
 nio-el6,,,Nio EL6 (ES6) 100 kWh,2023,ev,suv,mid,33000,,13.1,,20,,,163,,503,,490,4.5,AWD,"Електро, два мотори",100,500,180,5,4.85,,48500,,,Nio,EL6,ES6,100 kWh,none
 avatr11,,,Avatr 11 AWD,2023,ev,suv,mid,33000,,13.1,,20,,,163,,503,,578,4,AWD,"Електро, два мотори",116,550,180,5,4.88,,48500,,,Avatr,11,,AWD,none
 niro-ev2,,,Kia Niro EV (2-го покоління),2023,ev,suv,compact,22000,2026-12-16,10.2,,16,,,,,335,,204,7.8,FWD,"Електро, один мотор",64.8,420,155,5,4.42,,32400,,,Kia,Niro,2-го покоління,EV,none
-ioniq5n,,,Hyundai Ioniq 5 N,2024,ev,suv,mid,45000,,11.0,,22,,,193,,290,,650,3.4,AWD,"Електро, два мотори, 800 V",84,380,160,5,4.72,,59200,,,Hyundai,Ioniq 5,,N,none
+ioniq5n,,,Hyundai Ioniq 5 N,2024,ev,suv,mid,36000,2026-12-17,11.0,,22,,,193,,290,,650,3.4,AWD,"Електро, два мотори, 800 V",84,380,160,5,4.72,,59200,,,Hyundai,Ioniq 5,,N,none
 gv70-ev,,,Genesis Electrified GV70,2023,ev,suv,mid,38000,,13.1,,21,,,,,536,,489,4.5,AWD,"Електро, два мотори",77,380,185,5,4.72,,55900,,,Genesis,GV70,GV70,Electrified,none
 rz450e,,,Lexus RZ 450e,2023,ev,suv,mid,40800,2026-12-17,11.0,,19,,,,,536,,313,5.3,AWD,"Електро, два мотори",71.4,350,180,5,4.81,,44100,,,Lexus,RZ,,450e,none
 lyriq,,,Cadillac Lyriq RWD,2023,ev,suv,large,36800,2026-12-17,13.1,,21,,,,,536,,340,6.5,RWD,"Електро, один мотор",102,480,160,5,5,,47100,,,Cadillac,Lyriq,,RWD,none
@@ -352,7 +352,7 @@ passport,,,Honda Passport 3.5,2020,petrol,suv,mid,24000,,8.1,,11,,,,,520,,280,7,
 pilot-23,,,Honda Pilot 3.5 (4-го покоління),2023,petrol,suv,large,34000,,9.2,,10.5,,,,,385,,285,7.3,AWD,"3.5 V6 бензин, 10-ст. автомат",,,210,8,5.07,,47500,3500,,Honda,Pilot,4-го покоління,3.5,auto
 ridgeline,,,Honda Ridgeline 3.5,2020,petrol,pickup,mid,24000,,6.7,,11,,,,,520,,280,7.3,AWD,"3.5 V6 бензин, 9-ст. автомат",,,200,5,5.34,,43000,3500,,Honda,Ridgeline,,3.5,auto
 honda-e,,,Honda e,2021,ev,hatch,small,16000,,10.4,,17,,,,,425,,154,8.3,RWD,"Електро, один мотор",35.5,180,140,4,3.89,,28600,,,Honda,e,,Електро,none
-prologue,,,Honda Prologue AWD,2024,ev,suv,mid,33000,,11.0,,20,,,163,,290,,288,6,AWD,"Електро, два мотори (GM Ultium)",85,430,190,5,4.88,,43400,,,Honda,Prologue,,AWD,none
+prologue,,,Honda Prologue AWD,2024,ev,suv,mid,28400,2026-12-17,11.0,,20,,,163,,290,,288,6,AWD,"Електро, два мотори (GM Ultium)",85,430,190,5,4.88,,43400,,,Honda,Prologue,,AWD,none
 accord-11,,,Honda Accord Hybrid (11-го покоління),2023,hybrid,sedan,mid,28100,2026-12-17,8,,5.5,,,,,385,,204,7.5,FWD,"2.0 бензин гібрид, e-CVT",,,135,5,4.97,,37700,2000,,Honda,Accord,11-го покоління,Hybrid,cvt
 micra,,,Nissan Micra 1.0 IG-T (K14),2020,petrol,hatch,small,10500,,9,,5.5,,,,,520,203,100,10.9,FWD,"1.0 турбо бензин, варіатор",,,140,5,4,,20100,1000,,Nissan,Micra,K14,1.0 IG-T,cvt
 kicks,,,Nissan Kicks 1.6,2021,petrol,suv,small,15000,2026-12-17,7.7,,7,,,,,475,,122,10.5,FWD,"1.6 бензин, варіатор",,,180,5,4.3,,22700,1600,,Nissan,Kicks,,1.6,cvt
@@ -382,7 +382,7 @@ gmc-terrain,,,GMC Terrain 1.5T,2021,petrol,suv,compact,17000,,9.7,,8,,,143,,475,
 gmc-acadia,,,GMC Acadia 2.5T (3-го покоління),2024,petrol,suv,large,36000,,11.3,,10.5,,,,,340,,328,6.8,AWD,"2.5 турбо бензин, 8-ст. автомат",,,200,7,5.12,,47400,2500,,GMC,Acadia,3-го покоління,2.5T,auto
 gmc-sierra,,,GMC Sierra 1500 5.3,2020,petrol,pickup,large,30000,,9.7,,13,,,,,520,,355,6.8,AWD,"5.3 V8 бензин, 10-ст. автомат",,,230,5,5.89,,53800,5300,,GMC,Sierra,,1500 5.3,auto
 gmc-yukon,,,GMC Yukon 5.3,2021,petrol,suv,large,40000,,11.3,,14,,,,,475,,355,7,AWD,"5.3 V8 бензин, 10-ст. автомат",,,200,8,5.33,,66000,5300,,GMC,Yukon,,5.3,auto
-hummer-ev,,,GMC Hummer EV SUV,2024,ev,suv,large,80000,,13.1,,38,,,,,290,,830,3.5,AWD,"Електро, три мотори, пневмопідвіска",170,480,250,5,4.99,,105300,,2,GMC,Hummer,,EV SUV,none
+hummer-ev,,,GMC Hummer EV SUV,2024,ev,suv,large,90000,2026-12-17,13.1,,38,,,,,290,,830,3.5,AWD,"Електро, три мотори, пневмопідвіска",170,480,250,5,4.99,,105300,,2,GMC,Hummer,,EV SUV,none
 buick-encore-gx,,,Buick Encore GX 1.3T,2021,petrol,suv,small,15500,,9.7,,7.5,,,,,475,,155,9.3,AWD,"1.3 турбо бензин, 9-ст. автомат",,,190,5,4.37,,27000,1300,,Buick,Encore GX,,1.3T,auto
 buick-envision,,,Buick Envision 2.0T,2021,petrol,suv,compact,21000,2026-12-17,9.7,,9,,,,,475,,228,7.8,AWD,"2.0 турбо бензин, 9-ст. автомат",,,190,5,4.64,,34800,2000,,Buick,Envision,,2.0T,auto
 buick-enclave,,,Buick Enclave 3.6,2020,petrol,suv,large,24000,,11.3,,11.5,,,,,520,,310,7,AWD,"3.6 V6 бензин, 9-ст. автомат",,,190,7,5.19,,45900,3600,,Buick,Enclave,,3.6,auto
@@ -396,7 +396,7 @@ aviator,,,Lincoln Aviator 3.0TT,2020,petrol,suv,large,35000,2026-12-17,11.3,,12,
 navigator,,,Lincoln Navigator 3.5TT,2020,petrol,suv,large,45000,,11.3,,14,,,213,,832,,450,6,AWD,"3.5 бітурбо V6 бензин, 10-ст. автомат",,,230,8,5.33,,86400,3500,,Lincoln,Navigator,,3.5TT,auto
 durango,,,Dodge Durango 3.6,2020,petrol,suv,large,24000,,7.6,,12,,,,,520,,295,7.8,AWD,"3.6 V6 бензин, 8-ст. автомат",,,210,7,5.07,,41900,3600,,Dodge,Durango,,3.6,auto
 challenger,,,Dodge Challenger R/T 5.7,2019,petrol,coupe,large,21200,2026-12-17,6.8,,13.5,,,163,,565,,375,5.3,RWD,"5.7 V8 бензин, 8-ст. автомат",,,130,5,5.03,,44500,5700,,Dodge,Challenger,,R/T 5.7,auto
-hornet,,,Dodge Hornet R/T PHEV,2024,phev,suv,compact,27000,,7.5,,7.5,21,55,,,340,,288,5.6,AWD,"1.3 турбо бензин + задній електромотор, 6-ст. автомат",15.5,50,160,5,4.53,,35500,1300,,Dodge,Hornet,,R/T PHEV,auto
+hornet,,,Dodge Hornet R/T PHEV,2024,phev,suv,compact,24000,2026-12-17,7.5,,7.5,21,55,,,340,,288,5.6,AWD,"1.3 турбо бензин + задній електромотор, 6-ст. автомат",15.5,50,160,5,4.53,,35500,1300,,Dodge,Hornet,,R/T PHEV,auto
 ram-tradesman,,,Ram 1500 Classic 3.6,2021,petrol,pickup,large,24000,,9.7,,12,,,,,475,,305,7.5,AWD,"3.6 V6 бензин, 8-ст. автомат",,,215,5,5.82,,39600,3600,,Ram,1500,,Classic 3.6,auto
 ram-trx,,,Ram 1500 TRX 6.2 SC,2021,petrol,pickup,large,65000,,9.7,,19,,,263,,475,,702,4.5,AWD,"6.2 компресорний V8 бензин, 8-ст. автомат",,,295,5,5.92,,113200,6200,2,Ram,1500,,TRX 6.2 SC,auto
 ram-2500,,,Ram 2500 6.7 Cummins,2020,diesel,pickup,large,42000,,9.7,,14,,,,,520,,370,8,AWD,"6.7 турбо дизель рядний 6-цил., 6-ст. автомат",,,220,5,6,,70600,6700,,Ram,2500,,6.7 Cummins,auto
@@ -432,7 +432,7 @@ m340i,,,BMW M340i xDrive,2020,petrol,sedan,mid,26500,2026-12-17,8.2,,8.5,,,,,832
 i4,,,BMW i4 eDrive40,2022,ev,sedan,mid,34400,2026-12-17,10.4,,17,,,,,608,,340,5.7,RWD,"Електро, один мотор",81,480,125,5,4.78,,54800,,,BMW,i4,M50,eDrive40,none
 i4-m50,,,BMW i4 M50,2022,ev,sedan,mid,40400,2026-12-17,10.4,,19,,,,,608,,544,3.9,AWD,"Електро, два мотори",81,420,125,5,4.78,,64500,,,BMW,i4,M50,Електро,none
 520d,,,BMW 520d (G30),2020,diesel,sedan,large,39200,2026-12-17,8.5,,5.5,,,,,832,,190,7.2,RWD,"2.0 турбо дизель м'який гібрид, 8-ст. автомат",,,145,5,4.94,,51900,2000,,BMW,5 Series,G30,520d,auto
-i5,,,BMW i5 eDrive40,2024,ev,sedan,large,50000,,13.0,,17,,,,,464,,340,6,RWD,"Електро, один мотор",81,500,140,5,5.06,,65800,,,BMW,i5,,eDrive40,none
+i5,,,BMW i5 eDrive40,2024,ev,sedan,large,49500,2026-12-17,13.0,,17,,,,,464,,340,6,RWD,"Електро, один мотор",81,500,140,5,5.06,,65800,,,BMW,i5,,eDrive40,none
 740i,,,BMW 740i (G11),2020,petrol,sedan,large,43700,2026-12-17,9.0,,10,,,,,832,,340,5.5,RWD,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат, пневмопідвіска",,,140,5,5.1,,80600,3000,,BMW,7 Series,G11,740i,auto
 m3,,,BMW M3 Competition xDrive (G80),2022,petrol,sedan,mid,81000,2026-12-17,8.2,,11,,,263,,688,,510,3.5,AWD,"3.0 бітурбо рядний 6-цил. бензин, 8-ст. автомат",,,125,5,4.8,,103000,3000,1,BMW,M3,G80,Competition xDrive,auto
 m2,,,BMW M2 (G87),2023,petrol,coupe,compact,62000,,8.2,,10,,,,,616,,460,4.1,RWD,"3.0 бітурбо рядний 6-цил. бензин, 6-ст. механіка",,,120,4,4.58,,89400,3000,1,BMW,M2,G87,3.0 бітурбо рядний 6-цил. бензин,manual
@@ -563,7 +563,7 @@ cx3,,,Mazda CX-3 2.0,2020,petrol,suv,small,17200,2026-12-17,7.7,,6.5,,,,,520,,12
 mazda3-turbo,,,Mazda 3 2.5 Turbo AWD (BP),2021,petrol,hatch,compact,16100,2026-12-17,7.5,,8.5,,,,,475,,250,6.2,AWD,"2.5 турбо бензин, 6-ст. автомат",,,140,5,4.46,,34800,2500,,Mazda,3,BP,2.5 Turbo AWD,auto
 cx50,,,Mazda CX-50 2.5 Turbo,2023,petrol,suv,compact,24400,2026-12-17,7.6,,9,,,,,385,,256,6.8,AWD,"2.5 турбо бензин, 6-ст. автомат",,,220,5,4.72,,38900,2500,,Mazda,CX-50,,2.5 Turbo,auto
 cx5-turbo,,,Mazda CX-5 2.5 Turbo (2-го покоління),2021,petrol,suv,compact,22000,2026-12-17,7.6,,9,,,,,475,,250,6.6,AWD,"2.5 турбо бензин, 6-ст. автомат",,,195,5,4.55,,40100,2500,,Mazda,CX-5,2-го покоління,2.5 Turbo,auto
-cx90,,,Mazda CX-90 3.3 Turbo,2024,petrol,suv,large,38000,,9.2,,9.5,,,,,340,,340,6.2,AWD,"3.3 турбо рядний 6-цил. бензин м'який гібрид, 8-ст. автомат",,,190,7,5.1,,50000,3300,,Mazda,CX-90,,3.3 Turbo,auto
+cx90,,,Mazda CX-90 3.3 Turbo,2024,petrol,suv,large,35600,2026-12-17,9.2,,9.5,,,,,340,,340,6.2,AWD,"3.3 турбо рядний 6-цил. бензин м'який гібрид, 8-ст. автомат",,,190,7,5.1,,50000,3300,,Mazda,CX-90,,3.3 Turbo,auto
 cx9,,,Mazda CX-9 2.5 Turbo (2-го покоління),2020,petrol,suv,large,23000,2026-12-17,7.6,,10,,,,,520,,250,7.5,AWD,"2.5 турбо бензин, 6-ст. автомат",,,220,7,5.08,,38400,2500,,Mazda,CX-9,2-го покоління,2.5 Turbo,auto
 impreza,,,Subaru Impreza 2.0 (GT),2020,petrol,hatch,compact,14000,,7.6,,7.5,,,,,520,,152,9.8,AWD,"2.0 оппозитний бензин, варіатор",,,130,5,4.46,,26800,2000,,Subaru,Impreza,GT,2.0,cvt
 wrx,,,Subaru WRX 2.4T,2022,petrol,sedan,compact,28000,,8.1,,10,,,,,430,,271,5.8,AWD,"2.4 турбо оппозитний бензин, 6-ст. механіка",,,135,5,4.67,,42500,2400,,Subaru,WRX,,2.4T,manual
@@ -622,7 +622,7 @@ geometry-c,,,Geely Geometry C 70 kWh,2022,ev,hatch,compact,15000,,11.3,,15,,,,,3
 emgrand,,,Geely Emgrand 1.5,2023,petrol,sedan,compact,12500,,9.3,,6.5,,,,,385,213,122,11,FWD,"1.5 бензин, варіатор",,,160,5,4.64,,18400,1500,,Geely,Emgrand,,1.5,cvt
 lynk-01,,,Lynk & Co 01 PHEV,2022,phev,suv,compact,24000,,8.8,,6,18,60,,,430,,261,7.6,FWD,"1.5 турбо бензин + електромотор, 7-ст. робот DCT",17.6,60,190,5,4.54,,38700,1500,,Lynk & Co,01,,PHEV,robot
 lynk-09,,,Lynk & Co 09 EM-P,2023,phev,suv,large,38000,,9.7,,7.5,22,60,,,385,,431,5.6,AWD,2.0 турбо бензин + електромотори,40,200,190,6,5.04,,55900,2000,,Lynk & Co,09,,EM-P,auto
-zeekr-001,,,Zeekr 001 YOU (100 kWh),2024,ev,liftback,large,42000,,13.1,,17,,,,,464,,789,3.3,AWD,"Електро, два мотори, пневмопідвіска",100,560,165,5,4.98,,55300,,,Zeekr,001,,YOU 100 kWh,none
+zeekr-001,,,Zeekr 001 YOU (100 kWh),2024,ev,liftback,large,40100,2026-12-17,13.1,,17,,,,,464,,789,3.3,AWD,"Електро, два мотори, пневмопідвіска",100,560,165,5,4.98,,55300,,,Zeekr,001,,YOU 100 kWh,none
 zeekr-009,,,Zeekr 009 WE,2023,ev,mpv,large,60000,,13.1,,22,,,,,536,,544,4.5,AWD,"Електро, два мотори, пневмопідвіска",116,600,165,6,5.21,,88200,,,Zeekr,009,,WE,none
 zeekr-007,,,Zeekr 007 AWD,2024,ev,sedan,mid,33000,,13.1,,15,,,163,,464,,646,2.8,AWD,"Електро, два мотори, 800 V",100,600,135,5,4.87,,43400,,,Zeekr,007,,AWD,none
 tiggo8,,,Chery Tiggo 8 Pro Max 2.0T,2023,petrol,suv,mid,22000,,10.3,,9,,,,,385,,254,7.8,AWD,"2.0 турбо бензин, 7-ст. робот DCT",,,190,7,4.72,,32400,2000,,Chery,Tiggo 8,,Pro Max 2.0T,robot
@@ -865,16 +865,16 @@ i3-18,,,BMW i3 94Ah,2018,ev,hatch,small,15000,,9.5,,14,,,90,200,420,250,170,7.3,
 leaf-eplus-19,,,Nissan Leaf e+ 62 kWh (2-го покоління),2019,ev,hatch,compact,16400,2026-12-16,10.4,,17,,,,,510,,217,7,FWD,"Електро, один мотор, пасивне охолодження батареї",62,330,155,5,4.49,,33900,,,Nissan,Leaf,2-го покоління,e+ 62 kWh,none
 leaf-eplus-21,,,Nissan Leaf e+ 62 kWh (2-го покоління),2021,ev,hatch,compact,18600,2026-12-17,10.4,,17,,,,,430,,217,7,FWD,"Електро, один мотор, пасивне охолодження батареї",62,330,155,5,4.49,,35500,,,Nissan,Leaf,2-го покоління,e+ 62 kWh,none
 q6-etron-24,,,Audi Q6 e-tron quattro,2024,ev,suv,mid,46000,,11.6,,18,,,,,450,,388,5.9,AWD,"Електро, два мотори, 800 V",100,550,190,5,4.77,,60500,,,Audi,Q6 e-tron,,quattro,none
-sealion07-24,,,BYD Sea Lion 07 RWD,2024,ev,suv,mid,24000,,11.8,,17,,,163,,280,,313,6.7,RWD,"Електро, один мотор",82.5,480,160,5,4.83,,31600,,,BYD,Sea Lion,,07 RWD,none
+sealion07-24,,,BYD Sea Lion 07 RWD,2024,ev,suv,mid,34400,2026-12-17,11.8,,17,,,163,,280,,313,6.7,RWD,"Електро, один мотор",82.5,480,160,5,4.83,,31600,,,BYD,Sea Lion,,07 RWD,none
 galaxy-e5-24,,,Geely Galaxy E5,2024,ev,suv,compact,17500,,11.9,,15.5,,,,,280,,218,7.5,FWD,"Електро, один мотор",60.2,400,170,5,4.62,,23000,,,Geely,Galaxy,E5,Електро,none
 ev5-24,,,Kia EV5 Long Range,2024,ev,suv,mid,24000,,11.0,,17,,,,,280,,218,8.4,FWD,"Електро, один мотор",88,500,170,5,4.62,,31600,,,Kia,EV5,,Long Range,none
 mini-aceman-24,,,Mini Aceman SE,2024,ev,suv,small,27000,,10.2,,15,,,,,450,,218,7.1,FWD,"Електро, один мотор",54.2,350,160,5,4.08,,35500,,,Mini,Aceman,,SE,none
 polestar4-24,,,Polestar 4 Long Range Dual,2024,ev,suv,mid,40000,,13.1,,19,,,,,450,,544,3.8,AWD,"Електро, два мотори",100,550,160,5,4.84,,52600,,,Polestar,4,,Long Range Dual,none
-id-unyx-24,,,VW ID.Unyx (Cupra Tavascan twin),2024,ev,suv,mid,24000,,11.1,,17,,,,,280,,286,6.7,RWD,"Електро, один мотор",82,500,180,5,4.66,,31600,,,VW,ID.Unyx,,Cupra Tavascan twin,none
+id-unyx-24,,,VW ID.Unyx (Cupra Tavascan twin),2024,ev,suv,mid,28400,2026-12-17,11.1,,17,,,,,280,,286,6.7,RWD,"Електро, один мотор",82,500,180,5,4.66,,31600,,,VW,ID.Unyx,,Cupra Tavascan twin,none
 ex90-24,,,Volvo EX90 Twin Motor,2024,ev,suv,large,62000,,11.5,,22,,,,,450,,408,5.9,AWD,"Електро, два мотори, пневмопідвіска",111,520,200,7,5.04,,81600,,,Volvo,EX90,,Twin Motor,none
 xpeng-g6-24,,,Xpeng G6 Long Range,2024,ev,suv,mid,23000,,13.1,,16.5,,,,,280,405,296,6.2,RWD,"Електро, один мотор, 800 V",87.5,550,170,5,4.75,,30300,,,Xpeng,G6,,Long Range,none
 xpeng-g9-24,,,Xpeng G9 RWD Max,2024,ev,suv,large,33000,,13.1,,18,,,,,280,,313,6.4,RWD,"Електро, один мотор, 800 V",98,570,180,5,4.89,,43400,,,Xpeng,G9,,RWD Max,none
-zeekr-7x-24,,,Zeekr 7X Long Range AWD,2024,ev,suv,mid,30000,,13.1,,19,,,,,280,,646,3.8,AWD,"Електро, два мотори, 800 V",100,550,180,5,4.79,"646 к.с., 100 кВт·год, пневмопідвіска у версії Ultra. Найпопулярніший новий електрокросовер в Україні у 2025 році й дешевший суперник Polestar 3.",39500,,,Zeekr,7X,,Long Range AWD,none
+zeekr-7x-24,,,Zeekr 7X Long Range AWD,2024,ev,suv,mid,40700,2026-12-17,13.1,,19,,,,,280,,646,3.8,AWD,"Електро, два мотори, 800 V",100,550,180,5,4.79,"646 к.с., 100 кВт·год, пневмопідвіска у версії Ultra. Найпопулярніший новий електрокросовер в Україні у 2025 році й дешевший суперник Polestar 3.",39500,,,Zeekr,7X,,Long Range AWD,none
 octavia-a7-tsi-19,,,Skoda Octavia 1.4 TSI (A7),2019,petrol,liftback,compact,13600,2026-12-17,5.6,,6.5,,,,,565,,150,8.2,FWD,"1.4 турбо бензин, 7-ст. робот DSG",,,155,5,4.67,"Бензинова A7. 1.4 TSI (EA211) непоганий; ризик — сухий DSG7, перевірте пакети зчеплення.",24400,1400,,Skoda,Octavia,3-го покоління (A7),1.4 TSI,robot
 golf7-tdi-18,,,VW Golf 1.6 TDI (7-го покоління),2018,diesel,hatch,compact,13100,2026-12-17,7,,4.8,,,,,610,,110,10.7,FWD,"1.6 дизель, 7-ст. робот DSG",,,140,5,4.26,,28700,1600,,VW,Golf,7-го покоління,1.6 TDI,robot
 passat-b7us-18,,,"VW Passat 1.8 TSI (B7, США)",2018,petrol,sedan,mid,12200,2026-12-17,7.8,,8,,,,,610,,170,8.2,FWD,"1.8 турбо бензин, 6-ст. автомат",,,150,5,4.87,"Passat для ринку США: велике заднє сидіння, класичний автомат Aisin, дешевий. Багато битків.",26000,1800,,VW,Passat,B7,1.8 TSI США,auto
@@ -1124,8 +1124,8 @@ audi-a8-d4-17,,,Audi A8 4.2 TDI (D4),2017,diesel,sedan,large,27800,,6.8,,9,,,,,1
 q3-19,,,Audi Q3 45 TFSI,2019,petrol,suv,compact,22500,2026-12-17,9.3,,8.5,,,,,905,,228,7,AWD,,,,,,,,45000,2000,,Audi,Q3,,45 TFSI,robot
 q3-22,,,Audi Q3 45 TFSI,2022,petrol,suv,compact,25500,2026-12-17,9.3,,8.5,,,,,690,,228,7,AWD,,,,,,,,46900,2000,,Audi,Q3,,45 TFSI,robot
 q3-23,,,Audi Q3 45 TFSI,2023,petrol,suv,compact,30400,2026-12-17,9.3,,8.5,,,,,615,,228,7,AWD,,,,,,,,46900,2000,,Audi,Q3,,45 TFSI,robot
-q3-24,,,Audi Q3 45 TFSI,2024,petrol,suv,compact,35600,,9.3,,8.5,,,,,545,,228,7,AWD,,,,,,,,46800,2000,,Audi,Q3,,45 TFSI,robot
-q3-25,,,Audi Q3 45 TFSI,2025,petrol,suv,compact,39200,,9.3,,8.5,,,,,470,,228,7,AWD,,,,,,,,46100,2000,,Audi,Q3,,45 TFSI,robot
+q3-24,,,Audi Q3 45 TFSI,2024,petrol,suv,compact,29700,2026-12-17,9.3,,8.5,,,,,545,,228,7,AWD,,,,,,,,46800,2000,,Audi,Q3,,45 TFSI,robot
+q3-25,,,Audi Q3 45 TFSI,2025,petrol,suv,compact,35000,2026-12-17,9.3,,8.5,,,,,470,,228,7,AWD,,,,,,,,46100,2000,,Audi,Q3,,45 TFSI,robot
 audi-q5-8rd-09,,,Audi Q5 2.0 TDI quattro (8R),2009,diesel,suv,mid,12900,,6,,6.5,,,,,1625,,170,9.5,AWD,"2.0 дизель, 7-ст. робот S tronic",,,200,5,4.63,,40100,2000,,Audi,Q5,1-го покоління (8R),2.0 TDI quattro,robot
 audi-q5-8rd-10,,,Audi Q5 2.0 TDI quattro (8R),2010,diesel,suv,mid,13700,,6,,6.5,,,,,1550,,170,9.5,AWD,"2.0 дизель, 7-ст. робот S tronic",,,200,5,4.63,,40100,2000,,Audi,Q5,1-го покоління (8R),2.0 TDI quattro,robot
 audi-q5-8rd-11,,,Audi Q5 2.0 TDI quattro (8R),2011,diesel,suv,mid,14600,,6,,6.5,,,,,1480,,170,9.5,AWD,"2.0 дизель, 7-ст. робот S tronic",,,200,5,4.63,,40100,2000,,Audi,Q5,1-го покоління (8R),2.0 TDI quattro,robot
@@ -1152,7 +1152,7 @@ audi-q5-new-26,,,Audi Q5 40 TDI (3-го покоління),2026,diesel,suv,mid,
 q5-21,,,Audi Q5 45 TFSI quattro (FY),2021,petrol,suv,mid,29900,2026-12-17,9.7,,9,,,,,760,,248,6.1,AWD,"2.0 турбо бензин, 7-ст. робот DCT",,,200,5,4.66,,55200,2000,,Audi,Q5,2-го покоління (FY),45 TFSI quattro,robot
 q5-23,,,Audi Q5 45 TFSI quattro (FY),2023,petrol,suv,mid,33500,2026-12-17,9.7,,9,,,,,620,,248,6.1,AWD,"2.0 турбо бензин, 7-ст. робот DCT",,,200,5,4.66,,56800,2000,,Audi,Q5,2-го покоління (FY),45 TFSI quattro,robot
 q5-24,,,Audi Q5 45 TFSI quattro (FY),2024,petrol,suv,mid,38200,2026-12-17,9.7,,9,,,,,545,,248,6.1,AWD,"2.0 турбо бензин, 7-ст. робот DCT",,,200,5,4.66,,56100,2000,,Audi,Q5,2-го покоління (FY),45 TFSI quattro,robot
-q6-etron,,,Audi Q6 e-tron quattro,2025,ev,suv,mid,52000,,11.6,,18,,,,,392,,388,5.9,AWD,"Електро, два мотори, 800 V",100,550,190,5,4.77,,61200,,,Audi,Q6 e-tron,,quattro,none
+q6-etron,,,Audi Q6 e-tron quattro,2025,ev,suv,mid,50000,2026-12-17,11.6,,18,,,,,392,,388,5.9,AWD,"Електро, два мотори, 800 V",100,550,190,5,4.77,,61200,,,Audi,Q6 e-tron,,quattro,none
 audi-q7-4l-06,,,Audi Q7 3.0 TDI (4L),2006,diesel,suv,large,10800,,6,,10,,,,,1845,,240,8.5,AWD,"3.0 V6 дизель, 8-ст. автомат",,,210,7,5.09,,40500,3000,,Audi,Q7,4L,3.0 TDI,auto
 audi-q7-4l-07,,,Audi Q7 3.0 TDI (4L),2007,diesel,suv,large,11500,,6,,10,,,,,1770,,240,8.5,AWD,"3.0 V6 дизель, 8-ст. автомат",,,210,7,5.09,,40500,3000,,Audi,Q7,4L,3.0 TDI,auto
 audi-q7-4l-08,,,Audi Q7 3.0 TDI (4L),2008,diesel,suv,large,12300,,6,,10,,,,,1700,,240,8.5,AWD,"3.0 V6 дизель, 8-ст. автомат",,,210,7,5.09,,40700,3000,,Audi,Q7,4L,3.0 TDI,auto
@@ -1316,8 +1316,8 @@ bmw-x6-f16-19,,,BMW X6 xDrive35i (F16),2019,petrol,suv,large,44500,2026-12-17,9,
 x6-21,,,BMW X6 xDrive40i (G06),2021,petrol,suv,large,63900,2026-12-17,9.3,,11,,,,,760,,340,5.5,AWD,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",,,215,5,4.94,,97700,3000,1,BMW,X6,G06,xDrive40i,auto
 x6-22,,,BMW X6 xDrive40i (G06),2022,petrol,suv,large,68400,2026-12-17,9.3,,11,,,,,690,,340,5.5,AWD,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",,,215,5,4.94,,97700,3000,1,BMW,X6,G06,xDrive40i,auto
 x6-23,,,BMW X6 xDrive40i (G06),2023,petrol,suv,large,90000,2026-12-17,9.3,,11,,,,,615,,340,5.5,AWD,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",,,215,5,4.94,,97700,3000,1,BMW,X6,G06,xDrive40i,auto
-x6-24,,,BMW X6 xDrive40i (G06),2024,petrol,suv,large,74000,,9.3,,11,,,,,545,,340,5.5,AWD,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",,,215,5,4.94,,97400,3000,1,BMW,X6,G06,xDrive40i,auto
-x6-25,,,BMW X6 xDrive40i (G06),2025,petrol,suv,large,81700,,9.3,,11,,,,,470,,340,5.5,AWD,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",,,215,5,4.94,,96100,3000,1,BMW,X6,G06,xDrive40i,auto
+x6-24,,,BMW X6 xDrive40i (G06),2024,petrol,suv,large,92000,2026-12-17,9.3,,11,,,,,545,,340,5.5,AWD,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",,,215,5,4.94,,97400,3000,1,BMW,X6,G06,xDrive40i,auto
+x6-25,,,BMW X6 xDrive40i (G06),2025,petrol,suv,large,109700,2026-12-17,9.3,,11,,,,,470,,340,5.5,AWD,"3.0 турбо рядний 6-цил. бензин, 8-ст. автомат",,,215,5,4.94,,96100,3000,1,BMW,X6,G06,xDrive40i,auto
 bmw-i3-60-14,,,BMW i3 60Ah,2014,ev,hatch,small,8500,,10.5,,13,,,,,690,,170,7.2,RWD,"Електро, один мотор, кузов з вуглепластику",22,130,140,4,4.01,,25200,,,BMW,i3,,60Ah,none
 bmw-i3-60-15,,,BMW i3 60Ah,2015,ev,hatch,small,9500,,10.5,,13,,,,,650,,170,7.2,RWD,"Електро, один мотор, кузов з вуглепластику",22,130,140,4,4.01,,26200,,,BMW,i3,,60Ah,none
 bmw-i3-60-16,,,BMW i3 60Ah,2016,ev,hatch,small,10600,,10.5,,13,,,,,610,,170,7.2,RWD,"Електро, один мотор, кузов з вуглепластику",22,130,140,4,4.01,,27200,,,BMW,i3,,60Ah,none
@@ -1347,13 +1347,13 @@ han-ev-22,,,BYD Han EV,2022,ev,sedan,large,26200,,12.8,,16,,,,,375,,517,3.9,AWD,
 han-ev-24,,,BYD Han EV,2024,ev,sedan,large,34400,,12.8,,16,,,,,295,,517,3.9,AWD,"Електро, два мотори",85.4,550,135,5,4.99,,45300,,,BYD,Han,,EV,none
 han-ev-25,,,BYD Han EV,2025,ev,sedan,large,39400,,12.8,,16,,,,,255,,517,3.9,AWD,"Електро, два мотори",85.4,550,135,5,4.99,,46400,,,BYD,Han,,EV,none
 leopard3,,,BYD Leopard 3 (Fangchengbao Bao 3) AWD,2025,ev,suv,offroad,29000,,11.8,,20,,,153,,245,,429,4.9,AWD,"Електро, два мотори, режими бездоріжжя",72.9,420,220,5,4.6,,34100,,,BYD,Leopard,,3 AWD Fangchengbao Bao 3,none
-sealion06,,,BYD Sea Lion 06 EV,2025,ev,suv,mid,31000,,11.8,,15.5,,,,,245,,231,8.5,FWD,"Електро, один мотор",78.7,500,170,5,4.81,,36500,,,BYD,Sea Lion,,06 EV,none
-sealion07,,,BYD Sea Lion 07 RWD,2025,ev,suv,mid,33000,,11.8,,17,,,163,,245,,313,6.7,RWD,"Електро, один мотор",82.5,480,160,5,4.83,,38800,,,BYD,Sea Lion,,07 RWD,none
+sealion06,,,BYD Sea Lion 06 EV,2025,ev,suv,mid,33500,2026-12-17,11.8,,15.5,,,,,245,,231,8.5,FWD,"Електро, один мотор",78.7,500,170,5,4.81,,36500,,,BYD,Sea Lion,,06 EV,none
+sealion07,,,BYD Sea Lion 07 RWD,2025,ev,suv,mid,35700,2026-12-17,11.8,,17,,,163,,245,,313,6.7,RWD,"Електро, один мотор",82.5,480,160,5,4.83,,38800,,,BYD,Sea Lion,,07 RWD,none
 byd-seal-25-25,,,BYD Seal 06 EV,2025,ev,sedan,mid,24000,,11.8,,14,,,,,255,,218,7.9,RWD,"Електро, один мотор, батарея LFP",72,500,140,5,4.81,,28200,,,BYD,Seal,,06 EV,none
 byd-seal-25-26,,,BYD Seal 06 EV,2026,ev,sedan,mid,27200,,11.8,,14,,,,,220,,218,7.9,RWD,"Електро, один мотор, батарея LFP",72,500,140,5,4.81,,27200,,,BYD,Seal,,06 EV,none
 seal-23,,,BYD Seal AWD Excellence,2023,ev,sedan,mid,28800,,12.7,,16.5,,,163,,330,,530,3.8,AWD,"Електро, два мотори",82.5,500,120,5,4.8,,42400,,,BYD,Seal,,AWD Excellence,none
 seal-25,,,BYD Seal AWD Excellence,2025,ev,sedan,mid,37800,,12.7,,16.5,,,163,,250,,530,3.8,AWD,"Електро, два мотори",82.5,500,120,5,4.8,,44500,,,BYD,Seal,,AWD Excellence,none
-byd-sealion7-25,,,BYD Sealion 7 AWD,2025,ev,suv,mid,42000,,11.8,,20,,,,,255,,530,4.5,AWD,"Електро, два мотори, батарея LFP Blade",82.5,450,170,5,4.83,,49400,,,BYD,Sealion,,7 AWD,none
+byd-sealion7-25,,,BYD Sealion 7 AWD,2025,ev,suv,mid,34600,2026-12-17,11.8,,20,,,,,255,,530,4.5,AWD,"Електро, два мотори, батарея LFP Blade",82.5,450,170,5,4.83,,49400,,,BYD,Sealion,,7 AWD,none
 byd-sealion7-26,,,BYD Sealion 7 AWD,2026,ev,suv,mid,47700,,11.8,,20,,,,,220,,530,4.5,AWD,"Електро, два мотори, батарея LFP Blade",82.5,450,170,5,4.83,,47700,,,BYD,Sealion,,7 AWD,none
 byd-song-dmi-21,,,BYD Song Plus DM-i,2021,phev,suv,mid,18900,,10.1,,5,17,65,,,475,,197,7.9,FWD,"1.5 бензин + електромотор, плагін-гібрид",18.3,100,165,5,4.71,,33800,1500,,BYD,Song,,Plus DM-i,cvt
 byd-song-dmi-23,,,BYD Song Plus DM-i,2023,phev,suv,mid,23400,,10.1,,5,17,65,,,385,,197,7.9,FWD,"1.5 бензин + електромотор, плагін-гібрид",18.3,100,165,5,4.71,,34400,1500,,BYD,Song,,Plus DM-i,cvt
@@ -2061,8 +2061,8 @@ mustang-gt-22,,,Ford Mustang GT 5.0,2022,petrol,coupe,mid,30900,,6.8,,13,,,163,,
 mustang-gt-23,,,Ford Mustang GT 5.0,2023,petrol,coupe,mid,33100,,6.8,,13,,,163,,385,,460,4.3,RWD,"5.0 V8 бензин, 10-ст. автомат",,,130,4,4.79,,44400,5000,,Ford,Mustang,,GT 5.0,auto
 mustang-gt-24,,,Ford Mustang GT 5.0,2024,petrol,coupe,mid,35600,,6.8,,13,,,163,,340,,460,4.3,RWD,"5.0 V8 бензин, 10-ст. автомат",,,130,4,4.79,,44500,5000,,Ford,Mustang,,GT 5.0,auto
 mustang-gt-25,,,Ford Mustang GT 5.0,2025,petrol,coupe,mid,38100,,6.8,,13,,,163,,295,,460,4.3,RWD,"5.0 V8 бензин, 10-ст. автомат",,,130,4,4.79,,44400,5000,,Ford,Mustang,,GT 5.0,auto
-mach-e-24,,,Ford Mustang Mach-E,2024,ev,suv,mid,33600,,9.7,,19,,,110,150,320,300,266,6.1,AWD,"Електро, два мотори",88,420,150,5,4.71,,44200,,,Ford,Mustang Mach-E,,Електро,none
-mach-e-25,,,Ford Mustang Mach-E,2025,ev,suv,mid,37700,,9.7,,19,,,110,150,280,300,266,6.1,AWD,"Електро, два мотори",88,420,150,5,4.71,,44400,,,Ford,Mustang Mach-E,,Електро,none
+mach-e-24,,,Ford Mustang Mach-E,2024,ev,suv,mid,27500,2026-12-17,9.7,,19,,,110,150,320,300,266,6.1,AWD,"Електро, два мотори",88,420,150,5,4.71,,44200,,,Ford,Mustang Mach-E,,Електро,none
+mach-e-25,,,Ford Mustang Mach-E,2025,ev,suv,mid,38500,2026-12-17,9.7,,19,,,110,150,280,300,266,6.1,AWD,"Електро, два мотори",88,420,150,5,4.71,,44400,,,Ford,Mustang Mach-E,,Електро,none
 puma-20,,,Ford Puma 1.0 EcoBoost MHEV,2020,petrol,suv,small,14300,,7.7,,6,,,,,520,,125,9.8,FWD,,,,165,5,4.21,,25100,1000,,Ford,Puma,,1.0 EcoBoost MHEV,manual
 puma-22,,,Ford Puma 1.0 EcoBoost MHEV,2022,petrol,suv,small,16800,,7.7,,6,,,,,430,,125,9.8,FWD,,,,165,5,4.21,,25200,1000,,Ford,Puma,,1.0 EcoBoost MHEV,manual
 puma-23,,,Ford Puma 1.0 EcoBoost MHEV,2023,petrol,suv,small,18200,,7.7,,6,,,,,385,,125,9.8,FWD,,,,165,5,4.21,,25200,1000,,Ford,Puma,,1.0 EcoBoost MHEV,manual
@@ -2335,11 +2335,11 @@ inster,,,Hyundai Inster 49 kWh,2025,ev,hatch,small,18000,,11.0,,14,,,,,245,,115,
 ioniq5-58-21,,,Hyundai Ioniq 5 58 kWh RWD,2021,ev,suv,mid,22500,2026-12-17,11,,17,,,,,415,,170,8.5,RWD,"Електро, один мотор, 800 V",58,330,160,5,4.64,,33400,,,Hyundai,Ioniq 5,,58 kWh RWD,none
 ioniq5-58-22,,,Hyundai Ioniq 5 58 kWh RWD,2022,ev,suv,mid,25200,2026-12-17,11,,17,,,,,375,,170,8.5,RWD,"Електро, один мотор, 800 V",58,330,160,5,4.64,,33900,,,Hyundai,Ioniq 5,,58 kWh RWD,none
 ioniq5-58-23,,,Hyundai Ioniq 5 58 kWh RWD,2023,ev,suv,mid,26300,2026-12-17,11,,17,,,,,335,,170,8.5,RWD,"Електро, один мотор, 800 V",58,330,160,5,4.64,,34700,,,Hyundai,Ioniq 5,,58 kWh RWD,none
-ioniq5-58-24,,,Hyundai Ioniq 5 58 kWh RWD,2024,ev,suv,mid,26500,,11,,17,,,,,295,,170,8.5,RWD,"Електро, один мотор, 800 V",58,330,160,5,4.64,,34900,,,Hyundai,Ioniq 5,,58 kWh RWD,none
+ioniq5-58-24,,,Hyundai Ioniq 5 58 kWh RWD,2024,ev,suv,mid,21200,2026-12-17,11,,17,,,,,295,,170,8.5,RWD,"Електро, один мотор, 800 V",58,330,160,5,4.64,,34900,,,Hyundai,Ioniq 5,,58 kWh RWD,none
 ioniq5-21,,,Hyundai Ioniq 5 77 kWh AWD,2021,ev,suv,mid,29500,2026-12-17,9.7,,20,,,100,150,550,300,320,5.2,AWD,"Електро, два мотори, 800 V",77,400,160,5,4.64,,43700,,,Hyundai,Ioniq 5,,77 kWh AWD,none
-ioniq5-24,,,Hyundai Ioniq 5 77 kWh AWD,2024,ev,suv,mid,33100,,9.7,,20,,,100,150,355,300,320,5.2,AWD,"Електро, два мотори, 800 V",77,400,160,5,4.64,,43600,,,Hyundai,Ioniq 5,,77 kWh AWD,none
-ioniq5-25,,,Hyundai Ioniq 5 77 kWh AWD,2025,ev,suv,mid,37200,,9.7,,20,,,100,150,305,300,320,5.2,AWD,"Електро, два мотори, 800 V",77,400,160,5,4.64,,43800,,,Hyundai,Ioniq 5,,77 kWh AWD,none
-ioniq6-24,,,Hyundai Ioniq 6,2024,ev,sedan,mid,32600,,11.1,,15,,,110,150,355,300,229,7.4,AWD,,,,135,5,4.94,,42900,,,Hyundai,Ioniq 6,,,none
+ioniq5-24,,,Hyundai Ioniq 5 77 kWh AWD,2024,ev,suv,mid,26500,2026-12-17,9.7,,20,,,100,150,355,300,320,5.2,AWD,"Електро, два мотори, 800 V",77,400,160,5,4.64,,43600,,,Hyundai,Ioniq 5,,77 kWh AWD,none
+ioniq5-25,,,Hyundai Ioniq 5 77 kWh AWD,2025,ev,suv,mid,32400,2026-12-17,9.7,,20,,,100,150,305,300,320,5.2,AWD,"Електро, два мотори, 800 V",77,400,160,5,4.64,,43800,,,Hyundai,Ioniq 5,,77 kWh AWD,none
+ioniq6-24,,,Hyundai Ioniq 6,2024,ev,sedan,mid,24200,2026-12-17,11.1,,15,,,110,150,355,300,229,7.4,AWD,,,,135,5,4.94,,42900,,,Hyundai,Ioniq 6,,,none
 ioniq6-25,,,Hyundai Ioniq 6,2025,ev,sedan,mid,36700,,11.1,,15,,,110,150,305,300,229,7.4,AWD,,,,135,5,4.94,,43200,,,Hyundai,Ioniq 6,,,none
 ioniq6-n,,,Hyundai Ioniq 6 N,2026,ev,sedan,mid,60000,,11.0,,22,,,,,245,,650,3.2,AWD,"Електро, два мотори, 800 V",84,400,135,5,4.94,,60000,,,Hyundai,Ioniq 6,,N,none
 ioniq9,,,Hyundai Ioniq 9 Long Range AWD,2025,ev,suv,large,52000,,11.0,,22,,,,,245,,422,5.2,AWD,"Електро, два мотори, 800 V",110,500,190,7,5.06,,61200,,,Hyundai,Ioniq 9,,Long Range AWD,none
@@ -2500,8 +2500,8 @@ qx50-20,,,Infiniti QX50 2.0T,2020,petrol,suv,compact,21500,2026-12-17,9.3,,9.5,,
 qx50-21,,,Infiniti QX50 2.0T,2021,petrol,suv,compact,23500,2026-12-17,9.3,,9.5,,,,,760,,268,6.7,AWD,,,,,,,,43000,2000,,Infiniti,QX50,,2.0T,cvt
 qx50-22,,,Infiniti QX50 2.0T,2022,petrol,suv,compact,21600,2026-12-17,9.3,,9.5,,,,,690,,268,6.7,AWD,,,,,,,,43000,2000,,Infiniti,QX50,,2.0T,cvt
 qx50-23,,,Infiniti QX50 2.0T,2023,petrol,suv,compact,25600,2026-12-17,9.3,,9.5,,,,,615,,268,6.7,AWD,,,,,,,,43100,2000,,Infiniti,QX50,,2.0T,cvt
-qx50-24,,,Infiniti QX50 2.0T,2024,petrol,suv,compact,32700,,9.3,,9.5,,,,,545,,268,6.7,AWD,,,,,,,,43000,2000,,Infiniti,QX50,,2.0T,cvt
-qx50-25,,,Infiniti QX50 2.0T,2025,petrol,suv,compact,36000,,9.3,,9.5,,,,,470,,268,6.7,AWD,,,,,,,,42400,2000,,Infiniti,QX50,,2.0T,cvt
+qx50-24,,,Infiniti QX50 2.0T,2024,petrol,suv,compact,26500,2026-12-17,9.3,,9.5,,,,,545,,268,6.7,AWD,,,,,,,,43000,2000,,Infiniti,QX50,,2.0T,cvt
+qx50-25,,,Infiniti QX50 2.0T,2025,petrol,suv,compact,30400,2026-12-17,9.3,,9.5,,,,,470,,268,6.7,AWD,,,,,,,,42400,2000,,Infiniti,QX50,,2.0T,cvt
 infiniti-qx60-14-14,,,Infiniti QX60 3.5,2014,petrol,suv,large,14000,,10.1,,12,,,,,1260,,265,8.4,AWD,"3.5 V6 бензин, варіатор",,,165,7,5.00,,41500,3500,,Infiniti,QX60,1-го покоління (L50),3.5,cvt
 infiniti-qx60-14-15,,,Infiniti QX60 3.5,2015,petrol,suv,large,15000,,10.1,,12,,,,,1190,,265,8.4,AWD,"3.5 V6 бензин, варіатор",,,165,7,5.00,,41400,3500,,Infiniti,QX60,1-го покоління (L50),3.5,cvt
 infiniti-qx60-14-16,,,Infiniti QX60 3.5,2016,petrol,suv,large,16100,,10.1,,12,,,,,1120,,265,8.4,AWD,"3.5 V6 бензин, варіатор",,,165,7,5.00,,41300,3500,,Infiniti,QX60,1-го покоління (L50),3.5,cvt
@@ -2611,8 +2611,8 @@ wagoneer-s,,,Jeep Wagoneer S Launch Edition,2025,ev,suv,mid,48000,,10.9,,20,,,,,
 wrangler-20,,,Jeep Wrangler 3.6,2020,petrol,suv,offroad,37700,2026-12-17,6.2,,12,,,,,520,,285,7,AWD,,,,250,4,4.33,,45800,3600,,Jeep,Wrangler,,3.6,auto
 wrangler-22,,,Jeep Wrangler 3.6,2022,petrol,suv,offroad,34200,2026-12-17,6.2,,12,,,,,430,,285,7,AWD,,,,250,4,4.33,,46300,3600,,Jeep,Wrangler,,3.6,auto
 wrangler-23,,,Jeep Wrangler 3.6,2023,petrol,suv,offroad,46000,2026-12-17,6.2,,12,,,,,385,,285,7,AWD,,,,250,4,4.33,,46100,3600,,Jeep,Wrangler,,3.6,auto
-wrangler-24,,,Jeep Wrangler 3.6,2024,petrol,suv,offroad,37300,,6.2,,12,,,,,340,,285,7,AWD,,,,250,4,4.33,,46100,3600,,Jeep,Wrangler,,3.6,auto
-wrangler-25,,,Jeep Wrangler 3.6,2025,petrol,suv,offroad,39600,,6.2,,12,,,,,295,,285,7,AWD,,,,250,4,4.33,,45900,3600,,Jeep,Wrangler,,3.6,auto
+wrangler-24,,,Jeep Wrangler 3.6,2024,petrol,suv,offroad,54200,2026-12-17,6.2,,12,,,,,340,,285,7,AWD,,,,250,4,4.33,,46100,3600,,Jeep,Wrangler,,3.6,auto
+wrangler-25,,,Jeep Wrangler 3.6,2025,petrol,suv,offroad,53800,2026-12-17,6.2,,12,,,,,295,,285,7,AWD,,,,250,4,4.33,,45900,3600,,Jeep,Wrangler,,3.6,auto
 carnival2-06,,,Kia Carnival 2.9 CRDi (2-го покоління),2006,diesel,mpv,large,7700,,5.1,,9.5,,,,,1150,,185,12.5,FWD,"2.9 дизель, 5-ст. автомат",,,170,8,4.81,,23800,2900,,Kia,Carnival,2-го покоління,2.9 CRDi,auto
 carnival2-07,,,Kia Carnival 2.9 CRDi (2-го покоління),2007,diesel,mpv,large,8100,,5.1,,9.5,,,,,1105,,185,12.5,FWD,"2.9 дизель, 5-ст. автомат",,,170,8,4.81,,23800,2900,,Kia,Carnival,2-го покоління,2.9 CRDi,auto
 carnival2-08,,,Kia Carnival 2.9 CRDi (2-го покоління),2008,diesel,mpv,large,8600,,5.1,,9.5,,,,,1060,,185,12.5,FWD,"2.9 дизель, 5-ст. автомат",,,170,8,4.81,,24000,2900,,Kia,Carnival,2-го покоління,2.9 CRDi,auto
@@ -2653,15 +2653,15 @@ cerato2-11,,,Kia Cerato 1.6 (TD),2011,petrol,sedan,compact,7500,,4.9,,7.5,,,,,92
 cerato2-12,,,Kia Cerato 1.6 (TD),2012,petrol,sedan,compact,7900,,4.9,,7.5,,,,,880,,126,10.9,FWD,"1.6 бензин, 4-ст. автомат",,,155,5,4.53,,17400,1600,,Kia,Cerato,TD,1.6,auto
 cerato2-13,,,Kia Cerato 1.6 (TD),2013,petrol,sedan,compact,8300,,4.9,,7.5,,,,,835,,126,10.9,FWD,"1.6 бензин, 4-ст. автомат",,,155,5,4.53,,17300,1600,,Kia,Cerato,TD,1.6,auto
 ev4,,,Kia EV4 Long Range,2025,ev,sedan,compact,28000,,10.9,,15,,,,,245,,204,7.4,FWD,"Електро, один мотор",81,520,150,5,4.73,,32900,,,Kia,EV4,,Long Range,none
-ev5,,,Kia EV5 Long Range,2025,ev,suv,mid,27000,,10.9,,17,,,,,245,,218,8.4,FWD,"Електро, один мотор",88,500,170,5,4.62,,31800,,,Kia,EV5,,Long Range,none
+ev5,,,Kia EV5 Long Range,2025,ev,suv,mid,27000,2026-12-17,10.9,,17,,,,,245,,218,8.4,FWD,"Електро, один мотор",88,500,170,5,4.62,,31800,,,Kia,EV5,,Long Range,none
 ev6-21,,,Kia EV6 Long Range,2021,ev,suv,mid,22200,,11.1,,17,,,110,150,440,300,229,7.3,AWD,"Електро, два мотори, 800 V",77,420,160,5,4.68,,39600,,,Kia,EV6,,Long Range,none
 ev6-23,,,Kia EV6 Long Range,2023,ev,suv,mid,23900,2026-12-17,11.1,,17,,,110,150,360,300,229,7.3,AWD,"Електро, два мотори, 800 V",77,420,160,5,4.68,,41300,,,Kia,EV6,,Long Range,none
-ev6-24,,,Kia EV6 Long Range,2024,ev,suv,mid,31600,,11.1,,17,,,110,150,315,300,229,7.3,AWD,"Електро, два мотори, 800 V",77,420,160,5,4.68,,41600,,,Kia,EV6,,Long Range,none
-ev6-25,,,Kia EV6 Long Range,2025,ev,suv,mid,35500,,11.1,,17,,,110,150,275,300,229,7.3,AWD,"Електро, два мотори, 800 V",77,420,160,5,4.68,,41800,,,Kia,EV6,,Long Range,none
+ev6-24,,,Kia EV6 Long Range,2024,ev,suv,mid,30000,2026-12-17,11.1,,17,,,110,150,315,300,229,7.3,AWD,"Електро, два мотори, 800 V",77,420,160,5,4.68,,41600,,,Kia,EV6,,Long Range,none
+ev6-25,,,Kia EV6 Long Range,2025,ev,suv,mid,31400,2026-12-17,11.1,,17,,,110,150,275,300,229,7.3,AWD,"Електро, два мотори, 800 V",77,420,160,5,4.68,,41800,,,Kia,EV6,,Long Range,none
 ev6-rwd-21,,,Kia EV6 Standard Range RWD,2021,ev,suv,mid,19100,,11.1,,17,,,,,415,,170,8.5,RWD,"Електро, один мотор, 800 V",58,340,160,5,4.68,,34100,,,Kia,EV6,,Standard Range RWD,none
 ev6-rwd-22,,,Kia EV6 Standard Range RWD,2022,ev,suv,mid,24900,2026-12-17,11.1,,17,,,,,375,,170,8.5,RWD,"Електро, один мотор, 800 V",58,340,160,5,4.68,,34700,,,Kia,EV6,,Standard Range RWD,none
 ev6-rwd-23,,,Kia EV6 Standard Range RWD,2023,ev,suv,mid,20600,2026-12-17,11.1,,17,,,,,335,,170,8.5,RWD,"Електро, один мотор, 800 V",58,340,160,5,4.68,,35600,,,Kia,EV6,,Standard Range RWD,none
-ev6-rwd-24,,,Kia EV6 Standard Range RWD,2024,ev,suv,mid,27200,,11.1,,17,,,,,295,,170,8.5,RWD,"Електро, один мотор, 800 V",58,340,160,5,4.68,,35800,,,Kia,EV6,,Standard Range RWD,none
+ev6-rwd-24,,,Kia EV6 Standard Range RWD,2024,ev,suv,mid,25800,2026-12-17,11.1,,17,,,,,295,,170,8.5,RWD,"Електро, один мотор, 800 V",58,340,160,5,4.68,,35800,,,Kia,EV6,,Standard Range RWD,none
 k5-24,,,Kia K5 1.6T,2024,petrol,sedan,mid,22700,,9,,7.5,,,143,,340,,180,7.6,FWD,,,,135,5,4.9,,29800,1600,,Kia,K5,,1.6T,auto
 k5-25,,,Kia K5 1.6T,2025,petrol,sedan,mid,24600,,9,,7.5,,,143,,295,,180,7.6,FWD,,,,135,5,4.9,,28900,1600,,Kia,K5,,1.6T,auto
 niro-ev2-22,,,Kia Niro EV (2-го покоління),2022,ev,suv,compact,20600,2026-12-17,10.2,,16,,,,,375,,204,7.8,FWD,"Електро, один мотор",64.8,420,155,5,4.42,,31900,,,Kia,Niro,2-го покоління,EV,none
@@ -3166,8 +3166,8 @@ cx3-21,,,Mazda CX-3 2.0,2021,petrol,suv,small,15200,,7.7,,6.5,,,,,475,,121,9.9,F
 cx30-20,,,Mazda CX-30 2.5,2020,petrol,suv,small,19000,2026-12-17,7.6,,7.5,,,,,520,,186,8.3,AWD,,,,,,,,28300,2500,,Mazda,CX-30,,2.5,auto
 cx30-22,,,Mazda CX-30 2.5,2022,petrol,suv,small,19600,2026-12-17,7.6,,7.5,,,,,430,,186,8.3,AWD,,,,,,,,28200,2500,,Mazda,CX-30,,2.5,auto
 cx30-23,,,Mazda CX-30 2.5,2023,petrol,suv,small,20500,2026-12-17,7.6,,7.5,,,,,385,,186,8.3,AWD,,,,,,,,28200,2500,,Mazda,CX-30,,2.5,auto
-cx30-24,,,Mazda CX-30 2.5,2024,petrol,suv,small,22200,,7.6,,7.5,,,,,340,,186,8.3,AWD,,,,,,,,28300,2500,,Mazda,CX-30,,2.5,auto
-cx30-25,,,Mazda CX-30 2.5,2025,petrol,suv,small,24100,,7.6,,7.5,,,,,295,,186,8.3,AWD,,,,,,,,28400,2500,,Mazda,CX-30,,2.5,auto
+cx30-24,,,Mazda CX-30 2.5,2024,petrol,suv,small,22000,2026-12-17,7.6,,7.5,,,,,340,,186,8.3,AWD,,,,,,,,28300,2500,,Mazda,CX-30,,2.5,auto
+cx30-25,,,Mazda CX-30 2.5,2025,petrol,suv,small,22600,2026-12-17,7.6,,7.5,,,,,295,,186,8.3,AWD,,,,,,,,28400,2500,,Mazda,CX-30,,2.5,auto
 cx5-17,,,Mazda CX-5 2.5 (2-го покоління),2017,petrol,suv,compact,17500,,7.2,,8,,,120,350,580,220,187,8.2,AWD,"2.5 бензин, 6-ст. автомат",,,195,5,4.55,,37300,2500,,Mazda,CX-5,2-го покоління,2.5,auto
 cx5-18,,,Mazda CX-5 2.5 (2-го покоління),2018,petrol,suv,compact,18500,,7.2,,8,,,120,350,540,220,187,8.2,AWD,"2.5 бензин, 6-ст. автомат",,,195,5,4.55,,36600,2500,,Mazda,CX-5,2-го покоління,2.5,auto
 cx5-20,,,Mazda CX-5 2.5 (2-го покоління),2020,petrol,suv,compact,20800,2026-12-17,7.2,,8,,,120,350,460,220,187,8.2,AWD,"2.5 бензин, 6-ст. автомат",,,195,5,4.55,,36900,2500,,Mazda,CX-5,2-го покоління,2.5,auto
@@ -3502,15 +3502,15 @@ eqa-24,,,Mercedes EQA 250,2024,ev,suv,small,37000,,8,,17.5,,,,,480,,190,8.9,FWD,
 eqa-25,,,Mercedes EQA 250,2025,ev,suv,small,38500,,8,,17.5,,,,,415,,190,8.9,FWD,"Електро, один мотор",66.5,380,150,5,4.46,,52000,,,Mercedes,EQA,,250,none
 eqb-21,,,Mercedes EQB 300 4Matic,2021,ev,suv,compact,23500,,13,,19,,,,,670,,228,8,AWD,"Електро, два мотори",66.5,360,160,7,4.68,,41900,,,Mercedes,EQB,,300 4Matic,none
 eqb-23,,,Mercedes EQB 300 4Matic,2023,ev,suv,compact,31800,2026-12-17,13,,19,,,,,545,,228,8,AWD,"Електро, два мотори",66.5,360,160,7,4.68,,45600,,,Mercedes,EQB,,300 4Matic,none
-eqb-24,,,Mercedes EQB 300 4Matic,2024,ev,suv,compact,35650,,13,,19,,,,,480,,228,8,AWD,"Електро, два мотори",66.5,360,160,7,4.68,,46900,,,Mercedes,EQB,,300 4Matic,none
+eqb-24,,,Mercedes EQB 300 4Matic,2024,ev,suv,compact,33700,2026-12-17,13,,19,,,,,480,,228,8,AWD,"Електро, два мотори",66.5,360,160,7,4.68,,46900,,,Mercedes,EQB,,300 4Matic,none
 eqb-25,,,Mercedes EQB 300 4Matic,2025,ev,suv,compact,41000,,13,,19,,,,,415,,228,8,AWD,"Електро, два мотори",66.5,360,160,7,4.68,,48200,,,Mercedes,EQB,,300 4Matic,none
 eqc-21,,,Mercedes EQC 400 4Matic,2021,ev,suv,mid,35500,2026-12-17,6.8,,22,,,,,685,,408,5.1,AWD,"Електро, два мотори",80,370,140,5,4.76,,44800,,,Mercedes,EQC,,400 4Matic,none
 eqc-22,,,Mercedes EQC 400 4Matic,2022,ev,suv,mid,39800,2026-12-17,6.8,,22,,,,,620,,408,5.1,AWD,"Електро, два мотори",80,370,140,5,4.76,,46400,,,Mercedes,EQC,,400 4Matic,none
 eqc-23,,,Mercedes EQC 400 4Matic,2023,ev,suv,mid,35900,,6.8,,22,,,,,555,,408,5.1,AWD,"Електро, два мотори",80,370,140,5,4.76,,48200,,,Mercedes,EQC,,400 4Matic,none
-eqe-suv-24,,,Mercedes EQE 350 4Matic SUV,2024,ev,suv,large,48300,,15,,20,,,,,475,,292,6.6,AWD,"Електро, два мотори, пневмопідвіска",90.6,500,170,5,4.86,,63500,,,Mercedes,EQE,,350 4Matic SUV,none
+eqe-suv-24,,,Mercedes EQE 350 4Matic SUV,2024,ev,suv,large,51400,2026-12-17,15,,20,,,,,475,,292,6.6,AWD,"Електро, два мотори, пневмопідвіска",90.6,500,170,5,4.86,,63500,,,Mercedes,EQE,,350 4Matic SUV,none
 eqe-suv-25,,,Mercedes EQE 350 4Matic SUV,2025,ev,suv,large,55500,,15,,20,,,,,410,,292,6.6,AWD,"Електро, два мотори, пневмопідвіска",90.6,500,170,5,4.86,,65300,,,Mercedes,EQE,,350 4Matic SUV,none
 eqe-22,,,Mercedes EQE 350+,2022,ev,sedan,large,46200,2026-12-17,16,,17,,,,,600,,292,6.4,RWD,"Електро, один мотор",90,550,130,5,4.95,,53300,,,Mercedes,EQE,,350+,none
-eqe-24,,,Mercedes EQE 350+,2024,ev,sedan,large,43700,,16,,17,,,,,475,,292,6.4,RWD,"Електро, один мотор",90,550,130,5,4.95,,57500,,,Mercedes,EQE,,350+,none
+eqe-24,,,Mercedes EQE 350+,2024,ev,sedan,large,46600,2026-12-17,16,,17,,,,,475,,292,6.4,RWD,"Електро, один мотор",90,550,130,5,4.95,,57500,,,Mercedes,EQE,,350+,none
 eqe-25,,,Mercedes EQE 350+,2025,ev,sedan,large,50200,,16,,17,,,,,410,,292,6.4,RWD,"Електро, один мотор",90,550,130,5,4.95,,59100,,,Mercedes,EQE,,350+,none
 eqs-suv-22,,,Mercedes EQS 450 4Matic SUV,2022,ev,suv,large,57200,2026-12-17,18,,22,,,,,600,,360,6,AWD,"Електро, два мотори, пневмопідвіска",108,520,200,7,5.13,,81400,,1,Mercedes,EQS,,450 4Matic SUV,none
 eqs-suv-24,,,Mercedes EQS 450 4Matic SUV,2024,ev,suv,large,66650,,18,,22,,,,,475,,360,6,AWD,"Електро, два мотори, пневмопідвіска",108,520,200,7,5.13,,87700,,1,Mercedes,EQS,,450 4Matic SUV,none
@@ -3524,8 +3524,8 @@ g-class-19,,,Mercedes G 500 (W463),2019,petrol,suv,offroad,143200,2026-12-17,6,,
 g-class-21,,,Mercedes G 500 (W463),2021,petrol,suv,offroad,164600,2026-12-17,6,,13,,,,,760,,422,5.9,AWD,"4.0 бітурбо V8 бензин, 9-ст. автомат, знижена передача",,,241,5,4.82,,173300,4000,3,Mercedes,G-Class,W463,500,auto
 g-class-22,,,Mercedes G 500 (W463),2022,petrol,suv,offroad,159900,2026-12-17,6,,13,,,,,690,,422,5.9,AWD,"4.0 бітурбо V8 бензин, 9-ст. автомат, знижена передача",,,241,5,4.82,,173300,4000,3,Mercedes,G-Class,W463,500,auto
 g-class-23,,,Mercedes G 500 (W463),2023,petrol,suv,offroad,201000,2026-12-17,6,,13,,,,,615,,422,5.9,AWD,"4.0 бітурбо V8 бензин, 9-ст. автомат, знижена передача",,,241,5,4.82,,173300,4000,3,Mercedes,G-Class,W463,500,auto
-g-class-24,,,Mercedes G 500 (W463),2024,petrol,suv,offroad,140900,,6,,13,,,,,545,,422,5.9,AWD,"4.0 бітурбо V8 бензин, 9-ст. автомат, знижена передача",,,241,5,4.82,,173300,4000,3,Mercedes,G-Class,W463,500,auto
-g-class-25,,,Mercedes G 500 (W463),2025,petrol,suv,offroad,149900,,6,,13,,,,,470,,422,5.9,AWD,"4.0 бітурбо V8 бензин, 9-ст. автомат, знижена передача",,,241,5,4.82,,173300,4000,3,Mercedes,G-Class,W463,500,auto
+g-class-24,,,Mercedes G 500 (W463),2024,petrol,suv,offroad,261000,2026-12-17,6,,13,,,,,545,,422,5.9,AWD,"4.0 бітурбо V8 бензин, 9-ст. автомат, знижена передача",,,241,5,4.82,,173300,4000,3,Mercedes,G-Class,W463,500,auto
+g-class-25,,,Mercedes G 500 (W463),2025,petrol,suv,offroad,295000,2026-12-17,6,,13,,,,,470,,422,5.9,AWD,"4.0 бітурбо V8 бензин, 9-ст. автомат, знижена передача",,,241,5,4.82,,173300,4000,3,Mercedes,G-Class,W463,500,auto
 merc-gl-x166-13,,,Mercedes GL 350 BlueTEC (X166),2013,diesel,suv,large,28900,,6.8,,9,,,,,1335,,258,7.9,AWD,"3.0 V6 дизель, 7-ст. автомат",,,210,7,5.12,,78500,3000,,Mercedes,GL,X166,350 BlueTEC,auto
 merc-gl-x166-14,,,Mercedes GL 350 BlueTEC (X166),2014,diesel,suv,large,31000,,6.8,,9,,,,,1265,,258,7.9,AWD,"3.0 V6 дизель, 7-ст. автомат",,,210,7,5.12,,78400,3000,,Mercedes,GL,X166,350 BlueTEC,auto
 merc-gl-x166-15,,,Mercedes GL 350 BlueTEC (X166),2015,diesel,suv,large,33300,,6.8,,9,,,,,1190,,258,7.9,AWD,"3.0 V6 дизель, 7-ст. автомат",,,210,7,5.12,,78500,3000,,Mercedes,GL,X166,350 BlueTEC,auto
@@ -3646,7 +3646,7 @@ gls-19,,,Mercedes GLS 450 4Matic,2019,petrol,suv,large,52000,2026-12-17,13,,12,,
 gls-21,,,Mercedes GLS 450 4Matic (X167),2021,petrol,suv,large,69600,2026-12-17,13,,12,,,,,760,,367,6.2,AWD,"3.0 турбо рядний 6-цил. бензин м'який гібрид, 9-ст. автомат, пневмопідвіска",,,215,7,5.21,,112900,3000,1,Mercedes,GLS,X167,450 4Matic,auto
 gls-22,,,Mercedes GLS 450 4Matic (X167),2022,petrol,suv,large,71000,2026-12-17,13,,12,,,,,690,,367,6.2,AWD,"3.0 турбо рядний 6-цил. бензин м'який гібрид, 9-ст. автомат, пневмопідвіска",,,215,7,5.21,,117200,3000,1,Mercedes,GLS,X167,450 4Matic,auto
 gls-23,,,Mercedes GLS 450 4Matic (X167),2023,petrol,suv,large,81000,2026-12-17,13,,12,,,,,615,,367,6.2,AWD,"3.0 турбо рядний 6-цил. бензин м'який гібрид, 9-ст. автомат, пневмопідвіска",,,215,7,5.21,,122800,3000,1,Mercedes,GLS,X167,450 4Matic,auto
-gls-24,,,Mercedes GLS 450 4Matic (X167),2024,petrol,suv,large,96000,,13,,12,,,,,545,,367,6.2,AWD,"3.0 турбо рядний 6-цил. бензин м'який гібрид, 9-ст. автомат, пневмопідвіска",,,215,7,5.21,,126300,3000,1,Mercedes,GLS,X167,450 4Matic,auto
+gls-24,,,Mercedes GLS 450 4Matic (X167),2024,petrol,suv,large,85900,2026-12-17,13,,12,,,,,545,,367,6.2,AWD,"3.0 турбо рядний 6-цил. бензин м'який гібрид, 9-ст. автомат, пневмопідвіска",,,215,7,5.21,,126300,3000,1,Mercedes,GLS,X167,450 4Matic,auto
 gls-25,,,Mercedes GLS 450 4Matic (X167),2025,petrol,suv,large,110350,,13,,12,,,,,470,,367,6.2,AWD,"3.0 турбо рядний 6-цил. бензин м'який гібрид, 9-ст. автомат, пневмопідвіска",,,215,7,5.21,,129800,3000,1,Mercedes,GLS,X167,450 4Matic,auto
 merc-ml-w164-05,,,Mercedes ML 350 (W164),2005,petrol,suv,large,10150,,5.1,,13,,,,,1910,,272,7.8,AWD,"3.5 V6 бензин, 7-ст. автомат",,,200,5,4.78,,33100,3500,,Mercedes,ML,W164,350,auto
 merc-ml-w164-06,,,Mercedes ML 350 (W164),2006,petrol,suv,large,10700,,5.1,,13,,,,,1840,,272,7.8,AWD,"3.5 V6 бензин, 7-ст. автомат",,,200,5,4.78,,33100,3500,,Mercedes,ML,W164,350,auto
@@ -3814,7 +3814,7 @@ eclipse-cross-19,,,Mitsubishi Eclipse Cross 1.5T,2019,petrol,suv,compact,17600,2
 eclipse-cross-21,,,Mitsubishi Eclipse Cross 1.5T,2021,petrol,suv,compact,19000,2026-12-17,7.7,,8,,,,,475,,152,9.3,AWD,,,,,,,,27300,1500,,Mitsubishi,Eclipse Cross,,1.5T,cvt
 eclipse-cross-22,,,Mitsubishi Eclipse Cross 1.5T,2022,petrol,suv,compact,19500,2026-12-17,7.7,,8,,,,,430,,152,9.3,AWD,,,,,,,,27300,1500,,Mitsubishi,Eclipse Cross,,1.5T,cvt
 eclipse-cross-23,,,Mitsubishi Eclipse Cross 1.5T,2023,petrol,suv,compact,23800,2026-12-17,7.7,,8,,,,,385,,152,9.3,AWD,,,,,,,,27200,1500,,Mitsubishi,Eclipse Cross,,1.5T,cvt
-eclipse-cross-24,,,Mitsubishi Eclipse Cross 1.5T,2024,petrol,suv,compact,21300,,7.7,,8,,,,,340,,152,9.3,AWD,,,,,,,,27200,1500,,Mitsubishi,Eclipse Cross,,1.5T,cvt
+eclipse-cross-24,,,Mitsubishi Eclipse Cross 1.5T,2024,petrol,suv,compact,23500,2026-12-17,7.7,,8,,,,,340,,152,9.3,AWD,,,,,,,,27200,1500,,Mitsubishi,Eclipse Cross,,1.5T,cvt
 galant-04,,,Mitsubishi Grandis 2.4,2004,petrol,mpv,mid,5350,,4.8,,10.5,,,,,1240,,165,10.6,FWD,"2.4 бензин, 4-ст. автомат",,,155,7,4.77,"Рідкісний семимісний мінівен, дешевий у купівлі й ремонті.",17200,2400,,Mitsubishi,Grandis,,2.4,auto
 galant-05,,,Mitsubishi Grandis 2.4,2005,petrol,mpv,mid,5600,,4.8,,10.5,,,,,1195,,165,10.6,FWD,"2.4 бензин, 4-ст. автомат",,,155,7,4.77,"Рідкісний семимісний мінівен, дешевий у купівлі й ремонті.",17100,2400,,Mitsubishi,Grandis,,2.4,auto
 galant-06,,,Mitsubishi Grandis 2.4,2006,petrol,mpv,mid,5900,,4.8,,10.5,,,,,1150,,165,10.6,FWD,"2.4 бензин, 4-ст. автомат",,,155,7,4.77,"Рідкісний семимісний мінівен, дешевий у купівлі й ремонті.",17200,2400,,Mitsubishi,Grandis,,2.4,auto
@@ -3975,7 +3975,7 @@ kicks-19,,,Nissan Kicks 1.6,2019,petrol,suv,small,12500,2026-12-17,7.7,,7,,,,,56
 kicks-20,,,Nissan Kicks 1.6,2020,petrol,suv,small,13000,2026-12-17,7.7,,7,,,,,520,,122,10.5,FWD,"1.6 бензин, варіатор",,,180,5,4.3,,22700,1600,,Nissan,Kicks,,1.6,cvt
 kicks-22,,,Nissan Kicks 1.6,2022,petrol,suv,small,15200,,7.7,,7,,,,,430,,122,10.5,FWD,"1.6 бензин, варіатор",,,180,5,4.3,,22800,1600,,Nissan,Kicks,,1.6,cvt
 kicks-23,,,Nissan Kicks 1.6,2023,petrol,suv,small,16400,2026-12-17,7.7,,7,,,,,385,,122,10.5,FWD,"1.6 бензин, варіатор",,,180,5,4.3,,22700,1600,,Nissan,Kicks,,1.6,cvt
-kicks-24,,,Nissan Kicks 1.6,2024,petrol,suv,small,17800,,7.7,,7,,,,,340,,122,10.5,FWD,"1.6 бензин, варіатор",,,180,5,4.3,,22700,1600,,Nissan,Kicks,,1.6,cvt
+kicks-24,,,Nissan Kicks 1.6,2024,petrol,suv,small,17000,2026-12-17,7.7,,7,,,,,340,,122,10.5,FWD,"1.6 бензин, варіатор",,,180,5,4.3,,22700,1600,,Nissan,Kicks,,1.6,cvt
 leaf-3,,,Nissan Leaf (3-го покоління) 75 kWh,2026,ev,suv,compact,33000,,11.1,,15,,,163,,245,,218,7.6,FWD,"Електро, один мотор, рідинне охолодження батареї",75,480,160,5,4.4,,33000,,,Nissan,Leaf,3-го покоління,75 kWh,none
 leaf24-11,,,Nissan Leaf 24 kWh (1-го покоління),2011,ev,hatch,compact,5500,2026-12-17,9.6,,15,,,,,805,,109,11.5,FWD,"Електро, один мотор, пасивне охолодження батареї",24,100,155,5,4.45,,20300,,,Nissan,Leaf,1-го покоління,24 kWh,none
 leaf24-12,,,Nissan Leaf 24 kWh (1-го покоління),2012,ev,hatch,compact,5400,2026-12-17,9.6,,15,,,,,765,,109,11.5,FWD,"Електро, один мотор, пасивне охолодження батареї",24,100,155,5,4.45,,20900,,,Nissan,Leaf,1-го покоління,24 kWh,none
@@ -4024,7 +4024,7 @@ murano-19,,,Nissan Murano 3.5,2019,petrol,suv,mid,17900,2026-12-17,7.6,,10.5,,,,
 murano-21,,,Nissan Murano 3.5,2021,petrol,suv,mid,17800,2026-12-17,7.6,,10.5,,,,,475,,260,7.5,AWD,"3.5 V6 бензин, варіатор",,,175,5,4.9,,33200,3500,,Nissan,Murano,,3.5,cvt
 murano-22,,,Nissan Murano 3.5,2022,petrol,suv,mid,20400,2026-12-17,7.6,,10.5,,,,,430,,260,7.5,AWD,"3.5 V6 бензин, варіатор",,,175,5,4.9,,33300,3500,,Nissan,Murano,,3.5,cvt
 murano-23,,,Nissan Murano 3.5,2023,petrol,suv,mid,24000,2026-12-17,7.6,,10.5,,,,,385,,260,7.5,AWD,"3.5 V6 бензин, варіатор",,,175,5,4.9,,33200,3500,,Nissan,Murano,,3.5,cvt
-murano-24,,,Nissan Murano 3.5,2024,petrol,suv,mid,26100,,7.6,,10.5,,,,,340,,260,7.5,AWD,"3.5 V6 бензин, варіатор",,,175,5,4.9,,33200,3500,,Nissan,Murano,,3.5,cvt
+murano-24,,,Nissan Murano 3.5,2024,petrol,suv,mid,24500,2026-12-17,7.6,,10.5,,,,,340,,260,7.5,AWD,"3.5 V6 бензин, варіатор",,,175,5,4.9,,33200,3500,,Nissan,Murano,,3.5,cvt
 note2-05,,,Nissan Note 1.4 (E11),2005,petrol,hatch,small,4300,,5,,6.5,,,,,1195,,88,13.1,FWD,"1.4 бензин, 5-ст. механіка",,,155,5,4.08,,13700,1400,,Nissan,Note,E11,1.4,manual
 note2-06,,,Nissan Note 1.4 (E11),2006,petrol,hatch,small,4500,,5,,6.5,,,,,1150,,88,13.1,FWD,"1.4 бензин, 5-ст. механіка",,,155,5,4.08,,13600,1400,,Nissan,Note,E11,1.4,manual
 note2-07,,,Nissan Note 1.4 (E11),2007,petrol,hatch,small,4700,,5,,6.5,,,,,1105,,88,13.1,FWD,"1.4 бензин, 5-ст. механіка",,,155,5,4.08,,13500,1400,,Nissan,Note,E11,1.4,manual
@@ -4497,11 +4497,11 @@ panamera1-16,,,Porsche Panamera 4 (970),2016,petrol,liftback,large,39500,,6.8,,1
 taycan-20,,,Porsche Taycan 4S,2020,ev,sedan,large,59500,2026-12-17,12.7,,22,,,,,745,,530,4,AWD,"Електро, два мотори, 800 V",79.2,380,125,4,4.96,,92200,,3,Porsche,Taycan,,4S,none
 taycan-22,,,Porsche Taycan 4S,2022,ev,sedan,large,69300,2026-12-17,12.7,,22,,,,,615,,530,4,AWD,"Електро, два мотори, 800 V",79.2,380,125,4,4.96,,101600,,3,Porsche,Taycan,,4S,none
 taycan-23,,,Porsche Taycan 4S,2023,ev,sedan,large,61200,2026-12-17,12.7,,22,,,,,550,,530,4,AWD,"Електро, два мотори, 800 V",79.2,380,125,4,4.96,,106200,,3,Porsche,Taycan,,4S,none
-taycan-24,,,Porsche Taycan 4S,2024,ev,sedan,large,82800,,12.7,,22,,,,,485,,530,4,AWD,"Електро, два мотори, 800 V",79.2,380,125,4,4.96,,108900,,3,Porsche,Taycan,,4S,none
+taycan-24,,,Porsche Taycan 4S,2024,ev,sedan,large,102700,2026-12-17,12.7,,22,,,,,485,,530,4,AWD,"Електро, два мотори, 800 V",79.2,380,125,4,4.96,,108900,,3,Porsche,Taycan,,4S,none
 taycan-base-21,,,Porsche Taycan RWD,2021,ev,sedan,large,50600,2026-12-17,12.7,,20,,,,,415,,408,5.4,RWD,"Електро, один мотор, 800 V",79,380,130,4,4.96,,81100,,2,Porsche,Taycan,,RWD,none
 taycan-base-22,,,Porsche Taycan RWD,2022,ev,sedan,large,57200,2026-12-17,12.7,,20,,,,,375,,408,5.4,RWD,"Електро, один мотор, 800 V",79,380,130,4,4.96,,83900,,2,Porsche,Taycan,,RWD,none
 taycan-base-23,,,Porsche Taycan RWD,2023,ev,sedan,large,50500,2026-12-17,12.7,,20,,,,,335,,408,5.4,RWD,"Електро, один мотор, 800 V",79,380,130,4,4.96,,87600,,2,Porsche,Taycan,,RWD,none
-taycan-base-24,,,Porsche Taycan RWD,2024,ev,sedan,large,68300,,12.7,,20,,,,,295,,408,5.4,RWD,"Електро, один мотор, 800 V",79,380,130,4,4.96,,89900,,2,Porsche,Taycan,,RWD,none
+taycan-base-24,,,Porsche Taycan RWD,2024,ev,sedan,large,84700,2026-12-17,12.7,,20,,,,,295,,408,5.4,RWD,"Електро, один мотор, 800 V",79,380,130,4,4.96,,89900,,2,Porsche,Taycan,,RWD,none
 rr-l405-13,,,Range Rover 4.4 SDV8 (L405),2013,diesel,suv,large,34500,,8.5,,10,,,,,1335,,339,6.9,AWD,"4.4 V8 дизель, 8-ст. автомат, пневмопідвіска",,,220,5,5.00,,110100,4400,5,Land Rover,Range Rover,L405,4.4 SDV8,auto
 rr-l405-14,,,Range Rover 4.4 SDV8 (L405),2014,diesel,suv,large,37700,,8.5,,10,,,,,1265,,339,6.9,AWD,"4.4 V8 дизель, 8-ст. автомат, пневмопідвіска",,,220,5,5.00,,111900,4400,5,Land Rover,Range Rover,L405,4.4 SDV8,auto
 rr-l405-15,,,Range Rover 4.4 SDV8 (L405),2015,diesel,suv,large,41200,,8.5,,10,,,,,1190,,339,6.9,AWD,"4.4 V8 дизель, 8-ст. автомат, пневмопідвіска",,,220,5,5.00,,113700,4400,5,Land Rover,Range Rover,L405,4.4 SDV8,auto
@@ -5002,7 +5002,7 @@ karoq-19,,,Skoda Karoq 1.5 TSI,2019,petrol,suv,compact,19400,2026-12-17,7.7,,6.5
 karoq-20,,,Skoda Karoq 1.5 TSI,2020,petrol,suv,compact,22200,2026-12-17,7.7,,6.5,,,153,,520,,150,8.9,FWD,"1.5 турбо бензин, 7-ст. робот DSG",,,180,5,4.38,,34100,1500,,Skoda,Karoq,,1.5 TSI,robot
 karoq-22,,,Skoda Karoq 1.5 TSI,2022,petrol,suv,compact,24500,2026-12-17,7.7,,6.5,,,153,,430,,150,8.9,FWD,"1.5 турбо бензин, 7-ст. робот DSG",,,180,5,4.38,,34000,1500,,Skoda,Karoq,,1.5 TSI,robot
 karoq-23,,,Skoda Karoq 1.5 TSI,2023,petrol,suv,compact,22700,2026-12-17,7.7,,6.5,,,153,,385,,150,8.9,FWD,"1.5 турбо бензин, 7-ст. робот DSG",,,180,5,4.38,,34000,1500,,Skoda,Karoq,,1.5 TSI,robot
-karoq-24,,,Skoda Karoq 1.5 TSI,2024,petrol,suv,compact,26700,,7.7,,6.5,,,153,,340,,150,8.9,FWD,"1.5 турбо бензин, 7-ст. робот DSG",,,180,5,4.38,,34100,1500,,Skoda,Karoq,,1.5 TSI,robot
+karoq-24,,,Skoda Karoq 1.5 TSI,2024,petrol,suv,compact,26400,2026-12-17,7.7,,6.5,,,153,,340,,150,8.9,FWD,"1.5 турбо бензин, 7-ст. робот DSG",,,180,5,4.38,,34100,1500,,Skoda,Karoq,,1.5 TSI,robot
 karoq-25,,,Skoda Karoq 1.5 TSI,2025,petrol,suv,compact,28900,,7.7,,6.5,,,153,,295,,150,8.9,FWD,"1.5 турбо бензин, 7-ст. робот DSG",,,180,5,4.38,,34000,1500,,Skoda,Karoq,,1.5 TSI,robot
 kodiaq-new-25,,,Skoda Kodiaq 2.0 TDI (2-го покоління),2025,diesel,suv,mid,44200,2026-12-17,9.8,,6,,,,,295,,193,7.8,AWD,"2.0 дизель, 7-ст. робот DSG",,,190,7,4.76,,55300,2000,,Skoda,Kodiaq,2-го покоління,2.0 TDI,robot
 kodiaq-new-26,,,Skoda Kodiaq 2.0 TDI (2-го покоління),2026,diesel,suv,mid,50900,,9.8,,6,,,,,250,,193,7.8,AWD,"2.0 дизель, 7-ст. робот DSG",,,190,7,4.76,,50900,2000,,Skoda,Kodiaq,2-го покоління,2.0 TDI,robot
@@ -5505,9 +5505,9 @@ corolla-e180-15,,,Toyota Corolla 1.6 (E180),2015,petrol,sedan,compact,11400,,7,,
 corolla-e180-16,,,Toyota Corolla 1.6 (E180),2016,petrol,sedan,compact,12800,,7,,7,,,,,700,,132,10.0,FWD,"1.6 бензин, варіатор",,,150,5,4.62,,28700,1600,,Toyota,Corolla,E180,1.6,cvt
 corolla-e180-17,,,Toyota Corolla 1.6 (E180),2017,petrol,sedan,compact,13500,,7,,7,,,,,655,,132,10.0,FWD,"1.6 бензин, варіатор",,,150,5,4.62,,28200,1600,,Toyota,Corolla,E180,1.6,cvt
 corolla-cross-23,,,Toyota Corolla Cross 1.8 Hybrid,2023,hybrid,suv,compact,31800,2026-12-17,6.8,,5,,,,,385,,122,11,AWD,"1.8 бензин гібрид, e-CVT",,,175,5,4.46,,31700,1798,,Toyota,Corolla Cross,,1.8 Hybrid,cvt
-corolla-cross-24,,,Toyota Corolla Cross 1.8 Hybrid,2024,hybrid,suv,compact,25300,,6.8,,5,,,,,340,,122,11,AWD,"1.8 бензин гібрид, e-CVT",,,175,5,4.46,,31700,1798,,Toyota,Corolla Cross,,1.8 Hybrid,cvt
-corolla-cross-25,,,Toyota Corolla Cross 1.8 Hybrid,2025,hybrid,suv,compact,27200,,6.8,,5,,,,,295,,122,11,AWD,"1.8 бензин гібрид, e-CVT",,,175,5,4.46,,31700,1798,,Toyota,Corolla Cross,,1.8 Hybrid,cvt
-corolla-cross-new-25,,,Toyota Corolla Cross 2.0 Hybrid,2025,hybrid,suv,compact,36000,,7.9,,5,,,,,295,,197,8.1,AWD,"2.0 бензин гібрид, e-CVT",,,175,5,4.46,,42400,2000,,Toyota,Corolla Cross,,2.0 Hybrid,cvt
+corolla-cross-24,,,Toyota Corolla Cross 1.8 Hybrid,2024,hybrid,suv,compact,31400,2026-12-17,6.8,,5,,,,,340,,122,11,AWD,"1.8 бензин гібрид, e-CVT",,,175,5,4.46,,31700,1798,,Toyota,Corolla Cross,,1.8 Hybrid,cvt
+corolla-cross-25,,,Toyota Corolla Cross 1.8 Hybrid,2025,hybrid,suv,compact,34000,2026-12-17,6.8,,5,,,,,295,,122,11,AWD,"1.8 бензин гібрид, e-CVT",,,175,5,4.46,,31700,1798,,Toyota,Corolla Cross,,1.8 Hybrid,cvt
+corolla-cross-new-25,,,Toyota Corolla Cross 2.0 Hybrid,2025,hybrid,suv,compact,44900,2026-12-17,7.9,,5,,,,,295,,197,8.1,AWD,"2.0 бензин гібрид, e-CVT",,,175,5,4.46,,42400,2000,,Toyota,Corolla Cross,,2.0 Hybrid,cvt
 corolla-cross-new-26,,,Toyota Corolla Cross 2.0 Hybrid,2026,hybrid,suv,compact,39000,,7.9,,5,,,,,250,,197,8.1,AWD,"2.0 бензин гібрид, e-CVT",,,175,5,4.46,,39000,2000,,Toyota,Corolla Cross,,2.0 Hybrid,cvt
 corolla-h-19,,,Toyota Corolla Hybrid (E210),2019,hybrid,sedan,compact,17700,,6.9,,4.5,,,110,300,325,180,122,10.9,FWD,,,,,,,,31700,1800,,Toyota,Corolla,E210,Hybrid,cvt
 corolla-h-21,,,Toyota Corolla Hybrid (E210),2021,hybrid,sedan,compact,23500,2026-12-17,6.9,,4.5,,,110,300,275,180,122,10.9,FWD,,,,,,,,31700,1800,,Toyota,Corolla,E210,Hybrid,cvt
@@ -5689,8 +5689,8 @@ yaris-24,,,Toyota Yaris 1.5 (XP210),2024,petrol,hatch,small,17350,,8,,5.5,,,,,34
 yaris-25,,,Toyota Yaris 1.5 (XP210),2025,petrol,hatch,small,18850,,8,,5.5,,,,,295,,125,10.3,FWD,"1.5 бензин, варіатор",,,140,5,3.94,,22200,1500,,Toyota,Yaris,XP210,1.5,cvt
 yaris-cross-21,,,Toyota Yaris Cross Hybrid,2021,hybrid,suv,small,25500,2026-12-17,6.8,,4.5,,,,,475,,116,11.2,FWD,,,,,,,,28800,1500,,Toyota,Yaris Cross,,Hybrid,cvt
 yaris-cross-23,,,Toyota Yaris Cross Hybrid,2023,hybrid,suv,small,27000,2026-12-17,6.8,,4.5,,,,,385,,116,11.2,FWD,,,,,,,,28900,1500,,Toyota,Yaris Cross,,Hybrid,cvt
-yaris-cross-24,,,Toyota Yaris Cross Hybrid,2024,hybrid,suv,small,23000,,6.8,,4.5,,,,,340,,116,11.2,FWD,,,,,,,,28800,1500,,Toyota,Yaris Cross,,Hybrid,cvt
-yaris-cross-25,,,Toyota Yaris Cross Hybrid,2025,hybrid,suv,small,24700,,6.8,,4.5,,,,,295,,116,11.2,FWD,,,,,,,,28800,1500,,Toyota,Yaris Cross,,Hybrid,cvt
+yaris-cross-24,,,Toyota Yaris Cross Hybrid,2024,hybrid,suv,small,26100,2026-12-17,6.8,,4.5,,,,,340,,116,11.2,FWD,,,,,,,,28800,1500,,Toyota,Yaris Cross,,Hybrid,cvt
+yaris-cross-25,,,Toyota Yaris Cross Hybrid,2025,hybrid,suv,small,32300,2026-12-17,6.8,,4.5,,,,,295,,116,11.2,FWD,,,,,,,,28800,1500,,Toyota,Yaris Cross,,Hybrid,cvt
 yaris-h-17,,,Toyota Yaris Hybrid,2017,hybrid,hatch,small,11300,,6.7,,4.2,,,100,250,350,140,116,9.7,FWD,,,,140,5,3.95,,22900,1500,,Toyota,Yaris,XP130,Hybrid,cvt
 yaris-h-18,,,Toyota Yaris Hybrid,2018,hybrid,hatch,small,12100,,6.7,,4.2,,,100,250,325,140,116,9.7,FWD,,,,140,5,3.95,,22900,1500,,Toyota,Yaris,XP130,Hybrid,cvt
 yaris-h-20,,,Toyota Yaris Hybrid,2020,hybrid,hatch,small,13900,,6.7,,4.2,,,100,250,275,140,116,9.7,FWD,,,,140,5,3.95,,22900,1500,,Toyota,Yaris,XP130,Hybrid,cvt
@@ -5714,7 +5714,7 @@ atlas-19,,,VW Atlas 3.6,2019,petrol,suv,large,21000,2026-12-17,7.6,,11.5,,,,,565
 atlas-21,,,VW Atlas 3.6,2021,petrol,suv,large,24000,2026-12-17,7.6,,11.5,,,,,475,,276,7.9,AWD,,,,,,,,42000,3600,,VW,Atlas,,3.6,auto
 atlas-22,,,VW Atlas 3.6,2022,petrol,suv,large,27800,2026-12-17,7.6,,11.5,,,,,430,,276,7.9,AWD,,,,,,,,41900,3600,,VW,Atlas,,3.6,auto
 atlas-23,,,VW Atlas 3.6,2023,petrol,suv,large,35000,2026-12-17,7.6,,11.5,,,,,385,,276,7.9,AWD,,,,,,,,42000,3600,,VW,Atlas,,3.6,auto
-atlas-24,,,VW Atlas 3.6,2024,petrol,suv,large,33000,,7.6,,11.5,,,,,340,,276,7.9,AWD,,,,,,,,42000,3600,,VW,Atlas,,3.6,auto
+atlas-24,,,VW Atlas 3.6,2024,petrol,suv,large,32500,2026-12-17,7.6,,11.5,,,,,340,,276,7.9,AWD,,,,,,,,42000,3600,,VW,Atlas,,3.6,auto
 caddy3-12t-10,,,VW Caddy 1.2 TSI (3-го покоління),2010,petrol,mpv,compact,7500,,6,,7.0,,,,,970,,105,13.6,FWD,"1.2 турбо бензин, 5-ст. механіка",,,160,5,4.41,"Пасажирський фургон: великий об’єм, простий і міцний",21900,1200,,VW,Caddy,3-го покоління,1.2 TSI,manual
 caddy3-12t-11,,,VW Caddy 1.2 TSI (3-го покоління),2011,petrol,mpv,compact,8000,,6,,7.0,,,,,925,,105,13.6,FWD,"1.2 турбо бензин, 5-ст. механіка",,,160,5,4.41,"Пасажирський фургон: великий об’єм, простий і міцний",22000,1200,,VW,Caddy,3-го покоління,1.2 TSI,manual
 caddy3-12t-12,,,VW Caddy 1.2 TSI (3-го покоління),2012,petrol,mpv,compact,8500,,6,,7.0,,,,,880,,105,13.6,FWD,"1.2 турбо бензин, 5-ст. механіка",,,160,5,4.41,"Пасажирський фургон: великий об’єм, простий і міцний",22000,1200,,VW,Caddy,3-го покоління,1.2 TSI,manual
@@ -5865,7 +5865,7 @@ id6-21,,,VW ID.6 Crozz 7 місць,2021,ev,suv,large,26000,2026-12-17,10.1,,19,
 id6-23,,,VW ID.6 Crozz 7 місць,2023,ev,suv,large,31000,2026-12-17,10.1,,19,,,,,340,,204,9.4,FWD,"Електро, один мотор",77,400,170,7,4.88,,39300,,,VW,ID.6 Crozz,,7 місць,none
 id6-24,,,VW ID.6 Crozz 7 місць,2024,ev,suv,large,29800,,10.1,,19,,,,,300,,204,9.4,FWD,"Електро, один мотор",77,400,170,7,4.88,,39200,,,VW,ID.6 Crozz,,7 місць,none
 id6-25,,,VW ID.6 Crozz 7 місць,2025,ev,suv,large,33100,,10.1,,19,,,,,260,,204,9.4,FWD,"Електро, один мотор",77,400,170,7,4.88,,38900,,,VW,ID.6 Crozz,,7 місць,none
-id-unyx,,,VW ID.Unyx (Cupra Tavascan twin),2025,ev,suv,mid,28000,,11.1,,17,,,,,245,,286,6.7,RWD,"Електро, один мотор",82,500,180,5,4.66,,32900,,,VW,ID.Unyx,,Cupra Tavascan twin,none
+id-unyx,,,VW ID.Unyx (Cupra Tavascan twin),2025,ev,suv,mid,32000,2026-12-17,11.1,,17,,,,,245,,286,6.7,RWD,"Електро, один мотор",82,500,180,5,4.66,,32900,,,VW,ID.Unyx,,Cupra Tavascan twin,none
 jetta-22,,,VW Jetta 1.4 TSI (7-го покоління),2022,petrol,sedan,compact,16800,2026-12-17,6.9,,6.5,,,,,430,,147,8.5,FWD,,,,,,,,22700,1400,,VW,Jetta,7-го покоління,1.4 TSI,auto
 jetta-23,,,VW Jetta 1.4 TSI (7-го покоління),2023,petrol,sedan,compact,17700,2026-12-17,6.9,,6.5,,,,,385,,147,8.5,FWD,,,,,,,,22900,1400,,VW,Jetta,7-го покоління,1.4 TSI,auto
 jetta-24,,,VW Jetta 1.4 TSI (7-го покоління),2024,petrol,sedan,compact,19000,2026-12-17,6.9,,6.5,,,,,340,,147,8.5,FWD,,,,,,,,23100,1400,,VW,Jetta,7-го покоління,1.4 TSI,auto
@@ -6082,7 +6082,7 @@ up-19,,,VW up! 1.0,2019,petrol,hatch,small,7750,,9,,5,,,,,565,193,65,14.4,FWD,"1
 up-21,,,VW up! 1.0,2021,petrol,hatch,small,9350,,9,,5,,,,,475,193,65,14.4,FWD,"1.0 бензин, 5-ст. механіка",,,140,4,3.6,,16300,1000,,VW,up!,,1.0,manual
 up-22,,,VW up! 1.0,2022,petrol,hatch,small,10250,,9,,5,,,,,430,193,65,14.4,FWD,"1.0 бензин, 5-ст. механіка",,,140,4,3.6,,16200,1000,,VW,up!,,1.0,manual
 up-23,,,VW up! 1.0,2023,petrol,hatch,small,11300,,9,,5,,,,,385,193,65,14.4,FWD,"1.0 бензин, 5-ст. механіка",,,140,4,3.6,,16300,1000,,VW,up!,,1.0,manual
-ex90,,,Volvo EX90 Twin Motor,2025,ev,suv,large,70000,,11.5,,22,,,,,392,,408,5.9,AWD,"Електро, два мотори, пневмопідвіска",111,520,200,7,5.04,,82400,,,Volvo,EX90,,Twin Motor,none
+ex90,,,Volvo EX90 Twin Motor,2025,ev,suv,large,68900,2026-12-17,11.5,,22,,,,,392,,408,5.9,AWD,"Електро, два мотори, пневмопідвіска",111,520,200,7,5.04,,82400,,,Volvo,EX90,,Twin Motor,none
 volvo-s60-2-11,,,Volvo S60 T5 (2-го покоління),2011,petrol,sedan,mid,9500,,8.4,,8,,,,,1480,,245,6.3,FWD,"2.0 турбо бензин, 8-ст. автомат",,,135,5,4.64,,35100,2000,,Volvo,S60,2-го покоління,T5,auto
 volvo-s60-2-12,,,Volvo S60 T5 (2-го покоління),2012,petrol,sedan,mid,10300,,8.4,,8,,,,,1410,,245,6.3,FWD,"2.0 турбо бензин, 8-ст. автомат",,,135,5,4.64,,35300,2000,,Volvo,S60,2-го покоління,T5,auto
 volvo-s60-2-13,,,Volvo S60 T5 (2-го покоління),2013,petrol,sedan,mid,11100,,8.4,,8,,,,,1335,,245,6.3,FWD,"2.0 турбо бензин, 8-ст. автомат",,,135,5,4.64,,35400,2000,,Volvo,S60,2-го покоління,T5,auto
@@ -6197,9 +6197,9 @@ zaz-vida-16,,,ZAZ Vida 1.5,2016,petrol,sedan,small,4700,,5.9,,7.5,,,,,700,,84,12
 zaz-vida-17,,,ZAZ Vida 1.5,2017,petrol,sedan,small,5000,,5.9,,7.5,,,,,655,,84,12.4,FWD,"1.5 бензин, 5-ст. механіка",,,155,5,4.31,,9400,1500,,ZAZ,Vida,,1.5,manual
 zeekr001-21,,,Zeekr 001,2021,ev,liftback,large,33800,,11,,20,,,,,670,,544,3.8,AWD,,,,165,5,4.98,,60400,,,Zeekr,001,,,none
 zeekr001-23,,,Zeekr 001,2023,ev,liftback,large,39000,2026-12-17,11,,20,,,,,545,,544,3.8,AWD,,,,165,5,4.98,,62800,,,Zeekr,001,,,none
-zeekr001-24,,,Zeekr 001,2024,ev,liftback,large,48000,,11,,20,,,,,480,,544,3.8,AWD,,,,165,5,4.98,,63200,,,Zeekr,001,,,none
-zeekr001-25,,,Zeekr 001,2025,ev,liftback,large,54000,,11,,20,,,,,415,,544,3.8,AWD,,,,165,5,4.98,,63500,,,Zeekr,001,,,none
-zeekr-7x,,,Zeekr 7X Long Range AWD,2025,ev,suv,mid,42000,,13.1,,19,,,,,245,,646,3.8,AWD,"Електро, два мотори, 800 V",100,550,180,5,4.79,"646 к.с., 100 кВт·год, пневмопідвіска у версії Ultra. Найпопулярніший новий електрокросовер в Україні у 2025 році й дешевший суперник Polestar 3.",49400,,,Zeekr,7X,,Long Range AWD,none
+zeekr001-24,,,Zeekr 001,2024,ev,liftback,large,45900,2026-12-17,11,,20,,,,,480,,544,3.8,AWD,,,,165,5,4.98,,63200,,,Zeekr,001,,,none
+zeekr001-25,,,Zeekr 001,2025,ev,liftback,large,48400,2026-12-17,11,,20,,,,,415,,544,3.8,AWD,,,,165,5,4.98,,63500,,,Zeekr,001,,,none
+zeekr-7x,,,Zeekr 7X Long Range AWD,2025,ev,suv,mid,45100,2026-12-17,13.1,,19,,,,,245,,646,3.8,AWD,"Електро, два мотори, 800 V",100,550,180,5,4.79,"646 к.с., 100 кВт·год, пневмопідвіска у версії Ultra. Найпопулярніший новий електрокросовер в Україні у 2025 році й дешевший суперник Polestar 3.",49400,,,Zeekr,7X,,Long Range AWD,none
 golf6-gti-09,,,VW Golf GTI (6-го покоління),2009,petrol,hatch,compact,7600,2026-12-17,7,,7.6,,,,,1075,,211,6.9,FWD,"2.0 турбо бензин, 6-ст. робот DSG",,,130,5,4.21,,32000,1984,,VW,Golf,6-го покоління,GTI,robot
 golf6-gti-10,,,VW Golf GTI (6-го покоління),2010,petrol,hatch,compact,8000,2026-12-17,7,,7.6,,,,,1050,,211,6.9,FWD,"2.0 турбо бензин, 6-ст. робот DSG",,,130,5,4.21,,32000,1984,,VW,Golf,6-го покоління,GTI,robot
 golf6-gti-11,,,VW Golf GTI (6-го покоління),2011,petrol,hatch,compact,8900,2026-12-17,7,,7.6,,,,,1025,,211,6.9,FWD,"2.0 турбо бензин, 6-ст. робот DSG",,,130,5,4.21,,32000,1984,,VW,Golf,6-го покоління,GTI,robot
