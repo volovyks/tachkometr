@@ -522,14 +522,7 @@ h2 .hq{vertical-align:.25em}
 .curpick .field{padding:0 .5rem}
 .curpick select{padding:.4rem 1.2rem .4rem 0; font-size:.88rem; text-align:left}
 .vh{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
-.livesum{position:sticky; bottom:.75rem; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.2rem; padding:.7rem 1rem; background:var(--ink); color:var(--bg); border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,.18); font-size:.85rem}
-.livesum .lsh{opacity:.7; font-size:.78rem; flex-basis:100%}
-.livesum .lsi{display:inline-flex; align-items:baseline; gap:.35rem; font-variant-numeric:tabular-nums; min-width:0}
-.livesum .lsn{max-width:14rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; opacity:.85}
-.livesum small{font-size:.75rem; font-weight:600}
-.livesum small.up{color:#F3A39F} .livesum small.dn{color:#9FE0B4}
-@media (max-width:699px){ .setbar .curpick{flex:none} .livesum{bottom:calc(4.3rem + env(safe-area-inset-bottom,0px)); font-size:.8rem; padding:.55rem .8rem; gap:.2rem .9rem} .livesum .lsh{display:none} .livesum .lsn{max-width:9rem} .segs{flex-wrap:nowrap; width:100%; gap:.3rem} .segs button{flex:1 1 0; min-width:0; padding:.55rem .2rem; font-size:.85rem} .segrow{flex-direction:column; align-items:stretch} .kmfield{width:auto} .setbar .saved{display:none} .setbar{justify-content:flex-end; gap:.5rem} }
-.setbar .btn.armed{border-color:var(--seg-dep); color:var(--seg-dep)}
+@media (max-width:699px){ .setbar .curpick{flex:none} .setbar .btn.armed{border-color:var(--seg-dep); color:var(--seg-dep)}
 .chips .lbl{flex-basis:100%; margin:0 0 .1rem; font-weight:600; color:var(--ink)}
 /* ---- mobile ---- */
 .sbar{display:block} .fbtn,.qhelp,.fdone,.dtbar{display:none}
@@ -775,7 +768,6 @@ h2 .hq{vertical-align:.25em}
             <div class="f"><label for="evWinter">Надбавка взимку<button type="button" class="hq" data-help="evloss" aria-label="Пояснення">?</button></label><div class="field"><input id="evWinter" type="number" inputmode="decimal" step="any" min="0"><span class="unit">%</span></div></div>
           </div>
         </details>
-        <div class="livesum" id="liveSum" hidden></div>
         <details class="how" id="how">
           <summary>Як ми рахуємо<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="howsum" id="how-what"><strong>Що це за число?</strong> Скільки грошей авто реально забирає у вас щороку, а не лише ціна в оголошенні.
@@ -2064,17 +2056,6 @@ h2 .hq{vertical-align:.25em}
       b.textContent = "↺ Стандарт: " + defShown(k);
     });
     $("reset").classList.toggle("hasch", nCh > 0);
-    // live summary: the shortlisted cars at your settings, against the standard settings
-    var cars = state.cars.filter(function(c){ return c.star; }).slice(0, 4), box = $("liveSum");
-    if (!cars.length){ box.hidden = true; return; }
-    var keep = state.shared, def = {};
-    Object.keys(keep).forEach(function(k){ def[k] = keep[k]; }); SHARED_IDS.forEach(function(k){ def[k] = DEFAULTS.shared[k]; });
-    state.shared = def; var base = {}; cars.forEach(function(c){ base[c.id] = calc(c).total; }); state.shared = keep;
-    box.innerHTML = '<span class="lsh">' + (nCh ? "Вартість на рік з вашими налаштуваннями (у дужках — різниця зі стандартними)" : "Вартість на рік") + '</span>' + cars.map(function(c){
-      var t = results[c.id].total, d = t - base[c.id];
-      return '<span class="lsi"><span class="lsn">' + esc(label(c)) + '</span><b>' + esc(money(t)) + '</b>' + (Math.abs(d) >= 1 ? '<small class="' + (d > 0 ? "up" : "dn") + '">(' + (d > 0 ? "+" : "−") + esc(money(Math.abs(d))) + ')</small>' : '') + '</span>';
-    }).join("");
-    box.hidden = false;
   }
   document.addEventListener("click", function(e){
     var t = e.target.closest && e.target.closest("[data-years],[data-km],[data-def]"); if (!t) return;
