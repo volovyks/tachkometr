@@ -1372,6 +1372,147 @@ ria_model_id,ria_brand_id,brand,model
 35252,48,Mercedes-Benz,Vito
 71528,48,Mercedes-Benz,VLE
 52183,48,Mercedes-Benz,X-Class
+67714,49,MG,1100
+67715,49,MG,1300
+42211,49,MG,3
+42355,49,MG,3 Cross
+39393,49,MG,350
+67713,49,MG,360
+67734,49,MG,3SW
+64262,49,MG,4
+42212,49,MG,5
+67733,49,MG,5 EV
+35111,49,MG,550
+38066,49,MG,6
+63905,49,MG,7
+42900,49,MG,750
+67716,49,MG,A
+67717,49,MG,Astor
+67718,49,MG,B
+67719,49,MG,C
+67720,49,MG,Cyberster
+70181,49,MG,EHS
+67721,49,MG,Express
+67722,49,MG,Extender
+35607,49,MG,F
+67723,49,MG,Gloster
+67724,49,MG,GS
+67725,49,MG,GT
+67726,49,MG,Hector
+63091,49,MG,HS
+48048,49,MG,Maestro
+67727,49,MG,Magnette
+63092,49,MG,Marvel R
+68973,49,MG,MAXUS T60
+67728,49,MG,Metro
+70768,49,MG,MG5 Scorpio
+40908,49,MG,Montego
+64820,49,MG,Mulan
+67279,49,MG,One
+67729,49,MG,Pilot
+67730,49,MG,RV8
+67731,49,MG,RX5
+67732,49,MG,RX8
+69290,49,MG,S5
+70868,49,MG,S5 EV
+70867,49,MG,S6 EV
+71375,49,MG,S9
+65528,49,MG,T60
+34786,49,MG,TF
+42646,49,MG,ZR
+47320,49,MG,ZS
+63090,49,MG,ZS EV
+35422,49,MG,ZT
+67735,49,MG,ZT-T
+448,52,Mitsubishi,3000 GT
+49091,52,Mitsubishi,Airtrek
+1464,52,Mitsubishi,Aspire
+30805,52,Mitsubishi,ASX
+47401,52,Mitsubishi,Attrage
+63738,52,Mitsubishi,Bravo
+449,52,Mitsubishi,Carisma
+450,52,Mitsubishi,Celeste
+451,52,Mitsubishi,Challenger
+1465,52,Mitsubishi,Chariot
+452,52,Mitsubishi,Colt
+454,52,Mitsubishi,Cordia
+1467,52,Mitsubishi,Debonair
+28478,52,Mitsubishi,Delica
+65807,52,Mitsubishi,Destinator
+1468,52,Mitsubishi,Diamante
+63736,52,Mitsubishi,Dignity
+1469,52,Mitsubishi,Dingo
+1470,52,Mitsubishi,Dion
+1471,52,Mitsubishi,Eclipse
+53277,52,Mitsubishi,Eclipse Cross
+70301,52,Mitsubishi,Eclipse Cross EV
+63746,52,Mitsubishi,eK
+63750,52,Mitsubishi,eK X EV
+1473,52,Mitsubishi,Emeraude
+1474,52,Mitsubishi,Endeavor
+2162,52,Mitsubishi,Eterna
+63737,52,Mitsubishi,Forte
+455,52,Mitsubishi,FTO
+456,52,Mitsubishi,Galant
+63739,52,Mitsubishi,Galant Fortis
+45200,52,Mitsubishi,Galloper
+1475,52,Mitsubishi,Grandis
+1476,52,Mitsubishi,GTO
+63742,52,Mitsubishi,i
+39236,52,Mitsubishi,i-MiEV
+1477,52,Mitsubishi,Jeep
+63740,52,Mitsubishi,L 100
+1478,52,Mitsubishi,L 200
+63752,52,Mitsubishi,L 300
+60534,52,Mitsubishi,L 400
+457,52,Mitsubishi,Lancer
+2669,52,Mitsubishi,Lancer Evolution
+1481,52,Mitsubishi,Legnum
+1482,52,Mitsubishi,Libero
+32791,52,Mitsubishi,Magna
+1483,52,Mitsubishi,Minica
+48211,52,Mitsubishi,Minicab
+1484,52,Mitsubishi,Mirage
+1703,52,Mitsubishi,Montero
+63744,52,Mitsubishi,Montero Sport
+2611,52,Mitsubishi,Nativa
+63743,52,Mitsubishi,Nimbus
+1485,52,Mitsubishi,Outlander
+60035,52,Mitsubishi,Outlander Sport
+2684,52,Mitsubishi,Outlander XL
+1486,52,Mitsubishi,Pajero
+63755,52,Mitsubishi,Pajero Evolution
+63756,52,Mitsubishi,Pajero iO
+63757,52,Mitsubishi,Pajero Junior
+63758,52,Mitsubishi,Pajero Mini
+43828,52,Mitsubishi,Pajero Pinin
+2685,52,Mitsubishi,Pajero Sport
+2686,52,Mitsubishi,Pajero Wagon
+1487,52,Mitsubishi,Pistachio
+63751,52,Mitsubishi,Precis
+32166,52,Mitsubishi,Proton
+1488,52,Mitsubishi,Proudia
+30500,52,Mitsubishi,Raider
+1489,52,Mitsubishi,RVR
+1490,52,Mitsubishi,Santamo
+458,52,Mitsubishi,Sapporo
+459,52,Mitsubishi,Shogun
+460,52,Mitsubishi,Shogun Pinin
+461,52,Mitsubishi,Shogun Sport
+462,52,Mitsubishi,Sigma
+1491,52,Mitsubishi,Space Gear
+463,52,Mitsubishi,Space Runner
+464,52,Mitsubishi,Space Star
+465,52,Mitsubishi,Space Wagon
+466,52,Mitsubishi,Starion
+1492,52,Mitsubishi,Toppo
+1493,52,Mitsubishi,Town Box
+467,52,Mitsubishi,Tredia
+63760,52,Mitsubishi,Triton
+63759,52,Mitsubishi,Varica
+63753,52,Mitsubishi,Verada
+30293,52,Mitsubishi,Virage
+63754,52,Mitsubishi,Xpander
 35961,55,Nissan,100NS
 474,55,Nissan,100NX
 480,55,Nissan,180SX
@@ -1525,6 +1666,79 @@ ria_model_id,ria_brand_id,brand,model
 65129,55,Nissan,X-Trail e-Power
 1836,55,Nissan,Xterra
 63833,55,Nissan,Z
+69389,56,Opel,1.8 Liter
+65131,56,Opel,1200
+63831,56,Opel,1500
+63832,56,Opel,1900
+42987,56,Opel,Adam
+1504,56,Opel,Admiral
+1505,56,Opel,Agila
+45379,56,Opel,Ampera
+56793,56,Opel,Ampera-e
+3798,56,Opel,Antara
+1506,56,Opel,Arena
+1507,56,Opel,Ascona
+1508,56,Opel,Astra
+68423,56,Opel,Astra Electric
+54435,56,Opel,Astra GTC
+3750,56,Opel,Bedford
+63839,56,Opel,Blazer
+1509,56,Opel,Calibra
+1510,56,Opel,Campo
+42059,56,Opel,Cascada
+59894,56,Opel,Combo
+61540,56,Opel,Combo Cargo
+65060,56,Opel,Combo Electric
+61471,56,Opel,Combo Life
+67978,56,Opel,Combo-e
+508,56,Opel,Commodore
+1512,56,Opel,Corsa
+65412,56,Opel,Corsa Electric
+46356,56,Opel,Corsa OPC
+2999,56,Opel,Corsa-e
+62045,56,Opel,Crossland
+52365,56,Opel,Crossland X
+1513,56,Opel,Diplomat
+1514,56,Opel,Frontera
+69216,56,Opel,Frontera Electric
+63163,56,Opel,Grandland
+69215,56,Opel,Grandland Electric
+52366,56,Opel,Grandland X
+41521,56,Opel,GT
+3121,56,Opel,Insignia
+43422,56,Opel,Insignia Country Tourer
+509,56,Opel,Kadett
+3599,56,Opel,Kapitan
+54964,56,Opel,Karl
+63838,56,Opel,Karl Rocks
+510,56,Opel,Manta
+1515,56,Opel,Meriva
+42885,56,Opel,Mokka
+63263,56,Opel,Mokka-e
+1516,56,Opel,Monterey
+511,56,Opel,Monza
+60548,56,Opel,Movano
+65070,56,Opel,Movano-e
+3454,56,Opel,Olympia
+1518,56,Opel,Omega
+28394,56,Opel,P4
+52257,56,Opel,Ranger
+512,56,Opel,Rekord
+63836,56,Opel,Rocks-e
+513,56,Opel,Senator
+1519,56,Opel,Signum
+1520,56,Opel,Sintra
+1521,56,Opel,Speedster
+28395,56,Opel,Super 6
+1522,56,Opel,Tigra
+1523,56,Opel,Vectra
+63837,56,Opel,Vita
+59772,56,Opel,Vivaro
+63834,56,Opel,Vivaro-e
+1524,56,Opel,Zafira
+63835,56,Opel,Zafira Electric
+3000,56,Opel,Zafira Life
+39329,56,Opel,Zafira Tourer
 37443,58,Peugeot,1007
 517,58,Peugeot,104
 518,58,Peugeot,106
@@ -1620,6 +1834,155 @@ ria_model_id,ria_brand_id,brand,model
 58244,59,Porsche,Taycan
 63102,59,Porsche,Taycan Cross Turismo
 63234,59,Porsche,Taycan Sport Turismo
+63484,62,Renault,10
+561,62,Renault,11
+562,62,Renault,12
+563,62,Renault,14
+564,62,Renault,15
+565,62,Renault,16
+566,62,Renault,17
+567,62,Renault,18
+568,62,Renault,19
+569,62,Renault,20
+570,62,Renault,21
+571,62,Renault,25
+63511,62,Renault,3
+572,62,Renault,30
+573,62,Renault,4
+574,62,Renault,5
+575,62,Renault,6
+46565,62,Renault,8
+576,62,Renault,9
+63491,62,Renault,Alaskan
+33778,62,Renault,Alliance
+61831,62,Renault,Arkana
+63492,62,Renault,Austral
+578,62,Renault,Avantime
+72207,62,Renault,Boreal
+44442,62,Renault,Captur
+63495,62,Renault,Caravelle
+46513,62,Renault,City K-ZE
+579,62,Renault,Clio
+28942,62,Renault,Clio Symbol
+63502,62,Renault,Dauphine
+45357,62,Renault,Dokker
+63503,62,Renault,Dokker Stepway
+30503,62,Renault,Duster
+61468,62,Renault,Duster Oroch
+63512,62,Renault,Encore
+580,62,Renault,Espace
+1552,62,Renault,Estafette
+63510,62,Renault,Express
+46358,62,Renault,Floride
+3898,62,Renault,Fluence
+63509,62,Renault,Fluence Z.E.
+581,62,Renault,Fuego
+582,62,Renault,Grand Espace
+63508,62,Renault,Grand Kangoo
+71555,62,Renault,Grand Koleos
+47491,62,Renault,Grand Modus
+3185,62,Renault,Grand Scenic
+49115,62,Renault,Kadjar
+59145,62,Renault,Kangoo
+63507,62,Renault,Kaptur
+68912,62,Renault,Kardian
+63506,62,Renault,Kiger
+2832,62,Renault,Koleos
+63505,62,Renault,Kwid
+585,62,Renault,Laguna
+32930,62,Renault,Latitude
+63504,62,Renault,Le Car
+42243,62,Renault,Lodgy
+1554,62,Renault,Logan
+3565,62,Renault,Logan MCV
+68002,62,Renault,Logan MCV Stepway
+18489,62,Renault,Logan Pick-Up
+61677,62,Renault,Logan Stepway
+63501,62,Renault,Lutecia
+46833,62,Renault,Master
+63500,62,Renault,Medallion
+586,62,Renault,Megane
+63494,62,Renault,Megane E-Tech Electric
+56291,62,Renault,Megane Scenic
+1556,62,Renault,Modus
+63493,62,Renault,Pulse
+1557,62,Renault,Rapid
+1558,62,Renault,Rodeo
+587,62,Renault,Safrane
+70889,62,Renault,Samsung QM3
+71032,62,Renault,Samsung QM5
+71033,62,Renault,Samsung QM6
+71034,62,Renault,Samsung SM3
+71035,62,Renault,Samsung SM3 Z.E.
+71036,62,Renault,Samsung SM5
+68352,62,Renault,Samsung SM6
+71037,62,Renault,Samsung SM7
+71038,62,Renault,Samsung XM3
+3566,62,Renault,Sandero
+35649,62,Renault,Sandero StepWay
+63490,62,Renault,Scala
+588,62,Renault,Scenic
+70295,62,Renault,Scenic E-Tech
+589,62,Renault,Scenic RX4
+63489,62,Renault,Scenic XMOD
+63488,62,Renault,Siete
+63487,62,Renault,Sport Spider
+71279,62,Renault,Symbioz
+1559,62,Renault,Symbol
+63486,62,Renault,Taliant
+50777,62,Renault,Talisman
+34310,62,Renault,Thalia
+63485,62,Renault,Torino
+60014,62,Renault,Trafic
+71467,62,Renault,Trafic E-Tech
+71203,62,Renault,Trafic Van
+63483,62,Renault,Triber
+1561,62,Renault,Twingo
+39078,62,Renault,Twizy Z.E.
+591,62,Renault,Vel Satis
+577,62,Renault,Viva
+44533,62,Renault,Wind
+42148,62,Renault,Zoe
+40043,67,SEAT,124
+32653,67,SEAT,127
+65593,67,SEAT,128
+40272,67,SEAT,131
+48696,67,SEAT,132L
+1569,67,SEAT,133
+65597,67,SEAT,1400
+65598,67,SEAT,1500
+65599,67,SEAT,1800
+65594,67,SEAT,600
+65595,67,SEAT,800
+65596,67,SEAT,850
+630,67,SEAT,Alhambra
+2053,67,SEAT,Altea
+3063,67,SEAT,Altea Freetrack
+46505,67,SEAT,Altea XL
+52247,67,SEAT,Arona
+631,67,SEAT,Arosa
+49222,67,SEAT,Ateca
+632,67,SEAT,Cordoba
+633,67,SEAT,Cordoba SX
+634,67,SEAT,Cordoba Vario
+61212,67,SEAT,el-Born
+34521,67,SEAT,Exeo
+34536,67,SEAT,Exeo ST
+1570,67,SEAT,Fura
+635,67,SEAT,Ibiza
+34537,67,SEAT,Ibiza ST
+1571,67,SEAT,Inca
+636,67,SEAT,Leon
+65468,67,SEAT,Leon Sportstourer
+637,67,SEAT,Malaga
+638,67,SEAT,Marbella
+46713,67,SEAT,Mii
+65614,67,SEAT,Panda
+65615,67,SEAT,Ritmo
+1572,67,SEAT,Ronda
+56329,67,SEAT,Tarraco
+639,67,SEAT,Terra
+640,67,SEAT,Toledo
 1573,70,Skoda,100
 49044,70,Skoda,1000
 645,70,Skoda,105
@@ -1698,6 +2061,363 @@ ria_model_id,ria_brand_id,brand,model
 65974,73,SsangYong,Tivoli Grand
 65975,73,SsangYong,Torres
 52110,73,SsangYong,XLV
+65099,75,Subaru,1000
+65100,75,Subaru,1500
+65101,75,Subaru,1600
+662,75,Subaru,1800
+65098,75,Subaru,360
+3741,75,Subaru,Alcyone
+53173,75,Subaru,Ascent
+65119,75,Subaru,B9 Tribeca
+1585,75,Subaru,Baja
+65102,75,Subaru,Bighorn
+1586,75,Subaru,Bistro
+65103,75,Subaru,BRAT
+38347,75,Subaru,BRZ
+65104,75,Subaru,Chiffon
+49487,75,Subaru,Crosstrek
+65105,75,Subaru,Dex
+1587,75,Subaru,Domingo
+71039,75,Subaru,E-Outback
+65106,75,Subaru,Exiga
+65109,75,Subaru,Exiga Crossover 7
+65107,75,Subaru,FF-1
+65108,75,Subaru,Fiori
+663,75,Subaru,Forester
+71040,75,Subaru,Getaway
+664,75,Subaru,Impreza
+65110,75,Subaru,Impreza Outback
+60433,75,Subaru,Impreza WRX
+45344,75,Subaru,Impreza WRX STI
+32185,75,Subaru,Impreza XV
+665,75,Subaru,Justy
+666,75,Subaru,Legacy
+3023,75,Subaru,Legacy Outback
+1588,75,Subaru,Leone
+49534,75,Subaru,Levorg
+1589,75,Subaru,Libero
+65112,75,Subaru,Liberty
+65113,75,Subaru,Lucra
+32439,75,Subaru,Mini Jumbo
+1720,75,Subaru,Outback
+1590,75,Subaru,Pleo
+65114,75,Subaru,R1
+65115,75,Subaru,R2
+35694,75,Subaru,Rex
+46640,75,Subaru,Sambar
+65116,75,Subaru,Sherpa
+65117,75,Subaru,Solterra
+65118,75,Subaru,Stella
+667,75,Subaru,SVX
+71041,75,Subaru,Trailseeker
+1591,75,Subaru,Traviq
+46941,75,Subaru,Trezia
+1847,75,Subaru,Tribeca
+71042,75,Subaru,Uncharted
+668,75,Subaru,Vivio
+3094,75,Subaru,WRX
+59651,75,Subaru,WRX STI
+1592,75,Subaru,XT
+38372,75,Subaru,XV
+65738,76,Suzuki,Across
+1593,76,Suzuki,Aerio
+65767,76,Suzuki,Alivio
+669,76,Suzuki,Alto
+65768,76,Suzuki,Alto Lapin
+65769,76,Suzuki,APV
+670,76,Suzuki,Baleno
+65770,76,Suzuki,Beidouxing
+65771,76,Suzuki,Brezza
+671,76,Suzuki,Cappuccino
+65772,76,Suzuki,Cara
+1594,76,Suzuki,Carry
+39586,76,Suzuki,Celerio
+36348,76,Suzuki,Cervo
+65773,76,Suzuki,Ciaz
+1595,76,Suzuki,Cultus
+65774,76,Suzuki,CV-1
+69217,76,Suzuki,e Vitara
+65775,76,Suzuki,Eeco
+65776,76,Suzuki,Equator
+65777,76,Suzuki,Ertiga
+39718,76,Suzuki,Esteem
+1597,76,Suzuki,Every
+2127,76,Suzuki,Forenza
+39646,76,Suzuki,Fronte
+65778,76,Suzuki,Fun
+672,76,Suzuki,Grand Vitara
+60097,76,Suzuki,Grand Vitara XL7
+65779,76,Suzuki,Hustler
+673,76,Suzuki,Ignis
+674,76,Suzuki,Jimny
+1598,76,Suzuki,Kei
+33779,76,Suzuki,Kizashi
+675,76,Suzuki,Liana
+27513,76,Suzuki,LJ 50
+1599,76,Suzuki,LJ 80
+1600,76,Suzuki,MR Wagon
+45632,76,Suzuki,Palette
+37959,76,Suzuki,Reno
+63270,76,Suzuki,S-Cross
+65780,76,Suzuki,S-Presso
+677,76,Suzuki,Samurai
+678,76,Suzuki,SC100
+51839,76,Suzuki,Sidekick
+679,76,Suzuki,SJ
+65781,76,Suzuki,Solio
+65782,76,Suzuki,Spacia
+32158,76,Suzuki,Splash
+65783,76,Suzuki,Swace
+681,76,Suzuki,Swift
+2035,76,Suzuki,SX4
+65784,76,Suzuki,Twin
+65785,76,Suzuki,Verona
+682,76,Suzuki,Vitara
+683,76,Suzuki,Wagon R
+684,76,Suzuki,X-90
+65786,76,Suzuki,XBee
+1677,76,Suzuki,XL7
+36123,79,Toyota,1000 
+63859,79,Toyota,1600GT (RT55)
+63861,79,Toyota,2000GT
+695,79,Toyota,4Runner
+63863,79,Toyota,Agya
+63865,79,Toyota,Allex
+49563,79,Toyota,Allion
+41896,79,Toyota,Alphard
+35108,79,Toyota,Altezza
+57812,79,Toyota,Aqua
+2953,79,Toyota,Aristo
+2738,79,Toyota,Aurion
+2040,79,Toyota,Auris
+1832,79,Toyota,Avalon
+3710,79,Toyota,Avanza
+696,79,Toyota,Avensis
+697,79,Toyota,Avensis Verso
+2011,79,Toyota,Aygo
+63415,79,Toyota,Aygo X
+54343,79,Toyota,bB
+63856,79,Toyota,Belta
+63855,79,Toyota,Blade
+61166,79,Toyota,Blizzard
+36591,79,Toyota,Brevis
+63854,79,Toyota,Briska
+65497,79,Toyota,bZ3
+69264,79,Toyota,bZ3X
+63765,79,Toyota,bZ4X
+71259,79,Toyota,bZ4X Touring
+69638,79,Toyota,bZ5
+72319,79,Toyota,bZ7
+49999,79,Toyota,C-HR
+63384,79,Toyota,C-HR EV
+71254,79,Toyota,C-HR Plus
+3584,79,Toyota,Caldina
+51519,79,Toyota,Cami
+698,79,Toyota,Camry
+1830,79,Toyota,Camry Solara
+33430,79,Toyota,Carib
+699,79,Toyota,Carina
+700,79,Toyota,Carina E
+63900,79,Toyota,Carina ED
+36691,79,Toyota,Cavalier
+701,79,Toyota,Celica
+53200,79,Toyota,Celica Camry
+42917,79,Toyota,Century
+2573,79,Toyota,Chaser
+63879,79,Toyota,Classic
+53278,79,Toyota,Coms
+1872,79,Toyota,Condor
+702,79,Toyota,Corolla
+69740,79,Toyota,Corolla Axio
+63857,79,Toyota,Corolla Compact
+64459,79,Toyota,Corolla Cross
+72354,79,Toyota,Corolla Fielder
+63858,79,Toyota,Corolla FX
+63864,79,Toyota,Corolla II
+64749,79,Toyota,Corolla iM
+36882,79,Toyota,Corolla Levin
+63866,79,Toyota,Corolla Rumion
+63869,79,Toyota,Corolla Spacio
+703,79,Toyota,Corolla Verso
+704,79,Toyota,Corona
+41684,79,Toyota,Corona Exiv
+32672,79,Toyota,Corsa
+705,79,Toyota,Cressida
+28262,79,Toyota,Cresta
+706,79,Toyota,Crown
+63860,79,Toyota,Crown Comfort
+63862,79,Toyota,Crown Majesta
+43373,79,Toyota,Curren
+40860,79,Toyota,Cynos
+63868,79,Toyota,Deliboy
+51015,79,Toyota,Duet
+63876,79,Toyota,E'z
+1645,79,Toyota,Echo
+63877,79,Toyota,Esquire
+2219,79,Toyota,Estima
+63874,79,Toyota,Etios
+1910,79,Toyota,FJ Cruiser
+2094,79,Toyota,Fortuner
+63881,79,Toyota,Frontlander
+34191,79,Toyota,Funcargo
+2626,79,Toyota,Gaia
+63883,79,Toyota,Glanza
+61019,79,Toyota,GR Supra
+68705,79,Toyota,GR86
+63878,79,Toyota,GranAce
+53404,79,Toyota,Grand Hiace
+67451,79,Toyota,Grand Highlander
+61679,79,Toyota,Granvia
+38060,79,Toyota,GT 86
+3512,79,Toyota,Harrier
+31933,79,Toyota,Hiace
+2090,79,Toyota,Highlander
+2509,79,Toyota,Hilux
+63885,79,Toyota,Hilux Surf
+63884,79,Toyota,i-Road
+63845,79,Toyota,iA5
+63882,79,Toyota,Innova
+37012,79,Toyota,Ipsum
+3752,79,Toyota,IQ
+38093,79,Toyota,Isis
+63886,79,Toyota,Ist
+63893,79,Toyota,Izoa
+63894,79,Toyota,Jeep BJ
+63895,79,Toyota,JPN Taxi
+63896,79,Toyota,Kijang
+63889,79,Toyota,Kluger
+35000,79,Toyota,Land Cruiser
+63898,79,Toyota,Land Cruiser Cygnus
+63899,79,Toyota,Land Cruiser II
+35004,79,Toyota,Land Cruiser Prado
+63903,79,Toyota,Levin
+39600,79,Toyota,Lexcen
+63897,79,Toyota,Limo
+3335,79,Toyota,LiteAce
+3651,79,Toyota,Mark II
+69785,79,Toyota,Mark II Blit
+63901,79,Toyota,Mark II Qualis
+63902,79,Toyota,Mark X
+63907,79,Toyota,Mark X ZiO
+37958,79,Toyota,Master Ace
+63909,79,Toyota,Master Ace Surf
+1647,79,Toyota,Matrix
+63915,79,Toyota,Mega Cruiser
+63918,79,Toyota,Mini Ace
+44656,79,Toyota,Mirai
+63920,79,Toyota,Model-F
+63922,79,Toyota,MR-S
+710,79,Toyota,MR2
+41683,79,Toyota,Nadia
+63934,79,Toyota,Noah
+43580,79,Toyota,Opa
+63912,79,Toyota,Origin
+711,79,Toyota,Paseo
+63917,79,Toyota,Passo
+63916,79,Toyota,Passo Sette
+712,79,Toyota,Picnic
+63936,79,Toyota,Pixis
+63932,79,Toyota,Pixis Epoch
+63926,79,Toyota,Pixis Joy
+63928,79,Toyota,Pixis Mega
+63925,79,Toyota,Pixis Space
+63937,79,Toyota,Platz
+63942,79,Toyota,Porte
+54163,79,Toyota,Premio
+713,79,Toyota,Previa
+714,79,Toyota,Prius
+49012,79,Toyota,Prius C
+63908,79,Toyota,Prius MPV
+61444,79,Toyota,Prius Plus
+62022,79,Toyota,Prius Prime
+59623,79,Toyota,Prius v
+50240,79,Toyota,Proace
+62667,79,Toyota,Proace City
+68812,79,Toyota,ProAce City Electric
+62668,79,Toyota,Proace City Verso
+68814,79,Toyota,ProAce City Verso Electric
+71644,79,Toyota,ProAce Max EV
+56818,79,Toyota,Proace Verso
+68813,79,Toyota,ProAce Verso Electric
+63919,79,Toyota,Probox
+2920,79,Toyota,Progres
+63923,79,Toyota,Pronard
+63924,79,Toyota,Publica
+63930,79,Toyota,Quantum
+63933,79,Toyota,Ractis
+63943,79,Toyota,Raize
+37465,79,Toyota,Raum
+715,79,Toyota,RAV4
+56916,79,Toyota,RAV4 EV
+63116,79,Toyota,RAV4 PHEV
+63966,79,Toyota,Regius
+63904,79,Toyota,Reiz
+63906,79,Toyota,Roomy
+63910,79,Toyota,Rukus
+63911,79,Toyota,Rumion
+63913,79,Toyota,Rush
+63914,79,Toyota,Sai
+3271,79,Toyota,Scepter
+2104,79,Toyota,Sequoia
+39744,79,Toyota,Sera
+1897,79,Toyota,Sienna
+63206,79,Toyota,Sienta
+3485,79,Toyota,Soarer
+63938,79,Toyota,Soluna
+716,79,Toyota,Space Cruiser
+63939,79,Toyota,Spacia
+63941,79,Toyota,Spade
+63944,79,Toyota,Sparky
+63940,79,Toyota,Sports 800
+2652,79,Toyota,Sprinter
+63964,79,Toyota,Sprinter Carib
+63986,79,Toyota,Sprinter Cielo
+63987,79,Toyota,Sprinter Marino
+36883,79,Toyota,Sprinter Trueno
+717,79,Toyota,Starlet
+64001,79,Toyota,Stout
+63931,79,Toyota,Succeed
+718,79,Toyota,Supra
+63935,79,Toyota,SW4
+33908,79,Toyota,T100
+2382,79,Toyota,Tacoma
+63956,79,Toyota,Tamaraw
+63957,79,Toyota,Tank
+3274,79,Toyota,Tarago
+63979,79,Toyota,Tazz
+719,79,Toyota,Tercel
+63847,79,Toyota,Tiara (T20)
+2229,79,Toyota,Town Ace
+37957,79,Toyota,ToyoAce
+63998,79,Toyota,Trekker
+2046,79,Toyota,Tundra
+63947,79,Toyota,Unser
+32671,79,Toyota,Urban Cruiser
+63948,79,Toyota,Vanguard
+61626,79,Toyota,Vellfire
+63945,79,Toyota,Venture 2200 GLE
+63946,79,Toyota,Ventury
+3248,79,Toyota,Venza
+24949,79,Toyota,Verossa
+28487,79,Toyota,Verso
+46863,79,Toyota,Verso-S
+36828,79,Toyota,Vienta
+63955,79,Toyota,Vios
+2397,79,Toyota,Vista
+61388,79,Toyota,Vitz
+63978,79,Toyota,Voltz
+44680,79,Toyota,Voxy
+63958,79,Toyota,Wildlander
+63959,79,Toyota,WiLL Cypha
+63960,79,Toyota,WiLL Vi
+34117,79,Toyota,Will Vs
+2150,79,Toyota,Windom
+63962,79,Toyota,Wish
+1834,79,Toyota,XA
+720,79,Toyota,Yaris
+63202,79,Toyota,Yaris Cross
+721,79,Toyota,Yaris Verso
+63965,79,Toyota,Zelas
 63984,84,Volkswagen,1500
 63985,84,Volkswagen,1600
 63981,84,Volkswagen,411
@@ -1840,3 +2560,698 @@ ria_model_id,ria_brand_id,brand,model
 64019,84,Volkswagen,Viloran
 64022,84,Volkswagen,Virtus
 64014,84,Volkswagen,Voyage
+29321,85,Volvo,140
+3210,85,Volvo,142
+3211,85,Volvo,144
+2935,85,Volvo,145
+37960,85,Volvo,164
+795,85,Volvo,240
+38585,85,Volvo,242
+796,85,Volvo,244
+797,85,Volvo,245
+798,85,Volvo,260
+65293,85,Volvo,262
+65294,85,Volvo,262C
+799,85,Volvo,264
+800,85,Volvo,265
+64101,85,Volvo,300
+801,85,Volvo,340
+802,85,Volvo,343
+49886,85,Volvo,344
+803,85,Volvo,345
+804,85,Volvo,360
+805,85,Volvo,440
+806,85,Volvo,460
+807,85,Volvo,480
+36452,85,Volvo,66
+808,85,Volvo,740
+33891,85,Volvo,744
+65301,85,Volvo,745
+809,85,Volvo,760
+33922,85,Volvo,780
+810,85,Volvo,850
+811,85,Volvo,940
+812,85,Volvo,960
+2705,85,Volvo,C30
+63235,85,Volvo,C40 Recharge
+813,85,Volvo,C70
+69293,85,Volvo,EC40
+69000,85,Volvo,EM90
+69194,85,Volvo,ES90
+65513,85,Volvo,EX30
+65514,85,Volvo,EX30 Cross Country
+68740,85,Volvo,EX40
+70952,85,Volvo,EX60
+70953,85,Volvo,EX60 Cross Country
+64264,85,Volvo,EX90
+64103,85,Volvo,P120
+64104,85,Volvo,P130
+64121,85,Volvo,P1800
+64124,85,Volvo,P1900
+64119,85,Volvo,P210
+64120,85,Volvo,P220
+64125,85,Volvo,PV444 / PV544
+64126,85,Volvo,PV445
+64127,85,Volvo,PV831/832
+814,85,Volvo,S40
+815,85,Volvo,S60
+47193,85,Volvo,S60 Cross Country
+816,85,Volvo,S70
+817,85,Volvo,S80
+818,85,Volvo,S90
+64102,85,Volvo,TP21 Hogster
+819,85,Volvo,V40
+40798,85,Volvo,V40 Cross Country
+3197,85,Volvo,V50
+36922,85,Volvo,V60
+63355,85,Volvo,V60 Cross Country
+820,85,Volvo,V70
+822,85,Volvo,V90
+63446,85,Volvo,V90 Cross Country
+52824,85,Volvo,XC40
+63025,85,Volvo,XC40 Recharge
+2908,85,Volvo,XC60
+63164,85,Volvo,XC60 Recharge
+823,85,Volvo,XC70
+67955,85,Volvo,XC70 Cross Country
+824,85,Volvo,XC90
+68039,85,Volvo,XC90 Recharge
+70553,98,Acura,ADX
+65976,98,Acura,CDX
+953,98,Acura,CL
+65977,98,Acura,CSX
+30098,98,Acura,EL
+38293,98,Acura,ILX
+954,98,Acura,Integra
+1938,98,Acura,Legend
+955,98,Acura,MDX
+956,98,Acura,NSX
+1939,98,Acura,RDX
+957,98,Acura,RL
+42241,98,Acura,RLX
+958,98,Acura,RSX
+1940,98,Acura,SLX
+959,98,Acura,TL
+44156,98,Acura,TLX
+39034,98,Acura,TSX
+1941,98,Acura,Vigor
+3552,98,Acura,ZDX
+62953,110,Buick, Velite 6
+47714,110,Buick,Cascada
+1010,110,Buick,Century
+49460,110,Buick,Eight
+43544,110,Buick,Electra
+67977,110,Buick,Electra E4
+71027,110,Buick,Electra E5
+71028,110,Buick,Electra E7
+71029,110,Buick,Electra L7
+71030,110,Buick,Encasa
+2740,110,Buick,Enclave
+3225,110,Buick,Enclave USA
+42126,110,Buick,Encore
+2324,110,Buick,Encore GX
+51411,110,Buick,Envision
+68489,110,Buick,Envista
+62476,110,Buick,GL6
+1011,110,Buick,GL8
+1012,110,Buick,LaCrosse
+3226,110,Buick,LaCrosse USA
+1013,110,Buick,LE Sabre
+39643,110,Buick,Limitet
+2741,110,Buick,LuCerne
+1014,110,Buick,Park Avenue
+1015,110,Buick,Rainer
+1016,110,Buick,Reatta
+1017,110,Buick,Regal
+45036,110,Buick,Regal GS
+61721,110,Buick,Regal TourX
+1018,110,Buick,Rendezvous
+1019,110,Buick,Riviera
+31760,110,Buick,Roadmaster
+43636,110,Buick,Skyhawk
+3399,110,Buick,Skylark
+36548,110,Buick,Special
+42750,110,Buick,Super
+61965,110,Buick,Velite 6
+63340,110,Buick,Velite 7
+48446,110,Buick,Verano
+3679,110,Buick,Wildcat
+64097,118,Dodge,330
+64106,118,Dodge,3700
+64098,118,Dodge,400
+64099,118,Dodge,440
+64105,118,Dodge,600
+64107,118,Dodge,A-Series
+31889,118,Dodge,Aries
+40592,118,Dodge,Aspen
+64108,118,Dodge,Attitude
+1119,118,Dodge,Avenger
+64118,118,Dodge,B-Models
+1944,118,Dodge,Caliber
+1120,118,Dodge,Caravan
+3108,118,Dodge,Challenger
+1852,118,Dodge,Charger
+72071,118,Dodge,Charger Daytona
+42705,118,Dodge,Colt
+62032,118,Dodge,Colt Vista
+64122,118,Dodge,Conquest
+64132,118,Dodge,Coronet
+64123,118,Dodge,Custom
+2165,118,Dodge,D6
+1121,118,Dodge,Dakota
+39320,118,Dodge,Dart
+2754,118,Dodge,Daytona
+37673,118,Dodge,Diplomat
+1122,118,Dodge,Durango
+34207,118,Dodge,Dynasty
+64128,118,Dodge,Express
+64129,118,Dodge,Forza
+37700,118,Dodge,Grand Caravan
+64130,118,Dodge,GTX Hardtop Coupe
+64131,118,Dodge,Hornet
+1123,118,Dodge,Intrepid
+64138,118,Dodge,JC
+64139,118,Dodge,JCUV R/T
+3235,118,Dodge,Journey
+64142,118,Dodge,Kingsway
+64150,118,Dodge,La Femme
+64152,118,Dodge,Lancer
+64153,118,Dodge,LeBaron
+3142,118,Dodge,M 880
+42130,118,Dodge,M 886
+1124,118,Dodge,Magnum
+64166,118,Dodge,Matador
+64167,118,Dodge,Mayfair
+64168,118,Dodge,Meadowbrook
+64169,118,Dodge,Mirada
+1125,118,Dodge,Monaco
+1126,118,Dodge,Neon
+2223,118,Dodge,Nitro
+37755,118,Dodge,Omni
+64134,118,Dodge,Phoenix
+28294,118,Dodge,Polara
+2530,118,Dodge,Power Wagon
+34625,118,Dodge,Raider
+69258,118,Dodge,RAM 100
+58283,118,Dodge,RAM 1500
+57652,118,Dodge,RAM 2500
+48983,118,Dodge,RAM 3500
+64137,118,Dodge,Ram 50
+2224,118,Dodge,Ram Van
+1128,118,Dodge,Ramcharger
+64143,118,Dodge,Rampage
+64149,118,Dodge,Regent
+64151,118,Dodge,Royal
+64154,118,Dodge,Serie C
+1129,118,Dodge,Shadow
+64158,118,Dodge,Shelby Rampage
+64159,118,Dodge,Sierra
+64160,118,Dodge,Spacevan
+1130,118,Dodge,Spirit
+31530,118,Dodge,Sprinter
+64161,118,Dodge,St.Regis
+1131,118,Dodge,Stealth
+1132,118,Dodge,Stratus
+64165,118,Dodge,Valiant
+1133,118,Dodge,Viper
+64184,118,Dodge,Vision
+64170,118,Dodge,Wayfarer
+40530,118,Dodge,WC
+49233,123,GMC,100
+2265,123,GMC,Acadia
+2878,123,GMC,Canyon
+34029,123,GMC,Delivery
+1199,123,GMC,Envoy
+65145,123,GMC,Hummer EV
+65146,123,GMC,Hummer EV SUV
+1200,123,GMC,Jimmy
+1201,123,GMC,Safari
+1202,123,GMC,Savana
+1203,123,GMC,Sierra
+71544,123,GMC,Sierra 1500
+70516,123,GMC,Sierra EV
+1204,123,GMC,Sonoma
+40299,123,GMC,Suburban
+2880,123,GMC,T6500
+35077,123,GMC,Terrain
+1205,123,GMC,Yukon
+65545,128,Infiniti,ESQ
+46862,128,Infiniti,EX 25
+46762,128,Infiniti,EX 30
+46763,128,Infiniti,EX 35
+46764,128,Infiniti,EX 37
+46827,128,Infiniti,FX 30
+46829,128,Infiniti,FX 35
+46828,128,Infiniti,FX 37
+46831,128,Infiniti,FX 45
+46830,128,Infiniti,FX 50
+1271,128,Infiniti,G20
+30617,128,Infiniti,G25
+32953,128,Infiniti,G35
+35999,128,Infiniti,G37
+1273,128,Infiniti,I30
+1274,128,Infiniti,I35
+58586,128,Infiniti,J30
+62408,128,Infiniti,JX35
+32612,128,Infiniti,M25
+1276,128,Infiniti,M30
+46765,128,Infiniti,M35
+32613,128,Infiniti,M37
+1277,128,Infiniti,M45
+32611,128,Infiniti,M56
+46769,128,Infiniti,Q30
+57521,128,Infiniti,Q40
+1278,128,Infiniti,Q45
+45128,128,Infiniti,Q50
+45129,128,Infiniti,Q60
+45130,128,Infiniti,Q70
+49288,128,Infiniti,QX30
+1279,128,Infiniti,QX4
+45131,128,Infiniti,QX50
+63029,128,Infiniti,QX55
+46770,128,Infiniti,QX56
+45132,128,Infiniti,QX60
+70166,128,Infiniti,QX65
+45133,128,Infiniti,QX70
+45134,128,Infiniti,QX80
+1345,135,Lincoln,Aviator
+1346,135,Lincoln,Blackwood
+66007,135,Lincoln,Capri
+1347,135,Lincoln,Continental
+61887,135,Lincoln,Corsair
+66008,135,Lincoln,Cosmopolitan
+1348,135,Lincoln,LS
+1349,135,Lincoln,Mark
+66009,135,Lincoln,Mark LT
+68137,135,Lincoln,Mark VIII
+44047,135,Lincoln,MKC
+3250,135,Lincoln,MKS
+3255,135,Lincoln,MKT
+1947,135,Lincoln,MKX
+1946,135,Lincoln,MKZ
+53276,135,Lincoln,Nautilus
+1350,135,Lincoln,Navigator
+66010,135,Lincoln,Premiere
+1351,135,Lincoln,Town Car
+43229,135,Lincoln,Zephyr
+67766,147,MINI,Aceman
+32478,147,MINI,Classic
+3591,147,MINI,Clubman
+65929,147,MINI,Clubvan
+3590,147,MINI,Convertible
+1460,147,MINI,Cooper
+40154,147,MINI,Countryman
+41897,147,MINI,Coupe
+65948,147,MINI,Electric
+51046,147,MINI,Hatch
+40386,147,MINI,Paceman
+41900,147,MINI,Roadster
+69308,185,Geely, Star Wish
+65800,185,Geely,Atlas
+63237,185,Geely,Atlas Pro
+1865,185,Geely,BO
+2533,185,Geely,CK
+3438,185,Geely,CK-2
+63238,185,Geely,Coolray
+64261,185,Geely,E6
+68127,185,Geely,Eagle EX3
+59447,185,Geely,Emgrand
+35772,185,Geely,Emgrand 7 (EC7)
+42863,185,Geely,Emgrand 8 (EC8)
+36629,185,Geely,Emgrand EC7-RV
+64304,185,Geely,Emgrand EV Pro
+62478,185,Geely,Emgrand EV253
+62532,185,Geely,Emgrand EV300
+67430,185,Geely,Emgrand EV350
+69774,185,Geely,Emgrand EV450
+63283,185,Geely,Emgrand EV500
+28217,185,Geely,Emgrand GL
+62488,185,Geely,Emgrand GSE
+42226,185,Geely,Emgrand X7
+46260,185,Geely,Emgrand X9
+69118,185,Geely,Farizon V6E
+70570,185,Geely,Farizon V7E
+2940,185,Geely,FC
+68640,185,Geely,FE-2
+68994,185,Geely,Galaxy E5
+69132,185,Geely,Galaxy E8
+71275,185,Geely,Galaxy L7
+71449,185,Geely,Galaxy M7
+70286,185,Geely,Galaxy M9
+71326,185,Geely,Galaxy Star 6
+72262,185,Geely,Galaxy Starshine 6
+71000,185,Geely,Galaxy Starship 7
+71572,185,Geely,Galaxy Starship 8
+42545,185,Geely,GC2
+44545,185,Geely,GC5
+44096,185,Geely,GC6
+45021,185,Geely,GC7
+62527,185,Geely,Geometry A
+64260,185,Geely,Geometry C
+68525,185,Geely,Geometry E
+68838,185,Geely,Geometry EX3
+42546,185,Geely,GХ2
+1861,185,Geely,HS
+63162,185,Geely,Icon
+61572,185,Geely,Kandi EX3
+39864,185,Geely,LC
+39865,185,Geely,LC Cross
+72305,185,Geely,Maple 60S
+3440,185,Geely,Maple C82
+2534,185,Geely,MK
+37427,185,Geely,MK Cross
+1863,185,Geely,MK M303
+3437,185,Geely,MK-2
+67337,185,Geely,Monjaro
+31271,185,Geely,MR
+45950,185,Geely,Panda
+67985,185,Geely,Panda Mini
+70133,185,Geely,Radar RD5
+70132,185,Geely,Radar RD6
+36476,185,Geely,SL
+69175,185,Geely,Starship 7
+1862,185,Geely,UL
+40548,185,Geely,Vision
+65564,190,Chery,A1
+34873,190,Chery,A13
+33276,190,Chery,A15
+65560,190,Chery,A18
+65567,190,Chery,A3
+65569,190,Chery,A5
+65570,190,Chery,Aika
+2087,190,Chery,Amulet
+47623,190,Chery,Arrizo 3
+64037,190,Chery,Arrizo 5
+65571,190,Chery,Arrizo 6
+47246,190,Chery,Arrizo 7
+65572,190,Chery,Arrizo 8
+65573,190,Chery,Arrizo GX
+34649,190,Chery,Beat
+65574,190,Chery,Bonus
+65575,190,Chery,Celer
+65576,190,Chery,Cowin
+2788,190,Chery,CrossEastar
+65577,190,Chery,E3
+39232,190,Chery,E5
+2368,190,Chery,Eastar
+2537,190,Chery,Elara
+65592,190,Chery,eQ
+33040,190,Chery,eQ1
+62534,190,Chery,eQ5
+65578,190,Chery,eQ7
+1900,190,Chery,Flagcloud
+44181,190,Chery,Fora
+65579,190,Chery,Fulwin
+71247,190,Chery,Fulwin T9
+70082,190,Chery,FX
+70008,190,Chery,Himla
+72142,190,Chery,Himla Plus
+68615,190,Chery,iCar 03
+65580,190,Chery,IndiS
+65565,190,Chery,J1
+65581,190,Chery,J2
+65568,190,Chery,J3
+2789,190,Chery,Jaggi
+61866,190,Chery,Jetour X70
+2790,190,Chery,Karry
+2637,190,Chery,Kimo
+62959,190,Chery,Little Ant
+33041,190,Chery,M11
+65561,190,Chery,Omoda 5
+1901,190,Chery,Oriental Son
+1899,190,Chery,QQ
+32393,190,Chery,Riich
+69793,190,Chery,Riich G6
+1902,190,Chery,Tiggo
+53598,190,Chery,Tiggo 2
+63209,190,Chery,Tiggo 2 Pro
+49458,190,Chery,Tiggo 3
+61571,190,Chery,Tiggo 3x
+68383,190,Chery,Tiggo 3xe
+56611,190,Chery,Tiggo 4
+65793,190,Chery,Tiggo 4 Pro
+49459,190,Chery,Tiggo 5
+65582,190,Chery,Tiggo 5x
+69137,190,Chery,Tiggo 6
+53443,190,Chery,Tiggo 7
+62321,190,Chery,Tiggo 7 Pro
+59782,190,Chery,Tiggo 8
+65589,190,Chery,Tiggo 8 Plus
+65588,190,Chery,Tiggo 8 Pro
+65583,190,Chery,Tiggo 9
+61637,190,Chery,Tiggo e
+65562,190,Chery,V5
+69853,386,BYD,Atto 2
+65142,386,BYD,Atto 3
+68333,386,BYD,D1
+72144,386,BYD,DaTang
+69854,386,BYD,Destroyer 05
+63800,386,BYD,Dolphin
+25290,386,BYD,E2
+62925,386,BYD,E5
+36945,386,BYD,E6
+71081,386,BYD,E7
+59899,386,BYD,EV535
+34601,386,BYD,F0
+2890,386,BYD,F3
+37016,386,BYD,F3R
+36942,386,BYD,F6
+2891,386,BYD,F8
+2893,386,BYD,Flyer
+69280,386,BYD,Frigate 07
+36943,386,BYD,G3
+40271,386,BYD,G6
+62706,386,BYD,Han
+69531,386,BYD,Han L
+69855,386,BYD,King
+68657,386,BYD,L3
+69453,386,BYD,Leopard 3
+69144,386,BYD,Leopard 5
+70036,386,BYD,Leopard 7
+69224,386,BYD,Leopard 8
+2892,386,BYD,M6
+68336,386,BYD,Qin
+68820,386,BYD,Qin EV450
+68919,386,BYD,Qin L
+64256,386,BYD,Qin Plus
+36944,386,BYD,S6
+69245,386,BYD,Sea Lion 05
+69815,386,BYD,Sea Lion 06
+68399,386,BYD,Sea Lion 07
+72381,386,BYD,Sea Lion 08
+65756,386,BYD,Seagull
+64819,386,BYD,Seal
+70663,386,BYD,Seal 05
+69271,386,BYD,Seal 06
+69362,386,BYD,Seal 06 GT
+70564,386,BYD,Seal 07
+69856,386,BYD,Seal U
+69857,386,BYD,Shark
+70865,386,BYD,Shark 6
+68337,386,BYD,Song
+63267,386,BYD,Song EV500
+67764,386,BYD,Song L
+69858,386,BYD,Song Max
+62955,386,BYD,Song Plus
+69309,386,BYD,Song Pro
+70919,386,BYD,Song Ultra
+69532,386,BYD,Summer
+62954,386,BYD,Tang
+62715,386,BYD,Tang EV600
+69417,386,BYD,Tang L
+68334,386,BYD,V3
+70769,386,BYD,Xia
+69859,386,BYD,Yangwang U7
+68020,386,BYD,Yangwang U8
+68021,386,BYD,Yangwang U9
+28318,386,BYD,Yuan
+68335,386,BYD,Yuan EV360
+65587,386,BYD,Yuan Plus
+67953,386,BYD,Yuan Pro
+68663,386,BYD,Yuan Up
+28560,1451,Cupra,Ateca
+63431,1451,Cupra,Born
+39668,1451,Cupra,Formentor
+49341,1451,Cupra,Leon
+3813,1451,Cupra,Leon E-Racer
+17722,1451,Cupra,Leon Sportstourer
+70959,1451,Cupra,Raval
+65616,1451,Cupra,Tavascan
+67770,1451,Cupra,Terramar
+62957,1580,Changan, E-Pro
+62956,1580,Changan,Auchan A600EV
+34872,1580,Changan,Benni
+64246,1580,Changan,Chanxing
+67655,1580,Changan,CS 35 Plus
+63294,1580,Changan,CS 55 E-Rock
+67654,1580,Changan,CS 55 Plus
+63165,1580,Changan,E-Rock
+62958,1580,Changan,E-Star
+63761,1580,Changan,Eado
+64241,1580,Changan,EM-60
+64240,1580,Changan,EM-80
+68041,1580,Changan,Hunter
+41231,1580,Changan,Ideal
+28577,1580,Changan,Jiexun
+68140,1580,Changan,Kuayue Star V5 EV
+63241,1580,Changan,OLV EV
+63354,1580,Changan,Oshan X7
+71673,1580,Changan,Qiyuan A06
+68616,1580,Changan,Qiyuan A07
+70944,1580,Changan,Qiyuan Q05
+71374,1580,Changan,Qiyuan Q07
+28576,1580,Changan,SC
+64248,1580,Changan,Star-9
+64249,1580,Changan,T10EV
+65962,1580,Changan,Uni-K
+70772,1580,Changan,Uni-Z
+42617,1580,Changan,V3 EV
+70755,1580,Changan,V7 EV
+60723,2233,Tesla,Cybertruck
+47858,2233,Tesla,Model 3
+31567,2233,Tesla,Model S
+37711,2233,Tesla,Model X
+60290,2233,Tesla,Model Y
+37710,2233,Tesla,Roadster
+33007,2604,Genesis,G70
+55047,2604,Genesis,G80
+49787,2604,Genesis,G90
+64226,2604,Genesis,GV60
+64227,2604,Genesis,GV70
+64235,2604,Genesis,GV70 EV
+61837,2604,Genesis,GV80
+65538,2604,Genesis,GV80 Coupe
+63436,2974,ORA,Good Cat
+35862,2974,ORA,IQ
+68456,2974,ORA,R1
+39406,3444,Fisker,Karma
+68180,3444,Fisker,Ocean
+67510,4369,Ram,1000
+67511,4369,Ram,1200
+46379,4369,Ram,1500
+67514,4369,Ram,1500 REV
+46380,4369,Ram,2500
+46381,4369,Ram,3500
+46382,4369,Ram,5500
+67509,4369,Ram,700
+47648,4369,Ram,Promaster
+67512,4369,Ram,Promaster City
+67513,4369,Ram,Rampage
+70800,4369,Ram,TRX
+47398,4495,DS,3
+56349,4495,DS,3 Crossback
+64802,4495,DS,3 e-Tense
+47399,4495,DS,4
+60565,4495,DS,4 Crossback
+64512,4495,DS,4S
+56347,4495,DS,5
+64513,4495,DS,5LS
+64514,4495,DS,6
+56348,4495,DS,7
+56350,4495,DS,7 Crossback
+63243,4495,DS,9
+69537,4495,DS,N°4
+71350,4495,DS,N°7
+69037,4495,DS,№8
+72203,5107,Xiaomi,Skynomad N70
+72083,5107,Xiaomi,Skynomad N90
+68243,5107,Xiaomi,SU7
+69572,5107,Xiaomi,SU7 Ultra
+69704,5107,Xiaomi,YU7
+52333,5166,Abarth,Fiat 500
+70982,5166,Abarth,Fiat 500e
+52246,5166,Abarth,Fiat 595
+67594,5456,Haval,Chitu
+67609,5456,Haval,Chulian
+67610,5456,Haval,Dagou
+63299,5456,Haval,Dargo
+67595,5456,Haval,F5
+67596,5456,Haval,F7
+67597,5456,Haval,F7x
+67598,5456,Haval,H-Dog
+67599,5456,Haval,H1
+54304,5456,Haval,H2
+67600,5456,Haval,H4
+67601,5456,Haval,H5
+54305,5456,Haval,H6
+63300,5456,Haval,H6 GT
+64472,5456,Haval,H6 HEV
+67602,5456,Haval,H7
+67603,5456,Haval,H8
+54306,5456,Haval,H9
+62251,5456,Haval,Jolion
+68784,5456,Haval,Jolion Pro
+67604,5456,Haval,Kugou
+65801,5456,Haval,M6
+65982,5456,Haval,Ora 03
+70647,5456,Haval,Raptor
+67605,5456,Haval,Shenshou
+68281,5456,Haval,Wingle 7
+67607,5456,Haval,Xiaolong
+67608,5456,Haval,Xiaolong Max
+60182,6131,Polestar,1
+60177,6131,Polestar,2
+67772,6131,Polestar,3
+67773,6131,Polestar,4
+67817,6131,Polestar,5
+60996,6227,Rivian,R1S
+60995,6227,Rivian,R1T
+72085,6227,Rivian,R2
+71167,55080,NIO,EC7
+62238,55080,NIO,ES6
+62969,55080,NIO,ES8
+64818,55080,NIO,ET5
+70701,55080,NIO,Firefly
+67740,55216,Denza,D9
+67949,55216,Denza,N7
+70188,55216,Denza,N8L
+68022,55216,Denza,N9
+63290,55216,Denza,X
+68883,55216,Denza,Z9
+68961,55216,Denza,Z9 GT
+64237,55280,Zeekr,001
+70063,55280,Zeekr,001 FR
+67814,55280,Zeekr,007
+69501,55280,Zeekr,007 GT
+64816,55280,Zeekr,009
+72394,55280,Zeekr,7GT
+68666,55280,Zeekr,7X
+70770,55280,Zeekr,8X
+69729,55280,Zeekr,9X
+68305,55280,Zeekr,Mix
+65122,55280,Zeekr,X
+70265,55330,Avatr,06
+71176,55330,Avatr,06T
+69225,55330,Avatr,07
+64817,55330,Avatr,11
+67832,55330,Avatr,12
+72075,55409,Leapmotor,A10
+71199,55409,Leapmotor,B10
+71200,55409,Leapmotor,C10
+69984,55409,Leapmotor,C16
+72215,55409,Leapmotor,Lafa 5
+65842,55409,Leapmotor,С11
+67802,55409,Leapmotor,ТО3
+68347,55594,Lynk&Co,01
+70119,55594,Lynk&Co,06 EM-P
+70120,55594,Lynk&Co,07
+69076,55594,Lynk&Co,08
+70500,55594,Lynk&Co,08 EM-P
+69081,55594,Lynk&Co,09
+71655,55594,Lynk&Co,10 EM-P
+69464,55594,Lynk&Co,900
+69307,55594,Lynk&Co,Z10
+69300,55594,Lynk&Co,Z20
+71079,55740,Deepal,G318
+70487,55740,Deepal,S05
+69983,55740,Deepal,S07
+71107,55740,Deepal,S09
+70113,55752,GWM,Haval H5
+70109,55752,GWM,Haval H6
+70111,55752,GWM,Haval H6 HEV
+70112,55752,GWM,Haval H6 PHEV
+71099,55752,GWM,Haval H7
+71104,55752,GWM,Haval H7 PHEV
+71473,55752,GWM,Haval Jolion Pro
+70116,55752,GWM,Ora
+70110,55752,GWM,Wingle 7
