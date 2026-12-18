@@ -4,7 +4,7 @@
   python3 scripts/build_cars.py            # перезаписує cars.csv
   python3 scripts/build_cars.py --check    # лише перевіряє, що cars.csv збігається зі збіркою
 """
-import csv, io, json, math, statistics, sys
+import csv, io, json, math, re, statistics, sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -135,6 +135,107 @@ def fill_cc(out, engines):
             # ≈85 к.с. з літра для моторів від 2010 року (турбо), ≈70 для старших. Потрібно лише для смуги ОСЦПВ і ТО.
             litres = num(r["hp"]) / (85 if int(r["year"]) >= 2010 else 70)
             r["engine_cc"] = str(int(round(min(max(litres, 1.0), 6.5) * 10)) * 100)
+            r["_cc_guess"] = True
+            n += 1
+    return n
+
+
+LUX_BRANDS = {"Mercedes": ("Mercedes", "Mercedes-Benz", "Mercedes-AMG", "Mercedes-Maybach"), "BMW": ("BMW", "BMW Alpina"),
+              "Range Rover": ("Land Rover",), "Land Rover": ("Land Rover",), "GMC": ("GMC", "GMC Hummer", "GMC Yukon"),
+              "Ineos": ("Ineos", "Ineos Grenadier")}
+LUX_FUEL = [("phev", ("phev", "плагін")), ("petrol", ("mhev", "м'ягкий")), ("hybrid", ("гібрид",)),
+            ("petrol", ("бензин",)), ("diesel", ("дизель",)), ("ev", ("електро",))]
+
+
+def lux_fuel(t):
+    t = t.lower()
+    for f, keys in LUX_FUEL:
+        if any(k in t for k in keys):
+            return f
+    return ""
+
+
+def lux_cc(v):
+    v = str(v).strip()
+    if v.endswith("*"):
+        return num(v[:-1])
+    x = num(v.replace(",", "."))
+    return x * 1000 if x else None
+
+
+GENERIC = {"бензин", "дизель", "електро", "гібрид", "плагін-гібрид", "газ", "xdrive", "4matic", "quattro", "awd", "sedan", "coupe"}
+
+
+def code_numbers(t):
+    """Номери версій (330, 50i → 50, 45 TDI → 45), без кодів кузова (G05, W223) і обʼємів (3.0)."""
+    t = re.sub(r"\([^)]*\)", " ", t)
+    t = re.sub(r"\b[A-Z]\d{2,3}\b", " ", t)
+    return set(re.findall(r"(?<![\d.,])(\d{2,3})(?![\d.,])", t))
+
+
+def words(t):
+    t = re.sub(r"\([^)]*\)", " ", t.lower())
+    return {w for w in re.findall(r"[a-zа-яії0-9+-]+", t) if w not in GENERIC and not re.fullmatch(r"[\d.]+", w)}
+
+
+LUX_MIN_USD = 71500  # 375 мінімальних зарплат 2026 року ≈ 3,24 млн грн
+
+
+def fill_lux_tax(out):
+    """Податок на розкіш для оцінених рядків: перелік Мінекономіки на 2026 рік (lux_tax_2026.csv).
+
+    Збіг: марка, модель цілим словом у назві з переліку, пальне (мʼякий гібрид = бензин чи дизель),
+    обʼєм ±150 см³ (для електро без обʼєму). Береться найбільший вік із переліку серед збігів.
+    Ручні рядки не чіпаємо: їх звірено окремо.
+    """
+    path = CAT / "lux_tax_2026.csv"
+    if not path.exists():
+        return 0
+    lst = list(csv.DictReader(open(path, encoding="utf-8")))
+    year_now = int(str(json.load(open(ROOT / "defaults.json", encoding="utf-8")).get("updated", "2026"))[:4])
+    n = 0
+    for r in out:
+        if EST_MARK not in (r["notes"] or "") or r["lux_tax_max_age"] not in ("", "0"):
+            continue
+        brands = LUX_BRANDS.get(r["brand"], (r["brand"],))
+        model = (r["model"] or "").strip()
+        if not model:
+            continue
+        pat = re.compile(r"(^|[\s(])" + re.escape(model) + r"($|[\s),])", re.I)
+        if r.get("_cc_guess"):
+            continue  # обʼєм оцінено з потужності — для податку цього замало
+        age = max(year_now - int(r["year"]), 0)
+        if (num(r["price_usd"]) or 0) < LUX_MIN_USD * 0.9 ** age:
+            continue  # навіть після знецінення ціна надто мала, щоб новим авто коштувало понад поріг
+        cc = num(r["engine_cc"])
+        mod = r["modification"] or ""
+        nums = code_numbers(mod)
+        mwords = words(mod) - words(model)
+        if r["fuel"] == "ev" and not mwords:
+            continue  # електро без версії в назві: у переліку зазвичай лише дорожчі версії
+        ages = []
+        for x in lst:
+            if x["brand"] not in brands or not pat.search(x["model"]):
+                continue
+            f = lux_fuel(x["fuel"])
+            if f and f != r["fuel"] and not (f == "petrol" and r["fuel"] == "diesel" and "м" in x["fuel"].lower()[:3]):
+                continue
+            xn = code_numbers(x["model"])
+            if nums and xn and not nums & xn:
+                continue  # інша версія: CLA 220 ≠ CLA 45 AMG
+            xw = words(x["model"])
+            if r["fuel"] == "ev" and not mwords & xw:
+                continue
+            if (xw & {"rs", "amg"}) - mwords - words(model):
+                continue  # у переліку лише спортивна версія (RS, AMG)
+            if r["fuel"] != "ev":
+                xc = lux_cc(x["volume"])
+                if not cc or not xc or abs(cc - xc) > 150:
+                    continue
+            if num(x["max_age"]):
+                ages.append(int(num(x["max_age"])))
+        if ages:
+            r["lux_tax_max_age"] = str(max(ages))
             n += 1
     return n
 
@@ -154,6 +255,7 @@ def build():
         out.append({**{c: row[c] for c in COLUMNS}, "_engine": y["engine_id"]})
     estimate_costs(out)
     fill_cc(out, engines)
+    fill_lux_tax(out)
     out = [{c: r[c] for c in COLUMNS} for r in out]
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=COLUMNS, lineterminator="\n")
