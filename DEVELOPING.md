@@ -27,7 +27,7 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 | Налаштування, ціни пального, курси, закони | `defaults.json` | руками або `scripts/set_prices.py`, `scripts/popularity.py` |
 | Довідник авто (джерело правди) | `data/catalog/*.csv` | руками та скриптами `scripts/ria_*.py`; див. [його README](data/catalog/README.md) |
 | Іконки, картинка для соцмереж | `favicon*`, `apple-touch-icon.png`, `og-image.png` | руками |
-| Перевірка розрахунку | `tests/calc.test.js` | руками |
+| Перевірка розрахунку | `tests/*.test.js`, `tests/lib/`, `tests/fixtures/` | руками; див. [tests/README.md](tests/README.md) |
 | Перевірки інтерфейсу в браузері (Playwright) | `tests/ui/`, `playwright.config.js`, `package.json` | руками; див. [tests/ui/README.md](tests/ui/README.md) |
 | Схема даних | `data/schema.json`, [data/SCHEMA.md](data/SCHEMA.md) | руками; перевіряє `scripts/validate_data.py` |
 | CI | `.github/workflows/check.yml` (дані й розрахунок), `ui.yml` (браузер), `site-data.yml` (перезбирає `cars.min.json`) | руками |
@@ -62,7 +62,7 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 ### Що не можна ламати
 
 - **Хук для тестів.** Наприкінці `app.js` `window.__TM_TEST__({calc, applyBackendDefaults, initDefaults, …})`.
-  `tests/calc.test.js` читає `app.js` і запускає його в Node з порожньою заглушкою замість сторінки.
+  `tests/lib/model.js` читає `app.js` і запускає його в Node з порожньою заглушкою замість сторінки.
   Якщо перейменовуєте ці функції чи ділите `app.js` на кілька файлів, оновіть і тест.
 - **Ключі `localStorage`:** `car-true-cost-v4` (обрані авто й налаштування), `car-true-cost-v4-tab`, `car-true-cost-v4-howdone`.
   Зміна ключа скидає збереження всіх відвідувачів.
@@ -115,7 +115,7 @@ UTF-8, `\n`, відступ 2 пробіли в HTML/CSS/JS, 4 — у Python, т
 1. `python3 scripts/validate_data.py` — довідник відповідає схемі `data/schema.json`;
 1. `python3 scripts/build_cars.py --check` — `cars.csv` відповідає `data/catalog/`;
 1. `python3 scripts/build_site_data.py --check` — `cars.min.json` відповідає `cars.csv`;
-1. `node tests/calc.test.js` — розрахунок усіх авто з різними налаштуваннями, дати й закони в `defaults.json`;
+1. `node --test "tests/*.test.js"` — формули, еталонні авто, увесь каталог, дати й закони в `defaults.json`;
 1. `ruff check scripts` — якщо `ruff` встановлено (`pipx install ruff` або `pip install ruff`).
 
 Окремо CI запускає перевірки в браузері (`ui.yml`, Playwright): сценарії й знімки екрана; локально — `make ui`.

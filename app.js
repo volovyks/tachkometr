@@ -1945,7 +1945,7 @@
   }
   function tourFocus(tip){ if (!tour || !tour.wantFocus) return; tour.wantFocus = false; var g = tip.querySelector(".tour-go"); if (g) g.focus({preventScroll:true}); }
   $("tourAgain").addEventListener("click", function(){ tourStart(); });
-  // tests/calc.test.js reads the model through this hook; on the site nothing sets it, so it does nothing
+  // the tests (tests/lib/model.js) read the model through this hook; on the site nothing sets it, so it does nothing
   if (window.__TM_TEST__) window.__TM_TEST__({calc:calc, applyBackendDefaults:applyBackendDefaults, initDefaults:initDefaults, DEFAULTS:DEFAULTS,
     state:function(){ return state; }, nowYear:function(){ return NOW_YEAR; }, law:function(){ return LAW; }, rates:function(){ return RATES; }, osagoUsd:osagoUsd});
 })();

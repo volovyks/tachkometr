@@ -8,7 +8,7 @@
   python3 scripts/set_prices.py --date 2027-01-15 --nbu          # курси з API НБУ на цю дату
   python3 scripts/set_prices.py --show                            # лише показати поточні значення в гривнях
 
-Після запуску: перевірте `git diff defaults.json`, запустіть `node tests/calc.test.js`, закомітьте.
+Після запуску: перевірте `git diff defaults.json`, запустіть `node --test "tests/*.test.js"`, закомітьте.
 """
 import argparse, datetime, json, sys, urllib.request
 from pathlib import Path
@@ -81,7 +81,7 @@ def main():
                        f"за курсом близько {fmt_uah(round(usd, 1))} грн за долар.")
     DEFAULTS.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(d["pricesNote"])
-    print("Збережено в defaults.json. Перевірте: git diff defaults.json && node tests/calc.test.js")
+    print("Збережено в defaults.json. Перевірте: git diff defaults.json && node --test 'tests/*.test.js'")
 
 
 if __name__ == "__main__":

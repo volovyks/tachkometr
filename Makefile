@@ -20,11 +20,11 @@ check:
 	python3 scripts/validate_data.py
 	python3 scripts/build_cars.py --check
 	python3 scripts/build_site_data.py --check
-	node tests/calc.test.js
+	node --test "tests/*.test.js"
 	@$(MAKE) --no-print-directory lint
 
 test:
-	node tests/calc.test.js
+	node --test "tests/*.test.js"
 
 ui:
 	npm run test:ui
