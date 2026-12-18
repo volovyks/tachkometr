@@ -230,8 +230,6 @@ a.est{text-decoration:underline dotted; text-underline-offset:2px} a.est:hover{c
 .dt .rows .amt{font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap}
 .dt .rows .pct{color:var(--muted); font-weight:400; font-size:.8rem; margin-left:.4rem; display:inline-block; min-width:2.4rem; text-align:right}
 .dt .notes{font-size:.92rem; color:var(--ink); margin:0 0 1rem; padding:.8rem .9rem; background:var(--bg); border-radius:8px}
-.dt .acts{display:flex; flex-wrap:wrap; gap:.4rem; justify-content:flex-end; margin-top:1.1rem; padding-top:1rem; border-top:1px solid var(--line)}
-.dt .acts .btn{padding:.55rem 1.4rem; font-weight:600}
 .dt .dttags{margin-top:.4rem}
 .dt .dttags > label{font-size:.85rem; font-weight:600; color:var(--muted); margin:.2rem 0 .4rem}
 .dt .dttags > label .muted{font-weight:400}
@@ -1434,8 +1432,7 @@ body:not(.on-browse) .brand .lede{display:none}
       (gboRow ? '<p class="gborow"><strong>ГБО' + hq("gbo") + '</strong> ' + esc(gboRow) + '</p>' : '') +
       (NOTES[c.id] ? '<p class="notes">' + esc(NOTES[c.id]) + '</p>' : '') + '</div></div>' +
       similarHtml(c) +
-      '<div class="f dttags"><label for="dtTags">Ваші теги <span class="muted">— Enter або кома, щоб додати</span></label>' + tagEditor(c) + '</div>' +
-      '<div class="acts"><button type="button" class="btn primary" data-dt-close>Закрити</button></div>';
+      '<div class="f dttags"><label for="dtTags">Ваші теги <span class="muted">— Enter або кома, щоб додати</span></label>' + tagEditor(c) + '</div>';
     var dlg = $("details");
     // an open card gets its own history step, so the phone's Back button closes the card instead of leaving the site
     try { if (!dlg.open && !(history.state && history.state.dt)) history.pushState({dt:1}, "", "#car=" + encodeURIComponent(c.id)); else if (history.state && history.state.dt) history.replaceState({dt:1}, "", "#car=" + encodeURIComponent(c.id)); } catch(e){}
