@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Оновлює ціни пального, електрики й курси валют у defaults.json однією командою.
+"""Updates fuel and electricity prices and exchange rates in defaults.json in one command.
 
-Ціни вказуються в гривнях, як на заправці; сайт зберігає їх у доларах за курсом НБУ.
-Що не вказано, лишається тим самим у гривнях (перераховується лише за новим курсом).
+Prices are given in hryvnias, as at the pump; the site keeps them in dollars at the NBU rate.
+Whatever is not given stays the same in hryvnias (only converted at the new rate).
 
   python3 scripts/set_prices.py --date 2027-01-15 --usd 44.80 --eur 48.10 --a95 79 --diesel 92 --lpg 57
-  python3 scripts/set_prices.py --date 2027-01-15 --nbu          # курси з API НБУ на цю дату
-  python3 scripts/set_prices.py --show                            # лише показати поточні значення в гривнях
+  python3 scripts/set_prices.py --date 2027-01-15 --nbu          # rates from the NBU API for that date
+  python3 scripts/set_prices.py --show                            # only show the current values in hryvnias
 
-Після запуску: перевірте `git diff defaults.json`, запустіть `node --test "tests/*.test.js"`, закомітьте.
+After running: check `git diff defaults.json`, run `node --test "tests/*.test.js"`, commit.
 """
 
 import argparse, datetime, json, sys, urllib.request
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULTS = ROOT / "defaults.json"
-# ключ у defaults.json → (аргумент, назва в примітці, одиниця)
+# key in defaults.json -> (argument, name in the note, unit)
 PRICES = {
     "fuelPrice": ("a95", "А-95", "л"),
     "dieselPrice": ("diesel", "дизель", "л"),
@@ -55,7 +55,7 @@ def main():
     d = json.loads(DEFAULTS.read_text(encoding="utf-8"))
     rates, st = d["currency"]["rates"], d["settings"]
     old_uah = rates["UAH"]
-    # гривневі ціни — джерело правди (pricesUah), щоб не накопичувати похибку округлення доларів
+    # hryvnia prices are the source of truth (pricesUah), so dollar rounding errors do not pile up
     src = d.get("pricesUah") or {}
     uah_now = {k: float(src[k]) if k in src else st[k] * old_uah for k in PRICES}
     if a.show:

@@ -1,11 +1,11 @@
-// Спільне для перевірок інтерфейсу: відкрити сайт, дочекатися списку, ловити помилки сторінки.
+// Shared by the UI checks: open the site, wait for the list, catch page errors.
 "use strict";
 const base = require("@playwright/test");
 
 const KEY = "car-true-cost-v4"; // localStorage key (app.js: KEY)
 
-// Кожна перевірка падає, якщо на сторінці була помилка JavaScript.
-// Зовнішні адреси (шрифти, лічильник відвідувань, AUTO.RIA) блокуються: перевірки не залежать від мережі й нічого не рахують у статистиці.
+// Every check fails if the page had a JavaScript error.
+// External addresses (fonts, the visit counter, AUTO.RIA) are blocked: checks do not depend on the network and count nothing in the stats.
 const test = base.test.extend({
   pageErrors: [async ({}, use) => { await use([]); }, { scope: "test" }],
   page: async ({ page, pageErrors }, use) => {
@@ -17,8 +17,8 @@ const test = base.test.extend({
 });
 const { expect } = base;
 
-// Авто для перевірок порівняння: старі короткі id, які сайт підтримує й для старих збережень.
-// Якщо котрогось уже немає в cars.csv, береться наступне з запасного списку.
+// Cars for the comparison checks: old short ids that the site still supports for old saves.
+// If one is no longer in cars.csv, the next one from the spare list is used.
 const PREFERRED_CARS = ["octavia", "corolla-h", "tesla3", "logan", "leaf", "model-y", "outlander-phev", "ioniq5-22"];
 let idSet = null;
 function pickCars(n) {
@@ -35,13 +35,13 @@ function pickCars(n) {
 const isPhone = (page) => page.viewportSize().width < 900;
 
 /**
- * Відкриває сайт і чекає, доки з’явиться список моделей.
- * tour: false (типово) — підказки для першого візиту вже «бачені»; true — як для нового відвідувача.
- * storage: об’єкт, що кладеться в localStorage під KEY до завантаження (збережені авто й налаштування).
+ * Opens the site and waits until the list of models appears.
+ * tour: false (default): the first-visit tips are already "seen"; true: as for a new visitor.
+ * storage: an object put into localStorage under KEY before loading (saved cars and settings).
  */
 async function openApp(page, { hash = "", tour = false, storage = null, wait = "list" } = {}) {
   await page.addInitScript(({ KEY, tour, storage }) => {
-    if (sessionStorage.getItem("__tm_init")) return; // лише перше завантаження: далі сторінка живе своїм збереженням
+    if (sessionStorage.getItem("__tm_init")) return; // first load only: after that the page lives on its own saved state
     sessionStorage.setItem("__tm_init", "1");
     if (!tour) localStorage.setItem(KEY + "-tour", "1");
     if (storage) localStorage.setItem(KEY, JSON.stringify(storage));
@@ -56,23 +56,23 @@ function savedWith(ids, extra = {}) {
   return { fmt: 13, shared: {}, filter: {}, cars: ids.map((id) => ({ id, star: true })), ...extra };
 }
 
-/** Що зараз збережено в localStorage під ключем сайту. */
+/** What is saved in localStorage under the site's key right now. */
 async function saved(page) {
   return page.evaluate((KEY) => JSON.parse(localStorage.getItem(KEY) || "null"), KEY);
 }
 
-/** Id авто, які зараз у порівнянні (за збереженням). */
+/** Ids of the cars in the comparison now (from the saved state). */
 async function starredIds(page) {
   const s = await saved(page);
   return s ? s.cars.filter((c) => c.star).map((c) => c.id) : [];
 }
 
-/** Число з тексту на кшталт «$4 144» або «18 790 ₴». */
+/** Number from text like "$4 144" or "18 790 ₴". */
 function money(text) {
   return Number(String(text).replace(/[^\d,.-]/g, "").replace(",", "."));
 }
 
-/** Відкриває картку першої моделі зі списку (або тієї, що містить text). */
+/** Opens the card of the first model in the list (or the one containing text). */
 async function openCard(page, text) {
   const row = text ? page.locator("#carList li.mrow .row", { hasText: text }).first() : page.locator("#carList li.mrow .row").first();
   await row.click();
@@ -81,7 +81,7 @@ async function openCard(page, text) {
   return dlg;
 }
 
-/** Відкриває панель фільтрів на телефоні; на комп’ютері вона завжди видна. */
+/** Opens the filter panel on a phone; on a computer it is always visible. */
 async function showFilters(page) {
   if (isPhone(page)) {
     await page.locator("#fbtn").click();
@@ -100,7 +100,7 @@ async function goTab(page, name) {
   await expect(page.locator("#pane-" + name)).toBeVisible();
 }
 
-/** Ширина сторінки не більша за вікно: немає горизонтальної прокрутки. */
+/** The page is no wider than the window: no horizontal scrolling. */
 async function expectNoSideScroll(page) {
   const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(over, "сторінка ширша за екран на " + over + " px").toBeLessThanOrEqual(1);

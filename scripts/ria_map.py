@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Зіставляє наш довідник (data/catalog/*.csv) з довідником AUTO.RIA (data/catalog/ria/*.csv).
+"""Matches our catalog (data/catalog/*.csv) with the AUTO.RIA catalog (data/catalog/ria/*.csv).
 
-Заповнює лише порожні поля, ручні значення не чіпає:
+Fills only empty fields and leaves manual values alone:
   models.csv       ria_model_id
-  generations.csv  ria_generation_ids (через ;)
-  engines.csv      ria_modification_ids, gearboxes, drives (через ;)
+  generations.csv  ria_generation_ids (separated by ;)
+  engines.csv      ria_modification_ids, gearboxes, drives (separated by ;)
 
-Пише звіт data/catalog/ria/mapping_report.json і список моделей RIA з 2004 року,
-яких у нас ще немає: data/catalog/ria/ria_missing_models.csv.
+Writes the report data/catalog/ria/mapping_report.json and the list of RIA models from 2004 on
+that we do not have yet: data/catalog/ria/ria_missing_models.csv.
 
-Запуск: python3 scripts/ria_map.py [--dry-run]
+Run: python3 scripts/ria_map.py [--dry-run]
 """
 
 import argparse
@@ -57,7 +57,7 @@ def year(v, default):
 
 
 MODEL_ALIASES = {"ml": "m", "gl": "gl", "johncooperworks": "cooper", "sealion": "sealion07", "emgrand7": "emgrand7ec7"}
-# наша модель -> точна назва в RIA, де автоматичний збіг неоднозначний
+# our model -> exact RIA name, where the automatic match is ambiguous
 MANUAL = {
     ("Chevrolet", "Bolt"): "Bolt EV",
     ("Volvo", "C40"): "C40 Recharge",
@@ -65,7 +65,7 @@ MANUAL = {
     ("VW", "Passat CC"): "CC / Passat CC",
     ("Dodge", "Ram"): "RAM 1500",
 }
-# у RIA немає відповідника або збіг за назвою хибний: лишаємо без id
+# RIA has no counterpart or the name match is wrong: leave without an id
 NO_MATCH = {"rs"}
 
 
@@ -75,7 +75,7 @@ def mnorm(s):
 
 
 def match_model(our, ria_models):
-    """our: наша назва моделі; ria_models: список рядків RIA цієї марки."""
+    """our: our model name; ria_models: the RIA rows of this brand."""
     by = {}
     for m in ria_models:
         by.setdefault(mnorm(m["model"]), m)
@@ -85,7 +85,7 @@ def match_model(our, ria_models):
         return None
     if n in by:
         return by[n]
-    # "Junior Elettrica" -> "Junior", "DS 7 E-Tense" -> "7": найдовша назва RIA, з якої починається наша
+    # "Junior Elettrica" -> "Junior", "DS 7 E-Tense" -> "7": the longest RIA name ours starts with
     cands = [(k, m) for k, m in by.items() if k and n.startswith(k)]
     if cands:
         return max(cands, key=lambda x: len(x[0]))[1]
@@ -93,10 +93,10 @@ def match_model(our, ria_models):
     cands = [(k, m) for k, m in by.items() if len(k) >= 3 and n.endswith(k)]
     if cands:
         return max(cands, key=lambda x: len(x[0]))[1]
-    # наша назва коротша: "Hummer" -> "Hummer EV", "595" -> "Fiat 595": найкоротша
+    # our name is shorter: "Hummer" -> "Hummer EV", "595" -> "Fiat 595": the shortest
     cands = [(k, m) for k, m in by.items() if len(n) >= 2 and (k.startswith(n) or k.endswith(n))]
     if len(cands) > 1 and len({re.sub(r"(ev|plus|pro)$", "", k) for k, _ in cands}) > 1:
-        return None  # кілька різних моделей ("Arrizo 3/5/7"): вирішуємо вручну
+        return None  # several different models ("Arrizo 3/5/7"): decided by hand
     if cands:
         return min(cands, key=lambda x: len(x[0]))[1]
     return None
@@ -122,13 +122,13 @@ def match_generations(g, ria_gens):
     for r in ria_gens:
         rn = ria_num(r["name"])
         if num and rn and num != rn:
-            continue  # номер покоління відомий з обох боків і не збігається
+            continue  # the generation number is known on both sides and differs
         rf, rt = year(r["year_from"], 0), year(r["year_to"], 0) or NOW
         if rt < SINCE and yf >= SINCE:
             continue
-        inter = min(yt, rt) - max(yf, rf)  # 0 = спільний один рік
+        inter = min(yt, rt) - max(yf, rf)  # 0 = one shared year
         if yt - yf <= 1:
-            ok = inter >= 0  # у нас лише рік-два: беремо всі покоління RIA, що їх містять
+            ok = inter >= 0  # we have only a year or two: take all RIA generations that contain them
         else:
             ok = inter >= 1 or (yf - 1 <= rf <= yt - 1)
         if ok:
@@ -140,7 +140,7 @@ def gear_ok(ours, ria):
     if not ria or not ours:
         return True
     if ours == "none":
-        return True  # електромобіль з одноступеневим редуктором, RIA пише AT
+        return True  # an EV with a single-speed reduction gear; RIA writes AT
     return ours == ria or {ours, ria} <= {"auto", "robot"}
 
 
@@ -173,7 +173,7 @@ def main():
     rep = defaultdict(int)
     unmatched = defaultdict(list)
 
-    # моделі
+    # models
     for m in models:
         bid = brand_id.get(m["brand"], "")
         if m["ria_model_id"] or bid not in crawled_brands:
@@ -189,7 +189,7 @@ def main():
             unmatched["models"].append(f"{m['brand']} {m['model']}")
     model_ria = {m["model_key"]: m["ria_model_id"] for m in models}
 
-    # покоління
+    # generations
     for g in gens:
         mid = model_ria.get(g["model_key"], "")
         if g["ria_generation_ids"]:
@@ -205,7 +205,7 @@ def main():
             unmatched["generations"].append(f"{g['generation_id']} {g['year_from']}-{g['year_to']}")
     gen_ria = {g["generation_id"]: [x for x in g["ria_generation_ids"].split(";") if x] for g in gens}
 
-    # мотори
+    # engines
     for e in engines:
         gids = gen_ria.get(e["generation_id"], [])
         if not gids or not e["hp"]:
@@ -214,7 +214,7 @@ def main():
             rep["engines_kept"] += 1
             continue
         if not any(rmod_by_gen.get(x) for x in gids):
-            continue  # модифікації цих поколінь ще не зібрані
+            continue  # modifications of these generations are not collected yet
         hp = year(e["hp"], 0)
 
         def find(strict):
@@ -240,7 +240,7 @@ def main():
             gb = sorted(
                 {h["gearbox"] for h in hits if h["gearbox"]} | ({e["gearbox"]} if e["gearbox"] else set()),
                 key=lambda x: GEAR_ORDER.index(x) if x in GEAR_ORDER else 9,
-            )  # порядок як у data/schema.json
+            )  # order as in data/schema.json
             dr = {"AWD"} if any(h["drive"] == "AWD" for h in hits) else set()
             if e["drive"]:
                 dr.add(e["drive"])
@@ -252,7 +252,7 @@ def main():
         else:
             unmatched["engines"].append(f"{e['engine_id']} ({e['hp']} к.с.)")
 
-    # моделі RIA з 2004 року, яких у нас немає
+    # RIA models from 2004 on that we do not have
     ours = {m["ria_model_id"] for m in models if m["ria_model_id"]}
     missing = []
     for m in r_models:

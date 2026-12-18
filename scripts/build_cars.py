@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Збирає cars.csv для сайту з шарів data/catalog/ (див. scripts/catalog_split.py).
+"""Builds cars.csv for the site from the layers in data/catalog/ (see scripts/archive/catalog_split.py).
 
-python3 scripts/build_cars.py            # перезаписує cars.csv
-python3 scripts/build_cars.py --check    # лише перевіряє, що cars.csv збігається зі збіркою
+python3 scripts/build_cars.py            # rewrites cars.csv
+python3 scripts/build_cars.py --check    # only checks that cars.csv matches the build
 """
 
 import csv, io, json, math, re, statistics, subprocess, sys
@@ -53,7 +53,7 @@ COLUMNS = [
 ]
 
 
-INTERNAL_TAGS = {"мало даних"}  # службовий тег шару (нова модель з RIA), на сайт не йде
+INTERNAL_TAGS = {"мало даних"}  # internal layer tag (a new model from RIA), not sent to the site
 
 
 def public_tags(tags):
@@ -65,7 +65,7 @@ def load(name, key):
 
 
 def is_est(r):
-    """Витрати рядка оцінено за правилом, а не розібрано вручну (ownership.csv costs_estimated)."""
+    """The row's costs are estimated by rule, not worked out by hand (ownership.csv costs_estimated)."""
     return r["costs_estimated"] == "yes"
 
 
@@ -82,13 +82,13 @@ def is_premium(name, brands):
 
 
 def estimate_costs(out):
-    """Знецінення й ремонти для рядків з costs_estimated=yes — за тими ж правилами, що й для ручних рядків.
+    """Depreciation and repairs for rows with costs_estimated=yes, by the same rules as for manual rows.
 
-    Ремонти: ручні рядки мають типову суму, що росте з віком (бензин/дизель/гібрид 250 + 45 $ за рік віку,
-    електро 220 + 39 $), преміум-марки ×1,6. Тим самим правилом рахуємо й оцінені.
-    Знецінення: % на рік із цін AUTO.RIA того ж мотора за сусідні роки (±4 роки від року авто, щонайменше
-    3 ціни на проміжку від 3 років). Якщо цін мало або вони суперечливі — медіана ручних рядків того ж
-    пального й віку з поправкою на марку.
+    Repairs: manual rows have a typical amount that grows with age (petrol/diesel/hybrid $250 + $45 per year of age,
+    EV $220 + $39), premium brands x1.6. Estimated rows use the same rule.
+    Depreciation: % per year from AUTO.RIA prices of the same engine in neighbouring years (+-4 years from the car's year,
+    at least 3 prices over a span of 3+ years). If there are too few prices or they contradict each other, the median of
+    manual rows with the same fuel and age, adjusted for the brand.
     """
     year_now = int(str(json.load(open(ROOT / "defaults.json", encoding="utf-8")).get("updated", "2026"))[:4])
     prem = json.load(open(ROOT / "defaults.json", encoding="utf-8"))["estimateRules"]["servicing"]["premiumBrands"]
@@ -97,7 +97,7 @@ def estimate_costs(out):
     age = lambda r: max(year_now - int(r["year"]), 0)
     bucket = lambda r: min(age(r) // 3, 5)
     grp = lambda r: r["fuel"] if r["fuel"] in ("ev", "phev") else "ice"
-    # медіани знецінення ручних рядків: пальне × вік; поправка марки = медіана відношення до цієї медіани
+    # depreciation medians of manual rows: fuel x age; brand factor = median ratio to that median
     by = defaultdict(list)
     for r in cur:
         d = num(r["depreciation_pct_per_year"])
@@ -117,7 +117,7 @@ def estimate_costs(out):
         if d:
             rel[r["brand"]].append(d / base_dep(r))
     brand_k = {b: min(max(statistics.median(v), 0.85), 1.2) for b, v in rel.items() if len(v) >= 8}
-    # ціни за роками для кожного мотора
+    # prices by year for each engine
     ladder = defaultdict(dict)
     for r in est:
         p = num(r["price_usd"])
@@ -135,8 +135,8 @@ def estimate_costs(out):
         slope = sum((y - my) * (l - ml) for y, l in pts) / sxx
         sst = sum((l - ml) ** 2 for _, l in pts)
         r2 = (slope * slope * sxx / sst) if sst > 0 else 0
-        rate = (1 - math.exp(-slope)) * 100  # ціна росте з роком випуску → авто дешевшає з віком
-        # що рівніша драбина цін і що більше років, то більше їй віримо; інакше ближче до медіани схожих авто
+        rate = (1 - math.exp(-slope)) * 100  # price grows with the model year -> the car gets cheaper with age
+        # the smoother the price ladder and the more years, the more we trust it; otherwise closer to the median of similar cars
         return (rate, r2 * min(1, (len(pts) - 2) / 3)) if rate > 0 else None
 
     n_ladder = 0
@@ -159,7 +159,7 @@ def estimate_costs(out):
 
 
 def fill_cc(out, engines):
-    """Об’єм двигуна з модифікацій AUTO.RIA, якщо в моторі його немає (потрібен для ОСЦПВ і ТО)."""
+    """Engine displacement from AUTO.RIA modifications when the engine has none (needed for OSCPV and servicing)."""
     path = CAT / "ria" / "ria_modifications.csv"
     if not path.exists():
         return 0
@@ -174,8 +174,8 @@ def fill_cc(out, engines):
             r["engine_cc"] = str(int(round(statistics.median(ls) * 10)) * 100)
             n += 1
         elif num(r["hp"]):
-            # RIA не дає об’єму (Mercedes, BMW, Audi з кодами замість літрів): грубо з потужності,
-            # ≈85 к.с. з літра для моторів від 2010 року (турбо), ≈70 для старших. Потрібно лише для смуги ОСЦПВ і ТО.
+            # RIA gives no displacement (Mercedes, BMW, Audi with codes instead of litres): roughly from power,
+            # ~85 hp per litre for engines from 2010 (turbo), ~70 for older ones. Only needed for the OSCPV band and servicing.
             litres = num(r["hp"]) / (85 if int(r["year"]) >= 2010 else 70)
             r["engine_cc"] = str(int(round(min(max(litres, 1.0), 6.5) * 10)) * 100)
             r["_cc_guess"] = True
@@ -195,7 +195,7 @@ GENERIC = {"бензин", "дизель", "електро", "гібрид", "п
 
 
 def code_numbers(t):
-    """Номери версій (330, 50i → 50, 45 TDI → 45), без кодів кузова (G05, W223) і об’ємів (3.0)."""
+    """Version numbers (330, 50i -> 50, 45 TDI -> 45), without body codes (G05, W223) and displacements (3.0)."""
     t = re.sub(r"\([^)]*\)", " ", t)
     t = re.sub(r"\b[A-Z]\d{2,3}\b", " ", t)
     return set(re.findall(r"(?<![\d.,])(\d{2,3})(?![\d.,])", t))
@@ -207,7 +207,7 @@ def words(t):
 
 
 def lux_min_usd():
-    """Поріг переліку: 375 мінімальних зарплат на 1 січня року переліку, у доларах за курсом із defaults.json."""
+    """List threshold: 375 minimum wages on 1 January of the list year, in dollars at the rate in defaults.json."""
     d = json.load(open(ROOT / "defaults.json", encoding="utf-8"))
     law = d.get("law") or {}
     mw = num(((law.get("byYear") or {}).get(str(law.get("luxListYear"))) or {}).get("minWageUah"))
@@ -216,11 +216,11 @@ def lux_min_usd():
 
 
 def fill_lux_tax(out):
-    """Податок на розкіш для оцінених рядків: перелік Мінекономіки на 2026 рік (lux_tax_2026.csv).
+    """Luxury tax for estimated rows: the Ministry of Economy list for 2026 (lux_tax_2026.csv).
 
-    Збіг: марка, модель цілим словом у назві з переліку, пальне (м’який гібрид = бензин чи дизель),
-    об’єм ±150 см³ (для електро без об’єму). Береться найбільший вік із переліку серед збігів.
-    Ручні рядки не чіпаємо: їх звірено окремо.
+    Match: brand, model as a whole word in the list name, fuel (mild hybrid = petrol or diesel),
+    displacement +-150 cc (EVs have none). The largest age among the matches is taken.
+    Manual rows are left alone: they are checked separately.
     """
     path = CAT / f"lux_tax_{json.load(open(ROOT / 'defaults.json', encoding='utf-8')).get('law', {}).get('luxListYear', 2026)}.csv"
     if not path.exists():
@@ -238,31 +238,31 @@ def fill_lux_tax(out):
             continue
         pat = re.compile(r"(^|[\s(])" + re.escape(model) + r"($|[\s),])", re.I)
         if r.get("_cc_guess"):
-            continue  # об’єм оцінено з потужності — для податку цього замало
+            continue  # displacement estimated from power: not enough for the tax
         age = max(year_now - int(r["year"]), 0)
         if (num(r["price_usd"]) or 0) < lux_min * 0.9**age:
-            continue  # навіть після знецінення ціна надто мала, щоб новим авто коштувало понад поріг
+            continue  # even before depreciation the price is too low for the car to have cost more than the threshold new
         cc = num(r["engine_cc"])
         mod = r["modification"] or ""
         nums = code_numbers(mod)
         mwords = words(mod) - words(model)
         if r["fuel"] == "ev" and not mwords:
-            continue  # електро без версії в назві: у переліку зазвичай лише дорожчі версії
+            continue  # EV without a version in the name: the list usually has only the dearer versions
         ages = []
         for x in lst:
             if x["brand"] not in brands or not pat.search(x["model"]):
                 continue
-            f = x["fuel"]  # коди переліку: як у нас + mhev (м’який гібрид = бензин чи дизель)
+            f = x["fuel"]  # list fuel codes: same as ours + mhev (mild hybrid = petrol or diesel)
             if f != r["fuel"] and not (f == "mhev" and r["fuel"] in ("petrol", "diesel")):
                 continue
             xn = code_numbers(x["model"])
             if nums and xn and not nums & xn:
-                continue  # інша версія: CLA 220 ≠ CLA 45 AMG
+                continue  # a different version: CLA 220 != CLA 45 AMG
             xw = words(x["model"])
             if r["fuel"] == "ev" and not mwords & xw:
                 continue
             if (xw & {"rs", "amg", "svr"}) - mwords - words(model):
-                continue  # у переліку лише спортивна версія (RS, AMG, SVR)
+                continue  # the list has only the sport version (RS, AMG, SVR)
             if r["fuel"] != "ev":
                 xc = num(x["engine_cc"])
                 if not cc or not xc or abs(cc - xc) > 150:
@@ -276,7 +276,7 @@ def fill_lux_tax(out):
 
 
 def ria_ids(brand_id, m, g):
-    """id AUTO.RIA для посилання на пошук: «марка.модель.покоління;покоління» (порожньо, якщо марки чи моделі немає)."""
+    """AUTO.RIA ids for the search link: "brand.model.generation;generation" (empty if the brand or model is missing)."""
     if not brand_id or not m["ria_model_id"]:
         return ""
     return f"{brand_id}.{m['ria_model_id']}.{g['ria_generation_ids']}"

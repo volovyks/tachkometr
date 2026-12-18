@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Переводить перелік Мінекономіки для податку на розкіш у формат довідника.
+"""Converts the Ministry of Economy luxury tax list into the catalog format.
 
-  python3 scripts/lux_tax_import.py перелік.csv 2027    # → data/catalog/lux_tax_2027.csv
+  python3 scripts/lux_tax_import.py list.csv 2027    # -> data/catalog/lux_tax_2027.csv
 
-Вхід — таблиця з xlsx Мінекономіки, збережена як CSV з колонками brand, model, max_age, volume, fuel
-(значення як у переліку: «Бензин», «PHEV гібрид», «М'ягкий гібрид», об'єм «2.0» або «5203*»).
-Вихід — колонки з data/schema.json: наші коди пального (petrol, diesel, hybrid, mhev, phev, ev) і engine_cc у см³,
-а поруч fuel_raw і volume_raw як у переліку, щоб можна було звірити.
+Input: the table from the Ministry's xlsx saved as CSV with columns brand, model, max_age, volume, fuel
+(values as in the list: "Бензин", "PHEV гібрид", "М'ягкий гібрид", displacement "2.0" or "5203*").
+Output: the columns from data/schema.json: our fuel codes (petrol, diesel, hybrid, mhev, phev, ev) and engine_cc in cc,
+plus fuel_raw and volume_raw as in the list, so they can be checked.
 """
 
 import csv, io, re, sys
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FIELDS = ["brand", "model", "max_age", "fuel", "engine_cc", "fuel_raw", "volume_raw"]
-# порядок важливий: «PHEV гібрид» — це phev, а не hybrid
+# order matters: "PHEV гібрид" is phev, not hybrid
 FUEL = [
     ("phev", ("phev", "плагін")),
     ("mhev", ("mhev", "м'ягкий", "м’ягкий", "м'який", "м’який")),
@@ -34,7 +34,7 @@ def fuel_code(t):
 
 
 def engine_cc(v):
-    """«5203*» — см³; «2.0», «4», «2,5» — літри."""
+    """'5203*' is cc; '2.0', '4', '2,5' are litres."""
     v = v.strip()
     if not v:
         return ""

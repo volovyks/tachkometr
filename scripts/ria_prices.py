@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
-"""Оновлює ціни авто з AUTO.RIA однією командою: середня ціна оголошень моделі за рік і пальним.
+"""Updates car prices from AUTO.RIA in one command: the median listing price of a model by year and fuel.
 
-  python3 scripts/ria_prices.py --budget 1000            # дозавантажити застарілі ціни, оновити years.csv і cars.csv
-  python3 scripts/ria_prices.py --offline                # без запитів: лише застосувати те, що вже в кеші
-  python3 scripts/ria_prices.py --budget 300 --dry-run   # показати, що зміниться, нічого не записуючи
+  python3 scripts/ria_prices.py --budget 1000            # fetch stale prices, update years.csv and cars.csv
+  python3 scripts/ria_prices.py --offline                # no requests: only apply what is already cached
+  python3 scripts/ria_prices.py --budget 300 --dry-run   # show what would change without writing anything
 
-Кроки:
-Лише рядки, ціна яких і так узята з AUTO.RIA (ownership.csv price_source = ria-…, ≈11 тис.). Ручні рядки
-(≈6 тис.) оцінено точніше, ніж медіана моделі за пальним (AMG, RS, Performance дорожчі за середню модель),
-тож скрипт їх не чіпає.
+Steps:
+Only rows whose price already comes from AUTO.RIA (ownership.csv price_source = ria-..., ~11k). Manual rows
+(~6k) are estimated more precisely than the model median by fuel (AMG, RS, Performance cost more than the average model),
+so the script leaves them alone.
 
-1. Для кожного такого рядка data/catalog/years.csv визначає запит: марка й модель RIA, рік і пальне
-   (для рядків RIA з приміткою «за моделлю і роком» — без пального, як їх і збирали).
-2. Запитує те, чого немає в кеші або що старше за --max-age днів, найстаріше першим; не більше --budget запитів.
-   Ключ — змінна середовища RIA_API_KEY. Кеш: RIA_CACHE (за замовчуванням /mnt/project-files/ria-cache),
-   файли average_price_mark{M}_model{N}_year{Y}[_fuel{F}].json, ті самі, що читає ria_new_years.py.
-3. Де щонайменше 5 оголошень, ставить price_usd = медіана, округлена до $100, і price_checked = дата запиту.
-   Зміни понад 40% не застосовує, а виписує окремо: їх варто глянути руками.
-4. Запускає ria_new_years.py (нові роки, згладжування інверсій, стеля ціною нового), build_cars.py і тести.
+1. For each such row of data/catalog/years.csv works out the request: RIA brand and model, year and fuel
+   (for RIA rows noted "за моделлю і роком", without fuel, as they were collected).
+2. Requests what is missing from the cache or older than --max-age days, oldest first; at most --budget requests.
+   The key is the RIA_API_KEY environment variable. Cache: RIA_CACHE (default /mnt/project-files/ria-cache),
+   files average_price_mark{M}_model{N}_year{Y}[_fuel{F}].json, the same ones ria_new_years.py reads.
+3. Where there are at least 5 listings, sets price_usd = median rounded to $100 and price_checked = request date.
+   Changes over 40% are not applied but listed separately: worth a look by hand.
+4. Runs ria_new_years.py (new years, smoothing inversions, capping by the new price), build_cars.py and the tests.
 
-Пакет RIA має ліміт запитів (у грудні 2026 він вичерпався на ≈11 тис.). Кожна відповідь кешується,
-тож перерваний запуск продовжується з того ж місця, а повний цикл можна розтягнути на кілька днів.
+The RIA plan has a request limit (in December 2026 it ran out at ~11k). Every response is cached,
+so an interrupted run continues from the same place, and a full cycle can be spread over several days.
 """
 
 import argparse, csv, datetime, json, os, subprocess, sys, time, urllib.error, urllib.request
@@ -54,7 +54,7 @@ def cache_name(mark, model, year, fuel):
 
 
 def requests_for(years, engines, gens, models, brands, own):
-    """Рядок years.csv → (файл кешу, параметри запиту) або None, якщо моделі немає в RIA."""
+    """years.csv row -> (cache file, request parameters), or None if RIA does not have the model."""
     out = {}
     for y in years:
         e = engines.get(y["engine_id"])
@@ -66,9 +66,9 @@ def requests_for(years, engines, gens, models, brands, own):
             continue
         src = own.get(y["engine_id"], "")
         if not src.startswith("ria"):
-            continue  # ручні рядки оцінено точніше (за версією, з поправками); їх звіряють окремо
+            continue  # manual rows are estimated more precisely (by version, with corrections); they are checked separately
         if src == "ria-other-fuel":
-            continue  # для цього пального оголошень замало; оцінку перераховує ria_new_years.py
+            continue  # too few listings for this fuel; ria_new_years.py recomputes the estimate
         fuel = "" if src == "ria-model-year" else FUEL_ID.get(e["fuel"], "")
         params = {"main_category": 1, "marka_id": mark, "model_id": model, "yers": y["year"]}
         if fuel:
@@ -116,12 +116,12 @@ def main():
     fields = list(years[0])
     req = requests_for(years, engines, gens, models, brands, own)
 
-    # 1. що завантажити: немає в кеші або застаріле, найстаріше першим
+    # 1. what to fetch: missing from the cache or stale, oldest first
     now = time.time()
     uniq = {}
     for name, params in req.values():
         uniq[name] = params
-    # кеш на мережевому диску: дати файлів одним проходом, а не по одному
+    # the cache is on a network drive: file dates in one pass, not one by one
     mtime = {e.name: e.stat().st_mtime for e in os.scandir(CACHE) if e.name.startswith("average_price")} if CACHE.exists() else {}
     age = {n: (now - mtime[n]) / 86400 if n in mtime else 1e9 for n in uniq}
     stale = sorted((n for n in uniq if age[n] > a.max_age), key=lambda n: -age[n])
@@ -146,7 +146,7 @@ def main():
         finally:
             print(f"Завантажено: {done}; лишилося застарілих: {len(stale) - done}")
 
-    # 2. застосувати ціни з кешу (кожен файл читаємо раз, паралельно: мережевий диск повільний на дрібних файлах)
+    # 2. apply prices from the cache (each file read once, in parallel: the network drive is slow on small files)
     def load(n):
         try:
             return n, json.loads((CACHE / n).read_text())
@@ -193,7 +193,7 @@ def main():
                 w.writerow(["date", "id", "name", "year", "fuel", "old_usd", "new_usd", "listings"])
             w.writerows(log)
 
-    # 3. перебудувати решту; ria_new_years.py читає індекс кешу замість 11 тис. окремих файлів
+    # 3. rebuild the rest; ria_new_years.py reads the cache index instead of 11k separate files
     if not a.no_build:
         names = [n for n in mtime if n not in cached]
         with ThreadPoolExecutor(16) as pool:
