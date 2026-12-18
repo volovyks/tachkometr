@@ -283,6 +283,8 @@ a.est{text-decoration:underline dotted; text-underline-offset:2px} a.est:hover{c
 .pane[hidden]{display:none}
 .linkbtn{border:0; background:none; padding:0; color:var(--ink); font:inherit; text-decoration:underline; cursor:pointer}
 .cmpEmpty{padding:2rem 0}
+.sharednote{grid-column:1 / -1; padding:.6rem .9rem; border:1px solid var(--line); border-radius:10px; background:var(--card); font-size:.9rem}
+.sharednote[hidden]{display:none}
 .cmpbar{grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:flex-end; gap:.8rem 1.4rem; padding:.2rem 0 .2rem}
 .cmpbar .cbg{display:flex; flex-direction:column; gap:.3rem}
 .cmpbar .cbl{font-size:.78rem; color:var(--muted)}
@@ -828,6 +830,7 @@ body:not(.on-browse) .brand .lede{display:none}
         <p class="ehint">Відкрийте кілька моделей у Каталозі й додайте до порівняння версії, що подобаються, і ТачкоМетр порахує, у скільки кожне обійдеться за рік і за весь час володіння.</p>
         <button type="button" class="btn primary" data-goto="browse">Перейти в Каталог</button></div>
       <div class="viz" id="vizArea" aria-live="polite">
+      <div class="sharednote full" id="sharedNote" hidden><span id="sharedNoteText"></span> <button type="button" class="linkb" id="sharedUndo"></button> <button type="button" class="linkb" id="sharedOk" aria-label="Закрити">✕</button></div>
       <div class="cmpbar full" id="cmpBar">
         <div class="cbg"><span class="cbl">Володіння, років</span><div class="segs" role="group" aria-label="Скільки років володітимете"><button type="button" data-years="1">1</button><button type="button" data-years="2">2</button><button type="button" data-years="3">3</button><button type="button" data-years="4">4</button><button type="button" data-years="5">5</button><button type="button" data-years="7">7</button><button type="button" data-years="10">10</button></div></div>
         <div class="cbg"><span class="cbl">Км на рік, тис.</span><div class="segs" role="group" aria-label="Кілометрів на рік"><button type="button" data-km="5000">5</button><button type="button" data-km="10000">10</button><button type="button" data-km="15000">15</button><button type="button" data-km="20000">20</button><button type="button" data-km="30000">30</button></div></div>
@@ -2424,10 +2427,14 @@ body:not(.on-browse) .brand .lede{display:none}
   $("shareCmp").addEventListener("click", function(){
     var b = $("shareCmp"), ids = selectedCars().map(function(c){ return c.id; }); if (!ids.length) return;
     var url = location.origin + location.pathname + "#compare=" + ids.map(encodeURIComponent).join(",");
-    var done = function(t){ b.textContent = t; setTimeout(function(){ b.textContent = "Поділитися"; }, 1800); };
-    if (navigator.share && matchMedia("(pointer:coarse)").matches){ navigator.share({title:"Порівняння в ТачкоМетрі", url:url}).catch(function(){}); return; }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ done("Посилання скопійовано"); }, function(){ prompt("Посилання на порівняння:", url); });
-    else prompt("Посилання на порівняння:", url);
+    // feedback on every press: the label blinks off and back, and the timer restarts
+    var done = function(t){ clearTimeout(b._t); b.textContent = "…"; setTimeout(function(){ b.textContent = t; }, 120); b._t = setTimeout(function(){ b.textContent = "Поділитися"; }, 2200); };
+    var copy = function(){ if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ done("Скопійовано (" + ids.length + " авто)"); }, function(){ prompt("Посилання на порівняння:", url); }); else prompt("Посилання на порівняння:", url); };
+    if (navigator.share && matchMedia("(pointer:coarse)").matches){
+      if (b._sharing) return; b._sharing = true;
+      navigator.share({title:"Порівняння в ТачкоМетрі", url:url}).catch(function(e){ if (!e || e.name !== "AbortError") copy(); }).then(function(){ b._sharing = false; });
+      return; }
+    copy();
   });
   $("carList").addEventListener("click", function(e){
     var b = e.target.closest("[data-edit]"); if (b) openCar(b.getAttribute("data-edit"));
@@ -2536,6 +2543,9 @@ body:not(.on-browse) .brand .lede{display:none}
   document.querySelector(".brand-home").addEventListener("click", function(e){ e.preventDefault(); if ($("details").open) closeDetails(); setTab("browse"); window.scrollTo(0, 0); });
   window.addEventListener("hashchange", function(){ var h = location.hash.slice(1); if (/^how-[a-z]+$/.test(h)){ goHow(h.slice(4)); return; } if (openFromHash()) return; setTab(h, true); });
   // links: #car=<id> opens that version's card, #compare=<id>,<id> shows a shared comparison
+  var sharedPrev = null;
+  $("sharedUndo").addEventListener("click", function(){ if (!sharedPrev) return; var keep = sharedPrev; state.cars.forEach(function(c){ c.star = keep.indexOf(c.id) >= 0; }); sharedPrev = null; $("sharedNote").hidden = true; save(); render(); });
+  $("sharedOk").addEventListener("click", function(){ sharedPrev = null; $("sharedNote").hidden = true; });
   function openFromHash(){
     if (!state) return false;
     var h = location.hash.slice(1), m;
@@ -2544,8 +2554,14 @@ body:not(.on-browse) .brand .lede{display:none}
       try { history.replaceState(null, "", "#browse"); } catch(e){} setTab("browse", true); openDetails(id); return true; }
     if ((m = /^compare=(.+)$/.exec(h))){
       var ids = decodeURIComponent(m[1]).split(",").filter(function(x){ return carById(x); }); if (!ids.length) return false;
-      // the shared cars are added to one's own list, which stays
-      state.cars.forEach(function(c){ if (ids.indexOf(c.id) >= 0) c.star = true; });
+      // a shared link shows exactly the shared cars; one's own list can be brought back from the note
+      var prev = selectedCars().map(function(c){ return c.id; });
+      state.cars.forEach(function(c){ c.star = ids.indexOf(c.id) >= 0; });
+      var lost = prev.filter(function(x){ return ids.indexOf(x) < 0; }).length;
+      sharedPrev = lost ? prev : null;
+      $("sharedNoteText").textContent = "Порівняння за посиланням: " + ids.length + " авто.";
+      $("sharedUndo").textContent = "Повернути мій список (" + prev.length + ")";
+      $("sharedUndo").hidden = !lost; $("sharedNote").hidden = !lost;
       save(); try { history.replaceState(null, "", "#compare"); } catch(e){} setTab("compare", true); render(); return true; }
     return false;
   }
