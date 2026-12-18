@@ -185,6 +185,8 @@ def main():
             if m["ria_modification_id"] in used_mod_ria:
                 continue
             fuel = FUEL.get(m["fuel_guess"], "") or ("petrol" if num(m["power_hp"]) else "")
+            if fuel == "hybrid" and re.search(r"PHEV|Plug-?in", prefix, re.I):  # підмодель RIA «RAV4 PHEV»
+                fuel = "phev"
             vol = m["engine_l"] or engine_code(m["name_raw"])
             groups[(fuel, vol)].append(m)
         for (fuel, vol), ms in sorted(groups.items()):
@@ -213,7 +215,7 @@ def main():
             er = {k: "" for k in e_fields}
             er.update(engine_id=eid, generation_id=gen["generation_id"], modification=label, fuel=fuel,
                       engine=" ".join(x for x in [label, hp_txt] if x),
-                      engine_cc=(str(round(float(vol) * 1000)) if re.fullmatch(r"\d+\.\d", vol or "") else ""), hp=(str(hp) if hp else ""),
+                      engine_cc=(str(round(float(vol) * 1000)) if fuel != "ev" and re.fullmatch(r"\d\.\d", vol or "") and 0.6 <= float(vol) <= 8.5 else ""), hp=(str(hp) if hp else ""),
                       gearbox=(Counter(gears).most_common(1)[0][0] if gears else ""),
                       drive=("AWD" if drives == ["AWD"] else ""), gearboxes=";".join(gb), drives=";".join(drives),
                       ria_modification_ids=";".join(ids), source="ria")

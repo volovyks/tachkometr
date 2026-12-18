@@ -13,6 +13,7 @@
 і заповнений ria_brand_id у data/catalog/brands.csv.
 """
 import argparse, csv, json, os, re, sys, time, urllib.request, urllib.error
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -104,13 +105,20 @@ GEARBOX = [
 ]
 AWD = r"(4x4|4Motion|quattro|xDrive|4MATIC|AWD|4WD|ALL4|Q4|ALL-?GRIP|e-Four|SH-AWD|Haldex)"
 FUEL = [
-    (r"\b(TDI|CDI|CRDi|dCi|HDi|BlueHDi|TDCi|CRD|D-4D|JTD|JTDm|MultiJet|TD|SDV\d|TDV\d|diesel|дизель|i-DTEC|DID|Bluetec)\b", "diesel"),
-    (r"\b(Hybrid|гібрид|HEV|FHEV|e-Power)\b", "hybrid"),
-    (r"\b(PHEV|Plug-in|e-Hybrid|iPerformance|Recharge)\b", "phev"),
-    (r"\b(EV|Electric|kWh|кВт)\b", "electric"),
+    # плагін-гібриди й гібриди з розширювачем запасу ходу — до дизеля, бо бувають дизельні PHEV (300de)
+    (r"\b(PHEV|Plug-in|iPerformance|Recharge|DM-i|DM-p|DM|EREV|REEV|EQ Hybrid|P\d{3}e)\b", "phev"),
+    # батарея від 45 кВт·год — електромобіль (Tesla 90D, Mach-E Extended Range), а не дизель чи PHEV
+    (r"(?<![\d.])([4-9]\d|1\d\d|2\d\d)(\.\d)?\s?kWh", "electric"),
+    (r"\b(\d{2,3}x?e|\d{2,3}de)\b", "phev"),
+    # м'який гібрид (48 В) — це звичайний бензин чи дизель: пальне визначають наступні правила
+    (r"\b(Mild Hybrid|MHEV|mHEV|EQ Boost|48V)\b", "mild"),
+    (r"\b(TDI|CDI|CDTI|CRDi|dCi|HDi|BlueHDi|TDCi|CRD|D-4D|DI-D|DID|TDDi|JTD|JTDm|MultiJet|TD|TDV\d|SDV\d|SD\d|TD\d|eD\d|ED\d|diesel|дизель|i-DTEC|DTEC|Bluetec|BlueTEC|SkyActiv-D|Skyactiv-D|D\d{3}|e-HDi|BlueMotion TDI)\b", "diesel"),
+    (r"(?<![\d.])\d\.\d\s?[Dd](?![A-Za-z-])", "diesel"),  # "1.9D", "2.2d", але не "3d 2.0" (двері)
     (r"\b(\d{2,3}(x|L)?d|\d{3}sd)\b", "diesel"),
     (r"(?:^|\s)(d)(?=\s|$)", "diesel"),  # "2.0 d", але не "3d"/"5d" (двері)
-    (r"\b(\d{2,3}x?e)\b", "phev"),
+    (r"\b(e-Hybrid|eHybrid)\b", "ehybrid"),  # PHEV у VW/Audi/Porsche, м'який гібрид у Stellantis: вирішує потужність
+    (r"\b(Hybrid|гібрид|HEV|FHEV|e-Power|Hybrid4)\b", "hybrid"),
+    (r"\b(EV|Electric|kWh|кВт)\b", "electric"),
     (r"\b(TFSI|TSI|FSI|TFSIe|GDI|T-GDI|MPI|VVT-?i|TCe|PureTech|EcoBoost|VTEC|SkyActiv-G|Turbo|\d{2,3}(x|L|C|s|t)?i)\b", "petrol"),
 ]
 
@@ -129,12 +137,24 @@ def parse_mod(name):
             out["gearbox"] = v
             break
     out["drive"] = "AWD" if re.search(AWD, n, re.I) else ""
+    mild = False
     for rx, v in FUEL:
-        if re.search(rx.replace(r"\b(", r"(?<![A-Za-z])(").replace(r")\b", r")(?![A-Za-z])"), n, re.I):
+        rx = rx.replace(r"\b(", r"(?<![A-Za-z])(").replace(r")\b", r")(?![A-Za-z])")
+        if re.search(rx, n, 0 if v == "diesel" and "[Dd]" in rx else re.I):
+            if v == "mild":
+                mild = True
+                continue
+            if v == "ehybrid":
+                v = "phev" if int(out["power_hp"] or 0) >= 180 and not mild else "petrol"
+            if mild and v in ("hybrid", "electric"):
+                continue
             out["fuel_guess"] = v
             break
     if not out["fuel_guess"] and out["engine_l"]:
         out["fuel_guess"] = "petrol"
+    # «Hybrid» на 2-літровому моторі з 300+ к.с. — це плагін-гібрид (Volvo T8 «2.0 AT (407 к.с.) Hybrid»)
+    if out["fuel_guess"] == "hybrid" and out["engine_l"] and float(out["engine_l"]) <= 2.1 and int(out["power_hp"] or 0) >= 300:
+        out["fuel_guess"] = "phev"
     if out["fuel_guess"] == "electric" and not out["gearbox"]:
         out["gearbox"] = "auto"
     return out
@@ -160,7 +180,20 @@ def main():
     ap.add_argument("--max-minutes", type=float, default=9)
     ap.add_argument("--brands", default="", help="лише ці наші марки, через кому")
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--reparse", action="store_true", help="лише заново розібрати назви в ria_modifications.csv")
     a = ap.parse_args()
+    if a.reparse:
+        path = OUT / "ria_modifications.csv"
+        rows = list(csv.DictReader(open(path, encoding="utf-8")))
+        changed = Counter()
+        for r in rows:
+            new = parse_mod(r["name_raw"])
+            if new["fuel_guess"] != r["fuel_guess"]:
+                changed[f'{r["fuel_guess"] or "-"}->{new["fuel_guess"] or "-"}'] += 1
+            r.update(new)
+        write(path, rows, list(rows[0].keys()))
+        print(json.dumps({"modifications": len(rows), "fuel_changed": dict(changed.most_common())}, ensure_ascii=False))
+        return
     key = os.environ.get("RIA_API_KEY", "")
     if not key and not a.offline:
         sys.exit("Немає RIA_API_KEY")
