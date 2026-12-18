@@ -10,6 +10,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Дані за схемою (data/schema.json)
+        run: python3 scripts/validate_data.py
       - name: cars.csv відповідає довіднику
         run: python3 scripts/build_cars.py --check
       - name: Розрахунок

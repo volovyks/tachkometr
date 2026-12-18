@@ -8,7 +8,7 @@ Layers:
   generations.csv  our generation (+ ria_generation_ids, separated by ";")
   engines.csv      engine variant: fuel, displacement, hp, gearbox, drive and specs
                    (+ ria_modification_ids, gearboxes, drives)
-  ownership.csv    running costs per engine variant: insurance, servicing, tyres, notes
+  ownership.csv    per engine variant: where the price comes from, whether costs are estimated by rule, notes
   years.csv        one "engine variant + year" row: price, repairs, new price, id for the site;
                    the overrides column (JSON) keeps values that differ for this year
                    from the engine variant's value.
@@ -35,8 +35,8 @@ ENGINE_COLS = ["fuel", "body", "size", "engine", "engine_cc", "hp", "gearbox", "
                "fuel_use_per_100km", "phev_kwh_per_100km", "phev_electric_share_pct",
                "battery_kwh", "range_km", "range_official_km", "range_standard", "accel_0_100_s", "clearance_mm", "seats", "length_m",
                "lux_tax_max_age", "depreciation_pct_per_year"]
-OWN_COLS = ["insurance_usd", "servicing_usd", "tyres_usd", "notes"]
-YEAR_COLS = ["id", "starred", "name", "year", "price_usd", "price_checked", "buying_cost_usd",
+OWN_COLS = ["price_source", "costs_estimated", "notes"]
+YEAR_COLS = ["id", "starred", "name", "year", "price_usd", "price_checked",
              "repairs_usd", "new_price_usd"]
 
 

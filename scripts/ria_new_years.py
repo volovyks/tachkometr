@@ -365,7 +365,7 @@ def main():
             yrs.update(range(int(num(rg["year_from"], 0)), int(num(rg["year_to"], 0) or NOW) + 1))
         return (rms.most_common(1)[0][0] if rms else ""), yrs
 
-    def add_row(e, yr, price, extra_note="", checked=False):
+    def add_row(e, yr, price, price_source="", checked=False):
         yid = f"{e['engine_id']}-{yr}"
         if yid in year_ids:
             return
@@ -398,9 +398,8 @@ def main():
             e["depreciation_pct_per_year"] = fmt(med(f, "depreciation_pct_per_year", 8))
         if e["engine_id"] not in own_ids:
             g1 = gens[e["generation_id"]]
-            note = f"Ціна: AUTO.RIA, {extra_note or 'за моделлю і роком'}. Витрати оцінено за класом авто."
             own.append({k: "" for k in o_fields} | {"engine_id": e["engine_id"],
-                        "notes": note})
+                        "price_source": price_source or "ria-model-year", "costs_estimated": "yes"})
             own_ids.add(e["engine_id"])
         g = gens[e["generation_id"]]
         m = models[g["model_key"]]
@@ -430,7 +429,7 @@ def main():
             for y in yrs:
                 p = fuel_price.get((rid, y, FUEL_ID[e["fuel"]]))
                 if p:
-                    add_row(e, y, p, "за пальним, без поділу за обʼємом", checked=True)
+                    add_row(e, y, p, "ria-fuel", checked=True)
                     e["_priced"] = True
 
     # 1б. немає ціни для цього пального, але є для іншого: оцінка через типове співвідношення цін пального
@@ -452,7 +451,7 @@ def main():
                     continue
                 for f2 in (1, 2, 5, 6, 10):
                     if (f1, f2) in ratio and (rid, y, f2) in fuel_price:
-                        add_row(e, y, fuel_price[(rid, y, f2)] * ratio[(f1, f2)], "оцінка з ціни іншого пального")
+                        add_row(e, y, fuel_price[(rid, y, f2)] * ratio[(f1, f2)], "ria-other-fuel")
                         break
 
     # 2. ціна моделі за рік без пального: один мотор на покоління й рік
