@@ -7,7 +7,9 @@
 2. /mnt/project-files/price-check/new_models_prices.csv: ціна моделі за рік без пального
    (нові моделі й підмоделі на кшталт Golf GTI). Її отримує один мотор: найпоширеніше пальне,
    найбільше модифікацій.
-Порожні характеристики мотора заповнюються оцінкою за класом (пальне, об'єм); ремонт — медіана
+Ціна з п.1 вважається звіреною (price_checked); оцінки з п.1б і п.2 — ні, тож сайт показує «≈».
+Порожні характеристики мотора заповнюються оцінкою за класом (пальне, об'єм, розмір; для EV —
+батарея й офіційний запас ходу); ремонт — медіана
 наших авто того ж пального; страховку, ТО й шини сайт рахує сам. Рядки отримують тег "мало даних".
 
 Ідемпотентний: наявні id не чіпає. Запуск: python3 scripts/ria_new_years.py [--dry-run]
@@ -56,12 +58,38 @@ def fmt(x, nd=1):
     return str(int(round(x))) if nd == 0 else f"{x:.{nd}f}".rstrip("0").rstrip(".")
 
 
-def fuel_use(fuel, cc, typical):
+EV_BY_SIZE = {"small": 15.0, "compact": 16.5, "mid": 18.0, "large": 21.0, "offroad": 23.0}
+
+
+RANGE_FACTOR = {"WLTP": 1.0, "EPA": 0.9 / 0.82, "CLTC": 0.72 / 0.82, "NEDC": 0.65 / 0.82}  # до WLTP, як у README
+
+
+def fuel_use(fuel, cc, typical, e=None):
+    """Паспортна витрата (л/100 км) за пальним, об'ємом і потужністю; для EV — кВт·год/100 км
+    з батареї й офіційного запасу ходу (приведеного до WLTP), інакше за класом авто."""
+    e = e or {}
     litres = (num(cc) or 0) / 1000
+    hp = num(e.get("hp")) or 0
     if fuel == "petrol":
-        return 5.0 + 2.2 * litres if litres else typical["petrol"]
+        if litres:
+            return 5.0 + 2.2 * litres + (max(hp - 150 * litres, 0) * 0.01 if hp else 0)
+        return 4.5 + 0.02 * hp if hp else typical["petrol"]
     if fuel == "diesel":
-        return 3.6 + 1.5 * litres if litres else typical["diesel"]
+        if litres:
+            return 3.6 + 1.5 * litres
+        return 3.5 + 0.013 * hp if hp else typical["diesel"]
+    if fuel == "hybrid":
+        if litres:
+            return 2.0 + 1.0 * litres + 0.006 * hp if hp else 2.6 + 1.3 * litres
+        return 3.0 + 0.01 * hp if hp else typical["hybrid"]
+    if fuel == "phev":  # бензин у режимі гібрида, коли батарея сіла
+        return 3.5 + 1.6 * litres if litres else typical["phev"]
+    if fuel == "ev":
+        bat, off = num(e.get("battery_kwh")), num(e.get("range_official_km"))
+        if bat and off:
+            wltp = off * RANGE_FACTOR.get(e.get("range_standard"), 1.0)
+            return min(max(bat / wltp * 100 * 1.1, 13.0), 30.0)  # +10%: WLTP рахує з розетки
+        return EV_BY_SIZE.get(e.get("size"), typical["ev"])
     return typical.get(fuel)
 
 
@@ -129,7 +157,7 @@ def main():
             by_fuel[e["fuel"]]["repairs_usd"].append(v)
     med = lambda f, k, d: statistics.median(by_fuel[f][k]) if by_fuel[f][k] else d
     typical = {f: med(f, "fuel_use_per_100km", d) for f, d in
-               (("petrol", 8.5), ("diesel", 6.5), ("hybrid", 5.5), ("phev", 2.5), ("ev", 18.0))}
+               (("petrol", 8.5), ("diesel", 6.5), ("hybrid", 5.5), ("phev", 6.5), ("ev", 18.0))}
 
     curated_by_gen, curated_by_model = defaultdict(list), defaultdict(list)
     for e in engines:
@@ -159,7 +187,7 @@ def main():
             yrs.update(range(int(num(rg["year_from"], 0)), int(num(rg["year_to"], 0) or NOW) + 1))
         return (rms.most_common(1)[0][0] if rms else ""), yrs
 
-    def add_row(e, yr, price, extra_note=""):
+    def add_row(e, yr, price, extra_note="", checked=False):
         yid = f"{e['engine_id']}-{yr}"
         if yid in year_ids:
             return
@@ -174,7 +202,7 @@ def main():
                     if vals and not e[k]:
                         e[k] = Counter(vals).most_common(1)[0][0]
         if not e["fuel_use_per_100km"]:
-            u = fuel_use(f, e["engine_cc"], typical)
+            u = fuel_use(f, e["engine_cc"], typical, e)
             if u:
                 e["fuel_use_per_100km"] = fmt(u)
         if f == "phev":
@@ -193,7 +221,7 @@ def main():
         row = {k: "" for k in y_fields}
         row.update(engine_id=e["engine_id"], id=yid, name=(f'{m["brand"]} {m["model"]} {e["modification"]}'.strip()
                          + (f' ({gen_name(g)})' if g["generation"] else "")),
-                   year=str(yr), price_usd=str(int(round(price / 100) * 100)), price_checked=today,
+                   year=str(yr), price_usd=str(int(round(price / 100) * 100)), price_checked=(today if checked else ""),
                    repairs_usd=fmt(med(f, "repairs_usd", 500), 0),
                    overrides="")
         years.append(row)
@@ -216,7 +244,7 @@ def main():
             for y in yrs:
                 p = fuel_price.get((rid, y, FUEL_ID[e["fuel"]]))
                 if p:
-                    add_row(e, y, p, "за пальним, без поділу за обʼємом")
+                    add_row(e, y, p, "за пальним, без поділу за обʼємом", checked=True)
                     e["_priced"] = True
 
     # 1б. немає ціни для цього пального, але є для іншого: оцінка через типове співвідношення цін пального
