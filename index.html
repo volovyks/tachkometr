@@ -414,14 +414,11 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
 .brand-in{max-width:1280px; margin:0 auto; padding:1.2rem 1.25rem 1.25rem; display:flex; gap:1.1rem; align-items:center}
 .brand-txt{flex:none}
 .brand-desc{margin-left:auto; max-width:60ch; padding-left:1.5rem; border-left:1px solid rgba(255,255,255,.14)}
-.brand-desc .lede{margin:0}
 @media (max-width:899px){ .brand-in{flex-wrap:wrap} .brand-desc{margin-left:0; padding-left:0; border-left:0; flex-basis:100%; max-width:none} }
 .brand .logo{width:58px; height:58px; flex:none; filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
 .brand h1{margin:0; font-size:clamp(1.8rem,3.2vw,2.5rem); font-weight:780; font-stretch:92%; letter-spacing:-.015em; line-height:1.02; color:#FFFFFF}
 .brand h1 b{color:#E6B422; font-weight:inherit}
 .brand .slogan{margin:.3rem 0 0; color:#E6B422; font-weight:600; font-size:1rem}
-body:not(.on-browse) .brand .lede{display:none}
-.brand .lede{margin:.4rem 0 0; color:#B7C0C8; max-width:72ch; font-size:.9rem; line-height:1.5}
 .brand .saved{margin:.4rem 0 0; color:#B7C0C8}
 .wrap{padding-top:0}
 .tabs{margin-top:0; padding-top:.5rem; background:var(--bg)}
@@ -477,7 +474,6 @@ body:not(.on-browse) .brand .lede{display:none}
 }
 .panel{box-shadow:none}
 .brand{background:#14191E}
-.brand .lede b{color:#F4F1E6; font-weight:650}
 .hlink{border:0; background:none; padding:0; font:inherit; color:#E6B422; text-decoration:underline; text-underline-offset:2px; cursor:pointer}
 @media (max-width:899px){ .bhead{margin-top:0} .filters{margin-bottom:.2rem} }
 .grid > .f{display:flex; flex-direction:column; justify-content:flex-end}
@@ -534,7 +530,6 @@ body:not(.on-browse) .brand .lede{display:none}
 @media (max-width:699px){ .brand-home{gap:.8rem; flex:1 1 0} }
 .disclaimer a{color:inherit; text-decoration:underline}
 .disclaimer{margin:2.5rem auto 0; max-width:80ch; text-align:center; color:var(--muted); font-size:.75rem; line-height:1.5; opacity:.85}
-@media (max-width:699px){ .brand .lede{display:block; font-size:.82rem} }
 .cmpEmpty{border:1.5px dashed var(--field-border); border-radius:14px; padding:2.5rem 1.25rem 2.75rem}
 .cmpEmpty .lot{display:block; width:min(260px,80%); height:auto; margin:0 auto 1.25rem}
 .cmpEmpty .ejoke{margin:0 0 .4rem; color:var(--ink); font-size:1.15rem; font-weight:700}
@@ -657,9 +652,6 @@ body:not(.on-browse) .brand .lede{display:none}
   .fbhead{padding:.3rem .55rem !important; font-size:.95rem !important; line-height:1}
   .brand-in{row-gap:0}
   .fbhead{position:absolute; top:calc(.6rem + 18px); right:1rem; transform:translateY(-50%); margin:0 !important}
-  .brand .lede{margin:.5rem 0 0; font-size:.8rem; line-height:1.45}
-  body.howdone .brand .lede{display:none}
-  body:not(.on-browse) .brand .lede{display:none}
   /* 2 compact search bar */
   .bside > h2{display:none}
   .sbar{display:flex; gap:.45rem; align-items:stretch}
@@ -769,6 +761,26 @@ body:not(.on-browse) .brand .lede{display:none}
   .bsort select{min-height:36px}
   .segs button, .tgl button{min-height:40px}
 }
+/* header: the logo and the tabs share one bar; on phones the tabs stay a bottom bar */
+.brand-in{flex-wrap:wrap; row-gap:0}
+.brand-desc{flex-basis:100%; max-width:none; margin:0; padding:0; border:0}
+.brand .saved{margin:0 0 .5rem}
+@media (min-width:700px){
+  .brand{position:sticky; top:0; z-index:20}
+  .brand-in{padding:.5rem 1.25rem 0; align-items:stretch; column-gap:2.2rem}
+  .brand-home{padding-bottom:.5rem; gap:.75rem}
+  .brand .logo{width:40px; height:40px}
+  .brand h1{font-size:1.45rem}
+  .brand .slogan{font-size:.72rem; margin-top:.12rem; font-weight:500}
+  .brand .tabs{position:static; flex:1 1 0; min-width:0; margin:0; padding:0; background:transparent; border:0; align-items:flex-end}
+  .brand .tabs button{color:#B7C0C8; white-space:nowrap}
+  .brand .tabs button:hover{color:#fff; background:rgba(255,255,255,.06)}
+  .brand .tabs button[aria-selected="true"]{color:#fff; border-bottom-color:#E6B422; background:transparent}
+  .brand .fbtab{color:#F4F1E6; border-color:rgba(255,255,255,.28); align-self:center; margin-bottom:.35rem}
+  main.wrap{padding-top:.4rem}
+  .bside{top:4.7rem}
+}
+@media (min-width:700px) and (max-width:999px){ .brand .fbtab .fbt{display:none} .brand .fbtab{padding:.4rem .55rem} .brand .slogan{display:none} .brand-in{column-gap:1rem} .brand .tabs button{padding-left:.7rem; padding-right:.7rem} }
 /* ---- first-visit tour: a welcome card, then four steps that light up the real controls ---- */
 .tour{position:fixed; inset:0; z-index:200; font-size:1rem}
 .tour[hidden]{display:none}
@@ -819,20 +831,19 @@ body:not(.on-browse) .brand .lede{display:none}
     <h1>Тачко<b>Метр</b></h1>
     <p class="slogan">Скільки авто коштує насправді, а не на ціннику</p>
   </div></a>
+  <nav class="tabs" aria-label="Розділи"><div class="tabl" role="tablist" aria-label="Розділи">
+    <button type="button" role="tab" id="tab-browse" data-tab="browse" aria-selected="true" aria-controls="pane-browse"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></span><span>Каталог</span></button>
+    <button type="button" role="tab" id="tab-compare" data-tab="compare" aria-selected="false" aria-controls="pane-compare"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><span>Порівняння</span><span class="badge" id="tabCount"></span></button>
+    <button type="button" role="tab" id="tab-settings" data-tab="settings" aria-selected="false" aria-controls="pane-settings"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span><span>Налаштування</span></button></div>
+      <a class="fbtab" aria-label="Залишити відгук" data-fb data-goatcounter-click="feedback" data-goatcounter-title="Відгук" href="#" target="_blank" rel="noopener" hidden><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg><span class="fbt">Залишити відгук</span></a>
+  </nav>
   <div class="brand-desc">
-    <p class="lede"><b>Як почати:</b> у <button type="button" class="hlink" data-goto="browse">Каталозі</button> відкрийте модель і додайте до порівняння версії, що подобаються, а в <button type="button" class="hlink" data-goto="compare">Порівнянні</button> побачите, скільки кожна коштує на рік і за весь час володіння. <a class="hlink howh" href="#how-what" data-howlink="what">Як ми рахуємо</a></p>
     <a class="fbhead" data-fb data-goatcounter-click="feedback" data-goatcounter-title="Відгук" href="#" target="_blank" rel="noopener" aria-label="Залишити відгук" hidden><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg><span class="fbt">Відгук</span></a>
     <p class="saved" id="dataStatus" hidden>Завантаження авто…</p>
   </div>
 </div></header>
 <main class="wrap">
 
-  <nav class="tabs" aria-label="Розділи"><div class="tabl" role="tablist" aria-label="Розділи">
-    <button type="button" role="tab" id="tab-browse" data-tab="browse" aria-selected="true" aria-controls="pane-browse"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></span><span>Каталог</span></button>
-    <button type="button" role="tab" id="tab-compare" data-tab="compare" aria-selected="false" aria-controls="pane-compare"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><span>Порівняння</span><span class="badge" id="tabCount"></span></button>
-    <button type="button" role="tab" id="tab-settings" data-tab="settings" aria-selected="false" aria-controls="pane-settings"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span><span>Налаштування</span></button></div>
-      <a class="fbtab" data-fb data-goatcounter-click="feedback" data-goatcounter-title="Відгук" href="#" target="_blank" rel="noopener" hidden><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg>Залишити відгук</a>
-  </nav>
     <section class="pane" id="pane-browse" role="tabpanel" aria-labelledby="tab-browse">
       <div class="browse">
         <div class="bside">
