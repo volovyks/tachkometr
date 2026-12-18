@@ -441,9 +441,10 @@ h2 .hq{vertical-align:.25em}
 .viz .panel{grid-column:auto}
 .settings{display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem; margin:0 auto}
 @media (min-width:1100px){
-  .settings{max-width:1180px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start}
-  .settings > .setbar, .settings > #how{grid-column:1 / -1}
-  .settings > .panel:nth-child(2){grid-row:span 3}
+  /* «Як ви їздите» on the left, «Інші витрати» and «Вподобання» on the right stretched to the same bottom; the two fold-out panels run full width below */
+  .settings{max-width:1180px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch}
+  .settings > .setbar, .settings > #how, .settings > #pricePanel{grid-column:1 / -1}
+  .settings > .panel:nth-child(2){grid-row:span 2}
   #how > p, #how > .howsum{max-width:82ch}
 }
 @media (min-width:700px){ .list .row .meta{padding-left:50px} }
