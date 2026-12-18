@@ -111,6 +111,7 @@ h2{margin:0 0 .35rem; font-size:1.05rem; font-weight:600}
 .chips button:hover{border-color:var(--ink)}
 .chips button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 .chips button small{color:inherit; opacity:.7; margin-left:.25rem}
+.chips button.zero{opacity:.45}
 .search{margin:0 0 .6rem}
 .lhead{font-size:.95rem; font-weight:650; margin:1rem 0 .4rem; padding-top:.7rem; border-top:1px solid var(--line); display:flex; gap:.5rem; align-items:baseline}
 .lhead .cnt{font-weight:400; color:var(--muted); font-size:.85rem}
@@ -763,10 +764,11 @@ h2 .hq{vertical-align:.25em}
             <summary><span class="stl">Фільтри<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cnt" id="filterCount"></span></summary>
             <div class="ftop"><button type="button" class="btn fclear" data-freset hidden><svg class="xi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Скинути фільтри й пошук</span></button></div>
             <p class="fhint">У кожному рядку можна вибрати кілька варіантів. «Усі» скидає вибір.</p>
-            <div class="chips" id="typeFilter"></div>
             <div class="chips" id="fuelFilter"></div>
-              <div class="chips" id="brandFilter"></div>
             <div class="chips" id="priceFilter"></div>
+            <div class="chips" id="bodyFilter"></div>
+            <div class="chips" id="sizeFilter"></div>
+              <div class="chips" id="brandFilter"></div>
             <div class="chips" id="accFilter"></div>
               <div class="chips" id="tagFilter"></div>
             <div class="fdone"><button type="button" class="btn" data-freset hidden>Скинути</button><button type="button" class="btn primary" id="fdone">Готово</button></div>
@@ -952,7 +954,12 @@ h2 .hq{vertical-align:.25em}
     var noun = {suv:"кросовер", hatch:"хетчбек", wagon:"універсал", liftback:"ліфтбек", sedan:"седан", coupe:"купе", mpv:"мінівен", pickup:"пікап"}[c.body] || "авто";
     return adj + " " + noun;
   }
-  var COUNTRY_UA = {Japan:"Японія", Germany:"Німеччина", USA:"США", Korea:"Корея", China:"Китай", Italy:"Італія", France:"Франція", Sweden:"Швеція", UK:"Велика Британія", Czechia:"Чехія", Spain:"Іспанія", Romania:"Румунія", Other:"інше"};
+  // the type filter is two rows: body (with off-roaders as their own body) and size; mpv, pickup and coupe take their size from TYPES
+  var BODY_F = {suv:"Кросовер", offroad:"Позашляховик", sedan:"Седан", hatch:"Хетчбек", liftback:"Ліфтбек", wagon:"Універсал", mpv:"Мінівен", pickup:"Пікап", coupe:"Купе"};
+  var SIZE_F = {small:"Малий", compact:"Компактний", mid:"Середній", large:"Великий"};
+  function bodyF(c){ if (c._bfk === c.body + c.size) return c._bf; var t = typeOf(c); c._bfk = c.body + c.size; c._bf = !t ? null : t === "suv-offroad" ? "offroad" : TYPES[t][1]; return c._bf; }
+  function sizeF(c){ if (c._sfk === c.body + c.size) return c._sf; var t = typeOf(c), z = t ? TYPES[t][2] : null; c._sfk = c.body + c.size; c._sf = z === "offroad" ? "large" : z; return c._sf; }
+  var COUNTRY_UA = {Japan:"Японія", Germany:"Німеччина", USA:"США", Korea:"Корея", China:"Китай", Italy:"Італія", France:"Франція", Sweden:"Швеція", UK:"Велика Британія", Czechia:"Чехія", Spain:"Іспанія", Romania:"Румунія", Ukraine:"Україна", Other:"інше"};
   function driveUa(d){ if (!d) return ""; var m = {FWD:"передній", RWD:"задній", AWD:"повний", "4WD":"повний"}; return m[String(d).toUpperCase()] || d; }
   function yearsUa(n){ n = Math.round(n*10)/10; if (!Number.isInteger(n)) return plain(n) + " року"; var m10 = n % 10, m100 = n % 100; return n + (m10 === 1 && m100 !== 11 ? " рік" : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? " роки" : " років"); }
   var BRAND_COUNTRY = {"Alfa Romeo":"Italy", Fiat:"Italy", Abarth:"Italy", Jeep:"USA", Ford:"USA", Chevrolet:"USA", Tesla:"USA", Rivian:"USA", Lincoln:"USA", Cadillac:"USA", Dodge:"USA", Ram:"USA", Chrysler:"USA", Fisker:"USA",
@@ -960,7 +967,7 @@ h2 .hq{vertical-align:.25em}
     BMW:"Germany", Audi:"Germany", VW:"Germany", Mercedes:"Germany", Opel:"Germany", Porsche:"Germany", Mini:"UK", Jaguar:"UK", "Land Rover":"UK", "Range Rover":"UK",
     Hyundai:"Korea", Kia:"Korea", Genesis:"Korea", Volvo:"Sweden", Polestar:"Sweden", Renault:"France", Peugeot:"France", "Citro\u00ebn":"France", Dacia:"Romania", Skoda:"Czechia", Cupra:"Spain",
     MG:"China", Zeekr:"China", Xpeng:"China", BYD:"China", Smart:"China", Nio:"China", Avatr:"China", Geely:"China", Leapmotor:"China", Haval:"China", Chery:"China", Changan:"China", Xiaomi:"China",
-    GMC:"USA", Buick:"USA", Seat:"Spain", DS:"France", SsangYong:"Korea", KGM:"Korea", "Lynk & Co":"China", "Li Auto":"China", Omoda:"China", Jaecoo:"China", Exeed:"China", Tank:"China", Wey:"China", Ora:"China", GWM:"China", Voyah:"China", Denza:"China", Deepal:"China", Aito:"China", Hongqi:"China", Wuling:"China"};
+    GMC:"USA", Buick:"USA", Seat:"Spain", DS:"France", SsangYong:"Korea", KGM:"Korea", "Lynk & Co":"China", "Li Auto":"China", Omoda:"China", Jaecoo:"China", Exeed:"China", Tank:"China", Wey:"China", Ora:"China", GWM:"China", Voyah:"China", Denza:"China", Deepal:"China", Aito:"China", Hongqi:"China", Wuling:"China", Daewoo:"Korea", ZAZ:"Ukraine", Lancia:"Italy", "Great Wall":"China"};
   var BRAND_ALIAS = {"Range Rover":"Land Rover", KGM:"SsangYong"};
   var BRANDS_SORTED = Object.keys(BRAND_COUNTRY).sort(function(a, b){ return b.length - a.length; });
   var BRAND_CACHE = {};
@@ -969,8 +976,8 @@ h2 .hq{vertical-align:.25em}
     for (var i = 0; i < BRANDS_SORTED.length; i++){ var b = BRANDS_SORTED[i]; if (n.indexOf(b) === 0 && (n.length === b.length || /[\s,/]/.test(n.charAt(b.length)) || (b === "MG" && /\d/.test(n.charAt(2))))){ res = BRAND_ALIAS[b] || b; break; } }
     BRAND_CACHE[n] = res; return res; }
   function countryOf(c){ var b = brandOf(c); return BRAND_COUNTRY[b] || "Other"; }
-  var BRANDS = {}; Object.keys(BRAND_COUNTRY).sort(function(a, b){ return a.localeCompare(b); }).forEach(function(b){ if (!BRAND_ALIAS[b]) BRANDS[b] = b; }); BRANDS.Other = "Other";
-  var COUNTRIES = {Japan:"Japan", Germany:"Germany", USA:"USA", Korea:"Korea", China:"China", Italy:"Italy", France:"France", Sweden:"Sweden", UK:"UK", Czechia:"Czechia", Spain:"Spain", Romania:"Romania", Other:"Other"};
+  var BRANDS = {}; Object.keys(BRAND_COUNTRY).sort(function(a, b){ return a.localeCompare(b); }).forEach(function(b){ if (!BRAND_ALIAS[b]) BRANDS[b] = b; }); BRANDS.Other = "Інші";
+  var COUNTRIES = {Japan:"Japan", Germany:"Germany", USA:"USA", Korea:"Korea", China:"China", Italy:"Italy", France:"France", Sweden:"Sweden", UK:"UK", Czechia:"Czechia", Spain:"Spain", Romania:"Romania", Ukraine:"Ukraine", Other:"Other"};
   var BAND_EDGES = {USD:[10000,15000,20000,30000], EUR:[10000,15000,20000,30000], UAH:[500000,700000,1000000,1500000]};
   function priceBands(){ var c = cur(), e = BAND_EDGES[c], r = RATES[c], u = function(v){ return v/r; };
     var L = c === "UAH" ? ["до 500 тис. грн","500–700 тис. грн","700 тис.–1 млн грн","1–1.5 млн грн","від 1.5 млн грн"]
@@ -1105,7 +1112,7 @@ h2 .hq{vertical-align:.25em}
   function label(c){ return c.name + (c.year > 0 ? " " + c.year : ""); }
   var DEFAULTS = {
     shared: {years:3, km:15000, gbo:0, newFirst:16, refKm:15000, mileSens:2, repMult:1, rate:4.5, fuelPrice:1.73, dieselPrice:2.01, lpgPrice:1.29, elecPrice:0.095, pubPrice:0.53, homeShare:60, cityShare:50, svcMode:0, night:1, nightFactor:0.5, phevReal:0.75, kasko:0, sellPct:3, pensionUah:[549120, 965120], pensionPct:[3, 4, 5], repGrow:45, repCapPct:35, repCapMin:400, kaskoMini:200, kaskoPct:3, parkMonth:25, swapIce:500, swapEv:1000, luxTax:552, luxMin:71500, depStep:0.3, depFloor:5, gboCost:550, gboCostDI:1100, gboService:30, gboUse:20, evExtra:18},
-    filter: {type:[], fuel:[], country:[], brand:[], price:[], acc:[], hp:[], tags:[], q:"", sort:"total", bsort:"total"},
+    filter: {type:[], body:[], size:[], fuel:[], country:[], brand:[], price:[], acc:[], hp:[], tags:[], q:"", sort:"total", bsort:"total"},
     editing: "",
     currency: "USD",
     period: "year",
@@ -1606,7 +1613,7 @@ h2 .hq{vertical-align:.25em}
     var f = s.filter || {};
     function multi(v, ok){ var arr = Array.isArray(v) ? v : []; return arr.map(String).filter(function(x, i, a){ return ok(x) && a.indexOf(x) === i; }); }
     var isBand = function(n){ return function(x){ return /^\d$/.test(x) && +x < n; }; };
-    st.filter = {type: multi(f.type, function(x){ return !!TYPES[x]; }), fuel: multi(f.fuel, function(x){ return !!FUELS[x]; }),
+    st.filter = {type: [], body: multi(f.body, function(x){ return !!BODY_F[x]; }), size: multi(f.size, function(x){ return !!SIZE_F[x]; }), fuel: multi(f.fuel, function(x){ return !!FUELS[x]; }),
                  country: [], brand: multi(f.brand, function(x){ return !!BRANDS[x]; }),
                  price: multi(f.price, isBand(priceBands().length)), acc: multi(f.acc, isBand(ACC_BANDS.length)), hp: [], tags: multi(f.tags, function(x){ return !!x; }),
                  q: typeof f.q === "string" ? f.q : "", sort: ["total","value","acc","name"].indexOf(f.sort) >= 0 ? f.sort : "total", bsort: ["total","value","acc","hp","year","name"].indexOf(f.bsort) >= 0 ? f.bsort : "total"};
@@ -1758,7 +1765,7 @@ h2 .hq{vertical-align:.25em}
   function normS(t){ return String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'`"«»()]/g, "").replace(/\s+/g, " ").trim(); }
   function searchHay(c){
     if (c._s && c._sn === c.name) return c._s;
-    var base = normS([c.name, brandOf(c), c.engine, FUELS[c.fuel], classLabel(c), COUNTRY_UA[countryOf(c)] || "", c.year].join(" "));
+    var base = normS([c.name, brandOf(c), c.brand, c.model, c.gen, c.mod, c.engine, FUELS[c.fuel], classLabel(c), COUNTRY_UA[countryOf(c)] || "", c.year].join(" "));
     c._s = base + " " + base.replace(/[\s\-.]/g, ""); c._sn = c.name; return c._s;
   }
   var searchCache = {q:null, words:null, yr:null};
@@ -1781,51 +1788,103 @@ h2 .hq{vertical-align:.25em}
     var hay = searchHay(c), tags = c.tags && c.tags.length ? normS(c.tags.join(" ")) : "";
     return ps.words.every(function(o){
       if (o.year) return c.year === o.year || hay.indexOf(o.w) >= 0;
-      for (var i = 0; i < o.alts.length; i++){ var a = o.alts[i]; if (hay.indexOf(a) >= 0 || (tags && tags.indexOf(a) >= 0)) return true; }
+      for (var i = 0; i < o.alts.length; i++){ var a = o.alts[i];
+        // «3» or «x5» must start a word, or «bmw 3» finds i3 and 530d
+        if (a.length <= 2 || /^\d+$/.test(a)){ if ((" " + hay).indexOf(" " + a) >= 0 || (tags && (" " + tags).indexOf(" " + a) >= 0)) return true; }
+        else if (hay.indexOf(a) >= 0 || (tags && tags.indexOf(a) >= 0)) return true; }
       return false;
     });
   }
-  function visible(c){
+  // 0 when every word of the search is in the model's own name (brand + model), so «bmw 3» puts 3 Series above i3
+  function searchRank(c){
+    var q = state.filter.q || ""; if (!q.trim()) return 0;
+    var nm = " " + normS(modelInfo(c).model + " " + (c.brand ? brandOf(c) : "")), nm2 = nm.replace(/[\s\-.]/g, "");
+    var ws = parseSearch(q).words.filter(function(o){ return !o.year; }); if (!ws.length) return 0;
+    return ws.every(function(o){ return o.alts.some(function(a){ return nm.indexOf(" " + a) >= 0 || (a.length > 2 && nm2.indexOf(a) >= 0); }); }) ? 0 : 1;
+  }
+  function visibleOnly(c, k){
     var f = state.filter;
-    if (!has(f.type, typeOf(c))) return false;
-    if (f.brand.length && f.brand.indexOf(brandOf(c)) < 0) return false;
-    if (!has(f.fuel, c.fuel)) return false;
-    if (!inBands(priceBands(), f.price, c.value)) return false;
-    if (f.acc.length && !(c.acc > 0 && inBands(ACC_BANDS, f.acc, c.acc))) return false;
-    if (f.tags.length && !(c.tags || []).some(function(t){ return f.tags.indexOf(t.toLowerCase()) >= 0; })) return false;
+    if (!f[k].length) return true;
+    if (k === "body") return has(f.body, bodyF(c));
+    if (k === "size") return has(f.size, sizeF(c));
+    if (k === "brand") return f.brand.indexOf(brandOf(c)) >= 0;
+    if (k === "fuel") return has(f.fuel, c.fuel);
+    if (k === "price") return inBands(priceBands(), f.price, c.value);
+    if (k === "acc") return c.acc > 0 && inBands(ACC_BANDS, f.acc, c.acc);
+    if (k === "tags") return (c.tags || []).some(function(t){ return f.tags.indexOf(t.toLowerCase()) >= 0; });
+    return true;
+  }
+  // skip leaves one filter out, so a chip's count says how many models it would show with the other filters kept
+  function visible(c, skip){
+    var f = state.filter;
+    if (skip !== "body" && !has(f.body, bodyF(c))) return false;
+    if (skip !== "size" && !has(f.size, sizeF(c))) return false;
+    if (skip !== "brand" && f.brand.length && f.brand.indexOf(brandOf(c)) < 0) return false;
+    if (skip !== "fuel" && !has(f.fuel, c.fuel)) return false;
+    if (skip !== "price" && f.price.length && !inBands(priceBands(), f.price, c.value)) return false;
+    if (skip !== "acc" && f.acc.length && !(c.acc > 0 && inBands(ACC_BANDS, f.acc, c.acc))) return false;
+    if (skip !== "tags" && f.tags.length && !(c.tags || []).some(function(t){ return f.tags.indexOf(t.toLowerCase()) >= 0; })) return false;
     return true;
   }
   function selectedCars(){ return state.cars.filter(function(c){ return c.star; }); }
-  function activeFilterCount(){ var f = state.filter, n = 0; ["type","fuel","brand","price","acc","tags"].forEach(function(k){ if (f[k].length) n++; }); return n; }
+  function activeFilterCount(){ var f = state.filter, n = 0; ["body","size","fuel","brand","price","acc","tags"].forEach(function(k){ if (f[k].length) n++; }); return n; }
+  // brands most bought in Ukraine are shown first; the rest fold under «+N марок»
+  var BRANDS_UA = ["VW","Toyota","Skoda","Renault","Hyundai","Kia","BMW","Mercedes","Audi","Nissan","Ford","Chevrolet","Daewoo","ZAZ","Mazda","Honda","Mitsubishi","Peugeot","Opel","Citroën","Tesla","BYD","Lexus","Volvo","Geely","Chery"];
   function renderFilters(){
     var f = state.filter;
-    function chips(id, key, opts, labelText, valueOf){
-      // chip counts are models, as the list shows models: a model with versions in two price bands counts in both
-      var counts = {}, seen = {}; state.cars.forEach(function(c){ var v = valueOf(c), mk = modelKey(c); (Array.isArray(v) ? v : [v]).forEach(function(x){ if (x === undefined || x === null || seen[x + "\u0001" + mk]) return; seen[x + "\u0001" + mk] = 1; counts[x] = (counts[x] || 0) + 1; }); });
+    // one pass over all cars: all[key] decides which chips exist; cnt[key] counts models that pass the search and every filter but that key's own,
+    // so a chip says how many models it would show. A model with versions in two price bands counts in both.
+    var pb = priceBands(), tagSet = {};
+    state.cars.forEach(function(c){ (c.tags || []).forEach(function(t){ var k = t.toLowerCase(); if (!tagSet[k]) tagSet[k] = t; }); });
+    f.tags = f.tags.filter(function(t){ return tagSet[t]; });
+    var hasTags = Object.keys(tagSet).length > 0;
+    function bandOf(bands, v){ for (var i = 0; i < bands.length; i++) if (v >= bands[i][1] && v < bands[i][2]) return String(i); return null; }
+    var G = [
+      {key:"fuel", v:function(c){ return c.fuel; }},
+      {key:"body", v:bodyF}, {key:"size", v:sizeF},
+      {key:"brand", v:function(c){ return brandOf(c); }},
+      {key:"price", v:function(c){ return bandOf(pb, c.value); }},
+      {key:"acc", v:function(c){ return c.acc > 0 ? bandOf(ACC_BANDS, c.acc) : null; }}
+    ];
+    if (hasTags) G.push({key:"tags", v:function(c){ return (c.tags || []).map(function(t){ return t.toLowerCase(); }); }});
+    var all = {}, cnt = {}, seenA = {}, seenC = {}, vm = {};
+    G.forEach(function(g){ all[g.key] = {}; cnt[g.key] = {}; seenA[g.key] = {}; seenC[g.key] = {}; });
+    function add(n, seen, v, mk){ (Array.isArray(v) ? v : [v]).forEach(function(x){ if (x === undefined || x === null) return; var sx = seen[x] || (seen[x] = {}); if (sx[mk]) return; sx[mk] = 1; n[x] = (n[x] || 0) + 1; }); }
+    state.cars.forEach(function(c){
+      var mk = c._mk || (c._mk = modelKey(c)), vals = G.map(function(g){ return g.v(c); });
+      G.forEach(function(g, j){ add(all[g.key], seenA[g.key], vals[j], mk); });
+      if (!matchesSearch(c)) return;
+      var miss = -1, nMiss = 0;
+      for (var j = 0; j < G.length && nMiss < 2; j++) if (!visibleOnly(c, G[j].key)){ miss = j; nMiss++; }
+      if (nMiss === 0){ vm[mk] = 1; G.forEach(function(g, j){ add(cnt[g.key], seenC[g.key], vals[j], mk); }); }
+      else if (nMiss === 1) add(cnt[G[miss].key], seenC[G[miss].key], vals[miss], mk);
+    });
+    function chips(id, key, opts, labelText){
+      var counts = cnt[key];
       var html = '<span class="lbl">' + labelText + '</span><button type="button" data-f="' + key + '" data-v="all" aria-pressed="' + (f[key].length === 0) + '">Усі</button>';
-      var keys = Object.keys(opts).filter(function(v){ return counts[v]; });
-      var hidden = 0;
-      if (key === "brand" && !showAllBrands && keys.length > 24){
-        var top = keys.slice().sort(function(a, b){ return counts[b] - counts[a]; }).slice(0, 20);
-        var kept = keys.filter(function(v){ return top.indexOf(v) >= 0 || f.brand.indexOf(v) >= 0; }); hidden = keys.length - kept.length; keys = kept;
+      var keys = Object.keys(opts).filter(function(v){ return all[key][v]; });
+      var hidden = 0, many = key === "brand" && keys.length > 24;
+      if (many && !showAllBrands){
+        var kept = keys.filter(function(v){ return BRANDS_UA.indexOf(v) >= 0 || f.brand.indexOf(v) >= 0; }); hidden = keys.length - kept.length; keys = kept;
       }
-      keys.forEach(function(v){ var ic = key === "type" ? carIcon(TYPES[v][1], "currentColor", false, TYPES[v][2], null, .75) : ""; html += '<button type="button" data-f="' + key + '" data-v="' + esc(v) + '" aria-pressed="' + (f[key].indexOf(v) >= 0) + '">' + ic + (key === "tags" ? '<i class="tdot" style="background:' + tagHue(v) + '"></i>' : '') + esc(opts[v]) + '<small>' + counts[v] + '</small></button>'; });
-      if (key === "brand" && (hidden || showAllBrands) && Object.keys(opts).filter(function(v){ return counts[v]; }).length > 24) html += '<button type="button" class="more" data-more-brands>' + (hidden ? '+' + hidden + ' марок' : 'Менше') + '<svg class="chev' + (hidden ? '' : ' up') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+      if (key === "brand"){ var oi = keys.indexOf("Other"); if (oi >= 0){ keys.splice(oi, 1); if (showAllBrands || f.brand.indexOf("Other") >= 0) keys.push("Other"); else hidden++; } }
+      keys.forEach(function(v){
+        var ic = key === "body" ? carIcon(v === "offroad" ? "suv" : v, "currentColor", false, v === "offroad" ? "offroad" : v === "mpv" || v === "pickup" ? "large" : "mid", null, .75) : "";
+        var on = f[key].indexOf(v) >= 0, n = counts[v] || 0;
+        html += '<button type="button" data-f="' + key + '" data-v="' + esc(v) + '" aria-pressed="' + on + '"' + (n || on ? '' : ' class="zero"') + '>' + ic + (key === "tags" ? '<i class="tdot" style="background:' + tagHue(v) + '"></i>' : '') + esc(opts[v]) + '<small>' + n + '</small></button>'; });
+      if (many) html += '<button type="button" class="more" data-more-brands>' + (hidden ? '+' + hidden + ' ' + plural(hidden, "марка", "марки", "марок") : 'Менше') + '<svg class="chev' + (hidden ? '' : ' up') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
       $(id).innerHTML = html;
     }
-    function bandOpts(bands, val){ var o = {}; bands.forEach(function(b, i){ o[i] = b[0]; }); return o; }
-    function bandOf(bands, v){ for (var i = 0; i < bands.length; i++) if (v >= bands[i][1] && v < bands[i][2]) return String(i); return null; }
-    chips("typeFilter", "type", TYPE_LABELS, "Тип", typeOf);
-    chips("fuelFilter", "fuel", FUELS, "Пальне", function(c){ return c.fuel; });
-    chips("brandFilter", "brand", BRANDS, "Марка", function(c){ return brandOf(c); });
-    chips("priceFilter", "price", bandOpts(priceBands()), "Ціна", function(c){ return bandOf(priceBands(), c.value); });
-    chips("accFilter", "acc", bandOpts(ACC_BANDS), "0–100 км/год", function(c){ return c.acc > 0 ? bandOf(ACC_BANDS, c.acc) : null; });
-    var tagOpts = {}; state.cars.forEach(function(c){ (c.tags || []).forEach(function(t){ var k = t.toLowerCase(); if (!tagOpts[k]) tagOpts[k] = t; }); });
-    f.tags = f.tags.filter(function(t){ return tagOpts[t]; });
-    if (Object.keys(tagOpts).length) chips("tagFilter", "tags", tagOpts, "Теги", function(c){ return (c.tags || []).map(function(t){ return t.toLowerCase(); }); }); else $("tagFilter").innerHTML = "";
-    var vm = {}; state.cars.forEach(function(c){ if (visible(c)) vm[modelKey(c)] = 1; });
+    function bandOpts(bands){ var o = {}; bands.forEach(function(b, i){ o[i] = b[0]; }); return o; }
+    chips("fuelFilter", "fuel", FUELS, "Пальне");
+    chips("bodyFilter", "body", BODY_F, "Кузов");
+    chips("sizeFilter", "size", SIZE_F, "Розмір");
+    chips("brandFilter", "brand", BRANDS, "Марка");
+    chips("priceFilter", "price", bandOpts(pb), "Ціна");
+    chips("accFilter", "acc", bandOpts(ACC_BANDS), "0–100 км/год");
+    if (hasTags) chips("tagFilter", "tags", tagSet, "Теги"); else $("tagFilter").innerHTML = "";
     var n = activeFilterCount(), vis = Object.keys(vm).length, nOther = Object.keys(modelsIndex()).length;
-    $("filterCount").textContent = (n ? "вибрано " + n + " · " + vis + " з " + nOther : "усі " + nOther + " " + plural(nOther, "модель", "моделі", "моделей"));
+    $("filterCount").textContent = (n ? "вибрано " + n + " · " + vis + " з " + nOther : f.q ? vis + " з " + nOther + " " + plural(nOther, "модель", "моделі", "моделей") : "усі " + nOther + " " + plural(nOther, "модель", "моделі", "моделей"));
     var any = n > 0 || !!f.q;
     document.querySelectorAll("[data-freset]").forEach(function(b){ b.hidden = b.closest(".fdone") ? n === 0 : !any; });
     $("fbtnN").textContent = n ? String(n) : ""; $("fbtn").classList.toggle("on", n > 0);
@@ -1901,15 +1960,15 @@ h2 .hq{vertical-align:.25em}
     }
     var cmp = BSORTS[state.filter.bsort] || BSORTS.total;
     // starred cars are pinned to the top as single versions, except in search results, which follow the chosen sort only
-    var pin = !state.filter.q;
+    var pin = !state.filter.q, searching = !!state.filter.q;
     var match = state.cars.filter(function(c){ return visible(c) && matchesSearch(c); });
     var starred = pin ? match.filter(function(c){ return c.star; }).sort(cmp) : [];
     var groups = {}, order = [];
     match.forEach(function(c){ var k = modelKey(c); if (!groups[k]){ groups[k] = {cars:[]}; order.push(k); } groups[k].cars.push(c); });
-    var models = order.map(function(k){ var g = groups[k]; g.rep = g.cars.slice().sort(cmp)[0]; return g; }).sort(function(a, b){ return cmp(a.rep, b.rep); });
+    var models = order.map(function(k){ var g = groups[k]; g.rep = g.cars.slice().sort(cmp)[0]; return g; }).sort(function(a, b){ return (searching ? searchRank(a.rep) - searchRank(b.rep) : 0) || cmp(a.rep, b.rep); });
     var entries = starred.map(function(c){ return {star:true, c:c}; }).concat(models.map(function(g){ return {g:g}; }));
     var nModels = Object.keys(modelsIndex()).length;
-    var filtering = activeFilterCount() > 0, searching = !!state.filter.q;
+    var filtering = activeFilterCount() > 0;
     function empty(t){ return '<p class="sub" style="margin:.2rem 0 .6rem">' + t + '</p>'; }
     $("restCount").textContent = models.length + (models.length !== nModels ? " з " + nModels : "") + " " + plural(nModels, "модель", "моделі", "моделей") + " · " + match.length + " " + plural(match.length, "версія", "версії", "версій");
     var shown = restShown, page = entries.slice(0, shown), nS = 0;
@@ -1917,7 +1976,7 @@ h2 .hq{vertical-align:.25em}
     var body = page.map(function(e){ return e.star ? item(e.c) : mitem(e.g); });
     if (nS && nS < page.length){ body.splice(nS, 0, '<li class="lsep" aria-hidden="true"><span>Усі моделі</span></li>'); body.unshift('<li class="lsep" aria-hidden="true"><span>Обрані · ' + nS + '</span></li>'); }
     $("restList").innerHTML = entries.length ? '<ul class="list">' + body.join("") + '</ul>' +
-      (entries.length > shown ? '<p class="more"><button type="button" class="btn" id="showMore">Показати ще ' + Math.min(REST_PAGE, entries.length - shown) + '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button> <span class="saved">показано ' + shown + ' з ' + entries.length + '</span></p>' : '') :
+      (entries.length > shown ? '<p class="more"><button type="button" class="btn" id="showMore">Показати ще ' + Math.min(REST_PAGE, entries.length - shown) + '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button> <span class="saved">показано ' + (page.length - nS) + ' з ' + models.length + ' ' + plural(models.length, "моделі", "моделей", "моделей") + '</span></p>' : '') :
       empty(searching ? 'Немає авто за запитом «' + esc(state.filter.q) + '»' + (filtering ? ' з цими фільтрами' : '') + '.' : 'Немає авто з цими фільтрами.');
   }
 
@@ -2350,7 +2409,7 @@ h2 .hq{vertical-align:.25em}
 
   document.addEventListener("click", function(e){
     if (!e.target.closest || !e.target.closest("[data-freset]")) return;
-    var f = state.filter; ["type","fuel","brand","price","acc","tags"].forEach(function(k){ f[k] = []; });
+    var f = state.filter; ["body","size","fuel","brand","price","acc","tags"].forEach(function(k){ f[k] = []; });
     if (!e.target.closest(".fdone")){ f.q = ""; $("q").value = ""; syncQx(); }
     restShown = REST_PAGE; render();
   });
@@ -2366,7 +2425,7 @@ h2 .hq{vertical-align:.25em}
     else { var i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); }
     render();
   }
-  ["typeFilter","fuelFilter","brandFilter","priceFilter","accFilter","tagFilter"].forEach(function(id){ $(id).addEventListener("click", onFilterClick); });
+  ["bodyFilter","sizeFilter","fuelFilter","brandFilter","priceFilter","accFilter","tagFilter"].forEach(function(id){ $(id).addEventListener("click", onFilterClick); });
   var RESET_HTML = $("reset").innerHTML, resetArm = null;
   $("reset").addEventListener("click", function(){
     var b = $("reset");
