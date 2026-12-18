@@ -93,6 +93,154 @@ def fuel_use(fuel, cc, typical, e=None):
     return typical.get(fuel)
 
 
+GENERIC = re.compile(r"(бензин|дизель|гібрид|електро|плагін-гібрид)")
+
+
+def cleanup(years, engines, gens):
+    """Прибирає дублі серед рядків RIA, згладжує цінові інверсії (і в ручних рядках), обмежує ціну вживаного
+    новою ціною й дозаповнює 0–100 і нову ціну рядків RIA з наших моторів тієї ж моделі."""
+    eng = {e["engine_id"]: e for e in engines}
+    fixes = Counter()
+    is_ria = lambda y: eng[y["engine_id"]].get("source") == "ria"
+    gen_of = lambda y: eng[y["engine_id"]]["generation_id"]
+    model_of = lambda y: gens[gen_of(y)]["model_key"]
+
+    # 1. рядок RIA повторює ручний: те саме покоління, пальне, об'єм і рік
+    cur = {(gen_of(y), eng[y["engine_id"]]["fuel"], eng[y["engine_id"]]["engine_cc"], y["year"])
+           for y in years if not is_ria(y) and eng[y["engine_id"]]["engine_cc"]}
+    keep = []
+    for y in years:
+        e = eng[y["engine_id"]]
+        # лише мотори без префікса підмоделі: «Alltrack 2.0 дизель» — окрема версія, не дубль «2.0 TDI»
+        if (is_ria(y) and e["engine_cc"] and re.match(r"\d", e["modification"])
+                and (gen_of(y), e["fuel"], e["engine_cc"], y["year"]) in cur):
+            fixes["дубль ручного рядка"] += 1
+            continue
+        keep.append(y)
+    years = keep
+
+    # 2. загальний рядок («Mercedes GLC бензин») поруч із конкретними моторами того ж пального
+    specific = {(gen_of(y), eng[y["engine_id"]]["fuel"], y["year"]) for y in years
+                if not GENERIC.fullmatch(eng[y["engine_id"]]["modification"])}
+    keep = []
+    for y in years:
+        e = eng[y["engine_id"]]
+        if is_ria(y) and GENERIC.fullmatch(e["modification"]) and (gen_of(y), e["fuel"], y["year"]) in specific:
+            fixes["загальний рядок без мотора"] += 1
+            continue
+        keep.append(y)
+    years = keep
+
+    # 3. той самий мотор і рік у двох поколіннях моделі з однаковою ціною — лишаємо покоління, де рік не крайній
+    groups = defaultdict(list)
+    for y in years:
+        if is_ria(y):
+            e = eng[y["engine_id"]]
+            groups[(model_of(y), e["modification"], e["fuel"], y["year"], y["price_usd"])].append(y)
+    drop = set()
+    for ys in groups.values():
+        if len(ys) < 2:
+            continue
+        def edge(y):
+            g = gens[gen_of(y)]
+            return (y["year"] in (g["year_from"], g["year_to"]), -int(num(g["year_from"], 0)))
+        for y in sorted(ys, key=edge)[1:]:
+            drop.add(y["id"])
+    fixes["однаковий рядок у двох поколіннях"] += len(drop)
+    years = [y for y in years if y["id"] not in drop]
+
+    # 4. останній рік покоління з ціною вже наступного (Range Rover Sport L494 2022 = ціна L461)
+    by_eng = defaultdict(list)
+    for y in years:
+        by_eng[y["engine_id"]].append(y)
+    model_years = defaultdict(lambda: defaultdict(set))
+    for g in gens.values():
+        a, b = int(num(g["year_from"], 0)), int(num(g["year_to"], 0) or NOW)
+        for yr in range(a, b + 1):
+            model_years[g["model_key"]][yr].add(g["generation_id"])
+    drop = set()
+    for eid, ys in by_eng.items():
+        if eng[eid].get("source") != "ria" or len(ys) < 2:
+            continue
+        ys.sort(key=lambda y: int(y["year"]))
+        last, prev = ys[-1], ys[-2]
+        g = gens[eng[eid]["generation_id"]]
+        if (last["year"] == g["year_to"] and int(last["year"]) - int(prev["year"]) == 1
+                and num(last["price_usd"]) > 1.6 * num(prev["price_usd"])
+                and any(x["model_key"] == g["model_key"] and x["generation_id"] != g["generation_id"]
+                        and int(num(x["year_from"], 0)) in (int(last["year"]), int(last["year"]) + 1) for x in gens.values())):
+            drop.add(last["id"])
+    fixes["рік з ціною наступного покоління"] += len(drop)
+    years = [y for y in years if y["id"] not in drop]
+
+    # 5а. вживане (не новіше за рік) не дорожче за нове: оголошення змішують версії (G 500 з G 63)
+    for y in years:
+        np_, p = num(y["new_price_usd"]), num(y["price_usd"])
+        if np_ and p and p > np_ and int(y["year"]) < NOW:
+            y["price_usd"], y["price_checked"] = str(int(round(np_ / 100) * 100)), ""
+            fixes["вживане дорожче за нове"] += 1
+
+    # 5. новіший рік дешевший більш ніж на 7%: об'єднуємо сусідні роки в середню ціну.
+    # Для рядків RIA ціна стає «≈»; ручні лишаються звіреними — це середнє їхніх же цін з оголошень.
+    by_eng = defaultdict(list)
+    for y in years:
+        by_eng[y["engine_id"]].append(y)
+    for ys in by_eng.values():
+        ys.sort(key=lambda y: int(y["year"]))
+        blocks = [[y] for y in ys]
+        avg = lambda b: sum(num(y["price_usd"]) for y in b) / len(b)
+        changed = True
+        while changed:
+            changed = False
+            for i in range(1, len(blocks)):
+                if avg(blocks[i]) < avg(blocks[i - 1]) * 0.93:
+                    blocks[i - 1:i + 1] = [blocks[i - 1] + blocks[i]]
+                    changed = True
+                    break
+        for b in blocks:
+            if len(b) > 1:
+                p = str(int(round(avg(b) / 100) * 100))
+                for y in b:
+                    if y["price_usd"] != p:
+                        y["price_usd"] = p
+                        if is_ria(y):
+                            y["price_checked"] = ""
+                        fixes["згладжено інверсію"] += 1
+
+    # 6. 0–100 і нова ціна — з наших моторів тієї ж моделі з тим самим пальним і потужністю ±5%
+    by_model = defaultdict(list)
+    for e in engines:
+        if e.get("source") != "ria" and e["accel_0_100_s"] and num(e["hp"]):
+            by_model[gens[e["generation_id"]]["model_key"]].append(e)
+    for e in engines:
+        hp = num(e["hp"])
+        if e.get("source") != "ria" or e["accel_0_100_s"] or not hp:
+            continue
+        g = gens[e["generation_id"]]
+        cands = [x for x in by_model[g["model_key"]] if x["fuel"] == e["fuel"] and abs(num(x["hp"]) - hp) <= hp * 0.05]
+        same_gen = [x for x in cands if x["generation_id"] == e["generation_id"]]
+        cands = same_gen or cands
+        if cands:
+            e["accel_0_100_s"] = fmt(statistics.median(num(x["accel_0_100_s"]) for x in cands))
+            fixes["0–100 з такого самого мотора"] += 1
+    newp = defaultdict(list)
+    for y in years:
+        e = eng[y["engine_id"]]
+        if not is_ria(y) and num(y["new_price_usd"]) and num(e["hp"]):
+            newp[(model_of(y), e["fuel"])].append((int(y["year"]), num(e["hp"]), num(y["new_price_usd"])))
+    for y in years:
+        e = eng[y["engine_id"]]
+        hp = num(e["hp"])
+        if not is_ria(y) or y["new_price_usd"] or not hp:
+            continue
+        yr = int(y["year"])
+        c = [p for (py, ph, p) in newp[(model_of(y), e["fuel"])] if abs(py - yr) <= 1 and abs(ph - hp) <= hp * 0.1]
+        if c:
+            y["new_price_usd"] = str(int(round(statistics.median(c) / 100) * 100))
+            fixes["нова ціна з такого самого мотора"] += 1
+    return years, dict(fixes)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -287,7 +435,9 @@ def main():
     for e in engines:
         for k in ("_yrs", "_rid", "_priced"):
             e.pop(k, None)
-    print(json.dumps({"added": dict(added), "fuel_prices": len(fuel_price), "model_prices": len(model_price)}))
+    years, fixes = cleanup(years, engines, gens)
+    print(json.dumps({"added": dict(added), "fuel_prices": len(fuel_price), "model_prices": len(model_price),
+                      "cleanup": fixes}, ensure_ascii=False))
     if not a.dry_run:
         write(CAT / "engines.csv", engines, e_fields)
         write(CAT / "ownership.csv", own, o_fields)

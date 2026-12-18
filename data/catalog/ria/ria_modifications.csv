@@ -4757,7 +4757,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 166695,1730,18Li AT (136 к.с.) sDrive,,136,petrol,auto,
 166696,1730,20Li AT (192 к.с.) sDrive,,192,petrol,auto,
 166697,1730,20Li AT (192 к.с.) xDrive,,192,petrol,auto,AWD
-166698,1730,25Le AT (136+95 к.с.) xDrive,,,,auto,AWD
+166698,1730,25Le AT (136+95 к.с.) xDrive,,136,,auto,AWD
 166653,3286,18d MT (143 к.с.) sDrive,,143,diesel,manual,
 166654,3286,18d MT (143 к.с.) xDrive,,143,diesel,manual,AWD
 263337,3286,18d Steptronic (143 к.с.) sDrive,,143,diesel,auto,
@@ -4796,7 +4796,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 166703,10125,20Li AT (140 к.с.) sDrive,,140,petrol,auto,
 166704,10125,25Li AT (192 к.с.) sDrive,,192,petrol,auto,
 166705,10125,25Li AT (192 к.с.) xDrive,,192,petrol,auto,AWD
-166706,10125,30Le AT (136+95 к.с.) xDrive,,,,auto,AWD
+166706,10125,30Le AT (136+95 к.с.) xDrive,,136,,auto,AWD
 166740,10137,18d Steptronic (150 к.с.) sDrive,,150,diesel,auto,
 260652,10137,18d Steptronic (163 к.с.) xDrive,,163,diesel,auto,AWD
 166742,10137,18i Steptronic (136 к.с.) sDrive,,136,petrol,auto,
@@ -17103,7 +17103,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 3357,3154,5d 1.4 МТ (95 к.с.),1.4,95,petrol,manual,
 175989,3154,5d 1.4i AТ (97 к.с.),1.4,97,petrol,auto,
 175988,3154,5d 1.4i МТ (97 к.с.),1.4,97,petrol,manual,
-3373,3154,5d 1.5 CDRI MT,1.5,,petrol,manual,
+3373,3154,5d 1.5 CDRI MT,1.5,,diesel,manual,
 175991,3154,5d 1.5 CRDi МТ (110 к.с.),1.5,110,diesel,manual,
 1264,3154,5d 1.6 AT (106 к.с.),1.6,106,petrol,auto,
 1262,3154,5d 1.6 MT (106 к.с.),1.6,106,petrol,manual,
@@ -18305,7 +18305,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 135090,5049,2.2 CRDi MT (200 к.с.) AWD,2.2,200,diesel,manual,AWD
 135086,5049,2.4 GDi AT (188 к.с.)  AWD,2.4,188,petrol,auto,AWD
 147679,5049,2.4 Theta II MPi 6AT (172 к.с.) AWD,2.4,172,petrol,auto,AWD
-176504,8797,1.6 Smartstream HEV HTRAC (178+59 к.с) 4 AWD,1.6,,hybrid,,AWD
+176504,8797,1.6 Smartstream HEV HTRAC (178+59 к.с) 4 AWD,1.6,178,hybrid,,AWD
 176502,8797,1.6 T-GDI Hybrid AТ (230 к.с),1.6,230,hybrid,auto,
 176503,8797,1.6 T-GDI Hybrid AТ (230 к.с) 4WD 7S,1.6,230,hybrid,auto,AWD
 176501,8797,1.6 T-GDI Hybrid AТ (230 к.с) 7S,1.6,230,hybrid,auto,
@@ -23964,7 +23964,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 122200,184,300h AT (204 к.с.),,204,,auto,
 155872,184,300h AT (231 к.с.),,231,,auto,
 118968,184,300hd (204 к.с.),,204,,,
-131365,184,350e AT (211+82 к.с.),,,phev,auto,
+131365,184,350e AT (211+82 к.с.),,211,phev,auto,
 155873,184,350e AT (279 к.с.),,279,phev,auto,
 40457,184,400 7АТ (333 к.с.) 4Matic,,333,,auto,AWD
 155905,184,400 9АТ (333 к.с.) 4Matic,,333,,auto,AWD
@@ -24049,7 +24049,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 155968,3042,300 9AT (245 к.с.),,245,,auto,
 126762,3042,300 MT (245 к.с.),,245,,manual,
 131366,3042,300h AT (204 к.с.),,204,,auto,
-131367,3042,350e AT (211+82 к.с.),,,phev,auto,
+131367,3042,350e AT (211+82 к.с.),,211,phev,auto,
 155969,3042,350he AT (279 к.с.),,279,,auto,
 117072,3042,400 АТ (333 к.с.) 4Matic,,333,,auto,AWD
 120384,3042,AMG 43 AT (367 к.с.) 4Matic,,367,,auto,AWD
@@ -24896,7 +24896,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 860,193,250 CDI BЕ MT (204 к.с.),,204,diesel,manual,
 159084,193,250 CGI BE 5G-tronic (204 к.с.),,204,,,
 157927,193,300 CDI BE 7G-tronic (231 к.с.),,231,diesel,,
-157926,193,300h BlueTec G-tronic (204+27 к.с.),,,diesel,,
+157926,193,300h BlueTec G-tronic (204+27 к.с.),,204,diesel,,
 157934,193,350 BE G-tronic (292 к.с.),,292,,,
 158006,193,350 BE G-tronic (306 к.с.),,306,,,
 158007,193,350 BE G-tronic (306 к.с.) 4Matic,,306,,,AWD
@@ -24905,7 +24905,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 157932,193,350 CDI BE G-tronic (265 к.с.),,265,diesel,,
 157931,193,350 CDI BE G-tronic (265 к.с.) 4Matic,,265,diesel,,AWD
 157933,193,350 G-tronic (272 к.с.) 4Matic,,272,,,AWD
-158008,193,400h G-tronic (306+27 к.с.),,,,,
+158008,193,400h G-tronic (306+27 к.с.),,306,,,
 158013,193,500 BE G-tronic (408 к.с.) 4Matic,,408,,,AWD
 158009,193,500 G-tronic (388 к.с.),,388,,,
 158011,193,500 G-tronic (388 к.с.) 4Matic,,388,,,AWD
@@ -25735,7 +25735,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 261848,199,300 G-tronic (241 к.с.),,241,,,
 117953,199,300 G-tronic (245 к.с.) 4Matic	,,245,,,AWD
 122534,199,350d G-tronic (258 к.с.) 4Matic,,258,diesel,,AWD
-131394,199,350e G-Tronic+ (211+116 к.с.) 4Matic	,,,phev,,AWD
+131394,199,350e G-Tronic+ (211+116 к.с.) 4Matic	,,211,phev,,AWD
 118882,199,AMG 43 G-tronic (367 к.с.) 4Matic,,367,,,AWD
 131395,199,AMG 63 MCT (476 к.с.) 4Matic+,,476,,,AWD
 131396,199,AMG 63S MCT (510 к.с.) 4Matic+,,510,,,AWD
@@ -26217,7 +26217,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 126859,3039,560 G-tronic (469 к.с.) 4Matic,,469,,,AWD
 130223,3039,560 Long G-tronic (469 к.с.),,469,,,
 126860,3039,560 Long G-tronic (469 к.с.) 4Matic,,469,,,AWD
-136367,3039,560e G-tronic (367+122 к.с.),,,phev,,
+136367,3039,560e G-tronic (367+122 к.с.),,367,phev,,
 130939,3039,600 G-tronic (530 к.с.),,530,,,
 131251,3039,AMG 63 Long G-tronic (612 к.с.),,612,,,
 126851,3039,AMG 63 Long G-tronic (612 к.с.) 4Matic,,612,,,AWD
@@ -32701,7 +32701,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 243287,694,3.0 AT (224 к.с.),3.0,224,petrol,auto,
 131190,694,PHEV 2.0i AT (221 к.с.) Hybrid 4WD,2.0,221,phev,auto,AWD
 184041,694,PHEV 2.4h AT (224 к.с.) 4WD,2.4,224,phev,auto,AWD
-135689,694,PHEV 2.4i AT (135+82+95 к.с.) Hybrid 4WD,2.4,,phev,auto,AWD
+135689,694,PHEV 2.4i AT (135+82+95 к.с.) Hybrid 4WD,2.4,135,phev,auto,AWD
 183784,3076,2.0T MT (202 к.с.) 4WD,2.0,202,petrol,manual,AWD
 183783,3076,2.0i MT (136 к.с.) 4WD,2.0,136,petrol,manual,AWD
 183785,3076,2.4 AT (140 к.с.),2.4,140,petrol,auto,
@@ -55558,22 +55558,22 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 200538,13341,3.0 V6 АТ (256 к.с),3.0,256,petrol,auto,
 200539,13341,3.0 i-Four V6 АТ (256 к.с) 4WD,3.0,256,petrol,auto,AWD
 200535,13341,3.5 T V6 АТ (360 к.с),3.5,360,petrol,auto,
-200540,13341,3.5 V6 CVT (296+200 к.с) Hybrid,3.5,,hybrid,cvt,
+200540,13341,3.5 V6 CVT (296+200 к.с) Hybrid,3.5,296,hybrid,cvt,
 200534,13341,3.5 V6 АТ (315 к.с),3.5,315,petrol,auto,
 200549,13343,2.5 V6 АТ (203 к.с),2.5,203,petrol,auto,
 200550,13343,2.5 i-Four V6 АТ (203 к.с) 4WD,2.5,203,petrol,auto,AWD
 200554,13343,3.0 V6 АТ (256 к.с),3.0,256,petrol,auto,
 200555,13343,3.0 i-Four V6 АТ (256 к.с) 4WD,3.0,256,petrol,auto,AWD
 200548,13343,3.5 T V6 АТ (360 к.с),3.5,360,petrol,auto,
-200556,13343,3.5 V6 CVT (296+200 к.с) Hybrid,3.5,,hybrid,cvt,
+200556,13343,3.5 V6 CVT (296+200 к.с) Hybrid,3.5,296,hybrid,cvt,
 200547,13343,3.5 V6 АТ (315 к.с),3.5,315,petrol,auto,
-200789,13344,2.5 CVT (178+143 к.с) Hybrid,2.5,,hybrid,cvt,
-200788,13344,2.5 Four CVT (178+143 к.с) Hybrid 4WD,2.5,,hybrid,cvt,AWD
+200789,13344,2.5 CVT (178+143 к.с) Hybrid,2.5,178,hybrid,cvt,
+200788,13344,2.5 Four CVT (178+143 к.с) Hybrid 4WD,2.5,178,hybrid,cvt,AWD
 200787,13344,2.5 G i-Four V6 АТ (203 к.с) 4WD,2.5,203,petrol,auto,AWD
 200786,13344,2.5 V6 АТ (203 к.с),2.5,203,petrol,auto,
 200836,13345,2.0 T ECT (235 к.с),2.0,235,petrol,,
-200835,13345,2.5 CVT (178+143 к.с) Hybrid,2.5,,hybrid,cvt,
-200832,13345,2.5 Four CVT (178+143 к.с) Hybrid 4WD,2.5,,hybrid,cvt,AWD
+200835,13345,2.5 CVT (178+143 к.с) Hybrid,2.5,178,hybrid,cvt,
+200832,13345,2.5 Four CVT (178+143 к.с) Hybrid 4WD,2.5,178,hybrid,cvt,AWD
 200837,13345,2.5 V6 ECT (203 к.с),2.5,203,petrol,,
 200839,13345,2.5 V6 ECT (203 к.с) 4WD,2.5,203,petrol,,AWD
 200821,13345,2.5 i-Four V6 ECT (203 к.с) 4WD,2.5,203,petrol,,AWD
