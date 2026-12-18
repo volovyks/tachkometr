@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Пише в defaults.json поле "popularity": {"Марка|Модель": кількість оголошень AUTO.RIA}.
+"""Writes the "popularity" field to defaults.json: {"Brand|Model": number of AUTO.RIA listings}.
 
-Сайт сортує каталог за цим числом, коли обрано «Популярність». Нові запити до AUTO.RIA не потрібні:
-числа беруться з уже зібраних звірок цін.
-1. price-check/log.csv: оголошення на (id, рік, пальне); сума по моделі, кожна пара рік+пальне один раз.
-2. price-check/new_models_prices.csv: оголошення моделі за рік (рядки без пального) для моделей, доданих з RIA.
-Модель без даних у полі відсутня й стоїть після всіх інших.
+The site sorts the catalog by this number when "Популярність" is chosen. No new AUTO.RIA requests are needed:
+the numbers come from the price checks already collected.
+1. price-check/log.csv: listings per (id, year, fuel); summed per model, each year+fuel pair once.
+2. price-check/new_models_prices.csv: listings of a model per year (rows without fuel) for models added from RIA.
+A model without data is left out of the field and sorts after all the others.
 
-    python3 scripts/popularity.py [тека price-check]
+    python3 scripts/popularity.py [price-check folder]
 """
 import collections
 import csv
@@ -55,7 +55,7 @@ def main():
     with open(path, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(len(d["popularity"]), "моделей із", len({key(c) for c in cars}))
+    print(len(d["popularity"]), "models of", len({key(c) for c in cars}))
 
 
 if __name__ == "__main__":

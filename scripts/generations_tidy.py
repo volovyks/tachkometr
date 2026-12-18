@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Наводить лад у поколіннях довідника (запускається з ria_regen.py, можна й окремо).
+"""Tidies up the generations in the catalog (run by ria_regen.py, can also be run on its own).
 
-  python3 scripts/generations_tidy.py --prune   # до ria_add_missing: відв'язати чужі покоління RIA
-  python3 scripts/generations_tidy.py           # після ria_add_missing: назви, злиття рестайлінгів, ручні правки
+  python3 scripts/generations_tidy.py --prune   # before ria_add_missing: unlink RIA generations that belong elsewhere
+  python3 scripts/generations_tidy.py           # after ria_add_missing: names, facelift merges, manual fixes
 
-1. Назви: «N-го покоління (код)»; римські цифри й «II покоління/XV30» зводяться до цього формату.
-   Якщо в моделі більшість поколінь названо лише кодом (E90, W205, XV40), то й решта — лише кодом.
-2. Рестайлінг («, рестайлінг», «(FL)», «(2nd FL)», «LCI») — не окреме покоління: зливається з основним
-   (роки, id RIA). Мотори переходять у спільне покоління; однакові мотори RIA зливаються в один.
-3. Покоління RIA, яке почалося раніше за наше й перетинається з ним менш ніж наполовину
-   (E46 у E90, C207 у W213), відв'язується (--prune): ria_add_missing покладе його у своє покоління.
-4. Ручні правки моделей: Outlander Sport — окрема модель; Outlander XL — це Outlander 2-го покоління;
-   Ypsilon Elettrica не ділить покоління RIA з Ypsilon.
+1. Names: "N-го покоління (code)"; Roman numerals and "II покоління/XV30" are brought to this format.
+   If most generations of a model are named by code only (E90, W205, XV40), the rest are named by code only too.
+2. A facelift (", рестайлінг", "(FL)", "(2nd FL)", "LCI") is not a separate generation: it is merged into the main one
+   (years, RIA ids). Engines move to the merged generation; identical RIA engines are merged into one.
+3. A RIA generation that started earlier than ours and overlaps it by less than half
+   (E46 in E90, C207 in W213) is unlinked (--prune): ria_add_missing puts it into a generation of its own.
+4. Manual model fixes: Outlander Sport is a separate model; Outlander XL is the 2nd-generation Outlander;
+   Ypsilon Elettrica does not share RIA generations with Ypsilon.
 """
 import csv
 import re
@@ -48,8 +48,8 @@ def num(v, d=0):
 
 
 def parse(label):
-    """-> (префікс, номер, код, рестайлінг?)"""
-    s = label.replace("поколiння", "покоління").replace("І", "I")  # кирилична І -> латинська
+    """-> (prefix, number, code, is_facelift)"""
+    s = label.replace("поколiння", "покоління").replace("І", "I")  # Cyrillic І -> Latin I
     fl = bool(FL.search(s))
     s = FL.sub("", s).strip(" ,/")
     m = re.match(r"^(?P<pre>.*?)\s*(?P<n>[IVX]+|\d+)(?:-го)?\s+покоління\s*(?P<rest>.*)$", s)
@@ -76,7 +76,7 @@ def prune():
     for g in gens:
         a, b = num(g["year_from"]), num(g["year_to"]) or NOW
         if b - a + 1 < 4:
-            continue  # вузькі (одно-дворічні) наші покоління не судимо
+            continue  # our narrow (one or two year) generations are not judged
         keep = []
         for x in [x for x in g["ria_generation_ids"].split(";") if x]:
             r = rg.get(x)
@@ -87,7 +87,7 @@ def prune():
                     continue
             keep.append(x)
         g["ria_generation_ids"] = ";".join(keep)
-    # Ypsilon Elettrica не ділить id RIA з Ypsilon: усі покоління RIA належать Ypsilon
+    # Ypsilon Elettrica does not share RIA ids with Ypsilon: all RIA generations belong to Ypsilon
     for m in (models := read("models.csv")):
         if m["model_key"] == "lancia-ypsilon-elettrica":
             m["ria_model_id"] = ""
@@ -96,7 +96,7 @@ def prune():
         if g["model_key"] == "lancia-ypsilon-elettrica":
             g["ria_generation_ids"] = ""
     write("generations.csv", gens, list(gens[0]))
-    print(f"відв'язано чужих поколінь RIA: {dropped}")
+    print(f"unlinked foreign RIA generations: {dropped}")
 
 
 def tidy():
@@ -104,7 +104,7 @@ def tidy():
     years = read("years.csv")
     eng_with_years = {y["engine_id"] for y in years}
 
-    # 4. ручні правки моделей
+    # 4. manual model fixes
     if not any(m["model_key"] == "mitsubishi-outlander-sport" for m in models):
         models.append({**{k: "" for k in models[0]}, "model_key": "mitsubishi-outlander-sport",
                        "brand": "Mitsubishi", "model": "Outlander Sport", "ria_model_id": "60035"})
@@ -116,7 +116,7 @@ def tidy():
             g["generation"] = "2-го покоління"
         if g["generation_id"] == "mitsubishi-outlander-i-pokolenie":
             g["year_to"] = "2006"
-    # покоління Ypsilon Elettrica до 2024 року — копії Ypsilon без власних авто
+    # Ypsilon Elettrica generations before 2024 are copies of Ypsilon with no cars of their own
     drop_gens = {g["generation_id"] for g in gens if g["model_key"] == "lancia-ypsilon-elettrica"
                  and num(g["year_from"]) < 2024
                  and not any(e["generation_id"] == g["generation_id"] and e["engine_id"] in eng_with_years
@@ -124,7 +124,7 @@ def tidy():
     gens = [g for g in gens if g["generation_id"] not in drop_gens]
     engines = [e for e in engines if e["generation_id"] not in drop_gens]
 
-    # 1. розбір назв
+    # 1. parse names
     by_model = defaultdict(list)
     for g in gens:
         by_model[g["model_key"]].append(g)
@@ -154,9 +154,9 @@ def tidy():
         for g in gs:
             g["_p"] = parse(g["generation"])
         code_only = sum(1 for g in gs if not g["_p"][1] and g["_p"][2]) * 2 > len(gs)
-        # 2. злиття: спершу однаковий код (RIA й ми інколи рахуємо покоління по-різному: Ypsilon
-        # «IV покоління/846» = наше «3-го покоління (846)»), потім рестайлінг з основним (той самий номер).
-        # Лише сусідні за роками.
+        # 2. merge: first the same code (RIA and we sometimes count generations differently: Ypsilon
+        # "IV покоління/846" = our "3-го покоління (846)"), then a facelift with its main generation (same number).
+        # Only generations adjacent in years.
         for keyf in (lambda g: f'{g["_p"][0]}|{g["_p"][2]}' if g["_p"][2] else "",
                      lambda g: f'{g["_p"][0]}|{g["_p"][1]}' if g["_p"][1] else ""):
             alive = [g for g in gs if g["generation_id"] not in renamed]
@@ -165,11 +165,11 @@ def tidy():
                 if keyf(g):
                     groups[keyf(g)].append(g)
             for grp in groups.values():
-                # основою стає наше покоління (з ручними моторами), далі не-рестайлінг і раніше
+                # the base is our generation (with manual engines), then the non-facelift one, then the earlier one
                 grp.sort(key=lambda g: (g["generation_id"] not in ours, g["_p"][3], TAG in g["tags"], num(g["year_from"])))
                 bases = []
                 for g in grp:
-                    # різні коди (843 і 846) — різні покоління, навіть з тим самим номером
+                    # different codes (843 and 846) are different generations, even with the same number
                     base = next((b for b in bases if adjacent(b, g)
                                  and not (b["_p"][2] and g["_p"][2] and b["_p"][2] != g["_p"][2])), None)
                     if base:
@@ -187,7 +187,7 @@ def tidy():
     for e in engines:
         e["generation_id"] = final(e["generation_id"])
 
-    # однакові мотори RIA в одному поколінні -> один
+    # identical RIA engines in one generation -> one
     seen, gone = {}, {}
     for e in engines:
         if e.get("source") != "ria":
@@ -211,7 +211,7 @@ def tidy():
     write("engines.csv", engines, list(engines[0]))
     write("ownership.csv", own, list(own[0]))
     write("years.csv", ys, list(years[0]))
-    print(f"поколінь злито: {merged}, прибрано копій Ypsilon Elettrica: {len(drop_gens)}, моторів RIA злито: {len(gone)}")
+    print(f"generations merged: {merged}, Ypsilon Elettrica copies removed: {len(drop_gens)}, RIA engines merged: {len(gone)}")
 
 
 if __name__ == "__main__":

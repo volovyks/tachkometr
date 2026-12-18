@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
-"""Одноразово розкладає cars.csv на шари довідника в data/catalog/.
+"""One-off, already done: split cars.csv into the catalog layers in data/catalog/.
+Kept as a record of how the catalog was made; running it again would overwrite data/catalog/.
 
-Шари:
-  brands.csv       марка (+ ria_brand_id, заповнюється з AUTO.RIA)
-  models.csv       модель (+ ria_model_id)
-  generations.csv  наше покоління (+ ria_generation_ids, через ";")
-  engines.csv      варіант мотора: паливо, об'єм, к.с., коробка, привід і характеристики
+Layers:
+  brands.csv       brand (+ ria_brand_id, filled in from AUTO.RIA)
+  models.csv       model (+ ria_model_id)
+  generations.csv  our generation (+ ria_generation_ids, separated by ";")
+  engines.csv      engine variant: fuel, displacement, hp, gearbox, drive and specs
                    (+ ria_modification_ids, gearboxes, drives)
-  ownership.csv    вартість володіння на варіант мотора: страховка, сервіс, шини, нотатки
-  years.csv        рядок «варіант мотора + рік»: ціна, ремонти, нова ціна, id для сайту;
-                   колонка overrides (JSON) зберігає значення, що для цього року
-                   відрізняються від значення варіанта мотора.
+  ownership.csv    running costs per engine variant: insurance, servicing, tyres, notes
+  years.csv        one "engine variant + year" row: price, repairs, new price, id for the site;
+                   the overrides column (JSON) keeps values that differ for this year
+                   from the engine variant's value.
 
-Зворотна збірка: scripts/build_cars.py. Скрипт перевіряє, що збірка дає той самий cars.csv.
+Reverse build: scripts/build_cars.py. The script checks that the build gives the same cars.csv.
 """
 import csv, json, re, sys, collections
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "catalog"
 
 TR = dict(zip("абвгґдеєжзиіїйклмнопрстуфхцчшщьюяэыё",
@@ -42,7 +43,7 @@ YEAR_COLS = ["id", "starred", "name", "year", "price_usd", "price_checked", "buy
 def mode(vals):
     c = collections.Counter(vals)
     best = max(c.values())
-    for v in vals:  # перше за порядком серед найчастіших — детерміновано
+    for v in vals:  # the first of the most frequent, in order: deterministic
         if c[v] == best:
             return v
 
@@ -61,7 +62,7 @@ def main():
     covered = set(GEN_COLS + ENGINE_COLS + OWN_COLS + YEAR_COLS + ["brand", "model", "generation", "modification"])
     missing = [c for c in cols if c not in covered]
     if missing:
-        sys.exit(f"Колонки без шару: {missing}")
+        sys.exit(f"Columns without a layer: {missing}")
     OUT.mkdir(parents=True, exist_ok=True)
 
     brands, models, gens, engines = {}, {}, {}, {}
@@ -126,11 +127,11 @@ def main():
         y_out.append(y)
     write("years.csv", ["engine_id"] + YEAR_COLS + ["overrides"], y_out)
 
-    # теги покоління: перевіряємо, що вони справді однакові в межах покоління
+    # generation tags: check that they really are the same within a generation
     gtags = {g["generation_id"]: g["tags"] for g in g_out}
     bad = [r["id"] for r in rows if r["tags"] != gtags[gens[(r["brand"], r["model"], r["generation"])]]]
     if bad:
-        sys.exit(f"Теги відрізняються в межах покоління: {bad[:5]}")
+        sys.exit(f"Tags differ within a generation: {bad[:5]}")
 
     print(f"brands {len(brands)}, models {len(models)}, generations {len(g_out)}, engines {len(e_out)}, years {len(y_out)}, "
           f"rows with overrides {sum(1 for y in y_out if y['overrides'])}")

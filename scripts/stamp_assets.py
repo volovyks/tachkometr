@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Ставить у index.html мітку версії для styles.css і app.js: href="styles.css?v=1a2b3c4d".
+"""Puts version marks for styles.css and app.js into index.html: href="styles.css?v=1a2b3c4d".
 
-GitHub Pages дозволяє браузеру 10 хвилин тримати файли в кеші. Без мітки відвідувач після оновлення сайту
-може отримати новий index.html зі старим app.js. Мітка — початок SHA-256 вмісту файлу, тож змінюється
-лише тоді, коли змінився сам файл.
+GitHub Pages lets browsers cache files for 10 minutes. Without a mark, a visitor could get the new
+index.html with an old cached app.js right after a deploy. The mark is the start of the file's SHA-256,
+so it changes only when the file itself changes.
 
-На main мітки ставить GitHub Action (.github/workflows/site-data.yml), руками запускати не обов'язково.
+On main a GitHub Action (.github/workflows/site-data.yml) sets the marks, so running this by hand is optional.
 
-  python3 scripts/stamp_assets.py           # оновлює мітки в index.html
-  python3 scripts/stamp_assets.py --check   # лише перевіряє, що мітки актуальні
+  python3 scripts/stamp_assets.py           # updates the marks in index.html
+  python3 scripts/stamp_assets.py --check   # only checks that the marks are current
 """
 import hashlib
 import re
@@ -35,14 +35,14 @@ def main():
     new = stamped(old)
     if "--check" in sys.argv:
         if new != old:
-            sys.exit("index.html: мітки версій styles.css/app.js застарілі: python3 scripts/stamp_assets.py")
-        print("index.html: мітки версій актуальні")
+            sys.exit("index.html: version marks of styles.css/app.js are out of date: python3 scripts/stamp_assets.py")
+        print("index.html: version marks are up to date")
         return
     if new != old:
         HTML.write_text(new, encoding="utf-8")
-        print("index.html: мітки версій оновлено")
+        print("index.html: version marks updated")
     else:
-        print("index.html: мітки версій актуальні")
+        print("index.html: version marks are up to date")
 
 
 if __name__ == "__main__":

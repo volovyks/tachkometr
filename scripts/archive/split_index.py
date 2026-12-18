@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Виносить стилі й головний скрипт з index.html в окремі файли: styles.css і app.js.
+"""One-off: moves the styles and the main script out of index.html into styles.css and app.js.
 
-Одноразовий і безпечний для повтору: якщо в index.html уже немає вбудованих <style> і головного <script>,
-нічого не робить. Вміст переноситься байт у байт, тому поведінка сайту не змінюється.
-Маленькі вбудовані скрипти лишаються в index.html: вибір вкладки до показу сторінки і лічильник GoatCounter.
+Safe to run again: if index.html no longer has an inline <style> and main <script>, it does nothing.
+The content moves byte for byte, so the site behaves exactly as before.
+The small inline scripts stay in index.html: choosing the tab before the page is shown, and GoatCounter.
 
-  python3 scripts/split_index.py
+  python3 scripts/archive/split_index.py
 """
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 HTML = ROOT / "index.html"
 
 
@@ -34,7 +34,7 @@ def main():
             break
 
     if not changed:
-        print("index.html уже розділений, нічого не змінено")
+        print("index.html is already split, nothing changed")
         return
     HTML.write_text(s, encoding="utf-8")
     print("index.html -> styles.css, app.js")
