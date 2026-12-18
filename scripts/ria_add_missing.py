@@ -191,7 +191,8 @@ def main():
             ids = sorted({m["ria_modification_id"] for m in ms}, key=int)
             # такий мотор у нас уже є: лише дописуємо id
             twin = None if prefix else next((e for e in eng_by_gen[gen["generation_id"]]
-                                             if e["fuel"] == fuel and vol_of(e) == vol and e["source"] != "ria"), None)
+                                             if e["fuel"] == fuel and e["source"] != "ria"
+                                             and (vol_of(e) == vol or (e["modification"].split() or [""])[0] == vol.split()[0] if vol else False)), None)
             if twin:
                 have = [x for x in twin["ria_modification_ids"].split(";") if x]
                 twin["ria_modification_ids"] = ";".join(sorted(set(have) | set(ids), key=int))
