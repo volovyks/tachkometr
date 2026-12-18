@@ -1,7 +1,7 @@
-// Еталонні авто: 20 реальних рядків cars.csv (бензин, дизель, газ, гібрид, плагін-гібрид, електро; нові й старі;
-// з податком на розкіш; оцінені за класом) × 4 профілі водіїв. Вхідні дані заморожені в tests/fixtures/,
-// тож число змінюється лише тоді, коли змінюється формула.
-// Змінили формулу навмисно? node tests/update-reference.js, переглянути git diff і закомітити разом зі зміною.
+// Reference cars: 20 real cars.csv rows (petrol, diesel, LPG, hybrid, plug-in hybrid, EV; new and old;
+// with luxury tax; class-estimated) x 4 driver profiles. Inputs are frozen in tests/fixtures/,
+// so a number changes only when a formula changes.
+// Changed a formula on purpose? node tests/update-reference.js, review git diff and commit it with the change.
 "use strict";
 const {describe, it} = require("node:test");
 const assert = require("node:assert/strict");

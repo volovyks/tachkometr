@@ -1,4 +1,4 @@
-// Loads the calculation from index.html into Node, without a browser.
+// Loads the calculation from the page script (app.js, or the inline script of index.html) into Node, without a browser.
 // The page script runs inside a vm with a do-nothing DOM; at the end it hands its model to window.__TM_TEST__.
 // Each loadModel() call is a separate copy of the page, so tests with frozen data do not affect tests with live data.
 "use strict";
@@ -29,8 +29,17 @@ function fixedDate(iso){
 }
 
 let pageScript = null;
+// the page script: app.js once it is split out of index.html, otherwise the inline <script> in index.html
+let pageFile = null;
 function readPageScript(){
   if (pageScript) return pageScript;
+  const app = path.join(ROOT, "app.js");
+  if (fs.existsSync(app)){
+    pageScript = fs.readFileSync(app, "utf8"); pageFile = "app.js";
+    if (!pageScript.includes("function calc(")) throw new Error("app.js: не знайдено calc()");
+    return pageScript;
+  }
+  pageFile = "index.html";
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
   pageScript = scripts.find(s => s.includes("function calc("));
@@ -56,8 +65,8 @@ function loadModel(opts = {}){
     console, Math, JSON, Date: opts.today ? fixedDate(opts.today + "T12:00:00Z") : Date, Object, Array, String, Number, RegExp, Error, isFinite, parseFloat, parseInt, Intl, Promise, Symbol, Map, Set,
     getComputedStyle: () => dom, ResizeObserver: function(){ return dom; }, IntersectionObserver: function(){ return dom; }, CSS: {supports: () => false}});
   winBase.document = dom;
-  vm.runInContext(readPageScript(), ctx, {filename: "index.html"});
-  if (!api) throw new Error("index.html: скрипт не викликав window.__TM_TEST__ (хук для тестів прибрано?)");
+  vm.runInContext(readPageScript(), ctx, {filename: pageFile});
+  if (!api) throw new Error(pageFile + ": скрипт не викликав window.__TM_TEST__ (хук для тестів прибрано?)");
   const defaults = opts.defaults || readJson("defaults.json");
   if (!api.applyBackendDefaults(defaults)) throw new Error("defaults не застосувалися");
   api.initDefaults(opts.csv || readText("cars.csv"));

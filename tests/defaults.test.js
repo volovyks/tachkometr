@@ -1,5 +1,5 @@
-// defaults.json: дати, суми з законів і ціни, від яких рахується все на сайті.
-// Тут нагадування на 1 січня: ці тести падають або попереджають, коли щось застаріло (див. UPDATING.md).
+// defaults.json: dates, amounts set by law and prices that everything on the site is computed from.
+// These are the 1 January reminders: they fail or warn when something is out of date (see UPDATING.md).
 "use strict";
 const {describe, it} = require("node:test");
 const assert = require("node:assert/strict");

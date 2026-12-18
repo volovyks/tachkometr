@@ -1,7 +1,7 @@
-// Юніт-тести формул: вигадане авто з простими числами, очікуване значення пораховано вручну.
-// Дані заморожені (tests/fixtures/defaults-2026-12-16.json, «сьогодні» = 16.12.2026), тож тести
-// не залежать від оновлення цін і календаря. Якщо тест падає, змінилася формула в calc() (index.html):
-// якщо зміна навмисна, виправте очікування тут і текст «Як ми рахуємо».
+// Unit tests of the formulas: a made-up car with simple numbers, expected values worked out by hand.
+// Inputs are frozen (tests/fixtures/defaults-2026-12-16.json, "today" = 2026-12-16), so the tests do not
+// depend on price updates or the calendar. A failure means a formula in calc() changed:
+// if the change is deliberate, fix the expectation here and the «Як ми рахуємо» text on the site.
 "use strict";
 const {describe, it} = require("node:test");
 const assert = require("node:assert/strict");
@@ -277,11 +277,11 @@ describe("разові витрати", () => {
   it("без витрат на продаж", () => assert.equal(calc({}, {sellPct: 0}).sell, 0));
   it("пенсійний збір для нового: 3% / 4% / 5% від ціни без ПДВ за порогами 165 і 290 прожиткових мінімумів", () => {
     const levy = v => calc({year: NOW, value: v, newPrice: v}).levy;
-    // $12 000 / 1.2 = $10 000 = 453 300 грн ≤ 549 120 → 3%
+    // $12 000 / 1.2 = $10 000 = 453 300 UAH ≤ 549 120 → 3%
     close(levy(12000), 300, "3%");
-    // $18 000 / 1.2 = $15 000 = 679 950 грн ≤ 965 120 → 4%
+    // $18 000 / 1.2 = $15 000 = 679 950 UAH ≤ 965 120 → 4%
     close(levy(18000), 600, "4%");
-    // $30 000 / 1.2 = $25 000 = 1 133 250 грн → 5%
+    // $30 000 / 1.2 = $25 000 = 1 133 250 UAH → 5%
     close(levy(30000), 1250, "5%");
     close(calc({year: NOW, value: 30000, newPrice: 30000}).swap, 500 + 1250, "збір у разових витратах");
   });

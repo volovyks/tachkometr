@@ -1,6 +1,6 @@
-// Увесь каталог на живих даних (cars.csv + defaults.json): кожне авто з різними налаштуваннями
-// рахується без NaN і від'ємних сум, частини сходяться з підсумком, а зміна налаштування рухає
-// підсумок у правильний бік для кожного авто. Падіння тут частіше означає помилку в даних, ніж у формулі.
+// The whole catalogue on live data (cars.csv + defaults.json): every car under many settings
+// gives no NaN and no negative amounts, the parts add up to the total, and each setting moves
+// the total the right way for every car. A failure here is more often a data error than a formula error.
 "use strict";
 const {describe, it} = require("node:test");
 const assert = require("node:assert/strict");
