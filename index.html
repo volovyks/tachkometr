@@ -784,7 +784,9 @@ body:not(.on-browse) .brand .lede{display:none}
 .tour[hidden]{display:none}
 .tour-dim{position:fixed; inset:0; background:rgba(4,5,6,.6)}
 .tour.spot .tour-dim{background:transparent}
-.tour-hole{position:fixed; border-radius:12px; box-shadow:0 0 0 3px var(--accent), 0 0 0 200vmax rgba(4,5,6,.45); pointer-events:none}
+.tour-mask{position:fixed; inset:0; width:100%; height:100%; pointer-events:none}
+.tour-mask path{fill:rgba(4,5,6,.45); fill-rule:evenodd}
+.tour-ring{position:fixed; border-radius:12px; box-shadow:0 0 0 3px var(--accent); pointer-events:none}
 .tour-tip,.tour-hi{position:fixed; background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .tour-tip{width:340px; max-width:calc(100vw - 24px); border-radius:14px; padding:1.05rem 1.1rem 1rem}
 .tour-tip::before{content:""; position:absolute; left:var(--ax,40px); width:14px; height:14px; background:var(--surface); border-left:1px solid var(--line); border-top:1px solid var(--line)}
@@ -814,7 +816,7 @@ body:not(.on-browse) .brand .lede{display:none}
 .tour-hi p{margin:0 0 1.1rem; font-size:1rem; line-height:1.45}
 .tour-hi .tour-go{width:100%; font-size:1rem; padding:.8rem; border-radius:10px}
 .tour-hi .tour-skip{display:block; margin:.5rem auto 0}
-@media (prefers-reduced-motion:no-preference){ .tour-hole{transition:left .2s ease, top .2s ease, width .2s ease, height .2s ease} .tour-tip,.tour-hi{animation:tourIn .18s ease-out} @keyframes tourIn{from{opacity:0}} }
+@media (prefers-reduced-motion:no-preference){ .tour-tip,.tour-hi{animation:tourIn .18s ease-out} @keyframes tourIn{from{opacity:0}} }
 </style>
 </head>
 <body>
@@ -2696,7 +2698,7 @@ body:not(.on-browse) .brand .lede{display:none}
   var TOUR_STEPS = [
     { title:"Знайдіть модель", text:function(){ return "У Каталозі шукають за назвою або звужують фільтрами, а потім натискають на модель у списку, щоб відкрити її картку."; },
       enter:function(){ tourCloseCard(); setTab("browse"); window.scrollTo(0, 0); },
-      els:function(){ var rows = document.querySelectorAll("#carList li.mrow"); return window.innerWidth < 900 ? [document.querySelector(".sbar")] : [$("q"), rows[0], rows[Math.min(2, rows.length - 1)]]; } },
+      els:function(){ var rows = document.querySelectorAll("#carList li.mrow"); return window.innerWidth < 900 ? [document.querySelector(".sbar")] : [[$("q").closest(".field")], [rows[0], rows[Math.min(2, rows.length - 1)]]]; } },
     { title:"Додайте до порівняння", text:function(){ return "У картці обирають покоління, мотор і рік і натискають <span class=\"tour-add\">До порівняння</span>. <b>Для прикладу ми щойно додали " + tourDemoNames() + ".</b>"; },
       enter:function(){ setTab("browse"); var ids = tourDemoIds(); if (!ids.length) return; openDetails(ids[0], "tour"); tour.card = true;
         setTimeout(function(){ var b = document.querySelector("#details .cmpb"); if (b && tour) b.scrollIntoView({block:"center"}); }, 260);
@@ -2765,7 +2767,7 @@ body:not(.on-browse) .brand .lede{display:none}
     // a press on the lit-up control goes through to it, so the step can be tried in place
     var st = TOUR_STEPS[tour.i]; if (!st || !st.click || e.target.closest(".tour-tip")) return;
     tour.el.style.pointerEvents = "none"; var under = document.elementFromPoint(e.clientX, e.clientY); tour.el.style.pointerEvents = "";
-    var ok = under && st.els().some(function(x){ return x && x.contains(under); });
+    var ok = under && [].concat.apply([], st.els()).some(function(x){ return x && x.contains(under); });
     if (ok){ var hit = under.closest("button, input, a, label") || under; hit.click(); if (hit.focus && /INPUT/.test(hit.tagName)) hit.focus(); }
   }
   function tourShow(i){
@@ -2786,7 +2788,7 @@ body:not(.on-browse) .brand .lede{display:none}
     var host = $("details").open ? $("details") : document.body; if (el.parentNode !== host) host.appendChild(el);
     var bars = ""; for (var k = 0; k < n; k++) bars += '<i' + (k <= i ? ' class="on"' : '') + '></i>';
     el.classList.add("spot");
-    el.innerHTML = '<div class="tour-dim"></div><div class="tour-hole"></div><div class="tour-tip" style="visibility:hidden"><div class="tour-k">КРОК ' + (i + 1) + ' ІЗ ' + n + '<span class="tour-bars">' + bars + '</span></div>' +
+    el.innerHTML = '<div class="tour-dim"></div><svg class="tour-mask" aria-hidden="true"><path/></svg><div class="tour-tip" style="visibility:hidden"><div class="tour-k">КРОК ' + (i + 1) + ' ІЗ ' + n + '<span class="tour-bars">' + bars + '</span></div>' +
       '<h3>' + st.title + '</h3><p>' + st.text() + '</p><div class="tour-nav' + (i === n - 1 ? ' end' : '') + '"><button type="button" class="tour-skip" data-tour="skip">' + (i === n - 1 ? 'Прибрати приклади' : 'Пропустити') + '</button>' +
       (i > 0 ? '<button type="button" class="tour-back" data-tour="back">Назад</button>' : '') +
       '<button type="button" class="tour-go" data-tour="next">' + (i === n - 1 ? 'Готово ✓' : 'Далі →') + '</button></div></div>';
@@ -2796,18 +2798,32 @@ body:not(.on-browse) .brand .lede{display:none}
   // runs every frame while the tour is open: the page under it re-renders and scrolls, and the spotlight follows
   function tourPlace(){
     if (!tour || tour.i < 0) return;
-    var hole = tour.el.querySelector(".tour-hole"), tip = tour.el.querySelector(".tour-tip"); if (!hole || !tip) return;
-    var rs = TOUR_STEPS[tour.i].els().filter(Boolean).map(function(x){ return x.getBoundingClientRect(); }).filter(function(r){ return r.width > 0 && r.height > 0; });
+    var mask = tour.el.querySelector(".tour-mask path"), tip = tour.el.querySelector(".tour-tip"); if (!mask || !tip) return;
     var W = window.innerWidth, H = window.innerHeight, pad = 6, tw = tip.offsetWidth, th = tip.offsetHeight;
-    if (!rs.length){ hole.style.display = "none"; tip.className = "tour-tip float"; tip.style.left = Math.round((W - tw)/2) + "px"; tip.style.top = Math.round((H - th)/2) + "px"; tip.style.visibility = ""; tour.key = ""; return; }
-    var l = Math.min.apply(null, rs.map(function(r){ return r.left; })), t = Math.min.apply(null, rs.map(function(r){ return r.top; })),
-        r = Math.max.apply(null, rs.map(function(r){ return r.right; })), b = Math.max.apply(null, rs.map(function(r){ return r.bottom; }));
-    l = Math.max(l - pad, 3); t = Math.max(t - pad, 3); r = Math.min(r + pad, W - 3); b = Math.min(b + pad, H - 3);
-    var key = [l, t, r, b, tw, th, W, H].map(Math.round).join(","); if (key === tour.key) return; tour.key = key;
-    hole.style.display = ""; hole.style.left = l + "px"; hole.style.top = t + "px"; hole.style.width = (r - l) + "px"; hole.style.height = (b - t) + "px";
-    var cx = (l + r)/2, gap = 16, below = b + gap + th <= H - 8, above = t - gap - th >= 8;
+    // a step lights up one or more groups of elements; each group gets its own frame, and the tip hangs off the last one
+    var gs = TOUR_STEPS[tour.i].els(); if (!Array.isArray(gs[0])) gs = [gs];
+    var boxes = gs.map(function(g){
+      var rs = g.filter(Boolean).map(function(x){ return x.getBoundingClientRect(); }).filter(function(r){ return r.width > 0 && r.height > 0; });
+      if (!rs.length) return null;
+      return { l: Math.max(Math.min.apply(null, rs.map(function(r){ return r.left; })) - pad, 3), t: Math.max(Math.min.apply(null, rs.map(function(r){ return r.top; })) - pad, 3),
+               r: Math.min(Math.max.apply(null, rs.map(function(r){ return r.right; })) + pad, W - 3), b: Math.min(Math.max.apply(null, rs.map(function(r){ return r.bottom; })) + pad, H - 3) };
+    }).filter(function(x){ return x && x.r > x.l && x.b > x.t; });
+    // a target taller than the room left for the tip is framed only as far as the tip lets it show
+    if (boxes.length){ var last = boxes[boxes.length - 1], room = H - th - 16 - 12; if (last.b > room && last.t - 16 - th < 8 && room - last.t >= 120) last.b = room; }
+    var key = boxes.map(function(x){ return [x.l, x.t, x.r, x.b].map(Math.round).join(","); }).join(";") + "|" + [tw, th, W, H].join(","); if (key === tour.key) return; tour.key = key;
+    var d = "M0 0H" + W + "V" + H + "H0Z", R = 12, rings = tour.el.querySelectorAll(".tour-ring");
+    boxes.forEach(function(x, k){
+      var w = x.r - x.l, h = x.b - x.t, q = Math.min(R, w/2, h/2);
+      d += "M" + (x.l + q) + " " + x.t + "h" + (w - 2*q) + "a" + q + " " + q + " 0 0 1 " + q + " " + q + "v" + (h - 2*q) + "a" + q + " " + q + " 0 0 1 " + (-q) + " " + q + "h" + (-(w - 2*q)) + "a" + q + " " + q + " 0 0 1 " + (-q) + " " + (-q) + "v" + (-(h - 2*q)) + "a" + q + " " + q + " 0 0 1 " + q + " " + (-q) + "Z";
+      var ring = rings[k]; if (!ring){ ring = document.createElement("div"); ring.className = "tour-ring"; tour.el.insertBefore(ring, tip); }
+      ring.style.left = x.l + "px"; ring.style.top = x.t + "px"; ring.style.width = w + "px"; ring.style.height = h + "px";
+    });
+    for (var k = boxes.length; k < rings.length; k++) rings[k].remove();
+    mask.setAttribute("d", d);
+    if (!boxes.length){ tip.className = "tour-tip float"; tip.style.left = Math.round((W - tw)/2) + "px"; tip.style.top = Math.round((H - th)/2) + "px"; tip.style.visibility = ""; return; }
+    var a = boxes[boxes.length - 1], cx = (a.l + a.r)/2, gap = 16, below = a.b + gap + th <= H - 8, above = a.t - gap - th >= 8;
     var x = Math.min(Math.max(12, cx - tw/2), W - tw - 12), y, cls;
-    if (below){ y = b + gap; cls = "below"; } else if (above){ y = t - gap - th; cls = "above"; } else { y = H - th - 12; cls = "float"; }
+    if (below){ y = a.b + gap; cls = "below"; } else if (above){ y = a.t - gap - th; cls = "above"; } else { y = H - th - 12; cls = "float"; }
     tip.className = "tour-tip " + cls; tip.style.left = Math.round(x) + "px"; tip.style.top = Math.round(y) + "px"; tip.style.setProperty("--ax", Math.round(Math.min(Math.max(18, cx - x - 7), tw - 32)) + "px"); tip.style.visibility = "";
   }
   $("tourAgain").addEventListener("click", function(){ tourStart(); });
