@@ -8,7 +8,7 @@
 | `models.csv` | модель (`model_key`), `ria_model_id` | наша назва + id AUTO.RIA |
 | `generations.csv` | наше покоління, роки, `ria_generation_ids` (через `;`, рестайлінг у RIA окремим id), `tags` | наше + id AUTO.RIA |
 | `engines.csv` | варіант мотора: паливо, об'єм, к.с., основні коробка й привід, характеристики; `gearboxes`, `drives`, `ria_modification_ids` | наше + AUTO.RIA |
-| `ownership.csv` | страховка, сервіс, шини, нотатки на варіант мотора | наше |
+| `ownership.csv` | на варіант мотора: `price_source` (звідки ціна), `costs_estimated` (витрати оцінено за правилом), нотатки | наше + `ria_new_years.py` |
 | `years.csv` | варіант мотора + рік: `id` для сайту, ціна, ремонти, нова ціна; `overrides` (JSON) для значень, що в цьому році відрізняються від варіанта мотора | AUTO.RIA (ціни) + наше |
 
 Колонки кожного файлу, одиниці й допустимі значення — у [`../SCHEMA.md`](../SCHEMA.md) (зі схеми `../schema.json`).

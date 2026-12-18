@@ -11,11 +11,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CAT = ROOT / "data" / "catalog"
 COLUMNS = ["id", "starred", "tags", "name", "year", "fuel", "body", "size", "price_usd", "price_checked",
-           "depreciation_pct_per_year", "buying_cost_usd", "fuel_use_per_100km", "phev_kwh_per_100km",
-           "phev_electric_share_pct", "insurance_usd", "servicing_usd", "repairs_usd", "tyres_usd", "hp",
+           "depreciation_pct_per_year", "fuel_use_per_100km", "phev_kwh_per_100km",
+           "phev_electric_share_pct", "repairs_usd", "hp",
            "accel_0_100_s", "drive", "engine", "battery_kwh", "range_km", "range_official_km", "range_standard", "clearance_mm", "seats", "length_m",
            "notes", "new_price_usd", "engine_cc", "lux_tax_max_age", "brand", "model", "generation",
-           "modification", "gearbox", "ria"]
+           "modification", "gearbox", "ria", "price_source", "costs_estimated"]
 
 
 INTERNAL_TAGS = {"мало даних"}  # службовий тег шару (нова модель з RIA), на сайт не йде
@@ -29,7 +29,9 @@ def load(name, key):
     return {r[key]: r for r in csv.DictReader(open(CAT / name, encoding="utf-8"))}
 
 
-EST_MARK = "оцінено за класом"  # рядки, для яких витрати не розібрано вручну
+def is_est(r):
+    """Витрати рядка оцінено за правилом, а не розібрано вручну (ownership.csv costs_estimated)."""
+    return r["costs_estimated"] == "yes"
 
 
 def num(v):
@@ -45,7 +47,7 @@ def is_premium(name, brands):
 
 
 def estimate_costs(out):
-    """Знецінення й ремонти для рядків «оцінено за класом» — за тими ж правилами, що й для ручних рядків.
+    """Знецінення й ремонти для рядків з costs_estimated=yes — за тими ж правилами, що й для ручних рядків.
 
     Ремонти: ручні рядки мають типову суму, що росте з віком (бензин/дизель/гібрид 250 + 45 $ за рік віку,
     електро 220 + 39 $), преміум-марки ×1,6. Тим самим правилом рахуємо й оцінені.
@@ -55,8 +57,8 @@ def estimate_costs(out):
     """
     year_now = int(str(json.load(open(ROOT / "defaults.json", encoding="utf-8")).get("updated", "2026"))[:4])
     prem = json.load(open(ROOT / "defaults.json", encoding="utf-8"))["estimateRules"]["servicing"]["premiumBrands"]
-    est = [r for r in out if EST_MARK in (r["notes"] or "")]
-    cur = [r for r in out if EST_MARK not in (r["notes"] or "")]
+    est = [r for r in out if is_est(r)]
+    cur = [r for r in out if not is_est(r)]
     age = lambda r: max(year_now - int(r["year"]), 0)
     bucket = lambda r: min(age(r) // 3, 5)
     grp = lambda r: r["fuel"] if r["fuel"] in ("ev", "phev") else "ice"
@@ -143,26 +145,6 @@ def fill_cc(out, engines):
 LUX_BRANDS = {"Mercedes": ("Mercedes", "Mercedes-Benz", "Mercedes-AMG", "Mercedes-Maybach"), "BMW": ("BMW", "BMW Alpina"),
               "Range Rover": ("Land Rover",), "Land Rover": ("Land Rover",), "GMC": ("GMC", "GMC Hummer", "GMC Yukon"),
               "Ineos": ("Ineos", "Ineos Grenadier")}
-LUX_FUEL = [("phev", ("phev", "плагін")), ("petrol", ("mhev", "м'ягкий")), ("hybrid", ("гібрид",)),
-            ("petrol", ("бензин",)), ("diesel", ("дизель",)), ("ev", ("електро",))]
-
-
-def lux_fuel(t):
-    t = t.lower()
-    for f, keys in LUX_FUEL:
-        if any(k in t for k in keys):
-            return f
-    return ""
-
-
-def lux_cc(v):
-    v = str(v).strip()
-    if v.endswith("*"):
-        return num(v[:-1])
-    x = num(v.replace(",", "."))
-    return x * 1000 if x else None
-
-
 GENERIC = {"бензин", "дизель", "електро", "гібрид", "плагін-гібрид", "газ", "xdrive", "4matic", "quattro", "awd", "sedan", "coupe"}
 
 
@@ -202,7 +184,7 @@ def fill_lux_tax(out):
     lux_min = lux_min_usd()
     n = 0
     for r in out:
-        if EST_MARK not in (r["notes"] or "") or r["lux_tax_max_age"] not in ("", "0"):
+        if not is_est(r) or r["lux_tax_max_age"] not in ("", "0"):
             continue
         brands = LUX_BRANDS.get(r["brand"], (r["brand"],))
         model = (r["model"] or "").strip()
@@ -224,8 +206,8 @@ def fill_lux_tax(out):
         for x in lst:
             if x["brand"] not in brands or not pat.search(x["model"]):
                 continue
-            f = lux_fuel(x["fuel"])
-            if f and f != r["fuel"] and not (f == "petrol" and r["fuel"] == "diesel" and "м" in x["fuel"].lower()[:3]):
+            f = x["fuel"]  # коди переліку: як у нас + mhev (м’який гібрид = бензин чи дизель)
+            if f != r["fuel"] and not (f == "mhev" and r["fuel"] in ("petrol", "diesel")):
                 continue
             xn = code_numbers(x["model"])
             if nums and xn and not nums & xn:
@@ -233,10 +215,10 @@ def fill_lux_tax(out):
             xw = words(x["model"])
             if r["fuel"] == "ev" and not mwords & xw:
                 continue
-            if (xw & {"rs", "amg"}) - mwords - words(model):
-                continue  # у переліку лише спортивна версія (RS, AMG)
+            if (xw & {"rs", "amg", "svr"}) - mwords - words(model):
+                continue  # у переліку лише спортивна версія (RS, AMG, SVR)
             if r["fuel"] != "ev":
-                xc = lux_cc(x["volume"])
+                xc = num(x["engine_cc"])
                 if not cc or not xc or abs(cc - xc) > 150:
                     continue
             if num(x["max_age"]):

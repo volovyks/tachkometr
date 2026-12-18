@@ -153,7 +153,7 @@ def check_file(rep, schema, rel, spec, tables):
         return
     cols = column_defs(schema, spec)
     for c in cols:
-        c["_raw"] = spec.get("raw", False)
+        c["_raw"] = spec.get("raw", False) or c.get("raw", False)
     names = [c["name"] for c in cols]
     reader = csv.reader(text.splitlines())
     head = next(reader, [])

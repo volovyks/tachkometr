@@ -4,7 +4,7 @@
     "CSV: UTF-8 без BOM, розділювач кома, перший рядок — заголовок, кінець рядка LF, у кінці файлу перевід рядка. Порядок колонок фіксований (як у цій схемі).",
     "Порожня клітинка = значення невідоме або не стосується цього авто. Нулів-заглушок замість «невідомо» не ставимо.",
     "Числа з крапкою (7.5, а не 7,5), без пробілів, одиниць і знаків валют. Одиниця — у назві колонки: _usd (долари США), _pct (відсотки, 0–100), _km, _mm, _m, _cc (см³), _kwh, _s, _per_100km; hp — кінські сили.",
-    "Гроші в CSV — у доларах США; суми з законів у defaults.json — у гривнях і мають суфікс Uah (виняток: estimateRules.osago, див. defaults).",
+    "Гроші в CSV — у доларах США; суми з законів у defaults.json — у гривнях і мають суфікс Uah.",
     "Дати — РРРР-ММ-ДД. Роки — чотири цифри.",
     "Списки в одній клітинці — через «;» без пробілів, без повторів. id модифікацій RIA — за зростанням, у ria_generation_ids основне покоління перше, gearboxes — у порядку manual, auto, robot, cvt, none.",
     "Коди (fuel, body, size, gearbox, drive, range_standard) — латиницею з фіксованого переліку; підписи українською робить сайт.",
@@ -18,7 +18,7 @@
     "generation_id": {"type": "slug", "desc": "Ключ покоління (зазвичай model_key + код покоління)"},
     "generation": {"type": "text", "desc": "Підпис покоління: код (W205, J12) або «N-го покоління (код)»; порожньо, якщо в моделі одне покоління"},
     "year_from": {"type": "int", "min": 1950, "max": "NEXT_YEAR", "desc": "Перший модельний рік"},
-    "year_to": {"type": "int", "min": 1950, "max": "NEXT_YEAR", "desc": "Останній модельний рік; порожньо — випускається досі або невідомо"},
+    "year_to": {"type": "int", "min": 1950, "max": "NEXT_YEAR", "desc": "Останній модельний рік; порожньо — випускається досі (у RIA немає року кінця)"},
     "engine_id": {"type": "slug", "desc": "Ключ варіанта мотора: generation_id--мотор"},
     "modification": {"type": "text", "desc": "Назва версії в межах покоління (2.0 TDI, 330i xDrive, 77 kWh)"},
     "id": {"type": "slug", "pattern": "^[a-z0-9][a-z0-9.+_-]*$", "desc": "Сталий id версії певного року для сайту. Не змінювати: на нього посилаються збережені порівняння"},
@@ -49,11 +49,9 @@
     "drives": {"type": "list", "values": ["2WD", "FWD", "RWD", "AWD"], "order": "alpha", "desc": "Усі приводи за AUTO.RIA; 2WD — RIA не каже, що повний, але й не уточнює, передній чи задній"},
     "ria_modification_ids": {"type": "list", "item": "int", "order": "numeric", "desc": "id модифікацій AUTO.RIA, з яких складено мотор"},
     "source": {"type": "enum", "values": ["ria"], "desc": "ria — мотор додано автоматично з довідника AUTO.RIA; порожньо — додано й розібрано вручну"},
-    "insurance_usd": {"type": "int", "unit": "$ на рік", "min": 0, "max": 20000, "desc": "Стара сума страховки; сайт бере її лише для авто без відомого об’єму двигуна (інакше ОСЦПВ за правилом)"},
-    "servicing_usd": {"type": "int", "unit": "$ на рік", "min": 0, "max": 20000, "legacy": true, "desc": "Стара сума ТО; сайт її не використовує (рахує за estimateRules.servicing)"},
-    "tyres_usd": {"type": "int", "unit": "$ на рік", "min": 0, "max": 10000, "legacy": true, "desc": "Стара сума шин; сайт рахує за estimateRules.tyres"},
-    "buying_cost_usd": {"type": "int", "unit": "$ разово", "min": 0, "max": 50000, "legacy": true, "desc": "Стара сума разових витрат на купівлю; сайт рахує за builtIn.swapIce / swapEv"},
-    "notes": {"type": "text", "desc": "Примітка для картки. Службові фрази, які читають скрипти й сайт: «оцінено за класом» (витрати оцінено за правилом — позначка «оцінка»), «Ціна: AUTO.RIA…» (ціну оновлює scripts/ria_prices.py)"},
+    "notes": {"type": "text", "desc": "Примітка для картки, лише для людей: скрипти й сайт її не розбирають"},
+    "price_source": {"type": "enum", "values": ["ria-fuel", "ria-other-fuel", "ria-model-year"], "desc": "Звідки ціна рядка, доданого з AUTO.RIA: ria-fuel — медіана оголошень моделі за роком і пальним (без поділу за об’ємом); ria-other-fuel — оцінка з ціни іншого пального; ria-model-year — медіана за моделлю й роком. Порожньо — ціну задано вручну. Ціни ria-fuel і ria-model-year оновлює scripts/ria_prices.py; сайт показує джерело в картці"},
+    "costs_estimated": {"type": "enum", "values": ["yes"], "desc": "yes — знецінення, ремонти й витрату оцінено за правилом (клас, вік, марка), а не розібрано вручну; сайт ставить позначку «оцінка». build_cars.py дораховує такі рядки"},
     "starred": {"type": "enum", "values": ["yes"], "desc": "yes — авто було в початковому списку порівняння старих збережень; інакше порожньо"},
     "tags": {"type": "list", "desc": "Мітки для пошуку через «;»"},
     "price_usd": {"type": "int", "unit": "$", "min": 100, "max": 5000000, "desc": "Ринкова ціна вживаного авто цього року зараз (медіана оголошень AUTO.RIA або вручну)"},
@@ -101,11 +99,11 @@
                   "gearboxes", "drives", "ria_modification_ids", "source"]
     },
     "data/catalog/ownership.csv": {
-      "desc": "Витрати на утримання й примітки на варіант мотора",
-      "source": "вручну",
+      "desc": "На варіант мотора: звідки ціна, чи оцінено витрати за правилом, примітка",
+      "source": "вручну або scripts/ria_new_years.py",
       "key": ["engine_id"],
       "refs": {"engine_id": "data/catalog/engines.csv"},
-      "columns": ["engine_id", "insurance_usd", "servicing_usd", "tyres_usd", "notes"]
+      "columns": ["engine_id", "price_source", "costs_estimated", "notes"]
     },
     "data/catalog/years.csv": {
       "desc": "Рік випуску мотора: id для сайту, ціна, ремонти, нова ціна",
@@ -114,20 +112,20 @@
       "unique": [["engine_id", "year"]],
       "refs": {"engine_id": "data/catalog/engines.csv"},
       "required": ["engine_id", "id", "name", "year", "price_usd", "repairs_usd"],
-      "columns": ["engine_id", "id", "starred", "name", "year", "price_usd", "price_checked", "buying_cost_usd", "repairs_usd", "new_price_usd", "overrides"]
+      "columns": ["engine_id", "id", "starred", "name", "year", "price_usd", "price_checked", "repairs_usd", "new_price_usd", "overrides"]
     },
     "data/catalog/lux_tax_2026.csv": {
-      "desc": "Перелік Мінекономіки для податку на розкіш, як опубліковано (lux_tax_РРРР.csv на кожен рік)",
-      "source": "me.gov.ua, xlsx «Перелік легкових автомобілів…»; значення переписано без змін",
+      "desc": "Перелік Мінекономіки для податку на розкіш (lux_tax_РРРР.csv на кожен рік), у наших кодах",
+      "source": "me.gov.ua, xlsx «Перелік легкових автомобілів…» → CSV → scripts/lux_tax_import.py",
       "glob": "data/catalog/lux_tax_*.csv",
-      "raw": true,
       "columns": [
         {"name": "brand", "desc": "Марка, як у переліку"},
-        {"name": "model", "type": "text", "trim": false, "desc": "Модель, як у переліку"},
+        {"name": "model", "type": "text", "desc": "Модель, як у переліку (пробіли нормалізовано)"},
         {"name": "max_age", "type": "int", "unit": "років", "min": 1, "max": 5, "desc": "До скількох років модель у переліку"},
-        {"name": "volume", "type": "text", "desc": "Об’єм, як у переліку: літри (2.0) або см³ із зірочкою (5203*)"},
-        {"name": "fuel", "type": "text", "desc": "Пальне словами з переліку (Бензин, Дизель, PHEV гібрид…); build_cars.py зводить до кодів"},
-        {"name": "similar", "type": "text", "desc": "Порожньо (колонка з переліку)"}
+        {"name": "fuel", "type": "enum", "values": ["petrol", "diesel", "hybrid", "mhev", "phev", "ev"], "desc": "Пальне: наші коди + mhev (м’який гібрид; збігається з petrol і diesel)"},
+        {"name": "engine_cc", "type": "int", "unit": "см³", "min": 500, "max": 9000, "desc": "Об’єм; порожньо для електро"},
+        {"name": "fuel_raw", "type": "text", "trim": false, "raw": true, "desc": "Пальне словами, як у переліку"},
+        {"name": "volume_raw", "type": "text", "desc": "Об’єм, як у переліку: літри (2.0) або см³ із зірочкою (5203*)"}
       ]
     },
     "data/catalog/ria/ria_models.csv": {
@@ -172,11 +170,11 @@
       "key": ["id"],
       "required": ["id", "name", "year", "fuel", "body", "size", "price_usd", "depreciation_pct_per_year", "fuel_use_per_100km", "repairs_usd", "brand", "model"],
       "columns": ["id", "starred", "tags", "name", "year", "fuel", "body", "size", "price_usd", "price_checked",
-                  "depreciation_pct_per_year", "buying_cost_usd", "fuel_use_per_100km", "phev_kwh_per_100km",
-                  "phev_electric_share_pct", "insurance_usd", "servicing_usd", "repairs_usd", "tyres_usd", "hp",
+                  "depreciation_pct_per_year", "fuel_use_per_100km", "phev_kwh_per_100km",
+                  "phev_electric_share_pct", "repairs_usd", "hp",
                   "accel_0_100_s", "drive", "engine", "battery_kwh", "range_km", "range_official_km", "range_standard", "clearance_mm", "seats", "length_m",
                   "notes", "new_price_usd", "engine_cc", "lux_tax_max_age", "brand", "model", "generation",
-                  "modification", "gearbox", "ria"]
+                  "modification", "gearbox", "ria", "price_source", "costs_estimated"]
     }
   },
   "defaults": {
@@ -266,12 +264,12 @@
       "estimateRules.tyres.baseEv": {"type": "number", "unit": "$ на рік", "min": 0},
       "estimateRules.tyres.pricePer": {"type": "number", "unit": "$ ціни на $1", "min": 1},
       "estimateRules.tyres.suvExtra": {"type": "number", "unit": "$ на рік", "min": 0},
-      "estimateRules.osago": {"type": "object", "desc": "ОСЦПВ за об’ємом двигуна, у ГРИВНЯХ на рік (київські ціни; єдиний блок estimateRules не в доларах)"},
-      "estimateRules.osago.uptoCc1600": {"type": "number", "unit": "грн на рік", "min": 100, "max": 100000},
-      "estimateRules.osago.uptoCc2000": {"type": "number", "unit": "грн на рік", "min": 100, "max": 100000},
-      "estimateRules.osago.uptoCc3000": {"type": "number", "unit": "грн на рік", "min": 100, "max": 100000},
-      "estimateRules.osago.overCc3000": {"type": "number", "unit": "грн на рік", "min": 100, "max": 100000},
-      "estimateRules.osago.ev": {"type": "number", "unit": "грн на рік", "min": 100, "max": 100000},
+      "estimateRules.osagoUah": {"type": "object", "desc": "ОСЦПВ за об’ємом двигуна, у гривнях на рік (київські ціни)"},
+      "estimateRules.osagoUah.uptoCc1600": {"type": "number", "unit": "грн на рік", "min": 100, "max": 100000},
+      "estimateRules.osagoUah.uptoCc2000": {"type": "number", "unit": "грн на рік", "min": 100, "max": 100000},
+      "estimateRules.osagoUah.uptoCc3000": {"type": "number", "unit": "грн на рік", "min": 100, "max": 100000},
+      "estimateRules.osagoUah.overCc3000": {"type": "number", "unit": "грн на рік", "min": 100, "max": 100000},
+      "estimateRules.osagoUah.ev": {"type": "number", "unit": "грн на рік", "min": 100, "max": 100000},
       "previousStarred": {"type": "list", "item": "text", "desc": "id авто, що були в початковому порівнянні до 16.12.2026 (для старих збережень)"},
       "previousStarredNote": {"type": "text"},
       "currency": {"type": "object"},
