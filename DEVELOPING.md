@@ -2,6 +2,7 @@
 
 Як влаштований код ТачкоМетра і як його змінювати, нічого не зламавши.
 Що сайт робить і як оновлювати дані — у [README.md](README.md) і [UPDATING.md](UPDATING.md).
+Дизайн-токени (кольори, шрифти, радіуси, кнопки) — у [README.md](README.md#стилі-дизайн-токени), правила поведінки інтерфейсу — у [UX.md](UX.md).
 
 ## Коротко
 
@@ -12,7 +13,7 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 ```
 
 Без `make`: команди — у [Makefile](Makefile), кожна з них — один рядок `python3 …` чи `node …`.
-Для сайту, даних і розрахунку потрібні лише Python 3 і Node 18+ (CI бере Python 3.12 і Node 22), без `pip`/`npm install`.
+Для сайту, даних і розрахунку потрібні лише Python 3 і Node 22+ (`node --test` з шаблоном файлів; CI бере Python 3.12 і Node 22), без `pip`/`npm install`.
 Лінтер (`ruff`) — за бажанням, див. нижче. Лише для перевірок у браузері — `npm ci` (Playwright), `make ui`.
 
 ## Файли
@@ -30,7 +31,7 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 | Перевірка розрахунку | `tests/*.test.js`, `tests/lib/`, `tests/fixtures/` | руками; див. [tests/README.md](tests/README.md) |
 | Перевірки інтерфейсу в браузері (Playwright) | `tests/ui/`, `playwright.config.js`, `package.json` | руками; див. [tests/ui/README.md](tests/ui/README.md) |
 | Схема даних | `data/schema.json`, [data/SCHEMA.md](data/SCHEMA.md) | руками; перевіряє `scripts/validate_data.py` |
-| CI | `.github/workflows/check.yml` (дані й розрахунок), `ui.yml` (браузер), `site-data.yml` (перезбирає `cars.min.json`) | руками |
+| CI | `.github/workflows/check.yml` (дані й розрахунок), `ui.yml` (браузер), `site-data.yml` (перезбирає `cars.min.json`), `snapshots.yml` (оновлює знімки екрана, запуск вручну) | руками |
 
 Згенеровані файли (`cars.csv`, `cars.min.json`) руками не редагують. Мітки `?v=…` біля `styles.css` і `app.js`
 в `index.html` ставить `scripts/stamp_assets.py` (на `main` — GitHub Action), руками їх теж не міняють: наступна збірка перезапише правку,
@@ -86,9 +87,11 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 | `ria_catalog.py` → `ria_map.py` → `ria_add_missing.py` | поповнення довідника з AUTO.RIA |
 | `ria_regen.py` (з `generations_tidy.py`), `ria_new_years.py` | перегрупування моторів RIA; нові роки |
 | `popularity.py` | сортування «Популярність» у `defaults.json` |
+| `lux_tax_import.py` | раз на рік: перелік авто з податком на розкіш → `data/catalog/lux_tax_РРРР.csv` (див. UPDATING.md) |
+| `validate_data.py` | перевірка даних за `data/schema.json`; `--doc` перезбирає `data/SCHEMA.md` |
 | `archive/` | одноразові, вже виконані: `catalog_split.py` (розклав `cars.csv` на довідник), `accel_from_autoevolution.py` (0–100), `split_index.py` (виніс стилі й код з `index.html` у `styles.css` і `app.js`). Лишені як історія того, звідки взялися дані |
 | `stamp_assets.py` | мітки версій `?v=…` для `styles.css` і `app.js`, щоб браузер не змішав новий `index.html` зі старим кешованим `app.js` |
-| `sync.sh` | копіює файли, експортовані з Claude-артефакту, у репозиторій: старий односторінковий `index.html` ділить на три файли, перезбирає `cars.min.json` і мітки версій. Нічого не комітить і не пушить: далі гілка й PR |
+| `sync.sh` | копіює файли, експортовані з Claude-артефакту, у репозиторій: старий односторінковий `index.html` ділить на три файли, перезбирає `cars.min.json` і мітки версій. `cars.csv` не копіює: він збирається з `data/catalog/`. Нічого не комітить і не пушить: далі гілка й PR |
 
 Кеш AUTO.RIA за замовчуванням — `/mnt/project-files/ria-cache` (змінна `RIA_CACHE`); на іншій машині задайте свою теку.
 
