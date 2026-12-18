@@ -854,7 +854,7 @@ body:not(.on-browse) .brand .lede{display:none}
         </div>
         <div class="bmain">
           <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount" role="status"></span><button type="button" class="freset" data-freset hidden>Скинути фільтри</button></h3>
-            <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="total" id="bsortTotal">Вартість/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
+            <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="pop">Популярність</option><option value="total" id="bsortTotal">Вартість/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
           <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель, у картці оберете покоління, модифікацію й рік. Версії, додані до порівняння, стоять угорі. ≈ — ціну ще не звіряли з оголошеннями.</p>
           <div id="carList"><div id="restList"><div class="skel" aria-hidden="true"><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div></div></div></div>
         </div>
@@ -1107,6 +1107,7 @@ body:not(.on-browse) .brand .lede{display:none}
     if (typeof d.feedbackUrl === "string" && /^https:\/\//.test(d.feedbackUrl)){ $("fbLink").href = d.feedbackUrl; $("fbWrap").hidden = false;
       document.querySelectorAll("[data-fb]").forEach(function(a){ a.href = d.feedbackUrl; a.hidden = false; }); }
     var upd = /^(\d{4})-/.exec(String(d.updated || "")); if (upd) NOW_YEAR = +upd[1]; // ages are counted from the year of the price data
+    if (d.popularity && typeof d.popularity === "object") POP = d.popularity;
     if (Array.isArray(d.previousStarred)) PREV_STARRED = d.previousStarred.map(String);
     var cu = d.currency;
     if (cu && typeof cu === "object"){
@@ -1268,7 +1269,7 @@ body:not(.on-browse) .brand .lede{display:none}
   function label(c){ return c.name + (c.year > 0 ? " " + c.year : ""); }
   var DEFAULTS = {
     shared: {years:3, km:15000, gbo:0, newFirst:16, refKm:15000, mileSens:2, repMult:1, rate:4.5, fuelPrice:1.73, dieselPrice:2.01, lpgPrice:1.29, elecPrice:0.095, pubPrice:0.53, homeShare:60, cityShare:50, svcMode:0, night:1, nightFactor:0.5, phevReal:0.75, kasko:0, sellPct:3, pensionUah:[549120, 965120], pensionPct:[3, 4, 5], repGrow:45, repCapPct:35, repCapMin:400, kaskoMini:200, kaskoPct:3, parkMonth:25, swapIce:500, swapEv:1000, luxTax:552, luxMin:71500, depStep:0.3, depFloor:5, gboCost:550, gboCostDI:1100, gboService:30, gboUse:20, evExtra:18, dieselReal:12},
-    filter: {type:[], body:[], size:[], fuel:[], country:[], brand:[], price:[], acc:[], hp:[], tags:[], q:"", sort:"total", bsort:"total"},
+    filter: {type:[], body:[], size:[], fuel:[], country:[], brand:[], price:[], acc:[], hp:[], tags:[], q:"", sort:"total", bsort:"pop"},
     editing: "",
     currency: "USD",
     period: "year",
@@ -1825,7 +1826,7 @@ body:not(.on-browse) .brand .lede{display:none}
     st.filter = {type: [], body: multi(f.body, function(x){ return !!BODY_F[x]; }), size: multi(f.size, function(x){ return !!SIZE_F[x]; }), fuel: multi(f.fuel, function(x){ return !!FUELS[x]; }),
                  country: [], brand: multi(f.brand, function(x){ return !!BRANDS[x]; }),
                  price: multi(f.price, isBand(priceBands().length)), acc: multi(f.acc, isBand(ACC_BANDS.length)), hp: [], tags: multi(f.tags, function(x){ return !!x; }),
-                 q: typeof f.q === "string" ? f.q : "", sort: ["total","value","acc","name"].indexOf(f.sort) >= 0 ? f.sort : "total", bsort: ["total","value","acc","hp","year","name"].indexOf(f.bsort) >= 0 ? f.bsort : "total"};
+                 q: typeof f.q === "string" ? f.q : "", sort: ["total","value","acc","name"].indexOf(f.sort) >= 0 ? f.sort : "total", bsort: ["pop","total","value","acc","hp","year","name"].indexOf(f.bsort) >= 0 ? f.bsort : "pop"};
     st.editing = DEFAULT_BY[s.editing] ? s.editing : (st.cars[0] ? st.cars[0].id : "");
     state = st;
   }
@@ -2127,7 +2128,11 @@ body:not(.on-browse) .brand .lede{display:none}
       (sugg.length ? '<div class="tagsugg">Ваші теги: ' + sugg.map(function(k){ return '<button type="button" class="utag" style="--tc:' + tagHue(k) + '" data-addtag="' + esc(all[k]) + '">' + esc(all[k]) + '</button>'; }).join("") + '</div>' : ''); }
   function perfText(c){ var p = []; if (c.hp > 0) p.push(c.hp + " к.с."); if (c.acc > 0) p.push(plain(c.acc) + " с"); return p.join(", "); }
   var lastResults = {};
+  // listings on AUTO.RIA per model, from defaults.json; models without a figure go last
+  var POP = {};
+  function popOf(c){ return POP[c.brand + "|" + c.model] || 0; }
   var BSORTS = {
+    pop:   function(a, b){ return popOf(b) - popOf(a) || lastResults[a.id].total - lastResults[b.id].total; },
     total: function(a, b){ return lastResults[a.id].total - lastResults[b.id].total; },
     value: function(a, b){ return a.value - b.value; },
     acc:   function(a, b){ return (a.acc > 0 ? a.acc : 99) - (b.acc > 0 ? b.acc : 99); },
@@ -2148,7 +2153,7 @@ body:not(.on-browse) .brand .lede{display:none}
     }
     // the figure the list is sorted by goes first: yearly cost when sorting by it, the purchase price otherwise
     function priceCell(buy, year){
-      var byYear = (state.filter.bsort || "total") === "total" && year;
+      var byYear = /^(pop|total)$/.test(state.filter.bsort || "pop") && year;
       return '<span class="price">' + esc(byYear ? year : buy) + (year ? '<small>' + esc(byYear ? buy + " покупка" : year) + '</small>' : '') + '</span>';
     }
     // one row per model: the variants that pass the filters and search are folded into it, and the row shows the best of them for the chosen sort
@@ -2235,7 +2240,7 @@ body:not(.on-browse) .brand .lede{display:none}
   // ---- ranking ----
   var rankLimit = 30;
   // the comparison follows the catalog's sort
-  function sortCars(cars, results){ return cars.slice().sort(BSORTS[state.filter.bsort] || BSORTS.total); }
+  function sortCars(cars, results){ return cars.slice().sort(state.filter.bsort !== "pop" && BSORTS[state.filter.bsort] || BSORTS.total); }
 
   function renderRanking(results){
     var sel = selectedCars();
@@ -2461,8 +2466,8 @@ body:not(.on-browse) .brand .lede{display:none}
     if (resKey === lastResKey && lastResults) results = lastResults;
     else { results = {}; state.cars.forEach(function(c){ results[c.id] = calc(c); }); lastResKey = resKey; }
     lastResults = results;
-    if (!BSORTS[state.filter.bsort]) state.filter.bsort = "total";
-    if ($("bsort").value !== (state.filter.bsort || "total")) $("bsort").value = state.filter.bsort || "total";
+    if (!BSORTS[state.filter.bsort]) state.filter.bsort = "pop";
+    if ($("bsort").value !== (state.filter.bsort || "pop")) $("bsort").value = state.filter.bsort || "pop";
     // only the visible tab is drawn; switching tabs calls render() again
     if (!$("pane-browse").hidden){ renderFilters(); renderList(); }
     if (!$("pane-compare").hidden){ syncSegs(); renderStarred(results); renderRanking(results); renderCumulative(results); renderRadar(results); }
