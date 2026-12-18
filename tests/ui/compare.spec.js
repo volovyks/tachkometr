@@ -1,9 +1,9 @@
-// Порівняння: порожній стан, авто з каталогу, таблиця, роки й пробіг, прибирання, збереження між візитами.
+// Comparison: empty state, cars from the catalog, table, years and mileage, removing, keeping between visits.
 "use strict";
 const { test, expect, openApp, openCard, goTab, savedWith, starredIds, money, pickCars, expectNoSideScroll } = require("./helpers");
 
 const cmpCols = (page) => page.locator("#starCmp table.cmp thead th:not(:first-child)");
-/** Значення рядка таблиці порівняння за підписом (перша колонка). */
+/** Values of a comparison table row by its label (first column). */
 const cmpRow = (page, label) => page.locator("#starCmp table.cmp tbody tr").filter({ has: page.locator("td:first-child", { hasText: label }) }).first();
 async function yearlyCosts(page) {
   return (await cmpRow(page, /^Вартість на (рік|місяць)$/).locator("td:not(:first-child)").allTextContents()).map(money);
@@ -37,7 +37,7 @@ test.describe("порівняння", () => {
     await expect(cmpCols(page)).toHaveCount(2);
     const costs = await yearlyCosts(page);
     expect(costs.every((v) => v > 0)).toBe(true);
-    // найдешевше в рядку виділене
+    // the cheapest in a row is highlighted
     await expect(cmpRow(page, /^Вартість на рік$/).locator("td.best")).toHaveCount(1);
     await expect.poll(async () => (await starredIds(page)).sort()).toEqual(ids.sort());
     await expectNoSideScroll(page);
@@ -62,7 +62,7 @@ test.describe("порівняння", () => {
     const c1 = await yearlyCosts(page);
     await page.locator('#cmpBar button[data-years="10"]').click();
     await expect.poll(async () => (await yearlyCosts(page)).join()).not.toBe(c1.join());
-    // ті самі кнопки в налаштуваннях показують той самий вибір
+    // the same buttons in settings show the same choice
     await goTab(page, "settings");
     await expect(page.locator('#pane-settings button[data-km="30000"]')).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator('#pane-settings button[data-years="10"]')).toHaveAttribute("aria-pressed", "true");

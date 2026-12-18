@@ -253,7 +253,7 @@
       if (!BODIES[c.body]) c.body = "sedan";
       if (!SIZES[c.size]) c.size = defaultSize(c.body);
       if (c.gen) c.gen = genUa(c.gen);
-      c.est = o.est === "yes"; // витрати оцінено за правилом (клас, вік, марка), а не розібрано вручну
+      c.est = o.est === "yes"; // costs estimated by rule (class, age, brand), not worked out by hand
       if (!o.notes && PRICE_SRC[o.src]) o.notes = "Ціна: AUTO.RIA, " + PRICE_SRC[o.src] + "." + (c.est ? " Витрати оцінено за класом авто." : "");
       if (o.notes) NOTES[c.id] = o.notes;
       out.push(c);
@@ -530,7 +530,7 @@
       '<div class="dtbar"><span class="dtbn">' + esc(label(c)) + '</span><button type="button" class="dtx" data-dt-close aria-label="Закрити">' + ico("x") + '</button></div>' +
       '<button type="button" class="dtx2" data-dt-close aria-label="Закрити" title="Закрити (Esc)">' + ico("x") + '</button><div class="head">' + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3 id="dtTitle"><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span><button type="button" class="copy ib" data-copy="' + esc(label(c)) + '">' + ico("copy") + '<span class="cl">Копіювати назву</span></button><button type="button" class="copy ib" data-copy="' + esc(carUrl(c)) + '" title="Скопіювати посилання на цю версію">' + ico("link") + '<span class="cl">Копіювати посилання</span></button>' + '</div>' +
       '</div></div><div class="dtcols"><div class="dtl">' + pickerHtml(c) +
-      '<div class="resrow"><div class="resn"><p class="big">' + esc(pm(x.total)) + ' <span style="font-size:1rem; font-weight:400; color:var(--muted); font-stretch:100%">' + perW() + '</span></p>' +
+      '<div class="resrow"><div class="resn"><p class="big">' + esc(pm(x.total)) + ' <span class="per">' + perW() + '</span></p>' +
       '<p class="sub">' + (perN() === 12 ? esc(money(x.total)) + ' на рік' : esc(money(x.total/12)) + ' на місяць') + (x.perKm !== null ? ', ' + esc(money(x.perKm, 2)) + ' за км' : '') + '. ' + diff + '</p></div>' +
       '<button type="button" class="cmpb' + (c.star ? ' on' : '') + '" data-star="' + esc(c.id) + '" aria-pressed="' + !!c.star + '" title="' + (c.star ? 'Натисніть, щоб прибрати з порівняння' : 'Додати цю версію до порівняння') + '">' + (c.star ? ico("check") + '<span>У порівнянні</span><span class="x" aria-hidden="true">' + ico("x") + '</span>' : ico("star") + '<span>До порівняння</span>') + '</button>' + (c.star ? '<button type="button" class="tocmp" data-goto="compare" data-dt-close>Перейти до порівняння →</button>' : '') + '</div>' +
       '</div><div class="dtr"><h4>Авто</h4><ul class="specs">' + carData.map(function(sp){ return '<li>' + esc(sp[0]) + hq(sp[3] || SPEC_HELP[sp[0]]) + '<strong>' + esc(sp[1]) + estNote(sp[2]) + '</strong></li>'; }).join("") + '</ul>' +
@@ -1517,7 +1517,7 @@
     c.star = !c.star; render(); if (c.star){ swingNeedle(); track("star", c); hideUndo(); } else offerUndo(c);
     if (c.star && !document.body.classList.contains("howdone")){ document.body.classList.add("howdone"); try { localStorage.setItem(KEY + "-howdone", "1"); } catch(e){} }
   }
-  // a car taken out of the comparison can be put back for a few seconds (UX.md, розділ 3)
+  // a car taken out of the comparison can be put back for a few seconds (UX.md, section 3)
   var UNDO_MS = 6000, undoT = null;
   function hideUndo(){ clearTimeout(undoT); var u = $("undo"); if (u) u.hidden = true; }
   function offerUndo(c){

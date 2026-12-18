@@ -1,8 +1,8 @@
-// «Поділитися підбіркою»: посилання #compare=…, системне меню «Поділитися» на телефоні, відкриття чужої підбірки й повернення свого списку.
+// "Поділитися підбіркою": the #compare=... link, the system share menu on a phone, opening someone else's selection and getting your own list back.
 "use strict";
 const { test, expect, openApp, savedWith, starredIds, pickCars } = require("./helpers");
 
-// Буфер обміну й системне меню «Поділитися» підмінюються: перевірка бачить, що саме сайт туди передав.
+// The clipboard and the system share menu are stubbed: the check sees exactly what the site passed to them.
 async function stubShare(page, { share }) {
   await page.addInitScript((share) => {
     window.__copied = []; window.__shared = [];
@@ -26,7 +26,7 @@ test.describe("поділитися підбіркою", () => {
     const url = await page.evaluate(() => window.__copied.at(-1));
     expect(url).toMatch(/#compare=/);
     expect(decodeURIComponent(url.split("#compare=")[1]).split(",").sort()).toEqual([...ids].sort());
-    // напис повертається
+    // the label comes back
     await expect(b.locator(".sl")).toHaveText("Поділитися підбіркою", { timeout: 5000 });
   });
 
@@ -50,10 +50,10 @@ test.describe("поділитися підбіркою", () => {
     await expect(page).toHaveURL(/#compare$/);
     await expect(page.locator("#starCmp table.cmp thead th:not(:first-child)")).toHaveCount(2);
     for (const id of ids) await expect(page.locator(`#starCmp [data-select="${id}"]`)).toBeVisible();
-    // свого списку не було — нема що повертати
+    // there was no own list, so nothing to bring back
     await expect(page.locator("#sharedNote")).toBeHidden();
-    // і перший візит за посиланням не перекривається підказками
-    await page.waitForTimeout(800); // підказки з’являються через 350 мс після завантаження
+    // and a first visit from a link is not covered by the tips
+    await page.waitForTimeout(800); // the tips appear 350 ms after loading
     await expect(page.locator(".tour")).toHaveCount(0);
   });
 

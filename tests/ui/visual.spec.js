@@ -1,6 +1,6 @@
-// Знімки екрана головних станів сайту на телефоні й комп’ютері.
-// Дані заморожені (tests/ui/fixtures), тож знімок змінюється лише тоді, коли змінився вигляд.
-// Запуск і оновлення — лише в Docker-образі Playwright (шрифти мають збігатися з CI): npm run test:visual / test:visual:update.
+// Screenshots of the site's main states on a phone and a computer.
+// The data is frozen (tests/ui/fixtures), so a screenshot changes only when the look changed.
+// Run and update only in the Playwright Docker image (fonts must match CI): npm run test:visual / test:visual:update.
 "use strict";
 const path = require("path");
 const { test, expect, openApp, savedWith, isPhone, showFilters } = require("./helpers");
@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
   await page.route("**/defaults.json", (r) => r.fulfill({ path: path.join(FIX, "defaults.json"), contentType: "application/json" }));
 });
 
-// стрілка в логотипі хитається після кожної зміни: чекаємо, доки вона стане
+// the needle in the logo wobbles after every change: wait until it settles
 async function settle(page) {
   await page.evaluate(() => document.fonts && document.fonts.ready);
   await page.waitForTimeout(700);
@@ -72,7 +72,7 @@ test("підказки: вітання й крок у картці", async ({ pa
   await page.locator('.tour [data-tour="next"]').click();
   await page.locator('.tour [data-tour="next"]').click();
   await expect(page.locator(".tour .tour-k")).toContainText("КРОК 2");
-  await page.waitForTimeout(1500); // приклади додаються через секунду
+  await page.waitForTimeout(1500); // the examples are added after a second
   await settle(page);
   await shot(page, "tour-card");
 });

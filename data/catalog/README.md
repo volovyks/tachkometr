@@ -79,6 +79,6 @@
 ## 0–100 з autoevolution
 
 Порожні 0–100 моторів заповнено з відкритого вивантаження autoevolution.com
-(github.com/ilyasozkurt/automobile-models-and-specs, квітень 2026), скрипт `scripts/accel_from_autoevolution.py`.
+(github.com/ilyasozkurt/automobile-models-and-specs, квітень 2026), скрипт `scripts/archive/accel_from_autoevolution.py`.
 Збіг: марка й модель, рік у межах покоління, потужність ±5%, те саме пальне; для мотора — медіана.
 На рядках, де 0–100 вже був, розбіжність у середньому 1.6%, понад 15% — у 5% випадків.

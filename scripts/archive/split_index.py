@@ -7,6 +7,7 @@ The small inline scripts stay in index.html: choosing the tab before the page is
 
   python3 scripts/archive/split_index.py
 """
+
 import re
 import subprocess
 import sys
@@ -23,13 +24,13 @@ def main():
     m = re.search(r"\n<style>\n(.*?)</style>\n", s, re.S)
     if m:
         (ROOT / "styles.css").write_text(m.group(1), encoding="utf-8")
-        s = s[: m.start()] + '\n<link rel="stylesheet" href="styles.css">\n' + s[m.end():]
+        s = s[: m.start()] + '\n<link rel="stylesheet" href="styles.css">\n' + s[m.end() :]
         changed = True
 
     for m in re.finditer(r"\n<script>\n(.*?)</script>\n", s, re.S):
         if "function calc(" in m.group(1):
             (ROOT / "app.js").write_text(m.group(1), encoding="utf-8")
-            s = s[: m.start()] + '\n<script src="app.js"></script>\n' + s[m.end():]
+            s = s[: m.start()] + '\n<script src="app.js"></script>\n' + s[m.end() :]
             changed = True
             break
 

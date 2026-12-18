@@ -10,6 +10,7 @@ On main a GitHub Action (.github/workflows/site-data.yml) sets the marks, so run
   python3 scripts/stamp_assets.py           # updates the marks in index.html
   python3 scripts/stamp_assets.py --check   # only checks that the marks are current
 """
+
 import hashlib
 import re
 import sys
@@ -26,7 +27,7 @@ def stamped(html):
         if not path.exists():
             continue
         v = hashlib.sha256(path.read_bytes()).hexdigest()[:8]
-        html = re.sub(r'(["\'])' + re.escape(name) + r'(\?v=[0-9a-f]*)?\1', lambda m: f"{m.group(1)}{name}?v={v}{m.group(1)}", html)
+        html = re.sub(r'(["\'])' + re.escape(name) + r"(\?v=[0-9a-f]*)?\1", lambda m: f"{m.group(1)}{name}?v={v}{m.group(1)}", html)
     return html
 
 

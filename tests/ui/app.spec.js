@@ -1,4 +1,4 @@
-// Загальне: вкладки й адреса, логотип, ширина екрана, запасні шляхи завантаження даних.
+// General: tabs and address, logo, screen width, fallback paths for loading data.
 "use strict";
 const { test, expect, openApp, goTab, expectNoSideScroll, pickCars, savedWith } = require("./helpers");
 
@@ -53,7 +53,7 @@ test.describe("завантаження даних", () => {
   test("якщо таблиця авто не завантажилась, сайт пояснює, що сталося", async ({ page }) => {
     await page.route(/cars\.(min\.json|csv)/, (r) => r.fulfill({ status: 503, body: "" }));
     await openApp(page, { wait: "none" });
-    // і каталог, і порівняння кажуть те саме й дають одну дію (UX.md, розділ 6)
+    // catalog and comparison both say the same and offer one action (UX.md, section 6)
     const err = page.locator("#restList .loaderr");
     await expect(err).toContainText("Не вдалося завантажити таблицю авто");
     await expect(err.getByRole("button", { name: "Спробувати ще раз" })).toBeVisible();
