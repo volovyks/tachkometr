@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Перевірка розрахунку ТачкоМетра без браузера: node tests/calc.test.js
-// Бере скрипт сторінки з index.html, запускає його з порожньою заглушкою замість сторінки
+// Бере скрипт сторінки з app.js, запускає його з порожньою заглушкою замість сторінки
 // і рахує всі авто з cars.csv за defaults.json. Залежностей немає.
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm");
@@ -25,10 +25,12 @@ function stub(){
   return p;
 }
 function loadModel(){
+  // the page script lives in app.js; older copies of the site had it inline in index.html
+  const appJs = path.join(ROOT, "app.js");
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  const scripts = fs.existsSync(appJs) ? [fs.readFileSync(appJs, "utf8")] : [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
   const main = scripts.find(s => s.includes("function calc("));
-  if (!main) throw new Error("index.html: не знайдено скрипт з calc()");
+  if (!main) throw new Error("app.js: не знайдено скрипт з calc()");
   let api = null;
   const dom = stub();
   const winBase = {__TM_TEST__: a => { api = a; }, matchMedia: () => ({matches: false, addEventListener(){}}), location: {hash: "", hostname: "test", search: "", pathname: "/"}};
@@ -38,8 +40,8 @@ function loadModel(){
     console, Math, JSON, Date, Object, Array, String, Number, RegExp, Error, isFinite, parseFloat, parseInt, Intl, Promise, Symbol, Map, Set,
     getComputedStyle: () => dom, ResizeObserver: function(){ return dom; }, IntersectionObserver: function(){ return dom; }, CSS: {supports: () => false}});
   winBase.document = dom;
-  vm.runInContext(main, ctx, {filename: "index.html"});
-  if (!api) throw new Error("index.html: скрипт не викликав window.__TM_TEST__ (хук для тестів прибрано?)");
+  vm.runInContext(main, ctx, {filename: "app.js"});
+  if (!api) throw new Error("app.js: скрипт не викликав window.__TM_TEST__ (хук для тестів прибрано?)");
   const defaults = JSON.parse(fs.readFileSync(path.join(ROOT, "defaults.json"), "utf8"));
   check(api.applyBackendDefaults(defaults), "defaults.json не застосувався");
   api.initDefaults(fs.readFileSync(path.join(ROOT, "cars.csv"), "utf8"));

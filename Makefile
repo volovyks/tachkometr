@@ -3,7 +3,7 @@
 
 help:
 	@echo "make serve   - site on http://localhost:8000"
-	@echo "make build   - rebuild cars.csv and cars.min.json after editing data/catalog/"
+	@echo "make build   - rebuild cars.csv, cars.min.json and the ?v= marks of styles.css/app.js"
 	@echo "make check   - everything CI checks: data in sync, calculation tests, lint"
 	@echo "make test    - calculation tests only"
 	@echo "make lint    - ruff on scripts/ (skipped if ruff is not installed)"
@@ -13,6 +13,7 @@ serve:
 
 build:
 	python3 scripts/build_cars.py
+	python3 scripts/stamp_assets.py
 
 check:
 	python3 scripts/build_cars.py --check
