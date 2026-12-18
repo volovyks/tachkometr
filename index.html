@@ -769,6 +769,40 @@ body:not(.on-browse) .brand .lede{display:none}
   .bsort select{min-height:36px}
   .segs button, .tgl button{min-height:40px}
 }
+/* ---- first-visit tour: a welcome card, then four steps that light up the real controls ---- */
+.tour{position:fixed; inset:0; z-index:200; font-size:1rem}
+.tour[hidden]{display:none}
+.tour-dim{position:fixed; inset:0; background:rgba(4,5,6,.78)}
+.tour.spot .tour-dim{background:transparent}
+.tour-hole{position:fixed; border-radius:12px; box-shadow:0 0 0 3px var(--accent), 0 0 0 200vmax rgba(4,5,6,.78); pointer-events:none}
+.tour-tip,.tour-hi{position:fixed; background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.tour-tip{width:340px; max-width:calc(100vw - 24px); border-radius:14px; padding:1.05rem 1.1rem 1rem}
+.tour-tip::before{content:""; position:absolute; left:var(--ax,40px); width:14px; height:14px; background:var(--surface); border-left:1px solid var(--line); border-top:1px solid var(--line)}
+.tour-tip.below::before{top:-8px; transform:rotate(45deg)}
+.tour-tip.above::before{bottom:-8px; transform:rotate(225deg)}
+.tour-tip.float::before{display:none}
+.tour-k{display:flex; align-items:center; gap:.5rem; color:var(--accent); font-weight:700; font-size:.78rem; letter-spacing:.06em}
+.tour-bars{display:flex; gap:3px; margin-left:auto}
+.tour-bars i{width:18px; height:4px; border-radius:2px; background:var(--line)}
+.tour-bars i.on{background:var(--accent)}
+.tour h3{margin:.35rem 0 .3rem; font-size:1.2rem; font-weight:780; font-stretch:92%}
+.tour p{margin:0; color:var(--muted); font-size:.93rem; line-height:1.42}
+.tour p b{color:var(--ink)}
+.tour-add{display:inline-block; background:var(--accent); color:#1b1b1b; border-radius:6px; font-weight:650; font-size:.8rem; padding:.02rem .4rem; white-space:nowrap}
+.tour-nav{display:flex; align-items:center; gap:.6rem; margin-top:.9rem}
+.tour-skip{margin-right:auto; padding:.4rem 0; background:none; border:0; color:var(--muted); font:inherit; font-size:.9rem; cursor:pointer}
+.tour-skip:hover{color:var(--ink)}
+.tour-go,.tour-back{min-height:40px; border-radius:9px; font:inherit; cursor:pointer}
+.tour-go{background:var(--accent); color:#1F2A33; border:0; font-weight:700; padding:.55rem 1rem}
+.tour-back{background:transparent; color:var(--ink); border:1px solid var(--line); font-weight:600; padding:.55rem .9rem}
+.tour-hi{left:50%; top:50%; transform:translate(-50%,-50%); width:min(430px, calc(100vw - 2rem)); text-align:center; border-radius:18px; padding:1.6rem 1.5rem 1.3rem; box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.tour-hi svg{width:60px; height:60px}
+.tour-hi h2{margin:.6rem 0 .4rem; font-size:1.55rem; font-weight:780; font-stretch:92%; letter-spacing:-.015em}
+.tour-hi h2 b{color:var(--accent); font-weight:inherit}
+.tour-hi p{margin:0 0 1.1rem; font-size:1rem; line-height:1.45}
+.tour-hi .tour-go{width:100%; font-size:1rem; padding:.8rem; border-radius:10px}
+.tour-hi .tour-skip{display:block; margin:.5rem auto 0}
+@media (prefers-reduced-motion:no-preference){ .tour-hole{transition:left .2s ease, top .2s ease, width .2s ease, height .2s ease} .tour-tip,.tour-hi{animation:tourIn .18s ease-out} @keyframes tourIn{from{opacity:0}} }
 </style>
 </head>
 <body>
@@ -867,7 +901,7 @@ body:not(.on-browse) .brand .lede{display:none}
     </section>
     <section class="pane" id="pane-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
       <div class="settings">
-        <div class="setbar"><span class="saved">Налаштування зберігаються лише в цьому браузері.</span><button type="button" class="btn" id="reset"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 3.5v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Скинути все</span></button></div>
+        <div class="setbar"><span class="saved">Налаштування зберігаються лише в цьому браузері.</span><button type="button" class="btn" id="tourAgain">Показати підказки</button><button type="button" class="btn" id="reset"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 3.5v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Скинути все</span></button></div>
         <div class="panel">
           <h2>Як ви їздите</h2>
           <div class="f segf" data-f="years"><label id="yearsL">Скільки років володітимете авто<button type="button" class="hq" data-help="years" aria-label="Пояснення">?</button></label>
@@ -2345,6 +2379,7 @@ body:not(.on-browse) .brand .lede{display:none}
     initDefaults(text);
     if (!DEFAULTS.cars.length) throw new Error("таблиця порожня");
     load(); describeBuiltIn(); fillShared(); render(); openFromHash();
+    setTimeout(tourMaybe, 350);
     // a quiet note on what the catalogue covers, e.g. «У каталозі 5 200+ авто 2004–2026 років.»
     (function(){ var ys = DEFAULTS.cars.map(function(c){ return c.year; }).filter(function(y){ return y > 0; }), n = DEFAULTS.cars.length;
       if (!ys.length) return; ys.sort(function(a, b){ return a - b; }); var lo = ys[Math.floor(ys.length*0.005)], hi = ys[ys.length - 1], nr = n >= 200 ? (Math.floor(n/100)*100).toLocaleString("uk-UA") + "+" : String(n);
@@ -2639,6 +2674,117 @@ body:not(.on-browse) .brand .lede{display:none}
   $("filters").addEventListener("toggle", syncFbtn);
   $("qhelp").addEventListener("click", function(){ var on = !document.body.classList.contains("hintopen"); document.body.classList.toggle("hintopen", on); $("qhelp").setAttribute("aria-expanded", String(on)); });
   (function(){ var t = location.hash.slice(1), how = /^how-[a-z]+$/.test(t) ? t.slice(4) : ""; if (how) t = "settings"; if (TABS.indexOf(t) < 0){ try { t = localStorage.getItem(KEY + "-tab"); } catch(e){ t = null; } } curTab = ""; setTab(TABS.indexOf(t) >= 0 ? t : "browse", true); if (how) goHow(how); })();
+  // ---- first-visit tour ----
+  // Shown once to a visitor with an empty comparison: a welcome card, then four steps that
+  // highlight the real controls (search and list, «+ До порівняння» in a model card, the
+  // «Порівняння» tab, years and mileage in settings). «Показати підказки» in settings replays it.
+  var tour = null;
+  var TOUR_STEPS = [
+    { title:"Знайдіть модель", text:"Шукайте за назвою або звужуйте фільтрами. Потім натисніть на модель у списку, щоб відкрити її картку.",
+      enter:function(){ tourCloseCard(); setTab("browse"); window.scrollTo(0, 0); },
+      els:function(){ var rows = document.querySelectorAll("#carList li.mrow"); return window.innerWidth < 900 ? [document.querySelector(".sbar")] : [$("q"), rows[0], rows[Math.min(2, rows.length - 1)]]; } },
+    { title:"Додайте до порівняння", text:"Оберіть покоління, мотор і рік, а тоді натисніть <span class=\"tour-add\">+ До порівняння</span>. <b>Додайте так 2–3 авто</b>, щоб було що порівнювати.",
+      enter:function(){ setTab("browse"); var id = tourDemoId(); if (id){ openDetails(id, "tour"); tour.card = true; } setTimeout(function(){ var b = document.querySelector("#details .cmpb"); if (b && tour) b.scrollIntoView({block:"center"}); }, 260); },
+      els:function(){ return [document.querySelector("#details .cmpb")]; }, click:true },
+    { title:"Порівняйте", text:"Додані авто стануть поруч у вкладці «Порівняння»: скільки кожне коштує на рік і з чого складається ця сума.",
+      enter:function(){ tourCloseCard(); setTab("browse"); window.scrollTo(0, 0); },
+      els:function(){ return [].slice.call(document.querySelectorAll("[data-tab=\"compare\"]")); } },
+    { title:"Підлаштуйте під себе", text:"Вкажіть, скільки років плануєте їздити і який у вас пробіг. Усі цифри на сайті одразу перерахуються.",
+      enter:function(){ tourCloseCard(); setTab("settings"); var f = document.querySelector("#pane-settings .f[data-f=\"years\"]"); if (f) f.scrollIntoView({block:"center"}); },
+      els:function(){ return [].slice.call(document.querySelectorAll("#pane-settings .f[data-f=\"years\"], #pane-settings .f[data-f=\"km\"]")); }, click:true }
+  ];
+  function tourDemoId(){
+    var ids = ["octavia", "corolla-h", "octavia4"];
+    for (var i = 0; i < ids.length; i++) if (carById(ids[i])) return ids[i];
+    return state.cars.length ? state.cars[0].id : "";
+  }
+  function tourCloseCard(){ if (tour && tour.card){ tour.card = false; closeDetails(); } }
+  function tourSeen(){ try { localStorage.setItem(KEY + "-tour", "1"); } catch(e){} }
+  function tourMaybe(){
+    var seen = false; try { seen = !!localStorage.getItem(KEY + "-tour"); } catch(e){}
+    if (seen || tour) return;
+    if (state.cars.some(function(c){ return c.star; })){ tourSeen(); return; }   // a returning visitor already knows the way
+    if ($("details").open || !$("sharedNote").hidden) return;                      // a shared link shows its own thing first
+    tourStart();
+  }
+  function tourStart(){
+    if (tour) return;
+    var el = document.createElement("div"); el.className = "tour"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Як користуватися сайтом");
+    tour = {el:el, i:-1, card:false, raf:0, key:""};
+    document.body.appendChild(el);
+    el.addEventListener("click", tourClick);
+    document.addEventListener("keydown", tourKey, true);
+    tourShow(-1);
+    (function loop(){ if (!tour) return; tourPlace(); tour.raf = requestAnimationFrame(loop); })();
+  }
+  function tourEnd(){
+    if (!tour) return;
+    var t = tour; cancelAnimationFrame(t.raf); document.removeEventListener("keydown", tourKey, true);
+    if (t.card) closeDetails();
+    tour = null; t.el.remove(); tourSeen();
+    if (curTab !== "browse") setTab("browse");
+    window.scrollTo(0, 0);
+  }
+  function tourKey(e){
+    if (!tour) return;
+    if (e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); tourEnd(); }
+    else if (e.key === "ArrowRight"){ e.preventDefault(); e.stopPropagation(); tourShow(tour.i + 1); }
+    else if (e.key === "ArrowLeft" && tour.i > 0){ e.preventDefault(); tourShow(tour.i - 1); }
+    else if (e.key === "Tab"){ var b = tour.el.querySelectorAll("button"); if (!b.length) return; var k = [].indexOf.call(b, document.activeElement); e.preventDefault(); b[(k + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus(); }
+  }
+  function tourClick(e){
+    if (!tour) return;
+    var b = e.target.closest("[data-tour]");
+    if (b){ var a = b.getAttribute("data-tour"); if (a === "skip") tourEnd(); else tourShow(tour.i + (a === "back" ? -1 : 1)); return; }
+    // a press on the lit-up control goes through to it, so the step can be tried in place
+    var st = TOUR_STEPS[tour.i]; if (!st || !st.click || e.target.closest(".tour-tip")) return;
+    tour.el.style.pointerEvents = "none"; var under = document.elementFromPoint(e.clientX, e.clientY); tour.el.style.pointerEvents = "";
+    var ok = under && st.els().some(function(x){ return x && x.contains(under); });
+    if (ok){ var hit = under.closest("button, input, a, label") || under; hit.click(); if (hit.focus && /INPUT/.test(hit.tagName)) hit.focus(); }
+  }
+  function tourShow(i){
+    if (!tour) return;
+    if (i >= TOUR_STEPS.length){ tourEnd(); return; }
+    tour.i = i; tour.key = "";
+    var el = tour.el, n = TOUR_STEPS.length;
+    if (i < 0){
+      if (el.parentNode !== document.body) document.body.appendChild(el);
+      el.classList.remove("spot");
+      el.innerHTML = '<div class="tour-dim"></div><div class="tour-hi">' + document.querySelector(".brand .logo").outerHTML.replace(' class="logo"', '') +
+        '<h2>Вітаємо в Тачко<b>Метрі</b>!</h2><p>Тут видно, скільки авто коштує насправді: не лише покупка, а й пальне, сервіс і втрата вартості. Покажемо за ' + n + ' кроки, як цим користуватися.</p>' +
+        '<button type="button" class="tour-go" data-tour="next">Показати, як це працює →</button><button type="button" class="tour-skip" data-tour="skip">Розберуся сам</button></div>';
+      el.querySelector(".tour-go").focus(); return;
+    }
+    var st = TOUR_STEPS[i]; st.enter();
+    // a modal card sits in the top layer, so the tour moves inside it for that step
+    var host = $("details").open ? $("details") : document.body; if (el.parentNode !== host) host.appendChild(el);
+    var bars = ""; for (var k = 0; k < n; k++) bars += '<i' + (k <= i ? ' class="on"' : '') + '></i>';
+    el.classList.add("spot");
+    el.innerHTML = '<div class="tour-dim"></div><div class="tour-hole"></div><div class="tour-tip" style="visibility:hidden"><div class="tour-k">КРОК ' + (i + 1) + ' ІЗ ' + n + '<span class="tour-bars">' + bars + '</span></div>' +
+      '<h3>' + st.title + '</h3><p>' + st.text + '</p><div class="tour-nav"><button type="button" class="tour-skip" data-tour="skip">Пропустити</button>' +
+      (i > 0 ? '<button type="button" class="tour-back" data-tour="back">Назад</button>' : '') +
+      '<button type="button" class="tour-go" data-tour="next">' + (i === n - 1 ? 'Готово ✓' : 'Далі →') + '</button></div></div>';
+    el.querySelector(".tour-go").focus({preventScroll:true});
+    tourPlace();
+  }
+  // runs every frame while the tour is open: the page under it re-renders and scrolls, and the spotlight follows
+  function tourPlace(){
+    if (!tour || tour.i < 0) return;
+    var hole = tour.el.querySelector(".tour-hole"), tip = tour.el.querySelector(".tour-tip"); if (!hole || !tip) return;
+    var rs = TOUR_STEPS[tour.i].els().filter(Boolean).map(function(x){ return x.getBoundingClientRect(); }).filter(function(r){ return r.width > 0 && r.height > 0; });
+    var W = window.innerWidth, H = window.innerHeight, pad = 6, tw = tip.offsetWidth, th = tip.offsetHeight;
+    if (!rs.length){ hole.style.display = "none"; tip.className = "tour-tip float"; tip.style.left = Math.round((W - tw)/2) + "px"; tip.style.top = Math.round((H - th)/2) + "px"; tip.style.visibility = ""; tour.key = ""; return; }
+    var l = Math.min.apply(null, rs.map(function(r){ return r.left; })), t = Math.min.apply(null, rs.map(function(r){ return r.top; })),
+        r = Math.max.apply(null, rs.map(function(r){ return r.right; })), b = Math.max.apply(null, rs.map(function(r){ return r.bottom; }));
+    l = Math.max(l - pad, 3); t = Math.max(t - pad, 3); r = Math.min(r + pad, W - 3); b = Math.min(b + pad, H - 3);
+    var key = [l, t, r, b, tw, th, W, H].map(Math.round).join(","); if (key === tour.key) return; tour.key = key;
+    hole.style.display = ""; hole.style.left = l + "px"; hole.style.top = t + "px"; hole.style.width = (r - l) + "px"; hole.style.height = (b - t) + "px";
+    var cx = (l + r)/2, gap = 16, below = b + gap + th <= H - 8, above = t - gap - th >= 8;
+    var x = Math.min(Math.max(12, cx - tw/2), W - tw - 12), y, cls;
+    if (below){ y = b + gap; cls = "below"; } else if (above){ y = t - gap - th; cls = "above"; } else { y = H - th - 12; cls = "float"; }
+    tip.className = "tour-tip " + cls; tip.style.left = Math.round(x) + "px"; tip.style.top = Math.round(y) + "px"; tip.style.setProperty("--ax", Math.round(Math.min(Math.max(18, cx - x - 7), tw - 32)) + "px"); tip.style.visibility = "";
+  }
+  $("tourAgain").addEventListener("click", function(){ tourStart(); });
 })();
 </script>
 <script>
