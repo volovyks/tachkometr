@@ -104,11 +104,12 @@ GEARBOX = [
 ]
 AWD = r"(4x4|4Motion|quattro|xDrive|4MATIC|AWD|4WD|ALL4|Q4|ALL-?GRIP|e-Four|SH-AWD|Haldex)"
 FUEL = [
-    (r"\b(TDI|CDI|CRDi|dCi|HDi|BlueHDi|TDCi|CRD|D-4D|JTD|JTDm|MultiJet|d|TD|SDV\d|TDV\d|diesel|дизель|i-DTEC|DID|Bluetec)\b", "diesel"),
+    (r"\b(TDI|CDI|CRDi|dCi|HDi|BlueHDi|TDCi|CRD|D-4D|JTD|JTDm|MultiJet|TD|SDV\d|TDV\d|diesel|дизель|i-DTEC|DID|Bluetec)\b", "diesel"),
     (r"\b(Hybrid|гібрид|HEV|FHEV|e-Power)\b", "hybrid"),
     (r"\b(PHEV|Plug-in|e-Hybrid|iPerformance|Recharge)\b", "phev"),
     (r"\b(EV|Electric|kWh|кВт)\b", "electric"),
     (r"\b(\d{2,3}(x|L)?d|\d{3}sd)\b", "diesel"),
+    (r"(?:^|\s)(d)(?=\s|$)", "diesel"),  # "2.0 d", але не "3d"/"5d" (двері)
     (r"\b(\d{2,3}x?e)\b", "phev"),
     (r"\b(TFSI|TSI|FSI|TFSIe|GDI|T-GDI|MPI|VVT-?i|TCe|PureTech|EcoBoost|VTEC|SkyActiv-G|Turbo|\d{2,3}(x|L|C|s|t)?i)\b", "petrol"),
 ]

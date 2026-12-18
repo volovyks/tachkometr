@@ -94,10 +94,27 @@ def match_model(our, ria_models):
     return None
 
 
+ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10, "XI": 11, "XII": 12}
+
+
+def our_num(label):
+    m = re.search(r"(\d+)-(?:го|е|й)\s+покол", label or "")
+    return int(m.group(1)) if m else None
+
+
+def ria_num(name):
+    m = re.match(r"\s*([IVX]+)\s+покол", name or "")
+    return ROMAN.get(m.group(1)) if m else None
+
+
 def match_generations(g, ria_gens):
     yf, yt = year(g["year_from"], 0), year(g["year_to"], NOW)
+    num = our_num(g["generation"])
     out = []
     for r in ria_gens:
+        rn = ria_num(r["name"])
+        if num and rn and num != rn:
+            continue  # номер покоління відомий з обох боків і не збігається
         rf, rt = year(r["year_from"], 0), year(r["year_to"], 0) or NOW
         if rt < SINCE and yf >= SINCE:
             continue

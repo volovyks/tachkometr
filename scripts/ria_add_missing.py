@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Додає в наш довідник усе, що є в AUTO.RIA з 2004 року, але чого в нас ще немає.
+"""Доповнює наш довідник усім, що є в AUTO.RIA з 2004 року.
 
-- нові моделі (models.csv) з ria_model_id;
-- покоління RIA з 2004 року, на які не посилається жодне наше покоління (generations.csv),
-  з тегом "мало даних"; рестайлінг у RIA окремий, тож і в нас окремим рядком;
-- мотори цих поколінь (engines.csv): модифікації RIA, згруповані за пальним, об'ємом і потужністю;
-  коробки та приводи всіх модифікацій групи — у gearboxes / drives, id — у ria_modification_ids.
+1. Мотори наших поколінь: модифікації RIA, яких у нас ще немає, згруповані за пальним і об'ємом
+   (Golf 5: 1.4 бензин, 1.9 дизель, 2.0 дизель ...). Група, що збігається з нашим мотором
+   (те саме пальне й об'єм), не додається: її id RIA дописуються до нашого мотора.
+2. Підмоделі RIA (Golf GTI, Golf Plus, Octavia Scout ...) зливаються в нашу модель:
+   їхні мотори йдуть у наше покоління за роками з префіксом назви ("GTI 2.0 бензин").
+3. Моделі, яких у нас немає: нова модель, покоління з тегом "мало даних" і мотори.
 
-Рядків у years.csv не додає, тож cars.csv і сайт не змінюються, доки для мотора не з'являться ціна й рік.
-Скрипт ідемпотентний: повторний запуск додає лише нове.
+Додані мотори мають source=ria. Рядків years.csv не додає (це робить scripts/ria_new_years.py).
+Ідемпотентний: модифікації, вже прив'язані до будь-якого мотора, пропускає.
 
 Запуск: python3 scripts/ria_add_missing.py [--dry-run]
 """
@@ -26,7 +27,13 @@ NOW = 2026
 TAG = "мало даних"
 FUEL = {"petrol": "petrol", "diesel": "diesel", "electric": "ev", "phev": "phev", "hybrid": "hybrid"}
 FUEL_UA = {"petrol": "бензин", "diesel": "дизель", "ev": "електро", "phev": "плагін-гібрид", "hybrid": "гібрид"}
-GEAR_ORDER = ["manual", "auto", "robot", "cvt"]
+GEAR_ORDER = ["manual", "auto", "robot", "cvt", "none"]
+# суфікси підмоделей RIA, що є версіями нашої моделі, а не окремими моделями
+VARIANT_SUFFIXES = {"gti", "gtd", "gte", "gts", "r", "rs", "st", "plus", "alltrack", "variant", "kombi", "combi",
+                    "wagon", "estate", "touring", "sportback", "avant", "allroad", "sw", "cross", "coupe", "cabrio",
+                    "cabriolet", "sedan", "hatchback", "liftback", "scout", "sportsvan", "sportswagon", "tourer",
+                    "grandtour", "break", "clubman", "countryman", "limousine", "hybrid", "phev", "electric", "ev",
+                    "e-tense", "recharge", "gt", "sport", "sports", "l", "xl", "lwb", "long", "maxi", "van"}
 
 TR = dict(zip("абвгґдеєжзиіїйклмнопрстуфхцчшщьюяэыё",
               ["a", "b", "v", "h", "g", "d", "e", "ie", "zh", "z", "y", "i", "i", "i", "k", "l", "m", "n", "o", "p",
@@ -66,9 +73,40 @@ def uniq(base, used):
     return k
 
 
+ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10, "XI": 11, "XII": 12}
+
+
+def our_num(label):
+    m = re.search(r"(\d+)-(?:го|е|й)\s+покол", label or "")
+    return int(m.group(1)) if m else None
+
+
+def ria_num(name):
+    m = re.match(r"\s*([IVX]+)\s+покол", name or "")
+    return ROMAN.get(m.group(1)) if m else None
+
+
 def gen_label(name):
-    # "III покоління (FL)" -> "III покоління, рестайлінг"
     return name.replace(" (FL)", ", рестайлінг").replace("(FL)", "рестайлінг").strip()
+
+
+def vol_of(e):
+    cc = num(e.get("engine_cc"))
+    return f"{cc / 1000:.1f}" if cc else ""
+
+
+def variant_of(rm_name, our_models):
+    """'Golf GTI' -> (наша модель Golf, 'GTI'), якщо решта назви — відомий суфікс версії."""
+    best = None
+    for m in our_models:
+        base = m["model"]
+        if rm_name.lower().startswith(base.lower() + " "):
+            rest = rm_name[len(base):].strip()
+            words = rest.lower().replace("-", " ").split()
+            if words and all(w in VARIANT_SUFFIXES for w in words) and len(words) <= 2:
+                if not best or len(base) > len(best[0]["model"]):
+                    best = (m, rest)
+    return best
 
 
 def main():
@@ -80,20 +118,30 @@ def main():
     models = read(CAT / "models.csv")
     gens = read(CAT / "generations.csv")
     engines = read(CAT / "engines.csv")
-    m_fields, g_fields, e_fields = list(models[0]), list(gens[0]), list(engines[0])
+    m_fields, g_fields = list(models[0]), list(gens[0])
+    e_fields = list(engines[0]) + ([] if "source" in engines[0] else ["source"])
+    for e in engines:
+        e.setdefault("source", "")
     r_models = read(RIA / "ria_models.csv")
-    r_gens = read(RIA / "ria_generations.csv")
+    r_gens = {g["ria_generation_id"]: g for g in read(RIA / "ria_generations.csv")}
     r_mods = read(RIA / "ria_modifications.csv")
 
     our_brand = {b["ria_brand_id"]: b["brand"] for b in brands if b["ria_brand_id"]}
     rg_by_model = defaultdict(list)
-    for g in r_gens:
+    for g in r_gens.values():
         rg_by_model[g["ria_model_id"]].append(g)
     rmod_by_gen = defaultdict(list)
     for m in r_mods:
         rmod_by_gen[m["ria_generation_id"]].append(m)
 
     model_by_ria = {m["ria_model_id"]: m for m in models if m["ria_model_id"]}
+    curated = [m for m in models if m["ria_model_id"]]
+    gens_by_model = defaultdict(list)
+    for g in gens:
+        gens_by_model[g["model_key"]].append(g)
+    eng_by_gen = defaultdict(list)
+    for e in engines:
+        eng_by_gen[e["generation_id"]].append(e)
     used_gen_ria = {x for g in gens for x in g["ria_generation_ids"].split(";") if x}
     used_mod_ria = {x for e in engines for x in e["ria_modification_ids"].split(";") if x}
     model_keys = {m["model_key"] for m in models}
@@ -101,6 +149,84 @@ def main():
     engine_ids = {e["engine_id"] for e in engines}
     added = Counter()
 
+    def add_engines(gen, mods, prefix=""):
+        """Групує модифікації за пальним і об'ємом і додає мотори в покоління gen."""
+        groups = defaultdict(list)
+        for m in mods:
+            if m["ria_modification_id"] in used_mod_ria:
+                continue
+            fuel = FUEL.get(m["fuel_guess"], "") or ("petrol" if num(m["power_hp"]) else "")
+            groups[(fuel, m["engine_l"])].append(m)
+        for (fuel, vol), ms in sorted(groups.items()):
+            ids = sorted({m["ria_modification_id"] for m in ms}, key=int)
+            # такий мотор у нас уже є: лише дописуємо id
+            twin = None if prefix else next((e for e in eng_by_gen[gen["generation_id"]]
+                                             if e["fuel"] == fuel and vol_of(e) == vol and e["source"] != "ria"), None)
+            if twin:
+                have = [x for x in twin["ria_modification_ids"].split(";") if x]
+                twin["ria_modification_ids"] = ";".join(sorted(set(have) | set(ids), key=int))
+                used_mod_ria.update(ids)
+                added["linked_to_ours"] += 1
+                continue
+            hps = [num(m["power_hp"]) for m in ms if num(m["power_hp"])]
+            hp = Counter(hps).most_common(1)[0][0] if hps else 0
+            hp_txt = (f"{min(hps)}–{max(hps)} к.с." if hps and min(hps) != max(hps) else (f"{hp} к.с." if hp else ""))
+            gears = [m["gearbox"] for m in ms if m["gearbox"]]
+            if fuel == "ev":
+                gears = ["none"]
+            gb = sorted(set(gears), key=lambda x: GEAR_ORDER.index(x) if x in GEAR_ORDER else 9)
+            awd = sum(1 for m in ms if m["drive"] == "AWD")
+            drives = ["AWD"] if awd == len(ms) else (["2WD"] if not awd else ["2WD", "AWD"])
+            label = " ".join(x for x in [prefix, vol, FUEL_UA.get(fuel, "")] if x)
+            eid = uniq(f"{gen['generation_id']}--{slug(label) or 'motor'}", engine_ids)
+            er = {k: "" for k in e_fields}
+            er.update(engine_id=eid, generation_id=gen["generation_id"], modification=label, fuel=fuel,
+                      engine=" ".join(x for x in [label, hp_txt] if x),
+                      engine_cc=(str(round(float(vol) * 1000)) if vol else ""), hp=(str(hp) if hp else ""),
+                      gearbox=(Counter(gears).most_common(1)[0][0] if gears else ""),
+                      drive=("AWD" if drives == ["AWD"] else ""), gearboxes=";".join(gb), drives=";".join(drives),
+                      ria_modification_ids=";".join(ids), source="ria")
+            engines.append(er)
+            eng_by_gen[gen["generation_id"]].append(er)
+            used_mod_ria.update(ids)
+            added["engines"] += 1
+
+    def covering_gen(model_key, rg):
+        """Наше покоління моделі, у яке лягає покоління RIA rg (за роками)."""
+        rf, rt = num(rg["year_from"]), num(rg["year_to"]) or NOW
+        rn = ria_num(rg["name"])
+        best, score = None, 0
+        for g in gens_by_model[model_key]:
+            on = our_num(g["generation"])
+            if rn and on:
+                if rn == on:
+                    return g
+                continue
+            gf, gt = num(g["year_from"]), num(g["year_to"]) or NOW
+            ov = min(gt, rt) - max(gf, rf) + 1
+            if ov > score and ov >= 0.6 * (rt - rf + 1):
+                best, score = g, ov
+        return best
+
+    def new_gen(model, rg, prefix=""):
+        gid = uniq(slug(f"{model['model_key']}-{prefix}-{rg['slug'] or rg['name']}"), gen_ids)
+        row = {k: "" for k in g_fields}
+        row.update(generation_id=gid, model_key=model["model_key"],
+                   generation=" ".join(x for x in [prefix, gen_label(rg["name"])] if x),
+                   year_from=rg["year_from"], year_to=(rg["year_to"] if num(rg["year_to"]) else ""),
+                   ria_generation_ids=rg["ria_generation_id"], tags=TAG)
+        gens.append(row)
+        gens_by_model[model["model_key"]].append(row)
+        used_gen_ria.add(rg["ria_generation_id"])
+        added["generations"] += 1
+        return row
+
+    # 1. мотори наших поколінь
+    for g in list(gens):
+        for rid in [x for x in g["ria_generation_ids"].split(";") if x]:
+            add_engines(g, rmod_by_gen.get(rid, []))
+
+    # 2-3. підмоделі й нові моделі
     for rm in sorted(r_models, key=lambda r: (our_brand.get(r["ria_brand_id"], ""), r["model"])):
         brand = our_brand.get(rm["ria_brand_id"])
         if not brand:
@@ -109,49 +235,25 @@ def main():
                if (num(g["year_to"]) or NOW) >= SINCE and g["ria_generation_id"] not in used_gen_ria]
         if not rgs:
             continue
-        model = model_by_ria.get(rm["ria_model_id"])
-        if not model:
-            model = {k: "" for k in m_fields}
-            model.update(model_key=uniq(slug(f"{brand}-{rm['model']}"), model_keys), brand=brand,
-                         model=rm["model"], ria_model_id=rm["ria_model_id"])
-            models.append(model)
-            model_by_ria[rm["ria_model_id"]] = model
-            added["models"] += 1
+        var = None if rm["ria_model_id"] in model_by_ria else variant_of(rm["model"], [m for m in curated if m["brand"] == brand])
         for rg in sorted(rgs, key=lambda g: (num(g["year_from"]), g["name"])):
-            gid = uniq(slug(f"{model['model_key']}-{rg['slug'] or rg['name']}"), gen_ids)
-            row = {k: "" for k in g_fields}
-            row.update(generation_id=gid, model_key=model["model_key"], generation=gen_label(rg["name"]),
-                       year_from=rg["year_from"], year_to=(rg["year_to"] if num(rg["year_to"]) else ""),
-                       ria_generation_ids=rg["ria_generation_id"], tags=TAG)
-            gens.append(row)
-            used_gen_ria.add(rg["ria_generation_id"])
-            added["generations"] += 1
-            # мотори: пальне + об'єм + потужність
-            groups = defaultdict(list)
-            for m in rmod_by_gen.get(rg["ria_generation_id"], []):
-                if m["ria_modification_id"] in used_mod_ria:
-                    continue
-                fuel = FUEL.get(m["fuel_guess"], "")
-                groups[(fuel, m["engine_l"], num(m["power_hp"]))].append(m)
-            for (fuel, vol, hp), ms in sorted(groups.items(), key=lambda kv: (kv[0][0], kv[0][1], kv[0][2])):
-                gears = [m["gearbox"] for m in ms if m["gearbox"]]
-                gb = sorted(set(gears), key=lambda x: GEAR_ORDER.index(x) if x in GEAR_ORDER else 9)
-                awd = [m for m in ms if m["drive"] == "AWD"]
-                drives = ["AWD"] if len(awd) == len(ms) else ([""] if not awd else ["", "AWD"])
-                if fuel == "ev":
-                    gb = ["none"]
-                label = " ".join(x for x in [vol, FUEL_UA.get(fuel, ""), f"{hp} к.с." if hp else ""] if x)
-                eid = uniq(f"{gid}--{slug(label) or 'motor'}", engine_ids)
-                er = {k: "" for k in e_fields}
-                er.update(engine_id=eid, generation_id=gid, modification=label, fuel=fuel,
-                          engine_cc=(str(round(float(vol) * 1000)) if vol else ""), hp=(str(hp) if hp else ""),
-                          gearbox=(Counter(gears).most_common(1)[0][0] if gears and fuel != "ev" else ("none" if fuel == "ev" else "")),
-                          drive=("AWD" if drives == ["AWD"] else ""),
-                          gearboxes=";".join(gb), drives=";".join(d or "2WD" for d in drives),
-                          ria_modification_ids=";".join(sorted({m["ria_modification_id"] for m in ms}, key=int)))
-                engines.append(er)
-                used_mod_ria.update(m["ria_modification_id"] for m in ms)
-                added["engines"] += 1
+            mods = rmod_by_gen.get(rg["ria_generation_id"], [])
+            if var:
+                parent, suffix = var
+                g = covering_gen(parent["model_key"], rg) or new_gen(parent, rg, suffix)
+                used_gen_ria.add(rg["ria_generation_id"])
+                add_engines(g, mods, suffix)
+                added["variant_generations"] += 1
+                continue
+            model = model_by_ria.get(rm["ria_model_id"])
+            if not model:
+                model = {k: "" for k in m_fields}
+                model.update(model_key=uniq(slug(f"{brand}-{rm['model']}"), model_keys), brand=brand,
+                             model=rm["model"], ria_model_id=rm["ria_model_id"])
+                models.append(model)
+                model_by_ria[rm["ria_model_id"]] = model
+                added["models"] += 1
+            add_engines(new_gen(model, rg), mods)
 
     print(dict(added))
     if not a.dry_run:

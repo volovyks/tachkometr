@@ -611,7 +611,7 @@ opel-vectra,Opel,Vectra,1523
 peugeot-1007,Peugeot,1007,37443
 peugeot-107,Peugeot,107,2110
 peugeot-108,Peugeot,108,47614
-peugeot-206,Peugeot,206,49387
+peugeot-206,Peugeot,206,520
 peugeot-207,Peugeot,207,2108
 peugeot-307,Peugeot,307,526
 peugeot-407,Peugeot,407,1526
@@ -678,8 +678,6 @@ audi-a1-allstreet,Audi,A1 Allstreet,63470
 audi-a1-citycarver,Audi,A1 Citycarver,63480
 audi-a2,Audi,A2,45
 audi-a3-allstreet,Audi,A3 Allstreet,68424
-audi-a3-sportback,Audi,A3 Sportback,59425
-audi-a4-allroad,Audi,A4 Allroad,3457
 audi-a5,Audi,A5,2032
 audi-a5l,Audi,A5L,71025
 audi-a6-e-tron,Audi,A6 e-tron,68755
@@ -731,20 +729,16 @@ audi-sq8-e-tron,Audi,SQ8 e-tron,64482
 audi-tt,Audi,TT,1837
 audi-tt-rs,Audi,TT RS,33483
 audi-tt-s,Audi,TT S,3452
-audi-e-tron-gt,Audi,e-tron GT,60267
 audi-e-tron-s,Audi,e-tron S,48010
 audi-e-tron-s-sportback,Audi,e-tron S Sportback,48011
-audi-e-tron-sportback,Audi,e-tron Sportback,60665
 avatr-06,Avatr,06,70265
 avatr-07,Avatr,07,69225
 bmw-2-series-active-tourer,BMW,2 Series Active Tourer,44594
 bmw-2-series-gran-coupe,BMW,2 Series Gran Coupe,60508
 bmw-2-series-gran-tourer,BMW,2 Series Gran Tourer,61149
 bmw-3-series-compact,BMW,3 Series Compact,63522
-bmw-3-series-gt,BMW,3 Series GT,43029
 bmw-4-series,BMW,4 Series,42495
 bmw-4-series-gran-coupe,BMW,4 Series Gran Coupe,44037
-bmw-5-series-gt,BMW,5 Series GT,44727
 bmw-6-series,BMW,6 Series,3218
 bmw-6-series-gt,BMW,6 Series GT,52144
 bmw-6-series-gran-coupe,BMW,6 Series Gran Coupe,39420
@@ -783,7 +777,6 @@ byd-flyer,BYD,Flyer,2893
 byd-frigate-07,BYD,Frigate 07,69280
 byd-g3,BYD,G3,36943
 byd-g6,BYD,G6,40271
-byd-han-l,BYD,Han L,69531
 byd-king,BYD,King,69855
 byd-leopard-3,BYD,Leopard 3,69453
 byd-leopard-5,BYD,Leopard 5,69144
@@ -791,8 +784,6 @@ byd-leopard-7,BYD,Leopard 7,70036
 byd-leopard-8,BYD,Leopard 8,69224
 byd-m6,BYD,M6,2892
 byd-qin-ev450,BYD,Qin EV450,68820
-byd-qin-l,BYD,Qin L,68919
-byd-qin-plus,BYD,Qin Plus,64256
 byd-s6,BYD,S6,36944
 byd-sea-lion-05,BYD,Sea Lion 05,69245
 byd-sea-lion-06,BYD,Sea Lion 06,69815
@@ -803,18 +794,15 @@ byd-seal-07,BYD,Seal 07,70564
 byd-shark,BYD,Shark,69857
 byd-shark-6,BYD,Shark 6,70865
 byd-song-ev500,BYD,Song EV500,63267
-byd-song-plus,BYD,Song Plus,62955
 byd-song-pro,BYD,Song Pro,69309
 byd-song-ultra,BYD,Song Ultra,70919
 byd-summer,BYD,Summer,69532
 byd-tang-ev600,BYD,Tang EV600,62715
-byd-tang-l,BYD,Tang L,69417
 byd-v3,BYD,V3,68334
 byd-yangwang-u7,BYD,Yangwang U7,69859
 byd-yangwang-u8,BYD,Yangwang U8,68020
 byd-yangwang-u9,BYD,Yangwang U9,68021
 byd-yuan-ev360,BYD,Yuan EV360,68335
-byd-yuan-plus,BYD,Yuan Plus,65587
 byd-yuan-pro,BYD,Yuan Pro,67953
 buick-velite-6,Buick, Velite 6,62953
 buick-cascada,Buick,Cascada,47714
@@ -923,7 +911,6 @@ chery-tiggo-5,Chery,Tiggo 5,49459
 chery-tiggo-5x,Chery,Tiggo 5x,65582
 chery-tiggo-6,Chery,Tiggo 6,69137
 chery-tiggo-7-pro,Chery,Tiggo 7 Pro,62321
-chery-tiggo-8-plus,Chery,Tiggo 8 Plus,65589
 chery-tiggo-8-pro,Chery,Tiggo 8 Pro,65588
 chery-tiggo-9,Chery,Tiggo 9,65583
 chery-tiggo-e,Chery,Tiggo e,61637
@@ -939,7 +926,6 @@ chevrolet-astro,Chevrolet,Astro,62143
 chevrolet-avalanche,Chevrolet,Avalanche,1854
 chevrolet-beat,Chevrolet,Beat,63544
 chevrolet-beat-activ,Chevrolet,Beat Activ,64515
-chevrolet-blazer-ev,Chevrolet,Blazer EV,68831
 chevrolet-caprice,Chevrolet,Caprice,1042
 chevrolet-cavalier,Chevrolet,Cavalier,1043
 chevrolet-celta,Chevrolet,Celta,1044
@@ -947,7 +933,6 @@ chevrolet-city-express,Chevrolet,City Express,57731
 chevrolet-classic,Chevrolet,Classic,1045
 chevrolet-cobalt,Chevrolet,Cobalt,1046
 chevrolet-corsa,Chevrolet,Corsa,1047
-chevrolet-equinox-ev,Chevrolet,Equinox EV,69174
 chevrolet-evanda,Chevrolet,Evanda,1050
 chevrolet-express,Chevrolet,Express,62145
 chevrolet-hhr,Chevrolet,HHR,1857
@@ -971,7 +956,6 @@ chevrolet-rezzo,Chevrolet,Rezzo,45178
 chevrolet-s-10,Chevrolet,S-10,2619
 chevrolet-ss,Chevrolet,SS,43122
 chevrolet-ssr,Chevrolet,SSR,1848
-chevrolet-silverado-ev,Chevrolet,Silverado EV,63538
 chevrolet-sonic,Chevrolet,Sonic,49816
 chevrolet-tacuma,Chevrolet,Tacuma,1663
 chevrolet-tracker,Chevrolet,Tracker,42012
@@ -999,7 +983,6 @@ citro-n-c4-cactus,Citroën,C4 Cactus,45630
 citro-n-c4-spacetourer,Citroën,C4 SpaceTourer,63555
 citro-n-c4-x,Citroën,C4 X,64484
 citro-n-c4l,Citroën,C4L,63554
-citro-n-c5-cross,Citroën,C5 Cross,63561
 citro-n-c6,Citroën,C6,1081
 citro-n-c8,Citroën,C8,130
 citro-n-ds3,Citroën,DS3,31084
@@ -1094,7 +1077,6 @@ dodge-neon,Dodge,Neon,1126
 dodge-nitro,Dodge,Nitro,2223
 dodge-ram-2500,Dodge,RAM 2500,57652
 dodge-ram-3500,Dodge,RAM 3500,48983
-dodge-ram-van,Dodge,Ram Van,2224
 dodge-sprinter,Dodge,Sprinter,31530
 dodge-stratus,Dodge,Stratus,1132
 dodge-viper,Dodge,Viper,1133
@@ -1109,7 +1091,6 @@ fiat-barchetta,Fiat,Barchetta,213
 fiat-bravo,Fiat,Bravo,215
 fiat-croma,Fiat,Croma,2822
 fiat-cronos,Fiat,Cronos,64059
-fiat-doblo,Fiat,Doblo,219
 fiat-doblo-panorama,Fiat,Doblo Panorama,3208
 fiat-ducato,Fiat,Ducato,35365
 fiat-e-doblo,Fiat,E-Doblo,64832
@@ -1124,7 +1105,6 @@ fiat-mobi,Fiat,Mobi,64065
 fiat-multipla,Fiat,Multipla,222
 fiat-ottimo,Fiat,Ottimo,64066
 fiat-palio,Fiat,Palio,1163
-fiat-panda-cross,Fiat,Panda Cross,68095
 fiat-perla,Fiat,Perla,64071
 fiat-pratico,Fiat,Pratico,64075
 fiat-punto-evo,Fiat,Punto Evo,46712
@@ -1137,7 +1117,6 @@ fiat-siena,Fiat,Siena,1166
 fiat-stilo,Fiat,Stilo,227
 fiat-strada,Fiat,Strada,228
 fiat-talento,Fiat,Talento,57588
-fiat-tipo-cross,Fiat,Tipo Cross,62754
 fiat-titano,Fiat,Titano,71303
 fiat-topolino,Fiat,Topolino,2971
 fiat-toro,Fiat,Toro,63880
@@ -1167,7 +1146,6 @@ ford-escort,Ford,Escort,237
 ford-everest,Ford,Everest,63567
 ford-evos,Ford,Evos,63570
 ford-excursion,Ford,Excursion,1169
-ford-explorer-ev,Ford,Explorer EV,68682
 ford-explorer-sport-trac,Ford,Explorer Sport Trac,63592
 ford-f-150-lightning,Ford,F-150 Lightning,70708
 ford-f-250,Ford,F-250,2291
@@ -1257,7 +1235,6 @@ geely-icon,Geely,Icon,63162
 geely-kandi-ex3,Geely,Kandi EX3,61572
 geely-lc,Geely,LC,39864
 geely-lc-cross,Geely,LC Cross,39865
-geely-mk-cross,Geely,MK Cross,37427
 geely-mk-m303,Geely,MK M303,1863
 geely-mk-2,Geely,MK-2,3437
 geely-mr,Geely,MR,31271
@@ -1269,7 +1246,6 @@ geely-sl,Geely,SL,36476
 geely-starship-7,Geely,Starship 7,69175
 geely-ul,Geely,UL,1862
 geely-vision,Geely,Vision,40548
-genesis-gv70-ev,Genesis,GV70 EV,64235
 great-wall-cowry,Great Wall,Cowry,30549
 great-wall-deer,Great Wall,Deer,1206
 great-wall-florid,Great Wall,Florid,32725
@@ -1304,7 +1280,6 @@ haval-h1,Haval,H1,67599
 haval-h2,Haval,H2,54304
 haval-h4,Haval,H4,67600
 haval-h5,Haval,H5,67601
-haval-h6-gt,Haval,H6 GT,63300
 haval-h6-hev,Haval,H6 HEV,64472
 haval-h7,Haval,H7,67602
 haval-h8,Haval,H8,67603
@@ -1401,7 +1376,6 @@ hyundai-click,Hyundai,Click,63619
 hyundai-coupe,Hyundai,Coupe,286
 hyundai-custo,Hyundai,Custo,63606
 hyundai-dynasty,Hyundai,Dynasty,1260
-hyundai-elantra-gt,Hyundai,Elantra GT,65955
 hyundai-elantra-n,Hyundai,Elantra N,71345
 hyundai-encino-ev,Hyundai,Encino EV,62853
 hyundai-entourage,Hyundai,Entourage,18481
@@ -1418,8 +1392,6 @@ hyundai-h-1,Hyundai,H-1,43940
 hyundai-hb20,Hyundai,HB20,63626
 hyundai-ioniq-5-n,Hyundai,Ioniq 5 N,69103
 hyundai-ioniq-5-xrt,Hyundai,Ioniq 5 XRT,71131
-hyundai-ioniq-electric,Hyundai,Ioniq Electric,63115
-hyundai-kona-electric,Hyundai,Kona Electric,63077
 hyundai-lafesta,Hyundai,Lafesta,63623
 hyundai-lafesta-ev,Hyundai,Lafesta EV,62243
 hyundai-lavita,Hyundai,Lavita,38006
@@ -1443,7 +1415,6 @@ hyundai-veracruz,Hyundai,Veracruz,36010
 hyundai-verna,Hyundai,Verna,55610
 hyundai-xg,Hyundai,XG,1269
 hyundai-xcent,Hyundai,Xcent,63646
-hyundai-i30-wagon,Hyundai,i30 Wagon,63418
 hyundai-i40,Hyundai,i40,38715
 hyundai-i45,Hyundai,i45,63611
 hyundai-i800,Hyundai,i800,64504
@@ -1510,7 +1481,6 @@ kia-bongo,Kia,Bongo,31558
 kia-borrego,Kia,Borrego,3397
 kia-cadenza,Kia,Cadenza,3897
 kia-carens,Kia,Carens,317
-kia-ceed-sw,Kia,Ceed SW,2793
 kia-cerato-koup,Kia,Cerato Koup,3660
 kia-e-niro,Kia,E-Niro,70502
 kia-grand-vq-r,Kia,Grand VQ-R,63685
@@ -1547,15 +1517,12 @@ kia-sephia,Kia,Sephia,1321
 kia-shuma,Kia,Shuma,325
 kia-soluto,Kia,Soluto,63703
 kia-sonet,Kia,Sonet,63704
-kia-soul-ev,Kia,Soul EV,54422
 kia-spectra,Kia,Spectra,3410
 kia-tasman,Kia,Tasman,70697
 kia-venga,Kia,Venga,29751
 kia-x-trek,Kia,X-Trek,63699
 lancia-lybra,Lancia,Lybra,1333
 land-rover-freelander-8,Land Rover,Freelander 8,72158
-land-rover-range-rover-electric,Land Rover,Range Rover Electric,72147
-land-rover-range-rover-sport-electric,Land Rover,Range Rover Sport Electric,72148
 leapmotor-a10,Leapmotor,A10,72075
 leapmotor-b10,Leapmotor,B10,71199
 leapmotor-c16,Leapmotor,C16,69984
@@ -1597,7 +1564,6 @@ mg-3-cross,MG,3 Cross,42355
 mg-350,MG,350,39393
 mg-360,MG,360,67713
 mg-3sw,MG,3SW,67734
-mg-5-ev,MG,5 EV,67733
 mg-550,MG,550,35111
 mg-6,MG,6,38066
 mg-7,MG,7,63905
@@ -1621,7 +1587,6 @@ mg-s6-ev,MG,S6 EV,70867
 mg-t60,MG,T60,65528
 mg-tf,MG,TF,34786
 mg-zr,MG,ZR,42646
-mg-zs-ev,MG,ZS EV,63090
 mg-zt,MG,ZT,35422
 mg-zt-t,MG,ZT-T,67735
 mazda-5,Mazda,5,1912
@@ -1631,7 +1596,6 @@ mazda-axela,Mazda,Axela,63709
 mazda-b-series,Mazda,B-series,1406
 mazda-bt-50,Mazda,BT-50,3761
 mazda-biante,Mazda,Biante,1408
-mazda-cx-30-ev,Mazda,CX-30 EV,65111
 mazda-cx-4,Mazda,CX-4,63710
 mazda-cx-70,Mazda,CX-70,69655
 mazda-cx-8,Mazda,CX-8,63714
@@ -1659,7 +1623,6 @@ mercedes-amg-gt,Mercedes,AMG GT,424
 mercedes-amg-gt-4-door-coupe,Mercedes,AMG GT 4-Door Coupe,63469
 mercedes-c-class-all-terrain,Mercedes,C-Class All-Terrain,63149
 mercedes-cl-class,Mercedes,CL-Class,1710
-mercedes-cla-ev,Mercedes,CLA EV,69288
 mercedes-clc-class,Mercedes,CLC-Class,426
 mercedes-cle-class,Mercedes,CLE-Class,67765
 mercedes-cle-class-cabrio,Mercedes,CLE-Class Cabrio,68916
@@ -1723,8 +1686,6 @@ mitsubishi-montero,Mitsubishi,Montero,1703
 mitsubishi-montero-sport,Mitsubishi,Montero Sport,63744
 mitsubishi-nativa,Mitsubishi,Nativa,2611
 mitsubishi-nimbus,Mitsubishi,Nimbus,63743
-mitsubishi-outlander-sport,Mitsubishi,Outlander Sport,60035
-mitsubishi-outlander-xl,Mitsubishi,Outlander XL,2684
 mitsubishi-pajero,Mitsubishi,Pajero,1486
 mitsubishi-pajero-mini,Mitsubishi,Pajero Mini,63758
 mitsubishi-pajero-pinin,Mitsubishi,Pajero Pinin,43828
@@ -1811,7 +1772,6 @@ nissan-pulsar,Nissan,Pulsar,2954
 nissan-qashqai-e-power,Nissan,Qashqai e-Power,63407
 nissan-qashqai-2,Nissan,Qashqai+2,2774
 nissan-quest,Nissan,Quest,3266
-nissan-rogue-sport,Nissan,Rogue Sport,60521
 nissan-roox,Nissan,Roox,63814
 nissan-safari,Nissan,Safari,50733
 nissan-sakura,Nissan,Sakura,63816
@@ -1839,19 +1799,15 @@ nissan-wingroad,Nissan,Wingroad,40042
 nissan-x-trail-e-power,Nissan,X-Trail e-Power,65129
 nissan-xterra,Nissan,Xterra,1836
 opel-ampera,Opel,Ampera,45379
-opel-astra-electric,Opel,Astra Electric,68423
 opel-astra-gtc,Opel,Astra GTC,54435
 opel-cascada,Opel,Cascada,42059
 opel-combo-cargo,Opel,Combo Cargo,61540
-opel-combo-electric,Opel,Combo Electric,65060
 opel-combo-life,Opel,Combo Life,61471
-opel-corsa-electric,Opel,Corsa Electric,65412
 opel-corsa-e,Opel,Corsa-e,2999
 opel-crossland-x,Opel,Crossland X,52365
 opel-frontera,Opel,Frontera,1514
 opel-frontera-electric,Opel,Frontera Electric,69216
 opel-gt,Opel,GT,41521
-opel-grandland-electric,Opel,Grandland Electric,69215
 opel-grandland-x,Opel,Grandland X,52366
 opel-insignia-country-tourer,Opel,Insignia Country Tourer,43422
 opel-karl,Opel,Karl,54964
@@ -1865,9 +1821,6 @@ opel-signum,Opel,Signum,1519
 opel-speedster,Opel,Speedster,1521
 opel-tigra,Opel,Tigra,1522
 opel-vivaro-e,Opel,Vivaro-e,63834
-opel-zafira-electric,Opel,Zafira Electric,63835
-opel-zafira-tourer,Opel,Zafira Tourer,39329
-peugeot-206-2,Peugeot,206,520
 peugeot-4007,Peugeot,4007,2658
 peugeot-4008,Peugeot,4008,37764
 peugeot-406,Peugeot,406,530
@@ -1903,11 +1856,7 @@ porsche-718-spyder,Porsche,718 Spyder,65496
 porsche-918-spyder,Porsche,918 Spyder,45996
 porsche-boxster,Porsche,Boxster,544
 porsche-carrera-gt,Porsche,Carrera GT,1542
-porsche-cayenne-coupe,Porsche,Cayenne Coupe,60099
-porsche-cayenne-coupe-electric,Porsche,Cayenne Coupe Electric,71439
-porsche-cayenne-electric,Porsche,Cayenne Electric,70316
 porsche-cayman,Porsche,Cayman,1543
-porsche-macan-electric,Porsche,Macan Electric,70363
 porsche-panamera-sport-turismo,Porsche,Panamera Sport Turismo,60566
 porsche-taycan-cross-turismo,Porsche,Taycan Cross Turismo,63102
 porsche-taycan-sport-turismo,Porsche,Taycan Sport Turismo,63234
@@ -1976,23 +1925,14 @@ seat-arosa,Seat,Arosa,631
 seat-cordoba,Seat,Cordoba,632
 seat-exeo,Seat,Exeo,34521
 seat-exeo-st,Seat,Exeo ST,34536
-seat-ibiza-st,Seat,Ibiza ST,34537
 seat-leon-sportstourer,Seat,Leon Sportstourer,65468
 seat-el-born,Seat,el-Born,61212
 skoda-enyaq-iv,Skoda,Enyaq iV,61730
-skoda-fabia-scout,Skoda,Fabia Scout,62633
-skoda-kamiq-scout,Skoda,Kamiq Scout,63949
-skoda-karoq-scout,Skoda,Karoq Scout,63950
-skoda-kodiaq-scout,Skoda,Kodiaq Scout,63952
 skoda-kushaq,Skoda,Kushaq,63647
 skoda-laura,Skoda,Laura,63650
-skoda-octavia-scout,Skoda,Octavia Scout,3009
 skoda-praktik,Skoda,Praktik,31132
-skoda-roomster-scout,Skoda,Roomster Scout,62632
 skoda-slavia,Skoda,Slavia,63637
 skoda-spaceback,Skoda,Spaceback,43718
-skoda-superb-scout,Skoda,Superb Scout,63961
-skoda-yeti-scout,Skoda,Yeti Scout,63963
 smart-5,Smart,#5,69587
 smart-crossblade,Smart,Crossblade,1577
 smart-eq-forfour,Smart,EQ Forfour,64239
@@ -2002,11 +1942,9 @@ ssangyong-actyon,SsangYong,Actyon,3188
 ssangyong-actyon-sports,SsangYong,Actyon Sports,2019
 ssangyong-chairman,SsangYong,Chairman,1580
 ssangyong-grand-musso,SsangYong,Grand Musso,67675
-ssangyong-korando-sports,SsangYong,Korando Sports,65522
 ssangyong-korando-turismo,SsangYong,Korando Turismo,64111
 ssangyong-kyron,SsangYong,Kyron,3187
 ssangyong-musso,SsangYong,Musso,659
-ssangyong-rexton-sports,SsangYong,Rexton Sports,65878
 ssangyong-rodius,SsangYong,Rodius,2232
 ssangyong-stavic,SsangYong,Stavic,59981
 ssangyong-tivoli-grand,SsangYong,Tivoli Grand,65974
@@ -2090,8 +2028,6 @@ toyota-avensis-verso,Toyota,Avensis Verso,697
 toyota-belta,Toyota,Belta,63856
 toyota-blade,Toyota,Blade,63855
 toyota-brevis,Toyota,Brevis,36591
-toyota-c-hr-ev,Toyota,C-HR EV,63384
-toyota-c-hr-plus,Toyota,C-HR Plus,71254
 toyota-caldina,Toyota,Caldina,3584
 toyota-cami,Toyota,Cami,51519
 toyota-camry-solara,Toyota,Camry Solara,1830
@@ -2158,11 +2094,9 @@ toyota-premio,Toyota,Premio,54163
 toyota-previa,Toyota,Previa,713
 toyota-prius-c,Toyota,Prius C,49012
 toyota-prius-mpv,Toyota,Prius MPV,63908
-toyota-prius-plus,Toyota,Prius Plus,61444
 toyota-prius-prime,Toyota,Prius Prime,62022
 toyota-prius-v,Toyota,Prius v,59623
 toyota-proace-city-electric,Toyota,ProAce City Electric,68812
-toyota-proace-city-verso-electric,Toyota,ProAce City Verso Electric,68814
 toyota-proace-verso-electric,Toyota,ProAce Verso Electric,68813
 toyota-proace,Toyota,Proace,50240
 toyota-proace-city,Toyota,Proace City,62667
@@ -2171,8 +2105,6 @@ toyota-probox,Toyota,Probox,63919
 toyota-progres,Toyota,Progres,2920
 toyota-pronard,Toyota,Pronard,63923
 toyota-quantum,Toyota,Quantum,63930
-toyota-rav4-ev,Toyota,RAV4 EV,56916
-toyota-rav4-phev,Toyota,RAV4 PHEV,63116
 toyota-ractis,Toyota,Ractis,63933
 toyota-raize,Toyota,Raize,63943
 toyota-raum,Toyota,Raum,37465
@@ -2217,17 +2149,14 @@ toyota-zelas,Toyota,Zelas,63965
 toyota-bb,Toyota,bB,54343
 toyota-bz3,Toyota,bZ3,65497
 toyota-bz3x,Toyota,bZ3X,69264
-toyota-bz4x-touring,Toyota,bZ4X Touring,71259
 toyota-bz5,Toyota,bZ5,69638
 toyota-i-road,Toyota,i-Road,63884
 toyota-ia5,Toyota,iA5,63845
 vw-ameo,VW,Ameo,63991
 vw-arteon-shooting-brake,VW,Arteon Shooting Brake,62944
-vw-atlas-cross-sport,VW,Atlas Cross Sport,62190
 vw-beetle,VW,Beetle,780
 vw-bora,VW,Bora,781
 vw-c-trek,VW,C-Trek,63975
-vw-caddy-alltrack,VW,Caddy Alltrack,57466
 vw-california,VW,California,59267
 vw-carat,VW,Carat,38134
 vw-caravelle,VW,Caravelle,1653
@@ -2244,13 +2173,6 @@ vw-e-tharu,VW,E-Tharu,63153
 vw-eos,VW,Eos,2806
 vw-fusca,VW,Fusca,63992
 vw-gol,VW,Gol,18499
-vw-golf-alltrack,VW,Golf Alltrack,59942
-vw-golf-gtd,VW,Golf GTD,63351
-vw-golf-gte,VW,Golf GTE,64469
-vw-golf-gti,VW,Golf GTI,2813
-vw-golf-plus,VW,Golf Plus,2811
-vw-golf-r,VW,Golf R,62943
-vw-golf-sportsvan,VW,Golf Sportsvan,45343
 vw-id-era-8x,VW,ID. Era 8X,71488
 vw-id-era-9x,VW,ID. Era 9X,71455
 vw-id-unyx-08,VW,ID. Unyx 08,71456
@@ -2269,7 +2191,6 @@ vw-magotan,VW,Magotan,64053
 vw-magotan-alltrack,VW,Magotan Alltrack,64054
 vw-nivus,VW,Nivus,64061
 vw-parati,VW,Parati,18501
-vw-passat-alltrack,VW,Passat Alltrack,2805
 vw-phaeton,VW,Phaeton,788
 vw-phideon,VW,Phideon,64034
 vw-pointer,VW,Pointer,1896
@@ -2288,8 +2209,6 @@ vw-teramont,VW,Teramont,54979
 vw-teramont-pro,VW,Teramont Pro,70325
 vw-teramont-x,VW,Teramont X,70326
 vw-tharu,VW,Tharu,64011
-vw-tiguan-l,VW,Tiguan L,70528
-vw-touareg-r,VW,Touareg R,63346
 vw-vento,VW,Vento,794
 vw-viloran,VW,Viloran,64019
 vw-virtus,VW,Virtus,64022
@@ -2317,10 +2236,7 @@ volvo-v50,Volvo,V50,3197
 volvo-v60,Volvo,V60,36922
 volvo-v70,Volvo,V70,820
 volvo-v90,Volvo,V90,822
-volvo-xc40-recharge,Volvo,XC40 Recharge,63025
-volvo-xc60-recharge,Volvo,XC60 Recharge,63164
 volvo-xc70-cross-country,Volvo,XC70 Cross Country,67955
-volvo-xc90-recharge,Volvo,XC90 Recharge,68039
 voyah-dreamer,Voyah,Dreamer,65526
 voyah-passion,Voyah,Passion,65525
 xiaomi-su7-ultra,Xiaomi,SU7 Ultra,69572
@@ -2336,7 +2252,6 @@ zaz-chance,ZAZ,Chance,40044
 zaz-lanos-cargo,ZAZ,Lanos Cargo,53990
 zaz-vida-cargo,ZAZ,Vida Cargo,53991
 zeekr-001-fr,Zeekr,001 FR,70063
-zeekr-007-gt,Zeekr,007 GT,69501
 zeekr-7gt,Zeekr,7GT,72394
 zeekr-8x,Zeekr,8X,70770
 zeekr-9x,Zeekr,9X,69729
