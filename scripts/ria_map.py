@@ -19,6 +19,8 @@ import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
+GEAR_ORDER = ["manual", "auto", "robot", "cvt", "none"]
+
 ROOT = Path(__file__).resolve().parent.parent
 CAT = ROOT / "data" / "catalog"
 RIA = CAT / "ria"
@@ -227,7 +229,8 @@ def main():
         hits = find(True) or find(False)
         if hits:
             e["ria_modification_ids"] = ";".join(sorted({h["ria_modification_id"] for h in hits}, key=int))
-            gb = sorted({h["gearbox"] for h in hits if h["gearbox"]} | ({e["gearbox"]} if e["gearbox"] else set()))
+            gb = sorted({h["gearbox"] for h in hits if h["gearbox"]} | ({e["gearbox"]} if e["gearbox"] else set()),
+                        key=lambda x: GEAR_ORDER.index(x) if x in GEAR_ORDER else 9)  # порядок як у data/schema.json
             dr = {"AWD"} if any(h["drive"] == "AWD" for h in hits) else set()
             if e["drive"]:
                 dr.add(e["drive"])

@@ -168,6 +168,14 @@ def norm(s):
 
 
 def write(path, rows, fields):
+    """CSV з рядками без повторів (одне покоління RIA буває в кількох моделях і приходить кілька разів)."""
+    seen, uniq = set(), []
+    for r in rows:
+        k = tuple(str(r.get(f, "")) for f in fields)
+        if k not in seen:
+            seen.add(k)
+            uniq.append(r)
+    rows = uniq
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")

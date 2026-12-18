@@ -4,6 +4,7 @@
 
 ```
 python3 scripts/build_cars.py      # якщо мінялося щось у data/catalog/
+python3 scripts/validate_data.py   # формат, одиниці й зв’язки за data/schema.json (опис — data/SCHEMA.md)
 node tests/calc.test.js             # розрахунок усіх авто з різними налаштуваннями
 ```
 

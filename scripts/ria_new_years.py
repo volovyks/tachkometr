@@ -430,7 +430,7 @@ def main():
             for y in yrs:
                 p = fuel_price.get((rid, y, FUEL_ID[e["fuel"]]))
                 if p:
-                    add_row(e, y, p, "за пальним, без поділу за обʼємом", checked=True)
+                    add_row(e, y, p, "за пальним, без поділу за об’ємом", checked=True)
                     e["_priced"] = True
 
     # 1б. немає ціни для цього пального, але є для іншого: оцінка через типове співвідношення цін пального
