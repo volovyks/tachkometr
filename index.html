@@ -1101,10 +1101,11 @@ h2 .hq{vertical-align:.25em}
   function cost(c, k){ if (k === "maint") return maintCost(c); if (k === "ins"){ var o = osagoUsd(c); if (o !== null) return o; } return isAuto(c, k) ? ruleCost(c, k) : +c[k] || 0; }
   function winterRange(c){ return Math.round(c.range * 0.7 / 10) * 10; }
   var RANGE_STD = {WLTP:"європейський лабораторний цикл", EPA:"американський цикл, найближчий до реального", CLTC:"китайський цикл, найоптимістичніший", NEDC:"старий європейський цикл, дуже оптимістичний"};
+  function rangeLine(c){ return (c.rangeOff > 0 ? c.rangeOff + " / " : "") + c.range + " / ❄ " + winterRange(c) + " км"; } // official / real / winter
   function rangeHelp(c){
-    return "Реальний запас ходу нового авто в змішаному режимі (місто й траса) у помірну погоду. " +
-      (c.rangeOff > 0 ? "Офіційно " + c.rangeOff + " км" + (c.rangeStd ? " за " + c.rangeStd + (RANGE_STD[c.rangeStd] ? " (" + RANGE_STD[c.rangeStd] + ")" : "") : "") + ", тому в оголошеннях цифра більша. " : "") +
-      "Взимку з обігрівом ≈" + winterRange(c) + " км, тобто приблизно на 30% менше. Зі зношеною батареєю вживаного авто — ще менше.";
+    return (c.rangeOff > 0 ? c.rangeOff + " км — офіційно" + (c.rangeStd ? " за " + c.rangeStd + (RANGE_STD[c.rangeStd] ? " (" + RANGE_STD[c.rangeStd] + ")" : "") : "") + ", як в оголошеннях. " : "") +
+      c.range + " км — реально в змішаному режимі (місто й траса) у помірну погоду. " +
+      "❄ " + winterRange(c) + " км — взимку з обігрівом, приблизно на 30% менше. Для вживаного авто зі зношеною батареєю всі цифри нижчі.";
   }
   function insNote(c){ return osagoUsd(c) !== null ? " (ОСЦПВ)" : isAuto(c, "ins") ? " (оцінка)" : ""; }
   // ---- car data: read from cars.csv, the table served with this page ----
@@ -1395,7 +1396,7 @@ h2 .hq{vertical-align:.25em}
     var carData = [
       ["Потужність", c.hp > 0 ? c.hp + " к.с." : dash], ["0–100 км/год", c.acc > 0 ? plain(c.acc) + " с" : dash], [energyLabel, energyVal, c.est],
       ["Привід", driveUa(c.drive) || dash], ["Коробка", gearOf(c) === "Не вказано" ? dash : gearOf(c)], ["Двигун", c.engine || dash],
-      ["Батарея", c.batt > 0 ? plain(c.batt) + " кВт·год" : dash], ["Запас ходу", c.range > 0 ? c.range + " км" + (c.fuel === "phev" ? " на електриці" : "") : dash, null, c.fuel === "ev" && c.range > 0 ? "range" : null],
+      ["Батарея", c.batt > 0 ? plain(c.batt) + " кВт·год" : dash], ["Запас ходу", c.fuel === "ev" && c.range > 0 ? rangeLine(c) : c.range > 0 ? c.range + " км" + (c.fuel === "phev" ? " на електриці" : "") : dash, null, c.fuel === "ev" && c.range > 0 ? "range" : null],
       ["Кліренс", c.clear > 0 ? c.clear + " мм" : dash], ["Місць", c.seats > 0 ? String(c.seats) : dash], ["Довжина", c.len > 0 ? plain(c.len) + " м" : dash],
       ["Клас", classLabel(c)], ["Марка", brandOf(c) + " (" + (COUNTRY_UA[countryOf(c)] || countryOf(c)) + ")"]
     ];
