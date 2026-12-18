@@ -230,8 +230,6 @@ a.est{text-decoration:underline dotted; text-underline-offset:2px} a.est:hover{c
 .dt .rows .amt{font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap}
 .dt .rows .pct{color:var(--muted); font-weight:400; font-size:.8rem; margin-left:.4rem; display:inline-block; min-width:2.4rem; text-align:right}
 .dt .notes{font-size:.92rem; color:var(--ink); margin:0 0 1rem; padding:.8rem .9rem; background:var(--bg); border-radius:8px}
-.dt .acts{display:flex; flex-wrap:wrap; gap:.4rem; justify-content:flex-end; margin-top:1.1rem; padding-top:1rem; border-top:1px solid var(--line)}
-.dt .acts .btn{padding:.55rem 1.4rem; font-weight:600}
 .dt .dttags{margin-top:.4rem}
 .dt .dttags > label{font-size:.85rem; font-weight:600; color:var(--muted); margin:.2rem 0 .4rem}
 .dt .dttags > label .muted{font-weight:400}
@@ -425,6 +423,7 @@ h2 .hq{vertical-align:.25em}
 .brand h1{margin:0; font-size:clamp(1.8rem,3.2vw,2.5rem); font-weight:780; font-stretch:92%; letter-spacing:-.015em; line-height:1.02; color:#FFFFFF}
 .brand h1 b{color:#E6B422; font-weight:inherit}
 .brand .slogan{margin:.3rem 0 0; color:#E6B422; font-weight:600; font-size:1rem}
+body:not(.on-browse) .brand .lede{display:none}
 .brand .lede{margin:.4rem 0 0; color:#B7C0C8; max-width:72ch; font-size:.9rem; line-height:1.5}
 .brand .saved{margin:.4rem 0 0; color:#B7C0C8}
 .wrap{padding-top:0}
@@ -658,6 +657,7 @@ h2 .hq{vertical-align:.25em}
   .fbhead{position:absolute; top:calc(.6rem + 18px); right:1rem; transform:translateY(-50%); margin:0 !important}
   .brand .lede{margin:.5rem 0 0; font-size:.8rem; line-height:1.45}
   body.howdone .brand .lede{display:none}
+  body:not(.on-browse) .brand .lede{display:none}
   /* 2 compact search bar */
   .bside > h2{display:none}
   .sbar{display:flex; gap:.45rem; align-items:stretch}
@@ -813,7 +813,7 @@ h2 .hq{vertical-align:.25em}
         <div class="bmain">
           <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount"></span><button type="button" class="freset" data-freset hidden>Скинути фільтри</button></h3>
             <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="total" id="bsortTotal">Витрати/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
-          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель. Відкрийте її, оберіть покоління, модифікацію і рік, і натисніть «До порівняння». Обрані версії стоять угорі. Знак ≈ означає орієнтовну ціну.</p>
+          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель, у картці оберете покоління, мотор і рік. Позначені версії стоять угорі. ≈ — ціну ще не звіряли з оголошеннями.</p>
           <div id="carList"><div id="restList"><div class="skel" aria-hidden="true"><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div></div></div></div>
         </div>
       </div>
@@ -825,11 +825,11 @@ h2 .hq{vertical-align:.25em}
 <g transform="translate(214 18)"><rect width="34" height="34" rx="7" fill="#1F4E9B"/><text x="17" y="26" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Arial,Helvetica,sans-serif">P</text><rect x="15" y="34" width="4" height="62" fill="var(--muted)" opacity=".6"/></g>
 <g transform="translate(144 55)"><path d="M2 24 Q2 14 10 12 L16 4 Q18 2 22 2 H34 Q38 2 40 5 L45 12 Q52 13 52 22 V26 H2Z" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="13" cy="27" r="5" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="3 3"/><circle cx="41" cy="27" r="5" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="3 3"/></g></svg>
         <p class="ejoke">Тут порожньо, як на парковці о п’ятій ранку.</p>
-        <p class="ehint">Відкрийте кілька моделей у Каталозі й додайте до порівняння версії, що подобаються, і ТачкоМетр порахує, у скільки кожне обійдеться за рік і за десять років.</p>
+        <p class="ehint">Відкрийте кілька моделей у Каталозі й додайте до порівняння версії, що подобаються, і ТачкоМетр порахує, у скільки кожне обійдеться за рік і за весь час володіння.</p>
         <button type="button" class="btn primary" data-goto="browse">Перейти в Каталог</button></div>
       <div class="viz" id="vizArea" aria-live="polite">
       <div class="cmpbar full" id="cmpBar">
-        <div class="cbg"><span class="cbl">Володіння, років</span><div class="segs" role="group" aria-label="Скільки років володітимете"><button type="button" data-years="1">1</button><button type="button" data-years="2">2</button><button type="button" data-years="3">3</button><button type="button" data-years="5">5</button><button type="button" data-years="7">7</button><button type="button" data-years="10">10</button></div></div>
+        <div class="cbg"><span class="cbl">Володіння, років</span><div class="segs" role="group" aria-label="Скільки років володітимете"><button type="button" data-years="1">1</button><button type="button" data-years="2">2</button><button type="button" data-years="3">3</button><button type="button" data-years="4">4</button><button type="button" data-years="5">5</button><button type="button" data-years="7">7</button><button type="button" data-years="10">10</button></div></div>
         <div class="cbg"><span class="cbl">Км на рік, тис.</span><div class="segs" role="group" aria-label="Кілометрів на рік"><button type="button" data-km="5000">5</button><button type="button" data-km="10000">10</button><button type="button" data-km="15000">15</button><button type="button" data-km="20000">20</button><button type="button" data-km="30000">30</button></div></div>
         <div class="cbg"><span class="cbl">Валюта</span><div class="segs" role="group" aria-label="Валюта"><button type="button" data-currency="UAH">₴</button><button type="button" data-currency="USD">$</button><button type="button" data-currency="EUR">€</button></div></div>
         <div class="cbg"><span class="cbl">Витрати</span><div class="segs" role="group" aria-label="Показувати витрати"><button type="button" data-period="year">на рік</button><button type="button" data-period="month">на місяць</button></div></div>
@@ -851,13 +851,13 @@ h2 .hq{vertical-align:.25em}
       <div class="panel full" id="cumPanel">
         <h2>Скільки грошей забере авто<button type="button" class="hq" data-help="payback" aria-label="Пояснення">?</button></h2>
         <ul class="payback" id="payback" hidden></ul>
-        <p class="sub">Старт — ціна покупки й разові витрати, далі щороку додаються пальне, страховка, обслуговування, ремонти й недоотриманий дохід від грошей, вкладених в авто. Пунктир у кінці — продаж: точка показує, скільки авто коштувало вам насправді. Де лінії перетинаються, дорожче авто окупилося. Строк володіння — <span id="cumYrs">3 роки</span>, змінюється в Налаштуваннях.</p>
+        <p class="sub">Старт — ціна покупки й разові витрати, далі щороку додаються пальне, страховка, обслуговування, ремонти й недоотриманий дохід від грошей, вкладених в авто. Пунктир у кінці — продаж: точка показує, скільки авто коштувало вам насправді. Де лінії перетинаються, дорожче авто окупилося. Строк володіння — <span id="cumYrs">3 роки</span>, його можна змінити вгорі сторінки.</p>
         <svg class="chart" id="cumChart" role="img" aria-label="Гроші з кишені по роках володіння"></svg>
         <ul class="legend" id="cumLegend"></ul>
       </div>
       <div class="panel full rpanel">
         <h2>Профіль характеристик<button type="button" class="hq" data-help="radar" aria-label="Пояснення">?</button></h2>
-        <p class="sub">Кожен промінь порівнює авто з усіма авто в таблиці: що далі від центру, то краще. 50% на промені означає, що половина всіх авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку або торкніться її, щоб побачити число.</p>
+        <p class="sub">Кожен промінь порівнює авто з усіма авто каталогу: що далі від центру, то краще; 50% означає, що половина авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку або торкніться її, щоб побачити число.</p>
         <div class="rbig"><svg class="chart" id="radarBig" role="img" aria-label="Радарний графік характеристик вибраних авто"></svg>
         <ul class="legend" id="radarLegend"></ul></div>
         <div class="radars" id="radarGrid"></div>
@@ -1398,7 +1398,7 @@ h2 .hq{vertical-align:.25em}
     if (x.gbo) energyVal = plain(c.cons) + " л бензину; на газі ≈" + plain(Math.round(c.cons*(1 + state.shared.gboUse/100)*10)/10) + " л/100 км";
     var specs = [
       ["Ціна зараз", priceOf(c) + (c.checked ? "" : " (орієнтовна)")], ["Дешевшає", "на " + plain(Math.round(x.d0*10)/10) + "% на рік" + (x.d0 > state.shared.depFloor + 0.05 ? ", далі менше" : ""), c.est], ["Вартість через " + yrs, money(x.endValue)],
-      ["Ремонти", money(x.rep) + " у середньому за " + yearsUa(x.N), c.est], ["Обслуговування", money(x.maint), c.est], ["Страховка", x.kasko > 0 ? money(x.ins) + " ОСЦПВ + " + money(x.kasko) + " КАСКО" : money(x.ins) + insNote(c), c.est], ["Шини", money(x.tires)], ["Разові витрати", "купівля " + money(x.swap) + (x.levy > 0 ? " (у т.ч. пенсійний збір " + money(x.levy) + ")" : "") + " + продаж " + money(x.sell)]
+      ["Ремонти", money(x.rep) + " на рік, у середньому за " + yearsUa(x.N), c.est], ["Обслуговування", money(x.maint) + " на рік", c.est], ["Страховка", (x.kasko > 0 ? money(x.ins) + " ОСЦПВ + " + money(x.kasko) + " КАСКО на рік" : money(x.ins) + " на рік" + insNote(c)), c.est], ["Шини", money(x.tires) + " на рік"], ["Разові витрати", "купівля " + money(x.swap) + (x.levy > 0 ? " (у т.ч. пенсійний збір " + money(x.levy) + ")" : "") + " + продаж " + money(x.sell) + ", один раз"]
     ];
     if (x.tax > 0) specs.splice(3, 0, ["Податок на розкіш", money(x.tax) + " на рік у середньому"]);
     var gboRow = gboEffect(c);
@@ -1408,8 +1408,13 @@ h2 .hq{vertical-align:.25em}
       ["Привід", driveUa(c.drive) || dash], ["Коробка", gearOf(c) === "Не вказано" ? dash : gearOf(c)], ["Двигун", c.engine || dash],
       ["Батарея", c.batt > 0 ? plain(c.batt) + " кВт·год" : dash], ["Запас ходу", c.fuel === "ev" && c.range > 0 ? rangeLine(c) : c.range > 0 ? c.range + " км" + (c.fuel === "phev" ? " на електриці" : "") : dash, null, c.fuel === "ev" && c.range > 0 ? "range" : null],
       ["Кліренс", c.clear > 0 ? c.clear + " мм" : dash], ["Місць", c.seats > 0 ? String(c.seats) : dash], ["Довжина", c.len > 0 ? plain(c.len) + " м" : dash],
-      ["Клас", classLabel(c)], ["Марка", brandOf(c) + " (" + (COUNTRY_UA[countryOf(c)] || countryOf(c)) + ")"]
-    ];
+      ["Марка", brandOf(c) + " (" + (COUNTRY_UA[countryOf(c)] || countryOf(c)) + ")"]
+    ].filter(function(sp){
+      // the class is in the tags under the name; battery and range only matter for cars that charge; the gearbox only when the engine line doesn't name it
+      if ((sp[0] === "Батарея" || sp[0] === "Запас ходу") && sp[1] === dash) return false;
+      if (sp[0] === "Коробка" && /механ|автомат|робот|варіат|dsg|cvt|ст\./i.test(c.engine || "")) return false;
+      return true;
+    });
     if (c.fuel === "ev" && c.range > 0) HELP.range = [rangeHelp(c), "range"]; // one row with the real range; official figure and winter estimate sit behind its "?"
     var ria = riaLinks(c);
     var q = encodeURIComponent(label(c).replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim());
@@ -1427,8 +1432,7 @@ h2 .hq{vertical-align:.25em}
       (gboRow ? '<p class="gborow"><strong>ГБО' + hq("gbo") + '</strong> ' + esc(gboRow) + '</p>' : '') +
       (NOTES[c.id] ? '<p class="notes">' + esc(NOTES[c.id]) + '</p>' : '') + '</div></div>' +
       similarHtml(c) +
-      '<div class="f dttags"><label for="dtTags">Ваші теги <span class="muted">— Enter або кома, щоб додати</span></label>' + tagEditor(c) + '</div>' +
-      '<div class="acts"><button type="button" class="btn primary" data-dt-close>Закрити</button></div>';
+      '<div class="f dttags"><label for="dtTags">Ваші теги <span class="muted">— Enter або кома, щоб додати</span></label>' + tagEditor(c) + '</div>';
     var dlg = $("details");
     // an open card gets its own history step, so the phone's Back button closes the card instead of leaving the site
     try { if (!dlg.open && !(history.state && history.state.dt)) history.pushState({dt:1}, "", "#car=" + encodeURIComponent(c.id)); else if (history.state && history.state.dt) history.replaceState({dt:1}, "", "#car=" + encodeURIComponent(c.id)); } catch(e){}
@@ -1526,7 +1530,7 @@ h2 .hq{vertical-align:.25em}
     var best = pool.slice().sort(function(a, b){ return (lastResults[a.id] ? lastResults[a.id].total : 0) - (lastResults[b.id] ? lastResults[b.id].total : 0); })[0];
     var pr = pool.map(function(o){ return o.value; });
     return '<div class="vpicker"><p class="vsum">' + esc(modelInfo(c).model) + ': ' + pool.length + ' ' + plural(pool.length, "версія", "версії", "версій") + ', ' + esc(yearSpan(pool)) + ', ' + esc(money(Math.min.apply(null, pr))) + (Math.max.apply(null, pr) > Math.min.apply(null, pr) ? '–' + esc(money(Math.max.apply(null, pr))) : '') + '.' +
-      (best && best !== c ? ' <button type="button" class="linkb" data-pick-id="' + esc(best.id) + '">Найдешевша у володінні: ' + esc(modelInfo(best).ver || "") + ' ' + best.year + '</button>' : (best === c && pool.length > 1 ? ' <span class="okb">Це найдешевша у володінні.</span>' : '')) + '</p>' + html +
+      (best && best !== c ? ' <button type="button" class="linkb" data-pick-id="' + esc(best.id) + '">Найдешевша у володінні: ' + esc(modelInfo(best).ver || "") + ' ' + best.year + '</button>' : (best === c && pool.length > 1 ? ' <span class="okb">Ця версія найдешевша у володінні.</span>' : '')) + '</p>' + html +
       (hiddenN || pickAll ? '<p class="vsum"><button type="button" class="linkb" data-pick-all>' + (pickAll ? 'Лише ті, що підходять під фільтри' : 'Показати ще ' + hiddenN + ', які не підходять під фільтри') + '</button></p>' : '') + '</div>';
   }
   function pickVariant(c, dimK, val){
@@ -1561,7 +1565,7 @@ h2 .hq{vertical-align:.25em}
   }
   function similarHtml(c){
     var sim = similarCars(c, 5); if (!sim.length) return "";
-    return '<h4>Схожі авто</h4><p class="sub" style="margin:-.2rem 0 .5rem">Той самий тип кузова; спершу найближчі за ціною, далі за розміром, потужністю, розгоном і кількістю місць. Натисніть, щоб відкрити цю версію.</p><ul class="list simlist">' + sim.map(function(o){
+    return '<h4>Схожі авто</h4><p class="sub" style="margin:-.2rem 0 .5rem">Той самий тип кузова, близькі за ціною, розміром і потужністю.</p><ul class="list simlist">' + sim.map(function(o){
       var x = calc(o), g = genOf(o), meta = [g, modLabel(o, [o]), priceOf(o) + " покупка"].filter(Boolean).join(", ");
       return '<li class="mrow"><button type="button" class="row" data-select="' + esc(o.id) + '"><span class="nm">' + iconFor(o) + esc(modelInfo(o).model) + '<span class="yr">' + esc(o.year || "") + '</span><span class="meta">' + esc(meta) + '</span></span></button><span class="price">' + esc(pm(x.total)) + '<small>' + perU() + '</small></span></li>';
     }).join("") + '</ul>';
@@ -2031,7 +2035,7 @@ h2 .hq{vertical-align:.25em}
     var nModels = Object.keys(modelsIndex()).length;
     var filtering = activeFilterCount() > 0;
     function empty(t){ return '<p class="sub" style="margin:.2rem 0 .6rem">' + t + '</p>'; }
-    $("restCount").textContent = models.length + (models.length !== nModels ? " з " + nModels : "") + " " + plural(nModels, "модель", "моделі", "моделей") + " · " + match.length + " " + plural(match.length, "версія", "версії", "версій");
+    $("restCount").textContent = models.length + (models.length !== nModels ? " з " + nModels : "") + " " + plural(nModels, "модель", "моделі", "моделей") + " · " + match.length.toLocaleString("uk-UA") + " " + plural(match.length, "версія", "версії", "версій");
     var shown = restShown, page = entries.slice(0, shown), nS = 0;
     while (nS < page.length && page[nS].star) nS++;
     var body = page.map(function(e){ return e.star ? item(e.c) : mitem(e.g); });
@@ -2051,7 +2055,7 @@ h2 .hq{vertical-align:.25em}
     var cars = sortCars(state.cars.filter(function(c){ return c.star; }), results);
     var starredN = cars.length;
     if (!starredN){ $("starSub").textContent = "Відкрийте модель у каталозі й натисніть «До порівняння», і вона з’явиться тут."; $("starCmp").innerHTML = '<div class="empty">Поки немає позначених авто.</div>'; return; }
-    $("starSub").textContent = "Позначено: " + starredN + ", у тому ж порядку, що й рейтинг. Зеленим — найкраще в кожному рядку. Натисніть на назву, щоб відкрити авто; якщо авто багато, гортайте вбік.";
+    $("starSub").textContent = "Зеленим — найкраще в рядку. Натисніть на назву, щоб відкрити авто" + (starredN > 3 ? "; таблицю можна гортати вбік." : ".");
     var R = cars.map(function(c){ return results[c.id]; }), minTotal = Math.min.apply(null, R.map(function(x){ return x.total; }));
     var dash = "\u2014";
     // [label, valueFn, displayFn, better: "low"|"high"|null]
@@ -2091,7 +2095,7 @@ h2 .hq{vertical-align:.25em}
     var sel = selectedCars();
     var minT = Math.min.apply(null, sel.map(function(c){ return results[c.id].total; }).concat([Infinity]));
     var yrs = yearsUa(state.shared.years);
-    $("rankSub").textContent = "Різниця — відносно найдешевшого позначеного авто.";
+    $("rankSub").textContent = "";
     $("rankCount").textContent = sel.length ? sel.length + " авто" : "";
     if (!sel.length){ $("rank").innerHTML = '<div class="empty">Відкрийте модель у каталозі й додайте версії до порівняння.</div>'; $("segLegend").innerHTML = ""; $("rankMore").innerHTML = ""; return; }
     var sorted = sortCars(sel, results), shown = sorted.slice(0, rankLimit);
@@ -2343,7 +2347,7 @@ h2 .hq{vertical-align:.25em}
     // a quiet note on what the catalogue covers, e.g. «У каталозі 5 200+ авто 2004–2026 років.»
     (function(){ var ys = DEFAULTS.cars.map(function(c){ return c.year; }).filter(function(y){ return y > 0; }), n = DEFAULTS.cars.length;
       if (!ys.length) return; ys.sort(function(a, b){ return a - b; }); var lo = ys[Math.floor(ys.length*0.005)], hi = ys[ys.length - 1], nr = n >= 200 ? (Math.floor(n/100)*100).toLocaleString("uk-UA") + "+" : String(n);
-      var t = "У каталозі " + nr + " авто " + lo + "–" + hi + " років. "; $("coverage").textContent = t; $("coverage2").textContent = t; })();
+      var t = "У каталозі " + nr + " версій авто, переважно " + lo + "–" + hi + " років. "; $("coverage").textContent = t; $("coverage2").textContent = t; })();
     $("dataStatus").textContent = ok ? "" : "Не вдалося завантажити налаштування за замовчуванням, тому використано вбудовані значення.";
     $("dataStatus").hidden = ok;
   }
@@ -2517,6 +2521,7 @@ h2 .hq{vertical-align:.25em}
   function setTab(name, fromHash){
     if (TABS.indexOf(name) < 0) name = "browse";
     var changed = name !== curTab, first = !curTab; curTab = name;
+    document.body.classList.toggle("on-browse", name === "browse");
     TABS.forEach(function(t){ $("pane-" + t).hidden = t !== name; $("tab-" + t).setAttribute("aria-selected", String(t === name)); });
     if (!fromHash && location.hash !== "#" + name){ try { history.replaceState(null, "", "#" + name); } catch(e){} }
     try { localStorage.setItem(KEY + "-tab", name); } catch(e){}
