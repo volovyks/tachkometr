@@ -802,7 +802,9 @@ body:not(.on-browse) .brand .lede{display:none}
 .tour-nav{display:flex; align-items:center; gap:.6rem; margin-top:.9rem}
 .tour-skip{margin-right:auto; padding:.4rem 0; background:none; border:0; color:var(--muted); font:inherit; font-size:.9rem; cursor:pointer}
 .tour-skip:hover{color:var(--ink)}
-.tour-go,.tour-back{min-height:40px; border-radius:9px; font:inherit; cursor:pointer}
+.tour-go,.tour-back{min-height:40px; border-radius:9px; font:inherit; cursor:pointer; white-space:nowrap}
+.tour-nav.end{flex-wrap:wrap; justify-content:flex-end}
+.tour-nav.end .tour-skip{order:2; flex-basis:100%; margin:0; text-align:center; text-decoration:underline}
 .tour-go{background:var(--accent); color:#1F2A33; border:0; font-weight:700; padding:.55rem 1rem}
 .tour-back{background:transparent; color:var(--ink); border:1px solid var(--line); font-weight:600; padding:.55rem .9rem}
 .tour-hi{left:50%; top:50%; transform:translate(-50%,-50%); width:min(430px, calc(100vw - 2rem)); text-align:center; border-radius:18px; padding:1.6rem 1.5rem 1.3rem; box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -2687,27 +2689,37 @@ body:not(.on-browse) .brand .lede{display:none}
   (function(){ var t = location.hash.slice(1), how = /^how-[a-z]+$/.test(t) ? t.slice(4) : ""; if (how) t = "settings"; if (TABS.indexOf(t) < 0){ try { t = localStorage.getItem(KEY + "-tab"); } catch(e){ t = null; } } curTab = ""; setTab(TABS.indexOf(t) >= 0 ? t : "browse", true); if (how) goHow(how); })();
   // ---- first-visit tour ----
   // Shown once to a visitor with an empty comparison: a welcome card, then four steps that
-  // highlight the real controls (search and list, «+ До порівняння» in a model card, the
-  // «Порівняння» tab, years and mileage in settings). «Показати підказки» in settings replays it.
+  // highlight the real controls (search and list, «До порівняння» in a model card, the result
+  // in «Порівняння», years and mileage above it). It is a demonstration: the tour adds two example
+  // cars itself and ends on «Порівняння» with them. «Показати підказки» in settings replays it.
   var tour = null;
   var TOUR_STEPS = [
-    { title:"Знайдіть модель", text:"Шукайте за назвою або звужуйте фільтрами. Потім натисніть на модель у списку, щоб відкрити її картку.",
+    { title:"Знайдіть модель", text:function(){ return "У Каталозі шукають за назвою або звужують фільтрами, а потім натискають на модель у списку, щоб відкрити її картку."; },
       enter:function(){ tourCloseCard(); setTab("browse"); window.scrollTo(0, 0); },
       els:function(){ var rows = document.querySelectorAll("#carList li.mrow"); return window.innerWidth < 900 ? [document.querySelector(".sbar")] : [$("q"), rows[0], rows[Math.min(2, rows.length - 1)]]; } },
-    { title:"Додайте до порівняння", text:"Оберіть покоління, мотор і рік, а тоді натисніть <span class=\"tour-add\">+ До порівняння</span>. <b>Додайте так 2–3 авто</b>, щоб було що порівнювати.",
-      enter:function(){ setTab("browse"); var id = tourDemoId(); if (id){ openDetails(id, "tour"); tour.card = true; } setTimeout(function(){ var b = document.querySelector("#details .cmpb"); if (b && tour) b.scrollIntoView({block:"center"}); }, 260); },
-      els:function(){ return [document.querySelector("#details .cmpb")]; }, click:true },
-    { title:"Порівняйте", text:"Додані авто стануть поруч у вкладці «Порівняння»: скільки кожне коштує на рік і з чого складається ця сума.",
-      enter:function(){ tourCloseCard(); setTab("browse"); window.scrollTo(0, 0); },
-      els:function(){ return [].slice.call(document.querySelectorAll("[data-tab=\"compare\"]")); } },
-    { title:"Підлаштуйте під себе", text:"Вкажіть, скільки років плануєте їздити і який у вас пробіг. Усі цифри на сайті одразу перерахуються.",
-      enter:function(){ tourCloseCard(); setTab("settings"); var f = document.querySelector("#pane-settings .f[data-f=\"years\"]"); if (f) f.scrollIntoView({block:"center"}); },
-      els:function(){ return [].slice.call(document.querySelectorAll("#pane-settings .f[data-f=\"years\"], #pane-settings .f[data-f=\"km\"]")); }, click:true }
+    { title:"Додайте до порівняння", text:function(){ return "У картці обирають покоління, мотор і рік і натискають <span class=\"tour-add\">До порівняння</span>. <b>Для прикладу ми щойно додали " + tourDemoNames() + ".</b>"; },
+      enter:function(){ setTab("browse"); var ids = tourDemoIds(); if (!ids.length) return; openDetails(ids[0], "tour"); tour.card = true;
+        setTimeout(function(){ var b = document.querySelector("#details .cmpb"); if (b && tour) b.scrollIntoView({block:"center"}); }, 260);
+        setTimeout(function(){ if (tour && tour.i === 1){ tourAddDemo(); if ($("details").open) openDetails(ids[0], "tour"); } }, 1100); },
+      els:function(){ return [document.querySelector("#details .cmpb")]; } },
+    { title:"Порівняйте", text:function(){ return "Додані авто стоять поруч у вкладці «Порівняння»: скільки кожне коштує на рік і з чого складається ця сума. Найдешевше у володінні стоїть угорі."; },
+      enter:function(){ tourCloseCard(); tourAddDemo(); setTab("compare"); var pn = $("cmpHead").closest(".panel"); window.scrollTo(0, Math.max(0, pn.getBoundingClientRect().top + window.pageYOffset - 76)); },
+      els:function(){ return [$("cmpHead").closest(".panel")]; } },
+    { title:"Підлаштуйте під себе", text:function(){ return "Змініть роки володіння і пробіг, і цифри одразу перерахуються. " + tourDemoNames() + " тут для прикладу: приберіть їх, коли додасте свої."; },
+      enter:function(){ tourCloseCard(); tourAddDemo(); setTab("compare"); window.scrollTo(0, 0); },
+      els:function(){ return [].slice.call(document.querySelectorAll("#cmpBar .cbg")).slice(0, 2); }, click:true }
   ];
-  function tourDemoId(){
-    var ids = ["octavia", "corolla-h", "octavia4"];
-    for (var i = 0; i < ids.length; i++) if (carById(ids[i])) return ids[i];
-    return state.cars.length ? state.cars[0].id : "";
+  // two well-known cars stand in as the example; the tour adds them itself and removes them again if it is skipped
+  function tourDemoIds(){
+    var ids = ["octavia", "corolla-h"].filter(function(id){ return carById(id); });
+    for (var i = 0; ids.length < 2 && i < state.cars.length; i++) if (ids.indexOf(state.cars[i].id) < 0) ids.push(state.cars[i].id);
+    return ids;
+  }
+  function tourDemoNames(){ return tourDemoIds().map(function(id){ var c = carById(id); return c.brand && c.model ? c.brand + " " + c.model : label(c); }).join(" і "); }
+  function tourAddDemo(){
+    if (!tour) return; var ch = false;
+    tourDemoIds().forEach(function(id){ var c = carById(id); if (!c.star){ c.star = true; tour.added.push(id); ch = true; } });
+    if (ch){ render(); swingNeedle(); }
   }
   function tourCloseCard(){ if (tour && tour.card){ tour.card = false; closeDetails(); } }
   function tourSeen(){ try { localStorage.setItem(KEY + "-tour", "1"); } catch(e){} }
@@ -2721,18 +2733,21 @@ body:not(.on-browse) .brand .lede{display:none}
   function tourStart(){
     if (tour) return;
     var el = document.createElement("div"); el.className = "tour"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Як користуватися сайтом");
-    tour = {el:el, i:-1, card:false, raf:0, key:""};
+    tour = {el:el, i:-1, card:false, raf:0, key:"", added:[]};
     document.body.appendChild(el);
     el.addEventListener("click", tourClick);
     document.addEventListener("keydown", tourKey, true);
     tourShow(-1);
     (function loop(){ if (!tour) return; tourPlace(); tour.raf = requestAnimationFrame(loop); })();
   }
-  function tourEnd(){
+  function tourEnd(keep){
     if (!tour) return;
     var t = tour; cancelAnimationFrame(t.raf); document.removeEventListener("keydown", tourKey, true);
     if (t.card) closeDetails();
     tour = null; t.el.remove(); tourSeen();
+    if (keep && state.cars.some(function(c){ return c.star; })){ if (curTab !== "compare") setTab("compare"); window.scrollTo(0, 0); return; }
+    // skipped: the example cars go away again and the visitor is back at the start
+    var ch = false; t.added.forEach(function(id){ var c = carById(id); if (c && c.star){ c.star = false; ch = true; } }); if (ch) render();
     if (curTab !== "browse") setTab("browse");
     window.scrollTo(0, 0);
   }
@@ -2755,14 +2770,14 @@ body:not(.on-browse) .brand .lede{display:none}
   }
   function tourShow(i){
     if (!tour) return;
-    if (i >= TOUR_STEPS.length){ tourEnd(); return; }
+    if (i >= TOUR_STEPS.length){ tourEnd(true); return; }
     tour.i = i; tour.key = "";
     var el = tour.el, n = TOUR_STEPS.length;
     if (i < 0){
       if (el.parentNode !== document.body) document.body.appendChild(el);
       el.classList.remove("spot");
       el.innerHTML = '<div class="tour-dim"></div><div class="tour-hi">' + document.querySelector(".brand .logo").outerHTML.replace(' class="logo"', '') +
-        '<h2>Вітаємо в Тачко<b>Метрі</b>!</h2><p>Тут видно, скільки авто коштує насправді: не лише покупка, а й пальне, сервіс і втрата вартості. Покажемо за ' + n + ' кроки, як цим користуватися.</p>' +
+        '<h2>Вітаємо в Тачко<b>Метрі</b>!</h2><p>Тут видно, скільки авто коштує насправді: не лише покупка, а й пальне, сервіс і втрата вартості. Покажемо на прикладі за ' + n + ' кроки. Нічого натискати не треба, лише «Далі».</p>' +
         '<button type="button" class="tour-go" data-tour="next">Показати, як це працює →</button><button type="button" class="tour-skip" data-tour="skip">Пропустити</button></div>';
       el.querySelector(".tour-go").focus(); return;
     }
@@ -2772,7 +2787,7 @@ body:not(.on-browse) .brand .lede{display:none}
     var bars = ""; for (var k = 0; k < n; k++) bars += '<i' + (k <= i ? ' class="on"' : '') + '></i>';
     el.classList.add("spot");
     el.innerHTML = '<div class="tour-dim"></div><div class="tour-hole"></div><div class="tour-tip" style="visibility:hidden"><div class="tour-k">КРОК ' + (i + 1) + ' ІЗ ' + n + '<span class="tour-bars">' + bars + '</span></div>' +
-      '<h3>' + st.title + '</h3><p>' + st.text + '</p><div class="tour-nav"><button type="button" class="tour-skip" data-tour="skip">Пропустити</button>' +
+      '<h3>' + st.title + '</h3><p>' + st.text() + '</p><div class="tour-nav' + (i === n - 1 ? ' end' : '') + '"><button type="button" class="tour-skip" data-tour="skip">' + (i === n - 1 ? 'Прибрати приклади' : 'Пропустити') + '</button>' +
       (i > 0 ? '<button type="button" class="tour-back" data-tour="back">Назад</button>' : '') +
       '<button type="button" class="tour-go" data-tour="next">' + (i === n - 1 ? 'Готово ✓' : 'Далі →') + '</button></div></div>';
     el.querySelector(".tour-go").focus({preventScroll:true});
