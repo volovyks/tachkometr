@@ -207,6 +207,20 @@ def cleanup(years, engines, gens):
                             y["price_checked"] = ""
                         fixes["згладжено інверсію"] += 1
 
+    # 5б. пропущений рік між двома наявними (RIA не дала ціни, X5 F15 2015): середнє сусідніх, з «≈»
+    by_eng = defaultdict(dict)
+    for y in years:
+        if is_ria(y):
+            by_eng[y["engine_id"]][int(y["year"])] = y
+    for eid, ys in by_eng.items():
+        for yr in range(min(ys) + 1, max(ys)):
+            if yr not in ys and yr - 1 in ys and yr + 1 in ys:
+                a, b = num(ys[yr - 1]["price_usd"]), num(ys[yr + 1]["price_usd"])
+                row = dict(ys[yr - 1], id=f"{eid}-{yr}", year=str(yr), price_checked="", new_price_usd="",
+                           price_usd=str(int(round((a * b) ** 0.5 / 100) * 100)))
+                years.append(row)
+                fixes["пропущений рік між сусідніми"] += 1
+
     # 6. 0–100 і нова ціна — з наших моторів тієї ж моделі з тим самим пальним і потужністю ±5%
     by_model = defaultdict(list)
     for e in engines:
@@ -223,6 +237,21 @@ def cleanup(years, engines, gens):
         if cands:
             e["accel_0_100_s"] = fmt(statistics.median(num(x["accel_0_100_s"]) for x in cands))
             fixes["0–100 з такого самого мотора"] += 1
+    # кузов і розміри, що лишилися порожні (нове покоління моделі з RIA) — найчастіші в цій моделі
+    dims = ("body", "size", "seats", "length_m", "clearance_mm")
+    by_m = defaultdict(list)
+    for e in engines:
+        if e["body"]:
+            by_m[gens[e["generation_id"]]["model_key"]].append(e)
+    for e in engines:
+        if not e["body"]:
+            sib = by_m.get(gens[e["generation_id"]]["model_key"])
+            if sib:
+                for k in dims:
+                    vals = [x[k] for x in sib if x[k]]
+                    if vals and not e[k]:
+                        e[k] = Counter(vals).most_common(1)[0][0]
+                fixes["кузов і розміри з моделі"] += 1
     newp = defaultdict(list)
     for y in years:
         e = eng[y["engine_id"]]
@@ -424,10 +453,12 @@ def main():
         for e in es:
             weight[e["fuel"]] += nm(e)
         top = weight.most_common(1)[0][0]
-        e = max((e for e in es if e["fuel"] == top), key=lambda e: (nm(e), num(e["hp"], 0)))
-        for y in e["_yrs"]:
+        for y in sorted({y for e in es for y in e["_yrs"]}):
             if any(f"{x['engine_id']}-{y}" in year_ids for x in es):
                 continue
+            # мотор, що випускався цього року: найпоширеніше пальне, найбільше модифікацій
+            cand = [e for e in es if y in e["_yrs"]]
+            e = max(cand, key=lambda e: (e["fuel"] == top, nm(e), num(e["hp"], 0)))
             p = model_price.get((rid, y))
             if p:
                 add_row(e, y, p)
