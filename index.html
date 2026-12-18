@@ -2109,13 +2109,20 @@ h2 .hq{vertical-align:.25em}
     c.star = !c.star; render(); if (c.star){ swingNeedle(); track("star", c); }
     if (c.star && !document.body.classList.contains("howdone")){ document.body.classList.add("howdone"); try { localStorage.setItem(KEY + "-howdone", "1"); } catch(e){} }
   }
+  // a shared link with ?cars=id1,id2,… opens with exactly those cars starred (the shortlist), then drops the list from the address
+  function applyLinkCars(){
+    var m = /[?&]cars=([^&#]*)/.exec(location.search); if (!m) return;
+    var want = decodeURIComponent(m[1]).split(",").map(function(x){ return x.trim(); }).filter(function(x){ return x && DEFAULT_BY[x]; });
+    if (want.length){ state.cars.forEach(function(c){ c.star = want.indexOf(c.id) >= 0; }); save(); }
+    try { var q = location.search.replace(/([?&])cars=[^&#]*&?/, "$1").replace(/[?&]$/, ""); history.replaceState(null, "", location.pathname + q + location.hash); } catch(e){}
+  }
   // ---- wiring ----
   function boot(text, defs){
     var ok = applyBackendDefaults(defs);
     describeBuiltIn();
     initDefaults(text);
     if (!DEFAULTS.cars.length) throw new Error("таблиця порожня");
-    load(); describeBuiltIn(); fillShared(); render();
+    load(); applyLinkCars(); describeBuiltIn(); fillShared(); render();
     // a quiet note on what the catalogue covers, e.g. «У каталозі 5 200+ авто 2004–2026 років.»
     (function(){ var ys = DEFAULTS.cars.map(function(c){ return c.year; }).filter(function(y){ return y > 0; }), n = DEFAULTS.cars.length;
       if (!ys.length) return; ys.sort(function(a, b){ return a - b; }); var lo = ys[Math.floor(ys.length*0.005)], hi = ys[ys.length - 1], nr = n >= 200 ? (Math.floor(n/100)*100).toLocaleString("uk-UA") + "+" : String(n);
