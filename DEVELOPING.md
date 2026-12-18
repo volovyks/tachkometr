@@ -12,7 +12,8 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 ```
 
 Без `make`: команди — у [Makefile](Makefile), кожна з них — один рядок `python3 …` чи `node …`.
-Потрібні лише Python 3 і Node 18+ (CI бере Python 3.12 і Node 22); `pip`/`npm install` не потрібні. Лінтер (`ruff`) — за бажанням, див. нижче.
+Для сайту, даних і розрахунку потрібні лише Python 3 і Node 18+ (CI бере Python 3.12 і Node 22), без `pip`/`npm install`.
+Лінтер (`ruff`) — за бажанням, див. нижче. Лише для перевірок у браузері — `npm ci` (Playwright), `make ui`.
 
 ## Файли
 
@@ -27,7 +28,9 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 | Довідник авто (джерело правди) | `data/catalog/*.csv` | руками та скриптами `scripts/ria_*.py`; див. [його README](data/catalog/README.md) |
 | Іконки, картинка для соцмереж | `favicon*`, `apple-touch-icon.png`, `og-image.png` | руками |
 | Перевірка розрахунку | `tests/calc.test.js` | руками |
-| CI | `.github/workflows/check.yml` (перевірки), `site-data.yml` (перезбирає `cars.min.json`) | руками |
+| Перевірки інтерфейсу в браузері (Playwright) | `tests/ui/`, `playwright.config.js`, `package.json` | руками; див. [tests/ui/README.md](tests/ui/README.md) |
+| Схема даних | `data/schema.json`, [data/SCHEMA.md](data/SCHEMA.md) | руками; перевіряє `scripts/validate_data.py` |
+| CI | `.github/workflows/check.yml` (дані й розрахунок), `ui.yml` (браузер), `site-data.yml` (перезбирає `cars.min.json`) | руками |
 
 Згенеровані файли (`cars.csv`, `cars.min.json`) руками не редагують. Мітки `?v=…` біля `styles.css` і `app.js`
 в `index.html` ставить `scripts/stamp_assets.py` (на `main` — GitHub Action), руками їх теж не міняють: наступна збірка перезапише правку,
@@ -109,7 +112,10 @@ UTF-8, `\n`, відступ 2 пробіли в HTML/CSS/JS, 4 — у Python, т
 
 `make check` запускає те саме, що CI ([check.yml](.github/workflows/check.yml)):
 
+1. `python3 scripts/validate_data.py` — довідник відповідає схемі `data/schema.json`;
 1. `python3 scripts/build_cars.py --check` — `cars.csv` відповідає `data/catalog/`;
-2. `python3 scripts/build_site_data.py --check` — `cars.min.json` відповідає `cars.csv`;
-3. `node tests/calc.test.js` — розрахунок усіх авто з різними налаштуваннями, дати й закони в `defaults.json`;
-4. `ruff check scripts` — якщо `ruff` встановлено (`pipx install ruff` або `pip install ruff`).
+1. `python3 scripts/build_site_data.py --check` — `cars.min.json` відповідає `cars.csv`;
+1. `node tests/calc.test.js` — розрахунок усіх авто з різними налаштуваннями, дати й закони в `defaults.json`;
+1. `ruff check scripts` — якщо `ruff` встановлено (`pipx install ruff` або `pip install ruff`).
+
+Окремо CI запускає перевірки в браузері (`ui.yml`, Playwright): сценарії й знімки екрана; локально — `make ui`.
