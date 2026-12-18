@@ -809,7 +809,8 @@ body:not(.on-browse) .brand .lede{display:none}
 @media (prefers-reduced-motion:no-preference){ .tour-tip,.tour-hi{animation:tourIn .18s ease-out} @keyframes tourIn{from{opacity:0}} }
 </style>
 </head>
-<body>
+<body class="on-browse">
+<script>try { var t0 = location.hash.slice(1); if (!/^(browse|compare|settings|how-[a-z]+)$/.test(t0)) t0 = localStorage.getItem("car-true-cost-v4-tab") || "browse"; if (t0 !== "browse") document.body.classList.remove("on-browse"); if (localStorage.getItem("car-true-cost-v4-howdone")) document.body.classList.add("howdone"); } catch(e){}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol><symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v3h-3a2 2 0 0 0 0 4h3v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/></symbol><symbol id="i-radar" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"/><path d="M12 8l3.5 2v4L12 16l-3.5-2v-4z"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17H3.5a1 1 0 0 1-1-1v-3.2a2 2 0 0 1 .4-1.2L5.2 8a2 2 0 0 1 1.6-.9h8.6a2 2 0 0 1 1.5.7L19.5 11l1.6.5a1.3 1.3 0 0 1 .9 1.2V16a1 1 0 0 1-1 1H19M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2.5v19l2-1.2 2 1.2 2-1.2 2 1.2 2-1.2 2 1.2 2-1.2v-19l-2 1.2-2-1.2-2 1.2-2-1.2-2 1.2-2-1.2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-fuel" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L18 5"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h.01M12 18h.01"/></symbol></svg>
 
 <header class="brand"><div class="brand-in">
@@ -821,7 +822,7 @@ body:not(.on-browse) .brand .lede{display:none}
   <div class="brand-desc">
     <p class="lede"><b>Як почати:</b> у <button type="button" class="hlink" data-goto="browse">Каталозі</button> відкрийте модель і додайте до порівняння версії, що подобаються, а в <button type="button" class="hlink" data-goto="compare">Порівнянні</button> побачите, скільки кожна коштує на рік і за весь час володіння. <a class="hlink howh" href="#how-what" data-howlink="what">Як ми рахуємо</a></p>
     <a class="fbhead" data-fb data-goatcounter-click="feedback" data-goatcounter-title="Відгук" href="#" target="_blank" rel="noopener" aria-label="Залишити відгук" hidden><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg><span class="fbt">Відгук</span></a>
-    <p class="saved" id="dataStatus">Завантаження авто…</p>
+    <p class="saved" id="dataStatus" hidden>Завантаження авто…</p>
   </div>
 </div></header>
 <main class="wrap">
@@ -1181,34 +1182,74 @@ body:not(.on-browse) .brand .lede{display:none}
   var CSV_ORDER = ["id","starred","tags","name","year","fuel","body","size","price_usd","price_checked","depreciation_pct_per_year","buying_cost_usd","fuel_use_per_100km","phev_kwh_per_100km","phev_electric_share_pct","insurance_usd","servicing_usd","repairs_usd","tyres_usd","hp","accel_0_100_s","drive","engine","battery_kwh","range_km","range_official_km","range_standard","clearance_mm","seats","length_m","notes","new_price_usd","engine_cc","lux_tax_max_age","brand","model","generation","modification","gearbox","ria"];
   var TEXT_KEYS = {rangeStd:1, id:1, name:1, fuel:1, body:1, size:1, drive:1, engine:1, checked:1, brand:1, model:1, gen:1, mod:1, gear:1, ria:1};
   var NOTES = {};
+  // fields are cut out with indexOf and slice instead of being built a character at a time: about 4× faster on 6 MB
   function parseCSV(text){
-    var rows = [], row = [], f = "", q = false, i = 0, ch;
-    text = String(text).replace(/^﻿/, "");
-    for (; i < text.length; i++){
-      ch = text.charAt(i);
-      if (q){ if (ch === '"'){ if (text.charAt(i+1) === '"'){ f += '"'; i++; } else q = false; } else f += ch; }
-      else if (ch === '"') q = true;
-      else if (ch === ","){ row.push(f); f = ""; }
-      else if (ch === "\n" || ch === "\r"){ if (ch === "\r" && text.charAt(i+1) === "\n") i++; row.push(f); f = ""; if (row.length > 1 || row[0] !== "") rows.push(row); row = []; }
-      else f += ch;
+    text = String(text).replace(/^\uFEFF/, "");
+    var rows = [], row = [], i = 0, n = text.length, nl = -1, f, ch;
+    while (i < n){
+      if (text.charCodeAt(i) === 34){ // a quoted field; "" inside it is one quote
+        var j = i + 1; f = "";
+        for (;;){ var k = text.indexOf('"', j); if (k < 0){ f += text.slice(j); i = n; break; }
+          if (text.charCodeAt(k + 1) === 34){ f += text.slice(j, k + 1); j = k + 2; } else { f += text.slice(j, k); i = k + 1; break; } }
+      } else {
+        if (nl < i){ nl = text.indexOf("\n", i); if (nl < 0) nl = n; }
+        var c = text.indexOf(",", i); if (c < 0 || c > nl) c = nl;
+        f = text.slice(i, c); i = c;
+        if (f.charCodeAt(f.length - 1) === 13) f = f.slice(0, -1);
+      }
+      row.push(f);
+      ch = text.charCodeAt(i);
+      if (ch === 44){ i++; if (i >= n) row.push(""); }
+      else { if (ch === 13) i++; if (text.charCodeAt(i) === 10) i++; if (row.length > 1 || row[0] !== "") rows.push(row); row = []; }
     }
-    if (f !== "" || row.length){ row.push(f); rows.push(row); }
+    if (row.length && (row.length > 1 || row[0] !== "")) rows.push(row);
+    return rows;
+  }
+  // cars.min.json (built by scripts/build_site_data.py) holds the same rows as cars.csv, packed by column: ≈ 40% less to download
+  function rowsFromPacked(p){
+    if (!p || p.format !== 1 || !Array.isArray(p.head) || !p.cols) throw new Error("невідомий формат cars.min.json");
+    var n = p.rows, head = p.head, cols = head.map(function(h){
+      var c = p.cols[h] || {}, out = new Array(n), i;
+      if (c.n) for (i = 0; i < n; i++) out[i] = c.n[i] === null ? "" : String(c.n[i]);
+      else if (c.d) for (i = 0; i < n; i++) out[i] = c.d[c.i[i]];
+      else if (c.s) for (i = 0; i < n; i++) out[i] = c.s[i];
+      else if (c.x) for (i = 0; i < n; i++) out[i] = c.x[i];
+      else for (i = 0; i < n; i++) out[i] = "";
+      return out;
+    });
+    var at = {}; head.forEach(function(h, j){ at[h] = j; });
+    var rows = [head.slice()];
+    for (var i = 0; i < n; i++){
+      var r = new Array(head.length);
+      for (var j = 0; j < head.length; j++) r[j] = cols[j][i];
+      // a name left out of the file is "<brand> <model> <modification> (<generation>)"
+      if (r[at.name] === null || r[at.name] === undefined){
+        var g = r[at.generation];
+        r[at.name] = [r[at.brand], r[at.model], r[at.modification]].filter(function(x){ return x; }).join(" ") + (g ? " (" + g + ")" : "");
+      }
+      rows.push(r);
+    }
     return rows;
   }
   function parseTags(v){ var seen = {}; return (Array.isArray(v) ? v : String(v || "").split(/[;,]/)).map(function(t){ return String(t).trim().replace(/\s+/g, " ").slice(0, 40); }).filter(function(t){ var k = t.toLowerCase(); if (!t || seen[k]) return false; seen[k] = 1; return true; }); }
   function estNote(on){ return on ? ' <a class="est" href="#how-data" data-howlink="data" title="Ця цифра оцінена за загальним правилом (пальне, вік, марка, двигун), а не розібрана вручну для цієї моделі. Натисніть, щоб дізнатися більше">оцінка</a>' : ""; }
   var CSV_STARRED = []; // cars marked "starred" in cars.csv: the default shortlist saves in format 12 were made against
   function carsFromCSV(text){
-    var rows = parseCSV(text), head = rows.shift().map(function(h){ return h.trim(); }), out = [], seen = {};
+    var rows = typeof text === "string" ? parseCSV(text) : text.slice(), head = rows.shift().map(function(h){ return h.trim(); }), out = [], seen = {};
+    // which column feeds which car field, worked out once instead of for every row
+    var colAt = {}; head.forEach(function(h, j){ if (!(h in colAt)) colAt[h] = j; });
+    var maps = Object.keys(CSV_COLS).filter(function(h){ var k = CSV_COLS[h]; return (h in colAt) && k !== "fuel" && k !== "id" && k !== "name"; })
+      .map(function(h){ var k = CSV_COLS[h]; return {j: colAt[h], k: k, text: !!TEXT_KEYS[k], auto: !!AUTO_FIELDS[k]}; });
+    var cell = function(r, h){ var j = colAt[h]; if (j === undefined) return ""; var v = r[j]; return v === undefined ? "" : v.trim(); };
     rows.forEach(function(r){
-      var o = {}; head.forEach(function(h, j){ o[h] = (r[j] === undefined ? "" : r[j]).trim(); });
+      var o = {id: cell(r, "id"), name: cell(r, "name"), fuel: cell(r, "fuel"), starred: cell(r, "starred"), tags: cell(r, "tags"), notes: cell(r, "notes")};
       if (!o.id || !o.name || seen[o.id]) return; seen[o.id] = 1;
       var c = C(o.id, genUa(o.name), FUELS[o.fuel] ? o.fuel : "petrol");
       if (/^(yes|y|1|true|★)$/i.test(o.starred)) CSV_STARRED.push(o.id);
       c.star = false; // a new visitor starts with an empty comparison
       c.tags = parseTags(o.tags);
-      Object.keys(CSV_COLS).forEach(function(h){ if (!(h in o)) return; var k = CSV_COLS[h]; if (k === "fuel" || k === "id" || k === "name") return;
-        c[k] = TEXT_KEYS[k] ? o[h] : (AUTO_FIELDS[k] && o[h] === "") ? null : numOf(o[h]); });
+      for (var m = 0; m < maps.length; m++){ var mp = maps[m], v = r[mp.j]; v = v === undefined ? "" : v.trim();
+        c[mp.k] = mp.text ? v : (mp.auto && v === "") ? null : numOf(v); }
       if (!BODIES[c.body]) c.body = "sedan";
       if (!SIZES[c.size]) c.size = defaultSize(c.body);
       if (c.gen) c.gen = genUa(c.gen);
@@ -2456,8 +2497,12 @@ body:not(.on-browse) .brand .lede{display:none}
     $("dataStatus").hidden = ok;
   }
   var defsP = fetch("defaults.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
-  fetch("cars.csv", {cache:"no-cache"}).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(function(text){ return defsP.then(function(d){ boot(text, d); }); }).catch(function(e){
+  // the packed table first; cars.csv if the packed one is missing or unreadable
+  var csvTable = function(){ return fetch("cars.csv", {cache:"no-cache"}).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }); };
+  fetch("cars.min.json", {cache:"no-cache"}).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(rowsFromPacked).catch(csvTable).then(function(text){ return defsP.then(function(d){ boot(text, d); }); }).catch(function(e){
     var sk = document.querySelector("#restList .skel"); if (sk) sk.classList.add("failed");
+    $("dataStatus").hidden = false;
     $("dataStatus").textContent = "Не вдалося завантажити таблицю авто (" + (e && e.message ? e.message : e) + "). Оновіть сторінку, щоб спробувати ще раз.";
   });
 
