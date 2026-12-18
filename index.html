@@ -935,7 +935,7 @@ body:not(.on-browse) .brand .lede{display:none}
           </div>
         </div>
         <details class="panel adv" id="pricePanel">
-          <summary><h2><svg class="i hi" aria-hidden="true"><use href="#i-fuel"/></svg>Ціни на пальне та електрику</h2><span class="saved" id="priceSum">Ціни в Україні на грудень 2026. Змініть, якщо платите інакше.</span></summary>
+          <summary><h2><svg class="i hi" aria-hidden="true"><use href="#i-fuel"/></svg>Ціни на пальне та електрику</h2><span class="saved" id="priceSum">Ціни в Україні на <span data-dv="asOfMonth">грудень 2026</span>. Змініть, якщо платите інакше.</span></summary>
           <h3 class="subh">Пальне</h3>
           <div class="grid">
             <div class="f"><label for="fuelPrice">Бензин</label><div class="field"><input id="fuelPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="л">$/л</span></div></div>
@@ -974,7 +974,7 @@ body:not(.on-browse) .brand .lede{display:none}
           <p id="how-ins"><strong>Страховка.</strong> Обов’язкова «автоцивілка» (ОСЦПВ) за київськими цінами 2026 року залежить від об’єму двигуна: до 1,6 л — <span data-dv="os1"></span> грн, до 2,0 л — <span data-dv="os2"></span> грн, до 3,0 л — <span data-dv="os3"></span> грн, більше — <span data-dv="os4"></span> грн на рік; електромобілі — <span data-dv="osEv"></span> грн. Якщо об’єм двигуна невідомий (таких авто кілька десятків), страховку оцінюємо від ціни авто. КАСКО можна додати в налаштуваннях: міні-КАСКО (лише крадіжка, повне знищення, стихія) — ≈<span data-dv="kaskoMini"></span> на рік; повне КАСКО — ≈<span data-dv="kaskoPct"></span>% вартості авто щороку, тож дешевшає разом з авто. Наприклад, авто за <span data-dv="depBuy"></span>: повне КАСКО ≈<span data-dv="kaskoEx"></span> у перший рік.</p>
           <p id="how-tires"><strong>Шини.</strong> У вас два комплекти, літній і зимовий, і кожен стоїть на авто пів року. Ціна комплекту з чотирьох шин залежить від розміру коліс, тобто від класу авто: від ≈<span data-dv="tyreMin"></span> для малих авто до ≈<span data-dv="tyreMax"></span> для великих позашляховиків і пікапів (шини середнього бренду, ціни кінця 2026 року). Для авто, які новими коштували понад <span data-dv="tyreUp"></span>, беремо на розмір більше, для електромобілів шини на 15% дорожчі. Один комплект служить ≈<span data-dv="tyreLife"></span> км (в електромобіля ≈<span data-dv="tyreLifeEv"></span> км, бо він важчий), але навіть без пробігу шини старіють і їх міняють років за 7. Плюс дві перевзувки на рік, вони від пробігу не залежать. Наприклад, компактне авто, комплект <span data-dv="tyreSet"></span>: при ваших <span data-dv="km"></span> км знос ≈<span data-dv="tyreWear"></span> + перевзувка <span data-dv="tyreSwap"></span> = ≈<span data-dv="tyreYr"></span> на рік.</p>
           <p id="how-gbo"><strong>Газ (ГБО).</strong> Газ дешевший за бензин, але його йде на 20% більше, тож зараз їзда на газі дешевша лише на ≈<span data-dv="gboSave"></span>%. Якщо ГБО вже стоїть, рахуємо дешевше пальне і обслуговування газової системи (≈<span data-dv="gboService"></span> на рік при <span data-dv="ref"></span> км). Якщо тільки збираєтеся ставити, додаємо установку з сертифікацією та перереєстрацією: ≈<span data-dv="gboCost"></span>, а для моторів із безпосереднім уприскуванням (TSI, GDI тощо) ≈<span data-dv="gboCostDI"></span>. Установка ділиться на роки володіння, тож на малих пробігах і коротких термінах ГБО часто не окупається. Дизелі, гібриди й електромобілі не змінюються.</p>
-          <p id="how-tax"><strong>Податок на розкіш</strong> — ≈<span data-dv="lux"></span> на рік (<span data-dv="luxUah"></span> грн). Його платять лише за моделі з офіційного переліку Мінекономіки на 2026 рік, і лише поки авто не старше, ніж указано в переліку для цієї моделі (зазвичай до 1–5 років). Якщо моделі в переліку немає, податку немає, хоч би скільки авто коштувало. Коли авто постаршає, податок зникає, тому ми рахуємо його лише за ті роки, коли він справді є. Авто з позначкою «оцінка» шукаємо в переліку за маркою, моделлю, версією, пальним і об’ємом.</p>
+          <p id="how-tax"><strong>Податок на розкіш</strong> — ≈<span data-dv="lux"></span> на рік (<span data-dv="luxUah"></span> грн). Його платять лише за моделі з офіційного переліку Мінекономіки на <span data-dv="luxYear">2026</span> рік, і лише поки авто не старше, ніж указано в переліку для цієї моделі (зазвичай до 1–5 років). Якщо моделі в переліку немає, податку немає, хоч би скільки авто коштувало. Коли авто постаршає, податок зникає, тому ми рахуємо його лише за ті роки, коли він справді є. Авто з позначкою «оцінка» шукаємо в переліку за маркою, моделлю, версією, пальним і об’ємом.</p>
           <p id="how-assume"><strong>Що однакове для всіх авто:</strong> <span id="builtInText"></span></p>
           <p id="how-data"><strong>Звідки дані.</strong> <span id="coverage2"></span>Ціни авто — з оголошень на AUTO.RIA; якщо ціну ще не звірено з оголошеннями, біля неї стоїть «≈». Частину авто ми розібрали вручну, решту додали з AUTO.RIA, і в їхній картці біля цифр стоїть позначка «оцінка»: витрату пального, знецінення й ремонти для них оцінено за загальними правилами (пальне, вік, марка, об’єм і потужність двигуна), а не за даними саме цієї моделі. Різні мотори одного покоління на одному пальному там часто мають одну ціну, бо AUTO.RIA не ділить ціни за об’ємом. Для всіх авто страховку рахуємо за тарифом «автоцивілки» від об’єму двигуна, шини — за розміром коліс, ТО — за класом і маркою, разові витрати — за правилами (пенсійний збір від ціни авто), податок на розкіш — за переліком Мінекономіки.</p>
           <p id="how-ua"><strong>Що не враховано:</strong> техогляд (для приватних авто в Україні його немає), кредит (рахуємо купівлю за готівку), інфляція й зростання цін на пальне та ремонти (усі суми в сьогоднішніх грошах), ваш час і зручність.</p>
@@ -985,7 +985,7 @@ body:not(.on-browse) .brand .lede{display:none}
   <dialog class="details" id="details" aria-label="Деталі авто"><div class="dt" id="dtBody"></div>
   </dialog>
 
-  <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на 16 грудня 2026 року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a><span id="fbWrap" hidden><a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
+  <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на <span data-dv="asOfDay">16 грудня 2026</span> року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a><span id="fbWrap" hidden><a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
 </main>
 <script>
 (function(){
@@ -1102,8 +1102,30 @@ body:not(.on-browse) .brand .lede{display:none}
       if (RATES[cu["default"]]) DEFAULTS.currency = cu["default"];
       if (typeof cu.note === "string") RATES_NOTE = cu.note;
     }
+    applyLaw(d.law);
+    if (typeof d.updated === "string") PRICES_ASOF = d.updated;
     return true;
   }
+  // amounts set by law in hryvnias: they change on 1 January, so each year has its own line and the site takes the line for today's year
+  var LAW = {luxListYear:2026, luxTaxUah:25000};
+  function lawFor(byYear, year){ var best = null; Object.keys(byYear || {}).forEach(function(y){ if (+y <= year && (best === null || +y > +best)) best = y; }); return best === null ? null : byYear[best]; }
+  function applyLaw(law){
+    if (!law || typeof law !== "object") return;
+    if (isFinite(+law.luxListYear) && +law.luxListYear > 0) LAW.luxListYear = +law.luxListYear;
+    if (isFinite(+law.luxTaxUah) && +law.luxTaxUah > 0){ LAW.luxTaxUah = +law.luxTaxUah; DEFAULTS.shared.luxTax = Math.round(LAW.luxTaxUah / RATES.UAH); }
+    // the luxury-tax threshold of the list in use: 375 minimum wages on 1 January of the list's year
+    var ly = law.byYear && law.byYear[String(LAW.luxListYear)];
+    if (ly && isFinite(+ly.minWageUah)) DEFAULTS.shared.luxMin = Math.round(375 * +ly.minWageUah / RATES.UAH / 100) * 100;
+    var y = lawFor(law.byYear, new Date().getFullYear()), k = Array.isArray(law.pensionLivingWages) ? law.pensionLivingWages.map(Number) : null;
+    // pension levy bands: 165 and 290 living wages (for able-bodied persons) on 1 January of the year the car is registered
+    if (y && isFinite(+y.livingWageUah) && k && k.length === 2 && k.every(isFinite)) DEFAULTS.shared.pensionUah = k.map(function(n){ return n * +y.livingWageUah; });
+  }
+  // the date of the fuel prices and exchange rates, from defaults.json "updated"
+  var PRICES_ASOF = "2026-12-16";
+  var MONTHS_GEN = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+  var MONTHS_NOM = ["січень","лютий","березень","квітень","травень","червень","липень","серпень","вересень","жовтень","листопад","грудень"];
+  function asOf(kind){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(PRICES_ASOF); if (!m) return "";
+    return kind === "month" ? MONTHS_NOM[+m[2] - 1] + " " + m[1] : +m[3] + " " + MONTHS_GEN[+m[2] - 1] + " " + m[1]; }
   function describeBuiltIn(){
     var b = (typeof state !== "undefined" && state && state.shared) || DEFAULTS.shared;
     $("builtInText").textContent = "найважливіше з них — дохідність депозиту, з яким порівнюємо: " + plain(b.rate) + "% на рік (якби поставити 0% чи 9%, сума за рік змінилася б у середньому на ≈10%, а дорогі авто піднялися б чи опустилися в рейтингу). Решта впливає мало: при купівлі ви разово витрачаєте " + money(b.swapIce) + " (переоформлення й перші дрібниці), для електромобіля чи плагін-гібрида " + money(b.swapEv) + ", бо сюди входить домашня зарядна станція; при продажі втрачаєте " + plain(b.sellPct) + "% ціни на торгу чи перекупі; електромобіль бере з розетки на ≈" + plain(b.evExtra) + "% більше за паспорт (втрати при зарядці й обігрів узимку); платних доріг і кредиту не рахуємо.";
@@ -1188,7 +1210,7 @@ body:not(.on-browse) .brand .lede{display:none}
     if (c.year > 0) return;
     var m = String(c.name).match(/\b(19|20)\d{2}\b/);
     if (m){ c.year = parseInt(m[0], 10); c.name = c.name.replace(m[0], "").replace(/\s{2,}/g, " ").replace(/\s+([,)])/g, "$1").replace(/\(\s*\)/g, "").trim(); }
-    else c.year = 2026;
+    else c.year = NOW_YEAR;
   }
   function label(c){ return c.name + (c.year > 0 ? " " + c.year : ""); }
   var DEFAULTS = {
@@ -1260,7 +1282,7 @@ body:not(.on-browse) .brand .lede{display:none}
     payback: ["Лінії показують, скільки грошей ви віддали за авто на кожен момент: ціна покупки й разові витрати, плюс пальне, страховка, обслуговування, ремонти й недоотриманий дохід від грошей, вкладених в авто. Де лінія дорожчого авто перетинає лінію дешевшого, там дорожче окупилося. Після продажу ви отримуєте назад його ринкову ціну мінус витрати на продаж, і кінцева точка — це скільки авто реально коштувало. Кінцева точка дорівнює «Вартість на рік», помноженій на строк володіння.", ""],
     kasko: ["Обов’язкову ОСЦПВ рахуємо завжди. КАСКО — добровільне: міні (≈{kaskoMini} на рік) або повне (≈{kaskoPct}% вартості авто на рік). Його зазвичай беруть на нові, дорогі чи кредитні авто.", "ins"],
     ins: ["Обов’язкова «автоцивілка» (ОСЦПВ). Ціна залежить від об’єму двигуна, від {os1} до {os4} грн на рік. Якщо обрано КАСКО, воно додається до цієї суми.", "ins"],
-    tax: ["Податок на розкіш: ≈{lux} на рік. Лише для моделей з переліку Мінекономіки 2026 року і лише поки авто молодше за вказаний там вік.", "tax"],
+    tax: ["Податок на розкіш: ≈{lux} на рік. Лише для моделей з переліку Мінекономіки {luxYear} року і лише поки авто молодше за вказаний там вік.", "tax"],
     rep: ["Позапланові ремонти на рік у середньому за час володіння. З віком ростуть на ≈{repGrow} щороку, але не більше {repCapPct}% вартості авто.", "rep"],
     maint: ["Планове ТО на рік при ваших {km} км: оливи, фільтри, рідини, свічки, гальма за регламентом. Залежить від розміру й марки авто, пального й того, де ви обслуговуєтесь: СТО, дилер чи самі.", "maint"],
     tires: ["Знос двох комплектів (літо й зима) за ваш пробіг плюс дві перевзувки на рік. Ціна комплекту залежить від розміру коліс, тобто від класу авто.", "tires"],
@@ -1406,7 +1428,7 @@ body:not(.on-browse) .brand .lede{display:none}
       oppEx: money(opp / N), oppFull: money(v0 * sh.rate / 100), evPct: plain(sh.evExtra), swapIce: money(sh.swapIce), park: money(sh.parkMonth*12), swapEv: money(sh.swapEv), sellPct: plain(sh.sellPct), swapYr: money(sh.swapIce / N),
       total4: money(4000), month4: money(4000/12),
       tyreSet: money(ti.set), tyreWear: money(ti.set * Math.max(km/ti.life, 2/TYRE_MAX_AGE)), tyreSwap: money(ti.swap), tyreYr: money(ti.set * Math.max(km/ti.life, 2/TYRE_MAX_AGE) + ti.swap),
-      tyreLife: TYRE_LIFE.toLocaleString("uk-UA"), tyreLifeEv: TYRE_LIFE_EV.toLocaleString("uk-UA"), tyreMin: money(TYRE_SET.small), tyreMax: money(TYRE_SET.big), evAdd: plain(sh.evExtra), phevPct: String(Math.round(sh.phevReal * 100)), phevEx: String(Math.round(60 * sh.phevReal)), tyreUp: money(60000), kaskoMini: money(sh.kaskoMini), repGrow: money(sh.repGrow), repCapPct: plain(sh.repCapPct), repCapMin: money(sh.repCapMin), maintEx: money(RULES.servicing.compact * (0.5 + 0.5*k)), maintExP: money(RULES.servicing.compact * RULES.servicing.premium * (0.5 + 0.5*k)), gboSave: String(Math.round((1 - (1 + sh.gboUse/100) * sh.lpgPrice / sh.fuelPrice) * 100)), gboService: money(sh.gboService), gboCost: money(sh.gboCost), gboCostDI: money(sh.gboCostDI), kaskoPct: plain(sh.kaskoPct), kaskoEx: money((v0 + v0 * (1 - Math.max(0.08, sh.depFloor/100)))/2 * sh.kaskoPct/100), luxUah: (Math.round(sh.luxTax * (state.rates && state.rates.UAH || 45.3) / 100) * 100).toLocaleString("uk-UA"), lux: money(sh.luxTax), luxMin: money(sh.luxMin),
+      tyreLife: TYRE_LIFE.toLocaleString("uk-UA"), tyreLifeEv: TYRE_LIFE_EV.toLocaleString("uk-UA"), tyreMin: money(TYRE_SET.small), tyreMax: money(TYRE_SET.big), evAdd: plain(sh.evExtra), phevPct: String(Math.round(sh.phevReal * 100)), phevEx: String(Math.round(60 * sh.phevReal)), tyreUp: money(60000), kaskoMini: money(sh.kaskoMini), repGrow: money(sh.repGrow), repCapPct: plain(sh.repCapPct), repCapMin: money(sh.repCapMin), maintEx: money(RULES.servicing.compact * (0.5 + 0.5*k)), maintExP: money(RULES.servicing.compact * RULES.servicing.premium * (0.5 + 0.5*k)), gboSave: String(Math.round((1 - (1 + sh.gboUse/100) * sh.lpgPrice / sh.fuelPrice) * 100)), gboService: money(sh.gboService), gboCost: money(sh.gboCost), gboCostDI: money(sh.gboCostDI), kaskoPct: plain(sh.kaskoPct), kaskoEx: money((v0 + v0 * (1 - Math.max(0.08, sh.depFloor/100)))/2 * sh.kaskoPct/100), luxUah: LAW.luxTaxUah.toLocaleString("uk-UA"), luxYear: String(LAW.luxListYear), asOfMonth: asOf("month"), asOfDay: asOf("day"), lux: money(sh.luxTax), luxMin: money(sh.luxMin),
       newFirst: plain(sh.newFirst), depStep: plain(sh.depStep).replace('.', ','), depFloor: plain(sh.depFloor), mileSens: plain(sh.mileSens), mileHalf: plain(sh.mileSens/2).replace('.', ','),
       os1: uah(RULES.osago.uptoCc1600), os2: uah(RULES.osago.uptoCc2000), os3: uah(RULES.osago.uptoCc3000), os4: uah(RULES.osago.overCc3000), osEv: uah(RULES.osago.ev)
     };
@@ -2439,7 +2461,7 @@ body:not(.on-browse) .brand .lede{display:none}
     });
     $("reset").classList.toggle("hasch", nCh > 0);
     var pch = ["fuelPrice","dieselPrice","lpgPrice","elecPrice","pubPrice"].filter(function(k){ return !sameNum(sh[k], DEFAULTS.shared[k]); }).length;
-    $("priceSum").textContent = pch ? "Змінено цін: " + pch + "." : "Ціни в Україні на грудень 2026. Змініть, якщо платите інакше.";
+    $("priceSum").textContent = pch ? "Змінено цін: " + pch + "." : "Ціни в Україні на " + asOf("month") + ". Змініть, якщо платите інакше.";
   }
   document.addEventListener("click", function(e){
     var t = e.target.closest && e.target.closest("[data-years],[data-km],[data-def],[data-period],[data-currency],.tgl[data-for] > [data-v]"); if (!t) return;
@@ -2810,6 +2832,9 @@ body:not(.on-browse) .brand .lede{display:none}
     tip.className = "tour-tip " + cls; tip.style.left = Math.round(x) + "px"; tip.style.top = Math.round(y) + "px"; tip.style.setProperty("--ax", Math.round(Math.min(Math.max(18, cx - x - 7), tw - 32)) + "px"); tip.style.visibility = "";
   }
   $("tourAgain").addEventListener("click", function(){ tourStart(); });
+  // tests/calc.test.js reads the model through this hook; on the site nothing sets it, so it does nothing
+  if (window.__TM_TEST__) window.__TM_TEST__({calc:calc, applyBackendDefaults:applyBackendDefaults, initDefaults:initDefaults, DEFAULTS:DEFAULTS,
+    state:function(){ return state; }, nowYear:function(){ return NOW_YEAR; }, law:function(){ return LAW; }, rates:function(){ return RATES; }, osagoUsd:osagoUsd});
 })();
 </script>
 <script>

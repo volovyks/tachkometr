@@ -178,7 +178,13 @@ def words(t):
     return {w for w in re.findall(r"[a-zа-яії0-9+-]+", t) if w not in GENERIC and not re.fullmatch(r"[\d.]+", w)}
 
 
-LUX_MIN_USD = 71500  # 375 мінімальних зарплат 2026 року ≈ 3,24 млн грн
+def lux_min_usd():
+    """Поріг переліку: 375 мінімальних зарплат на 1 січня року переліку, у доларах за курсом із defaults.json."""
+    d = json.load(open(ROOT / "defaults.json", encoding="utf-8"))
+    law = d.get("law") or {}
+    mw = num(((law.get("byYear") or {}).get(str(law.get("luxListYear"))) or {}).get("minWageUah"))
+    uah = num((d.get("currency") or {}).get("rates", {}).get("UAH"))
+    return 375 * mw / uah if mw and uah else 71500
 
 
 def fill_lux_tax(out):
@@ -188,11 +194,12 @@ def fill_lux_tax(out):
     обʼєм ±150 см³ (для електро без обʼєму). Береться найбільший вік із переліку серед збігів.
     Ручні рядки не чіпаємо: їх звірено окремо.
     """
-    path = CAT / "lux_tax_2026.csv"
+    path = CAT / f"lux_tax_{json.load(open(ROOT / 'defaults.json', encoding='utf-8')).get('law', {}).get('luxListYear', 2026)}.csv"
     if not path.exists():
         return 0
     lst = list(csv.DictReader(open(path, encoding="utf-8")))
     year_now = int(str(json.load(open(ROOT / "defaults.json", encoding="utf-8")).get("updated", "2026"))[:4])
+    lux_min = lux_min_usd()
     n = 0
     for r in out:
         if EST_MARK not in (r["notes"] or "") or r["lux_tax_max_age"] not in ("", "0"):
@@ -205,7 +212,7 @@ def fill_lux_tax(out):
         if r.get("_cc_guess"):
             continue  # обʼєм оцінено з потужності — для податку цього замало
         age = max(year_now - int(r["year"]), 0)
-        if (num(r["price_usd"]) or 0) < LUX_MIN_USD * 0.9 ** age:
+        if (num(r["price_usd"]) or 0) < lux_min * 0.9 ** age:
             continue  # навіть після знецінення ціна надто мала, щоб новим авто коштувало понад поріг
         cc = num(r["engine_cc"])
         mod = r["modification"] or ""
