@@ -12,6 +12,7 @@
 Результат: data/catalog/ria/{ria_models,ria_generations,ria_modifications}.csv
 і заповнений ria_brand_id у data/catalog/brands.csv.
 """
+
 import argparse, csv, json, os, re, sys, time, urllib.request, urllib.error
 from collections import Counter
 from datetime import datetime, timezone
@@ -26,9 +27,17 @@ BASE = "https://developers.ria.com"
 
 # наші назви марок -> назви в AUTO.RIA, де вони відрізняються
 BRAND_ALIASES = {
-    "vw": "volkswagen", "mercedes": "mercedesbenz", "mercedesamg": "mercedesbenz",
-    "range": "landrover", "land": "landrover", "great": "greatwall", "alfa": "alfaromeo",
-    "citroën": "citroen", "zaz": "заз", "mg4": "mg", "lynk": "lynkco",
+    "vw": "volkswagen",
+    "mercedes": "mercedesbenz",
+    "mercedesamg": "mercedesbenz",
+    "range": "landrover",
+    "land": "landrover",
+    "great": "greatwall",
+    "alfa": "alfaromeo",
+    "citroën": "citroen",
+    "zaz": "заз",
+    "mg4": "mg",
+    "lynk": "lynkco",
 }
 
 
@@ -112,7 +121,10 @@ FUEL = [
     (r"\b(\d{2,3}x?e|\d{2,3}de)\b", "phev"),
     # м'який гібрид (48 В) — це звичайний бензин чи дизель: пальне визначають наступні правила
     (r"\b(Mild Hybrid|MHEV|mHEV|EQ Boost|48V)\b", "mild"),
-    (r"\b(TDI|CDI|CDTI|CRDi|CDRI|dCi|HDi|BlueHDi|TDCi|CRD|D-4D|DI-D|DID|TDDi|JTD|JTDm|MultiJet|TD|TDV\d|SDV\d|SD\d|TD\d|eD\d|ED\d|diesel|дизель|i-DTEC|DTEC|Bluetec|BlueTEC|SkyActiv-D|Skyactiv-D|D\d{3}|e-HDi|BlueMotion TDI)\b", "diesel"),
+    (
+        r"\b(TDI|CDI|CDTI|CRDi|CDRI|dCi|HDi|BlueHDi|TDCi|CRD|D-4D|DI-D|DID|TDDi|JTD|JTDm|MultiJet|TD|TDV\d|SDV\d|SD\d|TD\d|eD\d|ED\d|diesel|дизель|i-DTEC|DTEC|Bluetec|BlueTEC|SkyActiv-D|Skyactiv-D|D\d{3}|e-HDi|BlueMotion TDI)\b",
+        "diesel",
+    ),
     (r"(?<![\d.])\d\.\d\s?[Dd](?![A-Za-z-])", "diesel"),  # "1.9D", "2.2d", але не "3d 2.0" (двері)
     (r"\b(\d{2,3}(x|L)?d|\d{3}sd)\b", "diesel"),
     (r"(?<![A-Za-z])M\d{2}d\b", "diesel"),  # BMW M50d
@@ -200,7 +212,7 @@ def main():
         for r in rows:
             new = parse_mod(r["name_raw"])
             if new["fuel_guess"] != r["fuel_guess"]:
-                changed[f'{r["fuel_guess"] or "-"}->{new["fuel_guess"] or "-"}'] += 1
+                changed[f"{r['fuel_guess'] or '-'}->{new['fuel_guess'] or '-'}"] += 1
             r.update(new)
         write(path, rows, list(rows[0].keys()))
         print(json.dumps({"modifications": len(rows), "fuel_changed": dict(changed.most_common())}, ensure_ascii=False))
@@ -217,7 +229,8 @@ def main():
     unmatched = []
     for b in brands:
         if not b["ria_brand_id"]:
-            k = norm(b["brand"]); k = BRAND_ALIASES.get(k, k)
+            k = norm(b["brand"])
+            k = BRAND_ALIASES.get(k, k)
             m = by_norm.get(k)
             if m:
                 b["ria_brand_id"] = str(m["value"])
@@ -235,24 +248,49 @@ def main():
             for md in c.get(f"models_mark{bid}", f"auto/categories/1/marks/{bid}/models") or []:
                 r_models.append({"ria_model_id": md["value"], "ria_brand_id": bid, "brand": names.get(bid, ""), "model": md["name"]})
                 g = c.get(f"generations_model{md['value']}", f"generations/by/models/{md['value']}/generations") or []
-                for gen in (g[0].get("generations", []) if g else []):
+                for gen in g[0].get("generations", []) if g else []:
                     yt = gen.get("yearTo") or 0
-                    r_gens.append({"ria_generation_id": gen["generationId"], "ria_model_id": md["value"], "name": gen["name"],
-                                   "slug": gen.get("eng", ""), "year_from": gen.get("yearFrom", ""), "year_to": yt})
+                    r_gens.append(
+                        {
+                            "ria_generation_id": gen["generationId"],
+                            "ria_model_id": md["value"],
+                            "name": gen["name"],
+                            "slug": gen.get("eng", ""),
+                            "year_from": gen.get("yearFrom", ""),
+                            "year_to": yt,
+                        }
+                    )
                     if yt and yt < a.since:
                         continue
                     mods = c.get(f"mods_gen{gen['generationId']}", f"modifications/by/generation/{gen['generationId']}/modifications") or []
                     for mo in mods:
-                        r_mods.append({"ria_modification_id": mo["value"], "ria_generation_id": gen["generationId"],
-                                       "name_raw": mo["name"], **parse_mod(mo["name"])})
+                        r_mods.append(
+                            {"ria_modification_id": mo["value"], "ria_generation_id": gen["generationId"], "name_raw": mo["name"], **parse_mod(mo["name"])}
+                        )
     except Stop as e:
         stopped = str(e)
 
     write(OUT / "ria_models.csv", r_models, ["ria_model_id", "ria_brand_id", "brand", "model"])
     write(OUT / "ria_generations.csv", r_gens, ["ria_generation_id", "ria_model_id", "name", "slug", "year_from", "year_to"])
-    write(OUT / "ria_modifications.csv", r_mods, ["ria_modification_id", "ria_generation_id", "name_raw", "engine_l", "power_hp", "fuel_guess", "gearbox", "drive"])
-    print(json.dumps({"requests": c.used, "stopped": stopped or "done", "brands": len(todo), "models": len(r_models),
-                      "generations": len(r_gens), "modifications": len(r_mods), "unmatched_brands": unmatched}, ensure_ascii=False))
+    write(
+        OUT / "ria_modifications.csv",
+        r_mods,
+        ["ria_modification_id", "ria_generation_id", "name_raw", "engine_l", "power_hp", "fuel_guess", "gearbox", "drive"],
+    )
+    print(
+        json.dumps(
+            {
+                "requests": c.used,
+                "stopped": stopped or "done",
+                "brands": len(todo),
+                "models": len(r_models),
+                "generations": len(r_gens),
+                "modifications": len(r_mods),
+                "unmatched_brands": unmatched,
+            },
+            ensure_ascii=False,
+        )
+    )
 
 
 if __name__ == "__main__":

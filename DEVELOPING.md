@@ -104,9 +104,8 @@ UTF-8, `\n`, відступ 2 пробіли в HTML/CSS/JS, 4 — у Python, т
 - **Коміти й PR.** Заголовок у форматі `Розділ: що змінилося для людини` (`Порівняння: …`, `Налаштування: …`, `Дані: …`),
   як в історії `main`. Один PR — одна зміна; `main` одразу йде на сайт.
 - **JS** в `app.js`: ES5, як навколо (`var`, `function`), без залежностей і збірки.
-- **Python**: лише стандартна бібліотека. `ruff check scripts` (налаштування в `pyproject.toml`) ловить синтаксичні помилки,
-  невизначені імена й невикористані імпорти; CI запускає його на кожен PR. Повне форматування (`ruff format`) поки
-  не вмикали, щоб не переписати всі скрипти одним PR.
+- **Python**: лише стандартна бібліотека. Форматування — `ruff format scripts` (`make format`), CI перевіряє його на кожен PR.
+  `ruff check scripts` (налаштування в `pyproject.toml`) ловить синтаксичні помилки, невизначені імена й невикористані імпорти.
 
 ## Перевірки
 
@@ -116,6 +115,6 @@ UTF-8, `\n`, відступ 2 пробіли в HTML/CSS/JS, 4 — у Python, т
 1. `python3 scripts/build_cars.py --check` — `cars.csv` відповідає `data/catalog/`;
 1. `python3 scripts/build_site_data.py --check` — `cars.min.json` відповідає `cars.csv`;
 1. `node --test "tests/*.test.js"` — формули, еталонні авто, увесь каталог, дати й закони в `defaults.json`;
-1. `ruff check scripts` — якщо `ruff` встановлено (`pipx install ruff` або `pip install ruff`).
+1. `ruff check scripts` і `ruff format --check scripts` — якщо `ruff` встановлено (`pipx install ruff` або `pip install ruff`).
 
 Окремо CI запускає перевірки в браузері (`ui.yml`, Playwright): сценарії й знімки екрана; локально — `make ui`.

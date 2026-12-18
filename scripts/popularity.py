@@ -9,6 +9,7 @@ A model without data is left out of the field and sorts after all the others.
 
     python3 scripts/popularity.py [price-check folder]
 """
+
 import collections
 import csv
 import json

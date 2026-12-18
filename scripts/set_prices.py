@@ -10,14 +10,20 @@
 
 Після запуску: перевірте `git diff defaults.json`, запустіть `node --test "tests/*.test.js"`, закомітьте.
 """
+
 import argparse, datetime, json, sys, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULTS = ROOT / "defaults.json"
 # ключ у defaults.json → (аргумент, назва в примітці, одиниця)
-PRICES = {"fuelPrice": ("a95", "А-95", "л"), "dieselPrice": ("diesel", "дизель", "л"), "lpgPrice": ("lpg", "газ", "л"),
-          "elecPrice": ("home_kwh", "домашня електрика", "кВт·год"), "pubPrice": ("public_kwh", "публічні швидкі зарядки", "кВт·год")}
+PRICES = {
+    "fuelPrice": ("a95", "А-95", "л"),
+    "dieselPrice": ("diesel", "дизель", "л"),
+    "lpgPrice": ("lpg", "газ", "л"),
+    "elecPrice": ("home_kwh", "домашня електрика", "кВт·год"),
+    "pubPrice": ("public_kwh", "публічні швидкі зарядки", "кВт·год"),
+}
 MONTHS = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"]
 
 
@@ -74,11 +80,13 @@ def main():
     day = f"{date.day} {MONTHS[date.month - 1]} {date.year}"
     d["currency"]["note"] = f"Офіційний курс НБУ на {day} року"
     d["updated"] = date.isoformat()
-    d["pricesNote"] = (f"Ціни станом на {day} року в Україні: А-95 близько {fmt_uah(new_uah['fuelPrice'])} грн за літр, "
-                       f"дизель {fmt_uah(new_uah['dieselPrice'])}, газ {fmt_uah(new_uah['lpgPrice'])}, "
-                       f"домашня електрика {fmt_uah(new_uah['elecPrice'])} грн/кВт·год, "
-                       f"публічні швидкі зарядки близько {fmt_uah(new_uah['pubPrice'])} грн/кВт·год, "
-                       f"за курсом близько {fmt_uah(round(usd, 1))} грн за долар.")
+    d["pricesNote"] = (
+        f"Ціни станом на {day} року в Україні: А-95 близько {fmt_uah(new_uah['fuelPrice'])} грн за літр, "
+        f"дизель {fmt_uah(new_uah['dieselPrice'])}, газ {fmt_uah(new_uah['lpgPrice'])}, "
+        f"домашня електрика {fmt_uah(new_uah['elecPrice'])} грн/кВт·год, "
+        f"публічні швидкі зарядки близько {fmt_uah(new_uah['pubPrice'])} грн/кВт·год, "
+        f"за курсом близько {fmt_uah(round(usd, 1))} грн за долар."
+    )
     DEFAULTS.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(d["pricesNote"])
     print("Збережено в defaults.json. Перевірте: git diff defaults.json && node --test 'tests/*.test.js'")

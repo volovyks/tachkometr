@@ -14,6 +14,7 @@
   * defaults.json: кожен ключ описаний у схемі, тип і межі значень;
   * data/SCHEMA.md збігається зі схемою.
 """
+
 import csv, datetime, glob, json, re, sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -159,8 +160,7 @@ def check_file(rep, schema, rel, spec, tables):
     head = next(reader, [])
     if head != names:
         missing, extra = [n for n in names if n not in head], [h for h in head if h not in names]
-        rep.err(rel, "заголовок не як у схемі",
-                f"бракує {missing}, зайві {extra}" if missing or extra else "інший порядок колонок")
+        rep.err(rel, "заголовок не як у схемі", f"бракує {missing}, зайві {extra}" if missing or extra else "інший порядок колонок")
         return
     key = spec.get("key", [])
     required = set(spec.get("required", key))
@@ -245,7 +245,9 @@ def check_catalog(rep, schema, tables):
     used = {y["engine_id"] for y in years}
     for e in engines:
         if not e["fuel"]:
-            (rep.err if e["engine_id"] in used else rep.warn)(cat + "engines.csv", "мотор без пального" + ("" if e["engine_id"] in used else " (не на сайті)"), e["engine_id"])
+            (rep.err if e["engine_id"] in used else rep.warn)(
+                cat + "engines.csv", "мотор без пального" + ("" if e["engine_id"] in used else " (не на сайті)"), e["engine_id"]
+            )
         if e["fuel"] == "ev" and e["engine_cc"]:
             rep.err(cat + "engines.csv", "електро з об’ємом двигуна", e["engine_id"])
     if "cars.csv" in tables:
@@ -332,14 +334,24 @@ def check_defaults(rep, schema):
 
 # ---------- документ ----------
 
+
 def md(s):
     return str(s).replace("|", "\\|").replace("\n", " ")
 
 
 def describe(c):
     t = c.get("type", "text")
-    bits = {"int": "ціле", "number": "число", "text": "текст", "enum": "код", "date": "дата", "slug": "ключ",
-            "list": "список «;»", "json": "JSON", "object": "об’єкт"}.get(t, t)
+    bits = {
+        "int": "ціле",
+        "number": "число",
+        "text": "текст",
+        "enum": "код",
+        "date": "дата",
+        "slug": "ключ",
+        "list": "список «;»",
+        "json": "JSON",
+        "object": "об’єкт",
+    }.get(t, t)
     if t == "list" and c.get("item"):
         bits += f" ({c['item']})"
     allowed = ""
@@ -352,9 +364,16 @@ def describe(c):
 
 
 def build_doc(schema):
-    out = ["# Схема даних ТачкоМетра", "",
-           "_Згенеровано з `data/schema.json` командою `python3 scripts/validate_data.py --doc`. Не редагуйте руками: міняйте схему._", "",
-           schema["about"], "", "## Домовленості", ""]
+    out = [
+        "# Схема даних ТачкоМетра",
+        "",
+        "_Згенеровано з `data/schema.json` командою `python3 scripts/validate_data.py --doc`. Не редагуйте руками: міняйте схему._",
+        "",
+        schema["about"],
+        "",
+        "## Домовленості",
+        "",
+    ]
     out += [f"- {c}" for c in schema["conventions"]]
     out += ["", "## Файли", "", "| Файл | Що в ньому | Звідки |", "|---|---|---|"]
     for rel, spec in schema["files"].items():

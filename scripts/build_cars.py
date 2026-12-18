@@ -1,21 +1,56 @@
 #!/usr/bin/env python3
 """Збирає cars.csv для сайту з шарів data/catalog/ (див. scripts/catalog_split.py).
 
-  python3 scripts/build_cars.py            # перезаписує cars.csv
-  python3 scripts/build_cars.py --check    # лише перевіряє, що cars.csv збігається зі збіркою
+python3 scripts/build_cars.py            # перезаписує cars.csv
+python3 scripts/build_cars.py --check    # лише перевіряє, що cars.csv збігається зі збіркою
 """
+
 import csv, io, json, math, re, statistics, subprocess, sys
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CAT = ROOT / "data" / "catalog"
-COLUMNS = ["id", "starred", "tags", "name", "year", "fuel", "body", "size", "price_usd", "price_checked",
-           "depreciation_pct_per_year", "fuel_use_per_100km", "phev_kwh_per_100km",
-           "phev_electric_share_pct", "repairs_usd", "hp",
-           "accel_0_100_s", "drive", "engine", "battery_kwh", "range_km", "range_official_km", "range_standard", "clearance_mm", "seats", "length_m",
-           "notes", "new_price_usd", "engine_cc", "lux_tax_max_age", "brand", "model", "generation",
-           "modification", "gearbox", "ria", "price_source", "costs_estimated"]
+COLUMNS = [
+    "id",
+    "starred",
+    "tags",
+    "name",
+    "year",
+    "fuel",
+    "body",
+    "size",
+    "price_usd",
+    "price_checked",
+    "depreciation_pct_per_year",
+    "fuel_use_per_100km",
+    "phev_kwh_per_100km",
+    "phev_electric_share_pct",
+    "repairs_usd",
+    "hp",
+    "accel_0_100_s",
+    "drive",
+    "engine",
+    "battery_kwh",
+    "range_km",
+    "range_official_km",
+    "range_standard",
+    "clearance_mm",
+    "seats",
+    "length_m",
+    "notes",
+    "new_price_usd",
+    "engine_cc",
+    "lux_tax_max_age",
+    "brand",
+    "model",
+    "generation",
+    "modification",
+    "gearbox",
+    "ria",
+    "price_source",
+    "costs_estimated",
+]
 
 
 INTERNAL_TAGS = {"мало даних"}  # службовий тег шару (нова модель з RIA), на сайт не йде
@@ -69,11 +104,13 @@ def estimate_costs(out):
         if d:
             by[(grp(r), bucket(r))].append(d)
     med = {k: statistics.median(v) for k, v in by.items() if len(v) >= 5}
+
     def base_dep(r):
         for b in range(bucket(r), -1, -1):
             if (grp(r), b) in med:
                 return med[(grp(r), b)]
         return 7.5
+
     rel = defaultdict(list)
     for r in cur:
         d = num(r["depreciation_pct_per_year"])
@@ -86,12 +123,14 @@ def estimate_costs(out):
         p = num(r["price_usd"])
         if p:
             ladder[r["_engine"]][int(r["year"])] = p
+
     def ladder_rate(r):
         y0 = int(r["year"])
         pts = [(y, math.log(p)) for y, p in ladder[r["_engine"]].items() if abs(y - y0) <= 4]
         if len(pts) < 3 or max(y for y, _ in pts) - min(y for y, _ in pts) < 3:
             return None
-        my = sum(y for y, _ in pts) / len(pts); ml = sum(l for _, l in pts) / len(pts)
+        my = sum(y for y, _ in pts) / len(pts)
+        ml = sum(l for _, l in pts) / len(pts)
         sxx = sum((y - my) ** 2 for y, _ in pts)
         slope = sum((y - my) * (l - ml) for y, l in pts) / sxx
         sst = sum((l - ml) ** 2 for _, l in pts)
@@ -99,6 +138,7 @@ def estimate_costs(out):
         rate = (1 - math.exp(-slope)) * 100  # ціна росте з роком випуску → авто дешевшає з віком
         # що рівніша драбина цін і що більше років, то більше їй віримо; інакше ближче до медіани схожих авто
         return (rate, r2 * min(1, (len(pts) - 2) / 3)) if rate > 0 else None
+
     n_ladder = 0
     for r in est:
         base = base_dep(r) * brand_k.get(r["brand"], 1)
@@ -109,7 +149,8 @@ def estimate_costs(out):
         else:
             rate = base
         r["depreciation_pct_per_year"] = f"{min(max(rate, 4), 15):.1f}"
-        a = age(r); ev = r["fuel"] == "ev"
+        a = age(r)
+        ev = r["fuel"] == "ev"
         rep = (220 + 39 * a) if ev else (250 + 45 * a)
         if is_premium(r["name"], prem):
             rep *= 1.6
@@ -142,9 +183,14 @@ def fill_cc(out, engines):
     return n
 
 
-LUX_BRANDS = {"Mercedes": ("Mercedes", "Mercedes-Benz", "Mercedes-AMG", "Mercedes-Maybach"), "BMW": ("BMW", "BMW Alpina"),
-              "Range Rover": ("Land Rover",), "Land Rover": ("Land Rover",), "GMC": ("GMC", "GMC Hummer", "GMC Yukon"),
-              "Ineos": ("Ineos", "Ineos Grenadier")}
+LUX_BRANDS = {
+    "Mercedes": ("Mercedes", "Mercedes-Benz", "Mercedes-AMG", "Mercedes-Maybach"),
+    "BMW": ("BMW", "BMW Alpina"),
+    "Range Rover": ("Land Rover",),
+    "Land Rover": ("Land Rover",),
+    "GMC": ("GMC", "GMC Hummer", "GMC Yukon"),
+    "Ineos": ("Ineos", "Ineos Grenadier"),
+}
 GENERIC = {"бензин", "дизель", "електро", "гібрид", "плагін-гібрид", "газ", "xdrive", "4matic", "quattro", "awd", "sedan", "coupe"}
 
 
@@ -194,7 +240,7 @@ def fill_lux_tax(out):
         if r.get("_cc_guess"):
             continue  # об’єм оцінено з потужності — для податку цього замало
         age = max(year_now - int(r["year"]), 0)
-        if (num(r["price_usd"]) or 0) < lux_min * 0.9 ** age:
+        if (num(r["price_usd"]) or 0) < lux_min * 0.9**age:
             continue  # навіть після знецінення ціна надто мала, щоб новим авто коштувало понад поріг
         cc = num(r["engine_cc"])
         mod = r["modification"] or ""
@@ -244,9 +290,19 @@ def build():
     brands = {b: r["ria_brand_id"] for b, r in load("brands.csv", "brand").items()}
     out = []
     for y in csv.DictReader(open(CAT / "years.csv", encoding="utf-8")):
-        e = engines[y["engine_id"]]; g = gens[e["generation_id"]]; m = models[g["model_key"]]
-        row = {**e, **own[y["engine_id"]], **y, "tags": public_tags(g["tags"]), "brand": m["brand"], "model": m["model"],
-               "generation": g["generation"], "ria": ria_ids(brands.get(m["brand"], ""), m, g)}
+        e = engines[y["engine_id"]]
+        g = gens[e["generation_id"]]
+        m = models[g["model_key"]]
+        row = {
+            **e,
+            **own[y["engine_id"]],
+            **y,
+            "tags": public_tags(g["tags"]),
+            "brand": m["brand"],
+            "model": m["model"],
+            "generation": g["generation"],
+            "ria": ria_ids(brands.get(m["brand"], ""), m, g),
+        }
         if y["overrides"]:
             row.update(json.loads(y["overrides"]))
         out.append({**{c: row[c] for c in COLUMNS}, "_engine": y["engine_id"]})
@@ -256,7 +312,8 @@ def build():
     out = [{c: r[c] for c in COLUMNS} for r in out]
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=COLUMNS, lineterminator="\n")
-    w.writeheader(); w.writerows(out)
+    w.writeheader()
+    w.writerows(out)
     return buf.getvalue(), out
 
 

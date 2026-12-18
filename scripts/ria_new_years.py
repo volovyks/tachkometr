@@ -14,6 +14,7 @@
 
 Ідемпотентний: наявні id не чіпає. Запуск: python3 scripts/ria_new_years.py [--dry-run]
 """
+
 import argparse
 import csv
 import datetime
@@ -106,22 +107,23 @@ def cleanup(years, engines, gens):
     model_of = lambda y: gens[gen_of(y)]["model_key"]
 
     # 1. рядок RIA повторює ручний: те саме покоління, пальне, об'єм і рік
-    cur = {(gen_of(y), eng[y["engine_id"]]["fuel"], eng[y["engine_id"]]["engine_cc"], y["year"])
-           for y in years if not is_ria(y) and eng[y["engine_id"]]["engine_cc"]}
+    cur = {
+        (gen_of(y), eng[y["engine_id"]]["fuel"], eng[y["engine_id"]]["engine_cc"], y["year"])
+        for y in years
+        if not is_ria(y) and eng[y["engine_id"]]["engine_cc"]
+    }
     keep = []
     for y in years:
         e = eng[y["engine_id"]]
         # лише мотори без префікса підмоделі: «Alltrack 2.0 дизель» — окрема версія, не дубль «2.0 TDI»
-        if (is_ria(y) and e["engine_cc"] and re.match(r"\d", e["modification"])
-                and (gen_of(y), e["fuel"], e["engine_cc"], y["year"]) in cur):
+        if is_ria(y) and e["engine_cc"] and re.match(r"\d", e["modification"]) and (gen_of(y), e["fuel"], e["engine_cc"], y["year"]) in cur:
             fixes["дубль ручного рядка"] += 1
             continue
         keep.append(y)
     years = keep
 
     # 2. загальний рядок («Mercedes GLC бензин») поруч із конкретними моторами того ж пального
-    specific = {(gen_of(y), eng[y["engine_id"]]["fuel"], y["year"]) for y in years
-                if not GENERIC.fullmatch(eng[y["engine_id"]]["modification"])}
+    specific = {(gen_of(y), eng[y["engine_id"]]["fuel"], y["year"]) for y in years if not GENERIC.fullmatch(eng[y["engine_id"]]["modification"])}
     keep = []
     for y in years:
         e = eng[y["engine_id"]]
@@ -141,9 +143,11 @@ def cleanup(years, engines, gens):
     for ys in groups.values():
         if len(ys) < 2:
             continue
+
         def edge(y):
             g = gens[gen_of(y)]
             return (y["year"] in (g["year_from"], g["year_to"]), -int(num(g["year_from"], 0)))
+
         for y in sorted(ys, key=edge)[1:]:
             drop.add(y["id"])
     fixes["однаковий рядок у двох поколіннях"] += len(drop)
@@ -165,10 +169,17 @@ def cleanup(years, engines, gens):
         ys.sort(key=lambda y: int(y["year"]))
         last, prev = ys[-1], ys[-2]
         g = gens[eng[eid]["generation_id"]]
-        if (last["year"] == g["year_to"] and int(last["year"]) - int(prev["year"]) == 1
-                and num(last["price_usd"]) > 1.6 * num(prev["price_usd"])
-                and any(x["model_key"] == g["model_key"] and x["generation_id"] != g["generation_id"]
-                        and int(num(x["year_from"], 0)) in (int(last["year"]), int(last["year"]) + 1) for x in gens.values())):
+        if (
+            last["year"] == g["year_to"]
+            and int(last["year"]) - int(prev["year"]) == 1
+            and num(last["price_usd"]) > 1.6 * num(prev["price_usd"])
+            and any(
+                x["model_key"] == g["model_key"]
+                and x["generation_id"] != g["generation_id"]
+                and int(num(x["year_from"], 0)) in (int(last["year"]), int(last["year"]) + 1)
+                for x in gens.values()
+            )
+        ):
             drop.add(last["id"])
     fixes["рік з ціною наступного покоління"] += len(drop)
     years = [y for y in years if y["id"] not in drop]
@@ -194,7 +205,7 @@ def cleanup(years, engines, gens):
             changed = False
             for i in range(1, len(blocks)):
                 if avg(blocks[i]) < avg(blocks[i - 1]) * 0.93:
-                    blocks[i - 1:i + 1] = [blocks[i - 1] + blocks[i]]
+                    blocks[i - 1 : i + 1] = [blocks[i - 1] + blocks[i]]
                     changed = True
                     break
         for b in blocks:
@@ -216,8 +227,9 @@ def cleanup(years, engines, gens):
         for yr in range(min(ys) + 1, max(ys)):
             if yr not in ys and yr - 1 in ys and yr + 1 in ys:
                 a, b = num(ys[yr - 1]["price_usd"]), num(ys[yr + 1]["price_usd"])
-                row = dict(ys[yr - 1], id=f"{eid}-{yr}", year=str(yr), price_checked="", new_price_usd="",
-                           price_usd=str(int(round((a * b) ** 0.5 / 100) * 100)))
+                row = dict(
+                    ys[yr - 1], id=f"{eid}-{yr}", year=str(yr), price_checked="", new_price_usd="", price_usd=str(int(round((a * b) ** 0.5 / 100) * 100))
+                )
                 years.append(row)
                 fixes["пропущений рік між сусідніми"] += 1
 
@@ -334,8 +346,7 @@ def main():
         if e and v and e.get("source") != "ria":
             by_fuel[e["fuel"]]["repairs_usd"].append(v)
     med = lambda f, k, d: statistics.median(by_fuel[f][k]) if by_fuel[f][k] else d
-    typical = {f: med(f, "fuel_use_per_100km", d) for f, d in
-               (("petrol", 8.5), ("diesel", 6.5), ("hybrid", 5.5), ("phev", 6.5), ("ev", 18.0))}
+    typical = {f: med(f, "fuel_use_per_100km", d) for f, d in (("petrol", 8.5), ("diesel", 6.5), ("hybrid", 5.5), ("phev", 6.5), ("ev", 18.0))}
 
     curated_by_gen, curated_by_model = defaultdict(list), defaultdict(list)
     for e in engines:
@@ -346,7 +357,7 @@ def main():
 
     def gen_name(g):
         if label_count[(g["model_key"], g["generation"])] > 1:
-            return f'{g["generation"]}, {g["year_from"]}–{g["year_to"] or "н.ч."}'
+            return f"{g['generation']}, {g['year_from']}–{g['year_to'] or 'н.ч.'}"
         return g["generation"]
 
     own_ids = {o["engine_id"] for o in own}
@@ -384,9 +395,11 @@ def main():
             # формула не знає моделі: Camry 2.0 виходила 9.4 л при нашій 2.5 — 7.5 л. Масштабуємо
             # за нашими моторами тієї ж моделі й пального (дизель не чіпаємо: розрахунок додає до нього свою поправку)
             if u and f in ("petrol", "hybrid"):
-                k = [num(x["fuel_use_per_100km"]) / fuel_use(f, x["engine_cc"], typical, x)
-                     for x in curated_by_model.get(gens[e["generation_id"]]["model_key"], [])
-                     if x["fuel"] == f and num(x["fuel_use_per_100km"]) and num(x["engine_cc"])]
+                k = [
+                    num(x["fuel_use_per_100km"]) / fuel_use(f, x["engine_cc"], typical, x)
+                    for x in curated_by_model.get(gens[e["generation_id"]]["model_key"], [])
+                    if x["fuel"] == f and num(x["fuel_use_per_100km"]) and num(x["engine_cc"])
+                ]
                 if k:
                     u *= min(max(statistics.median(k), 0.6), 1.3)
             if u:
@@ -398,17 +411,21 @@ def main():
             e["depreciation_pct_per_year"] = fmt(med(f, "depreciation_pct_per_year", 8))
         if e["engine_id"] not in own_ids:
             g1 = gens[e["generation_id"]]
-            own.append({k: "" for k in o_fields} | {"engine_id": e["engine_id"],
-                        "price_source": price_source or "ria-model-year", "costs_estimated": "yes"})
+            own.append({k: "" for k in o_fields} | {"engine_id": e["engine_id"], "price_source": price_source or "ria-model-year", "costs_estimated": "yes"})
             own_ids.add(e["engine_id"])
         g = gens[e["generation_id"]]
         m = models[g["model_key"]]
         row = {k: "" for k in y_fields}
-        row.update(engine_id=e["engine_id"], id=yid, name=(f'{m["brand"]} {m["model"]} {e["modification"]}'.strip()
-                         + (f' ({gen_name(g)})' if g["generation"] else "")),
-                   year=str(yr), price_usd=str(int(round(price / 100) * 100)), price_checked=(today if checked else ""),
-                   repairs_usd=fmt(med(f, "repairs_usd", 500), 0),
-                   overrides="")
+        row.update(
+            engine_id=e["engine_id"],
+            id=yid,
+            name=(f"{m['brand']} {m['model']} {e['modification']}".strip() + (f" ({gen_name(g)})" if g["generation"] else "")),
+            year=str(yr),
+            price_usd=str(int(round(price / 100) * 100)),
+            price_checked=(today if checked else ""),
+            repairs_usd=fmt(med(f, "repairs_usd", 500), 0),
+            overrides="",
+        )
         years.append(row)
         year_ids.add(yid)
         added["years"] += 1
@@ -436,8 +453,7 @@ def main():
     ratio = {}
     for f1 in FUEL_ID.values():
         for f2 in FUEL_ID.values():
-            rs = [fuel_price[(r, y, f1)] / fuel_price[(r, y, f2)] for (r, y, f) in fuel_price
-                  if f == f2 and (r, y, f1) in fuel_price and f1 != f2]
+            rs = [fuel_price[(r, y, f1)] / fuel_price[(r, y, f2)] for (r, y, f) in fuel_price if f == f2 and (r, y, f1) in fuel_price and f1 != f2]
             if len(rs) >= 20:
                 ratio[(f1, f2)] = statistics.median(rs)
     for (gid, rid), es in by_gen_model.items():
@@ -482,8 +498,7 @@ def main():
             break
         for k, v in more.items():
             fixes[k] = fixes.get(k, 0) + v
-    print(json.dumps({"added": dict(added), "fuel_prices": len(fuel_price), "model_prices": len(model_price),
-                      "cleanup": fixes}, ensure_ascii=False))
+    print(json.dumps({"added": dict(added), "fuel_prices": len(fuel_price), "model_prices": len(model_price), "cleanup": fixes}, ensure_ascii=False))
     if not a.dry_run:
         write(CAT / "engines.csv", engines, e_fields)
         write(CAT / "ownership.csv", own, o_fields)

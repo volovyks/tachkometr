@@ -11,6 +11,7 @@
 
 Запуск: python3 scripts/ria_map.py [--dry-run]
 """
+
 import argparse
 import csv
 import json
@@ -57,8 +58,13 @@ def year(v, default):
 
 MODEL_ALIASES = {"ml": "m", "gl": "gl", "johncooperworks": "cooper", "sealion": "sealion07", "emgrand7": "emgrand7ec7"}
 # наша модель -> точна назва в RIA, де автоматичний збіг неоднозначний
-MANUAL = {("Chevrolet", "Bolt"): "Bolt EV", ("Volvo", "C40"): "C40 Recharge", ("GMC", "Hummer"): "Hummer EV",
-          ("VW", "Passat CC"): "CC / Passat CC", ("Dodge", "Ram"): "RAM 1500"}
+MANUAL = {
+    ("Chevrolet", "Bolt"): "Bolt EV",
+    ("Volvo", "C40"): "C40 Recharge",
+    ("GMC", "Hummer"): "Hummer EV",
+    ("VW", "Passat CC"): "CC / Passat CC",
+    ("Dodge", "Ram"): "RAM 1500",
+}
 # у RIA немає відповідника або збіг за назвою хибний: лишаємо без id
 NO_MATCH = {"rs"}
 
@@ -180,7 +186,7 @@ def main():
             m["ria_model_id"] = hit["ria_model_id"]
             rep["models_mapped"] += 1
         else:
-            unmatched["models"].append(f'{m["brand"]} {m["model"]}')
+            unmatched["models"].append(f"{m['brand']} {m['model']}")
     model_ria = {m["model_key"]: m["ria_model_id"] for m in models}
 
     # покоління
@@ -196,7 +202,7 @@ def main():
             g["ria_generation_ids"] = ";".join(h["ria_generation_id"] for h in hits)
             rep["generations_mapped"] += 1
         else:
-            unmatched["generations"].append(f'{g["generation_id"]} {g["year_from"]}-{g["year_to"]}')
+            unmatched["generations"].append(f"{g['generation_id']} {g['year_from']}-{g['year_to']}")
     gen_ria = {g["generation_id"]: [x for x in g["ria_generation_ids"].split(";") if x] for g in gens}
 
     # мотори
@@ -210,6 +216,7 @@ def main():
         if not any(rmod_by_gen.get(x) for x in gids):
             continue  # модифікації цих поколінь ще не зібрані
         hp = year(e["hp"], 0)
+
         def find(strict):
             out = []
             for gid in gids:
@@ -226,11 +233,14 @@ def main():
                         continue
                     out.append(r)
             return out
+
         hits = find(True) or find(False)
         if hits:
             e["ria_modification_ids"] = ";".join(sorted({h["ria_modification_id"] for h in hits}, key=int))
-            gb = sorted({h["gearbox"] for h in hits if h["gearbox"]} | ({e["gearbox"]} if e["gearbox"] else set()),
-                        key=lambda x: GEAR_ORDER.index(x) if x in GEAR_ORDER else 9)  # порядок як у data/schema.json
+            gb = sorted(
+                {h["gearbox"] for h in hits if h["gearbox"]} | ({e["gearbox"]} if e["gearbox"] else set()),
+                key=lambda x: GEAR_ORDER.index(x) if x in GEAR_ORDER else 9,
+            )  # порядок як у data/schema.json
             dr = {"AWD"} if any(h["drive"] == "AWD" for h in hits) else set()
             if e["drive"]:
                 dr.add(e["drive"])
@@ -240,7 +250,7 @@ def main():
                 e["drives"] = ";".join(sorted(dr))
             rep["engines_mapped"] += 1
         else:
-            unmatched["engines"].append(f'{e["engine_id"]} ({e["hp"]} к.с.)')
+            unmatched["engines"].append(f"{e['engine_id']} ({e['hp']} к.с.)")
 
     # моделі RIA з 2004 року, яких у нас немає
     ours = {m["ria_model_id"] for m in models if m["ria_model_id"]}
@@ -252,14 +262,25 @@ def main():
         if not gs:
             continue
         nmods = sum(len(rmod_by_gen.get(g["ria_generation_id"], [])) for g in gs)
-        missing.append({"ria_model_id": m["ria_model_id"], "brand": m["brand"], "model": m["model"],
-                        "generations": len(gs), "modifications": nmods,
-                        "year_from": min(year(g["year_from"], 0) for g in gs),
-                        "year_to": max(year(g["year_to"], 0) or NOW for g in gs)})
+        missing.append(
+            {
+                "ria_model_id": m["ria_model_id"],
+                "brand": m["brand"],
+                "model": m["model"],
+                "generations": len(gs),
+                "modifications": nmods,
+                "year_from": min(year(g["year_from"], 0) for g in gs),
+                "year_to": max(year(g["year_to"], 0) or NOW for g in gs),
+            }
+        )
     missing.sort(key=lambda r: (r["brand"], r["model"]))
 
-    report = {"counts": dict(rep), "unmatched_counts": {k: len(v) for k, v in unmatched.items()},
-              "missing_models_since_2004": len(missing), "unmatched": unmatched}
+    report = {
+        "counts": dict(rep),
+        "unmatched_counts": {k: len(v) for k, v in unmatched.items()},
+        "missing_models_since_2004": len(missing),
+        "unmatched": unmatched,
+    }
     if a.dry_run:
         Path("/tmp/mapping_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
     else:

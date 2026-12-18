@@ -22,6 +22,7 @@
 Пакет RIA має ліміт запитів (у грудні 2026 він вичерпався на ≈11 тис.). Кожна відповідь кешується,
 тож перерваний запуск продовжується з того ж місця, а повний цикл можна розтягнути на кілька днів.
 """
+
 import argparse, csv, datetime, json, os, subprocess, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -44,7 +45,8 @@ def read(p):
 def write(p, rows, fields):
     with open(p, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
-        w.writeheader(); w.writerows(rows)
+        w.writeheader()
+        w.writerows(rows)
 
 
 def cache_name(mark, model, year, fuel):
@@ -150,6 +152,7 @@ def main():
             return n, json.loads((CACHE / n).read_text())
         except (OSError, ValueError):
             return n, None
+
     with ThreadPoolExecutor(16) as pool:
         cached = dict(pool.map(load, [n for n in uniq if n in mtime]))
     today = datetime.date.today().isoformat()
@@ -195,8 +198,9 @@ def main():
         names = [n for n in mtime if n not in cached]
         with ThreadPoolExecutor(16) as pool:
             cached.update(dict(pool.map(load, names)))
-        index = {n: {"total": (d or {}).get("total"), "p50": ((d or {}).get("percentiles") or {}).get("50.0")}
-                 for n, d in cached.items() if isinstance(d, dict)}
+        index = {
+            n: {"total": (d or {}).get("total"), "p50": ((d or {}).get("percentiles") or {}).get("50.0")} for n, d in cached.items() if isinstance(d, dict)
+        }
         idx = Path(os.environ.get("TMPDIR", "/tmp")) / "ria_price_index.json"
         idx.write_text(json.dumps(index))
         env = dict(os.environ, RIA_PRICE_INDEX=str(idx))
