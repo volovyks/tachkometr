@@ -1136,7 +1136,7 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
   }
   // running costs filled in by rule where the table leaves them blank
   // Estimate rules; replaced by defaults.json when it loads.
-  var RULES = {osago:{uptoCc1600:3100, uptoCc2000:3500, uptoCc3000:3600, overCc3000:5100, ev:3100}, insurance:{base:50, baseEv:50, pricePer:400}, servicing:{small:180, compact:220, mid:260, large:320, offroad:340, evSmall:100, evCompact:120, evMid:140, evLarge:170, premium:1.7, premiumEv:1.4, diesel:1.15, hybrid:0.9, bigEngine:1.2, bigEngineCc:3000}, tyres:{base:150, baseEv:190, pricePer:200, suvExtra:30}};
+  var RULES = {osagoUah:{uptoCc1600:3100, uptoCc2000:3500, uptoCc3000:3600, overCc3000:5100, ev:3100}, insurance:{base:50, baseEv:50, pricePer:400}, servicing:{small:180, compact:220, mid:260, large:320, offroad:340, evSmall:100, evCompact:120, evMid:140, evLarge:170, premium:1.7, premiumEv:1.4, diesel:1.15, hybrid:0.9, bigEngine:1.2, bigEngineCc:3000}, tyres:{base:150, baseEv:190, pricePer:200, suvExtra:30}};
   var PREMIUM_BRANDS = ["BMW","Mercedes","Audi","Lexus","Volvo","Land Rover","Range Rover","Jaguar","Porsche","Infiniti","Acura","Genesis","Cadillac","Lincoln","Alfa Romeo","Maserati","DS"];
   // planned servicing per year at refKm, independent-garage prices: by size class and brand, not by the car's price
   function maintCost(c){
@@ -1218,7 +1218,7 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
   }
   // compulsory motor insurance (ОСЦПВ), Ukraine-average prices in hryvnias by engine size; null when the engine size is unknown
   function osagoUsd(c){
-    var O = RULES.osago, cc = engineCc(c), uah;
+    var O = RULES.osagoUah, cc = engineCc(c), uah;
     if (c.fuel === "ev") uah = O.ev;
     else if (!cc) return null;
     else uah = cc <= 1600 ? O.uptoCc1600 : cc <= 2000 ? O.uptoCc2000 : cc <= 3000 ? O.uptoCc3000 : O.overCc3000;
@@ -1235,12 +1235,13 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
   }
   function insNote(c){ return osagoUsd(c) !== null ? " (ОСЦПВ)" : isAuto(c, "ins") ? " (оцінка)" : ""; }
   // ---- car data: read from cars.csv, the table served with this page ----
-  var CSV_COLS = {id:"id", name:"name", year:"year", fuel:"fuel", body:"body", size:"size", price_usd:"value", price_checked:"checked", depreciation_pct_per_year:"dep", buying_cost_usd:"swap",
-    fuel_use_per_100km:"cons", phev_kwh_per_100km:"consE", phev_electric_share_pct:"evShare", insurance_usd:"ins", servicing_usd:"maint", repairs_usd:"rep", tyres_usd:"tires",
+  var CSV_COLS = {id:"id", name:"name", year:"year", fuel:"fuel", body:"body", size:"size", price_usd:"value", price_checked:"checked", depreciation_pct_per_year:"dep",
+    fuel_use_per_100km:"cons", phev_kwh_per_100km:"consE", phev_electric_share_pct:"evShare", repairs_usd:"rep",
     hp:"hp", accel_0_100_s:"acc", drive:"drive", engine:"engine", battery_kwh:"batt", range_km:"range", range_official_km:"rangeOff", range_standard:"rangeStd", clearance_mm:"clear", seats:"seats", length_m:"len", new_price_usd:"newPrice", engine_cc:"cc", lux_tax_max_age:"luxAge", brand:"brand", model:"model", generation:"gen", modification:"mod", gearbox:"gear", ria:"ria"};
-  var CSV_ORDER = ["id","starred","tags","name","year","fuel","body","size","price_usd","price_checked","depreciation_pct_per_year","buying_cost_usd","fuel_use_per_100km","phev_kwh_per_100km","phev_electric_share_pct","insurance_usd","servicing_usd","repairs_usd","tyres_usd","hp","accel_0_100_s","drive","engine","battery_kwh","range_km","range_official_km","range_standard","clearance_mm","seats","length_m","notes","new_price_usd","engine_cc","lux_tax_max_age","brand","model","generation","modification","gearbox","ria"];
+  var CSV_ORDER = ["id","starred","tags","name","year","fuel","body","size","price_usd","price_checked","depreciation_pct_per_year","fuel_use_per_100km","phev_kwh_per_100km","phev_electric_share_pct","repairs_usd","hp","accel_0_100_s","drive","engine","battery_kwh","range_km","range_official_km","range_standard","clearance_mm","seats","length_m","notes","new_price_usd","engine_cc","lux_tax_max_age","brand","model","generation","modification","gearbox","ria","price_source","costs_estimated"];
   var TEXT_KEYS = {rangeStd:1, id:1, name:1, fuel:1, body:1, size:1, drive:1, engine:1, checked:1, brand:1, model:1, gen:1, mod:1, gear:1, ria:1};
   var NOTES = {};
+  var PRICE_SRC = {"ria-fuel": "за пальним, без поділу за об’ємом", "ria-other-fuel": "оцінка з ціни іншого пального", "ria-model-year": "за моделлю і роком"}; // cars.csv price_source
   // fields are cut out with indexOf and slice instead of being built a character at a time: about 4× faster on 6 MB
   function parseCSV(text){
     text = String(text).replace(/^\uFEFF/, "");
@@ -1301,7 +1302,7 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
       .map(function(h){ var k = CSV_COLS[h]; return {j: colAt[h], k: k, text: !!TEXT_KEYS[k], auto: !!AUTO_FIELDS[k]}; });
     var cell = function(r, h){ var j = colAt[h]; if (j === undefined) return ""; var v = r[j]; return v === undefined ? "" : v.trim(); };
     rows.forEach(function(r){
-      var o = {id: cell(r, "id"), name: cell(r, "name"), fuel: cell(r, "fuel"), starred: cell(r, "starred"), tags: cell(r, "tags"), notes: cell(r, "notes")};
+      var o = {id: cell(r, "id"), name: cell(r, "name"), fuel: cell(r, "fuel"), starred: cell(r, "starred"), tags: cell(r, "tags"), notes: cell(r, "notes"), src: cell(r, "price_source"), est: cell(r, "costs_estimated")};
       if (!o.id || !o.name || seen[o.id]) return; seen[o.id] = 1;
       var c = C(o.id, genUa(o.name), FUELS[o.fuel] ? o.fuel : "petrol");
       if (/^(yes|y|1|true|★)$/i.test(o.starred)) CSV_STARRED.push(o.id);
@@ -1312,8 +1313,9 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
       if (!BODIES[c.body]) c.body = "sedan";
       if (!SIZES[c.size]) c.size = defaultSize(c.body);
       if (c.gen) c.gen = genUa(c.gen);
+      c.est = o.est === "yes"; // витрати оцінено за правилом (клас, вік, марка), а не розібрано вручну
+      if (!o.notes && PRICE_SRC[o.src]) o.notes = "Ціна: AUTO.RIA, " + PRICE_SRC[o.src] + "." + (c.est ? " Витрати оцінено за класом авто." : "");
       if (o.notes) NOTES[c.id] = o.notes;
-      c.est = /оцінено за класом/.test(o.notes || ""); // витрати оцінено за класом авто, а не розібрано вручну
       out.push(c);
     });
     return out;
@@ -1542,7 +1544,7 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
       tyreSet: money(ti.set), tyreWear: money(ti.set * Math.max(km/ti.life, 2/TYRE_MAX_AGE)), tyreSwap: money(ti.swap), tyreYr: money(ti.set * Math.max(km/ti.life, 2/TYRE_MAX_AGE) + ti.swap),
       tyreLife: TYRE_LIFE.toLocaleString("uk-UA"), tyreLifeEv: TYRE_LIFE_EV.toLocaleString("uk-UA"), tyreMin: money(TYRE_SET.small), tyreMax: money(TYRE_SET.big), evAdd: plain(sh.evExtra), dieselAdd: plain(sh.dieselReal), phevPct: String(Math.round(sh.phevReal * 100)), phevEx: String(Math.round(60 * sh.phevReal)), tyreUp: money(60000), kaskoMini: money(sh.kaskoMini), repGrow: money(sh.repGrow), repPct: String(Math.round(sh.repMult*100)), repCapPct: plain(sh.repCapPct), repCapMin: money(sh.repCapMin), maintEx: money(RULES.servicing.compact * (0.5 + 0.5*k)), maintExP: money(RULES.servicing.compact * RULES.servicing.premium * (0.5 + 0.5*k)), gboSave: String(Math.round((1 - (1 + sh.gboUse/100) * sh.lpgPrice / sh.fuelPrice) * 100)), gboService: money(sh.gboService), gboCost: money(sh.gboCost), gboCostDI: money(sh.gboCostDI), kaskoPct: plain(sh.kaskoPct), kaskoEx: money((v0 + v0 * (1 - Math.max(0.08, sh.depFloor/100)))/2 * sh.kaskoPct/100), luxUah: LAW.luxTaxUah.toLocaleString("uk-UA"), luxYear: String(LAW.luxListYear), asOfMonth: asOf("month"), asOfDay: asOf("day"), lux: money(sh.luxTax), luxMin: money(sh.luxMin),
       newFirst: plain(sh.newFirst), depStep: plain(sh.depStep).replace('.', ','), depFloor: plain(sh.depFloor), mileSens: plain(sh.mileSens), mileHalf: plain(sh.mileSens/2).replace('.', ','),
-      os1: uah(RULES.osago.uptoCc1600), os2: uah(RULES.osago.uptoCc2000), os3: uah(RULES.osago.uptoCc3000), os4: uah(RULES.osago.overCc3000), osEv: uah(RULES.osago.ev)
+      os1: uah(RULES.osagoUah.uptoCc1600), os2: uah(RULES.osagoUah.uptoCc2000), os3: uah(RULES.osagoUah.uptoCc3000), os4: uah(RULES.osagoUah.overCc3000), osEv: uah(RULES.osagoUah.ev)
     };
   }
   function uah(v){ return Math.round(v).toLocaleString("uk-UA"); }
