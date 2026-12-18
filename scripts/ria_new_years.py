@@ -136,6 +136,13 @@ def main():
         if e.get("source") != "ria":
             curated_by_gen[e["generation_id"]].append(e)
             curated_by_model[gens[e["generation_id"]]["model_key"]].append(e)
+    label_count = Counter((g["model_key"], g["generation"]) for g in gens.values())
+
+    def gen_name(g):
+        if label_count[(g["model_key"], g["generation"])] > 1:
+            return f'{g["generation"]}, {g["year_from"]}–{g["year_to"] or "н.ч."}'
+        return g["generation"]
+
     own_ids = {o["engine_id"] for o in own}
     year_ids = {y["id"] for y in years}
     today = datetime.date.today().isoformat()
@@ -184,7 +191,8 @@ def main():
         g = gens[e["generation_id"]]
         m = models[g["model_key"]]
         row = {k: "" for k in y_fields}
-        row.update(engine_id=e["engine_id"], id=yid, name=f'{m["brand"]} {m["model"]} {e["modification"]}'.strip(),
+        row.update(engine_id=e["engine_id"], id=yid, name=(f'{m["brand"]} {m["model"]} {e["modification"]}'.strip()
+                         + (f' ({gen_name(g)})' if g["generation"] else "")),
                    year=str(yr), price_usd=str(int(round(price / 100) * 100)), price_checked=today,
                    repairs_usd=fmt(med(f, "repairs_usd", 500), 0),
                    overrides="")
