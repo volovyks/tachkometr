@@ -772,9 +772,9 @@ body:not(.on-browse) .brand .lede{display:none}
 /* ---- first-visit tour: a welcome card, then four steps that light up the real controls ---- */
 .tour{position:fixed; inset:0; z-index:200; font-size:1rem}
 .tour[hidden]{display:none}
-.tour-dim{position:fixed; inset:0; background:rgba(4,5,6,.78)}
+.tour-dim{position:fixed; inset:0; background:rgba(4,5,6,.6)}
 .tour.spot .tour-dim{background:transparent}
-.tour-hole{position:fixed; border-radius:12px; box-shadow:0 0 0 3px var(--accent), 0 0 0 200vmax rgba(4,5,6,.78); pointer-events:none}
+.tour-hole{position:fixed; border-radius:12px; box-shadow:0 0 0 3px var(--accent), 0 0 0 200vmax rgba(4,5,6,.45); pointer-events:none}
 .tour-tip,.tour-hi{position:fixed; background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .tour-tip{width:340px; max-width:calc(100vw - 24px); border-radius:14px; padding:1.05rem 1.1rem 1rem}
 .tour-tip::before{content:""; position:absolute; left:var(--ax,40px); width:14px; height:14px; background:var(--surface); border-left:1px solid var(--line); border-top:1px solid var(--line)}
