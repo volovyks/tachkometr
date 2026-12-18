@@ -6364,7 +6364,7 @@
     var b = $("reset");
     if (!resetArm) {
       confirmCancel(b);
-      b.textContent = "Точно? Список порівняння й налаштування зникнуть. Натисніть ще раз";
+      b.textContent = "Точно? Натисніть ще раз";
       b.classList.add("armed");
       say(b.textContent, b);
       resetArm = setTimeout(function () {
