@@ -1108,7 +1108,8 @@ h2 .hq{vertical-align:.25em}
   function openCar(id){ if (!carById(id)) return; openDetails(id); }
   // visit statistics: events such as "star/Tesla Cybertruck AWD 2024" (only where the counter is loaded)
   function gcEvent(path, title){ if (window.goatcounter && window.goatcounter.count){ try { window.goatcounter.count({path: path, title: title || path, event: true}); } catch(e){} } }
-  function track(kind, c){ gcEvent(kind + "/" + label(c), label(c)); }
+  // by id: a name and year can be shared by several versions (different engines or power), and their stats must not merge
+  function track(kind, c){ gcEvent(kind + "/" + c.id, label(c) + (c.hp ? ", " + c.hp + " к.с." : "") + (c.drive ? ", " + c.drive : "")); }
 
   // ---- "?" help: a short note with a link to the matching part of «Як рахуються витрати» ----
   var HELP = {
