@@ -2051,7 +2051,7 @@ audi-q4-sportback-e-tron-i-pokolenie--elektro-170-ks,audi-q4-sportback-e-tron-i-
 audi-q4-sportback-e-tron-i-pokolenie--elektro-204-ks,audi-q4-sportback-e-tron-i-pokolenie,електро 204 к.с.,ev,,,,,204,none,,,,,,,,,,,,,none,2WD,164093
 audi-q4-sportback-e-tron-i-pokolenie--elektro-286-ks,audi-q4-sportback-e-tron-i-pokolenie,електро 286 к.с.,ev,,,,,286,none,AWD,,,,,,,,,,,,none,AWD,259816
 audi-q4-sportback-e-tron-i-pokolenie--elektro-299-ks,audi-q4-sportback-e-tron-i-pokolenie,електро 299 к.с.,ev,,,,,299,none,AWD,,,,,,,,,,,,none,AWD,151934
-audi-q4-sportback-e-tron-i-pokolenie--elektro-340-ks,audi-q4-sportback-e-tron-i-pokolenie,електро 340 к.с.,ev,,,,,340,none,AWD,,,,,,,,,,,,none,AWD,262491
+audi-q4-sportback-e-tron-i-pokolenie--elektro-340-ks,audi-q4-sportback-e-tron-i-pokolenie,електро 340 к.с.,ev,,,електро 340 к.с.,,340,none,AWD,17,,,,,,,,,,11.1,none,AWD,262491
 audi-q4-sportback-e-tron-i-pokolenie-fl--elektro-286-ks,audi-q4-sportback-e-tron-i-pokolenie-fl,електро 286 к.с.,ev,,,,,286,none,,,,,,,,,,,,,none,2WD,262836
 audi-q4-sportback-e-tron-i-pokolenie-fl--elektro-299-ks,audi-q4-sportback-e-tron-i-pokolenie-fl,електро 299 к.с.,ev,,,,,299,none,AWD,,,,,,,,,,,,none,AWD,262834
 audi-q4-sportback-e-tron-i-pokolenie-fl--elektro-340-ks,audi-q4-sportback-e-tron-i-pokolenie-fl,електро 340 к.с.,ev,,,,,340,none,AWD,,,,,,,,,,,,none,AWD,262835
@@ -2142,7 +2142,7 @@ audi-rs6-c8--40-benzyn-630-ks,audi-rs6-c8,4.0 бензин 630 к.с.,petrol,,,4
 audi-rs7-sportback-c7--40-benzyn-560-ks,audi-rs7-sportback-c7,4.0 бензин 560 к.с.,petrol,,,,4000,560,robot,AWD,,,,,,,,,,,,robot,AWD,134633
 audi-rs7-sportback-c7--40-benzyn-605-ks,audi-rs7-sportback-c7,4.0 бензин 605 к.с.,petrol,,,,4000,605,auto,AWD,,,,,,,,,,,,auto,AWD,163633
 audi-rs7-sportback-c7-fl--40-benzyn-560-ks,audi-rs7-sportback-c7-fl,4.0 бензин 560 к.с.,petrol,,,,4000,560,robot,AWD,,,,,,,,,,,,robot,AWD,120013
-audi-rs7-sportback-c7-fl--40-benzyn-605-ks,audi-rs7-sportback-c7-fl,4.0 бензин 605 к.с.,petrol,,,,4000,605,auto,AWD,,,,,,,,,,,,auto,AWD,120015
+audi-rs7-sportback-c7-fl--40-benzyn-605-ks,audi-rs7-sportback-c7-fl,4.0 бензин 605 к.с.,petrol,,,4.0 бензин 605 к.с.,4000,605,auto,AWD,13.8,,,,,,,,,,7.5,auto,AWD,120015
 audi-rs7-sportback-c8--40-benzyn-600-ks,audi-rs7-sportback-c8,4.0 бензин 600 к.с.,petrol,,,,4000,600,auto,AWD,,,,,,,,,,,,auto,AWD,142948
 audi-rs7-sportback-c8--40-benzyn-630-ks,audi-rs7-sportback-c8,4.0 бензин 630 к.с.,petrol,,,4.0 бензин 630 к.с.,4000,630,auto,AWD,13.8,,,,,,,,,,7.5,auto,AWD,260164
 audi-s-e-tron-gt-i-pokolenie--elektro-560-ks,audi-s-e-tron-gt-i-pokolenie,електро 560 к.с.,ev,,,,,560,none,AWD,,,,,,,,,,,,none,AWD,259488
@@ -2288,7 +2288,7 @@ audi-tt-s-8s--20-benzyn-310-ks,audi-tt-s-8s,2.0 бензин 310 к.с.,petrol,,
 audi-tt-s-8s-fl--20-benzyn-306-ks,audi-tt-s-8s-fl,2.0 бензин 306 к.с.,petrol,,,,2000,306,robot,AWD,,,,,,,,,,,,robot,AWD,145368;145369
 audi-e-tron-gt-i-pokolenie--elektro-530-ks,audi-e-tron-gt-i-pokolenie,електро 530 к.с.,ev,,,електро 530 к.с.,,530,none,AWD,17,,,,,,,,,,11.1,none,AWD,142643
 audi-e-tron-gt-i-pokolenie-fl--elektro-585-ks,audi-e-tron-gt-i-pokolenie-fl,електро 585 к.с.,ev,,,,,585,none,AWD,,,,,,,,,,,,none,AWD,259486
-audi-e-tron-s-i-pokolenie--elektro-503-ks,audi-e-tron-s-i-pokolenie,електро 503 к.с.,ev,,,,,503,none,AWD,,,,,,,,,,,,none,AWD,153426
+audi-e-tron-s-i-pokolenie--elektro-503-ks,audi-e-tron-s-i-pokolenie,електро 503 к.с.,ev,,,електро 503 к.с.,,503,none,AWD,17,,,,,,,,,,11.1,none,AWD,153426
 audi-e-tron-s-sportback-i-pokolenie--elektro-503-ks,audi-e-tron-s-sportback-i-pokolenie,електро 503 к.с.,ev,,,електро 503 к.с.,,503,none,AWD,17,,,,,,,,,,11.1,none,AWD,153428
 audi-e-tron-sportback-i-pokolenie--elektro-313-ks,audi-e-tron-sportback-i-pokolenie,електро 313 к.с.,ev,,,,,313,none,AWD,,,,,,,,,,,,none,AWD,143107
 audi-e-tron-sportback-i-pokolenie--elektro-408-ks,audi-e-tron-sportback-i-pokolenie,електро 408 к.с.,ev,,,електро 408 к.с.,,408,none,AWD,17,,,,,,,,,,11.1,none,AWD,143106
@@ -3018,7 +3018,7 @@ byd-han-l-i-pokolenie--15-plahin-hibryd-544-ks,byd-han-l-i-pokolenie,1.5 пла�
 byd-king-i-pokolenie--15-hibryd-180-ks,byd-king-i-pokolenie,1.5 гібрид 180 к.с.,hybrid,,,,1500,180,,,,,,,,,,,,,,,2WD,261627
 byd-king-i-pokolenie--15-hibryd-197-ks,byd-king-i-pokolenie,1.5 гібрид 197 к.с.,hybrid,,,,1500,197,,,,,,,,,,,,,,,2WD,261628
 byd-leopard-3-i-pokolenie--elektro-218-ks,byd-leopard-3-i-pokolenie,електро 218 к.с.,ev,,,,,218,none,,,,,,,,,,,,,none,2WD,261149
-byd-leopard-3-i-pokolenie--elektro-422-ks,byd-leopard-3-i-pokolenie,електро 422 к.с.,ev,,,,,422,none,AWD,,,,,,,,,,,,none,AWD,261150;261151
+byd-leopard-3-i-pokolenie--elektro-422-ks,byd-leopard-3-i-pokolenie,електро 422 к.с.,ev,,,електро 422 к.с.,,422,none,AWD,17,,,,,,,,,,11.1,none,AWD,261150;261151
 byd-leopard-5-i-pokolenie--15-hibryd-660-ks,byd-leopard-5-i-pokolenie,1.5 гібрид 660 к.с.,hybrid,,,,1500,660,auto,AWD,,,,,,,,,,,,auto,AWD,260889
 byd-leopard-7-i-pokolenie--15-hibryd-272-ks,byd-leopard-7-i-pokolenie,1.5 гібрид 272 к.с.,hybrid,,,,1500,272,,,,,,,,,,,,,,,2WD,261758;261759
 byd-leopard-7-i-pokolenie--15-hibryd-490-ks,byd-leopard-7-i-pokolenie,1.5 гібрид 490 к.с.,hybrid,,,,1500,490,,AWD,,,,,,,,,,,,,AWD,261760
@@ -3086,7 +3086,7 @@ byd-yangwang-u7-i-pokolenie--20-plahin-hibryd-1360-ks,byd-yangwang-u7-i-pokoleni
 byd-yangwang-u8-i-pokolenie--20-plahin-hibryd-1196-ks,byd-yangwang-u8-i-pokolenie,2.0 плагін-гібрид 1196 к.с.,phev,,,,2000,1196,,AWD,,,,,,,,,,,,,AWD,258920
 byd-yangwang-u9-i-pokolenie--elektro-1306-ks,byd-yangwang-u9-i-pokolenie,електро 1306 к.с.,ev,,,,,1306,none,,,,,,,,,,,,,none,2WD,258921
 byd-yuan-ev360-i-pokolenie--elektro-217-ks,byd-yuan-ev360-i-pokolenie,електро 217 к.с.,ev,,,,,217,none,,,,,,,,,,,,,none,2WD,259319
-byd-yuan-plus-i-pokolenie--elektro-204-ks,byd-yuan-plus-i-pokolenie,електро 204 к.с.,ev,,,,,204,none,,,,,,,,,,,,,none,2WD,239570;239571
+byd-yuan-plus-i-pokolenie--elektro-204-ks,byd-yuan-plus-i-pokolenie,електро 204 к.с.,ev,,,електро 204 к.с.,,204,none,,17,,,,,,,,,,11.1,none,2WD,239570;239571
 byd-yuan-pro-i-pokolenie--elektro-95-ks,byd-yuan-pro-i-pokolenie,електро 95 к.с.,ev,,,,,95,none,,,,,,,,,,,,,none,2WD,261629;261630
 buick-velite-6-i-pokolenie--elektro-116-ks,buick-velite-6-i-pokolenie,електро 116 к.с.,ev,,,,,116,none,,,,,,,,,,,,,none,2WD,245571
 buick-velite-6-i-pokolenie--elektro-150-ks,buick-velite-6-i-pokolenie,електро 150 к.с.,ev,,,,,150,none,,,,,,,,,,,,,none,2WD,245573
@@ -3784,7 +3784,7 @@ chevrolet-tahoe-gmt-k2uc-g--62-benzyn-420-ks,chevrolet-tahoe-gmt-k2uc-g,6.2 бе
 chevrolet-tracker-ii-pokolenie--16-benzyn-98-ks,chevrolet-tracker-ii-pokolenie,1.6 бензин 98 к.с.,petrol,,,,1600,98,manual,,,,,,,,,,,,,manual,2WD,168181
 chevrolet-tracker-ii-pokolenie--20-benzyn-129-ks,chevrolet-tracker-ii-pokolenie,2.0 бензин 129 к.с.,petrol,,,,2000,129,manual,,,,,,,,,,,,,manual;auto,2WD;AWD,168149;168184;168185;168186
 chevrolet-tracker-ii-pokolenie--25-benzyn-156-ks,chevrolet-tracker-ii-pokolenie,2.5 бензин 156 к.с.,petrol,,,,2500,156,manual,,,,,,,,,,,,,manual;auto,2WD;AWD,168182;168183;168187;168188
-chevrolet-tracker-iii-pokolenie--14-benzyn-140-ks,chevrolet-tracker-iii-pokolenie,1.4 бензин 140 к.с.,petrol,,,,1400,140,auto,,,,,,,,,,,,,manual;auto,2WD,26903;126252
+chevrolet-tracker-iii-pokolenie--14-benzyn-140-ks,chevrolet-tracker-iii-pokolenie,1.4 бензин 140 к.с.,petrol,,,1.4 бензин 140 к.с.,1400,140,auto,,8.1,,,,,,,,,,7.5,manual;auto,2WD,26903;126252
 chevrolet-tracker-iii-pokolenie--18-benzyn-140-ks,chevrolet-tracker-iii-pokolenie,1.8 бензин 140 к.с.,petrol,,,,1800,140,auto,,,,,,,,,,,,,manual;auto,2WD,26900;26902
 chevrolet-tracker-iii-pokolenie-fl--14-benzyn-140-ks,chevrolet-tracker-iii-pokolenie-fl,1.4 бензин 140 к.с.,petrol,,,,1400,140,auto,,,,,,,,,,,,,manual;auto,2WD,126251;131311
 chevrolet-tracker-iii-pokolenie-fl--18-benzyn-140-ks,chevrolet-tracker-iii-pokolenie-fl,1.8 бензин 140 к.с.,petrol,,,,1800,140,auto,,,,,,,,,,,,,manual;auto,2WD,126323;131310
@@ -4345,7 +4345,7 @@ ds-7-crossback-i-pokolenie--20-dyzel-180-ks,ds-7-crossback-i-pokolenie,2.0 ди�
 ds-7-crossback-i-pokolenie--12-benzyn-130-ks,ds-7-crossback-i-pokolenie,1.2 бензин 130 к.с.,petrol,,,,1200,130,manual,,,,,,,,,,,,,manual,2WD,147658
 ds-7-crossback-i-pokolenie--16-benzyn-180-ks,ds-7-crossback-i-pokolenie,1.6 бензин 180 к.с.,petrol,,,,1600,180,auto,,,,,,,,,,,,,auto,2WD,147659
 ds-7-crossback-i-pokolenie--16-benzyn-225-ks,ds-7-crossback-i-pokolenie,1.6 бензин 225 к.с.,petrol,,,,1600,225,auto,,,,,,,,,,,,,auto,2WD,147660
-ds-7-crossback-i-pokolenie--16-benzyn-300-ks,ds-7-crossback-i-pokolenie,1.6 бензин 300 к.с.,petrol,,,,1600,300,auto,AWD,,,,,,,,,,,,auto,AWD,147662
+ds-7-crossback-i-pokolenie--16-benzyn-300-ks,ds-7-crossback-i-pokolenie,1.6 бензин 300 к.с.,petrol,,,1.6 бензин 300 к.с.,1600,300,auto,AWD,8.5,,,,,,,,,,7.5,auto,AWD,147662
 ds-9-i-pokolenie--16-benzyn-215-ks,ds-9-i-pokolenie,1.6 бензин 215 к.с.,petrol,,,,1600,215,auto,,,,,,,,,,,,,auto,2WD,153983
 ds-9-i-pokolenie--16-benzyn-225-ks,ds-9-i-pokolenie,1.6 бензин 225 к.с.,petrol,,,,1600,225,auto,,,,,,,,,,,,,auto,2WD,153483;153485
 ds-9-i-pokolenie--16-benzyn-360-ks,ds-9-i-pokolenie,1.6 бензин 360 к.с.,petrol,,,,1600,360,auto,AWD,,,,,,,,,,,,auto,AWD,153484
@@ -5961,7 +5961,7 @@ geely-galaxy-m7-i-pokolenie--15-plahin-hibryd-238-ks,geely-galaxy-m7-i-pokolenie
 geely-galaxy-m9-i-pokolenie--15-plahin-hibryd-245-ks,geely-galaxy-m9-i-pokolenie,1.5 плагін-гібрид 245 к.с.,phev,,,,1500,245,,,,,,,,,,,,,,,2WD,262154;262155
 geely-galaxy-m9-i-pokolenie--15-plahin-hibryd-707-ks,geely-galaxy-m9-i-pokolenie,1.5 плагін-гібрид 707 к.с.,phev,,,,1500,707,,AWD,,,,,,,,,,,,,AWD,262156
 geely-galaxy-star-6-i-pokolenie--15-plahin-hibryd-163-ks,geely-galaxy-star-6-i-pokolenie,1.5 плагін-гібрид 163 к.с.,phev,,,,1500,163,,,,,,,,,,,,,,,2WD,263133;263134
-geely-galaxy-starship-7-i-pokolenie--15-hibryd-238-ks,geely-galaxy-starship-7-i-pokolenie,1.5 гібрид 238 к.с.,hybrid,,,,1500,238,,,,,,,,,,,,,,,2WD,262998;262999
+geely-galaxy-starship-7-i-pokolenie--15-hibryd-238-ks,geely-galaxy-starship-7-i-pokolenie,1.5 гібрид 238 к.с.,hybrid,,,1.5 гібрид 238 к.с.,1500,238,,,5.5,,,,,,,,,,7.6,,2WD,262998;262999
 geely-galaxy-starship-8-i-pokolenie--15-plahin-hibryd-218-ks,geely-galaxy-starship-8-i-pokolenie,1.5 плагін-гібрид 218 к.с.,phev,,,,1500,218,,,,,,,,,,,,,,,2WD,263649
 geely-galaxy-starship-8-i-pokolenie--15-plahin-hibryd-238-ks,geely-galaxy-starship-8-i-pokolenie,1.5 плагін-гібрид 238 к.с.,phev,,,,1500,238,,,,,,,,,,,,,,,2WD,263647;263648
 geely-geometry-a-i-pokolenie--elektro-163-ks,geely-geometry-a-i-pokolenie,електро 163 к.с.,ev,,,,,163,none,,,,,,,,,,,,,none,2WD,242506
@@ -5976,7 +5976,7 @@ geely-lc-i-pokolenie--13-benzyn-84-ks,geely-lc-i-pokolenie,1.3 бензин 84 �
 geely-lc-cross-i-pokolenie--13-benzyn-84-ks,geely-lc-cross-i-pokolenie,1.3 бензин 84 к.с.,petrol,,,,1300,84,manual,,,,,,,,,,,,,manual,2WD,242526
 geely-mk-cross-1-pokolinnya-restajling--15-benzyn-94-ks,geely-mk-cross-1-pokolinnya-restajling,1.5 бензин 94 к.с.,petrol,,,1.5 бензин 94 к.с.,1500,94,auto,,8.3,,,,,,,,,,7.5,manual;auto,2WD,15594;135704
 geely-mk-m303-i-pokolenie--15-benzyn-109-ks,geely-mk-m303-i-pokolenie,1.5 бензин 109 к.с.,petrol,,,,1500,109,manual,,,,,,,,,,,,,manual,2WD,242528
-geely-mk-2-i-pokolenie--15-benzyn-94-ks,geely-mk-2-i-pokolenie,1.5 бензин 94 к.с.,petrol,,,,1500,94,manual,,,,,,,,,,,,,manual,2WD,2471;242532
+geely-mk-2-i-pokolenie--15-benzyn-94-ks,geely-mk-2-i-pokolenie,1.5 бензин 94 к.с.,petrol,,,1.5 бензин 94 к.с.,1500,94,manual,,8.3,,,,,,,,,,7.5,manual,2WD,2471;242532
 geely-mr-i-pokolenie--13-benzyn-86-ks,geely-mr-i-pokolenie,1.3 бензин 86 к.с.,petrol,,,,1300,86,manual,,,,,,,,,,,,,manual,2WD,242533
 geely-mr-i-pokolenie--15-benzyn-94-ks,geely-mr-i-pokolenie,1.5 бензин 94 к.с.,petrol,,,1.5 бензин 94 к.с.,1500,94,manual,,8.3,,,,,,,,,,7.5,manual,2WD,242534
 geely-maple-c82-i-pokolenie--15-benzyn-109-ks,geely-maple-c82-i-pokolenie,1.5 бензин 109 к.с.,petrol,,,,1500,109,auto,,,,,,,,,,,,,manual;auto,2WD,242529;242530
@@ -5990,7 +5990,7 @@ geely-radar-rd6-i-pokolenie--elektro-272-ks,geely-radar-rd6-i-pokolenie,елек
 geely-radar-rd6-i-pokolenie--elektro-428-ks,geely-radar-rd6-i-pokolenie,електро 428 к.с.,ev,,,,,428,none,AWD,,,,,,,,,,,,none,AWD,261950;261951
 geely-sl-i-pokolenie--15-benzyn-104-ks,geely-sl-i-pokolenie,1.5 бензин 104 к.с.,petrol,,,,1500,104,manual,,,,,,,,,,,,,manual,2WD,242538
 geely-sl-i-pokolenie--15-benzyn-107-ks,geely-sl-i-pokolenie,1.5 бензин 107 к.с.,petrol,,,,1500,107,manual,,,,,,,,,,,,,manual,2WD,242539
-geely-sl-i-pokolenie--18-benzyn-139-ks,geely-sl-i-pokolenie,1.8 бензин 139 к.с.,petrol,,,,1800,139,manual,,,,,,,,,,,,,manual,2WD,13092
+geely-sl-i-pokolenie--18-benzyn-139-ks,geely-sl-i-pokolenie,1.8 бензин 139 к.с.,petrol,,,1.8 бензин 139 к.с.,1800,139,manual,,9,,,,,,,,,,7.5,manual,2WD,13092
 geely-starship-7-i-pokolenie--15-hibryd-218-ks,geely-starship-7-i-pokolenie,1.5 гібрид 218 к.с.,hybrid,,,,1500,218,auto,,,,,,,,,,,,,auto,2WD,261097;261098
 geely-ul-i-pokolenie--15-benzyn-94-ks,geely-ul-i-pokolenie,1.5 бензин 94 к.с.,petrol,,,,1500,94,manual,,,,,,,,,,,,,manual,2WD,242540
 geely-vision-i-pokolenie--18-benzyn-133-ks,geely-vision-i-pokolenie,1.8 бензин 133 к.с.,petrol,,,,1800,133,manual,,,,,,,,,,,,,manual,2WD,242542
@@ -6014,7 +6014,7 @@ great-wall-haval-m2-i-pokolenie--15-benzyn-105-ks,great-wall-haval-m2-i-pokoleni
 great-wall-haval-m2-i-pokolenie-fl--15-benzyn-97-ks,great-wall-haval-m2-i-pokolenie-fl,1.5 бензин 97 к.с.,petrol,,,,1500,97,manual,,,,,,,,,,,,,manual,2WD;AWD,247723;247724
 great-wall-haval-m2-i-pokolenie-2nd-fl--15-benzyn-97-ks,great-wall-haval-m2-i-pokolenie-2nd-fl,1.5 бензин 97 к.с.,petrol,,,,1500,97,manual,,,,,,,,,,,,,manual,2WD;AWD,247725;247726
 great-wall-haval-m4-i-pokolenie--15-benzyn-97-ks,great-wall-haval-m4-i-pokolenie,1.5 бензин 97 к.с.,petrol,,,,1500,97,auto,,,,,,,,,,,,,manual;auto,2WD,247727;247728
-great-wall-haval-m4-i-pokolenie-fl--15-benzyn-105-ks,great-wall-haval-m4-i-pokolenie-fl,1.5 бензин 105 к.с.,petrol,,,,1500,105,auto,,,,,,,,,,,,,manual;auto,2WD,247729;247730
+great-wall-haval-m4-i-pokolenie-fl--15-benzyn-105-ks,great-wall-haval-m4-i-pokolenie-fl,1.5 бензин 105 к.с.,petrol,,,1.5 бензин 105 к.с.,1500,105,auto,,8.3,,,,,,,,,,7.5,manual;auto,2WD,247729;247730
 great-wall-ora-iq-i-pokolenie--elektro-163-ks,great-wall-ora-iq-i-pokolenie,електро 163 к.с.,ev,,,,,163,none,,,,,,,,,,,,,none,2WD,247731;247732
 great-wall-ora-r1-i-pokolenie--elektro-48-ks,great-wall-ora-r1-i-pokolenie,електро 48 к.с.,ev,,,,,48,none,,,,,,,,,,,,,none,2WD,247733
 great-wall-pegasus-i-pokolenie--23-benzyn-105-ks,great-wall-pegasus-i-pokolenie,2.3 бензин 105 к.с.,petrol,,,,2300,105,manual,,,,,,,,,,,,,manual,2WD;AWD,247734;247735
@@ -6600,10 +6600,10 @@ hyundai-genesis-ii-pokolinnya--20-benzyn-213-ks,hyundai-genesis-ii-pokolinnya,2.
 hyundai-genesis-ii-pokolinnya--20-benzyn-245-ks,hyundai-genesis-ii-pokolinnya,2.0 бензин 245 к.с.,petrol,,,,2000,245,auto,,,,,,,,,,,,,auto,2WD,135369
 hyundai-genesis-ii-pokolinnya--20-benzyn-260-ks,hyundai-genesis-ii-pokolinnya,2.0 бензин 260 к.с.,petrol,,,,2000,260,auto,,,,,,,,,,,,,auto,2WD,26593
 hyundai-genesis-coupe-i-pokolenie--20-benzyn-210-ks,hyundai-genesis-coupe-i-pokolenie,2.0 бензин 210 к.с.,petrol,,,,2000,210,auto,,,,,,,,,,,,,manual;auto,2WD,175934;175935
-hyundai-genesis-coupe-i-pokolenie--38-benzyn-306-ks,hyundai-genesis-coupe-i-pokolenie,3.8 бензин 306 к.с.,petrol,,,,3800,306,auto,,,,,,,,,,,,,manual;auto,2WD,175936;175937
+hyundai-genesis-coupe-i-pokolenie--38-benzyn-306-ks,hyundai-genesis-coupe-i-pokolenie,3.8 бензин 306 к.с.,petrol,,,3.8 бензин 306 к.с.,3800,306,auto,,13.4,,,,,,,,,,7.5,manual;auto,2WD,175936;175937
 hyundai-genesis-coupe-i-pokolenie-fl--20-benzyn-260-ks,hyundai-genesis-coupe-i-pokolenie-fl,2.0 бензин 260 к.с.,petrol,,,,2000,260,auto,,,,,,,,,,,,,manual;auto,2WD,175947;175949
 hyundai-genesis-coupe-i-pokolenie-fl--38-benzyn-303-ks,hyundai-genesis-coupe-i-pokolenie-fl,3.8 бензин 303 к.с.,petrol,,,,3800,303,auto,,,,,,,,,,,,,manual;auto,2WD,175952;175953
-hyundai-genesis-coupe-i-pokolenie-fl--38-benzyn-347-ks,hyundai-genesis-coupe-i-pokolenie-fl,3.8 бензин 347 к.с.,petrol,,,,3800,347,auto,,,,,,,,,,,,,manual;auto,2WD,175950;175951
+hyundai-genesis-coupe-i-pokolenie-fl--38-benzyn-347-ks,hyundai-genesis-coupe-i-pokolenie-fl,3.8 бензин 347 к.с.,petrol,,,3.8 бензин 347 к.с.,3800,347,auto,,13.4,,,,,,,,,,7.5,manual;auto,2WD,175950;175951
 hyundai-grand-santa-fe-i-pokolinnya--22-dyzel-197-ks,hyundai-grand-santa-fe-i-pokolinnya,2.2 дизель 197 к.с.,diesel,,,2.2 дизель 197 к.с.,2200,197,auto,,6.9,,,,,,,,,,6.8,auto,2WD,35063
 hyundai-grand-santa-fe-i-pokolinnya--33-benzyn-290-ks,hyundai-grand-santa-fe-i-pokolinnya,3.3 бензин 290 к.с.,petrol,,,,3300,290,auto,,,,,,,,,,,,,auto,2WD,35061
 hyundai-grand-santa-fe-i-pokolenie-fl--22-dyzel-197-ks,hyundai-grand-santa-fe-i-pokolenie-fl,2.2 дизель 197 к.с.,diesel,,,,2200,197,auto,AWD,,,,,,,,,,,,auto,AWD,131510
@@ -6949,15 +6949,15 @@ hyundai-ix35-ii-pokolenie--136-ks,hyundai-ix35-ii-pokolenie,136 к.с.,,,,,,136,
 hyundai-ix35-iii-pokolenie--136-ks,hyundai-ix35-iii-pokolenie,136 к.с.,,,,,,136,auto,,,,,,,,,,,,,auto,2WD,176034
 hyundai-ix55-i-pokolinnya--30-dyzel-239-ks,hyundai-ix55-i-pokolinnya,3.0 дизель 239 к.с.,diesel,,,,3000,239,auto,AWD,,,,,,,,,,,,auto,AWD,176044
 hyundai-ix55-i-pokolinnya--30-dyzel-240-ks,hyundai-ix55-i-pokolinnya,3.0 дизель 240 к.с.,diesel,,,,3000,240,,,,,,,,,,,,,,,2WD,3337;3338;5161
-hyundai-ix55-i-pokolinnya--38-benzyn-260-ks,hyundai-ix55-i-pokolinnya,3.8 бензин 260 к.с.,petrol,,,,3800,260,auto,,,,,,,,,,,,,auto,2WD,3110;3165;5164
+hyundai-ix55-i-pokolinnya--38-benzyn-260-ks,hyundai-ix55-i-pokolinnya,3.8 бензин 260 к.с.,petrol,,,3.8 бензин 260 к.с.,3800,260,auto,,13.4,,,,,,,,,,7.5,auto,2WD,3110;3165;5164
 hyundai-ix55-i-pokolinnya--38-benzyn-264-ks,hyundai-ix55-i-pokolinnya,3.8 бензин 264 к.с.,petrol,,,,3800,264,auto,,,,,,,,,,,,,auto,2WD;AWD,176040;176041
 infiniti-esq-i-pokolenie--16-benzyn-200-ks,infiniti-esq-i-pokolenie,1.6 бензин 200 к.с.,petrol,,,,1600,200,auto,,,,,,,,,,,,,manual;auto,2WD,239458;239459
 infiniti-ex-25-i-pokolenie--25-benzyn-222-ks,infiniti-ex-25-i-pokolenie,2.5 бензин 222 к.с.,petrol,,,,2500,222,auto,AWD,,,,,,,,,,,,manual;auto,AWD,239280;239281
 infiniti-ex-30-i-pokolenie--30-dyzel-238-ks,infiniti-ex-30-i-pokolenie,3.0 дизель 238 к.с.,diesel,,,,3000,238,auto,,,,,,,,,,,,,auto,2WD;AWD,239282;239287
 infiniti-ex-35-i-pokolenie--35-benzyn-295-ks,infiniti-ex-35-i-pokolenie,3.5 бензин 295 к.с.,petrol,,,3.5 бензин 295 к.с.,3500,295,auto,,12.7,,,,,,,,,,7.5,auto,2WD;AWD,239283;239284
 infiniti-ex-37-i-pokolenie--37-benzyn-333-ks,infiniti-ex-37-i-pokolenie,3.7 бензин 333 к.с.,petrol,,,,3700,333,auto,,,,,,,,,,,,,auto,2WD;AWD,239285;239286
-infiniti-fx-30-i-pokolenie--30-benzyn-238-ks,infiniti-fx-30-i-pokolenie,3.0 бензин 238 к.с.,petrol,,,,3000,238,auto,AWD,,,,,,,,,,,,auto,AWD,239288
-infiniti-fx-30-i-pokolenie-fl-s51--30-dyzel-238-ks,infiniti-fx-30-i-pokolenie-fl-s51,3.0 дизель 238 к.с.,diesel,,,,3000,238,auto,AWD,,,,,,,,,,,,auto,AWD,239289
+infiniti-fx-30-i-pokolenie--30-benzyn-238-ks,infiniti-fx-30-i-pokolenie,3.0 бензин 238 к.с.,petrol,,,3.0 бензин 238 к.с.,3000,238,auto,AWD,11.6,,,,,,,,,,7.5,auto,AWD,239288
+infiniti-fx-30-i-pokolenie-fl-s51--30-dyzel-238-ks,infiniti-fx-30-i-pokolenie-fl-s51,3.0 дизель 238 к.с.,diesel,,,3.0 дизель 238 к.с.,3000,238,auto,AWD,8.1,,,,,,,,,,6.8,auto,AWD,239289
 infiniti-fx35-i-pokolenie-s50--35-benzyn-280-ks,infiniti-fx35-i-pokolenie-s50,3.5 бензин 280 к.с.,petrol,,,,3500,280,auto,,,,,,,,,,,,,auto,2WD;AWD,239290;239291
 infiniti-fx-37-i-pokolenie-s51--37-benzyn-333-ks,infiniti-fx-37-i-pokolenie-s51,3.7 бензин 333 к.с.,petrol,,,3.7 бензин 333 к.с.,3700,333,auto,,13.1,,,,,,,,,,7.5,auto,2WD;AWD,239300;239301
 infiniti-fx-45-i-pokolenie--45-benzyn-320-ks,infiniti-fx-45-i-pokolenie,4.5 бензин 320 к.с.,petrol,,,,4500,320,auto,,,,,,,,,,,,,auto,2WD;AWD,239294;239295
@@ -6974,7 +6974,7 @@ infiniti-m25-i-pokolenie-y51--25-benzyn-222-ks,infiniti-m25-i-pokolenie-y51,2.5 
 infiniti-m30-ii-pokolenie-y51--30-dyzel-238-ks,infiniti-m30-ii-pokolenie-y51,3.0 дизель 238 к.с.,diesel,,,,3000,238,auto,,,,,,,,,,,,,auto,2WD,239367
 infiniti-m30-ii-pokolenie-y51--30-benzyn-238-ks,infiniti-m30-ii-pokolenie-y51,3.0 бензин 238 к.с.,petrol,,,,3000,238,auto,,,,,,,,,,,,,auto,2WD,239366
 infiniti-m35-i-pokolenie-y50--35-benzyn-307-ks,infiniti-m35-i-pokolenie-y50,3.5 бензин 307 к.с.,petrol,,,,3500,307,auto,,,,,,,,,,,,,auto,2WD;AWD,239356;239357
-infiniti-m35-i-pokolenie-fl-y50--35-benzyn-307-ks,infiniti-m35-i-pokolenie-fl-y50,3.5 бензин 307 к.с.,petrol,,,,3500,307,auto,,,,,,,,,,,,,auto,2WD;AWD,239358;239359;239360;239361
+infiniti-m35-i-pokolenie-fl-y50--35-benzyn-307-ks,infiniti-m35-i-pokolenie-fl-y50,3.5 бензин 307 к.с.,petrol,,,3.5 бензин 307 к.с.,3500,307,auto,,12.7,,,,,,,,,,7.5,auto,2WD;AWD,239358;239359;239360;239361
 infiniti-m35-ii-pokolenie-y51--35-hibryd-360-ks,infiniti-m35-ii-pokolenie-y51,3.5 гібрид 360 к.с.,hybrid,,,,3500,360,auto,,,,,,,,,,,,,auto,2WD,239380;239381
 infiniti-m45-i-pokolenie-y34--45-benzyn-340-ks,infiniti-m45-i-pokolenie-y34,4.5 бензин 340 к.с.,petrol,,,,4500,340,auto,,,,,,,,,,,,,auto,2WD,239354
 infiniti-m45-ii-pokolenie-y50--45-benzyn-340-ks,infiniti-m45-ii-pokolenie-y50,4.5 бензин 340 к.с.,petrol,,,,4500,340,auto,,,,,,,,,,,,,auto,2WD,239355
@@ -7383,7 +7383,7 @@ kia-cerato-koup-i-pokolenie--16-dyzel-128-ks,kia-cerato-koup-i-pokolenie,1.6 д�
 kia-cerato-koup-i-pokolenie--16-benzyn-122-ks,kia-cerato-koup-i-pokolenie,1.6 бензин 122 к.с.,petrol,,,,1600,122,auto,,,,,,,,,,,,,manual;auto,2WD,227422;227423
 kia-cerato-koup-i-pokolenie--16-benzyn-126-ks,kia-cerato-koup-i-pokolenie,1.6 бензин 126 к.с.,petrol,,,,1600,126,auto,,,,,,,,,,,,,manual;auto,2WD,227424;227425
 kia-cerato-koup-i-pokolenie--20-benzyn-156-ks,kia-cerato-koup-i-pokolenie,2.0 бензин 156 к.с.,petrol,,,,2000,156,auto,,,,,,,,,,,,,manual;auto,2WD,227426;227427
-kia-cerato-koup-i-pokolenie--24-benzyn-173-ks,kia-cerato-koup-i-pokolenie,2.4 бензин 173 к.с.,petrol,,,,2400,173,auto,,,,,,,,,,,,,manual;auto,2WD,227428;227429
+kia-cerato-koup-i-pokolenie--24-benzyn-173-ks,kia-cerato-koup-i-pokolenie,2.4 бензин 173 к.с.,petrol,,,2.4 бензин 173 к.с.,2400,173,auto,,10.3,,,,,,,,,,7.5,manual;auto,2WD,227428;227429
 kia-cerato-koup-ii-pokolenie--16-benzyn-128-ks,kia-cerato-koup-ii-pokolenie,1.6 бензин 128 к.с.,petrol,,,,1600,128,auto,,,,,,,,,,,,,manual;auto,2WD,227431;227432
 kia-cerato-koup-ii-pokolenie--16-benzyn-201-ks,kia-cerato-koup-ii-pokolenie,1.6 бензин 201 к.с.,petrol,,,,1600,201,auto,,,,,,,,,,,,,manual;auto,2WD,227433;227434
 kia-cerato-koup-ii-pokolenie--20-benzyn-159-ks,kia-cerato-koup-ii-pokolenie,2.0 бензин 159 к.с.,petrol,,,,2000,159,auto,,,,,,,,,,,,,manual;auto,2WD,227435;227436
@@ -7564,7 +7564,7 @@ kia-pegas-i-pokolenie--14-benzyn-94-ks,kia-pegas-i-pokolenie,1.4 бензин 94
 kia-pegas-i-pokolenie-fl--14-benzyn-94-ks,kia-pegas-i-pokolenie-fl,1.4 бензин 94 к.с.,petrol,,,,1400,94,auto,,,,,,,,,,,,,manual;auto,2WD,179998;179999
 kia-pregio-iii-pokolenie--25-dyzel-94-ks,kia-pregio-iii-pokolenie,2.5 дизель 94 к.с.,diesel,,,,2500,94,manual,,,,,,,,,,,,,manual,2WD,229909;229910
 kia-pregio-iii-pokolenie--27-dyzel-80-ks,kia-pregio-iii-pokolenie,2.7 дизель 80 к.с.,diesel,,,,2700,80,manual,,,,,,,,,,,,,manual,2WD,229911;229912
-kia-pregio-iii-pokolenie--30-dyzel-100-ks,kia-pregio-iii-pokolenie,3.0 дизель 100 к.с.,diesel,,,,3000,100,manual,,,,,,,,,,,,,manual,2WD,229913;229914
+kia-pregio-iii-pokolenie--30-dyzel-100-ks,kia-pregio-iii-pokolenie,3.0 дизель 100 к.с.,diesel,,,3.0 дизель 100 к.с.,3000,100,manual,,8.1,,,,,,,,,,6.8,manual,2WD,229913;229914
 kia-pregio-iii-pokolenie--14-benzyn-140-ks,kia-pregio-iii-pokolenie,1.4 бензин 140 к.с.,petrol,,,,1400,140,,,,,,,,,,,,,,,2WD,141845
 kia-pride-ii-pokolinnya--13-benzyn-64-ks,kia-pride-ii-pokolinnya,1.3 бензин 64 к.с.,petrol,,,,1300,64,auto,,,,,,,,,,,,,auto,2WD,180422;180425
 kia-pride-ii-pokolinnya--13-benzyn-73-ks,kia-pride-ii-pokolinnya,1.3 бензин 73 к.с.,petrol,,,,1300,73,auto,,,,,,,,,,,,,auto,2WD,180420;180421
@@ -7970,7 +7970,7 @@ mg-3-i-pokolenie-2nd-fl--13-benzyn-100-ks,mg-3-i-pokolenie-2nd-fl,1.3 бензи
 mg-3-i-pokolenie-2nd-fl--15-benzyn-115-ks,mg-3-i-pokolenie-2nd-fl,1.5 бензин 115 к.с.,petrol,,,,1500,115,auto,,,,,,,,,,,,,auto,2WD,251695
 mg-3-cross-i-pokolenie--15-benzyn-106-ks,mg-3-cross-i-pokolenie,1.5 бензин 106 к.с.,petrol,,,,1500,106,auto,,,,,,,,,,,,,manual;auto,2WD,251666;251667
 mg-350-1-pokolinnya--15-benzyn-106-ks,mg-350-1-pokolinnya,1.5 бензин 106 к.с.,petrol,,,,1500,106,auto,,,,,,,,,,,,,manual;auto,2WD,242285;242286
-mg-350-1-pokolinnya-restajling--15-benzyn-106-ks,mg-350-1-pokolinnya-restajling,1.5 бензин 106 к.с.,petrol,,,,1500,106,auto,,,,,,,,,,,,,manual;auto,2WD,20382;20386
+mg-350-1-pokolinnya-restajling--15-benzyn-106-ks,mg-350-1-pokolinnya-restajling,1.5 бензин 106 к.с.,petrol,,,1.5 бензин 106 к.с.,1500,106,auto,,8.3,,,,,,,,,,7.5,manual;auto,2WD,20382;20386
 mg-360-i-pokolenie--15-benzyn-106-ks,mg-360-i-pokolenie,1.5 бензин 106 к.с.,petrol,,,,1500,106,auto,,,,,,,,,,,,,manual;auto,2WD,251686;251687
 mg-360-i-pokolenie--15-benzyn-126-ks,mg-360-i-pokolenie,1.5 бензин 126 к.с.,petrol,,,,1500,126,,,,,,,,,,,,,,,2WD,251688
 mg-3sw-i-pokolenie--16-benzyn-109-ks,mg-3sw-i-pokolenie,1.6 бензин 109 к.с.,petrol,,,,1600,109,manual,,,,,,,,,,,,,manual,2WD,251689
@@ -10032,7 +10032,7 @@ nissan-versa-ii-pokolenie-fl--18-benzyn-124-ks,nissan-versa-ii-pokolenie-fl,1.8 
 nissan-versa-iii-pokolenie--16-benzyn-120-ks,nissan-versa-iii-pokolenie,1.6 бензин 120 к.с.,petrol,,,,1600,120,manual,,,,,,,,,,,,,manual;cvt,2WD,149580;149581
 nissan-versa-note-i-pokolenie--12-benzyn-98-ks,nissan-versa-note-i-pokolenie,1.2 бензин 98 к.с.,petrol,,,,1200,98,manual,,,,,,,,,,,,,manual,2WD,232461
 nissan-versa-note-i-pokolenie--16-benzyn-109-ks,nissan-versa-note-i-pokolenie,1.6 бензин 109 к.с.,petrol,,,,1600,109,auto,,,,,,,,,,,,,manual;auto;cvt,2WD,232465;232466;232467
-nissan-versa-note-i-pokolenie--16-benzyn-111-ks,nissan-versa-note-i-pokolenie,1.6 бензин 111 к.с.,petrol,,,,1600,111,auto,,,,,,,,,,,,,manual;auto;cvt,2WD,232462;232463;232464
+nissan-versa-note-i-pokolenie--16-benzyn-111-ks,nissan-versa-note-i-pokolenie,1.6 бензин 111 к.с.,petrol,,,1.6 бензин 111 к.с.,1600,111,auto,,8.5,,,,,,,,,,7.5,manual;auto;cvt,2WD,232462;232463;232464
 nissan-versa-note-i-pokolenie-fl--12-benzyn-98-ks,nissan-versa-note-i-pokolenie-fl,1.2 бензин 98 к.с.,petrol,,,,1200,98,manual,,,,,,,,,,,,,manual,2WD,232468
 nissan-versa-note-i-pokolenie-fl--16-benzyn-109-ks,nissan-versa-note-i-pokolenie-fl,1.6 бензин 109 к.с.,petrol,,,,1600,109,auto,,,,,,,,,,,,,manual;auto;cvt,2WD,232472;232473;232474
 nissan-versa-note-i-pokolenie-fl--16-benzyn-111-ks,nissan-versa-note-i-pokolenie-fl,1.6 бензин 111 к.с.,petrol,,,,1600,111,auto,,,,,,,,,,,,,manual;auto;cvt,2WD,232469;232470;232471
@@ -10092,7 +10092,7 @@ opel-astra-gtc-i-pokolenie-fl-h--16-benzyn-115-ks,opel-astra-gtc-i-pokolenie-fl-
 opel-astra-gtc-i-pokolenie-fl-h--16-benzyn-180-ks,opel-astra-gtc-i-pokolenie-fl-h,1.6 бензин 180 к.с.,petrol,,,,1600,180,manual,,,,,,,,,,,,,manual,2WD,228712
 opel-astra-gtc-i-pokolenie-fl-h--17-benzyn-110-ks,opel-astra-gtc-i-pokolenie-fl-h,1.7 бензин 110 к.с.,petrol,,,,1700,110,manual,,,,,,,,,,,,,manual,2WD,228713
 opel-astra-gtc-i-pokolenie-fl-h--17-benzyn-125-ks,opel-astra-gtc-i-pokolenie-fl-h,1.7 бензин 125 к.с.,petrol,,,,1700,125,manual,,,,,,,,,,,,,manual,2WD,228714
-opel-astra-gtc-i-pokolenie-fl-h--18-benzyn-140-ks,opel-astra-gtc-i-pokolenie-fl-h,1.8 бензин 140 к.с.,petrol,,,,1800,140,auto,,,,,,,,,,,,,manual;auto,2WD,228715;228716
+opel-astra-gtc-i-pokolenie-fl-h--18-benzyn-140-ks,opel-astra-gtc-i-pokolenie-fl-h,1.8 бензин 140 к.с.,petrol,,,1.8 бензин 140 к.с.,1800,140,auto,,9,,,,,,,,,,7.5,manual;auto,2WD,228715;228716
 opel-astra-gtc-i-pokolenie-fl-h--19-benzyn-100-ks,opel-astra-gtc-i-pokolenie-fl-h,1.9 бензин 100 к.с.,petrol,,,,1900,100,manual,,,,,,,,,,,,,manual,2WD,228717
 opel-astra-gtc-i-pokolenie-fl-h--19-benzyn-120-ks,opel-astra-gtc-i-pokolenie-fl-h,1.9 бензин 120 к.с.,petrol,,,,1900,120,manual,,,,,,,,,,,,,manual;auto,2WD,228718;228719
 opel-astra-gtc-i-pokolenie-fl-h--19-benzyn-150-ks,opel-astra-gtc-i-pokolenie-fl-h,1.9 бензин 150 к.с.,petrol,,,,1900,150,manual,,,,,,,,,,,,,manual,2WD,228720
@@ -10552,7 +10552,7 @@ peugeot-roa-1-pokolenie--16-benzyn-82-ks,peugeot-roa-1-pokolenie,1.6 бензи�
 peugeot-traveller-i-pokolenie--16-dyzel-95-ks,peugeot-traveller-i-pokolenie,1.6 дизель 95 к.с.,diesel,,,,1600,95,robot,,,,,,,,,,,,,manual;robot,2WD,194707;194719
 peugeot-traveller-i-pokolenie--16-dyzel-115-ks,peugeot-traveller-i-pokolenie,1.6 дизель 115 к.с.,diesel,,,,1600,115,manual,,,,,,,,,,,,,manual,2WD,194731
 peugeot-traveller-i-pokolenie--20-dyzel-145-ks,peugeot-traveller-i-pokolenie,2.0 дизель 145 к.с.,diesel,,,,2000,145,manual,,,,,,,,,,,,,manual,2WD,152855
-peugeot-traveller-i-pokolenie--20-dyzel-150-ks,peugeot-traveller-i-pokolenie,2.0 дизель 150 к.с.,diesel,,,,2000,150,manual,,,,,,,,,,,,,manual;auto,2WD;AWD,123566;123567;123569;123570;143697;143698;143938;143939
+peugeot-traveller-i-pokolenie--20-dyzel-150-ks,peugeot-traveller-i-pokolenie,2.0 дизель 150 к.с.,diesel,,,2.0 дизель 150 к.с.,2000,150,manual,,6.6,,,,,,,,,,6.8,manual;auto,2WD;AWD,123566;123567;123569;123570;143697;143698;143938;143939
 peugeot-traveller-i-pokolenie--20-dyzel-177-ks,peugeot-traveller-i-pokolenie,2.0 дизель 177 к.с.,diesel,,,,2000,177,auto,,,,,,,,,,,,,auto,2WD,152856;152857
 peugeot-traveller-i-pokolenie--20-dyzel-180-ks,peugeot-traveller-i-pokolenie,2.0 дизель 180 к.с.,diesel,,,,2000,180,auto,,,,,,,,,,,,,auto,2WD,143695;143696
 peugeot-traveller-i-pokolenie-fl--20-dyzel-177-ks,peugeot-traveller-i-pokolenie-fl,2.0 дизель 177 к.с.,diesel,,,,2000,177,auto,,,,,,,,,,,,,auto,2WD,259392
@@ -11045,7 +11045,7 @@ renault-master-v-pokolenie--20-dyzel-130-ks,renault-master-v-pokolenie,2.0 ди�
 renault-master-v-pokolenie--20-dyzel-150-ks,renault-master-v-pokolenie,2.0 дизель 150 к.с.,diesel,,,,2000,150,manual,,,,,,,,,,,,,manual;auto,2WD,261390;261393;261395;261396;261400;261401;262781;262871;263068;264080
 renault-master-v-pokolenie--20-dyzel-170-ks,renault-master-v-pokolenie,2.0 дизель 170 к.с.,diesel,,,,2000,170,manual,,,,,,,,,,,,,manual;auto,2WD,261391;261392;261397;261398;261404
 renault-master-v-pokolenie--20-benzyn-170-ks,renault-master-v-pokolenie,2.0 бензин 170 к.с.,petrol,,,,2000,170,auto,,,,,,,,,,,,,auto,2WD,261405
-renault-megane-e-tech-electric-i-pokolenie--elektro-130-ks,renault-megane-e-tech-electric-i-pokolenie,електро 130 к.с.,ev,,,,,130,none,,,,,,,,,,,,,none,2WD,161142;161143
+renault-megane-e-tech-electric-i-pokolenie--elektro-130-ks,renault-megane-e-tech-electric-i-pokolenie,електро 130 к.с.,ev,,,електро 130 к.с.,,130,none,,17,,,,,,,,,,11.1,none,2WD,161142;161143
 renault-megane-e-tech-electric-i-pokolenie--elektro-220-ks,renault-megane-e-tech-electric-i-pokolenie,електро 220 к.с.,ev,,,,,220,none,,,,,,,,,,,,,none,2WD,161144
 renault-megane-e-tech-electric-i-pokolenie-fl--elektro-218-ks,renault-megane-e-tech-electric-i-pokolenie-fl,електро 218 к.с.,ev,,,,,218,none,,,,,,,,,,,,,none,2WD,264697
 renault-pulse-i-pokolenie--15-dyzel-64-ks,renault-pulse-i-pokolenie,1.5 дизель 64 к.с.,diesel,,,,1500,64,manual,,,,,,,,,,,,,manual,2WD,161134
@@ -11165,7 +11165,7 @@ renault-scenic-e-tech-i-pokolenie--elektro-218-ks,renault-scenic-e-tech-i-pokole
 renault-scenic-xmod-i-pokolenie--15-dyzel-110-ks,renault-scenic-xmod-i-pokolenie,1.5 дизель 110 к.с.,diesel,,,,1500,110,robot,,,,,,,,,,,,,robot,2WD,160751
 renault-scenic-xmod-i-pokolenie--16-dyzel-130-ks,renault-scenic-xmod-i-pokolenie,1.6 дизель 130 к.с.,diesel,,,,1600,130,manual,,,,,,,,,,,,,manual,2WD,160752
 renault-scenic-xmod-i-pokolenie--12-benzyn-115-ks,renault-scenic-xmod-i-pokolenie,1.2 бензин 115 к.с.,petrol,,,,1200,115,manual,,,,,,,,,,,,,manual,2WD,160749
-renault-scenic-xmod-i-pokolenie--12-benzyn-132-ks,renault-scenic-xmod-i-pokolenie,1.2 бензин 132 к.с.,petrol,,,,1200,132,manual,,,,,,,,,,,,,manual,2WD,160750
+renault-scenic-xmod-i-pokolenie--12-benzyn-132-ks,renault-scenic-xmod-i-pokolenie,1.2 бензин 132 к.с.,petrol,,,1.2 бензин 132 к.с.,1200,132,manual,,7.6,,,,,,,,,,7.5,manual,2WD,160750
 renault-scenic-xmod-i-pokolenie--16-benzyn-110-ks,renault-scenic-xmod-i-pokolenie,1.6 бензин 110 к.с.,petrol,,,,1600,110,manual,,,,,,,,,,,,,manual,2WD,261283
 renault-symbioz-i-pokolenie--13-hibryd-140-ks,renault-symbioz-i-pokolenie,1.3 гібрид 140 к.с.,hybrid,,,,1300,140,robot,,,,,,,,,,,,,robot,2WD,263136
 renault-symbioz-i-pokolenie--18-hibryd-160-ks,renault-symbioz-i-pokolenie,1.8 гібрид 160 к.с.,hybrid,,,,1800,160,,,,,,,,,,,,,,,2WD,263135
@@ -11400,7 +11400,7 @@ seat-exeo-ii-pokolenie-restajling--16-benzyn-102-ks,seat-exeo-ii-pokolenie-resta
 seat-exeo-ii-pokolenie-restajling--18-benzyn-150-ks,seat-exeo-ii-pokolenie-restajling,1.8 бензин 150 к.с.,petrol,,,,1800,150,manual,,,,,,,,,,,,,manual,2WD,227100;259687
 seat-exeo-ii-pokolenie-restajling--18-benzyn-160-ks,seat-exeo-ii-pokolenie-restajling,1.8 бензин 160 к.с.,petrol,,,,1800,160,manual,,,,,,,,,,,,,manual,2WD,20910;259684
 seat-exeo-ii-pokolenie-restajling--20-benzyn-200-ks,seat-exeo-ii-pokolenie-restajling,2.0 бензин 200 к.с.,petrol,,,,2000,200,auto,,,,,,,,,,,,,auto,2WD,20911;259685
-seat-exeo-ii-pokolenie-restajling--20-benzyn-211-ks,seat-exeo-ii-pokolenie-restajling,2.0 бензин 211 к.с.,petrol,,,,2000,211,manual,,,,,,,,,,,,,manual,2WD,227104;259691
+seat-exeo-ii-pokolenie-restajling--20-benzyn-211-ks,seat-exeo-ii-pokolenie-restajling,2.0 бензин 211 к.с.,petrol,,,2.0 бензин 211 к.с.,2000,211,manual,,9.4,,,,,,,,,,7.5,manual,2WD,227104;259691
 seat-exeo-st-i-pokolenie--20-dyzel-120-ks,seat-exeo-st-i-pokolenie,2.0 дизель 120 к.с.,diesel,,,,2000,120,manual,,,,,,,,,,,,,manual,2WD,239742
 seat-exeo-st-i-pokolenie--20-dyzel-143-ks,seat-exeo-st-i-pokolenie,2.0 дизель 143 к.с.,diesel,,,,2000,143,manual,,,,,,,,,,,,,manual,2WD,239743
 seat-exeo-st-i-pokolenie--20-dyzel-170-ks,seat-exeo-st-i-pokolenie,2.0 дизель 170 к.с.,diesel,,,,2000,170,manual,,,,,,,,,,,,,manual,2WD,239744
@@ -12458,7 +12458,7 @@ toyota-gaia-1-pokolenie-fl--20-benzyn-152-ks,toyota-gaia-1-pokolenie-fl,2.0 бе
 toyota-glanza-1-pokolenie--12-benzyn-83-ks,toyota-glanza-1-pokolenie,1.2 бензин 83 к.с.,petrol,,,,1200,83,cvt,,,,,,,,,,,,,manual;cvt,2WD,197674;197681
 toyota-glanza-1-pokolenie--12-benzyn-90-ks,toyota-glanza-1-pokolenie,1.2 бензин 90 к.с.,petrol,,,,1200,90,manual,,,,,,,,,,,,,manual,2WD,197683
 toyota-granace-1-pokolenie--28-dyzel-177-ks,toyota-granace-1-pokolenie,2.8 дизель 177 к.с.,diesel,,,,2800,177,auto,,,,,,,,,,,,,auto,2WD,197309
-toyota-grand-highlander-i-pokolenie--24-hibryd-362-ks,toyota-grand-highlander-i-pokolenie,2.4 гібрид 362 к.с.,hybrid,,,,2400,362,auto,AWD,,,,,,,,,,,,auto,AWD,249250
+toyota-grand-highlander-i-pokolenie--24-hibryd-362-ks,toyota-grand-highlander-i-pokolenie,2.4 гібрид 362 к.с.,hybrid,,,2.4 гібрид 362 к.с.,2400,362,auto,AWD,5.5,,,,,,,,,,7.6,auto,AWD,249250
 toyota-grand-highlander-i-pokolenie--25-hibryd-247-ks,toyota-grand-highlander-i-pokolenie,2.5 гібрид 247 к.с.,hybrid,,,,2500,247,auto,AWD,,,,,,,,,,,,auto,AWD,249251
 toyota-grand-highlander-i-pokolenie--24-benzyn-265-ks,toyota-grand-highlander-i-pokolenie,2.4 бензин 265 к.с.,petrol,,,,2400,265,auto,AWD,,,,,,,,,,,,auto,AWD,249249
 toyota-granvia-iii-pokolenie--28-dyzel-178-ks,toyota-granvia-iii-pokolenie,2.8 дизель 178 к.с.,diesel,,,,2800,178,auto,,,,,,,,,,,,,auto,2WD,146301
@@ -14296,7 +14296,7 @@ volvo-xc40-recharge-i-pokolenie--elektro-408-ks,volvo-xc40-recharge-i-pokolenie,
 volvo-xc40-recharge-i-pokolenie-fl--elektro-231-ks,volvo-xc40-recharge-i-pokolenie-fl,електро 231 к.с.,ev,,,,,231,none,,,,,,,,,,,,,none,2WD,154372
 volvo-xc40-recharge-i-pokolenie-fl--elektro-238-ks,volvo-xc40-recharge-i-pokolenie-fl,електро 238 к.с.,ev,,,,,238,none,,,,,,,,,,,,,none,2WD,247859
 volvo-xc40-recharge-i-pokolenie-fl--elektro-252-ks,volvo-xc40-recharge-i-pokolenie-fl,електро 252 к.с.,ev,,,,,252,none,,,,,,,,,,,,,none,2WD,247860
-volvo-xc40-recharge-i-pokolenie-fl--elektro-408-ks,volvo-xc40-recharge-i-pokolenie-fl,електро 408 к.с.,ev,,,,,408,none,AWD,,,,,,,,,,,,none,AWD,154371;247861
+volvo-xc40-recharge-i-pokolenie-fl--elektro-408-ks,volvo-xc40-recharge-i-pokolenie-fl,електро 408 к.с.,ev,,,електро 408 к.с.,,408,none,AWD,17,,,,,,,,,,11.1,none,AWD,154371;247861
 volvo-xc60-ii-pokolenie-2nd-fl--20-benzyn-250-ks,volvo-xc60-ii-pokolenie-2nd-fl,2.0 бензин 250 к.с.,petrol,,,,2000,250,auto,AWD,,,,,,,,,,,,auto,AWD,262094
 volvo-xc60-ii-pokolenie-2nd-fl--20-plahin-hibryd-455-ks,volvo-xc60-ii-pokolenie-2nd-fl,2.0 плагін-гібрид 455 к.с.,phev,,,,2000,455,auto,AWD,,,,,,,,,,,,auto,AWD,264070
 volvo-xc60-i-pokolenie-3rd-fl--20-hibryd-250-ks,volvo-xc60-i-pokolenie-3rd-fl,2.0 гібрид 250 к.с.,hybrid,,,,2000,250,auto,AWD,,,,,,,,,,,,auto,AWD,264295
