@@ -2,14 +2,14 @@ engine_id,id,starred,name,year,price_usd,price_checked,buying_cost_usd,repairs_u
 alfa-romeo-stelvio--20-q4,stelvio,,Alfa Romeo Stelvio,2018,18500,2026-12-16,,800,41100,"{""notes"": ""Платформа Giorgio, 2.0T 280 к.с., повний привід Q4, кліренс ~200 мм. Після 130 тис. км: замініть оливу в роздатці й задньому редукторі, прокачуйте гальма з IBS у сервісному режимі, стежте за обома розширювальними бачками й оливними трубками турбіни. Дорогі запчастини Alfa і мало покупців при продажу.""}"
 jeep-renegade--trailhawk,renegade,,Jeep Renegade Trailhawk,2020,16500,2026-12-16,,600,31700,
 fiat-500e--42-kwh,500e,,Fiat 500e 42 kWh,2020,12000,,,300,23000,
-nissan-qashqai-j12--13-mhev,qashqai-23,,Nissan Qashqai 1.3 MHEV (J12),2023,24000,2026-12-16,,350,34400,"{""notes"": ""Те саме авто, що й нове, але через три роки; найкрутішу частину знецінення вже оплатив перший власник. Гарантії вже немає, тож ремонт у незалежному сервісі.""}"
+nissan-qashqai-j12--13-mhev,qashqai-23,,Nissan Qashqai 1.3 MHEV (J12),2023,24000,2026-12-16,,350,34400,"{""notes"": ""Те саме авто, що й нове, але через три роки; найбільшу частину знецінення вже оплатив перший власник. Гарантії вже немає, тож ремонт у незалежному сервісі.""}"
 bmw-3-series-g20--330i,bmw3-20,,BMW 330i (G20),2020,26000,2026-12-16,,700,48500,"{""notes"": ""G20 330i, 255 к.с. Конкурент Alfa Stelvio/Giulia за класом і грошима, але з надійністю BMW; авто зі США здебільшого мають ДТП в історії. Шини Runflat дорогі.""}"
-hyundai-ioniq-5--77-kwh-awd,ioniq5-22,,Hyundai Ioniq 5 77 kWh AWD,2022,27500,2026-12-16,,500,44400,"{""notes"": ""Платформа E-GMP, 800 В, 77 кВт·год, повний привід 320 к.с. Салон як вітальня, м'яка підвіска, легке кермо. Кліренс лише ~160 мм. Перевірте відкликання ICCU і стан батареї (SOH); більшість — битки зі США.""}"
+hyundai-ioniq-5--77-kwh-awd,ioniq5-22,,Hyundai Ioniq 5 77 kWh AWD,2022,27500,2026-12-16,,500,44400,"{""notes"": ""Платформа E-GMP, 800 В, 77 кВт·год, повний привід 320 к.с. Салон як вітальня, м’яка підвіска, легке кермо. Кліренс лише ~160 мм. Перевірте відкликання ICCU і стан батареї (SOH); більшість — битки зі США.""}"
 hyundai-ioniq-5--77-kwh-awd,ioniq5-23,,Hyundai Ioniq 5 77 kWh AWD,2023,27500,2026-12-16,,400,40400,
 nissan-leaf-2-ho-pokolinnia--40-kwh,leaf,yes,Nissan Leaf 40 kWh (2-го покоління),2019,13300,2026-12-16,,300,27500,"{""insurance_usd"": ""90"", ""servicing_usd"": ""120"", ""tyres_usd"": ""250"", ""notes"": ""Найпоширеніший електромобіль в Україні, тож запчастини й досвід є всюди. Пасивне охолодження батареї: купуйте за кількістю поділок стану батареї (11+), а не за пробігом.""}"
 vw-golf-7-ho-pokolinnia--e-golf-elektro,egolf,,VW e-Golf,2019,14300,2026-12-16,,300,29500,
 renault-zoe-ze50--elektro,zoe,,Renault Zoe ZE50,2020,13500,2026-12-16,,350,25900,
-hyundai-ioniq--electric,ioniq-ev,,Hyundai Ioniq Electric,2020,16800,2026-12-17,,300,28800,"{""notes"": ""Найефективніший електромобіль, що продавався у США (14 кВт·год/100 км). Повільна швидка зарядка 50 кВт.""}"
+hyundai-ioniq--electric,ioniq-ev,,Hyundai Ioniq Electric,2020,16800,2026-12-17,,300,28800,"{""notes"": ""Один з найекономніших електромобілів, що продавалися у США (14 кВт·год/100 км). Повільна швидка зарядка 50 кВт.""}"
 chevrolet-bolt--66-kwh,bolt,,Chevrolet Bolt 66 kWh,2020,17000,2026-12-16,,350,32600,"{""notes"": ""Купуйте лише з батареєю, заміненою за відкликанням: нова батарея і 400+ км. Більшість — битки зі США.""}"
 vw-id3--58-kwh,id3,,VW ID.3 58 kWh,2021,18200,2026-12-17,,400,30400,
 hyundai-kona-1-ho-pokolinnia--electric-64-kwh,kona-ev,,Hyundai Kona Electric 64 kWh (1-го покоління),2020,19100,2026-12-16,,350,36700,"{""insurance_usd"": ""90"", ""servicing_usd"": ""150"", ""tyres_usd"": ""250""}"
@@ -27,7 +27,7 @@ toyota-corolla-e210--hybrid,corolla-h,,Toyota Corolla Hybrid (E210),2020,19000,,
 toyota-camry-xv70--hybrid,camry-h,,Toyota Camry Hybrid,2019,25000,2026-12-17,,350,44800,
 toyota-camry-xv70--hybrid-restailinh,camry-h-23,,"Toyota Camry Hybrid (XV70, рестайлінг)",2023,27100,2026-12-17,,385,34900,
 renault-logan-2-ho-pokolinnia--15-dci,logan,,Renault Logan 1.5 dCi,2019,7500,2026-12-16,,450,13500,
-renault-duster-2-ho-pokolinnia--15-dci,duster,,Renault Duster 1.5 dCi (2-го покоління),2019,14200,2026-12-16,,600,26000,"{""notes"": ""Найдешевші запчастини в списку; простий, але міцний. На дизелі перевірте сажовий фільтр.""}"
+renault-duster-2-ho-pokolinnia--15-dci,duster,,Renault Duster 1.5 dCi (2-го покоління),2019,14200,2026-12-16,,600,26000,"{""notes"": ""Одні з найдешевших запчастин на ринку; простий, але міцний. На дизелі перевірте сажовий фільтр.""}"
 kia-forte--20,forte,,Kia Forte 2.0,2020,12500,,,450,23900,
 hyundai-elantra-ad--20,elantra,,Hyundai Elantra 2.0 (AD),2020,15500,2026-12-16,,450,29700,"{""accel_0_100_s"": ""8.6"", ""depreciation_pct_per_year"": ""9"", ""insurance_usd"": ""110"", ""servicing_usd"": ""250"", ""tyres_usd"": ""170""}"
 hyundai-accent-yc--16,accent,,Hyundai Accent 1.6 (YC),2019,10600,,,350,19500,
@@ -204,17 +204,17 @@ hyundai-kona-2-ho-pokolinnia--electric-65-kwh,kona-ev2,,Hyundai Kona Electric 65
 genesis-gv70--25t-awd,gv70,,Genesis GV70 2.5T AWD,2022,29000,2026-12-16,,688,46800,
 genesis-gv60--advanced-awd,gv60,,Genesis GV60 Advanced AWD,2023,30000,2026-12-16,,536,44100,
 audi-q4-e-tron--40,q4etron,,Audi Q4 e-tron 40,2022,26500,2026-12-16,,608,42700,
-polestar-2--long-range-dual,polestar2,,Polestar 2 Long Range Dual,2022,23000,2026-12-16,,608,35200,"{""notes"": ""Механіка Volvo XC40, 408 к.с., повний привід, скандинавський салон. Кліренс 150 мм, це ліфтбек, а не кросовер. Обслуговують дилери Volvo.""}"
+polestar-2--long-range-dual,polestar2,,Polestar 2 Long Range Dual,2022,23000,2026-12-16,,608,35200,"{""notes"": ""Технічна база Volvo XC40, 408 к.с., повний привід, скандинавський салон. Кліренс 150 мм, це ліфтбек, а не кросовер. Обслуговують дилери Volvo.""}"
 polestar-2--long-range-dual,polestar2-23,,Polestar 2 Long Range Dual,2023,23000,2026-12-16,,536,33800,
 polestar-3--long-range-dual,polestar3,,Polestar 3 Long Range Dual,2024,45000,2026-12-16,,464,59200,
 volvo-xc40--recharge-twin,xc40-ev,,Volvo XC40 Recharge Twin,2022,26000,2026-12-16,,608,41900,
 lincoln-corsair--20t-awd,corsair,,Lincoln Corsair 2.0T AWD,2021,21200,2026-12-17,,760,39300,
 acura-rdx-3-ho-pokolinnia--20t-sh-awd,rdx,,Acura RDX 2.0T SH-AWD (3-го покоління),2020,26000,2026-12-16,,832,49900,
 hyundai-santa-fe-4-ho-pokolinnia--hybrid,santafe-h,,Hyundai Santa Fe Hybrid,2022,30000,2026-12-16,,430,47600,
-lexus-nx--350h-awd,nx350h,,Lexus NX 350h AWD,2022,40000,2026-12-16,,688,63400,"{""depreciation_pct_per_year"": ""6.7"", ""notes"": ""Актуальний NX: швидший і гостріший за 300h, але все ще Lexus. Один з найдорожчих гібридів у списку.""}"
+lexus-nx--350h-awd,nx350h,,Lexus NX 350h AWD,2022,40000,2026-12-16,,688,63400,"{""depreciation_pct_per_year"": ""6.7"", ""notes"": ""Актуальний NX: швидший і гостріший за 300h, але все ще Lexus. Дорогий для гібрида.""}"
 mazda-cx-60--phev,cx60-phev,,Mazda CX-60 PHEV,2023,32000,,,385,47100,
-jaguar-i-pace-ev400--elektro,ipace,,Jaguar I-Pace EV400,2019,24000,2026-12-16,,824,49600,"{""notes"": ""Гарний і швидкий (400 к.с.), пневмопідвіска піднімає до 180 мм. Електроніка Jaguar і слабка сервісна мережа тут; рік утримання Jaguar може коштувати чималих грошей.""}"
-land-rover-discovery-sport--p250,disco-sport,,Land Rover Discovery Sport P250,2020,21850,2026-12-16,,1040,42000,"{""notes"": ""Кліренс 212 мм і справжня прохідність; у Land Rover найгірша надійність у цих даних, тому ремонти тут закладені з надбавкою 25%.""}"
+jaguar-i-pace-ev400--elektro,ipace,,Jaguar I-Pace EV400,2019,24000,2026-12-16,,824,49600,"{""notes"": ""Гарний і швидкий (400 к.с.), пневмопідвіска піднімає до 180 мм. Електроніка Jaguar і слабка сервісна мережа в Україні; рік утримання Jaguar може коштувати чималих грошей.""}"
+land-rover-discovery-sport--p250,disco-sport,,Land Rover Discovery Sport P250,2020,21850,2026-12-16,,1040,42000,"{""notes"": ""Кліренс 212 мм і справжня прохідність; Land Rover має одну з найгірших репутацій щодо надійності, тому ремонти закладені з надбавкою 25%.""}"
 land-rover-range-rover-velar--p250,velar,,Range Rover Velar P250,2019,34000,2026-12-16,,1130,70200,"{""notes"": ""Дизайн і салон Range Rover, 213 мм (251 на пневмі). Чесна преміальна альтернатива німцям, якщо готові до лотереї з ремонтами.""}"
 land-rover-defender--110-p300,defender,,Land Rover Defender 110 P300,2021,55000,2026-12-16,,950,98200,
 rivian-r1t--quad-motor-large,r1t,,Rivian R1T Quad-Motor Large,2022,48000,2026-12-16,,760,77400,
@@ -228,7 +228,7 @@ honda-e-ns1--688-kwh,ens1,,Honda e:NS1 68.8 kWh,2023,20000,2026-12-17,,335,27200
 honda-e-np1--688-kwh,enp1,,Honda e:NP1 68.8 kWh,2023,20000,2026-12-17,,335,25700,
 zeekr-x--rwd-66-kwh,zeekr-x,,Zeekr X RWD 66 kWh,2024,29200,2026-12-17,,290,37500,
 zeekr-x--awd-428-hp,zeekr-x-awd,,Zeekr X AWD 428 hp,2024,30800,2026-12-17,,290,39500,
-audi-e-tron--55-quattro,etron55,,Audi e-tron 55 quattro,2020,32000,2026-12-16,,752,61400,"{""notes"": ""95 кВт·год, але 24 кВт·год/100 км — найменш ефективний електромобіль тут. Пневмопідвіска, чудова шумоізоляція, є дилерська мережа Audi.""}"
+audi-e-tron--55-quattro,etron55,,Audi e-tron 55 quattro,2020,32000,2026-12-16,,752,61400,"{""notes"": ""95 кВт·год, але 24 кВт·год/100 км — один з найменш економних електромобілів. Пневмопідвіска, чудова шумоізоляція, є дилерська мережа Audi.""}"
 audi-q8-e-tron--55,q8etron,,Audi Q8 e-tron 55,2023,46500,2026-12-17,,536,61800,
 mercedes-eqc--400-4matic,eqc,,Mercedes EQC 400 4Matic,2020,32500,2026-12-17,,752,46400,"{""notes"": ""Перший електромобіль Mercedes: на базі GLC, дуже тихий, 408 к.с., 22 кВт·год/100 км. На ранніх авто були проблеми з софтом і зарядкою; перевірте оновлення.""}"
 mercedes-eqa--250,eqa,,Mercedes EQA 250,2022,33000,2026-12-17,,608,52000,
@@ -879,14 +879,14 @@ skoda-octavia-3-ho-pokolinnia-a7--14-tsi,octavia-a7-tsi-19,,Skoda Octavia 1.4 TS
 vw-golf-7-ho-pokolinnia--16-tdi,golf7-tdi-18,,VW Golf 1.6 TDI (7-го покоління),2018,13100,2026-12-17,,610,28700,
 vw-passat-b7--18-tsi-ssha,passat-b7us-18,,"VW Passat 1.8 TSI (B7, США)",2018,12200,2026-12-17,,610,26000,"{""notes"": ""Passat для ринку США: велике заднє сидіння, класичний автомат Aisin, дешевий. Багато битків.""}"
 vw-jetta-6-ho-pokolinnia--14-tsi,jetta6-18,,VW Jetta 1.4 TSI (6-го покоління),2018,13900,2026-12-17,,610,20100,"{""notes"": ""Дуже поширений автомобіль зі США. Простий, дешевий, трохи нудний; перевірте якість кузовного ремонту.""}"
-vw-touran--20-tdi,touran-18,,VW Touran 2.0 TDI,2018,16600,2026-12-17,,610,33500,"{""notes"": ""Семимісний компактвен, популярний у сім'ях. Перевірте DSG і EGR.""}"
+vw-touran--20-tdi,touran-18,,VW Touran 2.0 TDI,2018,16600,2026-12-17,,610,33500,"{""notes"": ""Семимісний компактвен, популярний у сім’ях. Перевірте DSG і EGR.""}"
 vw-touran--20-tdi,touran-20,,VW Touran 2.0 TDI,2020,17800,2026-12-17,,520,33800,
 vw-sharan--20-tdi,sharan-18,,VW Sharan 2.0 TDI,2018,17000,,,610,33000,"{""notes"": ""Семимісний мінівен з розсувними дверима. Досить рідкісний і практичний. Перевірте DSG і моторчики розсувних дверей.""}"
 seat-alhambra--20-tdi,alhambra-18,,Seat Alhambra 2.0 TDI,2018,17000,,,610,33000,
 seat-leon-3-ho-pokolinnia--14-tsi,leon3-18,,Seat Leon 1.4 TSI (3-го покоління),2018,13900,2026-12-17,,610,24300,
 skoda-fabia-3-ho-pokolinnia--10-mpi,fabia3-18,,Skoda Fabia 1.0 MPI (3-го покоління),2018,7300,2026-12-17,,610,20800,"{""notes"": ""Fabia третього покоління, простий 1.0 MPI. Повільна, але дешева й чесна.""}"
 renault-zoe-ze40--41-kwh,zoe17-18,,Renault Zoe ZE40 41 kWh,2018,10500,2026-12-17,,530,22700,
-renault-trafic-3-ho-pokolinnia--16-dci-pasazhyrskyi,trafic3-19,,Renault Trafic 1.6 dCi пасажирський (3-го покоління),2019,21000,2026-12-17,,565,34500,"{""notes"": ""Дев'ятимісний мікроавтобус, також продавався як Opel Vivaro і Fiat Talento. Високий попит в Україні.""}"
+renault-trafic-3-ho-pokolinnia--16-dci-pasazhyrskyi,trafic3-19,,Renault Trafic 1.6 dCi пасажирський (3-го покоління),2019,21000,2026-12-17,,565,34500,"{""notes"": ""Дев’ятимісний мікроавтобус, також продавався як Opel Vivaro і Fiat Talento. Високий попит в Україні.""}"
 renault-sandero-2-ho-pokolinnia--15-dci,sandero2-19,,Renault Sandero 1.5 dCi (2-го покоління),2019,10300,2026-12-17,,565,17000,
 nissan-qashqai-j11--12-dig-t,qashqai2-18,,Nissan Qashqai 1.2 DIG-T (J11),2018,14000,2026-12-17,,610,29900,
 nissan-qashqai-j11--12-dig-t,qashqai2-20,,Nissan Qashqai 1.2 DIG-T (J11),2020,16800,2026-12-17,,520,30000,
@@ -912,7 +912,7 @@ honda-hr-v-2-ho-pokolinnia--18-ssha,hrv2-21,,"Honda HR-V 1.8 (2-го покол�
 mazda-3-bm--20,mazda3-bm-18,,Mazda 3 2.0 (BM),2018,13000,2026-12-17,,610,26200,
 mitsubishi-outlander-3-ho-pokolinnia--24,outlander3-18,,Mitsubishi Outlander 2.4 (3-го покоління),2018,15800,2026-12-17,,610,29900,
 mitsubishi-outlander-3-ho-pokolinnia--24,outlander3-20,,Mitsubishi Outlander 2.4 (3-го покоління),2020,18600,2026-12-17,,520,30300,
-mitsubishi-pajero-wagon--32-di-d,pajero4-18,,Mitsubishi Pajero Wagon 3.2 DI-D,2018,28200,,,610,50300,"{""notes"": ""Справжній позашляховик зі зниженою передачею й потужним дизелем. Не модний, дешевий для своїх можливостей.""}"
+mitsubishi-pajero-wagon--32-di-d,pajero4-18,,Mitsubishi Pajero Wagon 3.2 DI-D,2018,28200,,,610,50300,"{""notes"": ""Справжній позашляховик зі зниженою передачею й потужним дизелем. Немодний, дешевий для своїх можливостей.""}"
 hyundai-sonata-lf--24,sonata-lf-18,,Hyundai Sonata 2.4 (LF),2018,12600,2026-12-17,,610,24100,"{""notes"": ""Дуже поширений автомобіль зі США, також переобладнують на газ для таксі.""}"
 hyundai-sonata-lf--24,sonata-lf-19,,Hyundai Sonata 2.4 (LF),2019,14400,2026-12-17,,565,24000,
 hyundai-santa-fe-3-ho-pokolinnia--24,santafe3-18,,Hyundai Santa Fe 2.4 (3-го покоління),2018,19000,2026-12-17,,610,38800,
@@ -1008,7 +1008,7 @@ chevrolet-volt-2-ho-pokolinnia--15-benzyn-elektromotory-rozshyriuvach-zapasu-kho
 chevrolet-bolt--60-kwh,bolt17-18,,Chevrolet Bolt 60 kWh,2018,15500,2026-12-17,,530,30000,
 chevrolet-bolt--60-kwh,bolt17-19,,Chevrolet Bolt 60 kWh,2019,17000,2026-12-17,,490,31000,
 dacia-logan--mcv-15-dci,logan-mcv-18,,Dacia Logan MCV 1.5 dCi універсал,2018,9500,,,610,18000,
-mazda-mx-5-nd--20-benzyn,mx5-18,,Mazda MX-5 ND,2018,19500,,,235,34800,"{""notes"": ""Два місця, 7 л/100 км, майже не втрачає в ціні, ремонт нічого не коштує. Найменше знецінення в усьому списку.""}"
+mazda-mx-5-nd--20-benzyn,mx5-18,,Mazda MX-5 ND,2018,19500,,,235,34800,"{""notes"": ""Два місця, 7 л/100 км, майже не втрачає в ціні, ремонт нічого не коштує. Одне з найменших знецінень серед усіх авто.""}"
 mazda-mx-5-nd--20-benzyn,mx5-20,,Mazda MX-5 ND,2020,22000,,,200,34700,
 toyota-gt86--20,gt86-18,,Toyota GT86 / Subaru BRZ,2018,18000,,,325,35000,
 toyota-gt86--20,gt86-20,,Toyota GT86 / Subaru BRZ,2020,20000,,,280,33600,
@@ -1197,7 +1197,7 @@ bmw-3-series-e90--320i,bmw3-05,,BMW 320i (E90),2005,6000,2026-12-17,,1060,23400,
 bmw-3-series-e90--320i,bmw3-06,,BMW 320i (E90),2006,6800,2026-12-17,,1020,23400,
 bmw-3-series-e90--320i,bmw3-07,,BMW 320i (E90),2007,7200,2026-12-17,,980,23400,
 bmw-3-series-e90--320i,bmw3-08,,BMW 320i (E90),2008,7800,2026-12-17,,940,23600,
-bmw-3-series-e90--320i,bmw3-09,,BMW 320i (E90),2009,8000,2026-12-17,,900,23700,"{""notes"": ""E90 320i у 17 років: дешевий у купівлі, але один з найбільш схильних до ремонтів у списку (форсунки й котушки N43, течі оливи, охолодження). Закладайте $1 500 на рік.""}"
+bmw-3-series-e90--320i,bmw3-09,,BMW 320i (E90),2009,8000,2026-12-17,,900,23700,"{""notes"": ""E90 320i у 17 років: дешевий у купівлі, але одне з найбільш схильних до ремонтів авто (форсунки й котушки N43, течі оливи, охолодження). Закладайте $1 500 на рік.""}"
 bmw-3-series-e90--320i,bmw3-09-10,,BMW 320i (E90),2010,8500,2026-12-17,,860,23300,
 bmw-3-series-e90--320i,bmw3-09-11,,BMW 320i (E90),2011,9200,2026-12-17,,820,23500,
 bmw-3-series-f30--328i,bmw3-f30p-12,,BMW 328i (F30),2012,12000,2026-12-17,,1410,33400,
@@ -1321,7 +1321,7 @@ bmw-x6-g06--xdrive40i,x6-25,,BMW X6 xDrive40i (G06),2025,96100,,,470,96100,
 bmw-i3--60ah,bmw-i3-60-14,,BMW i3 60Ah,2014,9500,2026-12-17,,690,25200,
 bmw-i3--60ah,bmw-i3-60-15,,BMW i3 60Ah,2015,9700,2026-12-17,,650,26200,
 bmw-i3--60ah,bmw-i3-60-16,,BMW i3 60Ah,2016,11300,2026-12-17,,610,27200,
-bmw-i3--94ah,i3,,BMW i3 94Ah,2017,13600,2026-12-16,,450,32500,"{""notes"": ""Кузов з вуглепластику, задній привід, незвично вузькі шини, 180–200 км запасу ходу. Найцікавіше дешеве авто в застосунку.""}"
+bmw-i3--94ah,i3,,BMW i3 94Ah,2017,13600,2026-12-16,,450,32500,"{""notes"": ""Кузов з вуглепластику, задній привід, незвично вузькі шини, 180–200 км запасу ходу. Одне з найцікавіших дешевих авто.""}"
 bmw-i3--rex-94ah-z-rozshyriuvachem-zapasu-khodu,bmw-i3rex-17,,BMW i3 REx 94Ah (з розширювачем запасу ходу),2017,13000,,,570,31000,"{""notes"": ""i3 з розширювачем запасу ходу: крихітний 2-циліндровий бензиновий генератор на випадок, коли сідає батарея. Незвично й розумно.""}"
 bmw-i3--rex-94ah-z-rozshyriuvachem-zapasu-khodu,bmw-i3rex-20,,BMW i3 REx 94Ah (з розширювачем запасу ходу),2020,21000,,,450,40300,
 bmw-i3--rex-94ah-z-rozshyriuvachem-zapasu-khodu,bmw-i3rex-21,,BMW i3 REx 94Ah (з розширювачем запасу ходу),2021,23100,,,410,41200,
@@ -1411,7 +1411,7 @@ chevrolet-aveo-t250--15,aveo-10,,Chevrolet Aveo 1.5 (T250),2010,4100,2026-12-16,
 chevrolet-aveo-t250--15,aveo-11,,Chevrolet Aveo 1.5 (T250),2011,4700,2026-12-17,,925,10400,
 chevrolet-aveo-t300--16,aveo-t300-11,,Chevrolet Aveo 1.6 (T300),2011,5700,2026-12-17,,925,14600,
 chevrolet-aveo-t300--16,aveo-t300-12,,Chevrolet Aveo 1.6 (T300),2012,5400,2026-12-17,,880,14500,
-chevrolet-aveo-t300--16,aveo-t300-13,,Chevrolet Aveo 1.6 (T300),2013,6000,,,835,14600,"{""notes"": ""Aveo/Sonic другого покоління. 6-ступеневий автомат GM потребує заміни оливи; в іншому — дешеве й просторіше міське авто.""}"
+chevrolet-aveo-t300--16,aveo-t300-13,,Chevrolet Aveo 1.6 (T300),2013,6000,,,835,14600,"{""notes"": ""Aveo/Sonic другого покоління. 6-ступеневий автомат GM потребує заміни оливи; в іншому — дешеве й просторе міське авто.""}"
 chevrolet-aveo-t300--16,aveo-t300-14,,Chevrolet Aveo 1.6 (T300),2014,6400,,,790,14600,
 chevrolet-aveo-t300--16,aveo-t300-15,,Chevrolet Aveo 1.6 (T300),2015,6800,,,745,14600,
 chevrolet-aveo-t300--16,aveo-t300-16,,Chevrolet Aveo 1.6 (T300),2016,7200,,,700,14500,
@@ -2936,7 +2936,7 @@ lancia-ypsilon-2-ho-pokolinnia-843--14,ypsilon14-11,,Lancia Ypsilon 1.4 (843),20
 lancia-ypsilon-elettrica-4-ho-pokolinnia--elektro,ypsilon-ev-24,,Lancia Ypsilon Elettrica (4-го покоління),2024,26700,,,295,35100,
 lancia-ypsilon-elettrica-4-ho-pokolinnia--elektro,ypsilon-ev-25,,Lancia Ypsilon Elettrica (4-го покоління),2025,30000,,,255,35300,
 lancia-ypsilon-elettrica-4-ho-pokolinnia--elektro,ypsilon-ev-26,,Lancia Ypsilon Elettrica (4-го покоління),2026,33700,,,220,33700,
-land-rover-defender--110-22-td4-klasychnyi,defender-old-12,,Land Rover Defender 110 2.2 TD4 (класичний),2012,32300,,,880,62200,"{""notes"": ""Класичний Defender: тепер колекційне авто, ціни продовжують зростати.""}"
+land-rover-defender--110-22-td4-klasychnyi,defender-old-12,,Land Rover Defender 110 2.2 TD4 (класичний),2012,32300,,,880,62200,"{""notes"": ""Класичний Defender: тепер колекційне авто, ціни й далі зростають.""}"
 land-rover-defender--110-22-td4-klasychnyi,defender-old-13,,Land Rover Defender 110 2.2 TD4 (класичний),2013,33600,,,835,62100,
 land-rover-defender--110-22-td4-klasychnyi,defender-old-14,,Land Rover Defender 110 2.2 TD4 (класичний),2014,35000,,,790,62100,
 land-rover-defender--110-22-td4-klasychnyi,defender-old-15,,Land Rover Defender 110 2.2 TD4 (класичний),2015,36500,,,745,62200,
@@ -3065,7 +3065,7 @@ lexus-rx-2-ho-pokolinnia--350,lexus-rx2-08,,Lexus RX 350 (2-го поколін�
 lexus-rx-3-ho-pokolinnia--350,lexus-rx3-09,,Lexus RX 350 (3-го покоління),2009,17400,2026-12-17,,1015,34900,
 lexus-rx-3-ho-pokolinnia--350,lexus-rx3-10,,Lexus RX 350 (3-го покоління),2010,17400,2026-12-17,,970,35200,
 lexus-rx-3-ho-pokolinnia--350,lexus-rx3-11,,Lexus RX 350 (3-го покоління),2011,16900,2026-12-17,,925,35000,
-lexus-rx-3-ho-pokolinnia--350,lexus-rx3-12,,Lexus RX 350 (3-го покоління),2012,20800,2026-12-17,,880,35100,"{""notes"": ""Старий RX: розкіш, яка продовжує їздити. Досі дешевий у ремонті за преміальними мірками.""}"
+lexus-rx-3-ho-pokolinnia--350,lexus-rx3-12,,Lexus RX 350 (3-го покоління),2012,20800,2026-12-17,,880,35100,"{""notes"": ""Старий RX: розкіш, яка й далі їздить. Досі дешевий у ремонті за преміальними мірками.""}"
 lexus-rx-3-ho-pokolinnia--350,lexus-rx3-13,,Lexus RX 350 (3-го покоління),2013,20700,2026-12-17,,835,35000,
 lexus-rx-3-ho-pokolinnia--350,lexus-rx3-14,,Lexus RX 350 (3-го покоління),2014,20000,2026-12-17,,790,35000,
 lexus-rx-3-ho-pokolinnia--350,lexus-rx3-15,,Lexus RX 350 (3-го покоління),2015,23800,2026-12-17,,745,35000,
@@ -3209,7 +3209,7 @@ mazda-cx-9-1-ho-pokolinnia--37,cx9-1-13,,Mazda CX-9 3.7 (1-го поколінн
 mazda-cx-9-1-ho-pokolinnia--37,cx9-1-14,,Mazda CX-9 3.7 (1-го покоління),2014,13300,,,790,27100,
 mazda-cx-9-1-ho-pokolinnia--37,cx9-1-15,,Mazda CX-9 3.7 (1-го покоління),2015,14000,,,745,27100,
 mazda-mx-5-nd--20-benzyn,mx5-16,,Mazda MX-5 ND,2016,17100,,,265,34500,
-mazda-mx-5-nd--20-benzyn,mx5,,Mazda MX-5 ND,2017,18000,,,250,34100,"{""notes"": ""Два місця, 7 л/100 км, майже не втрачає в ціні, ремонт нічого не коштує. Найменше знецінення в усьому списку.""}"
+mazda-mx-5-nd--20-benzyn,mx5,,Mazda MX-5 ND,2017,18000,,,250,34100,"{""notes"": ""Два місця, 7 л/100 км, майже не втрачає в ціні, ремонт нічого не коштує. Одне з найменших знецінень серед усіх авто.""}"
 mazda-mx-5-nd--20-benzyn,mx5-19,,Mazda MX-5 ND,2019,20500,,,220,34400,
 mazda-mx-5-nd--20-benzyn,mx5-21,,Mazda MX-5 ND,2021,23200,,,185,34400,
 mazda-mx-5-nd--20-benzyn,mx5-22,,Mazda MX-5 ND,2022,24400,,,165,34000,
@@ -3921,7 +3921,7 @@ mitsubishi-pajero-wagon--32-di-d,pajero4-07,,Mitsubishi Pajero Wagon 3.2 DI-D,20
 mitsubishi-pajero-wagon--32-di-d,pajero4-08,,Mitsubishi Pajero Wagon 3.2 DI-D,2008,12000,2026-12-17,,1060,48700,
 mitsubishi-pajero-wagon--32-di-d,pajero4-09,,Mitsubishi Pajero Wagon 3.2 DI-D,2009,15400,,,1015,47900,
 mitsubishi-pajero-wagon--32-di-d,pajero4-10,,Mitsubishi Pajero Wagon 3.2 DI-D,2010,16000,2026-12-17,,970,47700,
-mitsubishi-pajero-wagon--32-di-d,pajero4-11,,Mitsubishi Pajero Wagon 3.2 DI-D,2011,17150,2026-12-16,,925,47200,"{""notes"": ""Справжній позашляховик зі зниженою передачею й потужним дизелем. Не модний, дешевий для своїх можливостей.""}"
+mitsubishi-pajero-wagon--32-di-d,pajero4-11,,Mitsubishi Pajero Wagon 3.2 DI-D,2011,17150,2026-12-16,,925,47200,"{""notes"": ""Справжній позашляховик зі зниженою передачею й потужним дизелем. Немодний, дешевий для своїх можливостей.""}"
 mitsubishi-pajero-wagon--32-di-d,pajero4-12,,Mitsubishi Pajero Wagon 3.2 DI-D,2012,16900,2026-12-17,,880,46800,
 mitsubishi-pajero-wagon--32-di-d,pajero4-13,,Mitsubishi Pajero Wagon 3.2 DI-D,2013,17000,2026-12-17,,835,46200,
 mitsubishi-pajero-wagon--32-di-d,pajero4-14,,Mitsubishi Pajero Wagon 3.2 DI-D,2014,19200,2026-12-17,,790,47700,
@@ -4073,7 +4073,7 @@ nissan-rogue-3-ho-pokolinnia--15t,rogue-24,,Nissan Rogue 1.5T (3-го покол
 nissan-rogue-3-ho-pokolinnia--15t,rogue-25,,Nissan Rogue 1.5T (3-го покоління),2025,23700,2026-12-17,,295,31800,
 nissan-rogue-2-ho-pokolinnia--25,rogue2-14,,Nissan Rogue 2.5 (2-го покоління),2014,11600,2026-12-17,,790,28300,
 nissan-rogue-2-ho-pokolinnia--25,rogue2-15,,Nissan Rogue 2.5 (2-го покоління),2015,11800,2026-12-17,,745,28000,
-nissan-rogue-2-ho-pokolinnia--25,rogue2-16,,Nissan Rogue 2.5 (2-го покоління),2016,12500,2026-12-16,,700,28100,"{""notes"": ""Один з найбільш ввезених зі США позашляховиків в Україні. Слабке місце — варіатор; якщо пробіг великий, закладайте його заміну.""}"
+nissan-rogue-2-ho-pokolinnia--25,rogue2-16,,Nissan Rogue 2.5 (2-го покоління),2016,12500,2026-12-16,,700,28100,"{""notes"": ""Один із найчастіше ввезених зі США позашляховиків в Україні. Слабке місце — варіатор; якщо пробіг великий, закладайте його заміну.""}"
 nissan-rogue-2-ho-pokolinnia--25,rogue2-17,,Nissan Rogue 2.5 (2-го покоління),2017,13800,2026-12-17,,655,28000,
 nissan-rogue-2-ho-pokolinnia--25,rogue2-19,,Nissan Rogue 2.5 (2-го покоління),2019,15200,2026-12-17,,565,28200,
 nissan-rogue-2-ho-pokolinnia--25,rogue2-20,,Nissan Rogue 2.5 (2-го покоління),2020,18800,2026-12-17,,520,28100,
@@ -4816,7 +4816,7 @@ renault-scenic-5-ho-pokolinnia--e-tech-87-kwh,scenic-e-25,,Renault Scenic E-Tech
 renault-scenic-5-ho-pokolinnia--e-tech-87-kwh,scenic-e-26,,Renault Scenic E-Tech 87 kWh (5-го покоління),2026,32800,,,220,32800,
 renault-trafic-2-ho-pokolinnia--16-dci-pasazhyrskyi,trafic3-14,,Renault Trafic 1.6 dCi пасажирський,2014,14700,2026-12-17,,790,34300,
 renault-trafic-3-ho-pokolinnia--16-dci-pasazhyrskyi,trafic3-15,,Renault Trafic 1.6 dCi пасажирський (3-го покоління),2015,15400,2026-12-17,,745,33800,
-renault-trafic-3-ho-pokolinnia--16-dci-pasazhyrskyi,trafic3-16,,Renault Trafic 1.6 dCi пасажирський (3-го покоління),2016,15900,2026-12-17,,700,33500,"{""notes"": ""Дев'ятимісний мікроавтобус, також продавався як Opel Vivaro і Fiat Talento. Високий попит в Україні.""}"
+renault-trafic-3-ho-pokolinnia--16-dci-pasazhyrskyi,trafic3-16,,Renault Trafic 1.6 dCi пасажирський (3-го покоління),2016,15900,2026-12-17,,700,33500,"{""notes"": ""Дев’ятимісний мікроавтобус, також продавався як Opel Vivaro і Fiat Talento. Високий попит в Україні.""}"
 renault-trafic-3-ho-pokolinnia--16-dci-pasazhyrskyi,trafic3-17,,Renault Trafic 1.6 dCi пасажирський (3-го покоління),2017,15800,2026-12-16,,655,33000,
 renault-trafic-3-ho-pokolinnia--16-dci-pasazhyrskyi,trafic3-18,,Renault Trafic 1.6 dCi пасажирський (3-го покоління),2018,17600,2026-12-17,,610,35000,
 renault-trafic-3-ho-pokolinnia--16-dci-pasazhyrskyi,trafic3-20,,Renault Trafic 1.6 dCi пасажирський (3-го покоління),2020,22000,2026-12-17,,520,33900,
@@ -5746,7 +5746,7 @@ vw-caddy-3-ho-pokolinnia--19-tdi,caddy3-19d-08,,VW Caddy 1.9 TDI (3-го пок�
 vw-caddy-3-ho-pokolinnia--19-tdi,caddy3-19d-09,,VW Caddy 1.9 TDI (3-го покоління),2009,6300,2026-12-17,,1015,21200,
 vw-caddy-3-ho-pokolinnia--19-tdi,caddy3-19d-10,,VW Caddy 1.9 TDI (3-го покоління),2010,7200,2026-12-17,,970,21100,
 vw-caddy-3-ho-pokolinnia--20-tdi,caddy4-14,,VW Caddy 2.0 TDI,2014,13100,2026-12-17,,790,38400,
-vw-caddy-4-ho-pokolinnia--20-tdi,caddy4-15,,VW Caddy 2.0 TDI,2015,15400,2026-12-17,,745,38800,"{""notes"": ""Пасажирський фургон: величезний вантажний об'єм, міцний, повільний. Дуже ліквідний на українському ринку.""}"
+vw-caddy-4-ho-pokolinnia--20-tdi,caddy4-15,,VW Caddy 2.0 TDI,2015,15400,2026-12-17,,745,38800,"{""notes"": ""Пасажирський фургон: величезний вантажний об’єм, міцний, повільний. Дуже ліквідний на українському ринку.""}"
 vw-caddy-4-ho-pokolinnia--20-tdi,caddy4-16,,VW Caddy 2.0 TDI,2016,14700,2026-12-17,,700,39000,
 vw-caddy-4-ho-pokolinnia--20-tdi,caddy4-17,,VW Caddy 2.0 TDI,2017,15700,2026-12-17,,655,39400,
 vw-caddy-4-ho-pokolinnia--20-tdi,caddy4-18,,VW Caddy 2.0 TDI,2018,16000,2026-12-17,,610,39300,
@@ -5851,7 +5851,7 @@ vw-id3--pro-s-77-kwh,id3-77-22,,VW ID.3 Pro S 77 kWh,2022,18700,2026-12-17,,375,
 vw-id3--pro-s-77-kwh,id3-77-23,,VW ID.3 Pro S 77 kWh,2023,22000,,,335,32400,
 vw-id3--pro-s-77-kwh,id3-77-24,,VW ID.3 Pro S 77 kWh,2024,24700,,,295,32500,
 vw-id3--pro-s-77-kwh,id3-77-25,,VW ID.3 Pro S 77 kWh,2025,27800,,,255,32700,
-vw-id4--crozz-kytai,id4-crozz-21,,VW ID.4 Crozz (Китай),2021,21300,2026-12-17,,415,29800,"{""notes"": ""ID.4 для китайського ринку: дешевший, софт китайською, слабша гарантійна підтримка тут.""}"
+vw-id4--crozz-kytai,id4-crozz-21,,VW ID.4 Crozz (Китай),2021,21300,2026-12-17,,415,29800,"{""notes"": ""ID.4 для китайського ринку: дешевший, софт китайською, слабша гарантійна підтримка в Україні.""}"
 vw-id4--crozz-kytai,id4-crozz-22,,VW ID.4 Crozz (Китай),2022,21800,2026-12-17,,375,30500,
 vw-id4--crozz-kytai,id4-crozz-23,,VW ID.4 Crozz (Китай),2023,23300,2026-12-17,,335,31600,
 vw-id4--crozz-kytai,id4-crozz-24,,VW ID.4 Crozz (Китай),2024,25400,2026-12-17,,295,32100,
@@ -6045,7 +6045,7 @@ vw-touareg-2-ho-pokolinnia--30-tdi,touareg2-16,,VW Touareg 3.0 TDI (2-го по�
 vw-touareg-2-ho-pokolinnia--30-tdi,touareg2-17,,VW Touareg 3.0 TDI (2-го покоління),2017,27200,2026-12-17,,1045,57100,
 vw-touareg-2-ho-pokolinnia--30-tdi,touareg2-18,,VW Touareg 3.0 TDI (2-го покоління),2018,30700,2026-12-17,,975,56300,
 vw-touran--20-tdi,touran-15,,VW Touran 2.0 TDI,2015,12500,2026-12-17,,745,32500,
-vw-touran--20-tdi,touran-16,,VW Touran 2.0 TDI,2016,14900,2026-12-17,,700,32200,"{""notes"": ""Семимісний компактвен, популярний у сім'ях. Перевірте DSG і EGR.""}"
+vw-touran--20-tdi,touran-16,,VW Touran 2.0 TDI,2016,14900,2026-12-17,,700,32200,"{""notes"": ""Семимісний компактвен, популярний у сім’ях. Перевірте DSG і EGR.""}"
 vw-touran--20-tdi,touran-17,,VW Touran 2.0 TDI,2017,15200,2026-12-17,,655,33800,
 vw-touran--20-tdi,touran-19,,VW Touran 2.0 TDI,2019,17200,2026-12-17,,565,33200,
 vw-touran--20-tdi,touran-21,,VW Touran 2.0 TDI,2021,18700,2026-12-17,,475,33500,
