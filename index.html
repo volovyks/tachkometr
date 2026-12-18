@@ -112,6 +112,8 @@ h2{margin:0 0 .35rem; font-size:1.05rem; font-weight:600}
 .chips button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 .chips button small{color:inherit; opacity:.7; margin-left:.25rem}
 .chips button.zero{opacity:.45}
+.chips.vgrouped .vgrp{flex-basis:100%; font-size:.72rem; color:var(--muted); margin:.25rem 0 -.05rem; padding-left:.1rem}
+.chips.vgrouped .vgrp:first-of-type{margin-top:0}
 .search{margin:0 0 .6rem}
 .lhead{font-size:.95rem; font-weight:650; margin:1rem 0 .4rem; padding-top:.7rem; border-top:1px solid var(--line); display:flex; gap:.5rem; align-items:baseline}
 .lhead .cnt{font-weight:400; color:var(--muted); font-size:.85rem}
@@ -193,6 +195,16 @@ button{font:inherit}
 .cicon[data-car]:hover{outline:2px solid var(--accent); outline-offset:2px}
 dialog.details{border:1px solid var(--line); border-radius:12px; padding:0; background:var(--surface); color:var(--ink); max-width:min(640px, calc(100vw - 2rem)); width:100%; max-height:92vh; overflow:auto; box-shadow:0 20px 60px rgba(0,0,0,.25)}
 dialog.details::backdrop{background:rgba(20,24,28,.45)}
+.dt{position:relative}
+.dtx2{position:sticky; top:.7rem; float:right; z-index:3; margin:-.35rem -.4rem 0 .5rem; width:36px; height:36px; border:1px solid var(--line); border-radius:50%; background:var(--surface); color:var(--ink); font-size:1rem; cursor:pointer}
+.dtx2:hover{border-color:var(--ink)}
+.dt .tags .copy{margin-left:.3rem}
+@media (min-width:1000px){
+  dialog.details{max-width:min(1040px, calc(100vw - 3rem))}
+  .dtcols{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:0 1.8rem; align-items:start}
+  .dtcols .dtr{border-left:1px solid var(--line); padding-left:1.8rem}
+}
+@media (max-width:699px){ .dtx2{display:none} }
 .dt{padding:1.25rem 1.35rem 1.35rem}
 .dt .head{display:flex; align-items:center; gap:.8rem; margin-bottom:.9rem}
 .dt .head .cicon{margin:0; flex:none}
@@ -273,6 +285,19 @@ a.est{text-decoration:underline dotted; text-underline-offset:2px} a.est:hover{c
 .pane[hidden]{display:none}
 .linkbtn{border:0; background:none; padding:0; color:var(--ink); font:inherit; text-decoration:underline; cursor:pointer}
 .cmpEmpty{padding:2rem 0}
+.cmpbar{grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:flex-end; gap:.8rem 1.4rem; padding:.2rem 0 .2rem}
+.cmpbar .cbg{display:flex; flex-direction:column; gap:.3rem}
+.cmpbar .cbl{font-size:.78rem; color:var(--muted)}
+.cmpbar .segs button{padding:.35rem .7rem; min-width:2.2rem; font-size:.88rem}
+.cmpbar .cbact{margin-left:auto; display:flex; gap:.8rem; align-items:center}
+.cmpbar .linkb{background:none; border:0; padding:0; color:var(--muted); text-decoration:underline; cursor:pointer; font:inherit; font-size:.85rem}
+@media (max-width:699px){
+  .cmpbar{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:.55rem .7rem; padding:0 0 .2rem}
+  .cmpbar .cbg:nth-child(1), .cmpbar .cbg:nth-child(2), .cmpbar .cbact{grid-column:1 / -1}
+  .cmpbar .cbg{gap:.2rem} .cmpbar .cbl{font-size:.74rem}
+  .cmpbar .segs button{padding:.3rem .2rem; min-height:36px; font-size:.84rem; white-space:nowrap}
+  .cmpbar .cbact{margin:0; justify-content:space-between}
+}
 .settings{max-width:760px}
 .bhead{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.3rem 1rem}
 .bhead{border-top:1px solid var(--line); margin-top:1rem; padding-top:.7rem}
@@ -415,6 +440,13 @@ h2 .hq{vertical-align:.25em}
 .viz{display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem; position:static; max-height:none; overflow:visible; padding:0}
 .viz .panel{grid-column:auto}
 .settings{display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem; margin:0 auto}
+@media (min-width:1100px){
+  .settings{max-width:1180px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start}
+  .settings > .setbar, .settings > #how{grid-column:1 / -1}
+  .settings > .panel:nth-child(2){grid-row:span 3}
+  #how > p, #how > .howsum{max-width:82ch}
+}
+@media (min-width:700px){ .list .row .meta{padding-left:50px} }
 .how{border-top:0; padding-top:.4rem}
 .cmp th:first-child,.cmp td:first-child{background:var(--surface)}
 #pane-compare .legend{justify-content:flex-start; padding:0}
@@ -464,6 +496,7 @@ h2 .hq{vertical-align:.25em}
 .list li.starred{background:color-mix(in srgb, var(--accent) 7%, transparent)}
 .list li.lsep{display:block; padding:.7rem 0 .3rem; border:0; background:none; font-size:.72rem; font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
 .list li.lsep:first-child{padding-top:.2rem}
+
 .vpicker{margin:.2rem 0 .8rem; padding:.6rem .7rem .2rem; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
 .vpicker .vsum{margin:0 0 .55rem; font-size:.82rem; color:var(--muted)}
 .vpicker .chips{margin:0 0 .5rem; padding:0; flex-wrap:wrap; overflow:visible}
@@ -492,6 +525,7 @@ h2 .hq{vertical-align:.25em}
 .ybars .bw{display:block; position:relative; flex:1 1 auto; width:100%; min-height:0}
 .ybars i{position:absolute; left:15%; right:15%; bottom:0; min-height:4px; border-radius:3px 3px 0 0; background:var(--track)}
 .ybars small{font-size:.62rem; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
+@media (min-width:700px){ .ybars small{font-size:.7rem} .ybars span{font-size:.78rem} .ybars em{font-size:.7rem} }
 .ybars span{font-size:.72rem; font-variant-numeric:tabular-nums}
 .ybars button.low i{background:#2E7D4F}
 .ybars button[aria-pressed="true"]{background:var(--bg); box-shadow:inset 0 0 0 1.5px var(--field-border)}
@@ -743,7 +777,7 @@ h2 .hq{vertical-align:.25em}
     <p class="slogan">Скільки авто коштує насправді, а не на ціннику</p>
   </div></a>
   <div class="brand-desc">
-    <p class="lede"><b>Як почати:</b> у <button type="button" class="hlink" data-goto="browse">Каталозі</button> відкрийте модель і додайте до порівняння версії, що подобаються, а в <button type="button" class="hlink" data-goto="compare">Порівнянні</button> побачите, скільки кожне коштує на рік і за весь час володіння.</p>
+    <p class="lede"><b>Як почати:</b> у <button type="button" class="hlink" data-goto="browse">Каталозі</button> відкрийте модель і додайте до порівняння версії, що подобаються, а в <button type="button" class="hlink" data-goto="compare">Порівнянні</button> побачите, скільки кожне коштує на рік і за весь час володіння. <a class="hlink howh" href="#how-what" data-howlink="what">Як ми рахуємо</a></p>
     <a class="fbhead" data-fb data-goatcounter-click="feedback" data-goatcounter-title="Відгук" href="#" target="_blank" rel="noopener" aria-label="Залишити відгук" hidden>💬<span class="fbt"> Відгук</span></a>
     <p class="saved" id="dataStatus">Завантаження авто…</p>
   </div>
@@ -793,6 +827,13 @@ h2 .hq{vertical-align:.25em}
         <p class="ehint">Відкрийте кілька моделей у Каталозі й додайте до порівняння версії, що подобаються, і ТачкоМетр порахує, у скільки кожне обійдеться за рік і за десять років.</p>
         <button type="button" class="btn primary" data-goto="browse">Перейти в Каталог</button></div>
       <div class="viz" id="vizArea" aria-live="polite">
+      <div class="cmpbar full" id="cmpBar">
+        <div class="cbg"><span class="cbl">Володіння, років</span><div class="segs" role="group" aria-label="Скільки років володітимете"><button type="button" data-years="1">1</button><button type="button" data-years="2">2</button><button type="button" data-years="3">3</button><button type="button" data-years="5">5</button><button type="button" data-years="7">7</button><button type="button" data-years="10">10</button></div></div>
+        <div class="cbg"><span class="cbl">Км на рік, тис.</span><div class="segs" role="group" aria-label="Кілометрів на рік"><button type="button" data-km="5000">5</button><button type="button" data-km="10000">10</button><button type="button" data-km="15000">15</button><button type="button" data-km="20000">20</button><button type="button" data-km="30000">30</button></div></div>
+        <div class="cbg"><span class="cbl">Валюта</span><div class="segs" role="group" aria-label="Валюта"><button type="button" data-currency="UAH">₴</button><button type="button" data-currency="USD">$</button><button type="button" data-currency="EUR">€</button></div></div>
+        <div class="cbg"><span class="cbl">Витрати</span><div class="segs" role="group" aria-label="Показувати витрати"><button type="button" data-period="year">на рік</button><button type="button" data-period="month">на місяць</button></div></div>
+        <div class="cbact"><button type="button" class="btn" id="shareCmp">Поділитися</button><button type="button" class="linkb" data-goto="settings">Усі налаштування →</button></div>
+      </div>
       <div class="panel full">
         <h2><span id="cmpHead">Вартість на рік</span><button type="button" class="hq" data-help="total" aria-label="Пояснення">?</button></h2>
         <p class="sub" id="rankSub"></p>
@@ -801,24 +842,24 @@ h2 .hq{vertical-align:.25em}
         <div class="more" id="rankMore"></div>
         <ul class="legend" id="segLegend"></ul>
       </div>
-      <div class="panel full rpanel">
-        <h2>Профіль характеристик<button type="button" class="hq" data-help="radar" aria-label="Пояснення">?</button></h2>
-        <p class="sub">Кожен промінь порівнює авто з усіма авто в таблиці: що далі від центру, то краще. 50% на промені означає, що половина всіх авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку або торкніться її, щоб побачити число.</p>
-        <div class="rbig"><svg class="chart" id="radarBig" role="img" aria-label="Радарний графік характеристик вибраних авто"></svg>
-        <ul class="legend" id="radarLegend"></ul></div>
-        <div class="radars" id="radarGrid"></div>
+      <div class="panel full" id="starPanel">
+        <h2>Позначені авто поруч</h2>
+        <p class="sub" id="starSub"></p>
+        <div id="starCmp"></div>
       </div>
-      <div class="panel" id="cumPanel">
+      <div class="panel full" id="cumPanel">
         <h2>Скільки грошей забере авто<button type="button" class="hq" data-help="payback" aria-label="Пояснення">?</button></h2>
         <ul class="payback" id="payback" hidden></ul>
         <p class="sub">Старт — ціна покупки й разові витрати, далі щороку додаються пальне, страховка, обслуговування, ремонти й недоотриманий дохід від грошей, вкладених в авто. Пунктир у кінці — продаж: точка показує, скільки авто коштувало вам насправді. Де лінії перетинаються, дорожче авто окупилося. Строк володіння — <span id="cumYrs">3 роки</span>, змінюється в Налаштуваннях.</p>
         <svg class="chart" id="cumChart" role="img" aria-label="Гроші з кишені по роках володіння"></svg>
         <ul class="legend" id="cumLegend"></ul>
       </div>
-      <div class="panel full" id="starPanel">
-        <h2>Позначені авто поруч</h2>
-        <p class="sub" id="starSub"></p>
-        <div id="starCmp"></div>
+      <div class="panel full rpanel">
+        <h2>Профіль характеристик<button type="button" class="hq" data-help="radar" aria-label="Пояснення">?</button></h2>
+        <p class="sub">Кожен промінь порівнює авто з усіма авто в таблиці: що далі від центру, то краще. 50% на промені означає, що половина всіх авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку або торкніться її, щоб побачити число.</p>
+        <div class="rbig"><svg class="chart" id="radarBig" role="img" aria-label="Радарний графік характеристик вибраних авто"></svg>
+        <ul class="legend" id="radarLegend"></ul></div>
+        <div class="radars" id="radarGrid"></div>
       </div>
       </div>
     </section>
@@ -913,7 +954,7 @@ h2 .hq{vertical-align:.25em}
   <dialog class="details" id="details" aria-label="Деталі авто"><div class="dt" id="dtBody"></div>
   </dialog>
 
-  <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на 16 грудня 2026 року. Перед покупкою перевіряйте конкретне авто.<span id="fbWrap" hidden><a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
+  <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на 16 грудня 2026 року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a><span id="fbWrap" hidden><a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
 </main>
 <script>
 (function(){
@@ -1372,23 +1413,23 @@ h2 .hq{vertical-align:.25em}
     var q = encodeURIComponent(label(c).replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim());
     $("dtBody").innerHTML =
       '<div class="dtbar"><span class="dtbn">' + esc(label(c)) + '</span><button type="button" class="dtx" data-dt-close aria-label="Закрити">✕</button></div>' +
-      '<div class="head">' + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span><button type="button" class="copy" data-copy="' + esc(label(c)) + '">Копіювати назву</button></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span>' + '</div>' +
-      '</div></div>' + pickerHtml(c) +
+      '<button type="button" class="dtx2" data-dt-close aria-label="Закрити" title="Закрити (Esc)">✕</button><div class="head">' + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span><button type="button" class="copy" data-copy="' + esc(label(c)) + '">Копіювати назву</button><button type="button" class="copy" data-copy="' + esc(carUrl(c)) + '" data-copy-label="Посилання на авто" title="Скопіювати посилання на цю версію">Посилання на авто</button>' + '</div>' +
+      '</div></div><div class="dtcols"><div class="dtl">' + pickerHtml(c) +
       '<div class="resrow"><div class="resn"><p class="big">' + esc(pm(x.total)) + ' <span style="font-size:1rem; font-weight:400; color:var(--muted); font-stretch:100%">' + perW() + '</span></p>' +
       '<p class="sub">' + (perN() === 12 ? esc(money(x.total)) + ' на рік' : esc(money(x.total/12)) + ' на місяць') + (x.perKm !== null ? ', ' + esc(money(x.perKm, 2)) + ' за км' : '') + '. ' + diff + '</p></div>' +
       '<button type="button" class="cmpb' + (c.star ? ' on' : '') + '" data-star="' + esc(c.id) + '" aria-pressed="' + !!c.star + '" title="' + (c.star ? 'Натисніть, щоб прибрати з порівняння' : 'Додати цю версію до порівняння') + '">' + (c.star ? '<span>✓ У порівнянні</span><span class="x" aria-hidden="true">✕</span>' : '+ До порівняння') + '</button></div>' +
-      '<h4>Авто</h4><ul class="specs">' + carData.map(function(sp){ return '<li>' + esc(sp[0]) + hq(sp[3] || SPEC_HELP[sp[0]]) + '<strong>' + esc(sp[1]) + estNote(sp[2]) + '</strong></li>'; }).join("") + '</ul>' +
+      '</div><div class="dtr"><h4>Авто</h4><ul class="specs">' + carData.map(function(sp){ return '<li>' + esc(sp[0]) + hq(sp[3] || SPEC_HELP[sp[0]]) + '<strong>' + esc(sp[1]) + estNote(sp[2]) + '</strong></li>'; }).join("") + '</ul>' +
       '<p class="links">' + ria.map(function(l){ return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.text) + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'; }).join('') + '<a href="https://www.google.com/search?q=' + q + '" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.2 10.2 3.3 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Пошук у Google</a></p>' +
       '<h4>Скільки коштує' + hq("total") + '</h4><div class="rbar">' + bar + '</div><ul class="rows">' + rows + '</ul>' +
       '<ul class="specs">' + specs.map(function(sp){ return '<li>' + esc(sp[0]) + (SPEC_HELP[sp[0]] ? hq(SPEC_HELP[sp[0]]) : /^Вартість через/.test(sp[0]) ? hq("dep") : '') + '<strong>' + esc(sp[1]) + estNote(sp[2]) + '</strong></li>'; }).join("") + '</ul>' +
       (gboRow ? '<p class="gborow"><strong>ГБО' + hq("gbo") + '</strong> ' + esc(gboRow) + '</p>' : '') +
-      (NOTES[c.id] ? '<p class="notes">' + esc(NOTES[c.id]) + '</p>' : '') +
+      (NOTES[c.id] ? '<p class="notes">' + esc(NOTES[c.id]) + '</p>' : '') + '</div></div>' +
       similarHtml(c) +
       '<div class="f dttags"><label for="dtTags">Ваші теги <span class="muted">— Enter або кома, щоб додати</span></label>' + tagEditor(c) + '</div>' +
       '<div class="acts"><button type="button" class="btn primary" data-dt-close>Закрити</button></div>';
     var dlg = $("details");
     // an open card gets its own history step, so the phone's Back button closes the card instead of leaving the site
-    if (!dlg.open){ try { if (!(history.state && history.state.dt)) history.pushState({dt:1}, "", location.href); } catch(e){} }
+    try { if (!dlg.open && !(history.state && history.state.dt)) history.pushState({dt:1}, "", "#car=" + encodeURIComponent(c.id)); else if (history.state && history.state.dt) history.replaceState({dt:1}, "", "#car=" + encodeURIComponent(c.id)); } catch(e){}
     if (dlg.showModal && !dlg.open) dlg.showModal(); else dlg.setAttribute("open", "");
   }
 
@@ -1437,7 +1478,7 @@ h2 .hq{vertical-align:.25em}
     {k:"ver", t:"Модифікація", v:modKey},
     {k:"year", t:"Рік", v:function(c){ return String(c.year); }}
   ];
-  function kNum(n){ var k = n*rate()/1000; return k >= 100 ? String(Math.round(k)) : k.toFixed(1); }
+  function kNum(n){ var k = n*rate()/1000; return k >= 100 ? String(Math.round(k)) : k.toFixed(1).replace(".", ","); }
   function pickerHtml(c){
     var all = modelCars(c);
     if (pickModel !== modelKey(c)){ pickModel = modelKey(c); pickAll = false; }
@@ -1455,7 +1496,9 @@ h2 .hq{vertical-align:.25em}
       var vals = Object.keys(groups);
       var first = function(v){ return groups[v].slice().sort(function(a, b){ return a.year - b.year; })[0]; };
       if (d.k === "year") vals.sort(function(a, b){ return a - b; });
-      else if (d.k === "gen") vals.sort(function(a, b){ return first(a).year - first(b).year || a.localeCompare(b); });
+      // generations by the middle of their years, so «I 2004–2010» comes before «II 2004–2013»
+      else if (d.k === "gen"){ var mid = function(v){ var ys = modelCars(c).filter(function(x){ return genOf(x) === v; }).map(function(x){ return x.year; }); return ys.length ? (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2 : 0; };
+        vals.sort(function(a, b){ return mid(a) - mid(b) || a.localeCompare(b); }); }
       else if (d.k === "ver") vals.sort(function(a, b){ var x = first(a), y = first(b); return (FUEL_ORDER[x.fuel] || 0) - (FUEL_ORDER[y.fuel] || 0) || (x.hp || 0) - (y.hp || 0) || a.localeCompare(b); });
       else vals.sort();
       var cur = d.v(c);
@@ -1468,10 +1511,13 @@ h2 .hq{vertical-align:.25em}
         }).join("") + '</div></div>';
         prev.push(d); return;
       }
-      html += '<div class="chips vpick"><span class="lbl">' + d.t + '</span>' + vals.map(function(v){
+      // many modifications with more than one fuel get a small fuel heading before each group
+      var fuelHead = d.k === "ver" && vals.length > 8 && vals.some(function(v){ return first(v).fuel !== first(vals[0]).fuel; }), lastF = null;
+      html += '<div class="chips vpick' + (fuelHead ? ' vgrouped' : '') + '"><span class="lbl">' + d.t + '</span>' + vals.map(function(v){
+        var fh = ""; if (fuelHead){ var fu = first(v).fuel; if (fu !== lastF){ lastF = fu; fh = '<span class="vgrp">' + esc(FUELS[fu] || fu) + '</span>'; } }
         var o = first(v), lbl = d.k === "gen" ? (v || otherGenLabel(groups[v], pool)) : d.k === "ver" ? modLabel(o, compat) : v;
         var cheap = Math.min.apply(null, groups[v].map(function(x){ return lastResults[x.id] ? lastResults[x.id].total : Infinity; }));
-        return '<button type="button" data-pick="' + d.k + '" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '"' + (d.k !== "year" && isFinite(cheap) ? ' title="' + esc("від " + money(cheap) + " на рік") + '"' : '') + '>' + esc(lbl) + (d.k === "gen" ? '<small>' + esc(yearSpan(modelCars(c).filter(function(x){ return genOf(x) === v; }))) + '</small>' : d.k === "year" && lastResults[o.id] ? '<small>' + esc(shortMoney(lastResults[o.id].total)) + '</small>' : '') + '</button>';
+        return fh + '<button type="button" data-pick="' + d.k + '" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '"' + (d.k !== "year" && isFinite(cheap) ? ' title="' + esc("від " + money(cheap) + " на рік") + '"' : '') + '>' + esc(lbl) + (d.k === "gen" ? '<small>' + esc(yearSpan(modelCars(c).filter(function(x){ return genOf(x) === v; }))) + '</small>' : d.k === "year" && lastResults[o.id] ? '<small>' + esc(shortMoney(lastResults[o.id].total)) + '</small>' : '') + '</button>';
       }).join("") + '</div>';
       prev.push(d);
     });
@@ -1518,6 +1564,7 @@ h2 .hq{vertical-align:.25em}
       return '<li class="mrow"><button type="button" class="row" data-select="' + esc(o.id) + '"><span class="nm">' + iconFor(o) + esc(modelInfo(o).model) + '<span class="yr">' + esc(o.year || "") + '</span><span class="meta">' + esc(meta) + '</span></span></button><span class="price">' + esc(pm(x.total)) + '<small>' + perU() + '</small></span></li>';
     }).join("") + '</ul>';
   }
+  function carUrl(c){ return location.origin + location.pathname + "#car=" + encodeURIComponent(c.id); }
   function closeDetails(){ var dlg = $("details"); if (dlg.close && dlg.open) dlg.close(); else { dlg.removeAttribute("open"); dropCardStep(); } }
   // closing the card by ✕, Esc or a tap outside also removes its history step
   var droppingCard = false;
@@ -1537,7 +1584,7 @@ h2 .hq{vertical-align:.25em}
   function freshState(){ var cars = DEFAULTS.cars; DEFAULTS.cars = []; var st = clone(DEFAULTS); DEFAULTS.cars = cars; st.cars = cars.map(copyCar); return st; }
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function numOf(x){ var n = parseFloat(x); return isFinite(n) ? n : 0; }
-  function plain(n){ return Number.isInteger(n) ? String(n) : String(Math.round(n*100)/100); }
+  function plain(n){ return Number.isInteger(n) ? String(n) : String(Math.round(n*100)/100).replace(".", ","); }
   function fmt(n, dec){ return Math.abs(n).toLocaleString("en-US", {minimumFractionDigits: dec||0, maximumFractionDigits: dec||0}); }
   // ---- currency: every amount is kept in US dollars and shown in the chosen currency ----
   var RATES = {USD:1, EUR:0.9314, UAH:45.33}; // units per 1 USD; replaced by defaults.json when it loads
@@ -1550,13 +1597,14 @@ h2 .hq{vertical-align:.25em}
   function perW(){ return perN() === 12 ? "на місяць" : "на рік"; }
   function cur(){ return state && RATES[state.currency] ? state.currency : "USD"; }
   function rate(){ return RATES[cur()]; }
-  function grp(str){ return str.replace(/,/g, "\u00A0"); }
+  // Ukrainian style: a space between thousands and a comma before decimals («$4 297», «$0,29»)
+  function grp(str){ return str.replace(/,/g, "\u00A0").replace(/\./g, ","); }
   function money(n, dec){ var c = cur(), v = n*RATES[c], sg = v < 0 ? "−" : "";
     if (c === "UAH") return sg + grp(fmt(v, dec)) + "\u00A0грн";
-    return sg + CUR_SYM[c] + fmt(v, dec); }
+    return sg + CUR_SYM[c] + grp(fmt(v, dec)); }
   function shortMoney(n){ var c = cur(), v = n*RATES[c], a = Math.abs(v), sg = v < 0 ? "−" : "", t;
-    if (a >= 1e6) t = (Math.round(a/1e5)/10).toLocaleString("en-US") + " млн";
-    else if (a >= 1000) t = (a >= 1e5 ? Math.round(a/1000) : Math.round(a/100)/10).toLocaleString("en-US").replace(/,/g, "\u00A0") + " тис.";
+    if (a >= 1e6) t = String(Math.round(a/1e5)/10).replace(".", ",") + " млн";
+    else if (a >= 1000) t = (a >= 1e5 ? Math.round(a/1000) : Math.round(a/100)/10).toLocaleString("en-US").replace(/,/g, "\u00A0").replace(".", ",") + " тис.";
     else t = String(Math.round(a));
     return c === "UAH" ? sg + t + "\u00A0грн" : sg + CUR_SYM[c] + t; }
   // prices not yet checked against listings carry a "≈"
@@ -1909,7 +1957,7 @@ h2 .hq{vertical-align:.25em}
   function fillUnits(){ var c = cur(), u = c === "UAH" ? "грн" : CUR_SYM[c];
     Array.prototype.forEach.call(document.querySelectorAll("[data-unit]"), function(el){ el.textContent = u + "/" + el.getAttribute("data-unit"); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-cur]"), function(el){ el.textContent = u; });
-    var r = RATES, f = function(v){ return v.toFixed(2); };
+    var r = RATES, f = function(v){ return v.toFixed(2).replace(".", ","); };
     $("rateNote").textContent = "1 $ = " + f(r.UAH) + " грн, 1 € = " + f(r.UAH/r.EUR) + " грн" + (RATES_NOTE ? ". " + RATES_NOTE : "") + ". Усі ціни в таблиці авто — у доларах, ми їх лише перераховуємо."; }
   function colorFor(idx){ return "var(--c" + ((idx % 12) + 1) + ")"; }
   var REST_PAGE = 60, restShown = 60;
@@ -2011,8 +2059,7 @@ h2 .hq{vertical-align:.25em}
       [perN() === 12 ? "На рік" : "На місяць", function(c, x){ return perN() === 12 ? x.total : x.total/12; }, function(v){ return money(v); }, "low"],
       ["Ціна зараз", function(c){ return c.value; }, function(v, c){ return c ? priceOf(c) : money(v); }, "low"],
       ["Вартість при продажу", function(c, x){ return x.endValue; }, function(v){ return money(v); }, "high"],
-      ["Пальне чи зарядка", function(c, x){ return x.energy; }, function(v){ return money(v); }, "low"],
-      ["Страховка", function(c, x){ return x.ins + x.kasko; }, function(v){ return money(v); }, "low"],
+      ["sec","З чого складається, на рік"]].concat(SEGS.map(function(g){ return [g.name, function(c, x){ return x[g.k]; }, function(v){ return money(v); }, "low"]; })).concat([
       ["sec","Авто"],
       ["Привід", function(c){ return driveUa(c.drive) || null; }, function(v){ return v || dash; }, null, true],
       ["Потужність", function(c){ return c.hp > 0 ? c.hp : null; }, function(v){ return v ? v + " к.с." : dash; }, "high"],
@@ -2020,7 +2067,7 @@ h2 .hq{vertical-align:.25em}
       ["Запас ходу", function(c){ return c.range > 0 ? c.range : null; }, function(v){ return v ? v + " км" : dash; }, "high"],
       ["Кліренс", function(c){ return c.clear > 0 ? c.clear : null; }, function(v){ return v ? v + " мм" : dash; }, "high"],
       ["Місць", function(c){ return c.seats > 0 ? c.seats : null; }, function(v){ return v ? String(v) : dash; }, "high"]
-    ];
+    ]);
     var head = '<tr><th></th>' + cars.map(function(c){
       return '<th>' + iconFor(c) + '<span class="nm" data-select="' + esc(c.id) + '">' + esc(label(c)) + '</span><small>' + esc(classLabel(c)) + '</small>'  + '</th>'; }).join("") + '</tr>';
     var body = rows.map(function(r){
@@ -2266,7 +2313,7 @@ h2 .hq{vertical-align:.25em}
     if ($("bsort").value !== (state.filter.bsort || "total")) $("bsort").value = state.filter.bsort || "total";
     // only the visible tab is drawn; switching tabs calls render() again
     if (!$("pane-browse").hidden){ renderFilters(); renderList(); }
-    if (!$("pane-compare").hidden){ renderStarred(results); renderRanking(results); renderCumulative(results); renderRadar(results); }
+    if (!$("pane-compare").hidden){ syncSegs(); renderStarred(results); renderRanking(results); renderCumulative(results); renderRadar(results); }
     var hs = Math.round(Math.min(Math.max(+state.shared.homeShare, 0), 100));
     if (!$("pane-settings").hidden) renderSettingsState(results);
     $("cmpHead").textContent = "Вартість " + perW(); $("bsortTotal").textContent = "Витрати" + perU();
@@ -2290,7 +2337,7 @@ h2 .hq{vertical-align:.25em}
     describeBuiltIn();
     initDefaults(text);
     if (!DEFAULTS.cars.length) throw new Error("таблиця порожня");
-    load(); describeBuiltIn(); fillShared(); render();
+    load(); describeBuiltIn(); fillShared(); render(); openFromHash();
     // a quiet note on what the catalogue covers, e.g. «У каталозі 5 200+ авто 2004–2026 років.»
     (function(){ var ys = DEFAULTS.cars.map(function(c){ return c.year; }).filter(function(y){ return y > 0; }), n = DEFAULTS.cars.length;
       if (!ys.length) return; ys.sort(function(a, b){ return a - b; }); var lo = ys[Math.floor(ys.length*0.005)], hi = ys[ys.length - 1], nr = n >= 200 ? (Math.floor(n/100)*100).toLocaleString("uk-UA") + "+" : String(n);
@@ -2320,6 +2367,12 @@ h2 .hq{vertical-align:.25em}
     return plain(d) + (u && u.textContent === "%" ? "%" : "");
   }
   function sameNum(a, b){ return Math.abs(+a - +b) < 1e-9 * Math.max(1, Math.abs(+b)); }
+  // the years, km, currency and period buttons live both in Settings and on the comparison
+  function syncSegs(){ var sh = state.shared;
+    document.querySelectorAll("button[data-years]").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-years") === +sh.years)); });
+    document.querySelectorAll("button[data-km]").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-km") === +sh.km)); });
+    document.querySelectorAll("#cmpBar [data-currency]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-currency") === cur())); });
+    document.querySelectorAll("#cmpBar [data-period]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-period") === (state.period === "month" ? "month" : "year"))); }); }
   function renderSettingsState(results){
     var sh = state.shared;
     var tg = [["perSeg", "data-period", state.period === "month" ? "month" : "year"], ["curSeg", "data-currency", cur()]];
@@ -2329,8 +2382,7 @@ h2 .hq{vertical-align:.25em}
       bs.forEach(function(b, i){ var p = b.getAttribute(t[1]) === t[2]; b.setAttribute("aria-pressed", String(p)); if (p) on = i; });
       $(t[0]).style.setProperty("--n", bs.length); $(t[0]).style.setProperty("--i", on);
     });
-    document.querySelectorAll("#yearsSeg button").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-years") === +sh.years)); });
-    document.querySelectorAll("#kmSeg button").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-km") === +sh.km)); });
+    syncSegs();
     var hs = Math.round(Math.min(Math.max(+sh.homeShare, 0), 100));
     $("homeLbl").innerHTML = '<i class="sw sw-home"></i>Вдома <b>' + hs + '%</b>'; $("pubLbl").innerHTML = 'На станціях <b>' + (100 - hs) + '%</b><i class="sw sw-pub"></i>'; $("homeShare").style.setProperty("--p", hs + "%");
     $("blendOut").textContent = "У середньому ви платите " + unitPrice(elecBlend(sh)) + " за кВт·год";
@@ -2363,6 +2415,14 @@ h2 .hq{vertical-align:.25em}
   });
   SHARED_IDS.forEach(function(k){ if (k === "night") $(k).addEventListener("change", function(){ state.shared.night = $(k).checked ? 1 : 0; render(); }); else $(k).addEventListener("input", function(){ state.shared[k] = fromShown(k, numOf($(k).value)); render(); }); });
   $("currency").addEventListener("change", function(){ if (!RATES[$("currency").value]) return; state.currency = $("currency").value; state.filter.price = []; fillShared(); describeBuiltIn(); render(); });
+  $("shareCmp").addEventListener("click", function(){
+    var b = $("shareCmp"), ids = selectedCars().map(function(c){ return c.id; }); if (!ids.length) return;
+    var url = location.origin + location.pathname + "#compare=" + ids.map(encodeURIComponent).join(",");
+    var done = function(t){ b.textContent = t; setTimeout(function(){ b.textContent = "Поділитися"; }, 1800); };
+    if (navigator.share && matchMedia("(pointer:coarse)").matches){ navigator.share({title:"Порівняння в ТачкоМетрі", url:url}).catch(function(){}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ done("Посилання скопійовано"); }, function(){ prompt("Посилання на порівняння:", url); });
+    else prompt("Посилання на порівняння:", url);
+  });
   $("carList").addEventListener("click", function(e){
     var b = e.target.closest("[data-edit]"); if (b) openCar(b.getAttribute("data-edit"));
   });
@@ -2387,7 +2447,7 @@ h2 .hq{vertical-align:.25em}
       var nx = pk.hasAttribute("data-pick-id") ? carById(pk.getAttribute("data-pick-id")) : pickVariant(cur0, pk.getAttribute("data-pick"), pk.getAttribute("data-v"));
       if (nx && nx.id !== cur0.id){ var sc = $("details").scrollTop; openDetails(nx.id, "variant"); $("details").scrollTop = sc; }
       return; }
-    var cb = t.closest("[data-copy]"); if (cb){ var txt = cb.getAttribute("data-copy"); var done = function(){ cb.textContent = "Скопійовано"; cb.classList.add("done"); setTimeout(function(){ cb.textContent = "Копіювати назву"; cb.classList.remove("done"); }, 1500); };
+    var cb = t.closest("[data-copy]"); if (cb){ var txt = cb.getAttribute("data-copy"); var done = function(){ cb.textContent = "Скопійовано"; cb.classList.add("done"); setTimeout(function(){ cb.textContent = cb.getAttribute("data-copy-label") || "Копіювати назву"; cb.classList.remove("done"); }, 1500); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function(){ var r = document.createRange(); r.selectNodeContents(cb.previousSibling); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); });
       else { var r2 = document.createRange(); r2.selectNodeContents(cb.previousSibling); var sel2 = window.getSelection(); sel2.removeAllRanges(); sel2.addRange(r2); try { document.execCommand("copy"); done(); } catch(err){} }
       return; }
@@ -2467,7 +2527,21 @@ h2 .hq{vertical-align:.25em}
   document.querySelectorAll(".tabs [data-tab]").forEach(function(b){ b.addEventListener("click", function(){ setTab(b.getAttribute("data-tab")); }); });
   document.addEventListener("click", function(e){ var g = e.target.closest && e.target.closest("[data-goto]"); if (g){ e.preventDefault(); setTab(g.getAttribute("data-goto")); } });
   document.querySelector(".brand-home").addEventListener("click", function(e){ e.preventDefault(); if ($("details").open) closeDetails(); setTab("browse"); window.scrollTo(0, 0); });
-  window.addEventListener("hashchange", function(){ var h = location.hash.slice(1); if (/^how-[a-z]+$/.test(h)) goHow(h.slice(4)); else setTab(h, true); });
+  window.addEventListener("hashchange", function(){ var h = location.hash.slice(1); if (/^how-[a-z]+$/.test(h)){ goHow(h.slice(4)); return; } if (openFromHash()) return; setTab(h, true); });
+  // links: #car=<id> opens that version's card, #compare=<id>,<id> shows a shared comparison
+  function openFromHash(){
+    if (!state) return false;
+    var h = location.hash.slice(1), m;
+    if ((m = /^car=(.+)$/.exec(h))){ var id = decodeURIComponent(m[1]); if (!carById(id)) return false;
+      if ($("details").open) return true;
+      try { history.replaceState(null, "", "#browse"); } catch(e){} setTab("browse", true); openDetails(id); return true; }
+    if ((m = /^compare=(.+)$/.exec(h))){
+      var ids = decodeURIComponent(m[1]).split(",").filter(function(x){ return carById(x); }); if (!ids.length) return false;
+      // the shared cars are added to one's own list, which stays
+      state.cars.forEach(function(c){ if (ids.indexOf(c.id) >= 0) c.star = true; });
+      save(); try { history.replaceState(null, "", "#compare"); } catch(e){} setTab("compare", true); render(); return true; }
+    return false;
+  }
   $("how").querySelector("summary").addEventListener("click", function(){ if (!$("how").open) gcEvent("how/open", "Як ми рахуємо"); });
 
   // ---- chart tooltips (hover with a mouse, tap on a phone) ----
