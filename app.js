@@ -1719,7 +1719,7 @@
   var RESET_HTML = $("reset").innerHTML, resetArm = null;
   $("reset").addEventListener("click", function(){
     var b = $("reset");
-    if (!resetArm){ confirmCancel(b); b.textContent = "Точно? Список порівняння й налаштування зникнуть. Натисніть ще раз"; b.classList.add("armed"); say(b.textContent, b); resetArm = setTimeout(function(){ resetArm = null; b.innerHTML = RESET_HTML; b.classList.remove("armed"); }, 4000); return; }
+    if (!resetArm){ confirmCancel(b); b.textContent = "Точно? Натисніть ще раз"; b.classList.add("armed"); say(b.textContent, b); resetArm = setTimeout(function(){ resetArm = null; b.innerHTML = RESET_HTML; b.classList.remove("armed"); }, 4000); return; }
     clearTimeout(resetArm); resetArm = null; b.innerHTML = RESET_HTML; b.classList.remove("armed");
     try { localStorage.removeItem(KEY); } catch(e){} state = freshState(); rankLimit = 30; radarPick = null; restShown = REST_PAGE;
     $("q").value = ""; syncQx(); if ($("details").open) closeDetails();
