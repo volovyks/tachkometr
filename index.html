@@ -126,6 +126,12 @@ button{font:inherit}
 .btn:focus-visible,.row:focus-visible,.rrow:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 .btn.primary{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 .list{list-style:none; margin:0 0 .4rem; padding:0}
+/* placeholder rows while cars.csv loads */
+.skel .sk{display:grid; grid-template-columns:minmax(0,1fr) 6rem; grid-template-rows:auto auto; gap:.45rem 1rem; padding:.9rem 0; border-top:1px solid var(--line)}
+.skel i{display:block; height:.9rem; border-radius:6px; background:var(--track)}
+.skel i:nth-child(1){width:55%} .skel i:nth-child(2){grid-row:span 2; height:2.2rem} .skel i:nth-child(3){width:80%; height:.7rem}
+@media (prefers-reduced-motion:no-preference){ .skel i{animation:skp 1.2s ease-in-out infinite alternate} @keyframes skp{from{opacity:1} to{opacity:.45}} }
+.skel.failed{display:none}
 .list li{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.6rem; align-items:center; padding:.3rem 0; border-top:1px solid var(--line)}
 .list input[type="checkbox"]{width:17px; height:17px; margin:0 .1rem; accent-color:var(--ink); cursor:pointer}
 .row{display:grid; grid-template-columns:10px 1fr; gap:.55rem; align-items:center; text-align:left; background:transparent; border:0; color:var(--ink); padding:.25rem .4rem; border-radius:6px; cursor:pointer; min-width:0}
@@ -327,6 +333,7 @@ svg.hovering .ln.hi{opacity:1; stroke-width:3}
 .radars svg{width:100%; max-width:120px; height:auto}
 .radar-axis{stroke:var(--line); stroke-width:1}
 .radar-lbl{fill:var(--muted); font-size:11px}
+#radarBig.narrow .radar-lbl{font-size:20px}
 .radar-pt{stroke:var(--bg); stroke-width:2}
 .payback{list-style:none; margin:.5rem 0 .9rem; padding:0; display:grid; gap:.45rem}
 .payback li{padding:.55rem .75rem; border-left:3px solid var(--accent); background:var(--bg); border-radius:0 8px 8px 0; font-size:.92rem; line-height:1.45}
@@ -375,6 +382,10 @@ h2 .hq{vertical-align:.25em}
 @media (prefers-reduced-motion:reduce){ .chev{transition:none} }
 .how p{color:var(--muted); font-size:.95rem; margin:1rem 0 0}
 .how p strong{color:var(--ink); font-weight:600}
+.how ol.howparts{color:var(--muted); font-size:.95rem; margin:.4rem 0 0; padding-left:1.4rem}
+.how ol.howparts li{margin:.35rem 0}
+.howtoc{display:flex; flex-wrap:wrap; gap:.4rem; margin:.8rem 0 0}
+.howtoc a{display:inline-flex; align-items:center; min-height:34px; padding:0 .75rem; border:1px solid var(--field-border); border-radius:999px; color:var(--ink); font-size:.82rem; text-decoration:none}
 .saved{color:var(--muted); font-size:.82rem}
 
 /* ---- ТачкоМетр brand & polish ---- */
@@ -699,6 +710,27 @@ h2 .hq{vertical-align:.25em}
   dialog.details[open]{animation:sheetUp .22s ease-out}
   @keyframes sheetUp{from{transform:translateY(24px); opacity:.6} to{transform:none; opacity:1}}
 }
+/* ---- phone fixes from the mobile audit, 18 Dec 2026 ---- */
+@media (max-width:699px){
+  /* the count wraps instead of sliding under the sort menu */
+  .bhead .lhead .cnt{white-space:normal}
+  /* long engine names in the car card wrap instead of pushing the card sideways */
+  .dt .chips > *{white-space:normal; max-width:100%; text-align:left}
+  /* list rows: two lines of description instead of one cut short */
+  .row .meta{white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+}
+@media (max-width:699px) and (pointer:coarse){
+  /* bigger touch targets */
+  .chips button{min-height:36px}
+  .list .star{width:40px; height:40px}
+  .rrow .star{width:40px; height:40px}
+  .dtx{width:44px; height:44px}
+  .dt .copy{min-height:32px; padding:.2rem .6rem}
+  .lhead .freset{padding:.45rem 0}
+  .qhelp{width:36px; height:36px}
+  .bsort select{min-height:36px}
+  .segs button, .tgl button{min-height:40px}
+}
 </style>
 </head>
 <body>
@@ -746,7 +778,7 @@ h2 .hq{vertical-align:.25em}
           <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount"></span><button type="button" class="freset" data-freset hidden>Скинути фільтри</button></h3>
             <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="total" id="bsortTotal">Витрати/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
           <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель. Відкрийте її, оберіть покоління, модифікацію і рік, і натисніть «До порівняння». Обрані версії стоять угорі. Знак ≈ означає орієнтовну ціну.</p>
-          <div id="carList"><div id="restList"></div></div>
+          <div id="carList"><div id="restList"><div class="skel" aria-hidden="true"><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div></div></div></div>
         </div>
       </div>
     </section>
@@ -770,7 +802,7 @@ h2 .hq{vertical-align:.25em}
       </div>
       <div class="panel full rpanel">
         <h2>Профіль характеристик<button type="button" class="hq" data-help="radar" aria-label="Пояснення">?</button></h2>
-        <p class="sub">Кожен промінь порівнює авто з усіма авто в таблиці: що далі від центру, то краще. 50% на промені означає, що половина всіх авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку, щоб побачити число.</p>
+        <p class="sub">Кожен промінь порівнює авто з усіма авто в таблиці: що далі від центру, то краще. 50% на промені означає, що половина всіх авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку або торкніться її, щоб побачити число.</p>
         <div class="rbig"><svg class="chart" id="radarBig" role="img" aria-label="Радарний графік характеристик вибраних авто"></svg>
         <ul class="legend" id="radarLegend"></ul></div>
         <div class="radars" id="radarGrid"></div>
@@ -847,15 +879,18 @@ h2 .hq{vertical-align:.25em}
         </details>
         <details class="how panel adv" id="how">
           <summary><h2>Як ми рахуємо</h2><span class="saved">Що входить у вартість і звідки цифри.</span></summary>
+          <nav class="howtoc" id="howToc" aria-label="Розділи пояснення"></nav>
           <div class="howsum" id="how-what"><strong>Що це за число?</strong> Скільки грошей авто реально забирає у вас щороку, а не лише ціна в оголошенні.
             <ul><li>Сюди входять пальне, страховка, ремонти й шини, те, на скільки авто подешевшає, дохід, який ці гроші принесли б на депозиті, і разові витрати при купівлі й продажі.</li><li>Наприклад, <span data-dv="total4"></span> на рік означає приблизно <span data-dv="month4"></span> на місяць.</li><li>Що менше число, то дешевше авто для вашого гаманця.</li></ul></div>
-          <p id="how-total"><strong>З чого складається сума.</strong> Ми додаємо шість частин (ті самі кольори, що на смузі витрат), і кожну рахуємо на рік:
-            <br>1. <em>Пальне чи зарядка</em>: скільки ви проїдете × скільки авто витрачає (з поправкою на місто чи трасу) × ціна літра чи кВт·год.
-            <br>2. <em>ТО, ремонти й шини</em>: планове ТО, позапланові ремонти, шини та, якщо обрано, обслуговування ГБО. Ціни залежать від того, де ви обслуговуєтесь: СТО, дилер чи самі.
-            <br>3. <em>Страховка, податок, паркування та інше</em>: «автоцивілка» (і КАСКО, якщо обрано), податок на розкіш, а також паркування, мийка й штрафи (<span data-dv="park"></span> на рік) з ваших налаштувань.
-            <br>4. <em>Втрата вартості</em>: на скільки дешевшим ви продасте авто, ніж купили. Купили за <span data-dv="depBuy"></span> авто, яке дешевшає на 8% на рік, через <span data-dv="years"></span> продали за <span data-dv="depSell"></span>, отже авто «з’їло» <span data-dv="depLoss"></span>, або <span data-dv="depYr"></span> на рік.
-            <br>5. <em>Гроші, які могли б заробляти</em>: якби ці <span data-dv="depBuy"></span> лежали на депозиті під <span data-dv="rate"></span>%, вони приносили б <span data-dv="oppFull"></span> на рік. Але авто дешевшає, тож рахуємо від його середньої вартості, поки ви ним володієте: ≈<span data-dv="oppEx"></span> на рік. Купивши авто, ви цей дохід втрачаєте.
-            <br>6. <em>Разові витрати</em>: при купівлі — переоформлення, перевірка й дрібний ремонт (≈<span data-dv="swapIce"></span>, для електромобіля чи плагін-гібрида ≈<span data-dv="swapEv"></span> з домашньою зарядкою); для нового авто ще й пенсійний збір 3–5% від ціни (електромобілі не платять). При продажі — ≈<span data-dv="sellPct"></span>% від ціни на торг або перекупа. Усе це ділимо на роки володіння.</p>
+          <p id="how-total"><strong>З чого складається сума.</strong> Ми додаємо шість частин (ті самі кольори, що на смузі витрат), і кожну рахуємо на рік:</p>
+          <ol class="howparts">
+            <li><em>Пальне чи зарядка</em>: скільки ви проїдете × скільки авто витрачає (з поправкою на місто чи трасу) × ціна літра чи кВт·год.</li>
+            <li><em>ТО, ремонти й шини</em>: планове ТО, позапланові ремонти, шини та, якщо обрано, обслуговування ГБО. Ціни залежать від того, де ви обслуговуєтесь: СТО, дилер чи самі.</li>
+            <li><em>Страховка, податок, паркування та інше</em>: «автоцивілка» (і КАСКО, якщо обрано), податок на розкіш, а також паркування, мийка й штрафи (<span data-dv="park"></span> на рік) з ваших налаштувань.</li>
+            <li><em>Втрата вартості</em>: на скільки дешевшим ви продасте авто, ніж купили. Купили за <span data-dv="depBuy"></span> авто, яке дешевшає на 8% на рік, через <span data-dv="years"></span> продали за <span data-dv="depSell"></span>, отже авто «з’їло» <span data-dv="depLoss"></span>, або <span data-dv="depYr"></span> на рік.</li>
+            <li><em>Гроші, які могли б заробляти</em>: якби ці <span data-dv="depBuy"></span> лежали на депозиті під <span data-dv="rate"></span>%, вони приносили б <span data-dv="oppFull"></span> на рік. Але авто дешевшає, тож рахуємо від його середньої вартості, поки ви ним володієте: ≈<span data-dv="oppEx"></span> на рік. Купивши авто, ви цей дохід втрачаєте.</li>
+            <li><em>Разові витрати</em>: при купівлі — переоформлення, перевірка й дрібний ремонт (≈<span data-dv="swapIce"></span>, для електромобіля чи плагін-гібрида ≈<span data-dv="swapEv"></span> з домашньою зарядкою); для нового авто ще й пенсійний збір 3–5% від ціни (електромобілі не платять). При продажі — ≈<span data-dv="sellPct"></span>% від ціни на торг або перекупа. Усе це ділимо на роки володіння.</li>
+          </ol>
           <p id="how-dep"><strong>Втрата вартості</strong> — різниця між ціною, за яку ви купили авто, і ціною, за яку продасте. Скільки відсотків на рік дешевшає авто, ми беремо з цін тієї ж моделі різних років на AUTO.RIA. Наприклад, якщо дворічна коштує $20 000, а трирічна $18 400, то за рік вона дешевшає на 8%. Якщо модель продається лише за один-два роки, беремо середнє для схожих авто того ж віку, класу й пального, з поправкою на марку. Нове авто з салону за перший рік втрачає щонайменше 16%. Що старше авто, то повільніше воно дешевшає: щороку відсоток менший на 0,3, але не менше 5%. Пробіг понад <span data-dv="ref"></span> км на рік додає 2% на кожні 10 000 км, менший пробіг віднімає 1%. У вас зараз <span data-dv="km"></span> км. Знос батареї електромобіля окремо не рахуємо: він уже сидить у ціні — старші електромобілі з втомленою батареєю продаються дешевше, і це видно з цін різних років. Заміну батареї як ремонт не закладаємо: за кілька років володіння вона трапляється рідко.</p>
           <p id="how-fuel"><strong>Пальне.</strong> Беремо витрату авто зі змішаного циклу (половина міста, половина траси) і множимо на ваш пробіг і ціну пального з налаштувань. Повзунок «Де їздите» змінює витрату: бензинове чи дизельне авто в місті їсть до 20% більше, на трасі до 15% менше; гібрид і електромобіль навпаки — у місті економніші завдяки рекуперації, а на трасі витрачають більше (електромобіль до 20%). Пальне пропорційне пробігу: удвічі більше кілометрів — удвічі більше грошей.</p>
           <p id="how-km"><strong>Пробіг.</strong> Шини стираються з пробігом, але дві перевзувки на рік однакові за будь-якого пробігу, а комплект міняють щонайменше раз на 7 років, навіть якщо він не стерся. ТО й ремонти — наполовину від кілометрів, наполовину від часу (деталі старіють, навіть коли авто стоїть). Тому при ваших <span data-dv="km"></span> км на рік вони коштують ×<span data-dv="maintX"></span> від суми для звичайних <span data-dv="ref"></span> км.</p>
@@ -1048,13 +1083,15 @@ h2 .hq{vertical-align:.25em}
   }
   function parseTags(v){ var seen = {}; return (Array.isArray(v) ? v : String(v || "").split(/[;,]/)).map(function(t){ return String(t).trim().replace(/\s+/g, " ").slice(0, 40); }).filter(function(t){ var k = t.toLowerCase(); if (!t || seen[k]) return false; seen[k] = 1; return true; }); }
   function estNote(on){ return on ? ' <small class="est" title="Ця цифра оцінена за класом авто, а не розібрана вручну для цієї моделі">оцінка за класом</small>' : ""; }
+  var CSV_STARRED = []; // cars marked "starred" in cars.csv: the default shortlist saves in format 12 were made against
   function carsFromCSV(text){
     var rows = parseCSV(text), head = rows.shift().map(function(h){ return h.trim(); }), out = [], seen = {};
     rows.forEach(function(r){
       var o = {}; head.forEach(function(h, j){ o[h] = (r[j] === undefined ? "" : r[j]).trim(); });
       if (!o.id || !o.name || seen[o.id]) return; seen[o.id] = 1;
       var c = C(o.id, o.name, FUELS[o.fuel] ? o.fuel : "petrol");
-      c.star = /^(yes|y|1|true|★)$/i.test(o.starred);
+      if (/^(yes|y|1|true|★)$/i.test(o.starred)) CSV_STARRED.push(o.id);
+      c.star = false; // a new visitor starts with an empty comparison
       c.tags = parseTags(o.tags);
       Object.keys(CSV_COLS).forEach(function(h){ if (!(h in o)) return; var k = CSV_COLS[h]; if (k === "fuel" || k === "id" || k === "name") return;
         c[k] = TEXT_KEYS[k] ? o[h] : (AUTO_FIELDS[k] && o[h] === "") ? null : numOf(o[h]); });
@@ -1087,7 +1124,7 @@ h2 .hq{vertical-align:.25em}
     DEFAULTS.cars.forEach(splitYear);
     DEFAULT_BY = {}; DEFAULTS.cars.forEach(function(c){ DEFAULT_BY[c.id] = c; });
     if (!DEFAULT_BY[DEFAULTS.editing] && DEFAULTS.cars.length) DEFAULTS.editing = DEFAULTS.cars[0].id;
-    state = clone(DEFAULTS);
+    state = freshState();
   }
 
   function markerSvg(shape, x, y, r, fill, inner){
@@ -1161,6 +1198,17 @@ h2 .hq{vertical-align:.25em}
     var top = r.bottom + 8; if (top + ht > window.innerHeight - 8 && r.top - ht - 8 > 8) top = r.top - ht - 8;
     hpop.style.left = left + "px"; hpop.style.top = top + "px";
   }
+  // a list of topics at the top of «Як ми рахуємо», so a phone reader can jump instead of scrolling nine screens
+  (function(){
+    var toc = $("howToc"); if (!toc) return;
+    toc.innerHTML = Array.prototype.map.call(document.querySelectorAll("#how > p[id^='how-']"), function(p){
+      var b = p.querySelector("strong"); if (!b) return "";
+      var name = b.textContent.replace(/[.:]\s*$/, "").trim();
+      return '<a href="#' + p.id + '" data-how-jump="' + p.id + '">' + esc(name) + '</a>';
+    }).join("");
+    toc.addEventListener("click", function(e){ var a = e.target.closest("[data-how-jump]"); if (!a) return; e.preventDefault();
+      var t = document.getElementById(a.getAttribute("data-how-jump")); if (t) t.scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
+  })();
   function goHow(sec){
     closeHelp();
     if ($("details").open) closeDetails();
@@ -1309,6 +1357,8 @@ h2 .hq{vertical-align:.25em}
       '<div class="f dttags"><label for="dtTags">Ваші теги <span class="muted">— Enter або кома, щоб додати</span></label>' + tagEditor(c) + '</div>' +
       '<div class="acts"><button type="button" class="btn primary" data-dt-close>Закрити</button></div>';
     var dlg = $("details");
+    // an open card gets its own history step, so the phone's Back button closes the card instead of leaving the site
+    if (!dlg.open){ try { if (!(history.state && history.state.dt)) history.pushState({dt:1}, "", location.href); } catch(e){} }
     if (dlg.showModal && !dlg.open) dlg.showModal(); else dlg.setAttribute("open", "");
   }
 
@@ -1438,10 +1488,23 @@ h2 .hq{vertical-align:.25em}
       return '<li class="mrow"><button type="button" class="row" data-select="' + esc(o.id) + '"><span class="nm">' + iconFor(o) + esc(modelInfo(o).model) + '<span class="yr">' + esc(o.year || "") + '</span><span class="meta">' + esc(meta) + '</span></span></button><span class="price">' + esc(pm(x.total)) + '<small>' + perU() + '</small></span></li>';
     }).join("") + '</ul>';
   }
-  function closeDetails(){ var dlg = $("details"); if (dlg.close && dlg.open) dlg.close(); else dlg.removeAttribute("open"); }
+  function closeDetails(){ var dlg = $("details"); if (dlg.close && dlg.open) dlg.close(); else { dlg.removeAttribute("open"); dropCardStep(); } }
+  // closing the card by ✕, Esc or a tap outside also removes its history step
+  var droppingCard = false;
+  function dropCardStep(){ try { if (history.state && history.state.dt){ droppingCard = true; history.back(); } } catch(e){} }
+  $("details").addEventListener("close", dropCardStep);
+  window.addEventListener("popstate", function(){
+    var dlg = $("details");
+    if (dlg.open && !(history.state && history.state.dt)){ if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+    // a tab chosen while the card was open stays chosen after its history step goes
+    if (droppingCard){ droppingCard = false; if (typeof curTab === "string" && location.hash !== "#" + curTab){ try { history.replaceState(null, "", "#" + curTab); } catch(e){} } }
+  });
 
   function $(id){ return document.getElementById(id); }
   function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function copyCar(c){ var o = {}; for (var k in c){ var v = c[k]; o[k] = Array.isArray(v) ? v.slice() : (v && typeof v === "object") ? clone(v) : v; } return o; }
+  // a fresh state: settings deep-copied, cars copied one level (only stars and tags change on them)
+  function freshState(){ var cars = DEFAULTS.cars; DEFAULTS.cars = []; var st = clone(DEFAULTS); DEFAULTS.cars = cars; st.cars = cars.map(copyCar); return st; }
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function numOf(x){ var n = parseFloat(x); return isFinite(n) ? n : 0; }
   function plain(n){ return Number.isInteger(n) ? String(n) : String(Math.round(n*100)/100); }
@@ -1483,27 +1546,28 @@ h2 .hq{vertical-align:.25em}
   function load(){
     var s = null;
     try { var raw = localStorage.getItem(KEY); if (raw) s = JSON.parse(raw); } catch(e){ s = null; }
-    if (!s || typeof s !== "object" || !Array.isArray(s.cars) || !s.cars.length) return;
-    var st = clone(DEFAULTS), fmt = +s.fmt || 0;
+    if (!s || typeof s !== "object" || !Array.isArray(s.cars)) return;
+    var cars0 = DEFAULTS.cars; DEFAULTS.cars = []; var st = clone(DEFAULTS); DEFAULTS.cars = cars0;
+    var fmt = +s.fmt || 0;
     // only settings you changed are saved (from format 6 on); older saves hold every setting, so their values are ignored
     if (fmt >= 6 && s.shared) SHARED_IDS.forEach(function(k){ if (k in s.shared && isFinite(+s.shared[k])) st.shared[k] = +s.shared[k]; });
     // parking and washing/fines were two settings before format 12: fold a changed one into the monthly sum
     if (fmt >= 6 && fmt < 12 && s.shared && ("misc" in s.shared || "parkMonth" in s.shared)) st.shared.parkMonth = ("parkMonth" in s.shared && isFinite(+s.shared.parkMonth) ? +s.shared.parkMonth : (fmt >= 11 ? 10 : 100/12)) + ("misc" in s.shared && isFinite(+s.shared.misc) ? +s.shared.misc : (fmt >= 11 ? 180 : 200))/12;
     if (RATES[s.currency]) st.currency = s.currency;
     if (s.period === "month") st.period = "month";
-    var ids = [];
-    st.cars = [];
-    s.cars.forEach(function(o, i){
+    // saved cars by id (a map, not a list: indexOf over 17 602 ids took seconds on phones)
+    var byId = {};
+    s.cars.forEach(function(o){
       if (o && MERGED_IDS[o.id]){ // a duplicate row was merged into another one: its star moves there
-        var to = MERGED_IDS[o.id], j = ids.indexOf(to);
-        if (j >= 0){ if (o.star && fmt >= 8) st.cars[j].star = true; return; }
+        var to = MERGED_IDS[o.id];
+        if (byId[to]){ if (o.star && fmt >= 8) byId[to].star = true; return; }
         o = Object.assign({}, o, {id: to});
       }
       if (!o || !o.id) return;
-      var seen = ids.indexOf(String(o.id));
-      if (seen >= 0){ if (o.star && fmt >= 8) st.cars[seen].star = true; return; }
-      var d = DEFAULT_BY[o.id]; if (!d) return; // cars no longer in the table, or added by hand in older versions, are dropped
-      var c = clone(d);
+      var id = String(o.id);
+      if (byId[id]){ if (o.star && fmt >= 8) byId[id].star = true; return; }
+      var d = DEFAULT_BY[id]; if (!d) return; // cars no longer in the table, or added by hand in older versions, are dropped
+      var c = copyCar(d);
       // saves older than format 5 hold full car records: keep only your ticks and stars from them
       // stars became the shortlist in format 8; earlier saves recorded every car as unstarred, so their stars are ignored
       var keys = (fmt >= 5 ? KEEP_KEYS : []).filter(function(k){ return fmt >= 8 || k !== "star"; });
@@ -1521,15 +1585,12 @@ h2 .hq{vertical-align:.25em}
       if (fmt >= 8 && fmt < 10 && !("star" in o)) c.star = PREV_STARRED.indexOf(c.id) >= 0;
       // format 10 saved stars against the 16 Dec 2026 default shortlist
       if (fmt === 10 && !("star" in o)) c.star = PREV_STARRED_10.indexOf(c.id) >= 0;
+      // formats 11–12 saved stars against the shortlist marked in cars.csv
+      if (fmt >= 11 && fmt <= 12 && !("star" in o)) c.star = CSV_STARRED.indexOf(c.id) >= 0;
       splitYear(c);
-      st.cars.push(c); ids.push(c.id);
+      byId[id] = c;
     });
-    DEFAULTS.cars.forEach(function(dc, i){
-      if (ids.indexOf(dc.id) >= 0) return;
-      var prev = i > 0 ? ids.indexOf(DEFAULTS.cars[i-1].id) : -1;
-      var at = prev >= 0 ? prev + 1 : st.cars.length;
-      st.cars.splice(at, 0, clone(dc)); ids.splice(at, 0, dc.id);
-    });
+    st.cars = DEFAULTS.cars.map(function(dc){ return byId[dc.id] || copyCar(dc); });
     var f = s.filter || {};
     function multi(v, ok){ var arr = Array.isArray(v) ? v : []; return arr.map(String).filter(function(x, i, a){ return ok(x) && a.indexOf(x) === i; }); }
     var isBand = function(n){ return function(x){ return /^\d$/.test(x) && +x < n; }; };
@@ -1537,21 +1598,24 @@ h2 .hq{vertical-align:.25em}
                  country: [], brand: multi(f.brand, function(x){ return !!BRANDS[x]; }),
                  price: multi(f.price, isBand(priceBands().length)), acc: multi(f.acc, isBand(ACC_BANDS.length)), hp: [], tags: multi(f.tags, function(x){ return !!x; }),
                  q: typeof f.q === "string" ? f.q : "", sort: ["total","value","acc","name"].indexOf(f.sort) >= 0 ? f.sort : "total", bsort: ["total","value","acc","hp","year","name"].indexOf(f.bsort) >= 0 ? f.bsort : "total"};
-    st.editing = ids.indexOf(s.editing) >= 0 ? s.editing : ids[0];
+    st.editing = DEFAULT_BY[s.editing] ? s.editing : (st.cars[0] ? st.cars[0].id : "");
     state = st;
   }
   // saves only what differs from the table and the default settings, so later changes to cars.csv show up wherever you haven't edited
   function save(){
     try {
       var sh = {}; Object.keys(state.shared).forEach(function(k){ if (state.shared[k] !== DEFAULTS.shared[k]) sh[k] = state.shared[k]; });
-      var out = {fmt:12, shared:sh, filter:state.filter, editing:state.editing};
+      var out = {fmt:13, shared:sh, filter:state.filter, editing:state.editing};
       if (state.currency !== DEFAULTS.currency) out.currency = state.currency;
       if (state.period === "month") out.period = "month";
-      out.cars = state.cars.map(function(c){
-        var d = DEFAULT_BY[c.id];
-        var o = {id:c.id};
-        KEEP_KEYS.forEach(function(k){ if (JSON.stringify(c[k]) !== JSON.stringify(d[k])) o[k] = c[k]; });
-        return o;
+      // from format 13 only cars you starred or tagged are saved (format 12 listed all 17 000+ ids, ≈ 650 KB, on every tap)
+      out.cars = [];
+      state.cars.forEach(function(c){
+        var d = DEFAULT_BY[c.id], o = null;
+        KEEP_KEYS.forEach(function(k){ var a = c[k], b = d[k];
+          if (a === b || (Array.isArray(a) && Array.isArray(b) && !a.length && !b.length) || JSON.stringify(a) === JSON.stringify(b)) return;
+          (o = o || {id:c.id})[k] = a; });
+        if (o) out.cars.push(o);
       });
       localStorage.setItem(KEY, JSON.stringify(out));
     } catch(e){}
@@ -2013,7 +2077,7 @@ h2 .hq{vertical-align:.25em}
     out.push('</g><g class="axis"><path d="M' + m.l + ' ' + Y(0) + 'H' + (m.l+iw) + '"/>');
     // on a narrow chart the last year's label would collide with «продаж», which marks the same moment
     for (var t = 0; t <= L; t++){ var tt = TS[t]; if (!wide && t === L && t > 0 && X(HZ + 0.35) - X(tt) < 60) continue; out.push('<text x="' + X(tt) + '" y="' + (m.t+ih+18) + '" text-anchor="middle">' + (t === 0 ? "покупка" : Number.isInteger(tt) ? tt + "-й рік" : yearsUa(tt)) + '</text>'); }
-    out.push('<text x="' + X(HZ + 0.35) + '" y="' + (m.t+ih+18) + '" text-anchor="middle">продаж</text></g>');
+    out.push('<text x="' + X(HZ + 0.35) + '" y="' + (m.t+ih+18) + '" text-anchor="' + (wide ? "middle" : "end") + '">продаж</text></g>');
     var ends = sel.map(function(c){ return {c:c, y:Y(netOf(c))}; }).sort(function(a,b){ return a.y - b.y; });
     for (var k = 1; k < ends.length; k++){ if (ends[k].y - ends[k-1].y < 13) ends[k].y = ends[k-1].y + 13; }
     var endY = {}; ends.forEach(function(e){ endY[e.c.id] = e.y; });
@@ -2098,8 +2162,11 @@ h2 .hq{vertical-align:.25em}
     var pick = (radarPick || []).filter(function(id){ var c = carById(id); return c && c.star; });
     if (!radarPick || (!pick.length && radarPick.length)) pick = sel.slice(0, 3).map(function(c){ return c.id; });
     // big chart
-    var W = 520, H = 400, cx = W/2, cy = H/2 + 4, R = 145, out = [radarGridSvg(cx, cy, R, true)];
-    out.push('<text class="radar-lbl" x="' + (cx + 4) + '" y="' + (cy - R*(0.06 + 0.94*0.5) - 3).toFixed(1) + '" style="font-size:9px">50%</text>');
+    // on a phone the 520-wide chart shrinks to about half, so the rays get shorter and the labels bigger to stay readable
+    var narrow = ($("radarBig").getBoundingClientRect().width || 520) < 420;
+    $("radarBig").classList.toggle("narrow", narrow);
+    var W = 520, H = 400, cx = W/2, cy = H/2 + 4, R = narrow ? 112 : 145, out = [radarGridSvg(cx, cy, R, true)];
+    out.push('<text class="radar-lbl" x="' + (cx + 4) + '" y="' + (cy - R*(0.06 + 0.94*0.5) - 3).toFixed(1) + '" style="font-size:' + (narrow ? 15 : 9) + 'px">50%</text>');
     pick.forEach(function(id){
       var c = carById(id), col = colorFor(colorIdx[id]), pts = radarShape(scores[id], cx, cy, R);
       out.push('<polygon points="' + pts.map(function(p){ return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ") + '" fill="' + col + '" fill-opacity=".12" stroke="' + col + '" stroke-width="2" stroke-linejoin="round"/>');
@@ -2153,11 +2220,18 @@ h2 .hq{vertical-align:.25em}
     }
     requestAnimationFrame(step);
   }
+  // saving waits until a slider or typing pauses, and runs at once when the page is hidden
+  var lastResKey = null;
+  var saveT; function saveSoon(){ clearTimeout(saveT); saveT = setTimeout(save, 400); }
+  window.addEventListener("pagehide", function(){ clearTimeout(saveT); if (state) save(); });
+  document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden"){ clearTimeout(saveT); if (state) save(); } });
   function render(){ try { fillDyn(); } catch(e){}
     if (!state) return;
-    save();
-    var results = {};
-    state.cars.forEach(function(c){ results[c.id] = calc(c); });
+    saveSoon();
+    // costs depend only on the settings: recount all 17 000+ cars only when a setting changed, not on every filter tap or star
+    var resKey = JSON.stringify(state.shared) + "|" + state.currency + "|" + state.period + "|" + state.cars.length, results;
+    if (resKey === lastResKey && lastResults) results = lastResults;
+    else { results = {}; state.cars.forEach(function(c){ results[c.id] = calc(c); }); lastResKey = resKey; }
     lastResults = results;
     if (!BSORTS[state.filter.bsort]) state.filter.bsort = "total";
     if ($("bsort").value !== (state.filter.bsort || "total")) $("bsort").value = state.filter.bsort || "total";
@@ -2195,8 +2269,9 @@ h2 .hq{vertical-align:.25em}
     $("dataStatus").textContent = ok ? "" : "Не вдалося завантажити налаштування за замовчуванням, тому використано вбудовані значення.";
     $("dataStatus").hidden = ok;
   }
-  var defsP = fetch("defaults.json?v=" + Math.floor(Date.now()/60000), {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
-  fetch("cars.csv?v=" + Math.floor(Date.now()/60000), {cache:"no-cache"}).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(function(text){ return defsP.then(function(d){ boot(text, d); }); }).catch(function(e){
+  var defsP = fetch("defaults.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+  fetch("cars.csv", {cache:"no-cache"}).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(function(text){ return defsP.then(function(d){ boot(text, d); }); }).catch(function(e){
+    var sk = document.querySelector("#restList .skel"); if (sk) sk.classList.add("failed");
     $("dataStatus").textContent = "Не вдалося завантажити таблицю авто (" + (e && e.message ? e.message : e) + "). Оновіть сторінку, щоб спробувати ще раз.";
   });
 
@@ -2337,12 +2412,13 @@ h2 .hq{vertical-align:.25em}
     var b = $("reset");
     if (!resetArm){ b.textContent = "Точно? Зірочки й налаштування зникнуть. Натисніть ще раз"; b.classList.add("armed"); resetArm = setTimeout(function(){ resetArm = null; b.innerHTML = RESET_HTML; b.classList.remove("armed"); }, 4000); return; }
     clearTimeout(resetArm); resetArm = null; b.innerHTML = RESET_HTML; b.classList.remove("armed");
-    try { localStorage.removeItem(KEY); } catch(e){} state = clone(DEFAULTS); rankLimit = 30; radarPick = null; restShown = REST_PAGE;
+    try { localStorage.removeItem(KEY); } catch(e){} state = freshState(); rankLimit = 30; radarPick = null; restShown = REST_PAGE;
     $("q").value = ""; syncQx(); if ($("details").open) closeDetails();
     describeBuiltIn(); fillShared(); render();
     b.textContent = "✓ Скинуто"; resetArm = null; setTimeout(function(){ if (!resetArm) b.innerHTML = RESET_HTML; }, 2000); });
 
-  var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(render, 150); });
+  // the on-screen keyboard and the collapsing address bar change only the height: redraw only when the width changes
+  var rt, lastW = window.innerWidth; window.addEventListener("resize", function(){ if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(render, 150); });
 
 
   // ---- tabs ----
