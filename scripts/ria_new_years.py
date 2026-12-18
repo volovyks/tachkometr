@@ -264,7 +264,8 @@ def cleanup(years, engines, gens):
             continue
         yr = int(y["year"])
         c = [p for (py, ph, p) in newp[(model_of(y), e["fuel"])] if abs(py - yr) <= 1 and abs(ph - hp) <= hp * 0.1]
-        if c:
+        # нова ціна старішого року буває нижчою за вживане (BMW G60 2024): тоді не ставимо
+        if c and statistics.median(c) >= num(y["price_usd"]):
             y["new_price_usd"] = str(int(round(statistics.median(c) / 100) * 100))
             fixes["нова ціна з такого самого мотора"] += 1
     return years, dict(fixes)
@@ -380,6 +381,14 @@ def main():
                         e[k] = Counter(vals).most_common(1)[0][0]
         if not e["fuel_use_per_100km"]:
             u = fuel_use(f, e["engine_cc"], typical, e)
+            # формула не знає моделі: Camry 2.0 виходила 9.4 л при нашій 2.5 — 7.5 л. Масштабуємо
+            # за нашими моторами тієї ж моделі й пального (дизель не чіпаємо: розрахунок додає до нього свою поправку)
+            if u and f in ("petrol", "hybrid"):
+                k = [num(x["fuel_use_per_100km"]) / fuel_use(f, x["engine_cc"], typical, x)
+                     for x in curated_by_model.get(gens[e["generation_id"]]["model_key"], [])
+                     if x["fuel"] == f and num(x["fuel_use_per_100km"]) and num(x["engine_cc"])]
+                if k:
+                    u *= min(max(statistics.median(k), 0.6), 1.3)
             if u:
                 e["fuel_use_per_100km"] = fmt(u)
         if f == "phev":
@@ -467,6 +476,13 @@ def main():
         for k in ("_yrs", "_rid", "_priced"):
             e.pop(k, None)
     years, fixes = cleanup(years, engines, gens)
+    # згладжування і дозаповнення років можуть утворити нову пару сусідніх років (Matiz 2006–2007): ще прохід
+    for _ in range(3):
+        years, more = cleanup(years, engines, gens)
+        if not any(more.values()):
+            break
+        for k, v in more.items():
+            fixes[k] = fixes.get(k, 0) + v
     print(json.dumps({"added": dict(added), "fuel_prices": len(fuel_price), "model_prices": len(model_price),
                       "cleanup": fixes}, ensure_ascii=False))
     if not a.dry_run:
