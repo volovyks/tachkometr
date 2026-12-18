@@ -1590,7 +1590,7 @@ bmw-x3-g01--25d-dyzel,bmw-x3-g01,25d дизель,diesel,suv,mid,25d дизел�
 bmw-x3-g01--30d-dyzel,bmw-x3-g01,30d дизель,diesel,suv,mid,30d дизель 265–286 к.с.,,286,auto,AWD,7.2,,,,,,,,204,5,4.71,,6.8,auto,AWD,127690;152976;166831,ria
 bmw-x3-g01--m40d-dyzel,bmw-x3-g01,M40d дизель,diesel,suv,mid,M40d дизель 326–340 к.с.,,340,auto,AWD,7.9,,,,,,,,204,5,4.71,,7.5,auto,AWD,134536;152973;166834,ria
 bmw-x3-g01--20i-benzyn,bmw-x3-g01,20i бензин,petrol,suv,mid,20i бензин 170–184 к.с.,,184,auto,AWD,8.2,,,,,,,8.3,204,5,4.71,,7.5,auto,2WD;AWD,130648;130649;152977;243286;251372,ria
-bmw-x3-g01--30e-plahin-hibryd,bmw-x3-g01,30e плагін-гібрид,phev,suv,mid,30e плагін-гібрид,,,auto,AWD,6.5,20,60,,,,,,204,5,4.71,,8.8,auto,AWD,142961,ria
+bmw-x3-g01--30e-plahin-hibryd,bmw-x3-g01,30e плагін-гібрид,phev,suv,mid,30e плагін-гібрид,,292,auto,AWD,6.5,20,60,12,45,,,6.1,204,5,4.71,,8.8,auto,AWD,142961,ria
 mercedes-c-class-w205--motor,mercedes-c-class-w205,,,sedan,mid,,,,,,,,,,,,,,135,5,4.69,,,,2WD,136447,ria
 mercedes-c-class-w205--180d-dyzel,mercedes-c-class-w205,180d дизель,diesel,sedan,mid,180d дизель 116–122 к.с.,,116,manual,RWD,5,,,,,,,11.1,135,5,4.69,,6.8,manual;auto,2WD,40174;118865;122191;122192;135355;135410;142197;155947,ria
 mercedes-c-class-w205--200-dyzel,mercedes-c-class-w205,200 дизель,diesel,sedan,mid,200 дизель 136 к.с.,,136,auto,RWD,5.3,,,,,,,9.7,135,5,4.69,,6.8,auto,2WD,40177,ria
@@ -2803,7 +2803,7 @@ bmw-3-series-e90--330i-benzyn,bmw-3-series-e90,330i бензин,petrol,sedan,mi
 bmw-3-series-e90--330xi-benzyn,bmw-3-series-e90,330xi бензин,petrol,sedan,mid,330xi бензин 258 к.с.,,258,auto,AWD,9.7,,,,,,,7,140,5,4.53,,7.5,manual;auto,AWD,165854;165855;165937;165938,ria
 bmw-3-series-e90--335i-benzyn,bmw-3-series-e90,335i бензин,petrol,sedan,mid,335i бензин 306 к.с.,,306,manual,RWD,10.6,,,,,,,5.6,140,5,4.53,,7.5,manual;auto,2WD;AWD,3898;3933;3939;165856;165913;165914;165915;165940;165941;165999;166000;166001;166019;166021;166023;166024;166053;166054;166055;166070;166071,ria
 bmw-3-series-e90--335xi-benzyn,bmw-3-series-e90,335xi бензин,petrol,sedan,mid,335xi бензин 306 к.с.,,306,manual,AWD,10.6,,,,,,,5.6,140,5,4.53,,7.5,manual,AWD,165857,ria
-bmw-3-series-e90--xdrive335i-benzyn,bmw-3-series-e90,xDrive335i бензин,petrol,sedan,mid,xDrive335i бензин,,,,AWD,8,,,,,,,,140,5,4.62,,7.5,,AWD,2919,ria
+bmw-3-series-e90--xdrive335i-benzyn,bmw-3-series-e90,xDrive335i бензин,petrol,sedan,mid,xDrive335i бензин,,306,,AWD,10.6,,,,,,,,140,5,4.62,,7.5,,AWD,2919,ria
 bmw-5-series-f10--518d-dyzel,bmw-5-series-f10,518d дизель,diesel,sedan,mid,518d дизель 143–150 к.с.,,143,auto,RWD,5.4,,,,,,,9.8,140,5,4.90,,6.8,manual;auto,2WD,39338;39340;167122;167125;167128;167129;167147;167148,ria
 bmw-5-series-f10--525d-dyzel,bmw-5-series-f10,525d дизель,diesel,sedan,mid,525d дизель 204–218 к.с.,,218,auto,RWD,6.3,,,,,,,7,140,5,4.90,,6.8,manual;auto,2WD;AWD,14186;39346;39347;39348;167013;167014;167015;167016;167050;167051;167052;167053;167054;167095;167096;167097,ria
 bmw-5-series-f10--530d-dyzel,bmw-5-series-f10,530d дизель,diesel,sedan,mid,530d дизель 245–258 к.с.,,258,auto,AWD,6.9,,,,,,,6.1,140,5,4.90,,6.8,manual;auto,2WD;AWD,2877;22437;39352;39353;167003;167004;167005;167006;167007;167039;167040;167041;167042;167043;167086;167087,ria
@@ -4711,7 +4711,7 @@ byd-shark-i-pokolenie--15-plahin-hibryd,byd-shark-i-pokolenie,1.5 плагін-�
 byd-shark-6-i-pokolenie--15-plahin-hibryd,byd-shark-6-i-pokolenie,1.5 плагін-гібрид,phev,,,1.5 плагін-гібрид 435 к.с.,1500,435,,AWD,,,,,,,,,,,,,,,AWD,262827,ria
 byd-shark-6-i-pokolenie--20-plahin-hibryd,byd-shark-6-i-pokolenie,2.0 плагін-гібрид,phev,,,2.0 плагін-гібрид 476 к.с.,2000,476,,AWD,,,,,,,,,,,,,,,AWD,262977,ria
 byd-song-ev500-i-pokolenie--619-elektro,byd-song-ev500-i-pokolenie,61.9 електро,ev,,,61.9 електро 215 к.с.,,215,none,,,,,,,,,,,,,,,none,2WD,246043,ria
-byd-song-plus-i-pokolenie-fl--87-elektro,byd-song-plus-i-pokolenie-fl,87 електро,ev,suv,mid,87 електро 218 к.с.,,218,none,,18,,,,,,,8.5,160,5,4.78,,11.1,none,2WD,261322,ria
+byd-song-plus-i-pokolenie-fl--87-elektro,byd-song-plus-i-pokolenie-fl,87 електро,ev,suv,mid,87 електро 218 к.с.,,218,none,,18,,,87,430,605,CLTC,8.5,160,5,4.78,,11.1,none,2WD,261322,ria
 byd-song-plus-i-pokolenie-fl--15-plahin-hibryd,byd-song-plus-i-pokolenie-fl,1.5 плагін-гібрид,phev,suv,mid,1.5 плагін-гібрид 218 к.с.,1500,218,,FWD,,,,,,,,,160,5,4.78,,7.6,,2WD,261755;261756;261757,ria
 byd-song-pro-i-pokolenie--15-plahin-hibryd,byd-song-pro-i-pokolenie,1.5 плагін-гібрид,phev,suv,compact,1.5 плагін-гібрид 163 к.с.,1500,163,,FWD,5.9,20,60,,,,,,170,5,4.74,,7.6,,2WD,260949;260950,ria
 byd-song-ultra-i-pokolenie--69-elektro,byd-song-ultra-i-pokolenie,69 електро,ev,,,69 електро 326 к.с.,,326,none,,,,,,,,,,,,,,,none,2WD,262764,ria
@@ -4780,7 +4780,7 @@ buick-regal-iv-pokolenie--25-benzyn,buick-regal-iv-pokolenie,2.5 бензин,pe
 buick-regal-iv-pokolenie--30-benzyn,buick-regal-iv-pokolenie,3.0 бензин,petrol,sedan,mid,3.0 бензин 172 к.с.,3000,172,auto,,,,,,,,,,135,5,4.83,,,auto,2WD,245779,ria
 buick-regal-iv-pokolenie--38-benzyn,buick-regal-iv-pokolenie,3.8 бензин,petrol,sedan,mid,3.8 бензин 203–243 к.с.,3800,203,auto,,,,,,,,,,135,5,4.83,,,auto,2WD,245777;245778,ria
 buick-regal-5-pokolenie--20-benzyn,buick-regal-5-pokolenie,2.0 бензин,petrol,sedan,mid,2.0 бензин 259 к.с.,2000,259,manual,AWD,9.4,,,,,,,,135,5,4.83,,7.5,manual;auto,2WD,42826;115486,ria
-buick-regal-5-pokolenie--24-benzyn,buick-regal-5-pokolenie,2.4 бензин,petrol,sedan,mid,2.4 бензин,2400,,auto,,10.3,,,,,,,,135,5,4.83,,7.5,auto,2WD,27219;135658,ria
+buick-regal-5-pokolenie--24-benzyn,buick-regal-5-pokolenie,2.4 бензин,petrol,sedan,mid,2.4 бензин,2400,182,auto,,10.3,,,,,,,,135,5,4.83,,7.5,auto,2WD,27219;135658,ria
 buick-regal-6-e-pokolenie--20-benzyn,buick-regal-6-e-pokolenie,2.0 бензин,petrol,sedan,mid,2.0 бензин 250–252 к.с.,2000,250,auto,AWD,9.4,,,,,,,,135,5,4.83,,7.5,auto,2WD;AWD,147467;147468;245782,ria
 buick-regal-6-e-pokolenie--36-benzyn,buick-regal-6-e-pokolenie,3.6 бензин,petrol,sedan,mid,3.6 бензин 310 к.с.,3600,310,auto,AWD,,,,,,,,,135,5,4.83,,,auto,AWD,147469;147470,ria
 buick-rendezvous-i-pokolenie--34-benzyn,buick-rendezvous-i-pokolenie,3.4 бензин,petrol,,,3.4 бензин 187 к.с.,3400,187,auto,,,,,,,,,,,,,,,auto,2WD;AWD,245793;245794,ria
@@ -8906,7 +8906,7 @@ porsche-taycan-i-pokolenie-fl--4-elektro,porsche-taycan-i-pokolenie-fl,4 еле�
 porsche-taycan-i-pokolenie-fl--4s-elektro,porsche-taycan-i-pokolenie-fl,4S електро,ev,sedan,large,4S електро 544–598 к.с.,,598,none,RWD,18,,,105,520,642,WLTP,,125,4,4.96,,11.1,none,2WD,258844;261458,ria
 porsche-taycan-i-pokolenie-fl--89-elektro,porsche-taycan-i-pokolenie-fl,89 електро,ev,sedan,large,89 електро 408 к.с.,,408,none,RWD,16.6,,,89,480,590,WLTP,5.4,125,4,4.96,,11.1,none,2WD,258845,ria
 porsche-taycan-cross-turismo-i-pokolenie--elektro,porsche-taycan-cross-turismo-i-pokolenie,електро,ev,wagon,large,електро 884–952 к.с.,,884,none,RWD,,,,105,480,600,WLTP,,145,4,4.97,,11.1,none,2WD,258863;258864,ria
-porsche-taycan-cross-turismo-i-pokolenie--4-elektro,porsche-taycan-cross-turismo-i-pokolenie,4 електро,ev,wagon,large,4 електро 380–435 к.с.,,435,none,,21,,,,,,,,145,4,4.97,,11.1,none,2WD,254689;258855;258861,ria
+porsche-taycan-cross-turismo-i-pokolenie--4-elektro,porsche-taycan-cross-turismo-i-pokolenie,4 електро,ev,wagon,large,4 електро 380–435 к.с.,,435,none,,22.5,,,93.4,370,456,WLTP,,145,4,4.97,,11.1,none,2WD,254689;258855;258861,ria
 porsche-taycan-cross-turismo-i-pokolenie--4s-elektro,porsche-taycan-cross-turismo-i-pokolenie,4S електро,ev,wagon,large,4S електро 490–598 к.с.,,490,none,,,,,,,,,,145,4,4.97,,,none,2WD,254690;258862,ria
 porsche-taycan-cross-turismo-i-pokolenie--benzyn,porsche-taycan-cross-turismo-i-pokolenie,бензин,petrol,wagon,large,бензин 680–761 к.с.,,680,,RWD,,,,,,,,,145,4,4.97,,7.5,,2WD,152801;152802,ria
 porsche-taycan-cross-turismo-i-pokolenie--4-benzyn,porsche-taycan-cross-turismo-i-pokolenie,4 бензин,petrol,wagon,large,4 бензин 476 к.с.,,476,,,,,,,,,,,145,4,4.97,,,,2WD,152798,ria
@@ -9243,7 +9243,7 @@ seat-toledo-iii-pokolenie--20-benzyn,seat-toledo-iii-pokolenie,2.0 бензин,
 seat-el-born-i-pokolenie--58-elektro,seat-el-born-i-pokolenie,58 електро,ev,,,58 електро 204 к.с.,,204,none,,,,,,,,,,,,,,,none,2WD,144074,ria
 skoda-enyaq-iv-i-pokolenie--elektro,skoda-enyaq-iv-i-pokolenie,електро,ev,suv,mid,електро 280–299 к.с.,,299,none,AWD,,,,77,440,536,WLTP,,180,5,4.65,,11.1,none,AWD,147838;176354,ria
 skoda-enyaq-iv-i-pokolenie--50-elektro,skoda-enyaq-iv-i-pokolenie,50 електро,ev,suv,mid,50 електро 148 к.с.,,148,none,,,,,,,,,,180,5,4.65,,,none,2WD,147836,ria
-skoda-enyaq-iv-i-pokolenie--60-elektro,skoda-enyaq-iv-i-pokolenie,60 електро,ev,suv,mid,60 електро 179–204 к.с.,,204,none,,18,,,,,,,,180,5,4.65,,11.1,none,2WD,147840;176357;260581;260584,ria
+skoda-enyaq-iv-i-pokolenie--60-elektro,skoda-enyaq-iv-i-pokolenie,60 електро,ev,suv,mid,60 електро 179–204 к.с.,,204,none,,15.5,,,58,340,412,WLTP,,180,5,4.65,,11.1,none,2WD,147840;176357;260581;260584,ria
 skoda-enyaq-iv-i-pokolenie--80-elektro,skoda-enyaq-iv-i-pokolenie,80 електро,ev,suv,mid,80 електро 204 к.с.,,204,none,,,,,,,,,,180,5,4.65,,,none,2WD,147839;176356,ria
 skoda-enyaq-iv-i-pokolenie--80x-elektro,skoda-enyaq-iv-i-pokolenie,80X електро,ev,suv,mid,80X електро 265 к.с.,,265,none,AWD,,,,,,,,,180,5,4.65,,,none,AWD,147837;176355,ria
 skoda-enyaq-iv-i-pokolenie--85-elektro,skoda-enyaq-iv-i-pokolenie,85 електро,ev,suv,mid,85 електро 286 к.с.,,286,none,,,,,,,,,,180,5,4.65,,,none,2WD,260582;260585,ria

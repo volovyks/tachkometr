@@ -80,7 +80,8 @@ def main():
             cands.insert(0, next(o for o in old if o["engine_id"] == e["engine_id"]))
         for o in cands:
             for k in ef:
-                if k not in SKIP and not e.get(k) and o.get(k):
+                # потужність, якої немає в модифікаціях RIA (xDrive335i, Regal 2.4), дописана вручну — лишаємо
+                if (k not in SKIP or k == "hp") and not e.get(k) and o.get(k):
                     e[k] = o[k]
                     restored += 1
     write("engines.csv", es, list(es[0]))
