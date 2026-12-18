@@ -278,13 +278,27 @@ a.est{text-decoration:underline dotted; text-underline-offset:2px} a.est:hover{c
 .cmpbar .cbl{font-size:.78rem; color:var(--muted)}
 .cmpbar .segs button{padding:.35rem .7rem; min-width:2.2rem; font-size:.88rem}
 .cmpbar .cbact{margin-left:auto; display:flex; gap:.8rem; align-items:center}
+/* sharing one's list is the way the site spreads, so it is the one filled button on the comparison */
+.phead{display:flex; align-items:center; justify-content:space-between; gap:.6rem 1rem; flex-wrap:wrap}
+.phead h2{margin:0}
+.shareb{display:inline-flex; align-items:center; justify-content:center; gap:.55rem; min-height:42px; padding:.5rem 1.1rem; border-radius:10px; border:1.5px solid var(--accent); background:var(--accent); color:#1b1b1b; font:inherit; font-weight:650; font-size:.95rem; cursor:pointer; box-shadow:0 2px 10px var(--accent-soft)}
+.shareb:hover{filter:brightness(1.06)}
+.shareb:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.shareb .i{width:1.15em; height:1.15em; flex:none}
+.shareb .sn{font-weight:500; padding:.05rem .5rem; border-radius:99px; background:rgba(0,0,0,.12); font-size:.85rem}
+.shareb .sn:empty{display:none}
+.shareb.done{background:transparent; color:var(--ink); box-shadow:none}
+.shareb.done .sn{display:none}
+.sharehint{margin:.35rem 0 .2rem; text-align:right; font-size:.8rem; color:var(--muted)}
 .cmpbar .linkb{background:none; border:0; padding:0; color:var(--muted); text-decoration:underline; cursor:pointer; font:inherit; font-size:.85rem}
 @media (max-width:699px){
   .cmpbar{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:.55rem .7rem; padding:0 0 .2rem}
   .cmpbar .cbg:nth-child(1), .cmpbar .cbg:nth-child(2), .cmpbar .cbact{grid-column:1 / -1}
   .cmpbar .cbg{gap:.2rem} .cmpbar .cbl{font-size:.74rem}
   .cmpbar .segs button{padding:.3rem .2rem; min-height:36px; font-size:.84rem; white-space:nowrap}
-  .cmpbar .cbact{margin:0; justify-content:space-between}
+  .cmpbar .cbact{margin:0; justify-content:flex-end}
+  .shareb{width:100%}
+  .sharehint{text-align:center}
 }
 .settings{max-width:760px}
 .bhead{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.3rem 1rem}
@@ -892,10 +906,12 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
       <div class="cmpbar full" id="cmpBar">
         <div class="cbg"><span class="cbl">Володіння, років</span><div class="segs" role="group" aria-label="Скільки років володітимете"><button type="button" data-years="1">1</button><button type="button" data-years="2">2</button><button type="button" data-years="3">3</button><button type="button" data-years="4">4</button><button type="button" data-years="5">5</button><button type="button" data-years="7">7</button><button type="button" data-years="10">10</button></div></div>
         <div class="cbg"><span class="cbl">Км на рік, тис.</span><div class="segs" role="group" aria-label="Кілометрів на рік"><button type="button" data-km="5000">5</button><button type="button" data-km="10000">10</button><button type="button" data-km="15000">15</button><button type="button" data-km="20000">20</button><button type="button" data-km="30000">30</button></div></div>
-        <div class="cbact"><button type="button" class="btn ib" id="shareCmp"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span class="sl">Поділитися</span></button><button type="button" class="linkb ib" data-goto="settings"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg>Усі налаштування</button></div>
+        <div class="cbact"><button type="button" class="linkb ib" data-goto="settings"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg>Усі налаштування</button></div>
       </div>
       <div class="panel full">
-        <h2><svg class="i hi" aria-hidden="true"><use href="#i-wallet"/></svg><span id="cmpHead">Вартість на рік</span><button type="button" class="hq" data-help="total" aria-label="Пояснення">?</button></h2>
+        <div class="phead"><h2><svg class="i hi" aria-hidden="true"><use href="#i-wallet"/></svg><span id="cmpHead">Вартість на рік</span><button type="button" class="hq" data-help="total" aria-label="Пояснення">?</button></h2>
+        <button type="button" class="shareb" id="shareCmp" aria-describedby="shareHint"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span class="sl">Поділитися підбіркою</span><span class="sn" id="shareN"></span></button></div>
+        <p class="sharehint" id="shareHint">За посиланням друзі побачать саме ці авто і скільки кожне коштує.</p>
         <p class="sub" id="rankSub"></p>
         <span id="rankCount" hidden></span>
         <div class="rank" id="rank"></div>
@@ -2497,6 +2513,7 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
     $("blendOut").textContent = "У середньому ви платите " + unitPrice(elecBlend(state.shared)) + " за кВт·год";
     var nSt = state.cars.filter(function(c){ return c.star; }).length;
     $("tabCount").textContent = nSt ? String(nSt) : "";
+    $("shareN").textContent = nSt ? nSt + " авто" : "";
     $("cmpEmpty").hidden = nSt > 0; $("vizArea").hidden = nSt === 0;
     var e = carById(state.editing);
     if (e && $("details").open) openDetails(e.id);
@@ -2597,14 +2614,18 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
   SHARED_IDS.forEach(function(k){ if (k === "night") $(k).addEventListener("change", function(){ state.shared.night = $(k).checked ? 1 : 0; render(); }); else $(k).addEventListener("input", function(){ state.shared[k] = fromShown(k, numOf($(k).value)); render(); }); });
   $("currency").addEventListener("change", function(){ if (!RATES[$("currency").value]) return; state.currency = $("currency").value; state.filter.price = []; fillShared(); describeBuiltIn(); render(); });
   $("shareCmp").addEventListener("click", function(){
-    var b = $("shareCmp"), ids = selectedCars().map(function(c){ return c.id; }); if (!ids.length) return;
+    var b = $("shareCmp"), cars = selectedCars(), ids = cars.map(function(c){ return c.id; }); if (!ids.length) return;
     var url = location.origin + location.pathname + "#compare=" + ids.map(encodeURIComponent).join(",");
+    // the message names the cars, so whoever gets it sees it is a list of cars to look at, not an ad for the site
+    var names = cars.slice(0, 3).map(function(c){ return c.name; }).join(", ") + (cars.length > 3 ? " і ще " + (cars.length - 3) : "");
+    var text = "Моя підбірка авто: " + names + ". Скільки кожне реально коштує на рік, у ТачкоМетрі:";
     // feedback on every press: the label blinks off and back, and the timer restarts
-    var lb = b.querySelector(".sl"), done = function(t){ clearTimeout(b._t); lb.textContent = "…"; setTimeout(function(){ lb.textContent = t; }, 120); b._t = setTimeout(function(){ lb.textContent = "Поділитися"; }, 2200); };
-    var copy = function(){ if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ done("Скопійовано (" + ids.length + " авто)"); }, function(){ prompt("Посилання на порівняння:", url); }); else prompt("Посилання на порівняння:", url); };
+    var lb = b.querySelector(".sl"), done = function(t){ clearTimeout(b._t); lb.textContent = "…"; setTimeout(function(){ lb.textContent = t; b.classList.add("done"); }, 120); b._t = setTimeout(function(){ lb.textContent = "Поділитися підбіркою"; b.classList.remove("done"); }, 2600); };
+    var copy = function(){ if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ done("Посилання скопійовано, надішліть його"); }, function(){ prompt("Посилання на вашу підбірку:", url); }); else prompt("Посилання на вашу підбірку:", url); };
+    gcEvent("share/compare", String(ids.length));
     if (navigator.share && matchMedia("(pointer:coarse)").matches){
       if (b._sharing) return; b._sharing = true;
-      navigator.share({title:"Порівняння в ТачкоМетрі", url:url}).catch(function(e){ if (!e || e.name !== "AbortError") copy(); }).then(function(){ b._sharing = false; });
+      navigator.share({title:"Моя підбірка авто в ТачкоМетрі", text:text, url:url}).catch(function(e){ if (!e || e.name !== "AbortError") copy(); }).then(function(){ b._sharing = false; });
       return; }
     copy();
   });
@@ -2735,7 +2756,7 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
       state.cars.forEach(function(c){ c.star = ids.indexOf(c.id) >= 0; });
       var lost = prev.filter(function(x){ return ids.indexOf(x) < 0; }).length;
       sharedPrev = lost ? prev : null;
-      $("sharedNoteText").textContent = "Порівняння за посиланням: " + ids.length + " авто.";
+      $("sharedNoteText").textContent = "Підбірка за посиланням: " + ids.length + " авто.";
       $("sharedUndo").textContent = "Повернути мій список (" + prev.length + ")";
       $("sharedUndo").hidden = !lost; $("sharedNote").hidden = !lost;
       save(); try { history.replaceState(null, "", "#compare"); } catch(e){} setTab("compare", true); render(); return true; }
