@@ -6,12 +6,12 @@ cars.csv stays the file people edit; cars.min.json is built from it and must not
   python3 scripts/build_site_data.py           # writes cars.min.json
   python3 scripts/build_site_data.py --check   # exits 1 if cars.min.json is missing or out of date
 
-The packing is lossless: index.html turns the file back into exactly the rows of cars.csv.
+The packing is lossless: app.js turns the file back into exactly the rows of cars.csv.
   * columns are stored one after another instead of row by row, so gzip finds the repeats;
   * a number is written as a JSON number only when JavaScript's String() gives the same text back;
   * a column with few distinct values is stored as a dictionary plus indexes;
   * "name" is left out where it equals "<brand> <model> <modification> (<generation>)", the rule
-    index.html uses to rebuild it.
+    app.js uses to rebuild it.
 """
 import csv, hashlib, io, json, re, sys
 from pathlib import Path

@@ -1,7 +1,8 @@
-# 0–100 з відкритого вивантаження autoevolution.com (github.com/ilyasozkurt/automobile-models-and-specs).
-# Зіставлення: марка+модель, рік у межах покоління ±1, потужність ±5%, пальне. Перевірка на наших рядках з 0–100:
-# медіанна розбіжність 1.6%. Запуск: розпакувати automobiles.csv.zip у /tmp/ext/csv/, потім цей скрипт;
-# результат (id рядка, 0–100) — у /home/user/tools/ae_matches.csv, далі медіана на мотор у engines.csv.
+# One-off, already done (April 2026); kept as a record of where accel_0_100_s came from.
+# 0-100 km/h times from the open autoevolution.com export (github.com/ilyasozkurt/automobile-models-and-specs).
+# Matching: brand+model, year within the generation +-1, power +-5%, fuel. Checked against our rows that had 0-100:
+# median difference 1.6%. Run: unzip automobiles.csv.zip into /tmp/ext/csv/, then this script;
+# the result (row id, 0-100) goes to /home/user/tools/ae_matches.csv, then the median per engine into engines.csv.
 import csv,json,re,collections,sys,unicodedata
 csv.field_size_limit(10**9)
 D='/tmp/ext/csv/'
@@ -13,7 +14,7 @@ for x in csv.reader(open(D+'automobiles.csv')):
   if m:
     y2=m.group(3); y2=2026 if y2=='Present' else int(y2 or m.group(2))
     autos[x[0]]=(m.group(1).lower(),int(m.group(2)),y2); continue
-  m=re.match(r'(\d{4}) (.*?) Photos',t)  # "2019 BMW 3 Series Touring (G21) Photos": рік початку, кінець невідомий
+  m=re.match(r'(\d{4}) (.*?) Photos',t)  # "2019 BMW 3 Series Touring (G21) Photos": start year, end unknown
   if m: autos[x[0]]=(m.group(2).lower(),int(m.group(1)),int(m.group(1))+6)
 FUEL={'gasoline':'petrol','diesel':'diesel','electric':'ev','hybrid':'hybrid'}
 idx=collections.defaultdict(list); bad=0; tot=0

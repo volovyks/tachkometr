@@ -81,7 +81,7 @@ def main():
                        f"за курсом близько {fmt_uah(round(usd, 1))} грн за долар.")
     DEFAULTS.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(d["pricesNote"])
-    print("Збережено в defaults.json. Перевірте: git diff defaults.json && node --test "tests/*.test.js"")
+    print("Збережено в defaults.json. Перевірте: git diff defaults.json && node --test 'tests/*.test.js'")
 
 
 if __name__ == "__main__":

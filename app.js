@@ -1,0 +1,2020 @@
+(function(){
+  var KEY = "car-true-cost-v4";
+  var SHARED_IDS = ["years","km","gbo","fuelPrice","dieselPrice","lpgPrice","elecPrice","pubPrice","homeShare","night","kasko","parkMonth","cityShare","svcMode"]; // the only settings a user changes; everything else in state.shared is a fixed default
+  var AUTO_FIELDS = {ins:1, maint:1, tires:1, swap:1}; // blank in the table = filled in by rule
+  var FUELS = {petrol:"Бензин", diesel:"Дизель", lpg:"Газ", hybrid:"Гібрид", phev:"Плагін-гібрид", ev:"Електро"};
+  var FUEL_COLOR = {petrol:"var(--f-petrol)", diesel:"var(--f-diesel)", lpg:"var(--f-lpg)", hybrid:"var(--f-hybrid)", phev:"var(--f-phev)", ev:"var(--f-ev)"};
+  var BODIES = {suv:"Кросовер", hatch:"Хетчбек", wagon:"Універсал", liftback:"Ліфтбек", sedan:"Седан", coupe:"Купе", mpv:"Мінівен", pickup:"Пікап"};
+  var SIZES = {small:"Малий", compact:"Компактний", mid:"Середній", large:"Великий", offroad:"Позашляховик"};
+  var SIZE_W = {small:28, compact:33, mid:38, large:44, offroad:38};
+  // one "Тип" filter instead of separate body and size filters
+  var TYPES = {"suv-small":["Кросовер малий","suv","small"], "suv-compact":["Кросовер компактний","suv","compact"], "suv-mid":["Кросовер середній","suv","mid"], "suv-large":["Кросовер великий","suv","large"], "suv-offroad":["Позашляховик","suv","offroad"],
+    "hatch-small":["Хетчбек малий","hatch","small"], "hatch-compact":["Хетчбек компактний","hatch","compact"], "hatch-mid":["Хетчбек середній","hatch","mid"],
+    "wagon-small":["Універсал малий","wagon","small"], "wagon-compact":["Універсал компактний","wagon","compact"], "wagon-mid":["Універсал середній","wagon","mid"], "wagon-large":["Універсал великий","wagon","large"],
+    "liftback-compact":["Ліфтбек компактний","liftback","compact"], "liftback-mid":["Ліфтбек середній","liftback","mid"], "liftback-large":["Ліфтбек великий","liftback","large"],
+    "sedan-small":["Седан малий","sedan","small"], "sedan-compact":["Седан компактний","sedan","compact"], "sedan-mid":["Седан середній","sedan","mid"], "sedan-large":["Седан великий","sedan","large"],
+    "mpv":["Мінівен","mpv","large"], "coupe":["Купе","coupe","compact"], "pickup":["Пікап","pickup","large"]};
+  // labels start with the body, then the size, so the filter reads alphabetically by body with sizes small to large inside
+  var SIZE_ORDER = {small:0, compact:1, mid:2, large:3, offroad:4};
+  var TYPE_LABELS = {}; Object.keys(TYPES).sort(function(a, b){
+    var la = TYPES[a][0].split(" ")[0], lb = TYPES[b][0].split(" ")[0];
+    return la.localeCompare(lb, "uk") || SIZE_ORDER[TYPES[a][2]] - SIZE_ORDER[TYPES[b][2]]; }).forEach(function(k){ TYPE_LABELS[k] = TYPES[k][0]; });
+  function typeOf(c){ var sz = SIZES[c.size] ? c.size : defaultSize(c.body);
+    if (c.body === "mpv" || c.body === "coupe" || c.body === "pickup") return c.body;
+    if (c.body === "hatch") return sz === "small" || sz === "compact" ? "hatch-" + sz : "hatch-mid";
+    if (c.body === "wagon") return "wagon-" + (sz === "offroad" ? "large" : sz);
+    if (c.body === "liftback") return "liftback-" + (sz === "small" ? "compact" : sz === "offroad" ? "large" : sz);
+    if (c.body === "sedan") return "sedan-" + (sz === "offroad" ? "large" : sz);
+    if (c.body === "suv") return "suv-" + sz;
+    return null; }
+  function defaultSize(body){ return body === "sedan" || body === "liftback" ? "mid" : body === "pickup" || body === "mpv" ? "large" : "compact"; }
+  function classLabel(c){
+    var sz = SIZES[c.size] ? c.size : defaultSize(c.body);
+    if (c.body === "suv" && sz === "offroad") return "Позашляховик";
+    if (c.body === "pickup" && sz === "large") return "Повнорозмірний пікап";
+    if (c.body === "coupe" && sz === "small") return "Малий родстер";
+    var adj = {small:"Малий", compact:"Компактний", mid:"Середній", large:"Великий", offroad:"Позашляховий"}[sz] || "";
+    if (c.body === "coupe") adj = {small:"Мале", compact:"Компактне", mid:"Середнє", large:"Велике", offroad:"Велике"}[sz] || "";
+    var noun = {suv:"кросовер", hatch:"хетчбек", wagon:"універсал", liftback:"ліфтбек", sedan:"седан", coupe:"купе", mpv:"мінівен", pickup:"пікап"}[c.body] || "авто";
+    return adj + " " + noun;
+  }
+  // the type filter is two rows: body (with off-roaders as their own body) and size; mpv, pickup and coupe take their size from TYPES
+  var BODY_F = {suv:"Кросовер", offroad:"Позашляховик", sedan:"Седан", hatch:"Хетчбек", liftback:"Ліфтбек", wagon:"Універсал", mpv:"Мінівен", pickup:"Пікап", coupe:"Купе"};
+  var SIZE_F = {small:"Малий", compact:"Компактний", mid:"Середній", large:"Великий"};
+  function bodyF(c){ if (c._bfk === c.body + c.size) return c._bf; var t = typeOf(c); c._bfk = c.body + c.size; c._bf = !t ? null : t === "suv-offroad" ? "offroad" : TYPES[t][1]; return c._bf; }
+  function sizeF(c){ if (c._sfk === c.body + c.size) return c._sf; var t = typeOf(c), z = t ? TYPES[t][2] : null; c._sfk = c.body + c.size; c._sf = z === "offroad" ? "large" : z; return c._sf; }
+  var COUNTRY_UA = {Japan:"Японія", Germany:"Німеччина", USA:"США", Korea:"Корея", China:"Китай", Italy:"Італія", France:"Франція", Sweden:"Швеція", UK:"Велика Британія", Czechia:"Чехія", Spain:"Іспанія", Romania:"Румунія", Ukraine:"Україна", Other:"Інше"};
+  function driveUa(d){ if (!d) return ""; var m = {FWD:"передній", RWD:"задній", AWD:"повний", "4WD":"повний"}; return m[String(d).toUpperCase()] || d; }
+  function yearsUa(n){ n = Math.round(n*10)/10; if (!Number.isInteger(n)) return plain(n) + " року"; var m10 = n % 10, m100 = n % 100; return n + (m10 === 1 && m100 !== 11 ? " рік" : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? " роки" : " років"); }
+  var BRAND_COUNTRY = {"Alfa Romeo":"Italy", Fiat:"Italy", Abarth:"Italy", Jeep:"USA", Ford:"USA", Chevrolet:"USA", Tesla:"USA", Rivian:"USA", Lincoln:"USA", Cadillac:"USA", Dodge:"USA", Ram:"USA", Chrysler:"USA", Fisker:"USA",
+    Nissan:"Japan", Honda:"Japan", Acura:"Japan", Toyota:"Japan", Lexus:"Japan", Mazda:"Japan", Subaru:"Japan", Mitsubishi:"Japan", Suzuki:"Japan", Isuzu:"Japan", Infiniti:"Japan",
+    BMW:"Germany", Audi:"Germany", VW:"Germany", Mercedes:"Germany", Opel:"Germany", Porsche:"Germany", Mini:"UK", Jaguar:"UK", "Land Rover":"UK", "Range Rover":"UK",
+    Hyundai:"Korea", Kia:"Korea", Genesis:"Korea", Volvo:"Sweden", Polestar:"Sweden", Renault:"France", Peugeot:"France", "Citro\u00ebn":"France", Dacia:"Romania", Skoda:"Czechia", Cupra:"Spain",
+    MG:"China", Zeekr:"China", Xpeng:"China", BYD:"China", Smart:"China", Nio:"China", Avatr:"China", Geely:"China", Leapmotor:"China", Haval:"China", Chery:"China", Changan:"China", Xiaomi:"China",
+    GMC:"USA", Buick:"USA", Seat:"Spain", DS:"France", SsangYong:"Korea", KGM:"Korea", "Lynk & Co":"China", "Li Auto":"China", Omoda:"China", Jaecoo:"China", Exeed:"China", Tank:"China", Wey:"China", Ora:"China", GWM:"China", Voyah:"China", Denza:"China", Deepal:"China", Aito:"China", Hongqi:"China", Wuling:"China", Daewoo:"Korea", ZAZ:"Ukraine", Lancia:"Italy", "Great Wall":"China"};
+  var BRAND_ALIAS = {"Range Rover":"Land Rover", KGM:"SsangYong"};
+  var BRANDS_SORTED = Object.keys(BRAND_COUNTRY).sort(function(a, b){ return b.length - a.length; });
+  var BRAND_CACHE = {};
+  function brandOf(c){ if (c.brand) return BRAND_COUNTRY[c.brand] || BRAND_ALIAS[c.brand] ? (BRAND_ALIAS[c.brand] || c.brand) : "Other";
+    var n = String(c.name); if (BRAND_CACHE[n]) return BRAND_CACHE[n]; var res = "Other";
+    for (var i = 0; i < BRANDS_SORTED.length; i++){ var b = BRANDS_SORTED[i]; if (n.indexOf(b) === 0 && (n.length === b.length || /[\s,/]/.test(n.charAt(b.length)) || (b === "MG" && /\d/.test(n.charAt(2))))){ res = BRAND_ALIAS[b] || b; break; } }
+    BRAND_CACHE[n] = res; return res; }
+  function countryOf(c){ var b = brandOf(c); return BRAND_COUNTRY[b] || "Other"; }
+  var BRANDS = {}; Object.keys(BRAND_COUNTRY).sort(function(a, b){ return a.localeCompare(b); }).forEach(function(b){ if (!BRAND_ALIAS[b]) BRANDS[b] = b; }); BRANDS.Other = "Інші";
+  var COUNTRIES = {Japan:"Japan", Germany:"Germany", USA:"USA", Korea:"Korea", China:"China", Italy:"Italy", France:"France", Sweden:"Sweden", UK:"UK", Czechia:"Czechia", Spain:"Spain", Romania:"Romania", Ukraine:"Ukraine", Other:"Other"};
+  var BAND_EDGES = {USD:[10000,15000,20000,30000], EUR:[10000,15000,20000,30000], UAH:[500000,700000,1000000,1500000]};
+  function priceBands(){ var c = cur(), e = BAND_EDGES[c], r = RATES[c], u = function(v){ return v/r; };
+    var L = c === "UAH" ? ["до 500 тис. грн","500–700 тис. грн","700 тис.–1 млн грн","1–1.5 млн грн","від 1.5 млн грн"]
+      : (function(s){ return ["до " + s + "10 тис.", s + "10–15 тис.", s + "15–20 тис.", s + "20–30 тис.", "від " + s + "30 тис."]; })(CUR_SYM[c]);
+    return [[L[0],0,u(e[0])],[L[1],u(e[0]),u(e[1])],[L[2],u(e[1]),u(e[2])],[L[3],u(e[2]),u(e[3])],[L[4],u(e[3]),1e12]]; }
+  var ACC_BANDS = [["до 6 с",0,6],["6–8 с",6,8],["8–10 с",8,10],["10 с+",10,1e9]];
+  var HP_BANDS = [["under 120 hp",0,120],["120–180",120,180],["180–250",180,250],["250+",250,1e9]];
+  var HORIZON = 10;
+
+  function C(id, name, fuel){
+    return {id:id, name:name, year:0, fuel:fuel, body:"sedan", size:"", value:0, checked:"", dep:0, swap:null, cons:0, consE:0, evShare:0, ins:null, maint:null, rep:0, tires:null, hp:0, acc:0, star:false, tags:[], drive:"", engine:"", batt:0, range:0, clear:0, seats:0, len:0};
+  }
+  // running costs filled in by rule where the table leaves them blank
+  // Estimate rules; replaced by defaults.json when it loads.
+  var RULES = {osagoUah:{uptoCc1600:3100, uptoCc2000:3500, uptoCc3000:3600, overCc3000:5100, ev:3100}, insurance:{base:50, baseEv:50, pricePer:400}, servicing:{small:180, compact:220, mid:260, large:320, offroad:340, evSmall:100, evCompact:120, evMid:140, evLarge:170, premium:1.7, premiumEv:1.4, diesel:1.15, hybrid:0.9, bigEngine:1.2, bigEngineCc:3000}, tyres:{base:150, baseEv:190, pricePer:200, suvExtra:30}};
+  var PREMIUM_BRANDS = ["BMW","Mercedes","Audi","Lexus","Volvo","Land Rover","Range Rover","Jaguar","Porsche","Infiniti","Acura","Genesis","Cadillac","Lincoln","Alfa Romeo","Maserati","DS"];
+  // planned servicing per year at refKm, independent-garage prices: by size class and brand, not by the car's price
+  function maintCost(c){
+    var R = RULES.servicing, sz = SIZES[c.size] ? c.size : defaultSize(c.body), ev = c.fuel === "ev", cls;
+    if (c.body === "pickup") cls = "offroad";
+    else if (c.body === "suv") cls = {small:"compact", compact:"mid", mid:"large", large:"large", offroad:"offroad"}[sz];
+    else cls = {small:"small", compact:"compact", mid:"mid", large:"large", offroad:"offroad"}[sz];
+    cls = cls || "compact";
+    var base = ev ? R[{small:"evSmall", compact:"evCompact", mid:"evMid", large:"evLarge", offroad:"evLarge"}[cls]] : R[cls];
+    var n = String(c.name), prem = PREMIUM_BRANDS.some(function(b){ return n.indexOf(b) === 0 && /^($|[\s,\-/])/.test(n.slice(b.length)); });
+    var m = prem ? (ev ? R.premiumEv : R.premium) : 1;
+    if (c.fuel === "diesel") m *= R.diesel;
+    if (c.fuel === "hybrid" || c.fuel === "phev") m *= R.hybrid;
+    if (!ev && c.cc > R.bigEngineCc) m *= R.bigEngine;
+    return Math.round(base * m);
+  }
+  var PREV_STARRED_10 = ["leaf", "cybertruck", "octavia-a7-17"]; // default stars in format 10
+  var PREV_STARRED = []; // default stars before format 10; browsers saved before then keep them
+  function applyBackendDefaults(d){
+    if (!d || typeof d !== "object") return false;
+    [d.settings, d.builtIn].forEach(function(o){ if (o && typeof o === "object") Object.keys(o).forEach(function(k){ if (!(k in DEFAULTS.shared)) return; if (Array.isArray(o[k]) && Array.isArray(DEFAULTS.shared[k]) && o[k].every(function(x){ return isFinite(+x); })) DEFAULTS.shared[k] = o[k].map(Number); else if (isFinite(+o[k])) DEFAULTS.shared[k] = +o[k]; }); });
+    var er = d.estimateRules;
+    if (er && er.servicing && Array.isArray(er.servicing.premiumBrands)) PREMIUM_BRANDS = er.servicing.premiumBrands.map(String);
+    if (er && typeof er === "object") Object.keys(RULES).forEach(function(g){ if (er[g] && typeof er[g] === "object") Object.keys(RULES[g]).forEach(function(k){ if (isFinite(+er[g][k]) && (k.indexOf("pricePer") !== 0 || +er[g][k] > 0)) RULES[g][k] = +er[g][k]; }); });
+    if (typeof d.pricesNote === "string") $("pricesNote").textContent = d.pricesNote;
+    if (typeof d.feedbackUrl === "string" && /^https:\/\//.test(d.feedbackUrl)){ $("fbLink").href = d.feedbackUrl; $("fbWrap").hidden = false;
+      document.querySelectorAll("[data-fb]").forEach(function(a){ a.href = d.feedbackUrl; a.hidden = false; }); }
+    var upd = /^(\d{4})-/.exec(String(d.updated || "")); if (upd) NOW_YEAR = +upd[1]; // ages are counted from the year of the price data
+    if (d.popularity && typeof d.popularity === "object") POP = d.popularity;
+    if (Array.isArray(d.previousStarred)) PREV_STARRED = d.previousStarred.map(String);
+    var cu = d.currency;
+    if (cu && typeof cu === "object"){
+      if (cu.rates && typeof cu.rates === "object") Object.keys(RATES).forEach(function(k){ if (isFinite(+cu.rates[k]) && +cu.rates[k] > 0) RATES[k] = +cu.rates[k]; });
+      if (RATES[cu["default"]]) DEFAULTS.currency = cu["default"];
+      if (typeof cu.note === "string") RATES_NOTE = cu.note;
+    }
+    applyLaw(d.law);
+    if (typeof d.updated === "string") PRICES_ASOF = d.updated;
+    return true;
+  }
+  // amounts set by law in hryvnias: they change on 1 January, so each year has its own line and the site takes the line for today's year
+  var LAW = {luxListYear:2026, luxTaxUah:25000};
+  function lawFor(byYear, year){ var best = null; Object.keys(byYear || {}).forEach(function(y){ if (+y <= year && (best === null || +y > +best)) best = y; }); return best === null ? null : byYear[best]; }
+  function applyLaw(law){
+    if (!law || typeof law !== "object") return;
+    if (isFinite(+law.luxListYear) && +law.luxListYear > 0) LAW.luxListYear = +law.luxListYear;
+    if (isFinite(+law.luxTaxUah) && +law.luxTaxUah > 0){ LAW.luxTaxUah = +law.luxTaxUah; DEFAULTS.shared.luxTax = Math.round(LAW.luxTaxUah / RATES.UAH); }
+    // the luxury-tax threshold of the list in use: 375 minimum wages on 1 January of the list's year
+    var ly = law.byYear && law.byYear[String(LAW.luxListYear)];
+    if (ly && isFinite(+ly.minWageUah)) DEFAULTS.shared.luxMin = Math.round(375 * +ly.minWageUah / RATES.UAH / 100) * 100;
+    var y = lawFor(law.byYear, new Date().getFullYear()), k = Array.isArray(law.pensionLivingWages) ? law.pensionLivingWages.map(Number) : null;
+    // pension levy bands: 165 and 290 living wages (for able-bodied persons) on 1 January of the year the car is registered
+    if (y && isFinite(+y.livingWageUah) && k && k.length === 2 && k.every(isFinite)) DEFAULTS.shared.pensionUah = k.map(function(n){ return n * +y.livingWageUah; });
+  }
+  // the date of the fuel prices and exchange rates, from defaults.json "updated"
+  var PRICES_ASOF = "2026-12-16";
+  var MONTHS_GEN = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+  var MONTHS_NOM = ["січень","лютий","березень","квітень","травень","червень","липень","серпень","вересень","жовтень","листопад","грудень"];
+  function asOf(kind){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(PRICES_ASOF); if (!m) return "";
+    return kind === "month" ? MONTHS_NOM[+m[2] - 1] + " " + m[1] : +m[3] + " " + MONTHS_GEN[+m[2] - 1] + " " + m[1]; }
+  function describeBuiltIn(){
+    var b = (typeof state !== "undefined" && state && state.shared) || DEFAULTS.shared;
+    $("builtInText").textContent = "найважливіше з них — дохідність депозиту, з яким порівнюємо: " + plain(b.rate) + "% на рік (якби поставити 0% чи 9%, сума за рік змінилася б у середньому на ≈10%, а дорогі авто піднялися б чи опустилися в рейтингу). Решта впливає мало: при купівлі ви разово витрачаєте " + money(b.swapIce) + " (переоформлення й перші дрібниці), для електромобіля чи плагін-гібрида " + money(b.swapEv) + ", бо сюди входить домашня зарядна станція; при продажу втрачаєте " + plain(b.sellPct) + "% ціни на торгу чи перекупі; електромобіль бере з розетки на ≈" + plain(b.evExtra) + "% більше за паспорт (втрати при зарядці й обігрів узимку); платних доріг і кредиту не рахуємо.";
+  }
+  function ruleCost(c, k){
+    var p = c.value || 0, ev = c.fuel === "ev";
+    var R = RULES;
+    if (k === "ins") return Math.round((ev ? R.insurance.baseEv : R.insurance.base) + p/R.insurance.pricePer);
+    if (k === "tires") return Math.round((ev ? R.tyres.baseEv : R.tyres.base) + p/R.tyres.pricePer + ((c.body === "suv" || c.body === "pickup") ? R.tyres.suvExtra : 0));
+    if (k === "swap") return ev || c.fuel === "phev" ? state.shared.swapEv : state.shared.swapIce;
+    return 0;
+  }
+  function isAuto(c, k){ return AUTO_FIELDS[k] && (c[k] === null || c[k] === undefined || c[k] === ""); }
+  // engine size in cm³: the engine_cc column, or read from the engine text or the name ("1.5 бензин" -> 1500)
+  function engineCc(c){
+    if (c.cc > 0) return c.cc;
+    var m = /(?:^|[^\d.])(\d\.\d)(?![\d.])/.exec((c.engine || "") + " " + c.name);
+    return m ? Math.round(parseFloat(m[1])*1000) : 0;
+  }
+  // compulsory motor insurance (ОСЦПВ), Ukraine-average prices in hryvnias by engine size; null when the engine size is unknown
+  function osagoUsd(c){
+    var O = RULES.osagoUah, cc = engineCc(c), uah;
+    if (c.fuel === "ev") uah = O.ev;
+    else if (!cc) return null;
+    else uah = cc <= 1600 ? O.uptoCc1600 : cc <= 2000 ? O.uptoCc2000 : cc <= 3000 ? O.uptoCc3000 : O.overCc3000;
+    return Math.round(uah / RATES.UAH);
+  }
+  function cost(c, k){ if (k === "maint") return maintCost(c); if (k === "ins"){ var o = osagoUsd(c); if (o !== null) return o; } return isAuto(c, k) ? ruleCost(c, k) : +c[k] || 0; }
+  function winterRange(c){ return Math.round(c.range * 0.7 / 10) * 10; }
+  var RANGE_STD = {WLTP:"європейський лабораторний цикл", EPA:"американський цикл, найближчий до реального", CLTC:"китайський цикл, найоптимістичніший", NEDC:"старий європейський цикл, дуже оптимістичний"};
+  function rangeLine(c){ return (c.rangeOff > 0 ? c.rangeOff + " / " : "") + c.range + " / ❄ " + winterRange(c) + " км"; } // official / real / winter
+  function rangeHelp(c){
+    return (c.rangeOff > 0 ? c.rangeOff + " км — офіційно" + (c.rangeStd ? " за " + c.rangeStd + (RANGE_STD[c.rangeStd] ? " (" + RANGE_STD[c.rangeStd] + ")" : "") : "") + ", як в оголошеннях. " : "") +
+      c.range + " км — реально в змішаному режимі (місто й траса) у помірну погоду. " +
+      "❄ " + winterRange(c) + " км — взимку з обігрівом, приблизно на 30% менше. Для вживаного авто зі зношеною батареєю всі цифри нижчі.";
+  }
+  function insNote(c){ return osagoUsd(c) !== null ? " (ОСЦПВ)" : isAuto(c, "ins") ? " (оцінка)" : ""; }
+  // ---- car data: read from cars.csv, the table served with this page ----
+  var CSV_COLS = {id:"id", name:"name", year:"year", fuel:"fuel", body:"body", size:"size", price_usd:"value", price_checked:"checked", depreciation_pct_per_year:"dep",
+    fuel_use_per_100km:"cons", phev_kwh_per_100km:"consE", phev_electric_share_pct:"evShare", repairs_usd:"rep",
+    hp:"hp", accel_0_100_s:"acc", drive:"drive", engine:"engine", battery_kwh:"batt", range_km:"range", range_official_km:"rangeOff", range_standard:"rangeStd", clearance_mm:"clear", seats:"seats", length_m:"len", new_price_usd:"newPrice", engine_cc:"cc", lux_tax_max_age:"luxAge", brand:"brand", model:"model", generation:"gen", modification:"mod", gearbox:"gear", ria:"ria"};
+  var CSV_ORDER = ["id","starred","tags","name","year","fuel","body","size","price_usd","price_checked","depreciation_pct_per_year","fuel_use_per_100km","phev_kwh_per_100km","phev_electric_share_pct","repairs_usd","hp","accel_0_100_s","drive","engine","battery_kwh","range_km","range_official_km","range_standard","clearance_mm","seats","length_m","notes","new_price_usd","engine_cc","lux_tax_max_age","brand","model","generation","modification","gearbox","ria","price_source","costs_estimated"];
+  var TEXT_KEYS = {rangeStd:1, id:1, name:1, fuel:1, body:1, size:1, drive:1, engine:1, checked:1, brand:1, model:1, gen:1, mod:1, gear:1, ria:1};
+  var NOTES = {};
+  var PRICE_SRC = {"ria-fuel": "за пальним, без поділу за об’ємом", "ria-other-fuel": "оцінка з ціни іншого пального", "ria-model-year": "за моделлю і роком"}; // cars.csv price_source
+  // fields are cut out with indexOf and slice instead of being built a character at a time: about 4× faster on 6 MB
+  function parseCSV(text){
+    text = String(text).replace(/^\uFEFF/, "");
+    var rows = [], row = [], i = 0, n = text.length, nl = -1, f, ch;
+    while (i < n){
+      if (text.charCodeAt(i) === 34){ // a quoted field; "" inside it is one quote
+        var j = i + 1; f = "";
+        for (;;){ var k = text.indexOf('"', j); if (k < 0){ f += text.slice(j); i = n; break; }
+          if (text.charCodeAt(k + 1) === 34){ f += text.slice(j, k + 1); j = k + 2; } else { f += text.slice(j, k); i = k + 1; break; } }
+      } else {
+        if (nl < i){ nl = text.indexOf("\n", i); if (nl < 0) nl = n; }
+        var c = text.indexOf(",", i); if (c < 0 || c > nl) c = nl;
+        f = text.slice(i, c); i = c;
+        if (f.charCodeAt(f.length - 1) === 13) f = f.slice(0, -1);
+      }
+      row.push(f);
+      ch = text.charCodeAt(i);
+      if (ch === 44){ i++; if (i >= n) row.push(""); }
+      else { if (ch === 13) i++; if (text.charCodeAt(i) === 10) i++; if (row.length > 1 || row[0] !== "") rows.push(row); row = []; }
+    }
+    if (row.length && (row.length > 1 || row[0] !== "")) rows.push(row);
+    return rows;
+  }
+  // cars.min.json (built by scripts/build_site_data.py) holds the same rows as cars.csv, packed by column: ≈ 40% less to download
+  function rowsFromPacked(p){
+    if (!p || p.format !== 1 || !Array.isArray(p.head) || !p.cols) throw new Error("невідомий формат cars.min.json");
+    var n = p.rows, head = p.head, cols = head.map(function(h){
+      var c = p.cols[h] || {}, out = new Array(n), i;
+      if (c.n) for (i = 0; i < n; i++) out[i] = c.n[i] === null ? "" : String(c.n[i]);
+      else if (c.d) for (i = 0; i < n; i++) out[i] = c.d[c.i[i]];
+      else if (c.s) for (i = 0; i < n; i++) out[i] = c.s[i];
+      else if (c.x) for (i = 0; i < n; i++) out[i] = c.x[i];
+      else for (i = 0; i < n; i++) out[i] = "";
+      return out;
+    });
+    var at = {}; head.forEach(function(h, j){ at[h] = j; });
+    var rows = [head.slice()];
+    for (var i = 0; i < n; i++){
+      var r = new Array(head.length);
+      for (var j = 0; j < head.length; j++) r[j] = cols[j][i];
+      // a name left out of the file is "<brand> <model> <modification> (<generation>)"
+      if (r[at.name] === null || r[at.name] === undefined){
+        var g = r[at.generation];
+        r[at.name] = [r[at.brand], r[at.model], r[at.modification]].filter(function(x){ return x; }).join(" ") + (g ? " (" + g + ")" : "");
+      }
+      rows.push(r);
+    }
+    return rows;
+  }
+  function parseTags(v){ var seen = {}; return (Array.isArray(v) ? v : String(v || "").split(/[;,]/)).map(function(t){ return String(t).trim().replace(/\s+/g, " ").slice(0, 40); }).filter(function(t){ var k = t.toLowerCase(); if (!t || seen[k]) return false; seen[k] = 1; return true; }); }
+  function estNote(on){ return on ? ' <a class="est" href="#how-data" data-howlink="data" title="Ця цифра оцінена за загальним правилом (пальне, вік, марка, двигун), а не розібрана вручну для цієї моделі. Натисніть, щоб дізнатися більше">оцінка</a>' : ""; }
+  var CSV_STARRED = []; // cars marked "starred" in cars.csv: the default shortlist saves in format 12 were made against
+  function carsFromCSV(text){
+    var rows = typeof text === "string" ? parseCSV(text) : text.slice(), head = rows.shift().map(function(h){ return h.trim(); }), out = [], seen = {};
+    // which column feeds which car field, worked out once instead of for every row
+    var colAt = {}; head.forEach(function(h, j){ if (!(h in colAt)) colAt[h] = j; });
+    var maps = Object.keys(CSV_COLS).filter(function(h){ var k = CSV_COLS[h]; return (h in colAt) && k !== "fuel" && k !== "id" && k !== "name"; })
+      .map(function(h){ var k = CSV_COLS[h]; return {j: colAt[h], k: k, text: !!TEXT_KEYS[k], auto: !!AUTO_FIELDS[k]}; });
+    var cell = function(r, h){ var j = colAt[h]; if (j === undefined) return ""; var v = r[j]; return v === undefined ? "" : v.trim(); };
+    rows.forEach(function(r){
+      var o = {id: cell(r, "id"), name: cell(r, "name"), fuel: cell(r, "fuel"), starred: cell(r, "starred"), tags: cell(r, "tags"), notes: cell(r, "notes"), src: cell(r, "price_source"), est: cell(r, "costs_estimated")};
+      if (!o.id || !o.name || seen[o.id]) return; seen[o.id] = 1;
+      var c = C(o.id, genUa(o.name), FUELS[o.fuel] ? o.fuel : "petrol");
+      if (/^(yes|y|1|true|★)$/i.test(o.starred)) CSV_STARRED.push(o.id);
+      c.star = false; // a new visitor starts with an empty comparison
+      c.tags = parseTags(o.tags);
+      for (var m = 0; m < maps.length; m++){ var mp = maps[m], v = r[mp.j]; v = v === undefined ? "" : v.trim();
+        c[mp.k] = mp.text ? v : (mp.auto && v === "") ? null : numOf(v); }
+      if (!BODIES[c.body]) c.body = "sedan";
+      if (!SIZES[c.size]) c.size = defaultSize(c.body);
+      if (c.gen) c.gen = genUa(c.gen);
+      c.est = o.est === "yes"; // витрати оцінено за правилом (клас, вік, марка), а не розібрано вручну
+      if (!o.notes && PRICE_SRC[o.src]) o.notes = "Ціна: AUTO.RIA, " + PRICE_SRC[o.src] + "." + (c.est ? " Витрати оцінено за класом авто." : "");
+      if (o.notes) NOTES[c.id] = o.notes;
+      out.push(c);
+    });
+    return out;
+  }
+  function splitYear(c){
+    if (c.year > 0) return;
+    var m = String(c.name).match(/\b(19|20)\d{2}\b/);
+    if (m){ c.year = parseInt(m[0], 10); c.name = c.name.replace(m[0], "").replace(/\s{2,}/g, " ").replace(/\s+([,)])/g, "$1").replace(/\(\s*\)/g, "").trim(); }
+    else c.year = NOW_YEAR;
+  }
+  function label(c){ return c.name + (c.year > 0 ? " " + c.year : ""); }
+  var DEFAULTS = {
+    shared: {years:3, km:15000, gbo:0, newFirst:16, refKm:15000, mileSens:2, repMult:0.85, rate:4.5, fuelPrice:1.73, dieselPrice:2.01, lpgPrice:1.29, elecPrice:0.095, pubPrice:0.53, homeShare:60, cityShare:50, svcMode:0, night:1, nightFactor:0.5, phevReal:0.75, kasko:0, sellPct:3, pensionUah:[549120, 965120], pensionPct:[3, 4, 5], repGrow:45, repCapPct:35, repCapMin:400, kaskoMini:200, kaskoPct:3, parkMonth:25, swapIce:500, swapEv:1000, luxTax:552, luxMin:71500, depStep:0.3, depFloor:5, gboCost:550, gboCostDI:1100, gboService:30, gboUse:20, evExtra:18, dieselReal:12},
+    filter: {type:[], body:[], size:[], fuel:[], country:[], brand:[], price:[], acc:[], hp:[], tags:[], q:"", sort:"total", bsort:"pop"},
+    editing: "",
+    currency: "USD",
+    period: "year",
+    cars: []
+  };
+  var DEFAULT_BY = {}, state;
+  function initDefaults(csvText){
+    DEFAULTS.cars = carsFromCSV(csvText);
+    DEFAULTS.cars.forEach(splitYear);
+    DEFAULT_BY = {}; DEFAULTS.cars.forEach(function(c){ DEFAULT_BY[c.id] = c; });
+    if (!DEFAULT_BY[DEFAULTS.editing] && DEFAULTS.cars.length) DEFAULTS.editing = DEFAULTS.cars[0].id;
+    state = freshState();
+  }
+
+  function markerSvg(shape, x, y, r, fill, inner){
+    var a = 'fill="' + fill + '" stroke="var(--bg)" stroke-width="2" stroke-linejoin="round"', f = function(n){ return (+n).toFixed(1); };
+    inner = inner || "";
+    function poly(n, rot){ var p = []; for (var k = 0; k < n; k++){ var t = rot + 2*Math.PI/n*k; p.push(f(x + r*1.15*Math.cos(t)) + ',' + f(y + r*1.15*Math.sin(t))); } return '<polygon points="' + p.join(' ') + '" ' + a + '>' + inner + '</polygon>'; }
+    if (shape === "diamond") return '<rect x="' + f(x-r) + '" y="' + f(y-r) + '" width="' + f(2*r) + '" height="' + f(2*r) + '" transform="rotate(45 ' + f(x) + ' ' + f(y) + ')" ' + a + '>' + inner + '</rect>';
+    if (shape === "square") return '<rect x="' + f(x-r) + '" y="' + f(y-r) + '" width="' + f(2*r) + '" height="' + f(2*r) + '" ' + a + '>' + inner + '</rect>';
+    if (shape === "triangle") return poly(3, -Math.PI/2);
+    if (shape === "octagon") return poly(8, Math.PI/8);
+    if (shape === "cross"){ var k = r*0.45, R = r*1.15; return '<polygon points="' + [[-k,-R],[k,-R],[k,-k],[R,-k],[R,k],[k,k],[k,R],[-k,R],[-k,k],[-R,k],[-R,-k],[-k,-k]].map(function(q){ return f(x+q[0]) + ',' + f(y+q[1]); }).join(' ') + '" ' + a + '>' + inner + '</polygon>'; }
+    if (shape === "star"){ var sp = []; for (var q = 0; q < 10; q++){ var tt = -Math.PI/2 + Math.PI/5*q, rr = (q % 2 ? 0.55 : 1.3)*r; sp.push(f(x + rr*Math.cos(tt)) + ',' + f(y + rr*Math.sin(tt))); } return '<polygon points="' + sp.join(' ') + '" ' + a + '>' + inner + '</polygon>'; }
+    if (shape === "pentagon") return poly(5, -Math.PI/2);
+    if (shape === "hexagon") return poly(6, 0);
+    return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" ' + a + '>' + inner + '</circle>';
+  }
+  var ICON_PATHS = {offroad:"M2 16V7h5V3h23l5 4h11q2 0 2 2v7z", suv:"M2 16V9q0-2 2-2h5l2-4h19l7 4h7q2 0 2 3v6z", hatch:"M3 16V8q0-2 2-3l5-1h12q6 0 11 4l11 1q2 0 2 2v5z", wagon:"M2 16V7q0-3 3-3h24l6 5h9q2 0 2 2v5z", liftback:"M2 16v-5q0-2 2-2h3l9-5h14l6 5h8q2 0 2 2v5z", sedan:"M2 16v-5q0-2 2-2h6l5-5h15l6 5h8q2 0 2 2v5z", coupe:"M2 16v-4q0-2 3-2h5l8-5h10q8 1 14 6l4 2v3z", mpv:"M2 16V5q0-3 4-3h26l8 5h5q1 0 1 3v6z", pickup:"M2 16V8h22V3h10l6 5h5q1 0 1 2v6z"};
+  function carIcon(body, color, plug, size, carId, sc){
+    var p = (body === "suv" && size === "offroad") ? ICON_PATHS.offroad : (ICON_PATHS[body] || ICON_PATHS.sedan);
+    var w = (SIZE_W[size] || 34)*(sc || 1), h = w*22/48; // keep the drawing's proportions; bigger classes are drawn bigger
+    var attrs = carId ? ' data-car="' + esc(carId) + '" role="button" tabindex="0" aria-label="Details"' : ' aria-hidden="true"';
+    return '<svg class="cicon" style="width:' + w.toFixed(1) + 'px;height:' + h.toFixed(1) + 'px" viewBox="0 0 48 22" preserveAspectRatio="xMidYMax meet"' + attrs + '>' + (carId ? '<title>Деталі</title>' : '') + '<path d="' + p + '" fill="' + color + '"/><circle cx="11" cy="16.5" r="4.6" fill="var(--bg)"/><circle cx="37" cy="16.5" r="4.6" fill="var(--bg)"/><circle cx="11" cy="16.5" r="3.2" fill="' + color + '"/><circle cx="37" cy="16.5" r="3.2" fill="' + color + '"/><circle cx="11" cy="16.5" r="1.2" fill="var(--bg)"/><circle cx="37" cy="16.5" r="1.2" fill="var(--bg)"/>' + (plug ? '<path d="M25 6l-4 6h3l-1.5 5 5-7h-3z" fill="var(--bg)"/>' : '') + '</svg>';
+  }
+  function ico(n){ return '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
+  function iconFor(c){ return carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null); } // decorative: the row or name around it already opens the car
+  function openCar(id){ if (!carById(id)) return; openDetails(id); }
+  // visit statistics: events such as "star/Tesla Cybertruck AWD 2024" (only where the counter is loaded)
+  function gcEvent(path, title){ if (window.goatcounter && window.goatcounter.count){ try { window.goatcounter.count({path: path, title: title || path, event: true}); } catch(e){} } }
+  // by id: a name and year can be shared by several versions (different engines or power), and their stats must not merge
+  function track(kind, c){ gcEvent(kind + "/" + c.id, label(c) + (c.hp ? ", " + c.hp + " к.с." : "") + (c.drive ? ", " + c.drive : "")); }
+
+  // ---- "?" help: a short note with a link to the matching part of «Як ми рахуємо» ----
+  var HELP = {
+    total: ["Скільки авто реально коштує вам щороку: пальне, утримання, знецінення, дохід, який ви не отримали з цих грошей, і разові витрати при купівлі й продажі. {total4} на рік ≈ {month4} на місяць.", "what"],
+    energy: ["Скільки ви витратите на бензин, дизель, газ чи електрику за рік. Наприклад, {km} км × 7 л на 100 км × {fuelL} ≈ {fuelEx}. Для електромобіля — кВт·год за середньою ціною вашої зарядки.", "fuel"],
+    energyEv: ["Скільки ви витратите на електрику (а плагін-гібрид — ще й на бензин) за рік: споживання на 100 км з поправкою на втрати при зарядці й зиму × ваш пробіг × середня ціна кВт·год за вашою зарядкою.", "charge"],
+    cons: ["Скільки авто витрачає на 100 км у змішаному циклі. З позначкою «оцінка» — оцінено з об’єму й потужності двигуна, а не з паспорта цієї моделі.", "fuel"],
+    range: ["Реальний запас ходу в змішаному режимі в теплу пору; взимку ≈30% менше. Офіційний показано окремо, за циклом виробника.", "range"],
+    svc: ["Усе, щоб авто було справним: планове ТО, позапланові ремонти, шини, а також обслуговування ГБО, якщо обрано. Залежить від класу й марки авто, віку, пробігу і того, де ви обслуговуєтесь (СТО, дилер чи самі).", "maint"],
+    fees: ["Обов’язкові й побутові платежі: «автоцивілка» (і КАСКО, якщо обрано), податок, паркування, мийка, штрафи та інше з ваших налаштувань.", "ins"],
+    dep: ["Скільки авто втратить у ціні, поки ви ним їздите, у розрахунку на рік. Відсоток беремо з цін тієї ж моделі різних років; нове авто з салону за перший рік втрачає щонайменше {newFirst}%. Купили за {depBuy}, через {years} продали за {depSell}, отже {depYr} на рік.", "dep"],
+    opp: ["Гроші, які ви могли б заробити, якби не купували авто, а поклали суму на депозит під {rate}%. Рахуємо від середньої ціни авто, поки ви ним володієте: для авто за {depBuy} це ≈{oppEx} на рік.", "opp"],
+    extra: ["Разові витрати: при купівлі — переоформлення, перевірка й дрібний ремонт (≈{swapIce}, для електромобіля чи плагін-гібрида ≈{swapEv} з домашньою зарядкою); для нового авто ще й пенсійний збір 3–5% від ціни (електромобілі не платять). При продажі — ≈{sellPct}% від ціни на торг або перекупа. Усе це ділимо на роки володіння.", "total"],
+    park: ["Усе, що не залежить від моделі авто, на місяць: місце для авто (двір — 0, охоронювана стоянка чи паркінг — ваша сума), мийка, платні парковки в місті, штрафи, дрібні аксесуари. Однакове для всіх авто, але впливає на те, скільки авто коштує вам загалом.", "total"],
+    km: ["Скільки ви проїжджаєте за рік. Від цього залежать пальне, шини, ТО, ремонти й те, як швидко авто дешевшає.", "km"],
+    city: ["Яку частку кілометрів ви проїжджаєте містом, а яку трасою. У таблиці — змішана витрата (50/50). У місті бензинове чи дизельне авто їсть до 20% більше, на трасі до 15% менше. Гібрид і електромобіль навпаки: у місті економніші (рекуперація), на трасі витрачають більше — електромобіль до 20%.", "fuel"],
+    svcMode: ["Де робите планове ТО і ремонти. СТО (незалежний сервіс) — базові ціни. Дилер: ТО ≈1,6 раза дорожче, ремонти ≈1,3 раза. Власноруч: ТО ≈0,6 (платите лише за запчастини й оливу), ремонти ≈0,8 — складне все одно везете на СТО.", "maint"],
+    gbo: ["Вже стоїть — рахуємо дешевший газ і обслуговування. Поставлю — ще й установку ≈{gboCost} (≈{gboCostDI} для безпосереднього уприскування), поділену на роки. Для дизелів, гібридів і електромобілів нічого не змінюється.", "gbo"],
+    years: ["Скільки років ви плануєте їздити цим авто, перш ніж продати. Що довше, то менше на рік припадає знецінення й разових витрат, але ремонти з роками дорожчають, а податок на розкіш може зникнути.", "dep"],
+    charge: ["Яку частку електромобіль заряджає вдома, а яку на швидких станціях (зараз {home}% вдома). Вдома електрика в кілька разів дешевша, а з нічним тарифом — ще вдвічі. Плагін-гібриди рахуємо із зарядкою лише вдома. Ціни за кВт·год можна змінити в «Цінах на пальне та електрику».", "charge"],
+    radar: ["Що далі точка від центру, то краще авто за цією характеристикою порівняно з усіма авто в каталозі.", ""],
+    payback: ["Лінії показують, скільки грошей ви віддали за авто на кожен момент: ціна покупки й разові витрати, плюс пальне, страховка, обслуговування, ремонти й недоотриманий дохід від грошей, вкладених в авто. Де лінія дорожчого авто перетинає лінію дешевшого, там дорожче окупилося. Після продажу ви отримуєте назад його ринкову ціну мінус витрати на продаж, і кінцева точка — це скільки авто реально коштувало. Кінцева точка — це «Вартість на рік», помножена на строк володіння.", ""],
+    kasko: ["Обов’язкову ОСЦПВ рахуємо завжди. КАСКО — добровільне: міні (≈{kaskoMini} на рік) або повне (≈{kaskoPct}% ціни авто на рік). Його зазвичай беруть на нові, дорогі чи кредитні авто.", "ins"],
+    ins: ["Обов’язкова «автоцивілка» (ОСЦПВ). Ціна залежить від об’єму двигуна, від {os1} до {os4} грн на рік. Якщо обрано КАСКО, воно додається до цієї суми.", "ins"],
+    tax: ["Податок на розкіш: ≈{lux} на рік. Лише для моделей з переліку Мінекономіки {luxYear} року і лише поки авто молодше за вказаний там вік.", "tax"],
+    rep: ["Позапланові ремонти на рік у середньому за час володіння. З віком ростуть на ≈{repGrow} щороку, але не більше {repCapPct}% ціни авто.", "rep"],
+    maint: ["Планове ТО на рік за ваших {km} км: оливи, фільтри, рідини, свічки, гальма за регламентом. Залежить від розміру й марки авто, пального й того, де ви обслуговуєтесь: СТО, дилер чи самі.", "maint"],
+    tires: ["Знос двох комплектів (літо й зима) за ваш пробіг плюс дві перевзувки на рік. Ціна комплекту залежить від розміру коліс, тобто від класу авто.", "tires"],
+    data: ["Ціна, за яку таке авто зараз продають на AUTO.RIA. «Орієнтовна» означає, що ми її ще не звіряли з оголошеннями.", "data"]
+  };
+  var SPEC_HELP = {"Разові витрати":"extra", "Дешевшає":"dep", "Страховка":"ins", "Податок на розкіш":"tax", "Витрата пального":"cons", "Споживання":"cons", "Бензин / електрика":"cons", "ГБО":"gbo", "Ремонти":"rep", "Обслуговування":"maint", "Ціна зараз":"data", "Шини":"tires"};
+  function hq(k){ return k && HELP[k] ? '<button type="button" class="hq" data-help="' + k + '" aria-label="Пояснення">?</button>' : ''; }
+  var hpop = document.createElement("div"); hpop.id = "hpop"; hpop.setAttribute("role", "tooltip"); hpop.hidden = true; document.body.appendChild(hpop);
+  var hpopFor = null;
+  function closeHelp(){ hpop.hidden = true; if (hpopFor) hpopFor.setAttribute("aria-expanded", "false"); hpopFor = null; }
+  function openHelp(b){
+    var h = HELP[b.getAttribute("data-help")]; if (!h) return;
+    if (hpopFor === b){ if (!openHelp.keep) closeHelp(); return; }
+    closeHelp();
+    hpop.innerHTML = '<p>' + esc(fillT(h[0])) + '</p>' + (h[1] ? '<a href="#how-' + h[1] + '" data-howlink="' + h[1] + '">Детальніше про розрахунок →</a>' : '');
+    var host = b.closest("dialog") || document.body; if (hpop.parentNode !== host) host.appendChild(hpop);
+    hpop.hidden = false; hpopFor = b; b.setAttribute("aria-expanded", "true");
+    var r = b.getBoundingClientRect(), w = hpop.offsetWidth, ht = hpop.offsetHeight, vw = document.documentElement.clientWidth;
+    var left = Math.max(8, Math.min(vw - w - 8, r.left + r.width/2 - w/2));
+    var top = r.bottom + 8; if (top + ht > window.innerHeight - 8 && r.top - ht - 8 > 8) top = r.top - ht - 8;
+    hpop.style.left = left + "px"; hpop.style.top = top + "px";
+  }
+  // a list of topics at the top of «Як ми рахуємо», so a phone reader can jump instead of scrolling nine screens
+  (function(){
+    var toc = $("howToc"); if (!toc) return;
+    toc.innerHTML = Array.prototype.map.call(document.querySelectorAll("#how > p[id^='how-']"), function(p){
+      var b = p.querySelector("strong"); if (!b) return "";
+      var name = b.textContent.replace(/[.:]\s*$/, "").trim();
+      return '<a href="#' + p.id + '" data-how-jump="' + p.id + '">' + esc(name) + '</a>';
+    }).join("");
+    toc.addEventListener("click", function(e){ var a = e.target.closest("[data-how-jump]"); if (!a) return; e.preventDefault();
+      var t = document.getElementById(a.getAttribute("data-how-jump")); if (t) t.scrollIntoView({block:"start", behavior:glide()}); });
+  })();
+  function goHow(sec){
+    closeHelp();
+    if ($("details").open) closeDetails();
+    setTab("settings");
+    var d = $("how"); d.open = true; gcEvent("how/" + sec, "Як ми рахуємо: " + sec);
+    var t = document.getElementById("how-" + sec) || d;
+    try { history.replaceState(history.state, "", "#how-" + sec); } catch(e){}
+    setTimeout(function(){ t.scrollIntoView({block:"center", behavior:glide()}); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); }, 30);
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target; if (!t.closest) return;
+    var b = t.closest(".hq"); if (b){ e.preventDefault(); e.stopPropagation(); openHelp.keep = e.pointerType === "mouse" || (e.detail > 0 && canHover); openHelp(b); openHelp.keep = false; return; }
+    var a = t.closest("[data-howlink]"); if (a){ e.preventDefault(); e.stopPropagation(); goHow(a.getAttribute("data-howlink")); return; }
+    if (hpopFor && !t.closest("#hpop")) closeHelp();
+  }, true);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && hpopFor){ e.preventDefault(); e.stopPropagation(); var b = hpopFor; closeHelp(); b.focus(); } }, true);
+  // hover shows the note on devices with a mouse; a short delay lets the pointer reach the link inside it
+  var canHover = false, hTimer = null;
+  function keepHelp(){ clearTimeout(hTimer); }
+  function leaveHelp(){ clearTimeout(hTimer); hTimer = setTimeout(closeHelp, 250); }
+  document.addEventListener("pointerover", function(e){ if (e.pointerType !== "mouse" || !e.target.closest) return; canHover = true;
+    var b = e.target.closest(".hq"); if (b){ keepHelp(); if (hpopFor !== b) openHelp(b); } else if (e.target.closest("#hpop")) keepHelp(); });
+  document.addEventListener("pointerout", function(e){ if (e.pointerType !== "mouse" || !hpopFor || !e.target.closest) return; var from = e.target.closest(".hq, #hpop"), to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(".hq, #hpop") : null; if (from && from !== to) leaveHelp(); });
+  window.addEventListener("scroll", function(){ if (hpopFor) closeHelp(); }, {passive:true});
+  window.addEventListener("resize", function(){ if (hpopFor) closeHelp(); });
+
+  function fuelLabel(c){ return c.fuel === "petrol" && +state.shared.gbo >= 1 ? "Бензин + ГБО" : FUELS[c.fuel]; }
+  // a short line in the details: what LPG saves on fuel, or why it does not apply
+  function gboEffect(c){
+    var sh = state.shared, mode = +sh.gbo; if (mode !== 1 && mode !== 2) return "";
+    if (c.fuel !== "petrol") return c.fuel === "lpg" ? "вже на газі" : "не ставиться на " + ({diesel:"дизель", hybrid:"гібриди", phev:"плагін-гібриди", ev:"електромобілі"}[c.fuel] || "це авто");
+    sh.gbo = 0; var a = calc(c); sh.gbo = mode; var g = calc(c);
+    var fuelSave = a.energy - g.energy, svc = g.gboSvc, net = fuelSave - svc;
+    var t = "газ дешевший на " + money(fuelSave) + "/рік, обслуговування −" + money(svc) + "/рік";
+    if (mode === 1) return t + " → " + (net >= 0 ? "заощаджуєте " + money(net) : "дорожче на " + money(-net)) + " на рік";
+    var inst = g.gboInst, gain = net * g.N - inst;
+    t += ", установка " + money(inst) + " → за " + yearsUa(g.N) + " ";
+    if (gain >= 0) return t + "заощадите " + money(gain);
+    return t + "−" + money(-gain) + (net > 0 ? ", окупиться за ≈" + plain(Math.round(inst/net*10)/10) + " р." : ", не окупиться");
+  }
+
+  // ---- AUTO.RIA links: brand and model pages checked on auto.ria.com (Dec 2026), with the car's year ----
+  var RIA_BRAND = {"Alfa":["alfa-romeo",2], "Great":["great-wall",2], "Land":["land-rover",2], "Lynk":["lynk-co",3], "Li":["li-auto",2], "Mercedes-AMG":["mercedes-benz",1], "Mercedes":["mercedes-benz",1], "VW":["volkswagen",1], "Range":["land-rover",0], "MG4":["mg",0], "MG5":["mg",0], "KGM":["ssangyong",1], "GWM":["great-wall",1]};
+  var RIA_NO_BRAND = ["exeed", "jaecoo", "omoda", "wey"];
+  var RIA_MODEL = {"peugeot|208":"208","peugeot|508":"508","porsche|718-cayman":"718-cayman","porsche|911":"911","peugeot|2008":"2008","peugeot|3008":"3008","peugeot|5008":"5008","alfa-romeo|stelvio":"stelvio","jeep|renegade":"renegade","fiat|500e":"500e","nissan|qashqai":"qashqai","bmw|330i":"3-series","hyundai|ioniq":"ioniq","nissan|leaf":"leaf","volkswagen|e-golf":"e-golf","renault|zoe":"zoe","chevrolet|bolt":"bolt-ev","volkswagen|id-4":"id-4","volkswagen|id-3":"id-3","hyundai|kona":"kona","kia|e-niro":"e-niro","tesla|model-3":"model-3","toyota|prius":"prius","kia|niro":"niro","mitsubishi|outlander":"outlander","toyota|yaris":"yaris","toyota|corolla":"corolla","toyota|camry":"camry","renault|logan":"logan","renault|duster":"duster","kia|forte":"forte","hyundai|elantra":"elantra","hyundai|accent":"accent","dacia|sandero":"sandero","skoda|fabia":"fabia","volkswagen|golf":"golf","honda|civic":"civic","mazda|3":"3","hyundai|tucson":"tucson","skoda|octavia":"octavia","toyota|c-hr":"c-hr","suzuki|vitara":"vitara","mazda|cx-5":"cx-5","toyota|rav4":"rav4","honda|hr-v":"hr-v","honda|cr-v":"cr-v","alfa-romeo|tonale":"tonale","alfa-romeo|junior":"junior","suzuki|swift":"swift","mini|cooper":"cooper","suzuki|jimny":"jimny","alfa-romeo|giulia":"giulia","ford|fusion":"fusion","ford|mustang":"mustang","ford|escape":"escape","ford|maverick":"maverick","chevrolet|camaro":"camaro","jeep|wrangler":"wrangler","kia|soul":"soul","kia|ev6":"ev6","kia|sorento":"sorento","kia|stinger":"stinger","genesis|g70":"g70","tesla|model-y":"model-y","volkswagen|t-roc":"t-roc","renault|clio":"clio","volkswagen|tiguan":"tiguan","opel|corsa":"corsa","ford|puma":"puma","fiat|500":"500","volkswagen|polo":"polo","bmw|x1":"x1","mercedes-benz|glc":"glc-class","audi|a3":"a3","mercedes-benz|a":"a-class","audi|q3":"q3","skoda|kodiaq":"kodiaq","skoda|kamiq":"kamiq","dacia|jogger":"jogger","toyota|aygo":"aygo","citroen|c3":"c3","renault|captur":"captur","volvo|xc40":"xc40","volvo|xc60":"xc60","bmw|x3":"x3","mercedes-benz|c":"c-class","audi|a4":"a4","skoda|superb":"superb","volkswagen|passat":"passat","kia|ceed":"ceed","hyundai|i30":"i30","nissan|juke":"juke","mg|zs":"zs","cupra|formentor":"formentor","bmw|118i":"1-series","dacia|spring":"spring","renault|megane":"megane","skoda|enyaq":"enyaq","peugeot|e-208":"e-208","fiat|panda":"panda","ford|focus":"focus","opel|astra":"astra","mercedes-benz|gla":"gla-class","bmw|530i":"5-series","mercedes-benz|e":"e-class","audi|q5":"q5","land-rover|range-rover":"range-rover","jeep|compass":"compass","lexus|nx":"nx","lexus|rx":"rx","ford|f-150":"f-150","chevrolet|silverado":"silverado","ram|1500":"1500","nissan|rogue":"rogue","chevrolet|equinox":"equinox","toyota|tacoma":"tacoma","ford|explorer":"explorer","jeep|grand-cherokee":"grand-cherokee","subaru|crosstrek":"crosstrek","honda|accord":"accord","subaru|outback":"outback","toyota|highlander":"highlander","nissan|sentra":"sentra","hyundai|santa-fe":"santa-fe","kia|telluride":"telluride","ford|bronco":"bronco","toyota|tundra":"tundra","mazda|cx-30":"cx-30","chevrolet|malibu":"malibu","dodge|charger":"charger","toyota|sienna":"sienna","honda|odyssey":"odyssey","chrysler|pacifica":"pacifica","jeep|cherokee":"cherokee","nissan|altima":"altima","volkswagen|jetta":"jetta","volkswagen|atlas":"atlas","hyundai|sonata":"sonata","kia|k5":"k5","toyota|4runner":"4runner","subaru|forester":"forester","chevrolet|traverse":"traverse","ford|edge":"edge","lexus|es":"es","honda|pilot":"pilot","hyundai|palisade":"palisade","toyota|land-cruiser":"land-cruiser","toyota|hilux":"hilux","honda|fit":"fit","nissan|note":"note","mazda|6":"6","mitsubishi|eclipse":"eclipse","suzuki|sx4":"sx4","hyundai|creta":"creta","hyundai|grandeur":"grandeur","kia|carnival":"carnival","kia|seltos":"seltos","hyundai|venue":"venue","byd|song":"song","byd|dolphin":"dolphin","byd|seagull":"seagull","byd|atto-3":"atto-3","byd|qin":"qin","zeekr|001":"001","xiaomi|su7":"su7","haval|h6":"h6","haval|jolion":"jolion","chery|tiggo":"tiggo","geely|coolray":"coolray","mg|hs":"hs","isuzu|d-max":"d-max","lexus|ux":"ux","infiniti|qx50":"qx50","kia|ev3":"ev3","nissan|ariya":"ariya","toyota|bz4x":"bz4x","toyota|venza":"venza","genesis|gv70":"gv70","genesis|gv60":"gv60","audi|q4-e-tron":"q4-e-tron","polestar|2":"2","polestar|3":"3","lincoln|corsair":"corsair","acura|rdx":"rdx","mazda|cx-60":"cx-60","jaguar|i-pace":"i-pace","land-rover|discovery":"discovery","land-rover|defender":"defender","rivian|r1t":"r1t","rivian|r1s":"r1s","kia|ev9":"ev9","chevrolet|blazer":"blazer","subaru|solterra":"solterra","honda|e-ns1":"ens1","zeekr|x":"x","audi|e-tron":"e-tron","audi|q8":"q8","mercedes-benz|eqc":"eqc","mercedes-benz|eqa":"eqa","mercedes-benz|eqb":"eqb","mercedes-benz|eqe":"eqe","bmw|ix3":"ix3","bmw|ix":"ix","tesla|model-x":"model-x","volvo|ex30":"ex30","volvo|c40-recharge":"c40-recharge","volkswagen|id-6":"id-6","cupra|tavascan":"tavascan","renault|scenic":"scenic","smart|1":"1","avatr|11":"11","genesis|electrified-gv70":"gv70","lexus|rz":"rz","cadillac|lyriq":"lyriq","porsche|macan":"macan","peugeot|e-2008":"e-2008","opel|mokka-e":"mokka-e","mazda|mx-30":"mx-30","mg|marvel-r":"marvel-r","leapmotor|c10":"c10","fisker|ocean":"ocean","jeep|avenger":"avenger","toyota|avalon":"avalon","toyota|crown":"crown","toyota|sequoia":"sequoia","toyota|proace":"proace","toyota|gr-yaris":"yaris","toyota|gr86":"gr86","toyota|gr-supra":"gr-supra","volkswagen|up":"up","volkswagen|e-up":"e-up","volkswagen|taigo":"taigo","volkswagen|t-cross":"t-cross","volkswagen|arteon":"arteon","volkswagen|touareg":"touareg","volkswagen|taos":"taos","volkswagen|id-5":"id-5","volkswagen|id-7":"id-7","volkswagen|id":"id","volkswagen|multivan":"multivan","volkswagen|caddy":"caddy","volkswagen|amarok":"amarok","hyundai|i10":"i10","hyundai|i20":"i20","hyundai|bayon":"bayon","hyundai|staria":"staria","kia|picanto":"picanto","kia|rio":"rio","kia|stonic":"stonic","kia|xceed":"xceed","kia|sportage":"sportage","ford|fiesta":"fiesta","ford|kuga":"kuga","ford|expedition":"expedition","ford|ranger":"ranger","ford|tourneo-custom":"tourneo-custom","honda|jazz":"jazz","honda|zr-v":"zr-v","honda|passport":"passport","honda|ridgeline":"ridgeline","honda|e":"e","honda|prologue":"prologue","nissan|micra":"micra","nissan|kicks":"kicks","nissan|x-trail":"x-trail","nissan|murano":"murano","nissan|pathfinder":"pathfinder","nissan|armada":"armada","nissan|frontier":"frontier","nissan|navara":"navara","nissan|maxima":"maxima","nissan|z":"z","chevrolet|spark":"spark","chevrolet|trax":"trax","chevrolet|trailblazer":"trailblazer","chevrolet|tahoe":"tahoe","chevrolet|suburban":"suburban","chevrolet|colorado":"colorado","chevrolet|corvette":"corvette","gmc|terrain":"terrain","gmc|acadia":"acadia","gmc|sierra":"sierra","gmc|yukon":"yukon","gmc|hummer-ev":"hummer-ev","buick|encore":"encore","buick|envision":"envision","buick|enclave":"enclave","cadillac|xt4":"xt4","cadillac|xt5":"xt5","cadillac|xt6":"xt6","cadillac|escalade":"escalade","cadillac|ct5":"ct5","lincoln|nautilus":"nautilus","lincoln|aviator":"aviator","lincoln|navigator":"navigator","dodge|durango":"durango","dodge|challenger":"challenger","dodge|hornet":"hornet","ram|2500":"2500","chrysler|300":"300","jeep|wagoneer":"wagoneer","jeep|gladiator":"gladiator","tesla|model-s":"model-s","tesla|cybertruck":"cybertruck","bmw|ix1":"ix1","bmw|x2":"x2","bmw|x4":"x4","bmw|x5":"x5","bmw|x6":"x6","bmw|x7":"x7","bmw|320d":"3-series","bmw|330e":"3-series","bmw|m340i":"3-series","bmw|i4":"i4","bmw|520d":"5-series","bmw|i5":"i5","bmw|740i":"7-series","bmw|m3":"m3","bmw|m2":"m2","bmw|z4":"z4","bmw|220i":"2-series","mercedes-benz|cla":"cla-class","mercedes-benz|s":"s-class","mercedes-benz|glb":"glb-class","mercedes-benz|gle":"gle-class","mercedes-benz|gls":"gls-class","mercedes-benz|g":"g-class","mercedes-benz|eqs":"eqs","mercedes-benz|v":"v-class","mercedes-benz|sprinter":"sprinter","mercedes-benz|citan":"citan","audi|a1":"a1","audi|s3":"s3","audi|a5":"a5","audi|a6":"a6","audi|a8":"a8","audi|q2":"q2","audi|q7":"q7","audi|rs-3":"rs3","porsche|cayenne":"cayenne","porsche|panamera":"panamera","porsche|taycan":"taycan","volvo|xc90":"xc90","volvo|ex40":"ex40","volvo|s60":"s60","volvo|v60":"v60","volvo|v90":"v90","jaguar|f-pace":"f-pace","jaguar|e-pace":"e-pace","jaguar|xf":"xf","jaguar|f-type":"f-type","mini|countryman":"countryman","skoda|scala":"scala","skoda|karoq":"karoq","seat|ibiza":"ibiza","seat|arona":"arona","seat|leon":"leon","seat|ateca":"ateca","seat|tarraco":"tarraco","cupra|born":"born","renault|arkana":"arkana","renault|austral":"austral","renault|kadjar":"kadjar","renault|koleos":"koleos","dacia|duster":"duster","renault|espace":"espace","renault|kangoo":"kangoo","peugeot|308":"308","peugeot|e-308":"e-308","peugeot|e-3008":"e-3008","peugeot|rifter":"rifter","citroen|c4":"c4","citroen|e-c4":"e-c4","citroen|c5":"c5","citroen|berlingo":"berlingo","opel|mokka":"mokka","opel|crossland":"crossland","opel|grandland":"grandland","opel|insignia":"insignia","opel|zafira":"zafira","ds|7":"7","ds|4":"4","fiat|tipo":"tipo","fiat|500x":"500x","fiat|600e":"600e","fiat|doblo":"doblo","mazda|2":"2","mazda|cx-3":"cx-3","mazda|cx-50":"cx-50","mazda|cx-90":"cx-90","mazda|cx-9":"cx-9","subaru|impreza":"impreza","subaru|wrx":"wrx","subaru|ascent":"ascent","mitsubishi|asx":"asx","mitsubishi|pajero":"pajero","mitsubishi|l200":"l200","suzuki|ignis":"ignis","lexus|lbx":"lbx","lexus|is":"is","lexus|gx":"gx","lexus|lx":"lx","lexus|ls":"ls","lexus|tx":"tx","genesis|g80":"g80","genesis|electrified-g80":"g80","genesis|g90":"g90","genesis|gv80":"gv80","acura|integra":"integra","acura|tlx":"tlx","acura|mdx":"mdx","infiniti|q50":"q50","infiniti|qx60":"qx60","infiniti|qx80":"qx80","ssangyong|korando":"korando","ssangyong|tivoli":"tivoli","ssangyong|rexton":"rexton","ssangyong|torres":"torres","byd|han":"han","byd|tang":"tang","byd|seal":"seal","byd|yuan":"yuan","denza|d9":"d9","denza|n7":"n7","geely|monjaro":"monjaro","geely|atlas":"atlas","geely|geometry-c":"geometry-c","geely|emgrand":"emgrand","lynk-co|01":"01","lynk-co|09":"09","zeekr|009":"009","zeekr|007":"007","chery|arrizo-8":"arrizo-8","haval|dargo":"dargo","haval|h9":"h9","great-wall|poer":"poer","mg|mg4":"4","mg|mg5":"5","mg|cyberster":"cyberster","changan|uni-k":"uni-k","deepal|s07":"s07","avatr|12":"12","li-auto|l7":"l7","li-auto|l9":"l9","li-auto|l6":"l6","aito|m9":"m9","nio|et5":"et5","nio|es8":"es8","xpeng|p7":"p7","xpeng|g3i":"g3i","voyah|free":"free","hongqi|e-hs9":"e-hs9","hongqi|h5":"h5","smart|3":"3","skoda|rapid":"rapid","nissan|e-nv200":"e-nv200","opel|ampera-e":"ampera-e","byd|e2":"e2","honda|insight":"insight","bmw|i3":"i3","audi|q6-e-tron":"q6-e-tron","byd|sea-lion":"sea-lion-07","geely|galaxy-e5":"galaxy-e5","kia|ev5":"ev5","mini|aceman":"aceman","polestar|4":"4","volkswagen|id-unyx":"id-unyx","volvo|ex90":"ex90","xpeng|g6":"g6","xpeng|g9":"g9","zeekr|7x":"7x","volkswagen|touran":"touran","volkswagen|sharan":"sharan","seat|alhambra":"alhambra","renault|trafic":"trafic","renault|sandero":"sandero","toyota|auris":"auris","toyota|avensis":"avensis","lexus|ct200h":"ct","kia|optima":"optima","ford|mondeo":"mondeo","ford|transit":"transit","ford|c-max":"c-max","opel|vivaro":"vivaro","peugeot|expert":"expert","peugeot|301":"301","citroen|c-elysee":"c-elysee","fiat|500l":"500l","mercedes-benz|vito":"vito","volvo|v40":"v40","dodge|journey":"journey","dodge|grand-caravan":"grand-caravan","subaru|legacy":"legacy","smart|fortwo":"fortwo","chevrolet|cruze":"cruze","chevrolet|volt":"volt","dacia|logan":"logan","mazda|mx-5":"mx-5","toyota|gt86":"gt-86","alfa-romeo|giulietta":"giulietta","bmw|320i":"3-series","bmw|328i":"3-series","bmw|520i":"5-series","bmw|525i":"5-series","bmw|528i":"5-series","bmw|530d":"5-series","byd|f3":"f3","byd|leopard-3":"leopard-3","cadillac|optiq":"optiq","chery|amulet":"amulet","chevrolet|aveo":"aveo","chevrolet|captiva":"captiva","chevrolet|epica":"epica","chevrolet|lacetti":"lacetti","chrysler|200":"200","chrysler|300c":"300c","chrysler|town":"town-country","dacia|bigster":"bigster","daewoo|lanos":"lanos","daewoo|matiz":"matiz","daewoo|nexia":"nexia","daewoo|sens":"sens","dodge|avenger":"avenger","dodge|caliber":"caliber","dodge|ram-1500":"ram-1500","fiat|linea":"linea","geely|ck":"ck","geely|mk":"mk","great-wall|haval":"haval","great-wall|hover":"hover","hyundai|getz":"getz","hyundai|ix35":"ix35","infiniti|g37":"g37","infiniti|m37":"m37","infiniti|qx70":"qx70","jeep|patriot":"patriot","kia|cerato":"cerato","kia|ev4":"ev4","lancia|delta":"delta","lancia|flavia":"flavia","lancia|musa":"musa","lancia|phedra":"phedra","lancia|thema":"thema","lancia|thesis":"thesis","lancia|voyager":"voyager","lancia|ypsilon":"ypsilon","land-rover|freelander":"freelander","lexus|ct":"ct","mazda|cx-7":"cx-7","mercedes-benz|b":"b-class","mercedes-benz|cls":"cls-class","mercedes-benz|gl":"gl-class","mercedes-benz|glk":"glk-class","mitsubishi|grandis":"grandis","mitsubishi|lancer":"lancer","mitsubishi|i-miev":"i-miev","opel|antara":"antara","opel|combo":"combo","opel|vectra":"vectra","peugeot|307":"307","peugeot|407":"407","peugeot|partner":"partner","renault|5":"5","renault|fluence":"fluence","renault|laguna":"laguna","seat|toledo":"toledo","skoda|elroq":"elroq","skoda|roomster":"roomster","skoda|yeti":"yeti","subaru|xv":"xv","suzuki|grand-vitara":"grand-vitara","volkswagen|transporter":"transporter","volvo|s80":"s80","volvo|xc70":"xc70","xiaomi|yu7":"yu7","zaz|1103":"1103-slavuta","zaz|968":"968","zaz|forza":"forza","zaz|lanos":"lanos","zaz|vida":"vida","mercedes-benz|ml":"m-class"};
+  function riaSlug(t){ return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+  function riaSlugLink(c){
+    var w = String(c.name).split(/\s+/), b = w[0], m = RIA_BRAND[b] || [riaSlug(b), 1], bs = m[0], rest = w.slice(m[1]);
+    if (RIA_NO_BRAND.indexOf(bs) >= 0) return null;
+    var model = null;
+    if (rest.length){
+      if (bs === "mercedes-benz") model = RIA_MODEL[bs + "|" + rest[0].toLowerCase().replace(/[^a-z]/g, "")];
+      else if (bs === "bmw" && /^m?\d\d\d/i.test(rest[0])) model = RIA_MODEL[bs + "|" + riaSlug(rest[0])];
+      else model = RIA_MODEL[bs + "|" + riaSlug(rest.slice(0, 2).join(" "))] || RIA_MODEL[bs + "|" + riaSlug(rest[0])];
+    }
+    var yr = c.year > 0 ? "year/" + c.year + "/" : "";
+    return {url:"https://auto.ria.com/uk/car/" + bs + "/" + (model ? model + "/" : "") + yr, exact:!!model};
+  }  // AUTO.RIA search by RIA ids from cars.csv (column ria: "brand.model.gen;gen"), checked on auto.ria.com (Dec 2026).
+  // Two links: this version (generation, year, fuel, gearbox, engine size, AWD) and the whole model for that year, because an exact version is often not on sale.
+  // Power and modification are left out on purpose: many sellers leave them empty, and such listings would drop out of the search.
+  var RIA_FUEL = {petrol:[1,4,8], lpg:[4], diesel:[2], hybrid:[5], phev:[10], ev:[6]}; // 4 and 8: petrol cars fitted with gas
+  function riaLinks(c){
+    var ids = /^(\d+)\.(\d+)\.([\d;]*)$/.exec(c.ria || "");
+    if (!ids){ var o = riaSlugLink(c); return o ? [{url:o.url, text:o.exact ? "Оголошення на AUTO.RIA" : "Усі " + brandOf(c) + (c.year > 0 ? " " + c.year : "") + " на AUTO.RIA"}] : []; }
+    var base = "https://auto.ria.com/uk/search/?search_type=1&category=1&all[0].any[0].brand=" + ids[1] + "&all[0].any[0].any[0].model=" + ids[2];
+    if (c.year > 0) base += "&all[0].any[0].year[0]=" + c.year + "&all[0].any[0].year[1]=" + c.year;
+    var p = [];
+    ids[3].split(";").filter(Boolean).forEach(function(g, i){ p.push("all[0].any[0].any[0].any[" + i + "].generation=" + g); });
+    (RIA_FUEL[c.fuel] || []).forEach(function(f, i){ p.push("fuel[" + i + "]=" + f); });
+    if (c.gear === "manual") p.push("gearbox[0]=1");
+    else if (/^(auto|robot|cvt)$/.test(c.gear || "")) [2,3,4,5].forEach(function(g, i){ p.push("gearbox[" + i + "]=" + g); }); // sellers mix up automatic, tiptronic, robot and CVT
+    if (c.fuel !== "ev" && c.cc > 0){ var l = Math.round(c.cc/100)/10; p.push("engine_volume[0]=" + (l - 0.05).toFixed(2), "engine_volume[1]=" + (l + 0.05).toFixed(2)); }
+    if (/^(AWD|4WD)$/i.test(c.drive || "")) p.push("drive[0]=1");
+    var name = modelInfo(c).model + (c.year > 0 ? " " + c.year : "");
+    return [{url:base + "&" + p.join("&"), text:"Ця версія на AUTO.RIA"}, {url:base, text:"Усі " + name}];
+  }
+
+
+  // ---- tyres: price of a set of four by wheel size (class of car), wear by kilometres, two seasonal swaps a year ----
+  // mid-range brand, summer and winter averaged, Ukraine late 2026 (≈45 UAH/$)
+  var TYRE_SET = {small:205, compact:265, mid:355, suvS:300, suvC:380, large:470, big:665};
+  var TYRE_SWAP = {small:22, compact:22, mid:25, suvS:25, suvC:30, large:30, big:40};
+  var TYRE_UP = {small:"compact", compact:"mid", mid:"large", suvS:"suvC", suvC:"large", large:"big", big:"big"};
+  var TYRE_LIFE = 45000, TYRE_LIFE_EV = 35000, TYRE_MAX_AGE = 7;
+  function tyreTier(c){
+    var sz = SIZES[c.size] ? c.size : defaultSize(c.body), t;
+    if (c.body === "suv") t = {small:"suvS", compact:"suvC", mid:"large", large:"big", offroad:"big"}[sz];
+    else if (c.body === "pickup") t = sz === "compact" ? "large" : "big";
+    else t = {small:"small", compact:"compact", mid:"mid", large:"large", offroad:"large"}[sz];
+    t = t || "compact";
+    if (c.newPrice >= 60000) t = TYRE_UP[t]; // expensive cars sit on bigger wheels
+    return t;
+  }
+  function tyreInfo(c){ var t = tyreTier(c), ev = c.fuel === "ev"; return {tier:t, set:TYRE_SET[t] * (ev ? 1.15 : 1), life:ev ? TYRE_LIFE_EV : TYRE_LIFE, swap:2 * TYRE_SWAP[t]}; }
+  // two sets wear out in turn: each kilometre wears the set that is on; even unused tyres are replaced after about 7 years
+  function tyreCost(c, km){ var i = tyreInfo(c); return i.set * Math.max(km / i.life, 2 / TYRE_MAX_AGE) + i.swap; }
+
+  // numbers in the explanations follow the user's own settings
+  function dynVals(){
+    var sh = state.shared, km = Math.max(+sh.km || 0, 0), N = Math.max(+sh.years || 1, 1), k = sh.refKm > 0 ? km / sh.refKm : 1;
+    var v0 = 10000, vN = v0, opp = 0;
+    for (var t = 0; t < N; t++){ var rt = Math.max(0.08 - (sh.depStep/100)*t, sh.depFloor/100), nv = vN * (1 - rt); opp += (vN + nv)/2 * sh.rate/100; vN = nv; }
+    var ti = {set:TYRE_SET.compact, life:TYRE_LIFE, swap:2*TYRE_SWAP.compact};
+    return {
+      km: Math.round(km).toLocaleString("uk-UA"), km2: Math.round(km*2).toLocaleString("uk-UA"), years: yearsUa(N), yearsN: String(N),
+      home: String(Math.round(+sh.homeShare || 0)), rate: plain(sh.rate),
+      fuelL: money(sh.fuelPrice, 2), fuelEx: money(km * 7 / 100 * sh.fuelPrice),
+      maintX: (Math.round((0.5 + 0.5*k) * 100) / 100).toLocaleString("uk-UA"), ref: Math.round(sh.refKm).toLocaleString("uk-UA"),
+      depBuy: money(v0), depSell: money(vN), depLoss: money(v0 - vN), depYr: money((v0 - vN) / N),
+      oppEx: money(opp / N), oppFull: money(v0 * sh.rate / 100), evPct: plain(sh.evExtra), swapIce: money(sh.swapIce), park: money(sh.parkMonth*12), swapEv: money(sh.swapEv), sellPct: plain(sh.sellPct), swapYr: money(sh.swapIce / N),
+      total4: money(4000), month4: money(4000/12),
+      tyreSet: money(ti.set), tyreWear: money(ti.set * Math.max(km/ti.life, 2/TYRE_MAX_AGE)), tyreSwap: money(ti.swap), tyreYr: money(ti.set * Math.max(km/ti.life, 2/TYRE_MAX_AGE) + ti.swap),
+      tyreLife: TYRE_LIFE.toLocaleString("uk-UA"), tyreLifeEv: TYRE_LIFE_EV.toLocaleString("uk-UA"), tyreMin: money(TYRE_SET.small), tyreMax: money(TYRE_SET.big), evAdd: plain(sh.evExtra), dieselAdd: plain(sh.dieselReal), phevPct: String(Math.round(sh.phevReal * 100)), phevEx: String(Math.round(60 * sh.phevReal)), tyreUp: money(60000), kaskoMini: money(sh.kaskoMini), repGrow: money(sh.repGrow), repPct: String(Math.round(sh.repMult*100)), repCapPct: plain(sh.repCapPct), repCapMin: money(sh.repCapMin), maintEx: money(RULES.servicing.compact * (0.5 + 0.5*k)), maintExP: money(RULES.servicing.compact * RULES.servicing.premium * (0.5 + 0.5*k)), gboSave: String(Math.round((1 - (1 + sh.gboUse/100) * sh.lpgPrice / sh.fuelPrice) * 100)), gboService: money(sh.gboService), gboCost: money(sh.gboCost), gboCostDI: money(sh.gboCostDI), kaskoPct: plain(sh.kaskoPct), kaskoEx: money((v0 + v0 * (1 - Math.max(0.08, sh.depFloor/100)))/2 * sh.kaskoPct/100), luxUah: LAW.luxTaxUah.toLocaleString("uk-UA"), luxYear: String(LAW.luxListYear), asOfMonth: asOf("month"), asOfDay: asOf("day"), lux: money(sh.luxTax), luxMin: money(sh.luxMin),
+      newFirst: plain(sh.newFirst), depStep: plain(sh.depStep).replace('.', ','), depFloor: plain(sh.depFloor), mileSens: plain(sh.mileSens), mileHalf: plain(sh.mileSens/2).replace('.', ','),
+      os1: uah(RULES.osagoUah.uptoCc1600), os2: uah(RULES.osagoUah.uptoCc2000), os3: uah(RULES.osagoUah.uptoCc3000), os4: uah(RULES.osagoUah.overCc3000), osEv: uah(RULES.osagoUah.ev)
+    };
+  }
+  function uah(v){ return Math.round(v).toLocaleString("uk-UA"); }
+  function fillT(t){ var d = dynVals(); return String(t).replace(/\{(\w+)\}/g, function(m, k){ return d[k] != null ? d[k] : m; }); }
+  function fillDyn(){ var d = dynVals(); document.querySelectorAll("[data-dv]").forEach(function(el){ var v = d[el.getAttribute("data-dv")]; if (v != null) el.textContent = v; }); }
+  function openDetails(id, how){
+    var c = carById(id); if (!c) return;
+    if (!$("details").open) dtOpener = document.activeElement; // taken before the list redraws under the card
+    if (!$("details").open || state.editing !== id) track(how || "open", c);
+    if (state.editing !== id){ state.editing = id; render(); }
+    var x = calc(c);
+    var yrs = yearsUa(x.N);
+    var pos = SEGS.reduce(function(a, sg){ return a + Math.max(x[sg.k],0); }, 0) || 1;
+    var bar = SEGS.map(function(sg){ var pct = x.total > 0 ? Math.round(x[sg.k]/x.total*100) : 0; return '<i style="width:' + (Math.max(x[sg.k],0)/pos*100).toFixed(2) + '%;background:' + sg.c + '" data-tip="' + esc(sg.name + ": " + pm(x[sg.k]) + " " + perW() + " (" + pct + "%)") + '"></i>'; }).join("");
+    var rows = SEGS.map(function(sg){ var pct = x.total > 0 ? Math.round(x[sg.k]/x.total*100) : 0; return '<li><span class="chip" style="background:' + sg.c + '"></span><span>' + esc(sg.name) + hq(sg.h === "energy" && (c.fuel === "ev" || c.fuel === "phev") ? "energyEv" : sg.h) + '</span><span class="amt">' + esc(pm(x[sg.k])) + '<span class="pct">' + pct + '%</span></span></li>'; }).join("");
+    var diff = "";
+    var energyLabel = c.fuel === "ev" ? "Споживання" : c.fuel === "phev" ? "Бензин / електрика" : "Витрата пального";
+    var energyVal = c.fuel === "ev" ? plain(c.cons) + " кВт·год/100 км" : c.fuel === "phev" ? plain(c.cons) + " л + " + plain(c.consE) + " кВт·год, " + Math.round(phevShare(c, state.shared)*100) + "% на електриці" : iceUse(c, state.shared) !== c.cons ? plain(Math.round(iceUse(c, state.shared)*10)/10) + " л/100 км (у паспорті " + plain(c.cons) + ")" : plain(c.cons) + " л/100 км";
+    if (x.gbo) energyVal = plain(c.cons) + " л бензину; на газі ≈" + plain(Math.round(c.cons*(1 + state.shared.gboUse/100)*10)/10) + " л/100 км";
+    var specs = [
+      ["Ціна зараз", priceOf(c) + (c.checked ? "" : " (орієнтовна)")], ["Дешевшає", "на " + plain(Math.round(x.d0*10)/10) + "% на рік" + (x.d0 > state.shared.depFloor + 0.05 ? ", далі менше" : ""), c.est], ["Ціна через " + yrs, money(x.endValue)],
+      ["Ремонти", money(x.rep) + " на рік, у середньому за " + yearsUa(x.N), c.est], ["Обслуговування", money(x.maint) + " на рік", c.est], ["Страховка", (x.kasko > 0 ? money(x.ins) + " ОСЦПВ + " + money(x.kasko) + " КАСКО на рік" : money(x.ins) + " на рік" + insNote(c)), c.est], ["Шини", money(x.tires) + " на рік"], ["Разові витрати", "купівля " + money(x.swap) + (x.levy > 0 ? " (зокрема пенсійний збір " + money(x.levy) + ")" : "") + " + продаж " + money(x.sell) + ", один раз"]
+    ];
+    if (x.tax > 0) specs.splice(3, 0, ["Податок на розкіш", money(x.tax) + " на рік у середньому"]);
+    var gboRow = gboEffect(c);
+    var dash = "\u2014";
+    var carData = [
+      ["Потужність", c.hp > 0 ? c.hp + " к.с." : dash], ["0–100 км/год", c.acc > 0 ? plain(c.acc) + " с" : dash], [energyLabel, energyVal, c.est],
+      ["Привід", driveUa(c.drive) || dash], ["Коробка", gearOf(c) === "Не вказано" ? dash : gearOf(c)], ["Двигун", c.engine || dash],
+      ["Батарея", c.batt > 0 ? plain(c.batt) + " кВт·год" : dash], ["Запас ходу", c.fuel === "ev" && c.range > 0 ? rangeLine(c) : c.range > 0 ? c.range + " км" + (c.fuel === "phev" ? " на електриці" : "") : dash, null, c.fuel === "ev" && c.range > 0 ? "range" : null],
+      ["Кліренс", c.clear > 0 ? c.clear + " мм" : dash], ["Місць", c.seats > 0 ? String(c.seats) : dash], ["Довжина", c.len > 0 ? plain(c.len) + " м" : dash],
+      ["Марка", brandOf(c) + " (" + (COUNTRY_UA[countryOf(c)] || countryOf(c)) + ")"]
+    ].filter(function(sp){
+      // the class is in the tags under the name; battery and range only matter for cars that charge; the gearbox only when the engine line doesn't name it
+      if ((sp[0] === "Батарея" || sp[0] === "Запас ходу") && sp[1] === dash) return false;
+      if (sp[0] === "Коробка" && /механ|автомат|робот|варіат|dsg|cvt|ст\./i.test(c.engine || "")) return false;
+      return true;
+    });
+    if (c.fuel === "ev" && c.range > 0) HELP.range = [rangeHelp(c), "range"]; // one row with the real range; official figure and winter estimate sit behind its "?"
+    var ria = riaLinks(c);
+    var q = encodeURIComponent(label(c).replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim());
+    $("dtBody").innerHTML =
+      '<div class="dtbar"><span class="dtbn">' + esc(label(c)) + '</span><button type="button" class="dtx" data-dt-close aria-label="Закрити">' + ico("x") + '</button></div>' +
+      '<button type="button" class="dtx2" data-dt-close aria-label="Закрити" title="Закрити (Esc)">' + ico("x") + '</button><div class="head">' + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3 id="dtTitle"><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span><button type="button" class="copy ib" data-copy="' + esc(label(c)) + '">' + ico("copy") + '<span class="cl">Копіювати назву</span></button><button type="button" class="copy ib" data-copy="' + esc(carUrl(c)) + '" title="Скопіювати посилання на цю версію">' + ico("link") + '<span class="cl">Копіювати посилання</span></button>' + '</div>' +
+      '</div></div><div class="dtcols"><div class="dtl">' + pickerHtml(c) +
+      '<div class="resrow"><div class="resn"><p class="big">' + esc(pm(x.total)) + ' <span style="font-size:1rem; font-weight:400; color:var(--muted); font-stretch:100%">' + perW() + '</span></p>' +
+      '<p class="sub">' + (perN() === 12 ? esc(money(x.total)) + ' на рік' : esc(money(x.total/12)) + ' на місяць') + (x.perKm !== null ? ', ' + esc(money(x.perKm, 2)) + ' за км' : '') + '. ' + diff + '</p></div>' +
+      '<button type="button" class="cmpb' + (c.star ? ' on' : '') + '" data-star="' + esc(c.id) + '" aria-pressed="' + !!c.star + '" title="' + (c.star ? 'Натисніть, щоб прибрати з порівняння' : 'Додати цю версію до порівняння') + '">' + (c.star ? ico("check") + '<span>У порівнянні</span><span class="x" aria-hidden="true">' + ico("x") + '</span>' : ico("star") + '<span>До порівняння</span>') + '</button>' + (c.star ? '<button type="button" class="tocmp" data-goto="compare" data-dt-close>Перейти до порівняння →</button>' : '') + '</div>' +
+      '</div><div class="dtr"><h4>Авто</h4><ul class="specs">' + carData.map(function(sp){ return '<li>' + esc(sp[0]) + hq(sp[3] || SPEC_HELP[sp[0]]) + '<strong>' + esc(sp[1]) + estNote(sp[2]) + '</strong></li>'; }).join("") + '</ul>' +
+      '<p class="links">' + ria.map(function(l){ return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.text) + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'; }).join('') + '<a href="https://www.google.com/search?q=' + q + '" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.2 10.2 3.3 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Пошук у Google</a></p>' +
+      '<h4>Скільки коштує' + hq("total") + '</h4><div class="rbar">' + bar + '</div><ul class="rows">' + rows + '</ul>' +
+      '<ul class="specs">' + specs.map(function(sp){ return '<li>' + esc(sp[0]) + (SPEC_HELP[sp[0]] ? hq(SPEC_HELP[sp[0]]) : /^Ціна через/.test(sp[0]) ? hq("dep") : '') + '<strong>' + esc(sp[1]) + estNote(sp[2]) + '</strong></li>'; }).join("") + '</ul>' +
+      (gboRow ? '<p class="gborow"><strong>ГБО' + hq("gbo") + '</strong> ' + esc(gboRow) + '</p>' : '') +
+      (NOTES[c.id] ? '<p class="notes">' + esc(NOTES[c.id]) + '</p>' : '') + '</div></div>' +
+      similarHtml(c) +
+      '<div class="f dttags"><label for="dtTags">Ваші теги <span class="muted">— Enter або кома, щоб додати</span></label>' + tagEditor(c) + '</div>';
+    var dlg = $("details");
+    // an open card gets its own history step, so the phone's Back button closes the card instead of leaving the site
+    try { if (!dlg.open && !(history.state && history.state.dt)) history.pushState({dt:1}, "", "#car=" + encodeURIComponent(c.id)); else if (history.state && history.state.dt) history.replaceState({dt:history.state.dt}, "", "#car=" + encodeURIComponent(c.id)); } catch(e){}
+    if (dlg.showModal && !dlg.open) dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+
+  // ---- similar cars: same kind of car at a similar price and power ----
+  var SIZE_ORDER = {small:0, compact:1, mid:2, large:3, offroad:3};
+  function fuelGroup(f){ return f === "ev" ? "ev" : f === "phev" ? "phev" : "ice"; }
+  var FUEL_ORDER = {petrol:0, lpg:1, diesel:2, hybrid:3, phev:4, ev:5};
+  function plural(n, one, few, many){ var m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; }
+  // brand, model, generation and modification are columns of cars.csv. A row without them (a car added by hand) is its own model, named by its full name.
+  function modelInfo(c){
+    var b = c.brand || "", m = c.model || "";
+    var model = b && m ? b + " " + m : c.name;
+    return {key: model.toLowerCase(), model: model, ver: c.mod || "", gen: c.gen || ""};
+  }
+  function modelKey(c){ return modelInfo(c).key; }
+  var MODELS = null, MODELS_N = -1;
+  function modelsIndex(){
+    if (MODELS && MODELS_N === state.cars.length) return MODELS;
+    MODELS = {}; MODELS_N = state.cars.length;
+    state.cars.forEach(function(c){ var k = modelKey(c); (MODELS[k] = MODELS[k] || []).push(c); });
+    return MODELS;
+  }
+  function modelCars(c){ return modelsIndex()[modelKey(c)] || [c]; }
+  function genOf(c){ return c.gen || ""; }
+  // AUTO.RIA names generations in the genitive («1-го покоління»); a chip reads better in the nominative («1-ше покоління»)
+  function genUa(g){ return String(g).replace(/(\d+)-го покоління/g, function(m, n){ var d = +n % 10, t = +n % 100; return n + "-" + (t >= 10 && t <= 20 ? "те" : d === 1 ? "ше" : d === 2 ? "ге" : d === 3 ? "тє" : d === 7 || d === 8 ? "ме" : "те") + " покоління"; }); }
+  function otherGenLabel(cars, pool){ var named = pool.filter(function(o){ return genOf(o); }).map(function(o){ return o.year; }); if (!named.length) return "Інші";
+    var lo = Math.min.apply(null, cars.map(function(o){ return o.year; })), hi = Math.max.apply(null, cars.map(function(o){ return o.year; }));
+    return lo > Math.max.apply(null, named) ? "Новіше" : hi < Math.min.apply(null, named) ? "Старіше" : "Інші"; }
+  function yearSpan(cars){ var a = Math.min.apply(null, cars.map(function(o){ return o.year; })), b = Math.max.apply(null, cars.map(function(o){ return o.year; })); return a === b ? String(a) : a + "–" + b; }
+  // ---- variant picker inside a model card: generation → engine/version → drive → year ----
+  var GEARS = {manual:"Механіка", auto:"Автомат", robot:"Робот", cvt:"Варіатор", none:"Без коробки (редуктор)"};
+  function gearOf(c){ return GEARS[c.gear] || "Не вказано"; }
+  var pickAll = false, pickModel = "";
+  // AUTO.RIA's order: generation → modification (engine, gearbox, power, drive, body in one line) → year
+  function modKey(c){ return [modelInfo(c).ver, c.fuel, c.hp || 0, gearOf(c), c.drive || "", c.body].join("|"); }
+  function modLabel(c, pool){
+    var bodies = {}; pool.forEach(function(o){ bodies[o.body] = 1; });
+    var g = gearOf(c), p = [modelInfo(c).ver || String(c.engine || "").split(",")[0] || FUELS[c.fuel]];
+    if (g !== "Не вказано" && !/^Без коробки/.test(g)) p.push(g.toLowerCase());
+    if (c.hp > 0) p.push(c.hp + " к.с.");
+    if (/^(AWD|4WD)$/i.test(c.drive || "")) p.push("повний привід");
+    if (Object.keys(bodies).length > 1) p.push((BODIES[c.body] || c.body).toLowerCase());
+    return p.join(" · ");
+  }
+  var PICK_DIMS = [
+    {k:"gen", t:"Покоління", v:genOf},
+    {k:"ver", t:"Модифікація", v:modKey},
+    {k:"year", t:"Рік", v:function(c){ return String(c.year); }}
+  ];
+  function kNum(n){ var k = n*rate()/1000; return k >= 100 ? String(Math.round(k)) : k.toFixed(1).replace(".", ","); }
+  function pickerHtml(c){
+    var all = modelCars(c);
+    if (pickModel !== modelKey(c)){ pickModel = modelKey(c); pickAll = false; }
+    var ok = all.filter(function(o){ return visible(o) && matchesSearch(o); });
+    var pool = pickAll ? all : all.filter(function(o){ return o === c || ok.indexOf(o) >= 0; });
+    var hiddenN = all.length - pool.length;
+    var html = '', prev = [], kUnit = cur() === "UAH" ? "тис. грн" : "тис. " + CUR_SYM[cur()];
+    PICK_DIMS.forEach(function(d){
+      var allVals = {}; pool.forEach(function(o){ allVals[d.v(o)] = 1; });
+      // a lone modification, or a lone generation with no name, has nothing to pick
+      var nv = Object.keys(allVals);
+      if (nv.length < 2 && (d.k === "ver" || (d.k === "gen" && !nv[0]))) { prev.push(d); return; }
+      var compat = pool.filter(function(o){ return prev.every(function(p){ return p.v(o) === p.v(c); }); });
+      var groups = {}; compat.forEach(function(o){ var v = d.v(o); (groups[v] = groups[v] || []).push(o); });
+      var vals = Object.keys(groups);
+      var first = function(v){ return groups[v].slice().sort(function(a, b){ return a.year - b.year; })[0]; };
+      if (d.k === "year") vals.sort(function(a, b){ return a - b; });
+      // generations by the middle of their years, so «I 2004–2010» comes before «II 2004–2013»
+      else if (d.k === "gen"){ var mid = function(v){ var ys = modelCars(c).filter(function(x){ return genOf(x) === v; }).map(function(x){ return x.year; }); return ys.length ? (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2 : 0; };
+        vals.sort(function(a, b){ return mid(a) - mid(b) || a.localeCompare(b); }); }
+      else if (d.k === "ver") vals.sort(function(a, b){ var x = first(a), y = first(b); return (FUEL_ORDER[x.fuel] || 0) - (FUEL_ORDER[y.fuel] || 0) || (x.hp || 0) - (y.hp || 0) || a.localeCompare(b); });
+      else vals.sort();
+      var cur = d.v(c);
+      if (d.k === "year" && vals.length > 1){
+        var tot = vals.map(function(v){ var r = lastResults[first(v).id]; return r ? r.total : 0; }), lo = Math.min.apply(null, tot);
+        var prc = vals.map(function(v){ return first(v).value; }), pHi = Math.max.apply(null, prc);
+        html += '<div class="ychart"><span class="lbl">Рік <small>стовпчик — ціна покупки; під роком — вартість на рік, ' + esc(kUnit) + '; зелений — найдешевший у володінні</small></span><div class="ybars">' + vals.map(function(v, i){
+          var h = pHi > 0 ? Math.max(prc[i], 0)/pHi*100 : 0;
+          return '<button type="button" data-pick="year" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '" class="' + (tot[i] === lo ? 'low' : '') + '" title="' + esc(v + ": ціна " + money(prc[i]) + ", " + pm(tot[i]) + " " + perW()) + '"><small>' + esc(kNum(prc[i])) + '<span class="sr"> ' + esc(kUnit) + ' покупка,</span></small><b class="bw"><i style="height:' + h.toFixed(0) + '%"></i></b><span>' + (vals.length > 8 ? "’" + String(v).slice(2) : esc(v)) + '</span><em>' + esc(kNum(tot[i])) + '<span class="sr"> ' + esc(kUnit) + ' ' + perW() + (tot[i] === lo ? ', найдешевший у володінні' : '') + '</span></em></button>';
+        }).join("") + '</div></div>';
+        prev.push(d); return;
+      }
+      // many modifications with more than one fuel get a small fuel heading before each group
+      var fuelHead = d.k === "ver" && vals.length > 8 && vals.some(function(v){ return first(v).fuel !== first(vals[0]).fuel; }), lastF = null;
+      html += '<div class="chips vpick' + (fuelHead ? ' vgrouped' : '') + '"><span class="lbl">' + d.t + '</span>' + vals.map(function(v){
+        var fh = ""; if (fuelHead){ var fu = first(v).fuel; if (fu !== lastF){ lastF = fu; fh = '<span class="vgrp">' + esc(FUELS[fu] || fu) + '</span>'; } }
+        var o = first(v), lbl = d.k === "gen" ? (v || otherGenLabel(groups[v], pool)) : d.k === "ver" ? modLabel(o, compat) : v;
+        var cheap = Math.min.apply(null, groups[v].map(function(x){ return lastResults[x.id] ? lastResults[x.id].total : Infinity; }));
+        return fh + '<button type="button" data-pick="' + d.k + '" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '"' + (d.k !== "year" && isFinite(cheap) ? ' title="' + esc("від " + money(cheap) + " на рік") + '"' : '') + '>' + esc(lbl) + (d.k === "gen" ? '<small>' + esc(yearSpan(modelCars(c).filter(function(x){ return genOf(x) === v; }))) + '</small>' : d.k === "year" && lastResults[o.id] ? '<small>' + esc(shortMoney(lastResults[o.id].total)) + '</small>' : '') + '</button>';
+      }).join("") + '</div>';
+      prev.push(d);
+    });
+    var best = pool.slice().sort(function(a, b){ return (lastResults[a.id] ? lastResults[a.id].total : 0) - (lastResults[b.id] ? lastResults[b.id].total : 0); })[0];
+    var pr = pool.map(function(o){ return o.value; });
+    return '<div class="vpicker"><p class="vsum">' + esc(modelInfo(c).model) + ': ' + pool.length + ' ' + plural(pool.length, "версія", "версії", "версій") + ', ' + esc(yearSpan(pool)) + ', ' + esc(money(Math.min.apply(null, pr))) + (Math.max.apply(null, pr) > Math.min.apply(null, pr) ? '–' + esc(money(Math.max.apply(null, pr))) : '') + '.' +
+      (best && best !== c ? ' <button type="button" class="linkb" data-pick-id="' + esc(best.id) + '">Найдешевша у володінні: ' + esc(modelInfo(best).ver || "") + ' ' + best.year + '</button>' : (best === c && pool.length > 1 ? ' <span class="okb">Ця версія найдешевша у володінні.</span>' : '')) + '</p>' + html +
+      (hiddenN || pickAll ? '<p class="vsum"><button type="button" class="linkb" data-pick-all>' + (pickAll ? 'Лише ті, що відповідають фільтрам' : 'Показати ще ' + hiddenN + ', які не відповідають фільтрам') + '</button></p>' : '') + '</div>';
+  }
+  function pickVariant(c, dimK, val){
+    var all = modelCars(c), ok = all.filter(function(o){ return pickAll || o === c || (visible(o) && matchesSearch(o)); });
+    var di = PICK_DIMS.map(function(d){ return d.k; }).indexOf(dimK), d = PICK_DIMS[di];
+    var cand = ok.filter(function(o){ return d.v(o) === val && PICK_DIMS.slice(0, di).every(function(p){ return p.v(o) === p.v(c); }); });
+    if (!cand.length) cand = ok.filter(function(o){ return d.v(o) === val; });
+    if (!cand.length) return null;
+    cand.sort(function(a, b){
+      var sa = 0, sb = 0;
+      PICK_DIMS.forEach(function(p, i){ if (i <= di || p.k === "year") return; if (p.v(a) === p.v(c)) sa += 10; if (p.v(b) === p.v(c)) sb += 10; });
+      return (sb - Math.abs(b.year - c.year)) - (sa - Math.abs(a.year - c.year)) || a.year - b.year;
+    });
+    return cand[0];
+  }
+  // Same body type only; price closeness weighs most (within about ±30%), then size (length), power and 0–100, seats; fuel is a light factor.
+  function similarCars(c, n){
+    var p0 = Math.max(c.value, 1), mk = modelKey(c), seen = {};
+    var len0 = c.len > 0 ? c.len : null, sz = SIZE_ORDER[c.size];
+    var pool = state.cars.filter(function(o){ return o.id !== c.id && o.body === c.body && o.value > 0 && modelKey(o) !== mk; });
+    var scored = pool.map(function(o){
+      var pr = Math.abs(Math.log(o.value / p0)), d = 0;
+      d += 6 * pr + (pr > Math.log(1.3) ? 4 : 0);
+      if (len0 && o.len > 0) d += 4 * Math.abs(o.len - len0) / len0 * 4; else d += 1.2 * Math.abs((SIZE_ORDER[o.size] === undefined ? 1 : SIZE_ORDER[o.size]) - (sz === undefined ? 1 : sz));
+      if (c.hp > 0 && o.hp > 0) d += 2 * Math.abs(Math.log(o.hp / c.hp)); else d += 0.5;
+      if (c.acc > 0 && o.acc > 0) d += 1.5 * Math.abs(Math.log(o.acc / c.acc)); else d += 0.4;
+      if (c.seats > 0 && o.seats > 0 && o.seats !== c.seats) d += 1;
+      if (fuelGroup(o.fuel) !== fuelGroup(c.fuel)) d += 0.4;
+      return {c:o, d:d};
+    }).sort(function(a, b){ return a.d - b.d; });
+    return scored.filter(function(x){ var k = modelKey(x.c); if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, n).map(function(x){ return x.c; });
+  }
+  function similarHtml(c){
+    var sim = similarCars(c, 5); if (!sim.length) return "";
+    return '<h4>Схожі авто</h4><p class="sub" style="margin:-.2rem 0 .5rem">Той самий тип кузова, близькі за ціною, розміром і потужністю.</p><ul class="list simlist">' + sim.map(function(o){
+      var x = calc(o), g = genOf(o), meta = [g, modLabel(o, [o]), priceOf(o) + " покупка"].filter(Boolean).join(", ");
+      return '<li class="mrow"><button type="button" class="row" data-select="' + esc(o.id) + '"><span class="nm">' + iconFor(o) + esc(modelInfo(o).model) + '<span class="yr">' + esc(o.year || "") + '</span><span class="meta">' + esc(meta) + '</span></span></button><span class="price">' + esc(pm(x.total)) + '<small>' + perU() + '</small></span></li>';
+    }).join("") + '</ul>';
+  }
+  function carUrl(c){ return location.origin + location.pathname + "#car=" + encodeURIComponent(c.id); }
+  function closeDetails(){ var dlg = $("details"); if (dlg.close && dlg.open) dlg.close(); else { dlg.removeAttribute("open"); dropCardStep(); } }
+  // closing the card by ✕, Esc or a tap outside also removes its history step
+  var droppingCard = false;
+  // a card opened from a link has no step of its own to go back to (dt:2), so closing it only rewrites the address
+  function dropCardStep(){ try { if (history.state && history.state.dt === 2){ history.replaceState(null, "", "#" + (typeof curTab === "string" && curTab ? curTab : "browse")); } else if (history.state && history.state.dt){ droppingCard = true; history.back(); } } catch(e){} }
+  $("details").addEventListener("close", dropCardStep);
+  // an offer to put a car back outlives the card it was made in
+  $("details").addEventListener("close", function(){ var u = $("undo"); if (u && !u.hidden) document.body.appendChild(u); });
+  // closing the card puts focus back on the row (or button) that opened it, even when the list is redrawn meanwhile
+  var dtOpener = null, dtBack = null;
+  function dtFocusBack(){
+    var b = dtBack, a = document.activeElement; if (!b || (a && a !== document.body)) return;
+    var seen = function(x){ return x && x.focus && x.getClientRects().length; };
+    var t = document.contains(b.el) ? b.el : null;
+    if (!seen(t) && b.k && window.CSS && CSS.escape) t = [].filter.call(document.querySelectorAll(b.sel + '="' + CSS.escape(b.k) + '"]'), seen)[0];
+    if (seen(t)) t.focus({preventScroll:true});
+  }
+  $("details").addEventListener("close", function(){
+    var o = dtOpener; dtOpener = null; if (!o || o === document.body) return;
+    var ed = o.getAttribute && o.getAttribute("data-edit");
+    dtBack = {el:o, sel:ed ? "[data-edit" : "[data-select", k:ed || (o.getAttribute && o.getAttribute("data-select"))};
+    setTimeout(dtFocusBack, 0); setTimeout(function(){ dtBack = null; }, 1000);
+  });
+  // the Back step the card leaves behind redraws the list once more
+  window.addEventListener("hashchange", function(){ if (dtBack) setTimeout(dtFocusBack, 0); });
+  window.addEventListener("popstate", function(){
+    var dlg = $("details");
+    if (dlg.open && !(history.state && history.state.dt)){ if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+    // a tab chosen while the card was open stays chosen after its history step goes
+    if (droppingCard){ droppingCard = false; if (typeof curTab === "string" && location.hash !== "#" + curTab){ try { history.replaceState(null, "", "#" + curTab); } catch(e){} } }
+  });
+
+  function $(id){ return document.getElementById(id); }
+  // Back that closes a card or the filter sheet must not move the page: the app keeps the scroll position itself
+  try { history.scrollRestoration = "manual"; } catch(e){}
+  // ---- shared feedback (see UX.md) ----
+  // motion: every scripted scroll or animation asks calm() and jumps instead of gliding for people who turned motion off
+  function calm(){ return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  function glide(){ return calm() ? "auto" : "smooth"; }
+  // a press that finishes in place answers on the button itself: «✓ Скопійовано» for FEEDBACK_MS, then the label
+  // comes back; a second press blinks the answer so it is seen again. Screen readers hear the same words.
+  var FEEDBACK_MS = 2500;
+  function confirmPress(btn, el, text){
+    el = el || btn; if (btn._lbl == null) btn._lbl = el.innerHTML;
+    clearTimeout(btn._t); clearTimeout(btn._t2);
+    var show = function(){ el.textContent = "✓ " + text; btn.classList.add("done"); };
+    if (btn.classList.contains("done")){ el.textContent = "…"; btn._t2 = setTimeout(show, 120); } else show();
+    say(text, btn);
+    btn._t = setTimeout(function(){ if (btn._lbl != null) el.innerHTML = btn._lbl; btn._lbl = null; btn.classList.remove("done"); }, FEEDBACK_MS);
+  }
+  function confirmCancel(btn){ clearTimeout(btn._t); clearTimeout(btn._t2); btn._lbl = null; btn.classList.remove("done"); }
+  // one polite live region; inside an open card it moves into the card, since a modal hides the rest of the page from screen readers
+  function say(text, near){
+    var r = $("say"); if (!r){ r = document.createElement("p"); r.id = "say"; r.className = "vh"; r.setAttribute("role", "status"); r.setAttribute("aria-live", "polite"); }
+    var host = (near && near.closest && near.closest("dialog")) || document.body; if (r.parentNode !== host) host.appendChild(r);
+    r.textContent = ""; setTimeout(function(){ r.textContent = text; }, 50);
+  }
+  // a live status is read aloud only when its text really changes
+  function setText(el, t){ if (el && el.textContent !== t) el.textContent = t; }
+  // a "?" inside a field's label must not end up in the field's spoken name ("Де їздите Пояснення"),
+  // and each "?" says what it explains instead of a row of identical "Пояснення"
+  (function(){
+    function textNoHq(el){ var c = el.cloneNode(true); [].forEach.call(c.querySelectorAll(".hq"), function(b){ b.replaceWith(" "); }); return c.textContent.replace(/\s+/g, " ").trim(); }
+    [].forEach.call(document.querySelectorAll("[aria-labelledby]"), function(g){
+      var els = g.getAttribute("aria-labelledby").split(/\s+/).map($).filter(Boolean);
+      if (!els.some(function(e){ return e.querySelector(".hq"); })) return;
+      g.setAttribute("aria-label", els.map(textNoHq).join(" ")); g.removeAttribute("aria-labelledby");
+    });
+    [].forEach.call(document.querySelectorAll("label"), function(l){
+      var b = l.querySelector(".hq"); if (!b) return; var t = textNoHq(l);
+      var c = l.htmlFor && $(l.htmlFor); if (c && !c.hasAttribute("aria-label")) c.setAttribute("aria-label", t);
+      b.setAttribute("aria-label", "Пояснення: " + t);
+    });
+  })();
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function copyCar(c){ var o = {}; for (var k in c){ var v = c[k]; o[k] = Array.isArray(v) ? v.slice() : (v && typeof v === "object") ? clone(v) : v; } return o; }
+  // a fresh state: settings deep-copied, cars copied one level (only stars and tags change on them)
+  function freshState(){ var cars = DEFAULTS.cars; DEFAULTS.cars = []; var st = clone(DEFAULTS); DEFAULTS.cars = cars; st.cars = cars.map(copyCar); return st; }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function numOf(x){ var n = parseFloat(x); return isFinite(n) ? n : 0; }
+  function plain(n){ return Number.isInteger(n) ? String(n) : String(Math.round(n*100)/100).replace(".", ","); }
+  function fmt(n, dec){ return Math.abs(n).toLocaleString("en-US", {minimumFractionDigits: dec||0, maximumFractionDigits: dec||0}); }
+  // ---- currency: every amount is kept in US dollars and shown in the chosen currency ----
+  var RATES = {USD:1, EUR:0.9314, UAH:45.33}; // units per 1 USD; replaced by defaults.json when it loads
+  var RATES_NOTE = "";
+  var CUR_SYM = {USD:"$", EUR:"€", UAH:"грн"};
+  // yearly costs can be shown per month instead
+  function perN(){ return state && state.period === "month" ? 12 : 1; }
+  function pm(n, dec){ return money(n/perN(), dec); }
+  function perU(){ return perN() === 12 ? "/міс" : "/рік"; }
+  function perW(){ return perN() === 12 ? "на місяць" : "на рік"; }
+  function cur(){ return state && RATES[state.currency] ? state.currency : "USD"; }
+  function rate(){ return RATES[cur()]; }
+  // Ukrainian style: a space between thousands and a comma before decimals («$4 297», «$0,29»)
+  function grp(str){ return str.replace(/,/g, "\u00A0").replace(/\./g, ","); }
+  function money(n, dec){ var c = cur(), v = n*RATES[c], sg = v < 0 ? "−" : "";
+    if (c === "UAH") return sg + grp(fmt(v, dec)) + "\u00A0грн";
+    return sg + CUR_SYM[c] + grp(fmt(v, dec)); }
+  function shortMoney(n){ var c = cur(), v = n*RATES[c], a = Math.abs(v), sg = v < 0 ? "−" : "", t;
+    if (a >= 1e6) t = String(Math.round(a/1e5)/10).replace(".", ",") + " млн";
+    else if (a >= 1000) t = (a >= 1e5 ? Math.round(a/1000) : Math.round(a/100)/10).toLocaleString("en-US").replace(/,/g, "\u00A0").replace(".", ",") + " тис.";
+    else t = String(Math.round(a));
+    return c === "UAH" ? sg + t + "\u00A0грн" : sg + CUR_SYM[c] + t; }
+  // prices not yet checked against listings carry a "≈"
+  function priceOf(c){ return (c.checked ? "" : "≈\u00A0") + money(c.value); }
+  function unitPrice(n){ var c = cur(); return money(n, c === "UAH" ? 2 : 3); }
+  // inputs: shown in the chosen currency, stored in dollars
+  var MONEY_INPUTS = {parkMonth:1, fuelPrice:1, dieselPrice:1, lpgPrice:1, elecPrice:1, pubPrice:1};
+  function toShown(k, v){ if (!MONEY_INPUTS[k]) return v; var x = v*rate(); return +x.toFixed(cur() === "UAH" ? 2 : 3); }
+  function fromShown(k, v){ return MONEY_INPUTS[k] ? v/rate() : v; }
+  function carById(id){ for (var i = 0; i < state.cars.length; i++) if (state.cars[i].id === id) return state.cars[i]; return null; }
+  function truncate(s, n){ return s.length > n ? s.slice(0, n-1) + "…" : s; }
+
+  // ---- persistence ----
+  // ids of duplicate rows removed from cars.csv, and the row of the same car and year that replaced each
+  var MERGED_IDS = {"mini-f56":"mini-f56-20", "outlander":"outlander3-20", "outback-19":"outback5-19", "highlander-19":"highlander3-19", "tesla-3-new-26":"model3-h-26", "rogue":"rogue2-20", "rogue-19":"rogue2-19", "id4":"id4-pro-21", "id4-22":"id4-pro-22", "id4-23":"id4-pro-23", "id4-24":"id4-pro-24", "id4-25":"id4-pro-25", "modely-rwd":"modely-sr-23", "niro-h17-17":"niro-17", "eniro-22":"niro-ev2-22", "lexus-ct-12-11":"ct200h-11", "lexus-ct-12-12":"ct200h-12", "lexus-ct-12-13":"ct200h-13"};
+  var KEEP_KEYS = ["star","tags"]; // car data comes from cars.csv; a viewer keeps only their stars and tags
+  function load(){
+    var s = null;
+    try { var raw = localStorage.getItem(KEY); if (raw) s = JSON.parse(raw); } catch(e){ s = null; }
+    if (!s || typeof s !== "object" || !Array.isArray(s.cars)) return;
+    var cars0 = DEFAULTS.cars; DEFAULTS.cars = []; var st = clone(DEFAULTS); DEFAULTS.cars = cars0;
+    var fmt = +s.fmt || 0;
+    // only settings you changed are saved (from format 6 on); older saves hold every setting, so their values are ignored
+    if (fmt >= 6 && s.shared) SHARED_IDS.forEach(function(k){ if (k in s.shared && isFinite(+s.shared[k])) st.shared[k] = +s.shared[k]; });
+    // parking and washing/fines were two settings before format 12: fold a changed one into the monthly sum
+    if (fmt >= 6 && fmt < 12 && s.shared && ("misc" in s.shared || "parkMonth" in s.shared)) st.shared.parkMonth = ("parkMonth" in s.shared && isFinite(+s.shared.parkMonth) ? +s.shared.parkMonth : (fmt >= 11 ? 10 : 100/12)) + ("misc" in s.shared && isFinite(+s.shared.misc) ? +s.shared.misc : (fmt >= 11 ? 180 : 200))/12;
+    if (RATES[s.currency]) st.currency = s.currency;
+    if (s.period === "month") st.period = "month";
+    // saved cars by id (a map, not a list: indexOf over 17 602 ids took seconds on phones)
+    var byId = {};
+    s.cars.forEach(function(o){
+      if (o && MERGED_IDS[o.id]){ // a duplicate row was merged into another one: its star moves there
+        var to = MERGED_IDS[o.id];
+        if (byId[to]){ if (o.star && fmt >= 8) byId[to].star = true; return; }
+        o = Object.assign({}, o, {id: to});
+      }
+      if (!o || !o.id) return;
+      var id = String(o.id);
+      if (byId[id]){ if (o.star && fmt >= 8) byId[id].star = true; return; }
+      var d = DEFAULT_BY[id]; if (!d) return; // cars no longer in the table, or added by hand in older versions, are dropped
+      var c = copyCar(d);
+      // saves older than format 5 hold full car records: keep only your ticks and stars from them
+      // stars became the shortlist in format 8; earlier saves recorded every car as unstarred, so their stars are ignored
+      var keys = (fmt >= 5 ? KEEP_KEYS : []).filter(function(k){ return fmt >= 8 || k !== "star"; });
+      keys.forEach(function(k){ if (!(k in o)) return; var v = o[k];
+        if (k === "star") c[k] = !!v;
+        else if (k === "tags") c[k] = parseTags(v);
+        else if (k === "fuel") c[k] = FUELS[v] ? v : c[k];
+        else if (k === "body") c[k] = BODIES[v] ? v : c[k];
+        else if (k === "size") c[k] = SIZES[v] ? v : c[k];
+        else if (TEXT_KEYS[k]) c[k] = typeof v === "string" ? v : c[k];
+        else if (AUTO_FIELDS[k] && (v === null || v === "")) c[k] = null;
+        else c[k] = numOf(v);
+      });
+      // saves older than format 10 stored stars relative to the old default shortlist
+      if (fmt >= 8 && fmt < 10 && !("star" in o)) c.star = PREV_STARRED.indexOf(c.id) >= 0;
+      // format 10 saved stars against the 16 Dec 2026 default shortlist
+      if (fmt === 10 && !("star" in o)) c.star = PREV_STARRED_10.indexOf(c.id) >= 0;
+      // formats 11–12 saved stars against the shortlist marked in cars.csv
+      if (fmt >= 11 && fmt <= 12 && !("star" in o)) c.star = CSV_STARRED.indexOf(c.id) >= 0;
+      splitYear(c);
+      byId[id] = c;
+    });
+    st.cars = DEFAULTS.cars.map(function(dc){ return byId[dc.id] || copyCar(dc); });
+    var f = s.filter || {};
+    function multi(v, ok){ var arr = Array.isArray(v) ? v : []; return arr.map(String).filter(function(x, i, a){ return ok(x) && a.indexOf(x) === i; }); }
+    var isBand = function(n){ return function(x){ return /^\d$/.test(x) && +x < n; }; };
+    st.filter = {type: [], body: multi(f.body, function(x){ return !!BODY_F[x]; }), size: multi(f.size, function(x){ return !!SIZE_F[x]; }), fuel: multi(f.fuel, function(x){ return !!FUELS[x]; }),
+                 country: [], brand: multi(f.brand, function(x){ return !!BRANDS[x]; }),
+                 price: multi(f.price, isBand(priceBands().length)), acc: multi(f.acc, isBand(ACC_BANDS.length)), hp: [], tags: multi(f.tags, function(x){ return !!x; }),
+                 q: typeof f.q === "string" ? f.q : "", sort: ["total","value","acc","name"].indexOf(f.sort) >= 0 ? f.sort : "total", bsort: ["pop","total","value","acc","hp","year","name"].indexOf(f.bsort) >= 0 ? f.bsort : "pop"};
+    st.editing = DEFAULT_BY[s.editing] ? s.editing : (st.cars[0] ? st.cars[0].id : "");
+    state = st;
+  }
+  // saves only what differs from the table and the default settings, so later changes to cars.csv show up wherever you haven't edited
+  function save(){
+    try {
+      var sh = {}; Object.keys(state.shared).forEach(function(k){ if (state.shared[k] !== DEFAULTS.shared[k]) sh[k] = state.shared[k]; });
+      var out = {fmt:13, shared:sh, filter:state.filter, editing:state.editing};
+      if (state.currency !== DEFAULTS.currency) out.currency = state.currency;
+      if (state.period === "month") out.period = "month";
+      // from format 13 only cars you starred or tagged are saved (format 12 listed all 17 000+ ids, ≈ 650 KB, on every tap)
+      out.cars = [];
+      state.cars.forEach(function(c){
+        var d = DEFAULT_BY[c.id], o = null;
+        KEEP_KEYS.forEach(function(k){ var a = c[k], b = d[k];
+          if (a === b || (Array.isArray(a) && Array.isArray(b) && !a.length && !b.length) || JSON.stringify(a) === JSON.stringify(b)) return;
+          (o = o || {id:c.id})[k] = a; });
+        if (o) out.cars.push(o);
+      });
+      localStorage.setItem(KEY, JSON.stringify(out));
+    } catch(e){}
+  }
+
+  // ---- model ----
+  function homePrice(s){ return +s.night === 1 ? s.elecPrice * s.nightFactor : s.elecPrice; }
+  function phevShare(c, s){ return Math.min(Math.max(c.evShare, 0), 100)/100 * s.phevReal; }
+  function elecBlend(s){ var h = Math.min(Math.max(+s.homeShare, 0), 100)/100; return h*homePrice(s) + (1-h)*s.pubPrice; }
+  // ages are counted from this year: the year of the price data, replaced by defaults.json "updated" when it loads
+  var NOW_YEAR = 2026;
+  // diesel rated figures (mostly the old NEDC cycle) are optimistic: owners on AUTO.RIA report ≈12% more; class-estimated rows are already near owner figures
+  function iceUse(c, s){ return c.fuel === "diesel" && !c.est ? c.cons * (1 + (+s.dieselReal || 0)/100) : c.cons; }
+  function calc(c, kmOverride){
+    var s = state.shared;
+    var N = s.years > 0 ? s.years : 1, r = s.rate/100, km = Math.max(kmOverride === undefined ? s.km : kmOverride, 0);
+    var kwh = elecBlend(s);
+    var price = c.fuel === "ev" ? kwh : c.fuel === "diesel" ? s.dieselPrice : c.fuel === "lpg" ? s.lpgPrice : s.fuelPrice;
+    var energyPerKm;
+    // plug-in hybrids charge at home (most have no fast-charge socket)
+    // electric cars use more than the rated figure: charging losses all year, plus extra in winter months
+    var evF = 1 + s.evExtra/100; // charging losses (~10%) and winter heating, one combined allowance over the rated use
+    var gbo = (+s.gbo === 1 || +s.gbo === 2) && c.fuel === "petrol";
+    // the table holds combined use; city driving raises a combustion engine's use and lowers a hybrid's or an electric car's
+    var cs = Math.min(Math.max(+s.cityShare, 0), 100)/100;
+    function road(up, down){ return cs >= 0.5 ? 1 + up*(cs - 0.5)*2 : 1 + down*(0.5 - cs)*2; }
+    var fIce = road(0.2, -0.15), fHyb = road(-0.05, 0.1), fEv = road(-0.1, 0.2);
+    var fComb = c.fuel === "hybrid" ? fHyb : fIce;
+    if (c.fuel === "phev"){ var sh = phevShare(c, s); energyPerKm = (sh * c.consE * fEv * evF * homePrice(s) + (1-sh) * c.cons * fHyb * s.fuelPrice)/100; }
+    else if (c.fuel === "ev") energyPerKm = c.cons * fEv * evF * price / 100;
+    else if (gbo) energyPerKm = c.cons * fComb * (1 + s.gboUse/100) * s.lpgPrice / 100;
+    else energyPerKm = iceUse(c, s) * fComb * price / 100;
+    var energy = km * energyPerKm;
+    // tyres wear with distance; servicing and repairs are half time-based, half distance-based
+    var k = s.refKm > 0 ? km/s.refKm : 1;
+    // LPG kit: servicing scales with distance; installing it now is a one-off cost like the buying cost
+    var gboSvc = gbo ? s.gboService * (s.refKm > 0 ? km/s.refKm : 1) : 0;
+    var gboInst = gbo && +s.gbo === 2 ? (/TSI|TFSI|FSI|GDI|T-GDI|EcoBoost|DIG-T|THP|PureTech|SkyActiv-G|безпосередн/i.test((c.engine || "") + " " + c.name) ? s.gboCostDI : s.gboCost) : 0;
+    var ins = cost(c, "ins");
+    // servicing at a dealer costs more, doing it yourself saves the labour; repairs move less, since parts dominate
+    var svcM = +s.svcMode === 1 ? [1.6, 1.3] : +s.svcMode === 2 ? [0.6, 0.8] : [1, 1];
+    var tires = tyreCost(c, km), maint = cost(c, "maint") * (0.5 + 0.5*k) * svcM[0];
+    var fixed = ins + maint + tires + gboSvc + s.parkMonth*12;
+    var over = (km - Math.max(s.refKm, 0))/10000;
+    var adj = (s.mileSens/100) * over * (over < 0 ? 0.5 : 1);
+    var d0 = Math.min(Math.max(c.dep/100 + adj, 0), 0.6);
+    // depreciation slows as the car ages: the rate drops each year, but not below the floor (or the car's own rate, if lower)
+    var floor = Math.min(d0, s.depFloor/100);
+    function rateAt(t){ return Math.max(d0 - (s.depStep/100)*t, floor); }
+    // age of the car, counted from the year of the price data
+    var age0 = Math.max(NOW_YEAR - (c.year > 0 ? c.year : NOW_YEAR), 0);
+    var baseDep = Math.min(Math.max(c.dep/100, 0), 0.6);
+    var newPrice = c.newPrice > 0 ? c.newPrice : c.value / Math.pow(1 - baseDep, age0);
+    // luxury tax: only models on the Ministry of Economy 2026 list, while the car is no older than the list says for that model
+    var luxAge = c.luxAge > 0 ? c.luxAge : 0, luxury = s.luxTax > 0 && luxAge > 0 && age0 <= luxAge;
+    function taxAt(t){ return luxAge > 0 && age0 + t <= luxAge ? s.luxTax : 0; }
+    // one-off buying costs (the table's buying_cost_usd is not used): re-registration and first fixes, the LPG kit,
+    // and for a brand-new non-EV car the pension levy on first registration, 3–5% of the price without VAT
+    // a car is new from the showroom only when the table has its showroom price; a current-year car from a listing is treated as used
+    var isNew = age0 === 0 && c.newPrice > 0;
+    var levy = 0;
+    if (isNew && c.fuel !== "ev"){ var baseUah = c.value/1.2 * RATES.UAH, pu = s.pensionUah || [], pp = s.pensionPct || [];
+      levy = c.value/1.2 * (baseUah <= pu[0] ? pp[0] : baseUah <= pu[1] ? pp[1] : pp[2])/100 || 0; }
+    var swap = (c.fuel === "ev" || c.fuel === "phev" ? s.swapEv : s.swapIce) + levy + gboInst;
+    // a brand-new car loses at least newFirst % in its first year, then depreciates as usual
+    function rateY(t){ return isNew && t === 0 ? Math.max(rateAt(0), (s.newFirst || 0)/100) : rateAt(t); }
+    // the ownership period, year by year (the last year may be partial)
+    // voluntary КАСКО on top of ОСЦПВ: mini is a flat sum, full is a share of the car's value in that year
+    // unplanned repairs grow with each year of ownership, but nobody spends more than a share of the car's value on them
+    function repAt(t, a, b){ return Math.min((c.rep + s.repGrow*t) * Math.max(s.repMult, 0) * svcM[1] * (0.5 + 0.5*k), Math.max(s.repCapPct/100 * (a + b)/2, s.repCapMin)); }
+    function kaskoAt(a, b){ return +s.kasko === 1 ? s.kaskoMini : +s.kasko === 2 ? (a + b)/2 * s.kaskoPct/100 : 0; }
+    var v = c.value, oppSum = 0, taxSum = 0, kaskoSum = 0, repSum = 0;
+    for (var t = 0; t < N; t++){
+      var fr = Math.min(1, N - t), nv = v * Math.pow(1 - rateY(t), fr);
+      oppSum += ((v + nv)/2) * r * fr; taxSum += taxAt(t) * fr; kaskoSum += kaskoAt(v, nv) * fr; repSum += repAt(t, v, nv) * fr; v = nv;
+    }
+    var endValue = v;
+    var depYr = (c.value - endValue)/N;
+    var opp = oppSum/N, tax = taxSum/N, kasko = kaskoSum/N, rep = repSum/N;
+    var other = fixed + tax + kasko + rep;
+    var svc = maint + tires + gboSvc + rep, fees = other - svc;
+    var running = energy + other;
+    var sell = (s.sellPct || 0)/100 * endValue; // selling: haggling or a dealer's margin
+    var extra = (swap + sell)/N;
+    var total = running + depYr + opp + extra;
+    // cumulative cost over the chart horizon, whole years
+    // each point is what you have spent if you sell in that year, so it includes that year's selling cost
+    var cum = [swap], w = c.value, acc = swap;
+    for (var y = 0; y < HORIZON; y++){ var nw = w*(1 - rateY(y)); acc += energy + fixed + taxAt(y) + kaskoAt(w, nw) + repAt(y, w, nw) + (w - nw) + ((w + nw)/2)*r; cum.push(acc + (s.sellPct || 0)/100 * nw); w = nw; }
+    // money spent, point by point over the ownership period (whole years, then the last part-year):
+    // the price and buying costs at the start, then the running costs and the income the money could have earned;
+    // at the end you get back the car's value less the selling cost, so cashT[last] - back equals total*N
+    var cashT = [0], cash = [c.value + swap], cw = c.value;
+    for (var y2 = 0; y2 < N; y2++){
+      var f2 = Math.min(1, N - y2), cn = cw * Math.pow(1 - rateY(y2), f2);
+      cash.push(cash[cash.length - 1] + (energy + fixed + taxAt(y2) + kaskoAt(cw, cn) + repAt(y2, cw, cn) + ((cw + cn)/2)*r) * f2);
+      cashT.push(y2 + f2); cw = cn;
+    }
+    var back = endValue - sell;
+    return {cash:cash, cashT:cashT, back:back, N:N, energy:energy, other:other, svc:svc, fees:fees, running:running, endValue:endValue, depYr:depYr, opp:opp, extra:extra, total:total, swap:swap,
+            levy:levy, sell:sell, tires:tires, maint:maint, rep:rep, ins:ins, kasko:kasko, tax:tax, luxury:luxury, d0:d0*100, gbo:gbo, gboSvc:gboSvc, gboInst:gboInst,
+            perKm: km > 0 ? total/km : null, cum:cum};
+  }
+  var SEGS = [
+    {k:"energy", name:"Пальне чи зарядка", c:"var(--seg-fuel)", h:"energy"},
+    {k:"svc",    name:"ТО, ремонти й шини", c:"var(--seg-svc)", h:"svc"},
+    {k:"fees",   name:"Страховка, податок, паркування та інше", c:"var(--seg-run)", h:"fees"},
+    {k:"depYr",  name:"Знецінення", c:"var(--seg-dep)", h:"dep"},
+    {k:"opp",    name:"Недоотриманий дохід від грошей", c:"var(--seg-opp)", h:"opp"},
+    {k:"extra",  name:"Разові витрати: купівля й продаж", c:"var(--seg-loan)", h:"extra"}
+  ];
+
+  // ---- filtering ----
+  function inBands(bands, sel, v){ if (!sel.length) return true; return sel.some(function(idx){ var b = bands[+idx]; return b && v >= b[1] && v < b[2]; }); }
+  function has(sel, v){ return !sel.length || sel.indexOf(v) >= 0; }
+  // search applies only to the list of cars that are not on the shortlist; filters apply everywhere
+  // ---- search: every word must match somewhere in name, brand, engine, fuel, type, country, year or tags ----
+  // case- and accent-insensitive; Cyrillic brand names and simple transliteration work too («хонда», «мерседес»)
+  var SEARCH_ALIAS = {"мерседес":"mercedes", "мерс":"mercedes", "бмв":"bmw", "тойота":"toyota", "тойоту":"toyota", "фольксваген":"vw", "volkswagen":"vw", "фольц":"vw", "шкода":"skoda",
+    "кіа":"kia", "киа":"kia", "хюндай":"hyundai", "хендай":"hyundai", "хундай":"hyundai", "рено":"renault", "міцубісі":"mitsubishi", "мітсубісі":"mitsubishi", "мицубиси":"mitsubishi", "лексус":"lexus",
+    "ауді":"audi", "ауди":"audi", "ніссан":"nissan", "ниссан":"nissan", "нісан":"nissan", "хонда":"honda", "лянча":"lancia", "лянчя":"lancia", "мазда":"mazda", "джип":"jeep", "пежо":"peugeot", "вольво":"volvo",
+    "шевроле":"chevrolet", "опель":"opel", "додж":"dodge", "субару":"subaru", "тесла":"tesla", "порше":"porsche", "фіат":"fiat", "фиат":"fiat", "сузукі":"suzuki", "сузуки":"suzuki", "сеат":"seat",
+    "інфініті":"infiniti", "сітроен":"citroen", "ситроен":"citroen", "деу":"daewoo", "дэу":"daewoo", "джилі":"geely", "чері":"chery", "чери":"chery", "заз":"zaz", "запорожець":"zaz", "славута":"slavuta",
+    "ленд":"land", "ровер":"rover", "смарт":"smart", "ягуар":"jaguar", "кадилак":"cadillac", "форд":"ford", "дачія":"dacia", "ланос":"lanos", "ленд-ровер":"land rover", "рендж":"range",
+    "аккорд":"accord", "акорд":"accord", "сівік":"civic", "цивик":"civic", "октавія":"octavia", "октавия":"octavia", "фабія":"fabia", "суперб":"superb", "гольф":"golf", "пасат":"passat", "пассат":"passat", "поло":"polo", "тігуан":"tiguan", "туарег":"touareg",
+    "камрі":"camry", "камри":"camry", "королла":"corolla", "корола":"corolla", "ленд-крузер":"land cruiser", "крузер":"cruiser", "прадо":"prado", "яріс":"yaris", "аурис":"auris", "авенсіс":"avensis", "рав4":"rav4", "лансер":"lancer", "аутлендер":"outlander", "паджеро":"pajero",
+    "ліф":"leaf", "лиф":"leaf", "кашкай":"qashqai", "жук":"juke", "мурано":"murano", "фокус":"focus", "фієста":"fiesta", "мондео":"mondeo", "ланцер":"lancer", "еволюшн":"evolution", "кайен":"cayenne", "логан":"logan", "дастер":"duster", "меган":"megane", "сандеро":"sandero",
+    "соната":"sonata", "туксон":"tucson", "елантра":"elantra", "спортейдж":"sportage", "сід":"ceed", "оптима":"optima", "астра":"astra", "вектра":"vectra", "інсігнія":"insignia", "матіз":"matiz", "сенс":"sens", "нексія":"nexia", "таврія":"tavria", "кібертрак":"cybertruck"};
+  var TRANSLIT = {"а":"a","б":"b","в":"v","г":"h","ґ":"g","д":"d","е":"e","є":"ye","ж":"zh","з":"z","и":"y","і":"i","ї":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"h","ц":"ts","ч":"ch","ш":"sh","щ":"sch","ь":"","ю":"yu","я":"ya","ы":"y","э":"e","ъ":"","ё":"e"};
+  function normS(t){ return String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'`"«»()]/g, "").replace(/\s+/g, " ").trim(); }
+  function searchHay(c){
+    if (c._s && c._sn === c.name) return c._s;
+    var base = normS([c.name, brandOf(c), c.brand, c.model, c.gen, c.mod, c.engine, FUELS[c.fuel], classLabel(c), COUNTRY_UA[countryOf(c)] || "", c.year].join(" "));
+    c._s = base + " " + base.replace(/[\s\-.]/g, ""); c._sn = c.name; return c._s;
+  }
+  var searchCache = {q:null, words:null, yr:null};
+  function parseSearch(q){
+    if (searchCache.q === q) return searchCache;
+    var n = normS(q), yr = null;
+    n = n.replace(/\b((?:19|20)\d\d)\s*[-–—]\s*((?:19|20)\d\d)\b/, function(m, a, b){ yr = [Math.min(+a, +b), Math.max(+a, +b)]; return " "; });
+    var words = n.split(" ").filter(Boolean).map(function(w){
+      var alts = [w]; if (SEARCH_ALIAS[w]) alts.push(SEARCH_ALIAS[w]);
+      if (/[а-яіїєґ]/.test(w)){ var t = w.replace(/[а-яіїєґыэъё]/g, function(ch){ return TRANSLIT[ch] != null ? TRANSLIT[ch] : ch; }); if (t !== w) alts.push(t); }
+      return {w:w, alts:alts, year:/^(19|20)\d\d$/.test(w) ? +w : 0};
+    });
+    searchCache = {q:q, words:words, yr:yr}; return searchCache;
+  }
+  function matchesSearch(c){
+    var q = state.filter.q || ""; if (!q.trim()) return true;
+    var ps = parseSearch(q);
+    if (ps.yr && !(c.year >= ps.yr[0] && c.year <= ps.yr[1])) return false;
+    if (!ps.words.length) return true;
+    var hay = searchHay(c), tags = c.tags && c.tags.length ? normS(c.tags.join(" ")) : "";
+    return ps.words.every(function(o){
+      if (o.year) return c.year === o.year || hay.indexOf(o.w) >= 0;
+      for (var i = 0; i < o.alts.length; i++){ var a = o.alts[i];
+        // «3» or «x5» must start a word, or «bmw 3» finds i3 and 530d
+        if (a.length <= 2 || /^\d+$/.test(a)){ if ((" " + hay).indexOf(" " + a) >= 0 || (tags && (" " + tags).indexOf(" " + a) >= 0)) return true; }
+        else if (hay.indexOf(a) >= 0 || (tags && tags.indexOf(a) >= 0)) return true; }
+      return false;
+    });
+  }
+  // 0 when every word of the search is in the model's own name (brand + model), so «bmw 3» puts 3 Series above i3
+  function searchRank(c){
+    var q = state.filter.q || ""; if (!q.trim()) return 0;
+    var nm = " " + normS(modelInfo(c).model + " " + (c.brand ? brandOf(c) : "")), nm2 = nm.replace(/[\s\-.]/g, "");
+    var ws = parseSearch(q).words.filter(function(o){ return !o.year; }); if (!ws.length) return 0;
+    return ws.every(function(o){ return o.alts.some(function(a){ return nm.indexOf(" " + a) >= 0 || (a.length > 2 && nm2.indexOf(a) >= 0); }); }) ? 0 : 1;
+  }
+  function visibleOnly(c, k){
+    var f = state.filter;
+    if (!f[k].length) return true;
+    if (k === "body") return has(f.body, bodyF(c));
+    if (k === "size") return has(f.size, sizeF(c));
+    if (k === "brand") return f.brand.indexOf(brandOf(c)) >= 0;
+    if (k === "fuel") return has(f.fuel, c.fuel);
+    if (k === "price") return inBands(priceBands(), f.price, c.value);
+    if (k === "acc") return c.acc > 0 && inBands(ACC_BANDS, f.acc, c.acc);
+    if (k === "tags") return (c.tags || []).some(function(t){ return f.tags.indexOf(t.toLowerCase()) >= 0; });
+    return true;
+  }
+  // skip leaves one filter out, so a chip's count says how many models it would show with the other filters kept
+  function visible(c, skip){
+    var f = state.filter;
+    if (skip !== "body" && !has(f.body, bodyF(c))) return false;
+    if (skip !== "size" && !has(f.size, sizeF(c))) return false;
+    if (skip !== "brand" && f.brand.length && f.brand.indexOf(brandOf(c)) < 0) return false;
+    if (skip !== "fuel" && !has(f.fuel, c.fuel)) return false;
+    if (skip !== "price" && f.price.length && !inBands(priceBands(), f.price, c.value)) return false;
+    if (skip !== "acc" && f.acc.length && !(c.acc > 0 && inBands(ACC_BANDS, f.acc, c.acc))) return false;
+    if (skip !== "tags" && f.tags.length && !(c.tags || []).some(function(t){ return f.tags.indexOf(t.toLowerCase()) >= 0; })) return false;
+    return true;
+  }
+  function selectedCars(){ return state.cars.filter(function(c){ return c.star; }); }
+  // a reset button says what it clears: the filters, the search or both
+  function resetLabel(){ var n = activeFilterCount(), q = !!state.filter.q; return n && q ? "Скинути фільтри й пошук" : q ? "Скинути пошук" : "Скинути фільтри"; }
+  function activeFilterCount(){ var f = state.filter, n = 0; ["body","size","fuel","brand","price","acc","tags"].forEach(function(k){ if (f[k].length) n++; }); return n; }
+  // brands most bought in Ukraine are shown first; the rest fold under «+N марок»
+  var BRANDS_UA = ["VW","Toyota","Skoda","Renault","Hyundai","Kia","BMW","Mercedes","Audi","Nissan","Ford","Chevrolet","Daewoo","ZAZ","Mazda","Honda","Mitsubishi","Peugeot","Opel","Citroën","Tesla","BYD","Lexus","Volvo","Geely","Chery"];
+  function renderFilters(){
+    var f = state.filter;
+    // one pass over all cars: all[key] decides which chips exist; cnt[key] counts models that pass the search and every filter but that key's own,
+    // so a chip says how many models it would show. A model with versions in two price bands counts in both.
+    var pb = priceBands(), tagSet = {};
+    state.cars.forEach(function(c){ (c.tags || []).forEach(function(t){ var k = t.toLowerCase(); if (!tagSet[k]) tagSet[k] = t; }); });
+    f.tags = f.tags.filter(function(t){ return tagSet[t]; });
+    var hasTags = Object.keys(tagSet).length > 0;
+    function bandOf(bands, v){ for (var i = 0; i < bands.length; i++) if (v >= bands[i][1] && v < bands[i][2]) return String(i); return null; }
+    var G = [
+      {key:"fuel", v:function(c){ return c.fuel; }},
+      {key:"body", v:bodyF}, {key:"size", v:sizeF},
+      {key:"brand", v:function(c){ return brandOf(c); }},
+      {key:"price", v:function(c){ return bandOf(pb, c.value); }},
+      {key:"acc", v:function(c){ return c.acc > 0 ? bandOf(ACC_BANDS, c.acc) : null; }}
+    ];
+    if (hasTags) G.push({key:"tags", v:function(c){ return (c.tags || []).map(function(t){ return t.toLowerCase(); }); }});
+    var all = {}, cnt = {}, seenA = {}, seenC = {}, vm = {};
+    G.forEach(function(g){ all[g.key] = {}; cnt[g.key] = {}; seenA[g.key] = {}; seenC[g.key] = {}; });
+    function add(n, seen, v, mk){ (Array.isArray(v) ? v : [v]).forEach(function(x){ if (x === undefined || x === null) return; var sx = seen[x] || (seen[x] = {}); if (sx[mk]) return; sx[mk] = 1; n[x] = (n[x] || 0) + 1; }); }
+    state.cars.forEach(function(c){
+      var mk = c._mk || (c._mk = modelKey(c)), vals = G.map(function(g){ return g.v(c); });
+      G.forEach(function(g, j){ add(all[g.key], seenA[g.key], vals[j], mk); });
+      if (!matchesSearch(c)) return;
+      var miss = -1, nMiss = 0;
+      for (var j = 0; j < G.length && nMiss < 2; j++) if (!visibleOnly(c, G[j].key)){ miss = j; nMiss++; }
+      if (nMiss === 0){ vm[mk] = 1; G.forEach(function(g, j){ add(cnt[g.key], seenC[g.key], vals[j], mk); }); }
+      else if (nMiss === 1) add(cnt[G[miss].key], seenC[G[miss].key], vals[miss], mk);
+    });
+    function chips(id, key, opts, labelText){
+      var counts = cnt[key];
+      var html = '<span class="lbl">' + labelText + '</span><button type="button" data-f="' + key + '" data-v="all" aria-pressed="' + (f[key].length === 0) + '">Усі</button>';
+      var keys = Object.keys(opts).filter(function(v){ return all[key][v]; });
+      var hidden = 0, many = key === "brand" && keys.length > 24;
+      if (many && !showAllBrands){
+        var kept = keys.filter(function(v){ return BRANDS_UA.indexOf(v) >= 0 || f.brand.indexOf(v) >= 0; }); hidden = keys.length - kept.length; keys = kept;
+      }
+      if (key === "brand"){ var oi = keys.indexOf("Other"); if (oi >= 0){ keys.splice(oi, 1); if (showAllBrands || f.brand.indexOf("Other") >= 0) keys.push("Other"); else hidden++; } }
+      keys.forEach(function(v){
+        var ic = key === "body" ? carIcon(v === "offroad" ? "suv" : v, "currentColor", false, v === "offroad" ? "offroad" : v === "mpv" || v === "pickup" ? "large" : "mid", null, .75) : "";
+        var on = f[key].indexOf(v) >= 0, n = counts[v] || 0;
+        html += '<button type="button" data-f="' + key + '" data-v="' + esc(v) + '" aria-pressed="' + on + '"' + (n || on ? '' : ' class="zero"') + '>' + ic + (key === "tags" ? '<i class="tdot" style="background:' + tagHue(v) + '"></i>' : '') + esc(opts[v]) + '<small>' + n + '</small></button>'; });
+      if (many) html += '<button type="button" class="more" data-more-brands>' + (hidden ? '+' + hidden + ' ' + plural(hidden, "марка", "марки", "марок") : 'Менше') + '<svg class="chev' + (hidden ? '' : ' up') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+      $(id).innerHTML = html;
+    }
+    function bandOpts(bands){ var o = {}; bands.forEach(function(b, i){ o[i] = b[0]; }); return o; }
+    chips("fuelFilter", "fuel", FUELS, "Пальне");
+    chips("bodyFilter", "body", BODY_F, "Кузов");
+    chips("sizeFilter", "size", SIZE_F, "Розмір");
+    chips("brandFilter", "brand", BRANDS, "Марка");
+    chips("priceFilter", "price", bandOpts(pb), "Ціна");
+    chips("accFilter", "acc", bandOpts(ACC_BANDS), "0–100 км/год");
+    if (hasTags) chips("tagFilter", "tags", tagSet, "Теги"); else $("tagFilter").innerHTML = "";
+    var n = activeFilterCount(), vis = Object.keys(vm).length, nOther = Object.keys(modelsIndex()).length;
+    $("filterCount").textContent = (n ? "вибрано " + n + " · " + vis + " з " + nOther : f.q ? vis + " з " + nOther + " " + plural(nOther, "модель", "моделі", "моделей") : "усі " + nOther + " " + plural(nOther, "модель", "моделі", "моделей"));
+    var any = n > 0 || !!f.q;
+    document.querySelectorAll("[data-freset]").forEach(function(b){ b.hidden = b.closest(".fdone") ? n === 0 : !any; if (!b.closest(".fdone")) setText(b.querySelector("span") || b, resetLabel()); });
+    $("fbtnN").textContent = n ? String(n) : ""; $("fbtn").classList.toggle("on", n > 0);
+    $("fdone").textContent = "Показати " + vis + " " + plural(vis, "модель", "моделі", "моделей");
+    if ($("q").value.trim() !== f.q && document.activeElement !== $("q")) $("q").value = f.q;
+    $("qx").hidden = !$("q").value; // never rewrite the box while someone is typing in it
+  }
+
+  // ---- controls ----
+  function fillShared(){ SHARED_IDS.forEach(function(k){ if (k === "night") $(k).checked = +state.shared[k] === 1; else $(k).value = toShown(k, state.shared[k]); }); $("currency").value = cur(); fillUnits(); }
+  function fillUnits(){ var c = cur(), u = c === "UAH" ? "грн" : CUR_SYM[c];
+    Array.prototype.forEach.call(document.querySelectorAll("[data-unit]"), function(el){ el.textContent = u + "/" + el.getAttribute("data-unit"); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cur]"), function(el){ el.textContent = u; });
+    var r = RATES, f = function(v){ return v.toFixed(2).replace(".", ","); };
+    $("rateNote").textContent = "1 $ = " + f(r.UAH) + " грн, 1 € = " + f(r.UAH/r.EUR) + " грн" + (RATES_NOTE ? ". " + RATES_NOTE : "") + ". Усі ціни в таблиці авто — у доларах, ми їх лише перераховуємо."; }
+  function colorFor(idx){ return "var(--c" + ((idx % 12) + 1) + ")"; }
+  var REST_PAGE = 60, restShown = 60;
+  var showAllBrands = false;
+  var TAG_HUES = 8;
+  function tagHue(t){ var h = 0, k = String(t).toLowerCase(); for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return "var(--c" + (h % TAG_HUES + 1) + ")"; }
+  function tagPill(t, inner){ return '<span class="utag" style="--tc:' + tagHue(t) + '">' + esc(t) + (inner || "") + '</span>'; }
+  function tagChips(c){ return (c.tags || []).map(function(t){ return tagPill(t); }).join(""); }
+  function allTags(){ var m = {}; state.cars.forEach(function(c){ (c.tags || []).forEach(function(t){ var k = t.toLowerCase(); if (!m[k]) m[k] = t; }); }); return m; }
+  function tagEditor(c){
+    var mine = {}; (c.tags || []).forEach(function(t){ mine[t.toLowerCase()] = 1; });
+    var pills = (c.tags || []).map(function(t, i){ return tagPill(t, '<button type="button" data-untag="' + i + '" aria-label="Прибрати тег ' + esc(t) + '">×</button>'); }).join("");
+    var all = allTags(), sugg = Object.keys(all).filter(function(k){ return !mine[k]; }).slice(0, 12);
+    return '<div class="tagbox" id="tagBox">' + pills + '<input id="dtTags" type="text" autocomplete="off" enterkeyhint="done" aria-label="Додати тег" placeholder="' + ((c.tags || []).length ? 'Ще тег…' : 'напр. тест-драйв, замала') + '"></div>' +
+      (sugg.length ? '<div class="tagsugg">Ваші теги: ' + sugg.map(function(k){ return '<button type="button" class="utag" style="--tc:' + tagHue(k) + '" data-addtag="' + esc(all[k]) + '">' + esc(all[k]) + '</button>'; }).join("") + '</div>' : ''); }
+  function perfText(c){ var p = []; if (c.hp > 0) p.push(c.hp + " к.с."); if (c.acc > 0) p.push(plain(c.acc) + " с"); return p.join(", "); }
+  var lastResults = {};
+  // listings on AUTO.RIA per model, from defaults.json; models without a figure go last
+  var POP = {};
+  function popOf(c){ return POP[c.brand + "|" + c.model] || 0; }
+  var BSORTS = {
+    pop:   function(a, b){ return popOf(b) - popOf(a) || lastResults[a.id].total - lastResults[b.id].total; },
+    total: function(a, b){ return lastResults[a.id].total - lastResults[b.id].total; },
+    value: function(a, b){ return a.value - b.value; },
+    acc:   function(a, b){ return (a.acc > 0 ? a.acc : 99) - (b.acc > 0 ? b.acc : 99); },
+    year:  function(a, b){ return (b.year || 0) - (a.year || 0) || a.value - b.value; },
+    name:  function(a, b){ return label(a).localeCompare(label(b)); }
+  };
+
+  function renderList(){
+    var sel = selectedCars(), colorIdx = {};
+    sel.forEach(function(c, i){ colorIdx[c.id] = i; });
+    function item(c){
+      var dot = c.star ? colorFor(colorIdx[c.id]) : "var(--track)";
+      var meta = [classLabel(c), fuelLabel(c), perfText(c)].filter(Boolean).join(", ");
+      return '<li' + (c.star ? ' class="starred"' : '') + '>' + starBtn(c) +
+        '<button type="button" class="row' + (c.id === state.editing ? ' editing' : '') + '" data-edit="' + esc(c.id) + '"><span class="dot" style="background:' + dot + '"></span>' +
+        '<span class="nm">' + iconFor(c) + esc(c.name) + '<span class="yr">' + esc(c.year || "") + '</span>' + tagChips(c) + '<span class="meta">' + esc(meta) + '</span></span></button>' +
+        priceCell(priceOf(c), lastResults[c.id] ? pm(lastResults[c.id].total) + perU() : "") + '</li>';
+    }
+    // the figure the list is sorted by goes first: yearly cost when sorting by it, the purchase price otherwise
+    function priceCell(buy, year){
+      var byYear = /^(pop|total)$/.test(state.filter.bsort || "pop") && year;
+      return '<span class="price">' + esc(byYear ? year : buy) + (year ? '<small>' + esc(byYear ? buy + " покупка" : year) + '</small>' : '') + '</span>';
+    }
+    // one row per model: the variants that pass the filters and search are folded into it, and the row shows the best of them for the chosen sort
+    function modelTags(vs){ var seen = {}, out = []; vs.forEach(function(o){ (o.tags || []).forEach(function(t){ var k = t.toLowerCase(); if (!seen[k]){ seen[k] = 1; out.push(t); } }); }); return out.map(function(t){ return tagPill(t); }).join(""); }
+    function mitem(g){
+      var c = g.rep, vs = g.cars;
+      var one = vs.length === 1;
+      var pr = vs.map(function(o){ return o.value; }), lo = Math.min.apply(null, pr), hi = Math.max.apply(null, pr);
+      var loT = Math.min.apply(null, vs.map(function(o){ return lastResults[o.id] ? lastResults[o.id].total : Infinity; }));
+      var fuels = []; vs.forEach(function(o){ var f = fuelLabel(o); if (fuels.indexOf(f) < 0) fuels.push(f); });
+      var hps = vs.map(function(o){ return o.hp; }).filter(function(h){ return h > 0; }), hpT = hps.length ? (Math.min.apply(null, hps) === Math.max.apply(null, hps) ? hps[0] : Math.min.apply(null, hps) + "–" + Math.max.apply(null, hps)) + " к.с." : "";
+      var meta = (one ? [classLabel(c), fuelLabel(c), perfText(c)] : [vs.length + " " + plural(vs.length, "версія", "версії", "версій"), classLabel(c), fuels.join(" / "), hpT]).filter(Boolean).join(", ");
+      var ed = vs.some(function(o){ return o.id === state.editing; });
+      var nSt = vs.filter(function(o){ return o.star; }).length;
+      var badge = nSt ? '<span class="mst" title="' + esc("У порівнянні: " + nSt + " " + plural(nSt, "версія", "версії", "версій")) + '">★' + (nSt > 1 ? "\u00A0" + nSt : "") + '</span>' : '';
+      return '<li class="mrow">' +
+        '<button type="button" class="row' + (ed ? ' editing' : '') + '" data-edit="' + esc(c.id) + '" data-model="1">' +
+        '<span class="nm">' + iconFor(c) + esc(modelInfo(c).model) + '<span class="yr">' + esc(yearSpan(vs)) + '</span>' + badge + modelTags(vs) + '<span class="meta">' + esc(meta) + '</span></span></button>' +
+        priceCell(one ? priceOf(c) : (lo === hi ? "" : "від ") + money(lo), isFinite(loT) ? (one ? "" : "від ") + pm(loT) + perU() : "") + '</li>';
+    }
+    var cmp = BSORTS[state.filter.bsort] || BSORTS.total;
+    // starred cars are pinned to the top as single versions, except in search results, which follow the chosen sort only
+    var pin = !state.filter.q, searching = !!state.filter.q;
+    var match = state.cars.filter(function(c){ return visible(c) && matchesSearch(c); });
+    var starred = pin ? match.filter(function(c){ return c.star; }).sort(cmp) : [];
+    var groups = {}, order = [];
+    match.forEach(function(c){ var k = modelKey(c); if (!groups[k]){ groups[k] = {cars:[]}; order.push(k); } groups[k].cars.push(c); });
+    var models = order.map(function(k){ var g = groups[k]; g.rep = g.cars.slice().sort(cmp)[0]; return g; }).sort(function(a, b){ return (searching ? searchRank(a.rep) - searchRank(b.rep) : 0) || cmp(a.rep, b.rep); });
+    var entries = starred.map(function(c){ return {star:true, c:c}; }).concat(models.map(function(g){ return {g:g}; }));
+    var nModels = Object.keys(modelsIndex()).length;
+    var filtering = activeFilterCount() > 0;
+    function empty(t){ return '<div class="lempty"><p class="sub">' + t + '</p><button type="button" class="btn" data-freset>' + resetLabel() + '</button></div>'; }
+    setText($("restCount"), models.length + (models.length !== nModels ? " з " + nModels : "") + " " + plural(nModels, "модель", "моделі", "моделей") + " · " + match.length.toLocaleString("uk-UA") + " " + plural(match.length, "версія", "версії", "версій"));
+    var shown = restShown, page = entries.slice(0, shown), nS = 0;
+    while (nS < page.length && page[nS].star) nS++;
+    var body = page.map(function(e){ return e.star ? item(e.c) : mitem(e.g); });
+    if (nS && nS < page.length){ body.splice(nS, 0, '<li class="lsep" aria-hidden="true"><span>Усі моделі</span></li>'); body.unshift('<li class="lsep" aria-hidden="true"><span>У порівнянні · ' + nS + '</span></li>'); }
+    $("restList").innerHTML = entries.length ? '<ul class="list">' + body.join("") + '</ul>' +
+      (entries.length > shown ? '<p class="more"><button type="button" class="btn" id="showMore">Показати ще ' + Math.min(REST_PAGE, entries.length - shown) + '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button> <span class="saved">показано ' + (page.length - nS) + ' з ' + models.length + ' ' + plural(models.length, "моделі", "моделей", "моделей") + '</span></p>' : '') :
+      empty(searching ? 'Немає авто за запитом «' + esc(state.filter.q) + '»' + (filtering ? ' з цими фільтрами' : '') + '.' : 'Немає авто з цими фільтрами.');
+  }
+
+  // ---- editor ----
+
+  function starBtn(c, tag){ tag = tag || "button"; var on = !!c.star, lbl = (on ? "Прибрати " : "Додати ") + label(c) + (on ? " з порівняння" : " до порівняння"), tip = on ? "У порівнянні. Натисніть, щоб прибрати" : "Додати до порівняння";
+    var a = ' class="star' + (on ? ' on' : '') + '" data-star="' + esc(c.id) + '" aria-pressed="' + on + '" aria-label="' + esc(lbl) + '" title="' + tip + '"';
+    return tag === "button" ? '<button type="button"' + a + '>' + (on ? '★' : '☆') + '</button>' : '<span role="button" tabindex="0"' + a + '>' + (on ? '★' : '☆') + '</span>'; }
+  // ---- starred comparison ----
+  function renderStarred(results){
+    var cars = sortCars(state.cars.filter(function(c){ return c.star; }), results);
+    var starredN = cars.length;
+    if (!starredN){ $("starSub").textContent = "Відкрийте модель у каталозі й натисніть «До порівняння», і вона з’явиться тут."; $("starCmp").innerHTML = '<div class="empty">Поки немає авто в порівнянні.</div>'; return; }
+    $("starSub").textContent = "Зеленим — найкраще в рядку. Натисніть на назву, щоб відкрити авто" + (starredN > 3 ? "; таблицю можна гортати вбік." : ".");
+    var R = cars.map(function(c){ return results[c.id]; }), minTotal = Math.min.apply(null, R.map(function(x){ return x.total; }));
+    var dash = "\u2014";
+    // [label, valueFn, displayFn, better: "low"|"high"|null]
+    var rows = [
+      ["sec","Гроші"],
+      ["Вартість " + perW(), function(c, x){ return x.total/perN(); }, function(v){ return money(v); }, "low"],
+      [perN() === 12 ? "На рік" : "На місяць", function(c, x){ return perN() === 12 ? x.total : x.total/12; }, function(v){ return money(v); }, "low"],
+      ["Ціна зараз", function(c){ return c.value; }, function(v, c){ return c ? priceOf(c) : money(v); }, "low"],
+      ["Ціна при продажу", function(c, x){ return x.endValue; }, function(v){ return money(v); }, "high"],
+      ["sec","З чого складається, на рік"]].concat(SEGS.map(function(g){ return [g.name, function(c, x){ return x[g.k]; }, function(v){ return money(v); }, "low"]; })).concat([
+      ["sec","Авто"],
+      ["Привід", function(c){ return driveUa(c.drive) || null; }, function(v){ return v || dash; }, null, true],
+      ["Потужність", function(c){ return c.hp > 0 ? c.hp : null; }, function(v){ return v ? v + " к.с." : dash; }, "high"],
+      ["0–100 км/год", function(c){ return c.acc > 0 ? c.acc : null; }, function(v){ return v ? plain(v) + " с" : dash; }, "low"],
+      ["Запас ходу", function(c){ return c.range > 0 ? c.range : null; }, function(v){ return v ? v + " км" : dash; }, "high"],
+      ["Кліренс", function(c){ return c.clear > 0 ? c.clear : null; }, function(v){ return v ? v + " мм" : dash; }, "high"],
+      ["Місць", function(c){ return c.seats > 0 ? c.seats : null; }, function(v){ return v ? String(v) : dash; }, "high"]
+    ]);
+    var head = '<tr><th><span class="sr">Параметр</span></th>' + cars.map(function(c){
+      return '<th>' + iconFor(c) + '<button type="button" class="nm" data-select="' + esc(c.id) + '">' + esc(label(c)) + '</button><small>' + esc(classLabel(c)) + '</small>'  + '</th>'; }).join("") + '</tr>';
+    var body = rows.map(function(r){
+      if (r[0] === "sec") return '<tr class="sec"><td colspan="' + (cars.length + 1) + '">' + r[1] + '</td></tr>';
+      var vals = cars.map(function(c, i){ return r[1](c, R[i]); });
+      var best = null;
+      if (r[3]){ var nums = vals.filter(function(v){ return typeof v === "number" && isFinite(v); }); if (nums.length > 1){ best = r[3] === "low" ? Math.min.apply(null, nums) : Math.max.apply(null, nums); if (Math.min.apply(null, nums) === Math.max.apply(null, nums)) best = null; } }
+      return '<tr><td>' + esc(r[0]) + '</td>' + vals.map(function(v, vi){ var isBest = best !== null && v === best; return '<td class="' + (r[4] ? 'txt' : '') + (isBest ? ' best' : '') + '">' + esc(r[2](v, cars[vi])) + '</td>'; }).join("") + '</tr>';
+    }).join("");
+    $("starCmp").innerHTML = '<div class="cmpwrap"><table class="cmp"><colgroup><col>' + cars.map(function(){ return '<col>'; }).join("") + '</colgroup><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>';
+  }
+
+  // ---- ranking ----
+  var rankLimit = 30;
+  // the comparison follows the catalog's sort
+  function sortCars(cars, results){ return cars.slice().sort(state.filter.bsort !== "pop" && BSORTS[state.filter.bsort] || BSORTS.total); }
+
+  function renderRanking(results){
+    var sel = selectedCars();
+    var minT = Math.min.apply(null, sel.map(function(c){ return results[c.id].total; }).concat([Infinity]));
+    var yrs = yearsUa(state.shared.years);
+    $("rankSub").textContent = "";
+    $("rankCount").textContent = sel.length ? sel.length + " авто" : "";
+    if (!sel.length){ $("rank").innerHTML = '<div class="empty">Відкрийте модель у каталозі й додайте версії до порівняння.</div>'; $("segLegend").innerHTML = ""; $("rankMore").innerHTML = ""; return; }
+    var sorted = sortCars(sel, results), shown = sorted.slice(0, rankLimit);
+    var maxT = Math.max.apply(null, sel.map(function(c){ return Math.max(results[c.id].total, 0); }).concat([1]));
+    $("rank").innerHTML = shown.map(function(c){
+      var x = results[c.id];
+      var pos = SEGS.reduce(function(a, sg){ return a + Math.max(x[sg.k],0); }, 0) || 1;
+      var bar = SEGS.map(function(sg){ return '<i style="width:' + (Math.max(x[sg.k],0)/pos*100).toFixed(2) + '%;background:' + sg.c + '" data-tip="' + esc(label(c) + "\n" + sg.name + ": " + money(x[sg.k])) + '"></i>'; }).join("");
+      var dlt = x.total - minT;
+      var diff = dlt < 0.5 ? "Найдешевше" : "+" + esc(pm(dlt)) + perU() + " до найдешевшого";
+      var perf = perfText(c);
+      return '<button type="button" class="rrow' + (c.id === state.editing ? ' editing' : '') + '" data-edit="' + esc(c.id) + '">' +
+        '<span class="nm">' + starBtn(c, "span") + iconFor(c) + esc(c.name) + '<span class="yr">' + esc(c.year || "") + '</span><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span>' + (perf ? '<span class="tag perf">' + esc(perf) + '</span>' : '') + tagChips(c) + '</span>' +
+        '<span class="amt">' + esc(pm(x.total)) + (x.perKm !== null ? '<small>' + esc(money(x.perKm, 2)) + '/км</small>' : '') + '</span>' +
+        '<span class="rbar" style="width:' + (Math.max(x.total,0)/maxT*100).toFixed(2) + '%">' + bar + '</span>' +
+        '<span class="diff"><span class="pr">' + esc(priceOf(c)) + ' покупка' + '</span><span>' + diff + '</span></span></button>';
+    }).join("");
+    $("rankMore").innerHTML = sorted.length > shown.length ? 'Показано ' + shown.length + ' з ' + sorted.length + '. <button type="button" id="moreBtn">Показати ще ' + Math.min(30, sorted.length - shown.length) + '</button>' : (rankLimit > 30 && sorted.length > 30 ? '<button type="button" id="lessBtn">Показати менше</button>' : '');
+    $("segLegend").innerHTML = SEGS.map(function(sg){ return '<li><span class="chip" style="background:' + sg.c + '"></span><span>' + esc(sg.name) + hq(sg.h) + '</span></li>'; }).join("");
+  }
+
+  // ---- charts ----
+  function niceMax(v){ if (v <= 0) return 1; var p = Math.pow(10, Math.floor(Math.log10(v))); var m = v/p; var n = m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10; return n*p; }
+  function chartWidth(el){ var w = el.getBoundingClientRect().width || el.parentNode.getBoundingClientRect().width; return Math.max(300, Math.round(w)); }
+  function tooMany(svg, legendId, n, W, H){ if (n <= 400) return false; svg.innerHTML = '<text x="' + (W/2) + '" y="' + (H/2) + '" text-anchor="middle">' + n + ' авто — забагато для графіка.</text>'; $(legendId).innerHTML = ""; return true; }
+
+  function renderCumulative(results){
+    var svg = $("cumChart"), sel = selectedCars();
+    // the chart and the payback cover the years you plan to own the car, not a fixed ten
+    var NY = state.shared.years > 0 ? state.shared.years : 1;
+    $("cumYrs").textContent = yearsUa(NY);
+    var W = chartWidth(svg), wide = W >= 600, H = wide ? 360 : 320;
+    var m = {l:66, r: wide ? 150 : 16, t:16, b:36};
+    var iw = W - m.l - m.r, ih = H - m.t - m.b;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    if (!sel.length){ svg.innerHTML = '<text x="' + (W/2) + '" y="' + (H/2) + '" text-anchor="middle">Додайте авто до порівняння, щоб побачити, скільки грошей вони заберуть.</text>'; $("cumLegend").innerHTML = ""; $("payback").innerHTML = ""; return; }
+    if (tooMany(svg, "cumLegend", sel.length, W, H)) return;
+    var cashOf = function(c){ return results[c.id].cash; }, netOf = function(c){ var x = results[c.id]; return x.cash[x.cash.length - 1] - x.back; };
+    var TS = results[sel[0].id].cashT, L = TS.length - 1, HZ = TS[L];
+    // payback: a car that takes more money at the start but less each year catches up with the cheaper one; where the lines cross
+    var pays = [];
+    sel.forEach(function(a){ sel.forEach(function(b){
+      var ca = cashOf(a), cb = cashOf(b);
+      if (a === b || !(ca[0] > cb[0])) return;
+      for (var t = 1; t <= L; t++){ var d0 = ca[t-1] - cb[t-1], d1 = ca[t] - cb[t];
+        if (d1 <= 0){ pays.push({a:a, b:b, dp:ca[0] - cb[0], yrs:TS[t-1] + (TS[t] - TS[t-1])*d0/(d0 - d1), net:netOf(b) - netOf(a)}); break; } }
+    }); });
+    pays.sort(function(x, y){ return x.yrs - y.yrs; });
+    var nm = function(c){ return '<b>' + esc(c.name) + ' ' + esc(String(c.year || "")) + '</b>'; };
+    var yrsTxt = function(y){ return y < 1 ? "менш ніж за рік" : "за " + yearsUa(Math.round(y*2)/2); };
+    $("payback").innerHTML = sel.length < 2 ? '<li>Додайте до порівняння щонайменше два авто, щоб побачити, чи окупається дорожче.</li>' : pays.length ? pays.slice(0, 5).map(function(p){
+      return '<li>' + nm(p.a) + ' дорожче за ' + nm(p.b) + ' на ' + esc(money(p.dp)) + ' на старті, але дешевше в експлуатації й окупається <b>' + yrsTxt(p.yrs) + '</b>. ' +
+        'Після продажу через ' + esc(yearsUa(HZ)) + ' ' + (p.net >= 0 ? 'обійдеться на ' + esc(money(p.net)) + ' дешевше.' : 'все одно обійдеться на ' + esc(money(-p.net)) + ' дорожче, бо більше знеціниться.') + '</li>';
+    }).join("") + (pays.length > 5 ? '<li class="more">І ще ' + (pays.length - 5) + ' ' + plural(pays.length - 5, "пара", "пари", "пар") + ' на графіку.</li>' : '') :
+      '<li>Жодне дорожче авто не окупається за ' + esc(yearsUa(HZ)) + ', поки ви ним володієте: дешевші на старті залишаються дешевшими.</li>';
+    var hi = Math.max.apply(null, sel.map(function(c){ return results[c.id].cash[L]; })), lo = Math.min.apply(null, sel.map(netOf).concat([0]));
+    var maxY = niceMax(rate()*hi)/rate(), minY = lo < 0 ? -niceMax(-rate()*lo)/rate() : 0;
+    var X = function(t){ return m.l + t/(HZ + 0.35)*iw; }, Y = function(v){ return m.t + ih - (v - minY)/(maxY - minY)*ih; };
+    var out = ['<g class="grid">'];
+    for (var i = 0; i <= 5; i++){ var v = minY + (maxY - minY)*i/5, y = Y(v); out.push('<line x1="' + m.l + '" x2="' + (m.l+iw) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (m.l-8) + '" y="' + (y+4) + '" text-anchor="end">' + esc(shortMoney(v)) + '</text>'); }
+    out.push('</g><g class="axis"><path d="M' + m.l + ' ' + Y(0) + 'H' + (m.l+iw) + '"/>');
+    // on a narrow chart the last year's label would collide with «продаж», which marks the same moment
+    for (var t = 0; t <= L; t++){ var tt = TS[t]; if (!wide && t === L && t > 0 && X(HZ + 0.35) - X(tt) < 60) continue; out.push('<text x="' + X(tt) + '" y="' + (m.t+ih+18) + '" text-anchor="middle">' + (t === 0 ? "покупка" : Number.isInteger(tt) ? tt + "-й рік" : yearsUa(tt)) + '</text>'); }
+    out.push('<text x="' + X(HZ + 0.35) + '" y="' + (m.t+ih+18) + '" text-anchor="' + (wide ? "middle" : "end") + '">продаж</text></g>');
+    var ends = sel.map(function(c){ return {c:c, y:Y(netOf(c))}; }).sort(function(a,b){ return a.y - b.y; });
+    for (var k = 1; k < ends.length; k++){ if (ends[k].y - ends[k-1].y < 13) ends[k].y = ends[k-1].y + 13; }
+    var endY = {}; ends.forEach(function(e){ endY[e.c.id] = e.y; });
+    var xs = X(HZ + 0.35);
+    sel.forEach(function(c, i){
+      var cash = cashOf(c), col = colorFor(i), net = netOf(c);
+      var d = cash.map(function(v, t){ return (t ? "L" : "M") + X(TS[t]).toFixed(1) + " " + Y(v).toFixed(1); }).join("");
+      out.push('<path class="ln" d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round"/>');
+      // the sale: the money you get back
+      out.push('<path d="M' + X(HZ).toFixed(1) + ' ' + Y(cash[L]).toFixed(1) + 'L' + xs.toFixed(1) + ' ' + Y(net).toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-dasharray="4 3"/>');
+      out.push('<circle cx="' + xs.toFixed(1) + '" cy="' + Y(net).toFixed(1) + '" r="4" fill="' + col + '" stroke="var(--surface)" stroke-width="2"/>');
+      if (wide && sel.length <= 14) out.push('<text class="lbl" x="' + (xs+8) + '" y="' + (endY[c.id]+4) + '" style="fill:var(--ink)">' + esc(truncate(c.name, 18)) + '</text>');
+    });
+    out.push('<g class="hov"></g>');
+    svg.innerHTML = out.join("");
+    var xsC = TS.map(X).concat([xs]); // the last hover stop is the sale point
+    svg._hover = {type:"lines", top:m.t, bottom:m.t+ih, xs:xsC, xlabel:function(j){ return j === 0 ? "Покупка: ціна й разові витрати" : j > L ? "Після продажу: скільки авто коштувало насправді" : j === L ? "Перед продажем, через " + yearsUa(TS[j]) : "Після " + TS[j] + "-го року"; },
+      series:sel.map(function(c, i){ var v = cashOf(c).concat([netOf(c)]); return {c:c, col:colorFor(i), vals:v, ys:v.map(Y)}; }), fmt:function(v){ return money(v); }};
+    $("cumLegend").innerHTML = sel.map(function(c, i){ return '<li><span class="chip round" style="background:' + colorFor(i) + '"></span>' + esc(label(c)) + ' <span style="font-variant-numeric:tabular-nums">' + esc(shortMoney(netOf(c))) + ' після продажу</span></li>'; }).join("");
+  }
+
+  // ---- render all ----
+
+  // ---- performance profile (radar) ----
+  var radarPick = null; // ids shown in the big chart; null = default
+  var RADAR_AXES = [
+    {k:"hp",   name:"Потужність",   val:function(c){ return c.hp > 0 ? c.hp : null; }, hi:true,  fmt:function(v){ return v + " к.с."; }},
+    {k:"acc",  name:"Розгін",       val:function(c){ return c.acc > 0 ? c.acc : null; }, hi:false, fmt:function(v){ return plain(v) + " с до 100 км/год"; }},
+    {k:"eco",  name:"Економність",  val:function(c, r){ return r[c.id].energy; }, hi:false, fmt:function(v){ return pm(v) + " на пальне/зарядку " + perW(); }},
+    {k:"own",  name:"Дешеве утримання", val:function(c, r){ return r[c.id].total; }, hi:false, fmt:function(v){ return pm(v) + " " + perW() + " загалом"; }},
+    {k:"clr",  name:"Кліренс",      val:function(c){ return c.clear > 0 ? c.clear : null; }, hi:true, fmt:function(v){ return v + " мм"; }},
+    {k:"seat", name:"Місць",        val:function(c){ return c.seats > 0 ? c.seats : null; }, hi:true, fmt:function(v){ return v + " місць"; }},
+    {k:"len",  name:"Розмір",       val:function(c){ return c.len > 0 ? c.len : null; }, hi:true, fmt:function(v){ return plain(v) + " м завдовжки"; }}
+  ];
+  function radarScores(results){
+    // percentile of each car on each axis, against every car in the table that has the value
+    var out = {};
+    RADAR_AXES.forEach(function(ax){
+      var vals = [];
+      state.cars.forEach(function(c){ var v = ax.val(c, results); if (v !== null && isFinite(v)) vals.push(v); });
+      vals.sort(function(a, b){ return a - b; });
+      var n = vals.length;
+      function rankLE(v){ var lo = 0, hi = n; while (lo < hi){ var m = (lo + hi) >> 1; if (vals[m] <= v) lo = m + 1; else hi = m; } return lo; }
+      function rankLT(v){ var lo = 0, hi = n; while (lo < hi){ var m = (lo + hi) >> 1; if (vals[m] < v) lo = m + 1; else hi = m; } return lo; }
+      state.cars.forEach(function(c){
+        var v = ax.val(c, results), sc = null;
+        if (v !== null && isFinite(v) && n > 1){ var lt = rankLT(v), le = rankLE(v); var mid = (lt + le - 1) / 2; sc = ax.hi ? mid/(n-1) : 1 - mid/(n-1); }
+        (out[c.id] = out[c.id] || {})[ax.k] = {v:v, s:sc};
+      });
+    });
+    return out;
+  }
+  function radarShape(sc, cx, cy, R){
+    var N = RADAR_AXES.length;
+    return RADAR_AXES.map(function(ax, i){
+      var a = -Math.PI/2 + i*2*Math.PI/N, s = sc[ax.k].s, r = R*(0.06 + 0.94*(s === null ? 0 : s));
+      return {x:cx + r*Math.cos(a), y:cy + r*Math.sin(a), ax:ax, d:sc[ax.k], a:a};
+    });
+  }
+  function radarGridSvg(cx, cy, R, labels){
+    var N = RADAR_AXES.length, out = [];
+    [0.25, 0.5, 0.75, 1].forEach(function(f){
+      var pts = RADAR_AXES.map(function(ax, i){ var a = -Math.PI/2 + i*2*Math.PI/N, r = R*(0.06 + 0.94*f); return (cx + r*Math.cos(a)).toFixed(1) + "," + (cy + r*Math.sin(a)).toFixed(1); }).join(" ");
+      out.push('<polygon points="' + pts + '" fill="none" class="radar-axis"' + (f === 0.5 ? ' stroke-dasharray="3 3"' : '') + '/>');
+    });
+    RADAR_AXES.forEach(function(ax, i){
+      var a = -Math.PI/2 + i*2*Math.PI/N;
+      out.push('<line class="radar-axis" x1="' + cx + '" y1="' + cy + '" x2="' + (cx + R*Math.cos(a)).toFixed(1) + '" y2="' + (cy + R*Math.sin(a)).toFixed(1) + '"/>');
+      if (labels){
+        var lx = cx + (R + 14)*Math.cos(a), ly = cy + (R + 14)*Math.sin(a), c = Math.cos(a);
+        var anchor = Math.abs(c) < 0.2 ? "middle" : c > 0 ? "start" : "end";
+        out.push('<text class="radar-lbl" x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="' + anchor + '">' + ax.name + '</text>');
+      }
+    });
+    return out.join("");
+  }
+  function renderRadar(results){
+    var sel = sortCars(selectedCars(), results), all = selectedCars(), colorIdx = {};
+    all.forEach(function(c, i){ colorIdx[c.id] = i; });
+    if (!sel.length){ $("radarBig").innerHTML = ""; $("radarBig").setAttribute("viewBox", "0 0 10 1"); $("radarLegend").innerHTML = ""; $("radarGrid").innerHTML = '<div class="empty">Додайте авто до порівняння, щоб побачити їхні профілі.</div>'; return; }
+    var scores = radarScores(results);
+    var pick = (radarPick || []).filter(function(id){ var c = carById(id); return c && c.star; });
+    if (!radarPick || (!pick.length && radarPick.length)) pick = sel.slice(0, 3).map(function(c){ return c.id; });
+    // big chart
+    // on a phone the 520-wide chart shrinks to about half, so the rays get shorter and the labels bigger to stay readable
+    var narrow = ($("radarBig").getBoundingClientRect().width || 520) < 420;
+    $("radarBig").classList.toggle("narrow", narrow);
+    var W = 520, H = 400, cx = W/2, cy = H/2 + 4, R = narrow ? 112 : 145, out = [radarGridSvg(cx, cy, R, true)];
+    out.push('<text class="radar-lbl" x="' + (cx + 4) + '" y="' + (cy - R*(0.06 + 0.94*0.5) - 3).toFixed(1) + '" style="font-size:' + (narrow ? 15 : 9) + 'px">50%</text>');
+    pick.forEach(function(id){
+      var c = carById(id), col = colorFor(colorIdx[id]), pts = radarShape(scores[id], cx, cy, R);
+      out.push('<polygon points="' + pts.map(function(p){ return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ") + '" fill="' + col + '" fill-opacity=".12" stroke="' + col + '" stroke-width="2" stroke-linejoin="round"/>');
+    });
+    var hp = [];
+    pick.forEach(function(id){
+      var c = carById(id), col = colorFor(colorIdx[id]), pts = radarShape(scores[id], cx, cy, R);
+      pts.forEach(function(p){
+        if (p.d.s === null) return;
+        out.push('<circle class="radar-pt" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.5" fill="' + col + '"/>');
+        hp.push({x:p.x, y:p.y, c:c, col:col, lines:[p.ax.name + ": " + p.ax.fmt(p.d.v), "краще за " + Math.round(p.d.s*100) + "% авто"]});
+      });
+    });
+    out.push('<g class="hov"></g>');
+    $("radarBig").setAttribute("viewBox", "0 0 " + W + " " + H);
+    $("radarBig").innerHTML = out.join("");
+    $("radarBig")._hover = {type:"points", pts:hp};
+    $("radarLegend").innerHTML = pick.map(function(id){ var c = carById(id), sc = scores[id];
+      var missing = RADAR_AXES.filter(function(ax){ return sc[ax.k].s === null; }).map(function(ax){ return ax.name.toLowerCase(); });
+      return '<li><span class="chip round" style="background:' + colorFor(colorIdx[id]) + '"></span><span>' + esc(label(c)) + (missing.length ? ' <span style="color:var(--muted)">(немає даних: ' + esc(missing.join(", ")) + ')</span>' : '') + '</span></li>'; }).join("") +
+      (pick.length ? '' : '<li>Натисніть на профіль нижче, щоб показати його тут.</li>');
+    // small multiples
+    $("radarGrid").innerHTML = sel.map(function(c){
+      var col = colorFor(colorIdx[c.id]), pts = radarShape(scores[c.id], 60, 60, 50), on = pick.indexOf(c.id) >= 0;
+      var tip = label(c) + "\n" + RADAR_AXES.map(function(ax){ var d = scores[c.id][ax.k]; return ax.name + ": " + (d.s === null ? "немає даних" : Math.round(d.s*100) + "%"); }).join("\n");
+      return '<button type="button" data-radar="' + esc(c.id) + '" aria-pressed="' + on + '" title="' + esc(tip) + '"><svg viewBox="0 0 120 120" aria-hidden="true">' + radarGridSvg(60, 60, 50, false) +
+        '<polygon points="' + pts.map(function(p){ return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ") + '" fill="' + col + '" fill-opacity=".18" stroke="' + col + '" stroke-width="2" stroke-linejoin="round"/></svg>' +
+        '<span>' + esc(c.name) + '</span><small>' + esc(String(c.year || "")) + (on ? ' · на графіку' : '') + '</small></button>';
+    }).join("");
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-radar]"); if (!b) return;
+    e.preventDefault();
+    var id = b.getAttribute("data-radar"), res = {}; state.cars.forEach(function(c){ res[c.id] = calc(c); });
+    var cur = (radarPick || sortCars(selectedCars(), res).slice(0, 3).map(function(c){ return c.id; })).filter(function(x){ var c = carById(x); return c && c.star; });
+    var i = cur.indexOf(id);
+    if (i >= 0) cur.splice(i, 1); else { cur.push(id); if (cur.length > 3) cur.shift(); }
+    radarPick = cur; renderRadar(res);
+  });
+  // the logo's needle swings briefly when a car is added to the comparison
+  var needleBusy = false;
+  function swingNeedle(){
+    var n = document.getElementById("needle"); if (!n || needleBusy) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var keys = [0, -75, -40, 18, -8, 4, 0], dur = 750, t0 = null; needleBusy = true;
+    function step(ts){
+      if (t0 === null) t0 = ts;
+      var k = Math.min((ts - t0)/dur, 1)*(keys.length - 1), i = Math.min(Math.floor(k), keys.length - 2), f = k - i, e = f*f*(3 - 2*f);
+      n.setAttribute("transform", "rotate(" + (keys[i] + (keys[i+1] - keys[i])*e).toFixed(2) + " 32 44)");
+      if (k < keys.length - 1) requestAnimationFrame(step); else { n.removeAttribute("transform"); needleBusy = false; }
+    }
+    requestAnimationFrame(step);
+  }
+  // saving waits until a slider or typing pauses, and runs at once when the page is hidden
+  var lastResKey = null;
+  var saveT; function saveSoon(){ clearTimeout(saveT); saveT = setTimeout(save, 400); }
+  window.addEventListener("pagehide", function(){ clearTimeout(saveT); if (state) save(); });
+  document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden"){ clearTimeout(saveT); if (state) save(); } });
+  function render(){ try { fillDyn(); } catch(e){}
+    if (!state) return;
+    saveSoon();
+    // costs depend only on the settings: recount all 17 000+ cars only when a setting changed, not on every filter tap or star
+    var resKey = JSON.stringify(state.shared) + "|" + state.currency + "|" + state.period + "|" + state.cars.length, results;
+    if (resKey === lastResKey && lastResults) results = lastResults;
+    else { results = {}; state.cars.forEach(function(c){ results[c.id] = calc(c); }); lastResKey = resKey; }
+    lastResults = results;
+    if (!BSORTS[state.filter.bsort]) state.filter.bsort = "pop";
+    if ($("bsort").value !== (state.filter.bsort || "pop")) $("bsort").value = state.filter.bsort || "pop";
+    // only the visible tab is drawn; switching tabs calls render() again
+    if (!$("pane-browse").hidden){ renderFilters(); renderList(); }
+    if (!$("pane-compare").hidden){ syncSegs(); renderStarred(results); renderRanking(results); renderCumulative(results); renderRadar(results); }
+    var hs = Math.round(Math.min(Math.max(+state.shared.homeShare, 0), 100));
+    if (!$("pane-settings").hidden) renderSettingsState(results);
+    $("cmpHead").textContent = "Вартість " + perW(); $("bsortTotal").textContent = "Вартість" + perU();
+    $("homeLbl").innerHTML = '<i class="sw sw-home"></i>Вдома <b>' + hs + '%</b>'; $("homeShare").setAttribute("aria-valuetext", "Вдома " + hs + "%, на станціях " + (100 - hs) + "%"); $("pubLbl").innerHTML = 'На станціях <b>' + (100 - hs) + '%</b><i class="sw sw-pub"></i>'; $("homeShare").style.setProperty("--p", hs + "%");
+    $("blendOut").textContent = "У середньому ви платите " + unitPrice(elecBlend(state.shared)) + " за кВт·год";
+    var nSt = state.cars.filter(function(c){ return c.star; }).length;
+    $("tabCount").textContent = nSt ? String(nSt) : "";
+    $("shareN").textContent = nSt ? nSt + " авто" : "";
+    $("cmpEmpty").hidden = nSt > 0; $("vizArea").hidden = nSt === 0;
+    var e = carById(state.editing);
+    if (e && $("details").open) openDetails(e.id);
+
+  }
+
+  function toggleStar(c){
+    c.star = !c.star; render(); if (c.star){ swingNeedle(); track("star", c); hideUndo(); } else offerUndo(c);
+    if (c.star && !document.body.classList.contains("howdone")){ document.body.classList.add("howdone"); try { localStorage.setItem(KEY + "-howdone", "1"); } catch(e){} }
+  }
+  // a car taken out of the comparison can be put back for a few seconds (UX.md, розділ 3)
+  var UNDO_MS = 6000, undoT = null;
+  function hideUndo(){ clearTimeout(undoT); var u = $("undo"); if (u) u.hidden = true; }
+  function offerUndo(c){
+    var u = $("undo");
+    if (!u){ u = document.createElement("div"); u.id = "undo"; u.className = "undo"; u.setAttribute("role", "status");
+      u.innerHTML = '<span class="ut"></span><button type="button" class="linkb">Повернути</button>';
+      u.querySelector("button").addEventListener("click", function(){ var x = carById(u.getAttribute("data-car")); hideUndo(); if (!x || x.star) return;
+        x.star = true; render(); swingNeedle(); if ($("details").open && state.editing === x.id) openDetails(x.id); say("Повернуто в порівняння", u); }); }
+    var host = $("details").open ? $("details") : document.body; if (u.parentNode !== host) host.appendChild(u);
+    u.setAttribute("data-car", c.id); u.querySelector(".ut").textContent = "Прибрано: " + label(c);
+    u.hidden = false; clearTimeout(undoT); undoT = setTimeout(hideUndo, UNDO_MS);
+  }
+  // ---- wiring ----
+  function boot(text, defs){
+    var ok = applyBackendDefaults(defs);
+    describeBuiltIn();
+    initDefaults(text);
+    if (!DEFAULTS.cars.length) throw new Error("таблиця порожня");
+    load(); describeBuiltIn(); fillShared(); document.body.classList.remove("booting"); render(); openFromHash();
+    setTimeout(tourMaybe, 350);
+    // a quiet note on what the catalogue covers, e.g. «У каталозі 5 200+ авто 2004–2026 років.»
+    (function(){ var ys = DEFAULTS.cars.map(function(c){ return c.year; }).filter(function(y){ return y > 0; }), n = DEFAULTS.cars.length;
+      if (!ys.length) return; ys.sort(function(a, b){ return a - b; }); var lo = ys[Math.floor(ys.length*0.005)], hi = ys[ys.length - 1], nr = n >= 200 ? (Math.floor(n/100)*100).toLocaleString("uk-UA") + "+" : String(n);
+      var t = "У каталозі " + nr + " версій авто, переважно " + lo + "–" + hi + " років. "; $("coverage").textContent = t; $("coverage2").textContent = t; })();
+    $("dataStatus").textContent = ok ? "" : "Не вдалося завантажити типові налаштування, тому використано вбудовані значення.";
+    $("dataStatus").hidden = ok;
+  }
+  var defsP = fetch("defaults.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+  // the packed table first; cars.csv if the packed one is missing or unreadable
+  var csvTable = function(){ return fetch("cars.csv", {cache:"no-cache"}).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }); };
+  fetch("cars.min.json", {cache:"no-cache"}).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(rowsFromPacked).catch(csvTable).then(function(text){ return defsP.then(function(d){ boot(text, d); }); }).catch(function(e){
+    var sk = document.querySelector("#restList .skel"); if (sk) sk.classList.add("failed");
+    // the same message and the same way out on every tab that needs the cars
+    document.body.classList.remove("booting"); document.body.classList.add("loadfail");
+    var msg = '<p class="sub">Не вдалося завантажити таблицю авто. Перевірте з’єднання й спробуйте ще раз.</p><button type="button" class="btn primary" data-reload>Спробувати ще раз</button>';
+    $("restList").insertAdjacentHTML("beforeend", '<div class="loaderr">' + msg + '</div>');
+    var le = document.querySelector("#pane-compare .loaderr"); le.innerHTML = msg; le.hidden = false;
+    document.querySelectorAll("[data-reload]").forEach(function(b){ b.addEventListener("click", function(){ location.reload(); }); });
+    try { console.error("ТачкоМетр: таблиця авто не завантажилася", e); } catch(err){}
+  });
+
+
+  // ---- settings: presets, changed marks, live summary ----
+  function defShown(k){
+    var d = DEFAULTS.shared[k];
+    if (k === "years") return yearsUa(d);
+    if (k === "km") return Math.round(d).toLocaleString("uk-UA") + " км";
+    if (k === "night") return d ? "так" : "ні";
+    if (k === "homeShare") return d + "% вдома";
+    if (k === "cityShare") return d + "% місто";
+    var el = $(k);
+    if (el && el.tagName === "SELECT"){ var o = el.querySelector('option[value="' + d + '"]'); return o ? o.textContent : String(d); }
+    if (MONEY_INPUTS[k]) return money(d, true);
+    var u = el && el.parentNode.querySelector(".unit");
+    return plain(d) + (u && u.textContent === "%" ? "%" : "");
+  }
+  function sameNum(a, b){ return Math.abs(+a - +b) < 1e-9 * Math.max(1, Math.abs(+b)); }
+  // the years, km, currency and period buttons live both in Settings and on the comparison
+  function syncSegs(){ var sh = state.shared;
+    document.querySelectorAll("button[data-years]").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-years") === +sh.years)); });
+    document.querySelectorAll("button[data-km]").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-km") === +sh.km)); });
+    document.querySelectorAll("#cmpBar [data-currency]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-currency") === cur())); });
+    document.querySelectorAll("#cmpBar [data-period]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-period") === (state.period === "month" ? "month" : "year"))); }); }
+  function renderSettingsState(results){
+    var sh = state.shared;
+    var tg = [["perSeg", "data-period", state.period === "month" ? "month" : "year"], ["curSeg", "data-currency", cur()]];
+    document.querySelectorAll(".tgl[data-for]").forEach(function(el){ if (!el.id) el.id = "tgl-" + el.getAttribute("data-for"); tg.push([el.id, "data-v", String(+sh[el.getAttribute("data-for")])]); });
+    tg.forEach(function(t){
+      var bs = $(t[0]).querySelectorAll("button"), on = 0;
+      bs.forEach(function(b, i){ var p = b.getAttribute(t[1]) === t[2]; b.setAttribute("aria-pressed", String(p)); if (p) on = i; });
+      $(t[0]).style.setProperty("--n", bs.length); $(t[0]).style.setProperty("--i", on);
+    });
+    syncSegs();
+    var hs = Math.round(Math.min(Math.max(+sh.homeShare, 0), 100));
+    $("homeLbl").innerHTML = '<i class="sw sw-home"></i>Вдома <b>' + hs + '%</b>'; $("homeShare").setAttribute("aria-valuetext", "Вдома " + hs + "%, на станціях " + (100 - hs) + "%"); $("pubLbl").innerHTML = 'На станціях <b>' + (100 - hs) + '%</b><i class="sw sw-pub"></i>'; $("homeShare").style.setProperty("--p", hs + "%");
+    $("blendOut").textContent = "У середньому ви платите " + unitPrice(elecBlend(sh)) + " за кВт·год";
+    describeBuiltIn();
+    var cs = Math.round(Math.min(Math.max(+sh.cityShare, 0), 100));
+    $("cityLbl").innerHTML = '<i class="sw sw-city"></i>Місто <b>' + cs + '%</b>'; $("cityShare").setAttribute("aria-valuetext", "Місто " + cs + "%, траса " + (100 - cs) + "%"); $("hwyLbl").innerHTML = 'Траса <b>' + (100 - cs) + '%</b><i class="sw sw-hwy"></i>'; $("cityShare").style.setProperty("--p", cs + "%");
+    var nCh = 0;
+    SHARED_IDS.forEach(function(k){
+      var box = $(k) && $(k).closest(".f, .chkrow"); if (!box) return;
+      var ch = !sameNum(sh[k], DEFAULTS.shared[k]); if (ch) nCh++;
+      box.classList.toggle("chg", ch);
+      var b = box.querySelector(":scope > .defb");
+      if (!ch){ if (b) b.remove(); return; }
+      if (!b){ b = document.createElement("button"); b.type = "button"; b.className = "defb"; b.setAttribute("data-def", k); box.appendChild(b); }
+      b.textContent = "↺ Стандарт: " + defShown(k);
+    });
+    $("reset").classList.toggle("hasch", nCh > 0);
+    var pch = ["fuelPrice","dieselPrice","lpgPrice","elecPrice","pubPrice"].filter(function(k){ return !sameNum(sh[k], DEFAULTS.shared[k]); }).length;
+    $("priceSum").textContent = pch ? "Змінено цін: " + pch + "." : "Ціни в Україні на " + asOf("month") + ". Змініть, якщо платите інакше.";
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target.closest && e.target.closest("[data-years],[data-km],[data-def],[data-period],[data-currency],.tgl[data-for] > [data-v]"); if (!t) return;
+    if (t.hasAttribute("data-v") && t.parentNode.hasAttribute("data-for")){ var sel = $(t.parentNode.getAttribute("data-for")); sel.value = t.getAttribute("data-v"); sel.dispatchEvent(new Event("input")); return; }
+    if (t.hasAttribute("data-currency")){ $("currency").value = t.getAttribute("data-currency"); $("currency").dispatchEvent(new Event("change")); return; }
+    if (t.hasAttribute("data-period")){ state.period = t.getAttribute("data-period") === "month" ? "month" : "year"; render(); return; }
+    if (t.hasAttribute("data-years")) state.shared.years = +t.getAttribute("data-years");
+    else if (t.hasAttribute("data-km")) state.shared.km = +t.getAttribute("data-km");
+    else { var k = t.getAttribute("data-def"); state.shared[k] = DEFAULTS.shared[k]; }
+    fillShared(); describeBuiltIn(); render();
+  });
+  SHARED_IDS.forEach(function(k){ if (k === "night") $(k).addEventListener("change", function(){ state.shared.night = $(k).checked ? 1 : 0; render(); }); else $(k).addEventListener("input", function(){ state.shared[k] = fromShown(k, numOf($(k).value)); render(); }); });
+  $("currency").addEventListener("change", function(){ if (!RATES[$("currency").value]) return; state.currency = $("currency").value; state.filter.price = []; fillShared(); describeBuiltIn(); render(); });
+  $("shareCmp").addEventListener("click", function(){
+    var b = $("shareCmp"), cars = selectedCars(), ids = cars.map(function(c){ return c.id; }); if (!ids.length) return;
+    var url = location.origin + location.pathname + "#compare=" + ids.map(encodeURIComponent).join(",");
+    // the message names the cars, so whoever gets it sees it is a list of cars to look at, not an ad for the site
+    var names = cars.slice(0, 3).map(function(c){ return c.name; }).join(", ") + (cars.length > 3 ? " і ще " + (cars.length - 3) : "");
+    var text = "Моя підбірка авто: " + names + ". Скільки кожне реально коштує на рік, у ТачкоМетрі:";
+    // feedback on every press: the label blinks off and back, and the timer restarts
+    var done = function(t){ confirmPress(b, b.querySelector(".sl"), t); };
+    var copy = function(){ if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ done("Скопійовано, надішліть посилання"); }, function(){ prompt("Посилання на вашу підбірку:", url); }); else prompt("Посилання на вашу підбірку:", url); };
+    gcEvent("share/compare", String(ids.length));
+    if (navigator.share && matchMedia("(pointer:coarse)").matches){
+      if (b._sharing) return; b._sharing = true;
+      navigator.share({title:"Моя підбірка авто в ТачкоМетрі", text:text, url:url}).catch(function(e){ if (!e || e.name !== "AbortError") copy(); }).then(function(){ b._sharing = false; });
+      return; }
+    copy();
+  });
+  $("carList").addEventListener("click", function(e){
+    var b = e.target.closest("[data-edit]"); if (b) openCar(b.getAttribute("data-edit"));
+  });
+  document.addEventListener("click", function(e){
+    var st = e.target.closest && e.target.closest("[data-star]");
+    if (st){ e.preventDefault(); e.stopPropagation(); var c = carById(st.getAttribute("data-star")); if (c){ toggleStar(c); if ($("details").open && st.closest("#details")) openDetails(c.id); } return; }
+    var sl = e.target.closest && e.target.closest("[data-select]");
+    if (sl){ e.preventDefault(); var fromSim = !!sl.closest(".simlist"); openCar(sl.getAttribute("data-select"));
+      // a pick from «Схожі авто» swaps the card's content in place, so go back to its top to show the new car's name and cost
+      if (fromSim){ var dl = $("details"); if (dl.scrollTo) dl.scrollTo({top:0, behavior:glide()}); else dl.scrollTop = 0; }
+      return; }
+    var ic = e.target.closest && e.target.closest(".cicon[data-car]");
+    if (ic){ e.preventDefault(); e.stopPropagation(); openCar(ic.getAttribute("data-car")); }
+  }, true);
+  document.addEventListener("keydown", function(e){
+    if ((e.key === "Enter" || e.key === " ") && e.target && e.target.matches && e.target.matches("span[data-star]")){ e.preventDefault(); e.stopPropagation(); var sc = carById(e.target.getAttribute("data-star")); if (sc) toggleStar(sc); return; }
+    if ((e.key === "Enter" || e.key === " ") && e.target && e.target.matches && e.target.matches(".cicon[data-car]")){ e.preventDefault(); openDetails(e.target.getAttribute("data-car")); }
+  });
+  $("details").addEventListener("click", function(e){
+    var t = e.target;
+    if (t.closest("[data-dt-close]") || t === $("details")) { closeDetails(); return; }
+    var pk = t.closest("[data-pick],[data-pick-id],[data-pick-all]");
+    if (pk){ var cur0 = carById(state.editing); if (!cur0) return;
+      if (pk.hasAttribute("data-pick-all")){ pickAll = !pickAll; openDetails(cur0.id); return; }
+      var nx = pk.hasAttribute("data-pick-id") ? carById(pk.getAttribute("data-pick-id")) : pickVariant(cur0, pk.getAttribute("data-pick"), pk.getAttribute("data-v"));
+      if (nx && nx.id !== cur0.id){ var sc = $("details").scrollTop; openDetails(nx.id, "variant"); $("details").scrollTop = sc; }
+      return; }
+    var cb = t.closest("[data-copy]"); if (cb){ var txt = cb.getAttribute("data-copy"); var done = function(){ confirmPress(cb, cb.querySelector(".cl"), "Скопійовано"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function(){ var r = document.createRange(); r.selectNodeContents(cb.previousSibling); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); });
+      else { var r2 = document.createRange(); r2.selectNodeContents(cb.previousSibling); var sel2 = window.getSelection(); sel2.removeAllRanges(); sel2.addRange(r2); try { document.execCommand("copy"); done(); } catch(err){} }
+      return; }
+  });
+  // tag editor: Enter, comma or Tab adds, Backspace on an empty field removes the last, × removes one
+  function setTags(c, tags){ c.tags = parseTags(tags); save(); render(); openCar(c.id);
+    var inp = $("dtTags"); if (inp) inp.focus(); }
+  function commitTag(inp){ var c = carById(state.editing), v = inp.value.trim(); if (!c || !v) return false;
+    inp.value = ""; setTags(c, (c.tags || []).concat(v.split(/[;,]/))); return true; }
+  document.addEventListener("keydown", function(e){
+    var inp = e.target; if (!inp || inp.id !== "dtTags") return;
+    if (e.key === "Enter" || e.key === "," || e.key === ";" || (e.key === "Tab" && inp.value.trim())){ if (e.isComposing) return; e.preventDefault(); commitTag(inp); }
+    else if (e.key === "Backspace" && !inp.value){ var c = carById(state.editing); if (c && c.tags && c.tags.length){ e.preventDefault(); setTags(c, c.tags.slice(0, -1)); } }
+  });
+  document.addEventListener("input", function(e){ var inp = e.target; if (inp && inp.id === "dtTags" && /[;,]/.test(inp.value)) commitTag(inp); });
+  document.addEventListener("focusout", function(e){ var inp = e.target; if (inp && inp.id === "dtTags" && inp.value.trim()){ var c = carById(state.editing); if (c){ var v = inp.value; inp.value = ""; c.tags = parseTags((c.tags || []).concat(v.split(/[;,]/))); save(); render(); openCar(c.id); } } });
+  document.addEventListener("click", function(e){
+    var t = e.target.closest && e.target.closest("[data-untag],[data-addtag],#tagBox"); if (!t) return;
+    var c = carById(state.editing); if (!c) return;
+    if (t.hasAttribute("data-untag")){ var i = +t.getAttribute("data-untag"); setTags(c, c.tags.filter(function(_, j){ return j !== i; })); }
+    else if (t.hasAttribute("data-addtag")) setTags(c, (c.tags || []).concat([t.getAttribute("data-addtag")]));
+    else if (e.target === t) $("dtTags").focus();
+  });
+  $("restList").addEventListener("click", function(e){ if (e.target && e.target.id === "showMore"){ restShown += REST_PAGE; renderList(); } });
+
+  $("rank").addEventListener("click", function(e){ var b = e.target.closest("[data-edit]"); if (b) openCar(b.getAttribute("data-edit")); });
+  $("rankMore").addEventListener("click", function(e){ if (e.target.id === "moreBtn"){ rankLimit += 30; render(); } if (e.target.id === "lessBtn"){ rankLimit = 30; render(); } });
+  $("bsort").addEventListener("change", function(){ state.filter.bsort = $("bsort").value; restShown = REST_PAGE; render(); });
+
+  document.addEventListener("click", function(e){
+    if (!e.target.closest || !e.target.closest("[data-freset]")) return;
+    var f = state.filter; ["body","size","fuel","brand","price","acc","tags"].forEach(function(k){ f[k] = []; });
+    if (!e.target.closest(".fdone")){ f.q = ""; $("q").value = ""; syncQx(); }
+    restShown = REST_PAGE; render();
+  });
+  function syncQx(){ $("qx").hidden = !$("q").value; }
+  $("qx").addEventListener("click", function(){ clearTimeout(qt); $("q").value = ""; syncQx(); state.filter.q = ""; restShown = REST_PAGE; render(); $("q").focus(); });
+  $("q").addEventListener("keydown", function(e){ if (e.key === "Escape" && $("q").value){ e.preventDefault(); $("qx").click(); } });
+  var qt; $("q").addEventListener("input", function(){ syncQx(); clearTimeout(qt); var v = $("q").value; qt = setTimeout(function(){ state.filter.q = v.trim(); restShown = REST_PAGE; render(); }, 150); });
+  function onFilterClick(e){
+    if (e.target.closest("[data-more-brands]")){ showAllBrands = !showAllBrands; renderFilters(); return; }
+    var b = e.target.closest("button[data-f]"); if (!b) return;
+    var k = b.getAttribute("data-f"), v = b.getAttribute("data-v"), arr = state.filter[k];
+    if (v === "all") state.filter[k] = [];
+    else { var i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); }
+    render();
+  }
+  ["bodyFilter","sizeFilter","fuelFilter","brandFilter","priceFilter","accFilter","tagFilter"].forEach(function(id){ $(id).addEventListener("click", onFilterClick); });
+  var RESET_HTML = $("reset").innerHTML, resetArm = null;
+  $("reset").addEventListener("click", function(){
+    var b = $("reset");
+    if (!resetArm){ confirmCancel(b); b.textContent = "Точно? Список порівняння й налаштування зникнуть. Натисніть ще раз"; b.classList.add("armed"); say(b.textContent, b); resetArm = setTimeout(function(){ resetArm = null; b.innerHTML = RESET_HTML; b.classList.remove("armed"); }, 4000); return; }
+    clearTimeout(resetArm); resetArm = null; b.innerHTML = RESET_HTML; b.classList.remove("armed");
+    try { localStorage.removeItem(KEY); } catch(e){} state = freshState(); rankLimit = 30; radarPick = null; restShown = REST_PAGE;
+    $("q").value = ""; syncQx(); if ($("details").open) closeDetails();
+    describeBuiltIn(); fillShared(); render();
+    confirmPress(b, null, "Скинуто"); });
+
+  // the on-screen keyboard and the collapsing address bar change only the height: redraw only when the width changes
+  var rt, lastW = window.innerWidth; window.addEventListener("resize", function(){ if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(render, 150); });
+
+
+  // ---- tabs ----
+  // each tab keeps its own scroll position, so a look at «Порівняння» does not lose your place in the catalogue;
+  // pressing the tab you are already on takes you to its top
+  var TABS = ["browse", "compare", "settings"], curTab = "browse", tabY = {};
+  function setTab(name, fromHash){
+    if (TABS.indexOf(name) < 0) name = "browse";
+    var changed = name !== curTab, first = !curTab;
+    if (changed && curTab) tabY[curTab] = window.pageYOffset;
+    curTab = name;
+    document.body.classList.toggle("on-browse", name === "browse");
+    TABS.forEach(function(t){ $("pane-" + t).hidden = t !== name; $("tab-" + t).setAttribute("aria-selected", String(t === name)); });
+    // a tab you choose is a step in history, so the phone's Back returns to the previous tab; the tour moves between tabs without leaving steps
+    if (!fromHash && location.hash !== "#" + name){ try { if (changed && !first && !tour) history.pushState(null, "", "#" + name); else history.replaceState(null, "", "#" + name); } catch(e){} }
+    try { localStorage.setItem(KEY + "-tab", name); } catch(e){}
+    hideTip();
+    if (state) render();
+    if (changed) window.scrollTo(0, tabY[name] || 0);
+    // visit statistics: each tab counts as a page view (the first view is counted when the counter loads)
+    if (changed && !first && window.goatcounter && window.goatcounter.count){ try { window.goatcounter.count({path: location.pathname + "#" + name}); } catch(e){} }
+  }
+  document.querySelectorAll(".tabs [data-tab]").forEach(function(b){ b.addEventListener("click", function(){ var t = b.getAttribute("data-tab"); if (t === curTab) window.scrollTo({top:0, behavior:glide()}); else setTab(t); }); });
+  document.addEventListener("click", function(e){ var g = e.target.closest && e.target.closest("[data-goto]"); if (g){ e.preventDefault(); setTab(g.getAttribute("data-goto")); } });
+  document.querySelector(".brand-home").addEventListener("click", function(e){ e.preventDefault(); if ($("details").open) closeDetails(); setTab("browse"); window.scrollTo(0, 0); });
+  window.addEventListener("hashchange", function(){ var h = location.hash.slice(1); if (/^how-[a-z]+$/.test(h)){ goHow(h.slice(4)); return; } if (openFromHash()) return; setTab(h, true); });
+  // links: #car=<id> opens that version's card, #compare=<id>,<id> shows a shared comparison
+  var sharedPrev = null;
+  $("sharedUndo").addEventListener("click", function(){ if (!sharedPrev) return; var keep = sharedPrev; state.cars.forEach(function(c){ c.star = keep.indexOf(c.id) >= 0; }); sharedPrev = null; $("sharedNote").hidden = true; save(); render(); });
+  $("sharedOk").addEventListener("click", function(){ sharedPrev = null; $("sharedNote").hidden = true; });
+  function openFromHash(){
+    if (!state) return false;
+    var h = location.hash.slice(1), m;
+    if ((m = /^car=(.+)$/.exec(h))){ var id = decodeURIComponent(m[1]); if (!carById(id)) return false;
+      if ($("details").open) return true;
+      // no extra history step here: Safari and Chrome skip a step added without a tap, so Back would leave the site anyway
+      try { history.replaceState({dt:2}, "", "#browse"); } catch(e){} setTab("browse", true); openDetails(id); return true; }
+    if ((m = /^compare=(.+)$/.exec(h))){
+      var ids = decodeURIComponent(m[1]).split(",").filter(function(x){ return carById(x); }); if (!ids.length) return false;
+      // a shared link shows exactly the shared cars; one's own list can be brought back from the note
+      var prev = selectedCars().map(function(c){ return c.id; });
+      state.cars.forEach(function(c){ c.star = ids.indexOf(c.id) >= 0; });
+      var lost = prev.filter(function(x){ return ids.indexOf(x) < 0; }).length;
+      sharedPrev = lost ? prev : null;
+      $("sharedNoteText").textContent = "Підбірка за посиланням: " + ids.length + " авто.";
+      $("sharedUndo").textContent = "Повернути мій список (" + prev.length + ")";
+      $("sharedUndo").hidden = !lost; $("sharedNote").hidden = !lost;
+      save(); try { history.replaceState(null, "", "#compare"); } catch(e){} setTab("compare", true); render(); return true; }
+    return false;
+  }
+  $("how").querySelector("summary").addEventListener("click", function(){ if (!$("how").open) gcEvent("how/open", "Як ми рахуємо"); });
+
+  // ---- chart tooltips (hover with a mouse, tap on a phone) ----
+  var tipEl = document.createElement("div"); tipEl.id = "ctip"; tipEl.setAttribute("role", "status"); document.body.appendChild(tipEl);
+  var tipSvg = null;
+  function hideTip(){ tipEl.classList.remove("show"); if (tipSvg){ var g = tipSvg.querySelector(".hov"); if (g) g.innerHTML = ""; tipSvg.classList.remove("hovering"); tipSvg.querySelectorAll(".ln.hi").forEach(function(l){ l.classList.remove("hi"); }); tipSvg = null; } }
+  function placeTip(cx, cy){
+    var w = tipEl.offsetWidth, h = tipEl.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+    var x = cx + 16, y = cy + 16;
+    if (x + w > vw - 8) x = Math.max(8, cx - w - 16);
+    if (y + h > vh - 8) y = Math.max(8, cy - h - 16);
+    tipEl.style.left = x + "px"; tipEl.style.top = y + "px";
+  }
+  function svgPoint(svg, e){ var r = svg.getBoundingClientRect(), vb = svg.viewBox && svg.viewBox.baseVal; if (!vb || !r.width) return null; return {x:(e.clientX - r.left)*vb.width/r.width, y:(e.clientY - r.top)*vb.height/r.height, k:vb.width/r.width}; }
+  function chartHover(svg, e){
+    var h = svg._hover; if (!h) return;
+    var p = svgPoint(svg, e); if (!p) return;
+    var g = svg.querySelector(".hov"); if (!g) return;
+    var html = "", marks = "";
+    if (h.type === "lines"){
+      if (!h.series.length) return hideTip();
+      var j = 0, bd = Infinity; h.xs.forEach(function(x, i){ var d = Math.abs(x - p.x); if (d < bd){ bd = d; j = i; } });
+      var near = null, nd = Infinity; h.series.forEach(function(sr){ var d = Math.abs(sr.ys[j] - p.y); if (d < nd){ nd = d; near = sr; } });
+      var x = h.xs[j];
+      marks += '<line class="xhair" x1="' + x + '" x2="' + x + '" y1="' + h.top + '" y2="' + h.bottom + '"/>';
+      h.series.forEach(function(sr){ if (sr !== near) marks += '<circle cx="' + x.toFixed(1) + '" cy="' + sr.ys[j].toFixed(1) + '" r="3" fill="' + sr.col + '"/>'; });
+      marks += '<circle class="radar-pt" cx="' + x.toFixed(1) + '" cy="' + near.ys[j].toFixed(1) + '" r="6" fill="' + near.col + '"/>';
+      svg.querySelectorAll(".ln").forEach(function(l, i){ l.classList.toggle("hi", h.series[i] === near); });
+      svg.classList.add("hovering");
+      var rows = h.series.slice().sort(function(a, b){ return a.vals[j] - b.vals[j]; });
+      var MAX = 10, idx = rows.indexOf(near), shown = rows.slice(0, MAX);
+      if (idx >= MAX) shown = rows.slice(0, MAX - 1).concat([near]);
+      html = '<b>' + esc(h.xlabel(j)) + '</b>' + shown.map(function(sr){ return '<div class="tr' + (sr === near ? ' on' : '') + '"><i style="background:' + sr.col + '"></i><span>' + esc(truncate(label(sr.c), 30)) + '</span><em>' + esc(h.fmt(sr.vals[j])) + '</em></div>'; }).join("") +
+        (rows.length > shown.length ? '<div class="tmore">+ ще ' + (rows.length - shown.length) + ', від найдешевших</div>' : '');
+    } else {
+      var best = null, bdist = Infinity, lim = 28*Math.max(1, p.k);
+      h.pts.forEach(function(q){ var d = Math.hypot(q.x - p.x, q.y - p.y); if (d < bdist){ bdist = d; best = q; } });
+      if (!best || bdist > lim){ g.innerHTML = ""; tipEl.classList.remove("show"); return; }
+      marks = '<circle cx="' + best.x.toFixed(1) + '" cy="' + best.y.toFixed(1) + '" r="11" fill="none" stroke="var(--ink)" stroke-width="1.5"/>';
+      html = '<div class="tr on"><i style="background:' + best.col + '"></i><span><b>' + esc(label(best.c)) + '</b></span></div>' + best.lines.map(function(l){ return '<div class="tl">' + esc(l) + '</div>'; }).join("");
+    }
+    g.innerHTML = marks; tipSvg = svg;
+    tipEl.innerHTML = html; tipEl.classList.add("show"); placeTip(e.clientX, e.clientY);
+  }
+  ["cumChart", "radarBig"].forEach(function(id){
+    var svg = $(id); if (!svg) return;
+    svg.addEventListener("pointermove", function(e){ chartHover(svg, e); });
+    svg.addEventListener("pointerdown", function(e){ chartHover(svg, e); });
+    svg.addEventListener("pointerleave", function(e){ if (e.pointerType === "mouse") hideTip(); });
+  });
+  document.addEventListener("pointerdown", function(e){ if (!(e.target.closest && e.target.closest("svg.chart"))) hideTip(); }, true);
+  window.addEventListener("scroll", function(){ if (tipSvg) hideTip(); }, {passive:true});
+  // plain hover tips (bar segments in the ranking)
+  document.addEventListener("pointerover", function(e){
+    var t = e.target.closest && e.target.closest("[data-tip]"); if (!t || e.pointerType !== "mouse") return;
+    var host = t.closest("dialog") || document.body; if (tipEl.parentNode !== host) host.appendChild(tipEl);
+    tipEl.innerHTML = esc(t.getAttribute("data-tip")).replace(/\n/g, "<br>"); tipEl.classList.add("show"); placeTip(e.clientX, e.clientY);
+  });
+  document.addEventListener("pointerout", function(e){ var t = e.target.closest && e.target.closest("[data-tip]"); if (t && !tipSvg) tipEl.classList.remove("show"); });
+  // tap on a bar segment shows its tip on touch screens
+  document.addEventListener("click", function(e){
+    var t = e.target.closest && e.target.closest("[data-tip]"); if (!t || !t.closest(".rbar")) return;
+    var host = t.closest("dialog") || document.body; if (tipEl.parentNode !== host) host.appendChild(tipEl);
+    tipEl.innerHTML = esc(t.getAttribute("data-tip")).replace(/\n/g, "<br>"); tipEl.classList.add("show"); placeTip(e.clientX, e.clientY);
+    clearTimeout(tipEl._t); tipEl._t = setTimeout(function(){ tipEl.classList.remove("show"); }, 2500);
+  });
+  document.addEventListener("pointermove", function(e){ if (!tipSvg && tipEl.classList.contains("show") && e.target.closest && e.target.closest("[data-tip]")) placeTip(e.clientX, e.clientY); });
+  if (window.matchMedia && window.matchMedia("(max-width:699px) and (pointer:coarse)").matches) $("filters").open = false;
+  if (/[?&]debug\b/.test(location.search)) window.__tm = {calc:calc, car:carById, state:function(){ return state; }};
+  try { if (localStorage.getItem(KEY + "-howdone")) document.body.classList.add("howdone"); } catch(e){}
+  function syncFbtn(){ $("fbtn").setAttribute("aria-expanded", String($("filters").open)); document.body.classList.toggle("fopen", $("filters").open); }
+  $("fbtn").addEventListener("click", function(){ $("filters").open = !$("filters").open; syncFbtn(); });
+  $("fdone").addEventListener("click", function(){ $("filters").open = false; syncFbtn(); var h = $("restHead"); if (h && h.getBoundingClientRect().top < 0) h.scrollIntoView(); });
+  // on a phone the filters open as a sheet over the list, and it closes the way the car card does:
+  // «Показати N», Esc, a tap outside it (which does nothing else) or the phone's Back button
+  var SHEET_MQ = window.matchMedia ? window.matchMedia("(max-width:699px) and (pointer:coarse)") : null;
+  function isSheet(){ return !!(SHEET_MQ && SHEET_MQ.matches); }
+  $("filters").addEventListener("toggle", function(){
+    syncFbtn(); if (!isSheet()) return;
+    var fs = history.state && history.state.fs;
+    try { if ($("filters").open && !fs) history.pushState({fs:1}, "", location.href); else if (!$("filters").open && fs) history.back(); } catch(e){}
+  });
+  window.addEventListener("popstate", function(){ if ($("filters").open && isSheet() && !(history.state && history.state.fs)) $("filters").open = false; });
+  window.addEventListener("click", function(e){
+    if (!$("filters").open || !isSheet() || tour || !e.target.closest) return;
+    if (e.target.closest(".bside, #hpop, dialog")) return;
+    e.preventDefault(); e.stopPropagation(); $("filters").open = false;
+  }, true);
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape" || !$("filters").open || !isSheet() || $("details").open || tour) return;
+    e.preventDefault(); $("filters").open = false; $("fbtn").focus();
+  });
+  $("qhelp").addEventListener("click", function(){ var on = !document.body.classList.contains("hintopen"); document.body.classList.toggle("hintopen", on); $("qhelp").setAttribute("aria-expanded", String(on)); });
+  (function(){ var t = location.hash.slice(1), how = /^how-[a-z]+$/.test(t) ? t.slice(4) : ""; if (how) t = "settings"; if (TABS.indexOf(t) < 0){ try { t = localStorage.getItem(KEY + "-tab"); } catch(e){ t = null; } } curTab = ""; setTab(TABS.indexOf(t) >= 0 ? t : "browse", true); if (how) goHow(how); })();
+  // ---- first-visit tour ----
+  // Shown once to a visitor with an empty comparison: a welcome card, then four steps that
+  // highlight the real controls (search and list, «До порівняння» in a model card, the result
+  // in «Порівняння», years and mileage above it). It is a demonstration: the tour adds two example
+  // cars itself and ends on «Порівняння» with them. «Показати підказки» in settings replays it.
+  var tour = null;
+  var TOUR_STEPS = [
+    { title:"Знайдіть модель", text:function(){ return "Шукайте за назвою або фільтрами й відкрийте модель зі списку."; },
+      enter:function(){ tourCloseCard(); setTab("browse"); window.scrollTo(0, 0); },
+      els:function(){ var rows = document.querySelectorAll("#carList li.mrow"); return window.innerWidth < 900 ? [document.querySelector(".sbar")] : [[$("q").closest(".field")], [rows[0], rows[Math.min(2, rows.length - 1)]]]; } },
+    { title:"Додайте до порівняння", text:function(){ return "У картці оберіть модифікацію й рік і натисніть <span class=\"tour-add\">До порівняння</span>. Для прикладу ми додали два авто."; },
+      enter:function(){ setTab("browse"); var ids = tourDemoIds(); if (!ids.length) return; openDetails(ids[0], "tour"); tour.card = true;
+        setTimeout(function(){ var b = document.querySelector("#details .cmpb"); if (b && tour) b.scrollIntoView({block:"center"}); }, 260);
+        setTimeout(function(){ if (tour && tour.i === 1){ tourAddDemo(); if ($("details").open) openDetails(ids[0], "tour"); } }, 1100); },
+      els:function(){ return [document.querySelector("#details .cmpb")]; } },
+    { title:"Порівняйте", text:function(){ return "Додані авто стоять поруч: скільки кожне коштує на рік."; },
+      enter:function(){ tourCloseCard(); tourAddDemo(); setTab("compare"); var pn = $("cmpHead").closest(".panel"); window.scrollTo(0, Math.max(0, pn.getBoundingClientRect().top + window.pageYOffset - 76)); },
+      els:function(){ return [$("cmpHead").closest(".panel")]; } },
+    { title:"Підлаштуйте під себе", text:function(){ return "Змініть роки володіння і пробіг, і цифри перерахуються."; },
+      enter:function(){ tourCloseCard(); tourAddDemo(); setTab("compare"); window.scrollTo(0, 0); },
+      els:function(){ return [].slice.call(document.querySelectorAll("#cmpBar .cbg")).slice(0, 2); }, click:true }
+  ];
+  // two well-known cars stand in as the example; the tour adds them itself and removes them again if it is skipped
+  function tourDemoIds(){
+    var ids = ["octavia", "corolla-h"].filter(function(id){ return carById(id); });
+    for (var i = 0; ids.length < 2 && i < state.cars.length; i++) if (ids.indexOf(state.cars[i].id) < 0) ids.push(state.cars[i].id);
+    return ids;
+  }
+  function tourAddDemo(){
+    if (!tour) return; var ch = false;
+    tourDemoIds().forEach(function(id){ var c = carById(id); if (!c.star){ c.star = true; tour.added.push(id); ch = true; } });
+    if (ch){ render(); swingNeedle(); }
+  }
+  function tourCloseCard(){ if (tour && tour.card){ tour.card = false; closeDetails(); } }
+  function tourSeen(){ try { localStorage.setItem(KEY + "-tour", "1"); } catch(e){} }
+  function tourMaybe(){
+    var seen = false; try { seen = !!localStorage.getItem(KEY + "-tour"); } catch(e){}
+    if (seen || tour) return;
+    if (state.cars.some(function(c){ return c.star; })){ tourSeen(); return; }   // a returning visitor already knows the way
+    if ($("details").open || !$("sharedNote").hidden) return;                      // a shared link shows its own thing first
+    tourStart();
+  }
+  function tourStart(){
+    if (tour) return;
+    var el = document.createElement("div"); el.className = "tour"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Як користуватися сайтом"); el.setAttribute("aria-describedby", "tourT tourD");
+    tour = {el:el, i:-1, card:false, raf:0, key:"", added:[]};
+    document.body.appendChild(el);
+    el.addEventListener("click", tourClick);
+    document.addEventListener("keydown", tourKey, true);
+    tourShow(-1);
+    (function loop(){ if (!tour) return; tourPlace(); tour.raf = requestAnimationFrame(loop); })();
+  }
+  function tourEnd(keep){
+    if (!tour) return;
+    var t = tour; cancelAnimationFrame(t.raf); document.removeEventListener("keydown", tourKey, true);
+    if (t.card) closeDetails();
+    tour = null; t.el.remove(); tourSeen();
+    setTimeout(function(){ var a = document.activeElement; if (a && a !== document.body) return; var tb = $("tab-" + curTab); if (tb) tb.focus({preventScroll:true}); }, 0);
+    if (keep && state.cars.some(function(c){ return c.star; })){ if (curTab !== "compare") setTab("compare"); window.scrollTo(0, 0); return; }
+    // skipped: the example cars go away again and the visitor is back at the start
+    var ch = false; t.added.forEach(function(id){ var c = carById(id); if (c && c.star){ c.star = false; ch = true; } }); if (ch) render();
+    if (curTab !== "browse") setTab("browse");
+    window.scrollTo(0, 0);
+  }
+  function tourKey(e){
+    if (!tour) return;
+    if (e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); tourEnd(); }
+    else if (e.key === "ArrowRight"){ e.preventDefault(); e.stopPropagation(); tourShow(tour.i + 1); }
+    else if (e.key === "ArrowLeft" && tour.i > 0){ e.preventDefault(); tourShow(tour.i - 1); }
+    else if (e.key === "Tab"){ var b = tour.el.querySelectorAll("button"); if (!b.length) return; var k = [].indexOf.call(b, document.activeElement); e.preventDefault(); b[(k + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus(); }
+  }
+  function tourClick(e){
+    if (!tour) return;
+    var b = e.target.closest("[data-tour]");
+    if (b){ var a = b.getAttribute("data-tour"); if (a === "skip") tourEnd(); else tourShow(tour.i + (a === "back" ? -1 : 1)); return; }
+    // a press on the lit-up control goes through to it, so the step can be tried in place
+    var st = TOUR_STEPS[tour.i]; if (!st || !st.click || e.target.closest(".tour-tip")) return;
+    tour.el.style.pointerEvents = "none"; var under = document.elementFromPoint(e.clientX, e.clientY); tour.el.style.pointerEvents = "";
+    var ok = under && [].concat.apply([], st.els()).some(function(x){ return x && x.contains(under); });
+    if (ok){ var hit = under.closest("button, input, a, label") || under; hit.click(); if (hit.focus && /INPUT/.test(hit.tagName)) hit.focus(); }
+  }
+  function tourShow(i){
+    if (!tour) return;
+    if (i >= TOUR_STEPS.length){ tourEnd(true); return; }
+    tour.i = i; tour.key = "";
+    var el = tour.el, n = TOUR_STEPS.length;
+    if (i < 0){
+      if (el.parentNode !== document.body) document.body.appendChild(el);
+      el.classList.remove("spot");
+      el.innerHTML = '<div class="tour-dim"></div><div class="tour-hi">' + document.querySelector(".brand .logo").outerHTML.replace(' class="logo"', '') +
+        '<h2 id="tourT">Вітаємо в Тачко<b>Метрі</b>!</h2><p id="tourD">Тут видно, скільки авто коштує насправді: не лише покупка, а й пальне, сервіс і знецінення.</p>' +
+        '<button type="button" class="tour-go" data-tour="next">Показати, як це працює →</button><button type="button" class="tour-skip" data-tour="skip">Пропустити</button></div>';
+      el.querySelector(".tour-go").focus(); return;
+    }
+    var st = TOUR_STEPS[i]; st.enter();
+    // a modal card sits in the top layer, so the tour moves inside it for that step
+    var host = $("details").open ? $("details") : document.body; if (el.parentNode !== host) host.appendChild(el);
+    var bars = ""; for (var k = 0; k < n; k++) bars += '<i' + (k <= i ? ' class="on"' : '') + '></i>';
+    el.classList.add("spot");
+    el.innerHTML = '<div class="tour-dim"></div><svg class="tour-mask" aria-hidden="true"><path/></svg><div class="tour-tip" style="visibility:hidden"><div class="tour-k">КРОК ' + (i + 1) + ' ІЗ ' + n + '<span class="tour-bars">' + bars + '</span></div>' +
+      '<h3 id="tourT">' + st.title + '</h3><p id="tourD">' + st.text() + '</p><div class="tour-nav' + (i === n - 1 ? ' end' : '') + '"><button type="button" class="tour-skip" data-tour="skip">' + (i === n - 1 ? 'Прибрати приклади' : 'Пропустити') + '</button>' +
+      (i > 0 ? '<button type="button" class="tour-back" data-tour="back">Назад</button>' : '') +
+      '<button type="button" class="tour-go" data-tour="next">' + (i === n - 1 ? 'Готово ✓' : 'Далі →') + '</button></div></div>';
+    tour.wantFocus = true;
+    tourPlace();
+  }
+  // runs every frame while the tour is open: the page under it re-renders and scrolls, and the spotlight follows
+  function tourPlace(){
+    if (!tour || tour.i < 0) return;
+    var mask = tour.el.querySelector(".tour-mask path"), tip = tour.el.querySelector(".tour-tip"); if (!mask || !tip) return;
+    var W = window.innerWidth, H = window.innerHeight, pad = 6, tw = tip.offsetWidth, th = tip.offsetHeight;
+    // a step lights up one or more groups of elements; each group gets its own frame, and the tip hangs off the last one
+    var gs = TOUR_STEPS[tour.i].els(); if (!Array.isArray(gs[0])) gs = [gs];
+    var boxes = gs.map(function(g){
+      var rs = g.filter(Boolean).map(function(x){ return x.getBoundingClientRect(); }).filter(function(r){ return r.width > 0 && r.height > 0; });
+      if (!rs.length) return null;
+      return { l: Math.max(Math.min.apply(null, rs.map(function(r){ return r.left; })) - pad, 3), t: Math.max(Math.min.apply(null, rs.map(function(r){ return r.top; })) - pad, 3),
+               r: Math.min(Math.max.apply(null, rs.map(function(r){ return r.right; })) + pad, W - 3), b: Math.min(Math.max.apply(null, rs.map(function(r){ return r.bottom; })) + pad, H - 3) };
+    }).filter(function(x){ return x && x.r > x.l && x.b > x.t; });
+    // a target taller than the room left for the tip is framed only as far as the tip lets it show
+    if (boxes.length){ var last = boxes[boxes.length - 1], room = H - th - 16 - 12, side = last.r + 16 + tw <= W - 8 || last.l - 16 - tw >= 8;
+      if (!side && last.b > room && last.t - 16 - th < 8 && room - last.t >= 70) last.b = room; }
+    var key = boxes.map(function(x){ return [x.l, x.t, x.r, x.b].map(Math.round).join(","); }).join(";") + "|" + [tw, th, W, H].join(","); if (key === tour.key) return; tour.key = key;
+    var d = "M0 0H" + W + "V" + H + "H0Z", R = 12, rings = tour.el.querySelectorAll(".tour-ring");
+    boxes.forEach(function(x, k){
+      var w = x.r - x.l, h = x.b - x.t, q = Math.min(R, w/2, h/2);
+      d += "M" + (x.l + q) + " " + x.t + "h" + (w - 2*q) + "a" + q + " " + q + " 0 0 1 " + q + " " + q + "v" + (h - 2*q) + "a" + q + " " + q + " 0 0 1 " + (-q) + " " + q + "h" + (-(w - 2*q)) + "a" + q + " " + q + " 0 0 1 " + (-q) + " " + (-q) + "v" + (-(h - 2*q)) + "a" + q + " " + q + " 0 0 1 " + q + " " + (-q) + "Z";
+      var ring = rings[k]; if (!ring){ ring = document.createElement("div"); ring.className = "tour-ring"; tour.el.insertBefore(ring, tip); }
+      ring.style.left = x.l + "px"; ring.style.top = x.t + "px"; ring.style.width = w + "px"; ring.style.height = h + "px";
+    });
+    for (var k = boxes.length; k < rings.length; k++) rings[k].remove();
+    mask.setAttribute("d", d);
+    if (!boxes.length){ tip.className = "tour-tip float"; tip.style.left = Math.round((W - tw)/2) + "px"; tip.style.top = Math.round((H - th)/2) + "px"; tip.style.visibility = ""; tourFocus(tip); return; }
+    var a = boxes[boxes.length - 1], cx = (a.l + a.r)/2, gap = 16, below = a.b + gap + th <= H - 8, above = a.t - gap - th >= 8;
+    var x = Math.min(Math.max(12, cx - tw/2), W - tw - 12), y, cls;
+    if (below){ y = a.b + gap; cls = "below"; } else if (above){ y = a.t - gap - th; cls = "above"; }
+    else { cls = "float"; y = Math.min(Math.max(8, a.t), H - th - 8);   // a short screen: the tip goes beside the target, or over the bottom edge when there is no room at all
+      if (a.r + gap + tw <= W - 8) x = a.r + gap; else if (a.l - gap - tw >= 8) x = a.l - gap - tw; else y = H - th - 12; }
+    tip.className = "tour-tip " + cls; tip.style.left = Math.round(x) + "px"; tip.style.top = Math.round(y) + "px"; tip.style.setProperty("--ax", Math.round(Math.min(Math.max(18, cx - x - 7), tw - 32)) + "px"); tip.style.visibility = ""; tourFocus(tip);
+  }
+  function tourFocus(tip){ if (!tour || !tour.wantFocus) return; tour.wantFocus = false; var g = tip.querySelector(".tour-go"); if (g) g.focus({preventScroll:true}); }
+  $("tourAgain").addEventListener("click", function(){ tourStart(); });
+  // the tests (tests/lib/model.js) read the model through this hook; on the site nothing sets it, so it does nothing
+  if (window.__TM_TEST__) window.__TM_TEST__({calc:calc, applyBackendDefaults:applyBackendDefaults, initDefaults:initDefaults, DEFAULTS:DEFAULTS,
+    state:function(){ return state; }, nowYear:function(){ return NOW_YEAR; }, law:function(){ return LAW; }, rates:function(){ return RATES; }, osagoUsd:osagoUsd});
+})();

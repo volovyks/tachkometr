@@ -2,7 +2,7 @@
 "use strict";
 const base = require("@playwright/test");
 
-const KEY = "car-true-cost-v4"; // ключ збереження в localStorage (index.html: KEY)
+const KEY = "car-true-cost-v4"; // localStorage key (app.js: KEY)
 
 // Кожна перевірка падає, якщо на сторінці була помилка JavaScript.
 // Зовнішні адреси (шрифти, лічильник відвідувань, AUTO.RIA) блокуються: перевірки не залежать від мережі й нічого не рахують у статистиці.
@@ -47,11 +47,11 @@ async function openApp(page, { hash = "", tour = false, storage = null, wait = "
     if (storage) localStorage.setItem(KEY, JSON.stringify(storage));
   }, { KEY, tour, storage });
   await page.goto("/" + hash);
-  // таблиця авто завантажена: boot() у index.html пише підсумок каталогу в #coverage
+  // car table loaded: boot() in app.js writes the catalog summary into #coverage
   if (wait === "list") await expect(page.locator("#coverage")).toContainText("У каталозі", { timeout: 20_000 });
 }
 
-/** Збережений стан з обраними авто (формат 13, як пише save() в index.html). */
+/** Saved state with chosen cars (format 13, as save() in app.js writes it). */
 function savedWith(ids, extra = {}) {
   return { fmt: 13, shared: {}, filter: {}, cars: ids.map((id) => ({ id, star: true })), ...extra };
 }
