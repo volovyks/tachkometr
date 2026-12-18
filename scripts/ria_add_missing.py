@@ -90,6 +90,20 @@ def gen_label(name):
     return name.replace(" (FL)", ", рестайлінг").replace("(FL)", "рестайлінг").strip()
 
 
+CODE_TECH = {"tfsi", "tdi", "tsi", "tfsie", "cdi", "d", "e", "e-tron", "crdi", "hdi", "dci", "tce", "gdi", "t-gdi"}
+
+
+def engine_code(name):
+    """Код мотора з назви без об'єму: '320d AT (190 к.с.)' -> '320d', '45 TFSI quattro' -> '45 TFSI'."""
+    words = re.sub(r"\(.*", "", name).split()
+    if not words:
+        return ""
+    code = words[0]
+    if len(words) > 1 and words[1].lower() in CODE_TECH:
+        code += " " + words[1]
+    return code if re.search(r"\d", code) else ""
+
+
 def vol_of(e):
     cc = num(e.get("engine_cc"))
     return f"{cc / 1000:.1f}" if cc else ""
@@ -153,14 +167,26 @@ def main():
     engine_ids = {e["engine_id"] for e in engines}
     added = Counter()
 
+    pending = defaultdict(list)  # (покоління, префікс) -> модифікації з усіх поколінь RIA
+
     def add_engines(gen, mods, prefix=""):
-        """Групує модифікації за пальним і об'ємом і додає мотори в покоління gen."""
+        pending[(gen["generation_id"], prefix)].extend(mods)
+
+    def flush():
+        gen_by_id = {g["generation_id"]: g for g in gens}
+        for (gid, prefix), mods in pending.items():
+            make_engines(gen_by_id[gid], mods, prefix)
+        pending.clear()
+
+    def make_engines(gen, mods, prefix=""):
+        """Групує модифікації за пальним і об'ємом (без об'єму в назві — за кодом мотора, напр. 320d)."""
         groups = defaultdict(list)
         for m in mods:
             if m["ria_modification_id"] in used_mod_ria:
                 continue
             fuel = FUEL.get(m["fuel_guess"], "") or ("petrol" if num(m["power_hp"]) else "")
-            groups[(fuel, m["engine_l"])].append(m)
+            vol = m["engine_l"] or engine_code(m["name_raw"])
+            groups[(fuel, vol)].append(m)
         for (fuel, vol), ms in sorted(groups.items()):
             ids = sorted({m["ria_modification_id"] for m in ms}, key=int)
             # такий мотор у нас уже є: лише дописуємо id
@@ -186,7 +212,7 @@ def main():
             er = {k: "" for k in e_fields}
             er.update(engine_id=eid, generation_id=gen["generation_id"], modification=label, fuel=fuel,
                       engine=" ".join(x for x in [label, hp_txt] if x),
-                      engine_cc=(str(round(float(vol) * 1000)) if vol else ""), hp=(str(hp) if hp else ""),
+                      engine_cc=(str(round(float(vol) * 1000)) if re.fullmatch(r"\d+\.\d", vol or "") else ""), hp=(str(hp) if hp else ""),
                       gearbox=(Counter(gears).most_common(1)[0][0] if gears else ""),
                       drive=("AWD" if drives == ["AWD"] else ""), gearboxes=";".join(gb), drives=";".join(drives),
                       ria_modification_ids=";".join(ids), source="ria")
@@ -261,6 +287,7 @@ def main():
                 added["models"] += 1
             add_engines(new_gen(model, rg), mods)
 
+    flush()
     print(dict(added))
     if not a.dry_run:
         for m in models:
