@@ -7,7 +7,7 @@
   generations.csv  наше покоління (+ ria_generation_ids, через ";")
   engines.csv      варіант мотора: паливо, об'єм, к.с., коробка, привід і характеристики
                    (+ ria_modification_ids, gearboxes, drives)
-  ownership.csv    вартість володіння на варіант мотора: страховка, сервіс, шини, нотатки
+  ownership.csv    на варіант мотора: звідки ціна, чи витрати оцінено за правилом, нотатки
   years.csv        рядок «варіант мотора + рік»: ціна, ремонти, нова ціна, id для сайту;
                    колонка overrides (JSON) зберігає значення, що для цього року
                    відрізняються від значення варіанта мотора.
@@ -34,8 +34,8 @@ ENGINE_COLS = ["fuel", "body", "size", "engine", "engine_cc", "hp", "gearbox", "
                "fuel_use_per_100km", "phev_kwh_per_100km", "phev_electric_share_pct",
                "battery_kwh", "range_km", "range_official_km", "range_standard", "accel_0_100_s", "clearance_mm", "seats", "length_m",
                "lux_tax_max_age", "depreciation_pct_per_year"]
-OWN_COLS = ["insurance_usd", "servicing_usd", "tyres_usd", "notes"]
-YEAR_COLS = ["id", "starred", "name", "year", "price_usd", "price_checked", "buying_cost_usd",
+OWN_COLS = ["price_source", "costs_estimated", "notes"]
+YEAR_COLS = ["id", "starred", "name", "year", "price_usd", "price_checked",
              "repairs_usd", "new_price_usd"]
 
 
