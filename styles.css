@@ -4134,6 +4134,12 @@ summary h2 > .i.hi {
   inset: 0;
   z-index: 200;
   font-size: var(--fs-base);
+  /* the tips are a light card on the dark site, so the eye finds them at once */
+  --tip-bg: var(--brand-ink);
+  --tip-ink: #1b1d20;
+  --tip-muted: #4a5158;
+  --tip-line: #d6d1c2;
+  --tip-gold: #8a6300; /* gold text that stays readable on the light card */
 }
 .tour[hidden] {
   display: none;
@@ -4141,7 +4147,7 @@ summary h2 > .i.hi {
 .tour-dim {
   position: fixed;
   inset: 0;
-  background: rgba(4, 5, 6, 0.6);
+  background: rgba(4, 5, 6, 0.65);
 }
 .tour.spot .tour-dim {
   background: transparent;
@@ -4154,7 +4160,7 @@ summary h2 > .i.hi {
   pointer-events: none;
 }
 .tour-mask path {
-  fill: rgba(4, 5, 6, 0.45);
+  fill: rgba(4, 5, 6, 0.55);
   fill-rule: evenodd;
 }
 .tour-ring {
@@ -4166,10 +4172,10 @@ summary h2 > .i.hi {
 .tour-tip,
 .tour-hi {
   position: fixed;
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-modal);
+  background: var(--tip-bg);
+  color: var(--tip-ink);
+  border: 1px solid var(--tip-bg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
 }
 .tour-tip {
   width: 340px;
@@ -4183,9 +4189,9 @@ summary h2 > .i.hi {
   left: var(--ax, 40px);
   width: 14px;
   height: 14px;
-  background: var(--surface);
-  border-left: 1px solid var(--line);
-  border-top: 1px solid var(--line);
+  background: var(--tip-bg);
+  border-left: 1px solid var(--tip-bg);
+  border-top: 1px solid var(--tip-bg);
 }
 .tour-tip.below::before {
   top: -8px;
@@ -4202,7 +4208,7 @@ summary h2 > .i.hi {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--accent);
+  color: var(--tip-gold);
   font-weight: 700;
   font-size: var(--fs-xs);
   letter-spacing: 0.06em;
@@ -4216,10 +4222,10 @@ summary h2 > .i.hi {
   width: 18px;
   height: 4px;
   border-radius: var(--r-xs);
-  background: var(--line);
+  background: var(--tip-line);
 }
 .tour-bars i.on {
-  background: var(--accent);
+  background: var(--tip-gold);
 }
 .tour h3 {
   margin: 0.35rem 0 0.3rem;
@@ -4229,12 +4235,12 @@ summary h2 > .i.hi {
 }
 .tour p {
   margin: 0;
-  color: var(--muted);
+  color: var(--tip-muted);
   font-size: var(--fs-md);
   line-height: 1.42;
 }
 .tour p b {
-  color: var(--ink);
+  color: var(--tip-ink);
 }
 .tour-add {
   display: inline-block;
@@ -4257,13 +4263,13 @@ summary h2 > .i.hi {
   padding: 0.4rem 0;
   background: none;
   border: 0;
-  color: var(--muted);
+  color: var(--tip-muted);
   font: inherit;
   font-size: var(--fs-md);
   cursor: pointer;
 }
 .tour-skip:hover {
-  color: var(--ink);
+  color: var(--tip-ink);
 }
 .tour-go,
 .tour-back {
@@ -4289,8 +4295,8 @@ summary h2 > .i.hi {
 }
 .tour-back {
   background: transparent;
-  color: var(--ink);
-  border: 1px solid var(--line);
+  color: var(--tip-ink);
+  border: 1px solid #bdb7a7;
   font-weight: 600;
   padding: 0.55rem 0.9rem;
 }
@@ -4316,7 +4322,7 @@ summary h2 > .i.hi {
   letter-spacing: -0.015em;
 }
 .tour-hi h2 b {
-  color: var(--accent);
+  color: var(--tip-gold);
   font-weight: inherit;
 }
 .tour-hi p {
