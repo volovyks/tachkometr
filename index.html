@@ -2696,18 +2696,18 @@ body:not(.on-browse) .brand .lede{display:none}
   // cars itself and ends on «Порівняння» with them. «Показати підказки» in settings replays it.
   var tour = null;
   var TOUR_STEPS = [
-    { title:"Знайдіть модель", text:function(){ return "У Каталозі шукають за назвою або звужують фільтрами, а потім натискають на модель у списку, щоб відкрити її картку."; },
+    { title:"Знайдіть модель", text:function(){ return "Шукайте за назвою або фільтрами й відкрийте модель зі списку."; },
       enter:function(){ tourCloseCard(); setTab("browse"); window.scrollTo(0, 0); },
       els:function(){ var rows = document.querySelectorAll("#carList li.mrow"); return window.innerWidth < 900 ? [document.querySelector(".sbar")] : [[$("q").closest(".field")], [rows[0], rows[Math.min(2, rows.length - 1)]]]; } },
-    { title:"Додайте до порівняння", text:function(){ return "У картці обирають покоління, мотор і рік і натискають <span class=\"tour-add\">До порівняння</span>. <b>Для прикладу ми щойно додали " + tourDemoNames() + ".</b>"; },
+    { title:"Додайте до порівняння", text:function(){ return "У картці оберіть мотор і рік та натисніть <span class=\"tour-add\">До порівняння</span>. Для прикладу ми додали два авто."; },
       enter:function(){ setTab("browse"); var ids = tourDemoIds(); if (!ids.length) return; openDetails(ids[0], "tour"); tour.card = true;
         setTimeout(function(){ var b = document.querySelector("#details .cmpb"); if (b && tour) b.scrollIntoView({block:"center"}); }, 260);
         setTimeout(function(){ if (tour && tour.i === 1){ tourAddDemo(); if ($("details").open) openDetails(ids[0], "tour"); } }, 1100); },
       els:function(){ return [document.querySelector("#details .cmpb")]; } },
-    { title:"Порівняйте", text:function(){ return "Додані авто стоять поруч у вкладці «Порівняння»: скільки кожне коштує на рік і з чого складається ця сума. Найдешевше у володінні стоїть угорі."; },
+    { title:"Порівняйте", text:function(){ return "Додані авто стоять поруч: скільки кожне коштує на рік."; },
       enter:function(){ tourCloseCard(); tourAddDemo(); setTab("compare"); var pn = $("cmpHead").closest(".panel"); window.scrollTo(0, Math.max(0, pn.getBoundingClientRect().top + window.pageYOffset - 76)); },
       els:function(){ return [$("cmpHead").closest(".panel")]; } },
-    { title:"Підлаштуйте під себе", text:function(){ return "Змініть роки володіння і пробіг, і цифри одразу перерахуються. " + tourDemoNames() + " тут для прикладу: приберіть їх, коли додасте свої."; },
+    { title:"Підлаштуйте під себе", text:function(){ return "Змініть роки володіння і пробіг, і цифри перерахуються."; },
       enter:function(){ tourCloseCard(); tourAddDemo(); setTab("compare"); window.scrollTo(0, 0); },
       els:function(){ return [].slice.call(document.querySelectorAll("#cmpBar .cbg")).slice(0, 2); }, click:true }
   ];
@@ -2717,7 +2717,6 @@ body:not(.on-browse) .brand .lede{display:none}
     for (var i = 0; ids.length < 2 && i < state.cars.length; i++) if (ids.indexOf(state.cars[i].id) < 0) ids.push(state.cars[i].id);
     return ids;
   }
-  function tourDemoNames(){ return tourDemoIds().map(function(id){ var c = carById(id); return c.brand && c.model ? c.brand + " " + c.model : label(c); }).join(" і "); }
   function tourAddDemo(){
     if (!tour) return; var ch = false;
     tourDemoIds().forEach(function(id){ var c = carById(id); if (!c.star){ c.star = true; tour.added.push(id); ch = true; } });
