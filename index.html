@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14191E">
 <title>ТачкоМетр</title>
 <meta name="description" content="Скільки авто коштує насправді: пальне, страховка, ремонти й знецінення — сума на рік і за 10 років для 6 000+ авто 2004–2026 років з українського ринку.">
 <meta property="og:type" content="website">
@@ -33,26 +34,6 @@
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-  color-scheme:light;
-  --bg:#F1F2EF; --surface:#FFFFFF; --ink:#1F2A33; --muted:#5F6C78; --line:#D8DBD6; --grid:#E4E7E2;
-  --accent:#E6B422; --accent-soft:rgba(230,180,34,.32);
-  --seg-fuel:#D9822B; --seg-svc:#3F6E9A; --seg-run:#9AA3AD; --seg-dep:#B8434F; --seg-opp:#5DB07A; --seg-loan:#7A5BA6;
-  --f-petrol:#2F4858; --f-diesel:#7B6B3A; --f-hybrid:#3E7C59; --f-ev:#E6B422; --f-lpg:#2B7A99; --f-phev:#8A6BBE;
-  --c1:#2F4858; --c2:#E6B422; --c3:#B0563F; --c4:#3E7C59; --c5:#6E4B9E; --c6:#C27C2B; --c7:#2B7A99; --c8:#8A8A3A; --c9:#A0506B; --c10:#557A95; --c11:#7B6B3A; --c12:#4B8B8B;
-  --field:#FAFAF8; --field-border:#C7CCC6; --track:#E3E6E1;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg:#1B1D20; --surface:#232629; --ink:#ECEEEF; --muted:#A2ABB3; --line:#353A3F; --grid:#2E3236;
-    --accent:#E9B93A; --accent-soft:rgba(233,185,58,.3);
-    --seg-fuel:#E59A4C; --seg-svc:#4F86D6; --seg-run:#B4BAC1; --seg-dep:#E0646E; --seg-opp:#7CCB96; --seg-loan:#A58AD6;
-    --f-petrol:#8FB0C9; --f-diesel:#B9B96A; --f-hybrid:#6DB38A; --f-ev:#E9B93A; --f-lpg:#5FB3D1; --f-phev:#B59BE0;
-    --c1:#8FB0C9; --c2:#E9B93A; --c3:#C96E57; --c4:#6DB38A; --c5:#A98BD6; --c6:#E0A058; --c7:#5FB3D1; --c8:#B9B96A; --c9:#D27E9A; --c10:#7FA3C4; --c11:#C9B072; --c12:#6FBDBD;
-    --field:#1F2225; --field-border:#434950; --track:#2E3236;
-  }
-}
-:root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#1B1D20; --surface:#232629; --ink:#ECEEEF; --muted:#A2ABB3; --line:#353A3F; --grid:#2E3236;
   --accent:#E9B93A; --accent-soft:rgba(233,185,58,.3);
@@ -61,6 +42,7 @@
   --c1:#8FB0C9; --c2:#E9B93A; --c3:#C96E57; --c4:#6DB38A; --c5:#A98BD6; --c6:#E0A058; --c7:#5FB3D1; --c8:#B9B96A; --c9:#D27E9A; --c10:#7FA3C4; --c11:#C9B072; --c12:#6FBDBD;
   --field:#1F2225; --field-border:#434950; --track:#2E3236;
 }
+[hidden]:not([hidden=until-found i]){display:none!important}
 html{height:100%; scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0; background:var(--bg); color:var(--ink); font-family:"Archivo","Helvetica Neue",Arial,sans-serif; font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased}
@@ -177,7 +159,7 @@ button{font:inherit}
 .cmp td.best{color:#2E7D4F; font-weight:700}
 .cmp td.txt{white-space:normal; text-align:right; min-width:8.5rem}
 .cmp tr.sec td{color:var(--ink); font-weight:600; background:transparent; border-top:2px solid var(--line); padding-top:.7rem}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cmp td.best{color:#6DB38A} }
+.cmp td.best{color:#6DB38A}
 .cicon{display:inline-block; vertical-align:-2px; margin-right:.4rem; flex:none}
 .chips button .cicon{vertical-align:-1px; margin-right:.25rem}
 .list .row .nm > .cicon, .simlist .cicon{width:44px !important}
@@ -488,9 +470,8 @@ body:not(.on-browse) .brand .lede{display:none}
   .rrow{grid-template-columns:minmax(0,1fr); grid-template-areas:"name" "amt" "bar" "diff"}
   .rrow .amt{text-align:left; justify-self:start}
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .panel{box-shadow:none} :root:not([data-theme="light"]) .brand{background:#14191E} }
-:root[data-theme="dark"] .panel{box-shadow:none}
-:root[data-theme="dark"] .brand{background:#14191E}
+.panel{box-shadow:none}
+.brand{background:#14191E}
 .brand .lede b{color:#F4F1E6; font-weight:650}
 .hlink{border:0; background:none; padding:0; font:inherit; color:#E6B422; text-decoration:underline; text-underline-offset:2px; cursor:pointer}
 @media (max-width:899px){ .bhead{margin-top:0} .filters{margin-bottom:.2rem} }
