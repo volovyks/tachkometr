@@ -8,7 +8,7 @@ help:
 	@echo "make test    - calculation tests only"
 	@echo "make ui      - browser tests (npm ci first; see tests/ui/README.md)"
 	@echo "make lint    - ruff lint and format check on scripts/ (skipped if ruff is not installed)"
-	@echo "make format  - format scripts/ with ruff"
+	@echo "make format  - format scripts/ (ruff) and app.js, styles.css (prettier)"
 
 serve:
 	python3 -m http.server 8000
@@ -32,6 +32,8 @@ ui:
 
 lint:
 	@if command -v ruff >/dev/null 2>&1; then ruff check scripts && ruff format --check scripts; else echo "ruff is not installed, lint skipped (pipx install ruff)"; fi
+	npx --yes prettier@3.10.3 --check app.js styles.css
 
 format:
 	ruff format scripts
+	npx --yes prettier@3.10.3 --write app.js styles.css

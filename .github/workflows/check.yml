@@ -20,3 +20,5 @@ jobs:
         run: pipx run ruff==0.16.9 check scripts
       - name: Форматування скриптів (ruff format)
         run: pipx run ruff==0.16.9 format --check scripts
+      - name: Форматування app.js і styles.css (prettier, налаштування в .prettierrc.json)
+        run: npx --yes prettier@3.10.3 --check app.js styles.css
