@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Збирає довідник AUTO.RIA для марок з data/catalog/brands.csv:
-марка -> моделі -> покоління -> модифікації (лише для поколінь, що випускались після --since).
+"""Collects the AUTO.RIA catalog for the brands in data/catalog/brands.csv:
+brand -> models -> generations -> modifications (only for generations made after --since).
 
-Ключ береться зі змінної середовища RIA_API_KEY. Кожна відповідь кешується
-(за замовчуванням у /mnt/project-files/ria-cache/catalog/, змінна RIA_CACHE),
-тож повторний запуск продовжує з місця зупинки і не витрачає ліміт двічі.
+The key comes from the RIA_API_KEY environment variable. Every response is cached
+(by default in /mnt/project-files/ria-cache/catalog/, variable RIA_CACHE),
+so a repeated run picks up where it stopped and does not spend the quota twice.
 
   python3 scripts/ria_catalog.py --per-hour 1500 --budget 3000 --max-minutes 9
-  python3 scripts/ria_catalog.py --offline     # лише перебудувати CSV з кешу
+  python3 scripts/ria_catalog.py --offline     # only rebuild the CSVs from the cache
 
-Результат: data/catalog/ria/{ria_models,ria_generations,ria_modifications}.csv
-і заповнений ria_brand_id у data/catalog/brands.csv.
+Result: data/catalog/ria/{ria_models,ria_generations,ria_modifications}.csv
+and ria_brand_id filled in data/catalog/brands.csv.
 """
+
 import argparse, csv, json, os, re, sys, time, urllib.request, urllib.error
 from collections import Counter
 from datetime import datetime, timezone
@@ -24,11 +25,19 @@ CACHE = Path(os.environ.get("RIA_CACHE", "/mnt/project-files/ria-cache/catalog")
 USAGE = CACHE.parent / "_usage.log"
 BASE = "https://developers.ria.com"
 
-# наші назви марок -> назви в AUTO.RIA, де вони відрізняються
+# our brand names -> AUTO.RIA names, where they differ
 BRAND_ALIASES = {
-    "vw": "volkswagen", "mercedes": "mercedesbenz", "mercedesamg": "mercedesbenz",
-    "range": "landrover", "land": "landrover", "great": "greatwall", "alfa": "alfaromeo",
-    "citroën": "citroen", "zaz": "заз", "mg4": "mg", "lynk": "lynkco",
+    "vw": "volkswagen",
+    "mercedes": "mercedesbenz",
+    "mercedesamg": "mercedesbenz",
+    "range": "landrover",
+    "land": "landrover",
+    "great": "greatwall",
+    "alfa": "alfaromeo",
+    "citroën": "citroen",
+    "zaz": "заз",
+    "mg4": "mg",
+    "lynk": "lynkco",
 }
 
 
@@ -55,7 +64,7 @@ class Client:
         self.stamps = [t for t in self.stamps if now - t < 3600]
         if len(self.stamps) >= self.per_hour:
             raise Stop("годинний ліміт цього запуску")
-        # рівномірний темп: не швидше за per_hour на годину
+        # even pace: no faster than per_hour per hour
         if self.stamps:
             gap = 3600 / self.per_hour - (now - self.stamps[-1])
             if gap > 0:
@@ -95,7 +104,7 @@ class Client:
             u.write(f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ} build-db {name} HTTP {code}\n")
 
 
-# ---- розбір назв модифікацій -------------------------------------------------
+# ---- parsing modification names ---------------------------------------------
 LOOKALIKE = str.maketrans("АВЕКМНОРСТХаеорсхі", "ABEKMHOPCTXaeopcxi")
 GEARBOX = [
     (r"\b(DSG|S[- ]?tronic|PDK|DCT|EDC|Powershift|AMT|ETG|MMT|SMG|робот)\b", "robot"),
@@ -105,21 +114,24 @@ GEARBOX = [
 ]
 AWD = r"(\b\d{3}x[id]\b|\b\d{2}x[id]\b|4x4|4Motion|quattro|xDrive|4MATIC|AWD|4WD|ALL4|Q4|ALL-?GRIP|e-Four|SH-AWD|Haldex)"
 FUEL = [
-    # плагін-гібриди й гібриди з розширювачем запасу ходу — до дизеля, бо бувають дизельні PHEV (300de)
+    # plug-in hybrids and range extenders before diesel, because diesel PHEVs exist (300de)
     (r"\b(PHEV|Plug-in|iPerformance|Recharge|DM-i|DM-p|DM|EREV|REEV|EQ Hybrid|P\d{3}e)\b", "phev"),
-    # батарея від 45 кВт·год — електромобіль (Tesla 90D, Mach-E Extended Range), а не дизель чи PHEV
+    # a battery of 45 kWh or more is an EV (Tesla 90D, Mach-E Extended Range), not a diesel or PHEV
     (r"(?<![\d.])([4-9]\d|1\d\d|2\d\d)(\.\d)?\s?kWh", "electric"),
     (r"\b(\d{2,3}x?e|\d{2,3}de)\b", "phev"),
-    # м'який гібрид (48 В) — це звичайний бензин чи дизель: пальне визначають наступні правила
+    # a mild hybrid (48 V) is plain petrol or diesel: the rules below decide the fuel
     (r"\b(Mild Hybrid|MHEV|mHEV|EQ Boost|48V)\b", "mild"),
-    (r"\b(TDI|CDI|CDTI|CRDi|CDRI|dCi|HDi|BlueHDi|TDCi|CRD|D-4D|DI-D|DID|TDDi|JTD|JTDm|MultiJet|TD|TDV\d|SDV\d|SD\d|TD\d|eD\d|ED\d|diesel|дизель|i-DTEC|DTEC|Bluetec|BlueTEC|SkyActiv-D|Skyactiv-D|D\d{3}|e-HDi|BlueMotion TDI)\b", "diesel"),
-    (r"(?<![\d.])\d\.\d\s?[Dd](?![A-Za-z-])", "diesel"),  # "1.9D", "2.2d", але не "3d 2.0" (двері)
+    (
+        r"\b(TDI|CDI|CDTI|CRDi|CDRI|dCi|HDi|BlueHDi|TDCi|CRD|D-4D|DI-D|DID|TDDi|JTD|JTDm|MultiJet|TD|TDV\d|SDV\d|SD\d|TD\d|eD\d|ED\d|diesel|дизель|i-DTEC|DTEC|Bluetec|BlueTEC|SkyActiv-D|Skyactiv-D|D\d{3}|e-HDi|BlueMotion TDI)\b",
+        "diesel",
+    ),
+    (r"(?<![\d.])\d\.\d\s?[Dd](?![A-Za-z-])", "diesel"),  # "1.9D", "2.2d", but not "3d 2.0" (doors)
     (r"\b(\d{2,3}(x|L)?d|\d{3}sd)\b", "diesel"),
     (r"(?<![A-Za-z])M\d{2}d\b", "diesel"),  # BMW M50d
-    (r"(?:^|\s)(d)(?=\s|$)", "diesel"),  # "2.0 d", але не "3d"/"5d" (двері)
-    (r"\b(e-Hybrid|eHybrid)\b", "ehybrid"),  # PHEV у VW/Audi/Porsche, м'який гібрид у Stellantis: вирішує потужність
+    (r"(?:^|\s)(d)(?=\s|$)", "diesel"),  # "2.0 d", but not "3d"/"5d" (doors)
+    (r"\b(e-Hybrid|eHybrid)\b", "ehybrid"),  # PHEV at VW/Audi/Porsche, mild hybrid at Stellantis: power decides
     (r"\b(Hybrid|гібрид|HEV|FHEV|e-Power|Hybrid4)\b", "hybrid"),
-    (r"\b\d{3}h\+", "phev"),  # Lexus 450h+, 550h+ — плагін-гібриди
+    (r"\b\d{3}h\+", "phev"),  # Lexus 450h+, 550h+ are plug-in hybrids
     (r"\b\d{3}h\b", "hybrid"),  # Lexus 450h, 300h
     (r"\b(EV|Electric|kWh|kWt|кВт)\b", "electric"),
     (r"\b(TFSI|TSI|FSI|TFSIe|GDI|T-GDI|MPI|VVT-?i|TCe|PureTech|EcoBoost|VTEC|SkyActiv-G|Turbo|\d{2,3}(x|L|C|s|t)?i)\b", "petrol"),
@@ -132,7 +144,7 @@ def parse_mod(name):
     m = re.search(r"(?<![\d.])(\d\.\d)(?!\d)", n)
     if m:
         out["engine_l"] = m.group(1)
-    m = re.search(r"\((\d+)(?:\+\d+)*\s*([кk]\.?\s*[сc]|hp|л\.?\s*[сc])", n, re.I)  # «(211+82 к.с.)» — ДВЗ
+    m = re.search(r"\((\d+)(?:\+\d+)*\s*([кk]\.?\s*[сc]|hp|л\.?\s*[сc])", n, re.I)  # "(211+82 к.с.)": combustion engine
     if m:
         out["power_hp"] = m.group(1)
     for rx, v in GEARBOX:
@@ -155,7 +167,7 @@ def parse_mod(name):
             break
     if not out["fuel_guess"] and out["engine_l"]:
         out["fuel_guess"] = "petrol"
-    # «Hybrid» на 2-літровому моторі з 300+ к.с. — це плагін-гібрид (Volvo T8 «2.0 AT (407 к.с.) Hybrid»)
+    # "Hybrid" on a 2-litre engine with 300+ hp is a plug-in hybrid (Volvo T8 "2.0 AT (407 к.с.) Hybrid")
     if out["fuel_guess"] == "hybrid" and out["engine_l"] and float(out["engine_l"]) <= 2.1 and int(out["power_hp"] or 0) >= 300:
         out["fuel_guess"] = "phev"
     if out["fuel_guess"] == "electric" and not out["gearbox"]:
@@ -168,7 +180,7 @@ def norm(s):
 
 
 def write(path, rows, fields):
-    """CSV з рядками без повторів (одне покоління RIA буває в кількох моделях і приходить кілька разів)."""
+    """CSV with no repeated rows (one RIA generation can belong to several models and arrive several times)."""
     seen, uniq = set(), []
     for r in rows:
         k = tuple(str(r.get(f, "")) for f in fields)
@@ -200,7 +212,7 @@ def main():
         for r in rows:
             new = parse_mod(r["name_raw"])
             if new["fuel_guess"] != r["fuel_guess"]:
-                changed[f'{r["fuel_guess"] or "-"}->{new["fuel_guess"] or "-"}'] += 1
+                changed[f"{r['fuel_guess'] or '-'}->{new['fuel_guess'] or '-'}"] += 1
             r.update(new)
         write(path, rows, list(rows[0].keys()))
         print(json.dumps({"modifications": len(rows), "fuel_changed": dict(changed.most_common())}, ensure_ascii=False))
@@ -217,7 +229,8 @@ def main():
     unmatched = []
     for b in brands:
         if not b["ria_brand_id"]:
-            k = norm(b["brand"]); k = BRAND_ALIASES.get(k, k)
+            k = norm(b["brand"])
+            k = BRAND_ALIASES.get(k, k)
             m = by_norm.get(k)
             if m:
                 b["ria_brand_id"] = str(m["value"])
@@ -235,24 +248,49 @@ def main():
             for md in c.get(f"models_mark{bid}", f"auto/categories/1/marks/{bid}/models") or []:
                 r_models.append({"ria_model_id": md["value"], "ria_brand_id": bid, "brand": names.get(bid, ""), "model": md["name"]})
                 g = c.get(f"generations_model{md['value']}", f"generations/by/models/{md['value']}/generations") or []
-                for gen in (g[0].get("generations", []) if g else []):
+                for gen in g[0].get("generations", []) if g else []:
                     yt = gen.get("yearTo") or 0
-                    r_gens.append({"ria_generation_id": gen["generationId"], "ria_model_id": md["value"], "name": gen["name"],
-                                   "slug": gen.get("eng", ""), "year_from": gen.get("yearFrom", ""), "year_to": yt})
+                    r_gens.append(
+                        {
+                            "ria_generation_id": gen["generationId"],
+                            "ria_model_id": md["value"],
+                            "name": gen["name"],
+                            "slug": gen.get("eng", ""),
+                            "year_from": gen.get("yearFrom", ""),
+                            "year_to": yt,
+                        }
+                    )
                     if yt and yt < a.since:
                         continue
                     mods = c.get(f"mods_gen{gen['generationId']}", f"modifications/by/generation/{gen['generationId']}/modifications") or []
                     for mo in mods:
-                        r_mods.append({"ria_modification_id": mo["value"], "ria_generation_id": gen["generationId"],
-                                       "name_raw": mo["name"], **parse_mod(mo["name"])})
+                        r_mods.append(
+                            {"ria_modification_id": mo["value"], "ria_generation_id": gen["generationId"], "name_raw": mo["name"], **parse_mod(mo["name"])}
+                        )
     except Stop as e:
         stopped = str(e)
 
     write(OUT / "ria_models.csv", r_models, ["ria_model_id", "ria_brand_id", "brand", "model"])
     write(OUT / "ria_generations.csv", r_gens, ["ria_generation_id", "ria_model_id", "name", "slug", "year_from", "year_to"])
-    write(OUT / "ria_modifications.csv", r_mods, ["ria_modification_id", "ria_generation_id", "name_raw", "engine_l", "power_hp", "fuel_guess", "gearbox", "drive"])
-    print(json.dumps({"requests": c.used, "stopped": stopped or "done", "brands": len(todo), "models": len(r_models),
-                      "generations": len(r_gens), "modifications": len(r_mods), "unmatched_brands": unmatched}, ensure_ascii=False))
+    write(
+        OUT / "ria_modifications.csv",
+        r_mods,
+        ["ria_modification_id", "ria_generation_id", "name_raw", "engine_l", "power_hp", "fuel_guess", "gearbox", "drive"],
+    )
+    print(
+        json.dumps(
+            {
+                "requests": c.used,
+                "stopped": stopped or "done",
+                "brands": len(todo),
+                "models": len(r_models),
+                "generations": len(r_gens),
+                "modifications": len(r_mods),
+                "unmatched_brands": unmatched,
+            },
+            ensure_ascii=False,
+        )
+    )
 
 
 if __name__ == "__main__":

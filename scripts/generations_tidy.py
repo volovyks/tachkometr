@@ -13,6 +13,7 @@
 4. Manual model fixes: Outlander Sport is a separate model; Outlander XL is the 2nd-generation Outlander;
    Ypsilon Elettrica does not share RIA generations with Ypsilon.
 """
+
 import csv
 import re
 import sys
@@ -23,8 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CAT = ROOT / "data" / "catalog"
 NOW = 2026
 TAG = "мало даних"
-ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10,
-         "XI": 11, "XII": 12, "XIII": 13, "XIV": 14, "XV": 15}
+ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10, "XI": 11, "XII": 12, "XIII": 13, "XIV": 14, "XV": 15}
 FL = re.compile(r"\s*(,\s*рестайлінг|\((?:\d+(?:st|nd|rd|th)\s+)?FL\)|\bLCI\b|\bрестайлінг\b)", re.I)
 
 
@@ -106,21 +106,31 @@ def tidy():
 
     # 4. manual model fixes
     if not any(m["model_key"] == "mitsubishi-outlander-sport" for m in models):
-        models.append({**{k: "" for k in models[0]}, "model_key": "mitsubishi-outlander-sport",
-                       "brand": "Mitsubishi", "model": "Outlander Sport", "ria_model_id": "60035"})
+        models.append(
+            {
+                **{k: "" for k in models[0]},
+                "model_key": "mitsubishi-outlander-sport",
+                "brand": "Mitsubishi",
+                "model": "Outlander Sport",
+                "ria_model_id": "60035",
+            }
+        )
     for g in gens:
         if g["model_key"] == "mitsubishi-outlander" and g["generation"].startswith("Sport"):
             g["model_key"] = "mitsubishi-outlander-sport"
-            g["generation"] = g["generation"][len("Sport"):].strip()
+            g["generation"] = g["generation"][len("Sport") :].strip()
         if g["model_key"] == "mitsubishi-outlander" and g["generation"].startswith("XL"):
             g["generation"] = "2-го покоління"
         if g["generation_id"] == "mitsubishi-outlander-i-pokolenie":
             g["year_to"] = "2006"
     # Ypsilon Elettrica generations before 2024 are copies of Ypsilon with no cars of their own
-    drop_gens = {g["generation_id"] for g in gens if g["model_key"] == "lancia-ypsilon-elettrica"
-                 and num(g["year_from"]) < 2024
-                 and not any(e["generation_id"] == g["generation_id"] and e["engine_id"] in eng_with_years
-                             and e.get("source") != "ria" for e in engines)}
+    drop_gens = {
+        g["generation_id"]
+        for g in gens
+        if g["model_key"] == "lancia-ypsilon-elettrica"
+        and num(g["year_from"]) < 2024
+        and not any(e["generation_id"] == g["generation_id"] and e["engine_id"] in eng_with_years and e.get("source") != "ria" for e in engines)
+    }
     gens = [g for g in gens if g["generation_id"] not in drop_gens]
     engines = [e for e in engines if e["generation_id"] not in drop_gens]
 
@@ -157,8 +167,7 @@ def tidy():
         # 2. merge: first the same code (RIA and we sometimes count generations differently: Ypsilon
         # "IV покоління/846" = our "3-го покоління (846)"), then a facelift with its main generation (same number).
         # Only generations adjacent in years.
-        for keyf in (lambda g: f'{g["_p"][0]}|{g["_p"][2]}' if g["_p"][2] else "",
-                     lambda g: f'{g["_p"][0]}|{g["_p"][1]}' if g["_p"][1] else ""):
+        for keyf in (lambda g: f"{g['_p'][0]}|{g['_p'][2]}" if g["_p"][2] else "", lambda g: f"{g['_p'][0]}|{g['_p'][1]}" if g["_p"][1] else ""):
             alive = [g for g in gs if g["generation_id"] not in renamed]
             groups = defaultdict(list)
             for g in alive:
@@ -170,8 +179,7 @@ def tidy():
                 bases = []
                 for g in grp:
                     # different codes (843 and 846) are different generations, even with the same number
-                    base = next((b for b in bases if adjacent(b, g)
-                                 and not (b["_p"][2] and g["_p"][2] and b["_p"][2] != g["_p"][2])), None)
+                    base = next((b for b in bases if adjacent(b, g) and not (b["_p"][2] and g["_p"][2] and b["_p"][2] != g["_p"][2])), None)
                     if base:
                         absorb(base, g)
                     else:
@@ -180,10 +188,12 @@ def tidy():
             pre, n, code, fl = g["_p"]
             g["generation"] = label_of(pre, n, code, code_only)
     gens = [g for g in gens if g["generation_id"] not in renamed]
+
     def final(gid):
         while gid in renamed:
             gid = renamed[gid]
         return gid
+
     for e in engines:
         e["generation_id"] = final(e["generation_id"])
 

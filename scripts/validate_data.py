@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Перевіряє дані ТачкоМетра за схемою data/schema.json. Без залежностей.
+"""Checks the TachkoMetr data against the schema in data/schema.json. No dependencies.
 
-  python3 scripts/validate_data.py            # перевірити все; код виходу 1, якщо є помилки
-  python3 scripts/validate_data.py --doc      # перезаписати data/SCHEMA.md зі схеми
-  python3 scripts/validate_data.py -v         # показати всі приклади, а не перші 5
+  python3 scripts/validate_data.py            # check everything; exit code 1 if there are errors
+  python3 scripts/validate_data.py --doc      # rewrite data/SCHEMA.md from the schema
+  python3 scripts/validate_data.py -v         # show all examples, not just the first 5
 
-Що перевіряється:
-  * формат файлів: UTF-8 без BOM, LF, перевід рядка в кінці, заголовок як у схемі (той самий порядок);
-  * кожна клітинка: тип (ціле, число з крапкою, дата РРРР-ММ-ДД, код з переліку, список через «;», JSON),
-    межі (min/max — помилка, warn_min/warn_max — попередження), пробіли, апостроф;
-  * ключі унікальні, посилання між файлами цілі (рік → мотор → покоління → модель → марка);
-  * поля, що мають сенс лише для певного пального (батарея, PHEV), і пари полів (офіційний запас ходу + цикл);
-  * defaults.json: кожен ключ описаний у схемі, тип і межі значень;
-  * data/SCHEMA.md збігається зі схемою.
+What is checked:
+  * file format: UTF-8 without BOM, LF, newline at the end, header as in the schema (same order);
+  * every cell: type (integer, decimal, date YYYY-MM-DD, code from a list, list separated by ";", JSON),
+    limits (min/max are errors, warn_min/warn_max are warnings), spaces, apostrophe;
+  * keys are unique, references between files are intact (year -> engine -> generation -> model -> brand);
+  * fields that only make sense for some fuels (battery, PHEV), and field pairs (official range + cycle);
+  * defaults.json: every key is described in the schema, value types and limits;
+  * data/SCHEMA.md matches the schema.
 """
+
 import csv, datetime, glob, json, re, sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -25,7 +26,7 @@ INT = re.compile(r"-?\d+")
 NUM = re.compile(r"-?\d+(\.\d+)?")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]*")
-BAD_APOSTROPHE = re.compile(r"(?<=[а-яіїєґА-ЯІЇЄҐ])['ʼ`](?=[а-яіїєґ])")  # в українських словах — ’
+BAD_APOSTROPHE = re.compile(r"(?<=[а-яіїєґА-ЯІЇЄҐ])['ʼ`](?=[а-яіїєґ])")  # Ukrainian words use ’
 GEAR_ORDER = ["manual", "auto", "robot", "cvt", "none"]
 NEXT_YEAR = datetime.date.today().year + 1
 
@@ -57,7 +58,7 @@ def limit(v):
 
 
 def column_defs(schema, spec):
-    """Колонки файлу: спільний опис зі schema.columns + уточнення файлу."""
+    """Columns of a file: the shared description from schema.columns + the file's own refinements."""
     out = []
     for c in spec["columns"]:
         if isinstance(c, str):
@@ -70,7 +71,7 @@ def column_defs(schema, spec):
 
 
 def check_value(rep, where, col, v, row_id):
-    """Перевіряє одну непорожню клітинку. Повертає розібране значення або None."""
+    """Checks one non-empty cell. Returns the parsed value or None."""
     t, name = col["type"], col["name"]
     ex = f"{row_id}={v!r}"
     if col.get("trim", True) and (v != v.strip() or "  " in v):
@@ -159,8 +160,7 @@ def check_file(rep, schema, rel, spec, tables):
     head = next(reader, [])
     if head != names:
         missing, extra = [n for n in names if n not in head], [h for h in head if h not in names]
-        rep.err(rel, "заголовок не як у схемі",
-                f"бракує {missing}, зайві {extra}" if missing or extra else "інший порядок колонок")
+        rep.err(rel, "заголовок не як у схемі", f"бракує {missing}, зайві {extra}" if missing or extra else "інший порядок колонок")
         return
     key = spec.get("key", [])
     required = set(spec.get("required", key))
@@ -207,7 +207,7 @@ def check_refs(rep, schema, tables):
 
 
 def check_catalog(rep, schema, tables):
-    """Зв’язки, яких не видно з одного рядка."""
+    """Links that cannot be seen from a single row."""
     cat = "data/catalog/"
     need = [cat + f for f in ("years.csv", "engines.csv", "generations.csv", "ownership.csv")]
     if not all(n in tables for n in need):
@@ -245,7 +245,9 @@ def check_catalog(rep, schema, tables):
     used = {y["engine_id"] for y in years}
     for e in engines:
         if not e["fuel"]:
-            (rep.err if e["engine_id"] in used else rep.warn)(cat + "engines.csv", "мотор без пального" + ("" if e["engine_id"] in used else " (не на сайті)"), e["engine_id"])
+            (rep.err if e["engine_id"] in used else rep.warn)(
+                cat + "engines.csv", "мотор без пального" + ("" if e["engine_id"] in used else " (не на сайті)"), e["engine_id"]
+            )
         if e["fuel"] == "ev" and e["engine_cc"]:
             rep.err(cat + "engines.csv", "електро з об’ємом двигуна", e["engine_id"])
     if "cars.csv" in tables:
@@ -255,7 +257,7 @@ def check_catalog(rep, schema, tables):
 
 
 def flatten(obj, path=()):
-    """Усі ключі JSON як кортежі частин (ключ може мати крапку: «VW|ID.4»)."""
+    """All JSON keys as tuples of parts (a key can contain a dot: "VW|ID.4")."""
     yield path, obj
     if isinstance(obj, dict):
         for k, v in obj.items():
@@ -263,7 +265,7 @@ def flatten(obj, path=()):
 
 
 def match_key(keys, parts):
-    """Ключ схеми («law.byYear.*.minWageUah») для шляху; точний збіг важливіший за «*»."""
+    """Schema key ("law.byYear.*.minWageUah") for a path; an exact match wins over "*"."""
     best = None
     for k in keys:
         kp = k.split(".")
@@ -330,7 +332,8 @@ def check_defaults(rep, schema):
             rep.err(where, "бракує ключа", k)
 
 
-# ---------- документ ----------
+# ---------- document ----------
+
 
 def md(s):
     return str(s).replace("|", "\\|").replace("\n", " ")
@@ -338,8 +341,17 @@ def md(s):
 
 def describe(c):
     t = c.get("type", "text")
-    bits = {"int": "ціле", "number": "число", "text": "текст", "enum": "код", "date": "дата", "slug": "ключ",
-            "list": "список «;»", "json": "JSON", "object": "об’єкт"}.get(t, t)
+    bits = {
+        "int": "ціле",
+        "number": "число",
+        "text": "текст",
+        "enum": "код",
+        "date": "дата",
+        "slug": "ключ",
+        "list": "список «;»",
+        "json": "JSON",
+        "object": "об’єкт",
+    }.get(t, t)
     if t == "list" and c.get("item"):
         bits += f" ({c['item']})"
     allowed = ""
@@ -352,9 +364,16 @@ def describe(c):
 
 
 def build_doc(schema):
-    out = ["# Схема даних ТачкоМетра", "",
-           "_Згенеровано з `data/schema.json` командою `python3 scripts/validate_data.py --doc`. Не редагуйте руками: міняйте схему._", "",
-           schema["about"], "", "## Домовленості", ""]
+    out = [
+        "# Схема даних ТачкоМетра",
+        "",
+        "_Згенеровано з `data/schema.json` командою `python3 scripts/validate_data.py --doc`. Не редагуйте руками: міняйте схему._",
+        "",
+        schema["about"],
+        "",
+        "## Домовленості",
+        "",
+    ]
     out += [f"- {c}" for c in schema["conventions"]]
     out += ["", "## Файли", "", "| Файл | Що в ньому | Звідки |", "|---|---|---|"]
     for rel, spec in schema["files"].items():

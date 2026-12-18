@@ -15,14 +15,56 @@ Layers:
 
 Reverse build: scripts/build_cars.py. The script checks that the build gives the same cars.csv.
 """
+
 import csv, json, re, sys, collections
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "catalog"
 
-TR = dict(zip("абвгґдеєжзиіїйклмнопрстуфхцчшщьюяэыё",
-              ["a","b","v","h","g","d","e","ie","zh","z","y","i","i","i","k","l","m","n","o","p","r","s","t","u","f","kh","ts","ch","sh","shch","","iu","ia","e","y","e"]))
+TR = dict(
+    zip(
+        "абвгґдеєжзиіїйклмнопрстуфхцчшщьюяэыё",
+        [
+            "a",
+            "b",
+            "v",
+            "h",
+            "g",
+            "d",
+            "e",
+            "ie",
+            "zh",
+            "z",
+            "y",
+            "i",
+            "i",
+            "i",
+            "k",
+            "l",
+            "m",
+            "n",
+            "o",
+            "p",
+            "r",
+            "s",
+            "t",
+            "u",
+            "f",
+            "kh",
+            "ts",
+            "ch",
+            "sh",
+            "shch",
+            "",
+            "iu",
+            "ia",
+            "e",
+            "y",
+            "e",
+        ],
+    )
+)
 
 
 def slug(s):
@@ -30,14 +72,33 @@ def slug(s):
     s = re.sub(r"[^a-z0-9.]+", "-", s).strip("-")
     return s.replace(".", "")
 
+
 GEN_COLS = ["tags"]
-ENGINE_COLS = ["fuel", "body", "size", "engine", "engine_cc", "hp", "gearbox", "drive",
-               "fuel_use_per_100km", "phev_kwh_per_100km", "phev_electric_share_pct",
-               "battery_kwh", "range_km", "range_official_km", "range_standard", "accel_0_100_s", "clearance_mm", "seats", "length_m",
-               "lux_tax_max_age", "depreciation_pct_per_year"]
+ENGINE_COLS = [
+    "fuel",
+    "body",
+    "size",
+    "engine",
+    "engine_cc",
+    "hp",
+    "gearbox",
+    "drive",
+    "fuel_use_per_100km",
+    "phev_kwh_per_100km",
+    "phev_electric_share_pct",
+    "battery_kwh",
+    "range_km",
+    "range_official_km",
+    "range_standard",
+    "accel_0_100_s",
+    "clearance_mm",
+    "seats",
+    "length_m",
+    "lux_tax_max_age",
+    "depreciation_pct_per_year",
+]
 OWN_COLS = ["price_source", "costs_estimated", "notes"]
-YEAR_COLS = ["id", "starred", "name", "year", "price_usd", "price_checked",
-             "repairs_usd", "new_price_usd"]
+YEAR_COLS = ["id", "starred", "name", "year", "price_usd", "price_checked", "repairs_usd", "new_price_usd"]
 
 
 def mode(vals):
@@ -75,18 +136,24 @@ def main():
         i, cand = 2, base or "x"
         taken = set(used.values())
         while cand in taken:
-            cand = f"{base}-{i}"; i += 1
+            cand = f"{base}-{i}"
+            i += 1
         used[key] = cand
         return cand
 
     for r in rows:
-        bk = r["brand"]; mk = (r["brand"], r["model"]); gk = mk + (r["generation"],); ek = gk + (r["modification"],)
+        bk = r["brand"]
+        mk = (r["brand"], r["model"])
+        gk = mk + (r["generation"],)
+        ek = gk + (r["modification"],)
         brands.setdefault(bk, {"brand": bk, "ria_brand_id": ""})
         models.setdefault(mk, {"model_key": slug(f"{r['brand']}-{r['model']}"), "brand": r["brand"], "model": r["model"], "ria_model_id": ""})
         gid = uniq(slug(f"{r['brand']}-{r['model']}-{r['generation']}"), used_gen_ids, gk)
         eid = uniq(f"{gid}--{slug(r['modification'])}", used_eng_ids, ek)
-        gen_rows[gk].append(r); eng_rows[ek].append(r)
-        gens.setdefault(gk, gid); engines.setdefault(ek, eid)
+        gen_rows[gk].append(r)
+        eng_rows[ek].append(r)
+        gens.setdefault(gk, gid)
+        engines.setdefault(ek, eid)
 
     write("brands.csv", ["brand", "ria_brand_id"], brands.values())
     write("models.csv", ["model_key", "brand", "model", "ria_model_id"], models.values())
@@ -95,9 +162,14 @@ def main():
     for gk, gid in gens.items():
         rs = gen_rows[gk]
         years = [int(x["year"]) for x in rs if x["year"].isdigit()]
-        d = {"generation_id": gid, "model_key": models[gk[:2]]["model_key"], "generation": gk[2],
-             "year_from": min(years) if years else "", "year_to": max(years) if years else "",
-             "ria_generation_ids": ""}
+        d = {
+            "generation_id": gid,
+            "model_key": models[gk[:2]]["model_key"],
+            "generation": gk[2],
+            "year_from": min(years) if years else "",
+            "year_to": max(years) if years else "",
+            "ria_generation_ids": "",
+        }
         for c in GEN_COLS:
             d[c] = mode([x[c] for x in rs])
         g_out.append(d)
@@ -133,8 +205,10 @@ def main():
     if bad:
         sys.exit(f"Tags differ within a generation: {bad[:5]}")
 
-    print(f"brands {len(brands)}, models {len(models)}, generations {len(g_out)}, engines {len(e_out)}, years {len(y_out)}, "
-          f"rows with overrides {sum(1 for y in y_out if y['overrides'])}")
+    print(
+        f"brands {len(brands)}, models {len(models)}, generations {len(g_out)}, engines {len(e_out)}, years {len(y_out)}, "
+        f"rows with overrides {sum(1 for y in y_out if y['overrides'])}"
+    )
 
 
 if __name__ == "__main__":

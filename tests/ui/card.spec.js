@@ -1,4 +1,4 @@
-// Картка моделі: відкриття, вибір покоління, модифікації й року, закриття (✕, Esc, «Назад»), посилання на авто, схожі авто.
+// Model card: opening, choosing generation, version and year, closing (✕, Esc, "Назад"), link to the car, similar cars.
 "use strict";
 const { test, expect, openApp, openCard, starredIds, expectNoSideScroll } = require("./helpers");
 
@@ -40,7 +40,7 @@ test.describe("картка моделі", () => {
       await ver.click();
       await expect(title(page)).not.toHaveText(t0);
     }
-    // картка лишається відкритою весь час
+    // the card stays open the whole time
     await expect(page.locator("#details")).toBeVisible();
   });
 
@@ -76,7 +76,7 @@ test.describe("картка моделі", () => {
     await page.goto("/#car=" + encodeURIComponent(id));
     await expect(page.locator("#details")).toBeVisible();
     await expect(page.locator('#details .cmpb')).toHaveAttribute("data-star", id);
-    // закриття картки, відкритої з посилання, лишає людину на сайті
+    // closing a card opened from a link keeps the person on the site
     await closeBtn(page).click();
     await expect(page.locator("#details")).toBeHidden();
     await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
