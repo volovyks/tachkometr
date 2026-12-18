@@ -1,5 +1,5 @@
-// Перевірки інтерфейсу ТачкоМетра в справжньому браузері (Playwright).
-// Як запускати — tests/ui/README.md.
+// TachkoMetr UI checks in a real browser (Playwright).
+// How to run: tests/ui/README.md.
 "use strict";
 const { defineConfig, devices } = require("@playwright/test");
 
@@ -13,7 +13,7 @@ module.exports = defineConfig({
   timeout: 45_000,
   expect: {
     timeout: 8_000,
-    // знімки екрана: невеликі відмінності згладжування шрифтів не рахуються
+    // screenshots: small font antialiasing differences are not counted
     toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: "disabled", caret: "hide", scale: "css" },
   },
   fullyParallel: true,
@@ -37,11 +37,11 @@ module.exports = defineConfig({
     stderr: "ignore",
   },
   projects: [
-    // поведінка: справжні дані з cars.min.json і defaults.json
+    // behaviour: real data from cars.min.json and defaults.json
     { name: "desktop", testIgnore: /visual\.spec/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
     { name: "phone", testIgnore: /visual\.spec/, use: { ...devices["Pixel 7"] } },
     { name: "iphone", testIgnore: /visual\.spec/, use: { ...devices["iPhone 13"] } },
-    // вигляд: знімки екрана на замороженому наборі даних (tests/ui/fixtures); лише в Docker-образі Playwright, щоб шрифти збігалися
+    // look: screenshots on a frozen data set (tests/ui/fixtures); only in the Playwright Docker image, so fonts match
     { name: "visual-desktop", testMatch: /visual\.spec/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
     { name: "visual-phone", testMatch: /visual\.spec/, use: { ...devices["Pixel 7"] } },
   ],

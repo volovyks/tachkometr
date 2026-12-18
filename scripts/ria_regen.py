@@ -7,6 +7,7 @@ into empty fields only. Use this instead of deleting by hand when the grouping o
 
 Run: python3 scripts/ria_regen.py   (then runs ria_add_missing, ria_new_years and build_cars itself)
 """
+
 import csv
 import subprocess
 import sys
@@ -15,10 +16,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CAT = ROOT / "data" / "catalog"
-SKIP = {"engine_id", "generation_id", "modification", "engine", "gearboxes", "drives", "ria_modification_ids",
-        "source", "fuel", "hp", "gearbox", "engine_cc",
-        # estimates by class (not manual data): ria_new_years.py computes them again
-        "fuel_use_per_100km", "phev_kwh_per_100km", "phev_electric_share_pct"}  # these fields are generated again
+SKIP = {
+    "engine_id",
+    "generation_id",
+    "modification",
+    "engine",
+    "gearboxes",
+    "drives",
+    "ria_modification_ids",
+    "source",
+    "fuel",
+    "hp",
+    "gearbox",
+    "engine_cc",
+    # estimates by class (not manual data): ria_new_years.py computes them again
+    "fuel_use_per_100km",
+    "phev_kwh_per_100km",
+    "phev_electric_share_pct",
+}  # these fields are generated again
 FUEL = {"petrol": "petrol", "diesel": "diesel", "electric": "ev", "phev": "phev", "hybrid": "hybrid"}
 
 
@@ -43,8 +58,7 @@ def main():
     ef, of, yf = list(es[0]), list(os_[0]), list(ys[0])
     # remove RIA modification ids with a different fuel from our (manual) engines: they got there
     # when RIA names were parsed with mistakes ("1.9D" as petrol and so on), and now go to the right engine
-    mod_fuel = {m["ria_modification_id"]: FUEL.get(m["fuel_guess"], "")
-                for m in csv.DictReader(open(CAT / "ria" / "ria_modifications.csv", encoding="utf-8"))}
+    mod_fuel = {m["ria_modification_id"]: FUEL.get(m["fuel_guess"], "") for m in csv.DictReader(open(CAT / "ria" / "ria_modifications.csv", encoding="utf-8"))}
     unlinked = 0
     for e in es:
         if e.get("source") == "ria" or not e["ria_modification_ids"]:

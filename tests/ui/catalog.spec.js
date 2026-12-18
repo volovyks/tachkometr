@@ -1,10 +1,10 @@
-// Каталог: завантаження, пошук, фільтри, сортування, «Показати ще».
+// Catalog: loading, search, filters, sorting, "Показати ще".
 "use strict";
 const { test, expect, openApp, showFilters, hideFilters, expectNoSideScroll, isPhone, saved } = require("./helpers");
 
 const rows = (page) => page.locator("#carList li.mrow");
 const restCount = (page) => page.locator("#restCount");
-/** «12 з 940 моделей · 345 версій» → {shown:12, all:940, versions:345} */
+/** "12 з 940 моделей · 345 версій" -> {shown:12, all:940, versions:345} */
 async function counts(page) {
   const t = (await restCount(page).textContent()).replace(/\s/g, " ").replace(/(\d) (?=\d)/g, "$1");
   const m = /^(\d+)(?: з (\d+))? \S+ · (\d+)/.exec(t);
@@ -21,7 +21,7 @@ test.describe("каталог", () => {
     expect(c.all).toBeGreaterThan(500);
     expect(c.versions).toBeGreaterThan(c.all);
     expect(await rows(page).count()).toBeGreaterThanOrEqual(20);
-    // у кожному рядку є назва, роки й вартість на рік
+    // every row has a name, years and cost per year
     const first = rows(page).first();
     await expect(first.locator(".nm")).not.toBeEmpty();
     await expect(first.locator(".yr")).toHaveText(/\d{4}/);
@@ -61,7 +61,7 @@ test.describe("каталог", () => {
     await hideFilters(page);
     await expect.poll(async () => (await counts(page)).shown).toBe(n);
     for (const t of (await rows(page).locator(".meta").allTextContents()).slice(0, 15)) expect(t).toMatch(/Електро/i);
-    // фільтр запам’ятовується
+    // the filter is remembered
     await expect.poll(async () => (await saved(page))?.filter?.fuel).toEqual(["ev"]);
     await page.reload();
     await expect(rows(page).first()).toBeVisible();
@@ -100,7 +100,7 @@ test.describe("каталог", () => {
     await openApp(page);
     await page.locator("#bsort").selectOption("value");
     await expect.poll(async () => {
-      // у рядку спершу ціна покупки (за нею дрібно — вартість на рік)
+      // the row shows the purchase price first (then, smaller, the cost per year)
       const prices = await rows(page).locator(".price").evaluateAll((els) => els.slice(0, 10).map((e) => Number(e.firstChild.textContent.replace(/[^\d]/g, ""))));
       return prices.length >= 5 && prices[0] > 0 && prices.every((p, i) => i === 0 || p >= prices[i - 1]);
     }).toBe(true);

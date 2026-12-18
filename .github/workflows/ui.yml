@@ -6,7 +6,7 @@ jobs:
   ui:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # той самий образ, у якому зроблено знімки екрана: шрифти й браузери збігаються до пікселя
+    # the same image the screenshots were made in: fonts and browsers match to the pixel
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble
       options: --ipc=host

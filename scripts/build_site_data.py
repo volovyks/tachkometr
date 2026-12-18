@@ -13,6 +13,7 @@ The packing is lossless: app.js turns the file back into exactly the rows of car
   * "name" is left out where it equals "<brand> <model> <modification> (<generation>)", the rule
     app.js uses to rebuild it.
 """
+
 import csv, hashlib, io, json, re, sys
 from pathlib import Path
 
@@ -51,8 +52,7 @@ def build():
             cols[h] = {"x": values}
         else:
             cols[h] = pack_column(values)
-    out = {"format": 1, "source_sha1": hashlib.sha1(text.encode("utf-8")).hexdigest(),
-           "rows": len(body), "head": head, "cols": cols}
+    out = {"format": 1, "source_sha1": hashlib.sha1(text.encode("utf-8")).hexdigest(), "rows": len(body), "head": head, "cols": cols}
     return json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 

@@ -1,4 +1,4 @@
-// Налаштування: свій пробіг, позначка «змінено» й повернення до стандарту, ціни, валюта, «Скинути все», підказки «?» і «Як ми рахуємо».
+// Settings: own mileage, the "змінено" mark and going back to the default, prices, currency, "Скинути все", "?" tips and "Як ми рахуємо".
 "use strict";
 const { test, expect, openApp, goTab, savedWith, saved, money, pickCars, expectNoSideScroll } = require("./helpers");
 
@@ -28,7 +28,7 @@ test.describe("налаштування", () => {
     await goTab(page, "compare");
     expect(await firstCost(page)).toBeGreaterThan(cost0);
     await goTab(page, "settings");
-    // на сенсорному екрані — дотик: клік мишею в емуляції WebKit після зсуву сторінки «наводить» мишу на сусідню «?» і відкриває підказку
+    // on a touch screen use a tap: a mouse click in WebKit emulation after the page shifts "hovers" the neighbouring "?" and opens its tip
     if (hasTouch) await def.tap(); else await def.click();
     await expect(page.locator("#km")).toHaveValue(km0);
     await expect(box).not.toHaveClass(/\bchg\b/);
