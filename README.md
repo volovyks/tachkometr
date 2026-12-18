@@ -42,3 +42,19 @@
 python3 -m http.server 8000
 ```
 і відкрийте http://localhost:8000 (через `file://` дані не завантажаться).
+
+## Стилі: дизайн-токени
+
+Усі кольори, радіуси, розміри шрифтів і висота полів задані змінними на початку `<style>` в `index.html` (блок `:root`). У новому CSS беріть змінну, а не число:
+
+| Що | Змінні |
+|---|---|
+| Фон, текст, лінії | `--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--field`, `--field-border`, `--track` |
+| Акцент (золотий) | `--accent`, `--accent-soft`, текст на золотому — `--on-accent` |
+| Шапка | `--brand-bg`, `--brand-ink`, `--brand-strong`, `--brand-muted`, `--brand-gold`, `--brand-line`, `--brand-outline`, `--brand-hover` |
+| Найкраще в рядку порівняння | `--good` |
+| Частини вартості, пальне, авто на графіках | `--seg-*`, `--f-*`, `--c1`…`--c12` |
+| Радіуси | `--r-xs` 4px, `--r-sm` 6px, `--r-md` 8px, `--r-lg` 10px, `--r-xl` 14px, `--r-pill` |
+| Розміри шрифту | `--fs-2xs` .72rem, `--fs-xs` .78rem, `--fs-sm` .85rem, `--fs-md` .9rem, `--fs-lg` .95rem |
+| Висота полів і перемикачів | `--control-h` |
+| Рамка фокусу | `--focus-ring` (одна на весь сайт, задана в `:focus-visible`) |
