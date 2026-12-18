@@ -6,7 +6,7 @@
   python3 scripts/ria_prices.py --budget 300 --dry-run   # показати, що зміниться, нічого не записуючи
 
 Кроки:
-Лише рядки, ціна яких і так узята з AUTO.RIA (примітка «Ціна: AUTO.RIA…», ≈11 тис.). Ручні рядки
+Лише рядки, ціна яких і так узята з AUTO.RIA (ownership.csv price_source = ria-…, ≈11 тис.). Ручні рядки
 (≈6 тис.) оцінено точніше, ніж медіана моделі за пальним (AMG, RS, Performance дорожчі за середню модель),
 тож скрипт їх не чіпає.
 
@@ -62,12 +62,12 @@ def requests_for(years, engines, gens, models, brands, own):
         mark, model = brands.get(m["brand"], ""), m["ria_model_id"]
         if not mark or not model:
             continue
-        note = own.get(y["engine_id"], "")
-        if "Ціна: AUTO.RIA" not in note:
+        src = own.get(y["engine_id"], "")
+        if not src.startswith("ria"):
             continue  # ручні рядки оцінено точніше (за версією, з поправками); їх звіряють окремо
-        if "оцінка з ціни іншого пального" in note:
+        if src == "ria-other-fuel":
             continue  # для цього пального оголошень замало; оцінку перераховує ria_new_years.py
-        fuel = "" if "за моделлю і роком" in note else FUEL_ID.get(e["fuel"], "")
+        fuel = "" if src == "ria-model-year" else FUEL_ID.get(e["fuel"], "")
         params = {"main_category": 1, "marka_id": mark, "model_id": model, "yers": y["year"]}
         if fuel:
             params["fuel_id"] = fuel
@@ -109,7 +109,7 @@ def main():
     models = {m["model_key"]: m for m in read(CAT / "models.csv")}
     gens = {g["generation_id"]: g for g in read(CAT / "generations.csv")}
     engines = {e["engine_id"]: e for e in read(CAT / "engines.csv")}
-    own = {o["engine_id"]: o["notes"] for o in read(CAT / "ownership.csv")}
+    own = {o["engine_id"]: o["price_source"] for o in read(CAT / "ownership.csv")}
     years = read(CAT / "years.csv")
     fields = list(years[0])
     req = requests_for(years, engines, gens, models, brands, own)

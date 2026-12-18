@@ -4,6 +4,7 @@
 
 ```
 python3 scripts/build_cars.py      # якщо мінялося щось у data/catalog/
+python3 scripts/validate_data.py   # формат, одиниці й зв’язки за data/schema.json (опис — data/SCHEMA.md)
 node --test "tests/*.test.js"       # тести розрахунку (див. tests/README.md)
 ```
 
@@ -38,13 +39,13 @@ python3 scripts/set_prices.py --date 2027-01-15 --nbu --a95 79 --diesel 92 --lpg
 Перевірити заодно:
 - ставку податку на розкіш (`law.luxTaxUah`, ст. 267 ПКУ, зараз 25 000 грн);
 - пільгу для електромобілів на пенсійний збір (зараз без строку);
-- тарифи ОСЦПВ (`estimateRules.osago`, київські ціни; ринок вільний, міняються без дати).
+- тарифи ОСЦПВ у гривнях (`estimateRules.osagoUah`, київські ціни; ринок вільний, міняються без дати).
 
 ## До 1 лютого: перелік податку на розкіш
 
 Мінекономіки публікує новий перелік (me.gov.ua, «Перелік легкових автомобілів, які підлягають
 оподаткуванню транспортним податком у РРРР році», xlsx).
-1. Перетворити в `data/catalog/lux_tax_РРРР.csv` (колонки як у `lux_tax_2026.csv`; «до N років» → `max_age` N).
+1. Зберегти таблицю як CSV з колонками `brand,model,max_age,volume,fuel` (значення як у переліку; «до N років» → `max_age` N) і перевести в наші коди: `python3 scripts/lux_tax_import.py перелік.csv РРРР` → `data/catalog/lux_tax_РРРР.csv`.
 2. У defaults.json: `law.luxListYear` = РРРР.
 3. Ручні авто: звірити `lux_tax_max_age` у `data/catalog/engines.csv` з новим переліком.
    Оцінені («оцінено за класом») `build_cars.py` зіставляє з переліком сам.
@@ -59,7 +60,7 @@ python3 scripts/ria_prices.py --budget 300 --dry-run
 ```
 
 Потрібен `RIA_API_KEY`; кеш — `/mnt/project-files/ria-cache` (змінна `RIA_CACHE`). Скрипт оновлює лише рядки,
-ціна яких і так з AUTO.RIA (≈11 тис., примітка «Ціна: AUTO.RIA…»): медіана оголошень моделі за рік і пальним,
+ціна яких і так з AUTO.RIA (≈11 тис., `price_source` у ownership.csv): медіана оголошень моделі за рік і пальним,
 від 5 оголошень. Зміни понад 40% не застосовує, а виписує для ручної перевірки. Далі сам запускає
 `ria_new_years.py` (нові роки, згладжування інверсій), `build_cars.py` і тести. Ручні рядки (≈6 тис., AMG, RS,
 Performance тощо) звіряють окремо: медіана моделі для них занизька.
