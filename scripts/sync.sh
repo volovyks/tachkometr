@@ -10,9 +10,10 @@ for f in index.html cars.csv defaults.json; do
   cp "$SRC/$f" "$ROOT/$f"
 done
 cd "$ROOT"
-if git diff --quiet -- index.html cars.csv defaults.json; then
+python3 scripts/build_site_data.py   # cars.min.json, the packed copy of cars.csv the site loads first
+if git diff --quiet -- index.html cars.csv cars.min.json defaults.json; then
   echo "Nothing changed."; exit 0
 fi
-git add index.html cars.csv defaults.json
+git add index.html cars.csv cars.min.json defaults.json
 git commit -m "Sync from Claude artifact ($(date +%Y-%m-%d))"
 git push

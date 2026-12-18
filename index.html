@@ -1178,11 +1178,37 @@ body:not(.on-browse) .brand .lede{display:none}
     if (row.length && (row.length > 1 || row[0] !== "")) rows.push(row);
     return rows;
   }
+  // cars.min.json (built by scripts/build_site_data.py) holds the same rows as cars.csv, packed by column: ≈ 40% less to download
+  function rowsFromPacked(p){
+    if (!p || p.format !== 1 || !Array.isArray(p.head) || !p.cols) throw new Error("невідомий формат cars.min.json");
+    var n = p.rows, head = p.head, cols = head.map(function(h){
+      var c = p.cols[h] || {}, out = new Array(n), i;
+      if (c.n) for (i = 0; i < n; i++) out[i] = c.n[i] === null ? "" : String(c.n[i]);
+      else if (c.d) for (i = 0; i < n; i++) out[i] = c.d[c.i[i]];
+      else if (c.s) for (i = 0; i < n; i++) out[i] = c.s[i];
+      else if (c.x) for (i = 0; i < n; i++) out[i] = c.x[i];
+      else for (i = 0; i < n; i++) out[i] = "";
+      return out;
+    });
+    var at = {}; head.forEach(function(h, j){ at[h] = j; });
+    var rows = [head.slice()];
+    for (var i = 0; i < n; i++){
+      var r = new Array(head.length);
+      for (var j = 0; j < head.length; j++) r[j] = cols[j][i];
+      // a name left out of the file is "<brand> <model> <modification> (<generation>)"
+      if (r[at.name] === null || r[at.name] === undefined){
+        var g = r[at.generation];
+        r[at.name] = [r[at.brand], r[at.model], r[at.modification]].filter(function(x){ return x; }).join(" ") + (g ? " (" + g + ")" : "");
+      }
+      rows.push(r);
+    }
+    return rows;
+  }
   function parseTags(v){ var seen = {}; return (Array.isArray(v) ? v : String(v || "").split(/[;,]/)).map(function(t){ return String(t).trim().replace(/\s+/g, " ").slice(0, 40); }).filter(function(t){ var k = t.toLowerCase(); if (!t || seen[k]) return false; seen[k] = 1; return true; }); }
   function estNote(on){ return on ? ' <a class="est" href="#how-data" data-howlink="data" title="Ця цифра оцінена за загальним правилом (пальне, вік, марка, двигун), а не розібрана вручну для цієї моделі. Натисніть, щоб дізнатися більше">оцінка</a>' : ""; }
   var CSV_STARRED = []; // cars marked "starred" in cars.csv: the default shortlist saves in format 12 were made against
   function carsFromCSV(text){
-    var rows = parseCSV(text), head = rows.shift().map(function(h){ return h.trim(); }), out = [], seen = {};
+    var rows = typeof text === "string" ? parseCSV(text) : text.slice(), head = rows.shift().map(function(h){ return h.trim(); }), out = [], seen = {};
     // which column feeds which car field, worked out once instead of for every row
     var colAt = {}; head.forEach(function(h, j){ if (!(h in colAt)) colAt[h] = j; });
     var maps = Object.keys(CSV_COLS).filter(function(h){ var k = CSV_COLS[h]; return (h in colAt) && k !== "fuel" && k !== "id" && k !== "name"; })
@@ -2409,7 +2435,10 @@ body:not(.on-browse) .brand .lede{display:none}
     $("dataStatus").hidden = ok;
   }
   var defsP = fetch("defaults.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
-  fetch("cars.csv", {cache:"no-cache"}).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(function(text){ return defsP.then(function(d){ boot(text, d); }); }).catch(function(e){
+  // the packed table first; cars.csv if the packed one is missing or unreadable
+  var csvTable = function(){ return fetch("cars.csv", {cache:"no-cache"}).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }); };
+  fetch("cars.min.json", {cache:"no-cache"}).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(rowsFromPacked).catch(csvTable).then(function(text){ return defsP.then(function(d){ boot(text, d); }); }).catch(function(e){
     var sk = document.querySelector("#restList .skel"); if (sk) sk.classList.add("failed");
     $("dataStatus").hidden = false;
     $("dataStatus").textContent = "Не вдалося завантажити таблицю авто (" + (e && e.message ? e.message : e) + "). Оновіть сторінку, щоб спробувати ще раз.";

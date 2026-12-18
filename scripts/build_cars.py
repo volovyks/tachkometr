@@ -4,7 +4,7 @@
   python3 scripts/build_cars.py            # перезаписує cars.csv
   python3 scripts/build_cars.py --check    # лише перевіряє, що cars.csv збігається зі збіркою
 """
-import csv, io, json, math, re, statistics, sys
+import csv, io, json, math, re, statistics, subprocess, sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -281,6 +281,8 @@ def main():
         sys.exit(0 if same else 1)
     target.write_text(text, encoding="utf-8")
     print(f"cars.csv: {len(rows)} рядків")
+    # the site loads the packed copy first, so it is rebuilt together with cars.csv
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_site_data.py")], check=True)
 
 
 if __name__ == "__main__":
