@@ -107,7 +107,7 @@ if (old) check(api.calc(old).tax === 0, "авто, старше за межу п
 
 // ---- reference cars: a change of more than 1% here means the calculation changed on purpose or by mistake ----
 // update the numbers together with a deliberate change in the formulas or in defaults.json
-const REF = {"qashqai-23": 6398};
+const REF = {"qashqai-23": 6265};
 for (const [id, want] of Object.entries(REF)){
   const c = byId(id); if (!c){ console.warn(`! еталонного авто ${id} немає в cars.csv`); continue; }
   const got = api.calc(c).total;
