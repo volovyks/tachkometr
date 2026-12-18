@@ -27,6 +27,7 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 | Стиснута копія бази, яку сайт вантажить першою | `cars.min.json` | **збирається** `scripts/build_site_data.py` (або GitHub Action на `main`) |
 | Налаштування, ціни пального, курси, закони | `defaults.json` | руками або `scripts/set_prices.py`, `scripts/popularity.py` |
 | Довідник авто (джерело правди) | `data/catalog/*.csv` | руками та скриптами `scripts/ria_*.py`; див. [його README](data/catalog/README.md) |
+| Шрифт Archivo | `fonts/` | руками (ліцензія `fonts/OFL.txt`) |
 | Іконки, картинка для соцмереж | `favicon*`, `apple-touch-icon.png`, `og-image.png` | руками |
 | Перевірка розрахунку | `tests/*.test.js`, `tests/lib/`, `tests/fixtures/` | руками; див. [tests/README.md](tests/README.md) |
 | Перевірки інтерфейсу в браузері (Playwright) | `tests/ui/`, `playwright.config.js`, `package.json` | руками; див. [tests/ui/README.md](tests/ui/README.md) |
@@ -41,7 +42,7 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 
 Три файли без збірки: GitHub Pages віддає їх як є. `index.html` по черзі:
 
-1. `<head>`: мета-теги, іконки, шрифт.
+1. `<head>`: мета-теги, іконки, попереднє завантаження шрифту. Сам шрифт Archivo лежить у `fonts/` (ліцензія OFL) і підключається `@font-face` на початку `styles.css`, без Google Fonts.
 2. `<link rel="stylesheet" href="styles.css?v=…">`: усі стилі. Розділи в `styles.css` позначені коментарями
    `/* ---- назва ---- */` (основа, бренд, телефон, правки після аудиту, тур).
 3. Маленький `<script>` одразу після `<body>`: до показу сторінки вибирає вкладку з адреси або `localStorage`, щоб не блимало.

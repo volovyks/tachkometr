@@ -26,10 +26,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="ТачкоМетр: an interactive Ukrainian-language calculator of the true yearly cost of owning a car (fuel or charging, insurance, servicing, depreciation, one-off buying costs and investment returns forgone). Browse 6,000+ cars from model years 2004–2026, star the ones you like and compare their yearly and ten-year costs, performance and specs side by side.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4714f4f2">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=92077f5e">
 </head>
 <body class="on-browse booting">
 <script>try { var t0 = location.hash.slice(1); if (!/^(browse|compare|settings|how-[a-z]+)$/.test(t0)) t0 = localStorage.getItem("car-true-cost-v4-tab") || "browse"; if (t0 !== "browse") document.body.classList.remove("on-browse"); if (localStorage.getItem("car-true-cost-v4-howdone")) document.body.classList.add("howdone"); } catch(e){}</script>
@@ -214,6 +212,7 @@
           <p id="how-assume"><strong>Що однакове для всіх авто:</strong> <span id="builtInText"></span></p>
           <p id="how-data"><strong>Звідки дані.</strong> <span id="coverage2"></span>Ціни авто — з оголошень на AUTO.RIA; якщо ціну ще не звірено з оголошеннями, біля неї стоїть «≈». Частину авто ми розібрали вручну, решту додали з AUTO.RIA, і в їхній картці біля цифр стоїть позначка «оцінка»: витрату пального, знецінення й ремонти для них оцінено за загальними правилами (пальне, вік, марка, об’єм і потужність двигуна), а не за даними саме цієї моделі. Різні мотори одного покоління на одному пальному там часто мають одну ціну, бо AUTO.RIA не ділить ціни за об’ємом. Для всіх авто страховку рахуємо за тарифом «автоцивілки» від об’єму двигуна, шини — за розміром коліс, ТО — за класом і маркою, разові витрати — за правилами (пенсійний збір від ціни авто), податок на розкіш — за переліком Мінекономіки.</p>
           <p id="how-ua"><strong>Що не враховано:</strong> техогляд (для приватних авто в Україні його немає), кредит (рахуємо купівлю за готівку), інфляція й зростання цін на пальне та ремонти (усі суми в сьогоднішніх грошах), ваш час і зручність.</p>
+          <p id="how-privacy"><strong>Приватність.</strong> Сайт не просить імені, пошти чи телефону й не ставить кукі. Зірочки, теги, фільтри й налаштування зберігаються лише в цьому браузері й нікуди не надсилаються; кнопка «Скинути все» в налаштуваннях їх стирає. Посилання «Поділитися» містить лише список авто. Відвідування рахує <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">GoatCounter</a>: він не зберігає IP-адрес і не стежить за вами між сайтами, а бачить лише загальні числа — які вкладки й авто відкривають, браузер, країну, ширину екрана. Сайт розміщено на GitHub Pages, який, як і будь-який хостинг, бачить технічні дані запитів. Форма відгуку — це Google Форма: що ви в неї впишете, бачить автор сайту.</p>
         </details>
       </div>
     </section>
@@ -221,7 +220,7 @@
   <dialog class="details" id="details" aria-labelledby="dtTitle"><div class="dt" id="dtBody"></div>
   </dialog>
 
-  <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на <span data-dv="asOfDay">16 грудня 2026</span> року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a><span id="fbWrap" hidden><a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
+  <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на <span data-dv="asOfDay">16 грудня 2026</span> року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a> · <a href="#how-privacy" data-howlink="privacy">Приватність</a><span id="fbWrap" hidden><a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
 </main>
 <script src="app.js?v=8fb34749"></script>
 <script>
@@ -229,7 +228,7 @@
 if (location.hostname === "volovyks.github.io"){
   // the first view is the tab actually shown: a returning visitor opens on their last tab while the address has no "#…"
   window.goatcounter = {path: function(){ var t = document.querySelector(".tabs [aria-selected=\"true\"][data-tab]"); return location.pathname + "#" + (t ? t.getAttribute("data-tab") : "browse"); }};
-  var gc = document.createElement("script"); gc.async = true; gc.src = "https://gc.zgo.at/count.js";
+  var gc = document.createElement("script"); gc.async = true; gc.src = "https://gc.zgo.at/count.v5.js"; gc.crossOrigin = "anonymous"; gc.integrity = "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"; // a fixed version checked by its hash: a changed file on their server will not run here
   gc.setAttribute("data-goatcounter", "https://tachkometr.goatcounter.com/count");
   document.body.appendChild(gc);
 }
