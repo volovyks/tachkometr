@@ -5,11 +5,11 @@
 ```
 python3 scripts/build_cars.py      # якщо мінялося щось у data/catalog/
 python3 scripts/validate_data.py   # формат, одиниці й зв’язки за data/schema.json (опис — data/SCHEMA.md)
-node tests/calc.test.js             # розрахунок усіх авто з різними налаштуваннями
+node --test "tests/*.test.js"       # тести розрахунку (див. tests/README.md)
 ```
 
 Ті самі перевірки GitHub запускає сам на кожен push і PR (`.github/workflows/check.yml`).
-Тест пише попередження, якщо ціни пального старші за 45 днів або перелік податку на розкіш за минулий рік.
+Тести пишуть попередження, якщо ціни пального старші за 45 днів або перелік податку на розкіш за минулий рік.
 
 ## Щомісяця (або коли ціни помітно змінилися): пальне, електрика, курси
 
@@ -49,7 +49,7 @@ python3 scripts/set_prices.py --date 2027-01-15 --nbu --a95 79 --diesel 92 --lpg
 2. У defaults.json: `law.luxListYear` = РРРР.
 3. Ручні авто: звірити `lux_tax_max_age` у `data/catalog/engines.csv` з новим переліком.
    Оцінені («оцінено за класом») `build_cars.py` зіставляє з переліком сам.
-4. `python3 scripts/build_cars.py && node tests/calc.test.js`.
+4. `python3 scripts/build_cars.py && node --test "tests/*.test.js"`.
 
 ## Ціни авто з AUTO.RIA
 

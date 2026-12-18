@@ -3,8 +3,8 @@
   "private": true,
   "description": "Перевірки ТачкоМетра. Сайту ці залежності не потрібні: він статичний.",
   "scripts": {
-    "test": "node tests/calc.test.js && playwright test",
-    "test:calc": "node tests/calc.test.js",
+    "test": "node --test \"tests/*.test.js\" && playwright test",
+    "test:calc": "node --test \"tests/*.test.js\"",
     "test:ui": "playwright test --project=desktop --project=phone --project=iphone",
     "test:visual": "docker run --rm --ipc=host -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.63.0-noble sh -c 'npm ci && npx playwright test --project=visual-desktop --project=visual-phone'",
     "test:visual:update": "docker run --rm --ipc=host -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.63.0-noble sh -c 'npm ci && npx playwright test --project=visual-desktop --project=visual-phone --update-snapshots'",

@@ -15,4 +15,4 @@ jobs:
       - name: cars.csv відповідає довіднику
         run: python3 scripts/build_cars.py --check
       - name: Розрахунок
-        run: node tests/calc.test.js
+        run: node --test --test-reporter=spec "tests/*.test.js"

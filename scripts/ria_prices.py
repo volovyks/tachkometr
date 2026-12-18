@@ -200,7 +200,7 @@ def main():
         idx = Path(os.environ.get("TMPDIR", "/tmp")) / "ria_price_index.json"
         idx.write_text(json.dumps(index))
         env = dict(os.environ, RIA_PRICE_INDEX=str(idx))
-        for cmd in (["python3", "scripts/ria_new_years.py"], ["python3", "scripts/build_cars.py"], ["node", "tests/calc.test.js"]):
+        for cmd in (["python3", "scripts/ria_new_years.py"], ["python3", "scripts/build_cars.py"], ["node", "--test", "tests/*.test.js"]):
             print("$ " + " ".join(cmd))
             r = subprocess.run(cmd, cwd=ROOT, env=env)
             if r.returncode:
