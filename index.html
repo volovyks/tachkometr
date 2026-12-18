@@ -67,6 +67,11 @@ body{margin:0; background:var(--bg); color:var(--ink); font-family:"Archivo","He
 body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg)}
 
 
+/* accessibility: one visible focus ring everywhere, text only for screen readers, the tab row */
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.sr{position:absolute!important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0}
+.tabl{display:flex; gap:inherit; flex:1 1 auto; min-width:0}
+.cmp thead th button.nm{display:inline; background:none; border:0; padding:0; margin:0; font:inherit; color:inherit; text-align:inherit; cursor:pointer}
 @media (prefers-reduced-motion:no-preference){ .rbar i{transition:width .25s ease} }
 
 .wrap{max-width:1280px; margin:0 auto; padding:2.5rem 1.25rem 4rem}
@@ -513,7 +518,7 @@ body:not(.on-browse) .brand .lede{display:none}
 .vpicker .chips .lbl{flex-basis:auto; min-width:5.2rem; margin:0 .2rem 0 0; font-weight:600; color:var(--ink)}
 .ychart{margin:.1rem 0 .6rem}
 .ybars em{font-style:normal; font-size:.62rem; color:var(--muted); font-variant-numeric:tabular-nums}
-.ybars button.low em{color:#2E7D4F; font-weight:700}
+.ybars button.low em{color:var(--f-hybrid); font-weight:700}
 .ybars{height:8.4rem}
 .list li.mrow{grid-template-columns:minmax(0,1fr) auto}
 .list li.mrow .row{grid-template-columns:minmax(0,1fr)}
@@ -537,7 +542,7 @@ body:not(.on-browse) .brand .lede{display:none}
 .ybars small{font-size:.62rem; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
 @media (min-width:700px){ .ybars small{font-size:.7rem} .ybars span{font-size:.78rem} .ybars em{font-size:.7rem} }
 .ybars span{font-size:.72rem; font-variant-numeric:tabular-nums}
-.ybars button.low i{background:#2E7D4F}
+.ybars button.low i{background:var(--f-hybrid)}
 .ybars button[aria-pressed="true"]{background:var(--bg); box-shadow:inset 0 0 0 1.5px var(--field-border)}
 .ybars button[aria-pressed="true"]:not(.low) i{background:var(--ink)}
 .ybars button[aria-pressed="true"] span{font-weight:700}
@@ -835,10 +840,10 @@ body:not(.on-browse) .brand .lede{display:none}
 </div></header>
 <main class="wrap">
 
-  <nav class="tabs" role="tablist" aria-label="Розділи">
+  <nav class="tabs" aria-label="Розділи"><div class="tabl" role="tablist" aria-label="Розділи">
     <button type="button" role="tab" id="tab-browse" data-tab="browse" aria-selected="true" aria-controls="pane-browse"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></span><span>Каталог</span></button>
     <button type="button" role="tab" id="tab-compare" data-tab="compare" aria-selected="false" aria-controls="pane-compare"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><span>Порівняння</span><span class="badge" id="tabCount"></span></button>
-    <button type="button" role="tab" id="tab-settings" data-tab="settings" aria-selected="false" aria-controls="pane-settings"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span><span>Налаштування</span></button>
+    <button type="button" role="tab" id="tab-settings" data-tab="settings" aria-selected="false" aria-controls="pane-settings"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span><span>Налаштування</span></button></div>
       <a class="fbtab" data-fb data-goatcounter-click="feedback" data-goatcounter-title="Відгук" href="#" target="_blank" rel="noopener" hidden><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg>Залишити відгук</a>
   </nav>
     <section class="pane" id="pane-browse" role="tabpanel" aria-labelledby="tab-browse">
@@ -861,7 +866,7 @@ body:not(.on-browse) .brand .lede{display:none}
           </details>
         </div>
         <div class="bmain">
-          <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount"></span><button type="button" class="freset" data-freset hidden>Скинути фільтри</button></h3>
+          <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount" role="status"></span><button type="button" class="freset" data-freset hidden>Скинути фільтри</button></h3>
             <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="total" id="bsortTotal">Витрати/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
           <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель, у картці оберете покоління, мотор і рік. Позначені версії стоять угорі. ≈ — ціну ще не звіряли з оголошеннями.</p>
           <div id="carList"><div id="restList"><div class="skel" aria-hidden="true"><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div></div></div></div>
@@ -877,7 +882,7 @@ body:not(.on-browse) .brand .lede{display:none}
         <p class="ejoke">Тут порожньо, як на парковці о п’ятій ранку.</p>
         <p class="ehint">Відкрийте кілька моделей у Каталозі й додайте до порівняння версії, що подобаються, і ТачкоМетр порахує, у скільки кожне обійдеться за рік і за весь час володіння.</p>
         <button type="button" class="btn primary ib" data-goto="browse"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>Перейти в Каталог</button></div>
-      <div class="viz" id="vizArea" aria-live="polite">
+      <div class="viz" id="vizArea">
       <div class="sharednote full" id="sharedNote" hidden><span id="sharedNoteText"></span> <button type="button" class="linkb" id="sharedUndo"></button> <button type="button" class="linkb" id="sharedOk" aria-label="Закрити"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
       <div class="cmpbar full" id="cmpBar">
         <div class="cbg"><span class="cbl">Володіння, років</span><div class="segs" role="group" aria-label="Скільки років володітимете"><button type="button" data-years="1">1</button><button type="button" data-years="2">2</button><button type="button" data-years="3">3</button><button type="button" data-years="4">4</button><button type="button" data-years="5">5</button><button type="button" data-years="7">7</button><button type="button" data-years="10">10</button></div></div>
@@ -1001,7 +1006,7 @@ body:not(.on-browse) .brand .lede{display:none}
       </div>
     </section>
 
-  <dialog class="details" id="details" aria-label="Деталі авто"><div class="dt" id="dtBody"></div>
+  <dialog class="details" id="details" aria-labelledby="dtTitle"><div class="dt" id="dtBody"></div>
   </dialog>
 
   <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на 16 грудня 2026 року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a><span id="fbWrap" hidden><a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
@@ -1435,6 +1440,7 @@ body:not(.on-browse) .brand .lede{display:none}
   function fillDyn(){ var d = dynVals(); document.querySelectorAll("[data-dv]").forEach(function(el){ var v = d[el.getAttribute("data-dv")]; if (v != null) el.textContent = v; }); }
   function openDetails(id, how){
     var c = carById(id); if (!c) return;
+    if (!$("details").open) dtOpener = document.activeElement; // taken before the list redraws under the card
     if (!$("details").open || state.editing !== id) track(how || "open", c);
     if (state.editing !== id){ state.editing = id; render(); }
     var x = calc(c);
@@ -1470,7 +1476,7 @@ body:not(.on-browse) .brand .lede{display:none}
     var q = encodeURIComponent(label(c).replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim());
     $("dtBody").innerHTML =
       '<div class="dtbar"><span class="dtbn">' + esc(label(c)) + '</span><button type="button" class="dtx" data-dt-close aria-label="Закрити">' + ico("x") + '</button></div>' +
-      '<button type="button" class="dtx2" data-dt-close aria-label="Закрити" title="Закрити (Esc)">' + ico("x") + '</button><div class="head">' + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span><button type="button" class="copy ib" data-copy="' + esc(label(c)) + '">' + ico("copy") + '<span class="cl">Копіювати назву</span></button><button type="button" class="copy ib" data-copy="' + esc(carUrl(c)) + '" data-copy-label="Посилання на авто" title="Скопіювати посилання на цю версію">' + ico("link") + '<span class="cl">Посилання на авто</span></button>' + '</div>' +
+      '<button type="button" class="dtx2" data-dt-close aria-label="Закрити" title="Закрити (Esc)">' + ico("x") + '</button><div class="head">' + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3 id="dtTitle"><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span><button type="button" class="copy ib" data-copy="' + esc(label(c)) + '">' + ico("copy") + '<span class="cl">Копіювати назву</span></button><button type="button" class="copy ib" data-copy="' + esc(carUrl(c)) + '" data-copy-label="Посилання на авто" title="Скопіювати посилання на цю версію">' + ico("link") + '<span class="cl">Посилання на авто</span></button>' + '</div>' +
       '</div></div><div class="dtcols"><div class="dtl">' + pickerHtml(c) +
       '<div class="resrow"><div class="resn"><p class="big">' + esc(pm(x.total)) + ' <span style="font-size:1rem; font-weight:400; color:var(--muted); font-stretch:100%">' + perW() + '</span></p>' +
       '<p class="sub">' + (perN() === 12 ? esc(money(x.total)) + ' на рік' : esc(money(x.total/12)) + ' на місяць') + (x.perKm !== null ? ', ' + esc(money(x.perKm, 2)) + ' за км' : '') + '. ' + diff + '</p></div>' +
@@ -1563,7 +1569,7 @@ body:not(.on-browse) .brand .lede{display:none}
         var prc = vals.map(function(v){ return first(v).value; }), pHi = Math.max.apply(null, prc);
         html += '<div class="ychart"><span class="lbl">Рік <small>стовпчик — ціна покупки; під роком — вартість на рік, ' + esc(kUnit) + '; зелений — найдешевший у володінні</small></span><div class="ybars">' + vals.map(function(v, i){
           var h = pHi > 0 ? Math.max(prc[i], 0)/pHi*100 : 0;
-          return '<button type="button" data-pick="year" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '" class="' + (tot[i] === lo ? 'low' : '') + '" title="' + esc(v + ": ціна " + money(prc[i]) + ", " + pm(tot[i]) + " " + perW()) + '"><small>' + esc(kNum(prc[i])) + '</small><b class="bw"><i style="height:' + h.toFixed(0) + '%"></i></b><span>' + (vals.length > 8 ? "’" + String(v).slice(2) : esc(v)) + '</span><em>' + esc(kNum(tot[i])) + '</em></button>';
+          return '<button type="button" data-pick="year" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '" class="' + (tot[i] === lo ? 'low' : '') + '" title="' + esc(v + ": ціна " + money(prc[i]) + ", " + pm(tot[i]) + " " + perW()) + '"><small>' + esc(kNum(prc[i])) + '<span class="sr"> ' + esc(kUnit) + ' покупка,</span></small><b class="bw"><i style="height:' + h.toFixed(0) + '%"></i></b><span>' + (vals.length > 8 ? "’" + String(v).slice(2) : esc(v)) + '</span><em>' + esc(kNum(tot[i])) + '<span class="sr"> ' + esc(kUnit) + ' ' + perW() + (tot[i] === lo ? ', найдешевший у володінні' : '') + '</span></em></button>';
         }).join("") + '</div></div>';
         prev.push(d); return;
       }
@@ -1626,6 +1632,23 @@ body:not(.on-browse) .brand .lede{display:none}
   var droppingCard = false;
   function dropCardStep(){ try { if (history.state && history.state.dt){ droppingCard = true; history.back(); } } catch(e){} }
   $("details").addEventListener("close", dropCardStep);
+  // closing the card puts focus back on the row (or button) that opened it, even when the list is redrawn meanwhile
+  var dtOpener = null, dtBack = null;
+  function dtFocusBack(){
+    var b = dtBack, a = document.activeElement; if (!b || (a && a !== document.body)) return;
+    var seen = function(x){ return x && x.focus && x.getClientRects().length; };
+    var t = document.contains(b.el) ? b.el : null;
+    if (!seen(t) && b.k && window.CSS && CSS.escape) t = [].filter.call(document.querySelectorAll(b.sel + '="' + CSS.escape(b.k) + '"]'), seen)[0];
+    if (seen(t)) t.focus({preventScroll:true});
+  }
+  $("details").addEventListener("close", function(){
+    var o = dtOpener; dtOpener = null; if (!o || o === document.body) return;
+    var ed = o.getAttribute && o.getAttribute("data-edit");
+    dtBack = {el:o, sel:ed ? "[data-edit" : "[data-select", k:ed || (o.getAttribute && o.getAttribute("data-select"))};
+    setTimeout(dtFocusBack, 0); setTimeout(function(){ dtBack = null; }, 1000);
+  });
+  // the Back step the card leaves behind redraws the list once more
+  window.addEventListener("hashchange", function(){ if (dtBack) setTimeout(dtFocusBack, 0); });
   window.addEventListener("popstate", function(){
     var dlg = $("details");
     if (dlg.open && !(history.state && history.state.dt)){ if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
@@ -1634,6 +1657,23 @@ body:not(.on-browse) .brand .lede{display:none}
   });
 
   function $(id){ return document.getElementById(id); }
+  // a live status is read aloud only when its text really changes
+  function setText(el, t){ if (el && el.textContent !== t) el.textContent = t; }
+  // a "?" inside a field's label must not end up in the field's spoken name ("Де їздите Пояснення"),
+  // and each "?" says what it explains instead of a row of identical "Пояснення"
+  (function(){
+    function textNoHq(el){ var c = el.cloneNode(true); [].forEach.call(c.querySelectorAll(".hq"), function(b){ b.replaceWith(" "); }); return c.textContent.replace(/\s+/g, " ").trim(); }
+    [].forEach.call(document.querySelectorAll("[aria-labelledby]"), function(g){
+      var els = g.getAttribute("aria-labelledby").split(/\s+/).map($).filter(Boolean);
+      if (!els.some(function(e){ return e.querySelector(".hq"); })) return;
+      g.setAttribute("aria-label", els.map(textNoHq).join(" ")); g.removeAttribute("aria-labelledby");
+    });
+    [].forEach.call(document.querySelectorAll("label"), function(l){
+      var b = l.querySelector(".hq"); if (!b) return; var t = textNoHq(l);
+      var c = l.htmlFor && $(l.htmlFor); if (c && !c.hasAttribute("aria-label")) c.setAttribute("aria-label", t);
+      b.setAttribute("aria-label", "Пояснення: " + t);
+    });
+  })();
   function clone(o){ return JSON.parse(JSON.stringify(o)); }
   function copyCar(c){ var o = {}; for (var k in c){ var v = c[k]; o[k] = Array.isArray(v) ? v.slice() : (v && typeof v === "object") ? clone(v) : v; } return o; }
   // a fresh state: settings deep-copied, cars copied one level (only stars and tags change on them)
@@ -2085,7 +2125,7 @@ body:not(.on-browse) .brand .lede{display:none}
     var nModels = Object.keys(modelsIndex()).length;
     var filtering = activeFilterCount() > 0;
     function empty(t){ return '<p class="sub" style="margin:.2rem 0 .6rem">' + t + '</p>'; }
-    $("restCount").textContent = models.length + (models.length !== nModels ? " з " + nModels : "") + " " + plural(nModels, "модель", "моделі", "моделей") + " · " + match.length.toLocaleString("uk-UA") + " " + plural(match.length, "версія", "версії", "версій");
+    setText($("restCount"), models.length + (models.length !== nModels ? " з " + nModels : "") + " " + plural(nModels, "модель", "моделі", "моделей") + " · " + match.length.toLocaleString("uk-UA") + " " + plural(match.length, "версія", "версії", "версій"));
     var shown = restShown, page = entries.slice(0, shown), nS = 0;
     while (nS < page.length && page[nS].star) nS++;
     var body = page.map(function(e){ return e.star ? item(e.c) : mitem(e.g); });
@@ -2124,8 +2164,8 @@ body:not(.on-browse) .brand .lede{display:none}
       ["Кліренс", function(c){ return c.clear > 0 ? c.clear : null; }, function(v){ return v ? v + " мм" : dash; }, "high"],
       ["Місць", function(c){ return c.seats > 0 ? c.seats : null; }, function(v){ return v ? String(v) : dash; }, "high"]
     ]);
-    var head = '<tr><th></th>' + cars.map(function(c){
-      return '<th>' + iconFor(c) + '<span class="nm" data-select="' + esc(c.id) + '">' + esc(label(c)) + '</span><small>' + esc(classLabel(c)) + '</small>'  + '</th>'; }).join("") + '</tr>';
+    var head = '<tr><th><span class="sr">Параметр</span></th>' + cars.map(function(c){
+      return '<th>' + iconFor(c) + '<button type="button" class="nm" data-select="' + esc(c.id) + '">' + esc(label(c)) + '</button><small>' + esc(classLabel(c)) + '</small>'  + '</th>'; }).join("") + '</tr>';
     var body = rows.map(function(r){
       if (r[0] === "sec") return '<tr class="sec"><td colspan="' + (cars.length + 1) + '">' + r[1] + '</td></tr>';
       var vals = cars.map(function(c, i){ return r[1](c, R[i]); });
@@ -2373,7 +2413,7 @@ body:not(.on-browse) .brand .lede{display:none}
     var hs = Math.round(Math.min(Math.max(+state.shared.homeShare, 0), 100));
     if (!$("pane-settings").hidden) renderSettingsState(results);
     $("cmpHead").textContent = "Вартість " + perW(); $("bsortTotal").textContent = "Витрати" + perU();
-    $("homeLbl").innerHTML = '<i class="sw sw-home"></i>Вдома <b>' + hs + '%</b>'; $("pubLbl").innerHTML = 'На станціях <b>' + (100 - hs) + '%</b><i class="sw sw-pub"></i>'; $("homeShare").style.setProperty("--p", hs + "%");
+    $("homeLbl").innerHTML = '<i class="sw sw-home"></i>Вдома <b>' + hs + '%</b>'; $("homeShare").setAttribute("aria-valuetext", "Вдома " + hs + "%, на станціях " + (100 - hs) + "%"); $("pubLbl").innerHTML = 'На станціях <b>' + (100 - hs) + '%</b><i class="sw sw-pub"></i>'; $("homeShare").style.setProperty("--p", hs + "%");
     $("blendOut").textContent = "У середньому ви платите " + unitPrice(elecBlend(state.shared)) + " за кВт·год";
     var nSt = state.cars.filter(function(c){ return c.star; }).length;
     $("tabCount").textContent = nSt ? String(nSt) : "";
@@ -2441,11 +2481,11 @@ body:not(.on-browse) .brand .lede{display:none}
     });
     syncSegs();
     var hs = Math.round(Math.min(Math.max(+sh.homeShare, 0), 100));
-    $("homeLbl").innerHTML = '<i class="sw sw-home"></i>Вдома <b>' + hs + '%</b>'; $("pubLbl").innerHTML = 'На станціях <b>' + (100 - hs) + '%</b><i class="sw sw-pub"></i>'; $("homeShare").style.setProperty("--p", hs + "%");
+    $("homeLbl").innerHTML = '<i class="sw sw-home"></i>Вдома <b>' + hs + '%</b>'; $("homeShare").setAttribute("aria-valuetext", "Вдома " + hs + "%, на станціях " + (100 - hs) + "%"); $("pubLbl").innerHTML = 'На станціях <b>' + (100 - hs) + '%</b><i class="sw sw-pub"></i>'; $("homeShare").style.setProperty("--p", hs + "%");
     $("blendOut").textContent = "У середньому ви платите " + unitPrice(elecBlend(sh)) + " за кВт·год";
     describeBuiltIn();
     var cs = Math.round(Math.min(Math.max(+sh.cityShare, 0), 100));
-    $("cityLbl").innerHTML = '<i class="sw sw-city"></i>Місто <b>' + cs + '%</b>'; $("hwyLbl").innerHTML = 'Траса <b>' + (100 - cs) + '%</b><i class="sw sw-hwy"></i>'; $("cityShare").style.setProperty("--p", cs + "%");
+    $("cityLbl").innerHTML = '<i class="sw sw-city"></i>Місто <b>' + cs + '%</b>'; $("cityShare").setAttribute("aria-valuetext", "Місто " + cs + "%, траса " + (100 - cs) + "%"); $("hwyLbl").innerHTML = 'Траса <b>' + (100 - cs) + '%</b><i class="sw sw-hwy"></i>'; $("cityShare").style.setProperty("--p", cs + "%");
     var nCh = 0;
     SHARED_IDS.forEach(function(k){
       var box = $(k) && $(k).closest(".f, .chkrow"); if (!box) return;
@@ -2733,7 +2773,7 @@ body:not(.on-browse) .brand .lede{display:none}
   }
   function tourStart(){
     if (tour) return;
-    var el = document.createElement("div"); el.className = "tour"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Як користуватися сайтом");
+    var el = document.createElement("div"); el.className = "tour"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Як користуватися сайтом"); el.setAttribute("aria-describedby", "tourT tourD");
     tour = {el:el, i:-1, card:false, raf:0, key:"", added:[]};
     document.body.appendChild(el);
     el.addEventListener("click", tourClick);
@@ -2746,6 +2786,7 @@ body:not(.on-browse) .brand .lede{display:none}
     var t = tour; cancelAnimationFrame(t.raf); document.removeEventListener("keydown", tourKey, true);
     if (t.card) closeDetails();
     tour = null; t.el.remove(); tourSeen();
+    setTimeout(function(){ var a = document.activeElement; if (a && a !== document.body) return; var tb = $("tab-" + curTab); if (tb) tb.focus({preventScroll:true}); }, 0);
     if (keep && state.cars.some(function(c){ return c.star; })){ if (curTab !== "compare") setTab("compare"); window.scrollTo(0, 0); return; }
     // skipped: the example cars go away again and the visitor is back at the start
     var ch = false; t.added.forEach(function(id){ var c = carById(id); if (c && c.star){ c.star = false; ch = true; } }); if (ch) render();
@@ -2778,7 +2819,7 @@ body:not(.on-browse) .brand .lede{display:none}
       if (el.parentNode !== document.body) document.body.appendChild(el);
       el.classList.remove("spot");
       el.innerHTML = '<div class="tour-dim"></div><div class="tour-hi">' + document.querySelector(".brand .logo").outerHTML.replace(' class="logo"', '') +
-        '<h2>Вітаємо в Тачко<b>Метрі</b>!</h2><p>Тут видно, скільки авто коштує насправді: не лише покупка, а й пальне, сервіс і втрата вартості.</p>' +
+        '<h2 id="tourT">Вітаємо в Тачко<b>Метрі</b>!</h2><p id="tourD">Тут видно, скільки авто коштує насправді: не лише покупка, а й пальне, сервіс і втрата вартості.</p>' +
         '<button type="button" class="tour-go" data-tour="next">Показати, як це працює →</button><button type="button" class="tour-skip" data-tour="skip">Пропустити</button></div>';
       el.querySelector(".tour-go").focus(); return;
     }
@@ -2788,10 +2829,10 @@ body:not(.on-browse) .brand .lede{display:none}
     var bars = ""; for (var k = 0; k < n; k++) bars += '<i' + (k <= i ? ' class="on"' : '') + '></i>';
     el.classList.add("spot");
     el.innerHTML = '<div class="tour-dim"></div><svg class="tour-mask" aria-hidden="true"><path/></svg><div class="tour-tip" style="visibility:hidden"><div class="tour-k">КРОК ' + (i + 1) + ' ІЗ ' + n + '<span class="tour-bars">' + bars + '</span></div>' +
-      '<h3>' + st.title + '</h3><p>' + st.text() + '</p><div class="tour-nav' + (i === n - 1 ? ' end' : '') + '"><button type="button" class="tour-skip" data-tour="skip">' + (i === n - 1 ? 'Прибрати приклади' : 'Пропустити') + '</button>' +
+      '<h3 id="tourT">' + st.title + '</h3><p id="tourD">' + st.text() + '</p><div class="tour-nav' + (i === n - 1 ? ' end' : '') + '"><button type="button" class="tour-skip" data-tour="skip">' + (i === n - 1 ? 'Прибрати приклади' : 'Пропустити') + '</button>' +
       (i > 0 ? '<button type="button" class="tour-back" data-tour="back">Назад</button>' : '') +
       '<button type="button" class="tour-go" data-tour="next">' + (i === n - 1 ? 'Готово ✓' : 'Далі →') + '</button></div></div>';
-    el.querySelector(".tour-go").focus({preventScroll:true});
+    tour.wantFocus = true;
     tourPlace();
   }
   // runs every frame while the tour is open: the page under it re-renders and scrolls, and the spotlight follows
@@ -2820,14 +2861,15 @@ body:not(.on-browse) .brand .lede{display:none}
     });
     for (var k = boxes.length; k < rings.length; k++) rings[k].remove();
     mask.setAttribute("d", d);
-    if (!boxes.length){ tip.className = "tour-tip float"; tip.style.left = Math.round((W - tw)/2) + "px"; tip.style.top = Math.round((H - th)/2) + "px"; tip.style.visibility = ""; return; }
+    if (!boxes.length){ tip.className = "tour-tip float"; tip.style.left = Math.round((W - tw)/2) + "px"; tip.style.top = Math.round((H - th)/2) + "px"; tip.style.visibility = ""; tourFocus(tip); return; }
     var a = boxes[boxes.length - 1], cx = (a.l + a.r)/2, gap = 16, below = a.b + gap + th <= H - 8, above = a.t - gap - th >= 8;
     var x = Math.min(Math.max(12, cx - tw/2), W - tw - 12), y, cls;
     if (below){ y = a.b + gap; cls = "below"; } else if (above){ y = a.t - gap - th; cls = "above"; }
     else { cls = "float"; y = Math.min(Math.max(8, a.t), H - th - 8);   // a short screen: the tip goes beside the target, or over the bottom edge when there is no room at all
       if (a.r + gap + tw <= W - 8) x = a.r + gap; else if (a.l - gap - tw >= 8) x = a.l - gap - tw; else y = H - th - 12; }
-    tip.className = "tour-tip " + cls; tip.style.left = Math.round(x) + "px"; tip.style.top = Math.round(y) + "px"; tip.style.setProperty("--ax", Math.round(Math.min(Math.max(18, cx - x - 7), tw - 32)) + "px"); tip.style.visibility = "";
+    tip.className = "tour-tip " + cls; tip.style.left = Math.round(x) + "px"; tip.style.top = Math.round(y) + "px"; tip.style.setProperty("--ax", Math.round(Math.min(Math.max(18, cx - x - 7), tw - 32)) + "px"); tip.style.visibility = ""; tourFocus(tip);
   }
+  function tourFocus(tip){ if (!tour || !tour.wantFocus) return; tour.wantFocus = false; var g = tip.querySelector(".tour-go"); if (g) g.focus({preventScroll:true}); }
   $("tourAgain").addEventListener("click", function(){ tourStart(); });
 })();
 </script>
