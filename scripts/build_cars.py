@@ -15,7 +15,7 @@ COLUMNS = ["id", "starred", "tags", "name", "year", "fuel", "body", "size", "pri
            "phev_electric_share_pct", "insurance_usd", "servicing_usd", "repairs_usd", "tyres_usd", "hp",
            "accel_0_100_s", "drive", "engine", "battery_kwh", "range_km", "range_official_km", "range_standard", "clearance_mm", "seats", "length_m",
            "notes", "new_price_usd", "engine_cc", "lux_tax_max_age", "brand", "model", "generation",
-           "modification", "gearbox"]
+           "modification", "gearbox", "ria"]
 
 
 INTERNAL_TAGS = {"мало даних"}  # службовий тег шару (нова модель з RIA), на сайт не йде
@@ -240,16 +240,24 @@ def fill_lux_tax(out):
     return n
 
 
+def ria_ids(brand_id, m, g):
+    """id AUTO.RIA для посилання на пошук: «марка.модель.покоління;покоління» (порожньо, якщо марки чи моделі немає)."""
+    if not brand_id or not m["ria_model_id"]:
+        return ""
+    return f"{brand_id}.{m['ria_model_id']}.{g['ria_generation_ids']}"
+
+
 def build():
     models = load("models.csv", "model_key")
     gens = load("generations.csv", "generation_id")
     engines = load("engines.csv", "engine_id")
     own = load("ownership.csv", "engine_id")
+    brands = {b: r["ria_brand_id"] for b, r in load("brands.csv", "brand").items()}
     out = []
     for y in csv.DictReader(open(CAT / "years.csv", encoding="utf-8")):
         e = engines[y["engine_id"]]; g = gens[e["generation_id"]]; m = models[g["model_key"]]
         row = {**e, **own[y["engine_id"]], **y, "tags": public_tags(g["tags"]), "brand": m["brand"], "model": m["model"],
-               "generation": g["generation"]}
+               "generation": g["generation"], "ria": ria_ids(brands.get(m["brand"], ""), m, g)}
         if y["overrides"]:
             row.update(json.loads(y["overrides"]))
         out.append({**{c: row[c] for c in COLUMNS}, "_engine": y["engine_id"]})
