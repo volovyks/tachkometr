@@ -1015,13 +1015,14 @@ h2 .hq{vertical-align:.25em}
     return Math.round(uah / RATES.UAH);
   }
   function cost(c, k){ if (k === "maint") return maintCost(c); if (k === "ins"){ var o = osagoUsd(c); if (o !== null) return o; } return isAuto(c, k) ? ruleCost(c, k) : +c[k] || 0; }
+  function winterRange(c){ return Math.round(c.range * 0.7 / 10) * 10; }
   function insNote(c){ return osagoUsd(c) !== null ? " (ОСЦПВ)" : isAuto(c, "ins") ? " (оцінка)" : ""; }
   // ---- car data: read from cars.csv, the table served with this page ----
   var CSV_COLS = {id:"id", name:"name", year:"year", fuel:"fuel", body:"body", size:"size", price_usd:"value", price_checked:"checked", depreciation_pct_per_year:"dep", buying_cost_usd:"swap",
     fuel_use_per_100km:"cons", phev_kwh_per_100km:"consE", phev_electric_share_pct:"evShare", insurance_usd:"ins", servicing_usd:"maint", repairs_usd:"rep", tyres_usd:"tires",
-    hp:"hp", accel_0_100_s:"acc", drive:"drive", engine:"engine", battery_kwh:"batt", range_km:"range", clearance_mm:"clear", seats:"seats", length_m:"len", new_price_usd:"newPrice", engine_cc:"cc", lux_tax_max_age:"luxAge", brand:"brand", model:"model", generation:"gen", modification:"mod", gearbox:"gear"};
-  var CSV_ORDER = ["id","starred","tags","name","year","fuel","body","size","price_usd","price_checked","depreciation_pct_per_year","buying_cost_usd","fuel_use_per_100km","phev_kwh_per_100km","phev_electric_share_pct","insurance_usd","servicing_usd","repairs_usd","tyres_usd","hp","accel_0_100_s","drive","engine","battery_kwh","range_km","clearance_mm","seats","length_m","notes","new_price_usd","engine_cc","lux_tax_max_age","brand","model","generation","modification","gearbox"];
-  var TEXT_KEYS = {id:1, name:1, fuel:1, body:1, size:1, drive:1, engine:1, checked:1, brand:1, model:1, gen:1, mod:1, gear:1};
+    hp:"hp", accel_0_100_s:"acc", drive:"drive", engine:"engine", battery_kwh:"batt", range_km:"range", range_official_km:"rangeOff", range_standard:"rangeStd", clearance_mm:"clear", seats:"seats", length_m:"len", new_price_usd:"newPrice", engine_cc:"cc", lux_tax_max_age:"luxAge", brand:"brand", model:"model", generation:"gen", modification:"mod", gearbox:"gear"};
+  var CSV_ORDER = ["id","starred","tags","name","year","fuel","body","size","price_usd","price_checked","depreciation_pct_per_year","buying_cost_usd","fuel_use_per_100km","phev_kwh_per_100km","phev_electric_share_pct","insurance_usd","servicing_usd","repairs_usd","tyres_usd","hp","accel_0_100_s","drive","engine","battery_kwh","range_km","range_official_km","range_standard","clearance_mm","seats","length_m","notes","new_price_usd","engine_cc","lux_tax_max_age","brand","model","generation","modification","gearbox"];
+  var TEXT_KEYS = {rangeStd:1, id:1, name:1, fuel:1, body:1, size:1, drive:1, engine:1, checked:1, brand:1, model:1, gen:1, mod:1, gear:1};
   var NOTES = {};
   function parseCSV(text){
     var rows = [], row = [], f = "", q = false, i = 0, ch;
@@ -1273,6 +1274,11 @@ h2 .hq{vertical-align:.25em}
       ["Кліренс", c.clear > 0 ? c.clear + " мм" : dash], ["Місць", c.seats > 0 ? String(c.seats) : dash], ["Довжина", c.len > 0 ? plain(c.len) + " м" : dash],
       ["Клас", classLabel(c)], ["Марка", brandOf(c) + " (" + (COUNTRY_UA[countryOf(c)] || countryOf(c)) + ")"]
     ];
+    if (c.fuel === "ev" && c.range > 0){ // real mixed range is the main figure; official cycle and a winter estimate (about -30%) go under it
+      var rAt = 8, extra = [["Взимку (оцінка)", "≈ " + winterRange(c) + " км"]];
+      if (c.rangeOff > 0) extra.unshift(["Офіційний запас ходу", c.rangeOff + " км" + (c.rangeStd ? " (" + c.rangeStd + ")" : "")]);
+      carData.splice.apply(carData, [rAt, 0].concat(extra));
+    }
     var ria = riaLink(c);
     var q = encodeURIComponent(label(c).replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim());
     $("dtBody").innerHTML =
@@ -1853,6 +1859,7 @@ h2 .hq{vertical-align:.25em}
       ["Потужність", function(c){ return c.hp > 0 ? c.hp : null; }, function(v){ return v ? v + " к.с." : dash; }, "high"],
       ["0–100 км/год", function(c){ return c.acc > 0 ? c.acc : null; }, function(v){ return v ? plain(v) + " с" : dash; }, "low"],
       ["Запас ходу", function(c){ return c.range > 0 ? c.range : null; }, function(v){ return v ? v + " км" : dash; }, "high"],
+      ["Запас ходу взимку", function(c){ return c.fuel === "ev" && c.range > 0 ? winterRange(c) : null; }, function(v){ return v ? "≈ " + v + " км" : dash; }, "high"],
       ["Кліренс", function(c){ return c.clear > 0 ? c.clear : null; }, function(v){ return v ? v + " мм" : dash; }, "high"],
       ["Місць", function(c){ return c.seats > 0 ? c.seats : null; }, function(v){ return v ? String(v) : dash; }, "high"]
     ];

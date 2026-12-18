@@ -12,7 +12,7 @@ CAT = ROOT / "data" / "catalog"
 COLUMNS = ["id", "starred", "tags", "name", "year", "fuel", "body", "size", "price_usd", "price_checked",
            "depreciation_pct_per_year", "buying_cost_usd", "fuel_use_per_100km", "phev_kwh_per_100km",
            "phev_electric_share_pct", "insurance_usd", "servicing_usd", "repairs_usd", "tyres_usd", "hp",
-           "accel_0_100_s", "drive", "engine", "battery_kwh", "range_km", "clearance_mm", "seats", "length_m",
+           "accel_0_100_s", "drive", "engine", "battery_kwh", "range_km", "range_official_km", "range_standard", "clearance_mm", "seats", "length_m",
            "notes", "new_price_usd", "engine_cc", "lux_tax_max_age", "brand", "model", "generation",
            "modification", "gearbox"]
 

@@ -32,7 +32,7 @@ def slug(s):
 GEN_COLS = ["tags"]
 ENGINE_COLS = ["fuel", "body", "size", "engine", "engine_cc", "hp", "gearbox", "drive",
                "fuel_use_per_100km", "phev_kwh_per_100km", "phev_electric_share_pct",
-               "battery_kwh", "range_km", "accel_0_100_s", "clearance_mm", "seats", "length_m",
+               "battery_kwh", "range_km", "range_official_km", "range_standard", "accel_0_100_s", "clearance_mm", "seats", "length_m",
                "lux_tax_max_age", "depreciation_pct_per_year"]
 OWN_COLS = ["insurance_usd", "servicing_usd", "tyres_usd", "notes"]
 YEAR_COLS = ["id", "starred", "name", "year", "price_usd", "price_checked", "buying_cost_usd",
