@@ -49,6 +49,11 @@ body{margin:0; background:var(--bg); color:var(--ink); font-family:"Archivo","He
 body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg)}
 
 
+/* accessibility: one visible focus ring everywhere, text only for screen readers, the tab row */
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.sr{position:absolute!important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0}
+.tabl{display:flex; gap:inherit; flex:1 1 auto; min-width:0}
+.cmp thead th button.nm{display:inline; background:none; border:0; padding:0; margin:0; font:inherit; color:inherit; text-align:inherit; cursor:pointer}
 @media (prefers-reduced-motion:no-preference){ .rbar i{transition:width .25s ease} }
 
 .wrap{max-width:1280px; margin:0 auto; padding:2.5rem 1.25rem 4rem}
@@ -59,7 +64,7 @@ body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-in
 .controls{grid-area:controls} .viz{grid-area:viz}
 @media (min-width:1000px){
   .layout{grid-template-columns:minmax(0,5fr) minmax(0,7fr); grid-template-areas:"controls viz"; gap:2rem 3rem; align-items:start}
-  .viz{position:sticky; top:calc(1.25rem + env(safe-area-inset-top,0px)); max-height:calc(100dvh - 2.5rem); overflow-y:auto; padding-right:.5rem}
+  .viz{position:sticky; top:calc(1.25rem + env(safe-area-inset-top,0px)); max-height:calc(100vh - 2.5rem); max-height:calc(100dvh - 2.5rem); overflow-y:auto; padding-right:.5rem}
 }
 h2{margin:0 0 .35rem; font-size:1.05rem; font-weight:600}
 .sub{margin:0 0 1rem; color:var(--muted); font-size:.9rem; max-width:64ch}
@@ -217,13 +222,13 @@ a.est{text-decoration:underline dotted; text-underline-offset:2px} a.est:hover{c
 .dt .dttags > label{font-size:.85rem; font-weight:600; color:var(--muted); margin:.2rem 0 .4rem}
 .dt .dttags > label .muted{font-weight:400}
 /* user tags: a soft tint of one of eight hues, picked from the tag's text so a tag keeps its colour everywhere */
-.utag{--tc:var(--c1); display:inline-flex; align-items:center; gap:.3rem; font-size:.72rem; line-height:1.3; padding:.08rem .5rem; border-radius:999px; color:var(--ink); background:color-mix(in srgb, var(--tc) 18%, transparent); border:1px solid color-mix(in srgb, var(--tc) 55%, transparent); margin-left:.35rem; vertical-align:middle; white-space:nowrap}
+.utag{--tc:var(--c1); display:inline-flex; align-items:center; gap:.3rem; font-size:.72rem; line-height:1.3; padding:.08rem .5rem; border-radius:999px; color:var(--ink); background:var(--grid); background:color-mix(in srgb, var(--tc) 18%, transparent); border:1px solid var(--grid); border:1px solid color-mix(in srgb, var(--tc) 55%, transparent); margin-left:.35rem; vertical-align:middle; white-space:nowrap}
 .utag::before{content:""; width:.45rem; height:.45rem; border-radius:50%; background:var(--tc); flex:none}
 .tagbox{display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; min-height:2.75rem; padding:.35rem .5rem; border:1px solid var(--field-border); border-radius:8px; background:var(--field); cursor:text}
-.tagbox:focus-within{border-color:var(--ink); box-shadow:0 0 0 3px color-mix(in srgb, var(--ink) 12%, transparent)}
+.tagbox:focus-within{border-color:var(--ink); box-shadow:0 0 0 3px rgba(128,128,128,.18); box-shadow:0 0 0 3px color-mix(in srgb, var(--ink) 12%, transparent)}
 .tagbox .utag{margin:0; font-size:.82rem; padding:.2rem .3rem .2rem .55rem}
 .tagbox .utag button{display:inline-grid; place-items:center; width:1.15rem; height:1.15rem; padding:0; border:0; border-radius:50%; background:transparent; color:var(--muted); font-size:.95rem; line-height:1; cursor:pointer}
-.tagbox .utag button:hover{background:color-mix(in srgb, var(--tc) 35%, transparent); color:var(--ink)}
+.tagbox .utag button:hover{background:var(--grid); background:color-mix(in srgb, var(--tc) 35%, transparent); color:var(--ink)}
 .tagbox input{flex:1 1 8rem; min-width:6rem; border:0; outline:0; background:transparent; color:var(--ink); font:inherit; font-size:.9rem; padding:.25rem .15rem}
 .tagsugg{display:flex; flex-wrap:wrap; gap:.3rem; margin-top:.45rem; align-items:center; font-size:.78rem; color:var(--muted)}
 .tagsugg button.utag{margin:0; cursor:pointer; font:inherit; font-size:.78rem; opacity:.8}
@@ -299,7 +304,7 @@ a.est{text-decoration:underline dotted; text-underline-offset:2px} a.est:hover{c
 .browse{display:grid; grid-template-columns:minmax(0,1fr); gap:1rem}
 @media (min-width:900px){
   .browse{grid-template-columns:320px minmax(0,1fr); gap:2.5rem; align-items:start}
-  .bside{position:sticky; top:4.2rem; max-height:calc(100dvh - 5rem); overflow-y:auto; padding-right:.4rem}
+  .bside{position:sticky; top:4.2rem; max-height:calc(100vh - 5rem); max-height:calc(100dvh - 5rem); overflow-y:auto; padding-right:.4rem}
   .bmain .lhead{margin-top:0; padding-top:0; border-top:0}
 }
 @media (min-width:1100px){
@@ -372,12 +377,12 @@ h2 .hq{vertical-align:.25em}
 #hpop p{margin:0}
 #hpop a{display:inline-block; margin-top:.45rem; color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:2px}
 .how p.flash{animation:howflash 2s ease}
-@keyframes howflash{0%,40%{background:color-mix(in srgb, var(--accent) 30%, transparent)} 100%{background:transparent}}
+@keyframes howflash{0%,40%{background:rgba(230,180,34,.30); background:color-mix(in srgb, var(--accent) 30%, transparent)} 100%{background:transparent}}
 .how p{scroll-margin:5rem; border-radius:6px}
-@media (prefers-reduced-motion:reduce){ .how p.flash{animation:none; background:color-mix(in srgb, var(--accent) 25%, transparent)} }
+@media (prefers-reduced-motion:reduce){ .how p.flash{animation:none; background:rgba(230,180,34,.25); background:color-mix(in srgb, var(--accent) 25%, transparent)} }
 .dt .gborow{margin:-.4rem 0 1rem; font-size:.85rem; color:var(--muted)} .dt .gborow strong{color:var(--ink); font-weight:600; margin-right:.3rem}
 .gbonote{margin:.35rem 0 0; font-size:.76rem; line-height:1.35}
-.how .howsum{margin:1rem 0 0; padding:.8rem 1rem; border-radius:10px; background:color-mix(in srgb, var(--accent) 14%, transparent); font-size:.95rem; scroll-margin:5rem}
+.how .howsum{margin:1rem 0 0; padding:.8rem 1rem; border-radius:10px; background:rgba(230,180,34,.14); background:color-mix(in srgb, var(--accent) 14%, transparent); font-size:.95rem; scroll-margin:5rem}
 .how .howsum ul{margin:.4rem 0 0; padding-left:1.1rem} .how .howsum li{margin:.15rem 0}
 .how .howsum.flash{animation:howflash 2s ease}
 /* chevrons for things that expand */
@@ -484,7 +489,7 @@ body:not(.on-browse) .brand .lede{display:none}
   .fbtab{display:none}
   .fbhead{display:inline-block; margin-top:.45rem; padding:.25rem .7rem; border:1px solid rgba(255,255,255,.3); border-radius:999px; color:#F4F1E6; font-size:.8rem; font-weight:600; text-decoration:none}
 }
-.list li.starred{background:color-mix(in srgb, var(--accent) 7%, transparent)}
+.list li.starred{background:rgba(230,180,34,.07); background:color-mix(in srgb, var(--accent) 7%, transparent)}
 .list li.lsep{display:block; padding:.7rem 0 .3rem; border:0; background:none; font-size:.72rem; font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
 .list li.lsep:first-child{padding-top:.2rem}
 
@@ -494,7 +499,7 @@ body:not(.on-browse) .brand .lede{display:none}
 .vpicker .chips .lbl{flex-basis:auto; min-width:5.2rem; margin:0 .2rem 0 0; font-weight:600; color:var(--ink)}
 .ychart{margin:.1rem 0 .6rem}
 .ybars em{font-style:normal; font-size:.62rem; color:var(--muted); font-variant-numeric:tabular-nums}
-.ybars button.low em{color:#2E7D4F; font-weight:700}
+.ybars button.low em{color:var(--f-hybrid); font-weight:700}
 .ybars{height:8.4rem}
 .list li.mrow{grid-template-columns:minmax(0,1fr) auto}
 .list li.mrow .row{grid-template-columns:minmax(0,1fr)}
@@ -518,7 +523,7 @@ body:not(.on-browse) .brand .lede{display:none}
 .ybars small{font-size:.62rem; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
 @media (min-width:700px){ .ybars small{font-size:.7rem} .ybars span{font-size:.78rem} .ybars em{font-size:.7rem} }
 .ybars span{font-size:.72rem; font-variant-numeric:tabular-nums}
-.ybars button.low i{background:#2E7D4F}
+.ybars button.low i{background:var(--f-hybrid)}
 .ybars button[aria-pressed="true"]{background:var(--bg); box-shadow:inset 0 0 0 1.5px var(--field-border)}
 .ybars button[aria-pressed="true"]:not(.low) i{background:var(--ink)}
 .ybars button[aria-pressed="true"] span{font-weight:700}
@@ -587,7 +592,7 @@ body:not(.on-browse) .brand .lede{display:none}
 .adv > summary h2::after{content:""; width:.45em; height:.45em; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .15s}
 .adv[open] > summary h2::after{transform:rotate(-135deg) translateY(-1px)}
 .adv[open] > summary{margin-bottom:1rem}
-.f.chg .field, .f.chg .segs{box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent)}
+.f.chg .field, .f.chg .segs{box-shadow:0 0 0 2px rgba(230,180,34,.55); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent)}
 .f.chg > label, .chkrow.chg span{color:var(--ink); font-weight:600}
 .defb{display:inline-block; align-self:flex-start; margin-top:.35rem; padding:0; border:0; background:none; color:var(--muted); font:inherit; font-size:.76rem; cursor:pointer; text-decoration:underline dotted; text-underline-offset:2px}
 .defb:hover{color:var(--ink)}
@@ -684,7 +689,7 @@ body:not(.on-browse) .brand .lede{display:none}
   .list .price{font-size:.88rem; text-align:right}
   .fhint{font-size:.74rem}
   /* 5 full-screen car card */
-  dialog.details{max-width:100vw; width:100vw; max-height:100dvh; height:100dvh; margin:0; border:0; border-radius:0; box-shadow:none}
+  dialog.details{max-width:100vw; width:100vw; max-height:100%; height:100%; max-height:100dvh; height:100dvh; margin:0; border:0; border-radius:0; box-shadow:none}
   .dt{padding:0 1rem 1.25rem}
   .dtbar{display:flex; align-items:center; gap:.6rem; position:sticky; top:0; z-index:2; margin:0 -1rem .9rem; padding:.55rem 1rem; padding-top:calc(.55rem + env(safe-area-inset-top,0px)); background:var(--surface); border-bottom:1px solid var(--line)}
   .dtbn{flex:1 1 auto; min-width:0; font-weight:650; font-size:.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
@@ -725,7 +730,7 @@ body:not(.on-browse) .brand .lede{display:none}
   .filters{margin:0}
   .filters:not([open]){display:none}
   .filters summary{display:none}
-  .filters[open]{position:absolute; left:.75rem; right:.75rem; top:calc(100% + .3rem); max-height:min(70vh, calc(100dvh - 9rem)); overflow-y:auto; overflow-x:hidden; padding:.8rem .9rem .3rem; box-shadow:0 12px 32px rgba(0,0,0,.18); z-index:11}
+  .filters[open]{position:absolute; left:.75rem; right:.75rem; top:calc(100% + .3rem); max-height:70vh; max-height:min(70vh, calc(100dvh - 9rem)); overflow-y:auto; overflow-x:hidden; padding:.8rem .9rem .3rem; box-shadow:0 12px 32px rgba(0,0,0,.18); z-index:11}
   .fdone{display:block; position:sticky; bottom:-.3rem; margin:0; padding:.55rem 0 .7rem; background:var(--surface); border-top:1px solid var(--line)}
   .fdone{display:flex !important; gap:.5rem}
   .fdone .btn{display:block; box-sizing:border-box; flex:1 1 auto; padding:.6rem; font-weight:600}
@@ -821,10 +826,10 @@ body:not(.on-browse) .brand .lede{display:none}
 </div></header>
 <main class="wrap">
 
-  <nav class="tabs" role="tablist" aria-label="Розділи">
+  <nav class="tabs" aria-label="Розділи"><div class="tabl" role="tablist" aria-label="Розділи">
     <button type="button" role="tab" id="tab-browse" data-tab="browse" aria-selected="true" aria-controls="pane-browse"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></span><span>Каталог</span></button>
     <button type="button" role="tab" id="tab-compare" data-tab="compare" aria-selected="false" aria-controls="pane-compare"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><span>Порівняння</span><span class="badge" id="tabCount"></span></button>
-    <button type="button" role="tab" id="tab-settings" data-tab="settings" aria-selected="false" aria-controls="pane-settings"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span><span>Налаштування</span></button>
+    <button type="button" role="tab" id="tab-settings" data-tab="settings" aria-selected="false" aria-controls="pane-settings"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span><span>Налаштування</span></button></div>
       <a class="fbtab" data-fb data-goatcounter-click="feedback" data-goatcounter-title="Відгук" href="#" target="_blank" rel="noopener" hidden><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg>Залишити відгук</a>
   </nav>
     <section class="pane" id="pane-browse" role="tabpanel" aria-labelledby="tab-browse">
@@ -847,7 +852,7 @@ body:not(.on-browse) .brand .lede{display:none}
           </details>
         </div>
         <div class="bmain">
-          <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount"></span><button type="button" class="freset" data-freset hidden>Скинути фільтри</button></h3>
+          <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount" role="status"></span><button type="button" class="freset" data-freset hidden>Скинути фільтри</button></h3>
             <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="pop">Популярність</option><option value="total" id="bsortTotal">Вартість/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
           <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель, у картці оберете покоління, модифікацію й рік. Версії, додані до порівняння, стоять угорі. ≈ — ціну ще не звіряли з оголошеннями.</p>
           <div id="carList"><div id="restList"><div class="skel" aria-hidden="true"><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div></div></div></div>
@@ -863,7 +868,7 @@ body:not(.on-browse) .brand .lede{display:none}
         <p class="ejoke">Тут порожньо, як на парковці о п’ятій ранку.</p>
         <p class="ehint">Відкрийте кілька моделей у Каталозі й додайте до порівняння версії, що подобаються, і ТачкоМетр порахує, у скільки кожна обійдеться за рік і за весь час володіння.</p>
         <button type="button" class="btn primary ib" data-goto="browse"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>Перейти до Каталогу</button></div>
-      <div class="viz" id="vizArea" aria-live="polite">
+      <div class="viz" id="vizArea">
       <div class="sharednote full" id="sharedNote" hidden><span id="sharedNoteText"></span> <button type="button" class="linkb" id="sharedUndo"></button> <button type="button" class="linkb" id="sharedOk" aria-label="Закрити"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
       <div class="cmpbar full" id="cmpBar">
         <div class="cbg"><span class="cbl">Володіння, років</span><div class="segs" role="group" aria-label="Скільки років володітимете"><button type="button" data-years="1">1</button><button type="button" data-years="2">2</button><button type="button" data-years="3">3</button><button type="button" data-years="4">4</button><button type="button" data-years="5">5</button><button type="button" data-years="7">7</button><button type="button" data-years="10">10</button></div></div>
@@ -941,7 +946,7 @@ body:not(.on-browse) .brand .lede{display:none}
           </div>
         </div>
         <details class="panel adv" id="pricePanel">
-          <summary><h2><svg class="i hi" aria-hidden="true"><use href="#i-fuel"/></svg>Ціни на пальне та електрику</h2><span class="saved" id="priceSum">Ціни в Україні на грудень 2026. Змініть, якщо платите інакше.</span></summary>
+          <summary><h2><svg class="i hi" aria-hidden="true"><use href="#i-fuel"/></svg>Ціни на пальне та електрику</h2><span class="saved" id="priceSum">Ціни в Україні на <span data-dv="asOfMonth">грудень 2026</span>. Змініть, якщо платите інакше.</span></summary>
           <h3 class="subh">Пальне</h3>
           <div class="grid">
             <div class="f"><label for="fuelPrice">Бензин</label><div class="field"><input id="fuelPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="л">$/л</span></div></div>
@@ -980,7 +985,7 @@ body:not(.on-browse) .brand .lede{display:none}
           <p id="how-ins"><strong>Страховка.</strong> Обов’язкова «автоцивілка» (ОСЦПВ) за київськими цінами 2026 року залежить від об’єму двигуна: до 1,6 л — <span data-dv="os1"></span> грн, до 2,0 л — <span data-dv="os2"></span> грн, до 3,0 л — <span data-dv="os3"></span> грн, більше — <span data-dv="os4"></span> грн на рік; електромобілі — <span data-dv="osEv"></span> грн. Якщо об’єм двигуна невідомий (таких авто кілька десятків), страховку оцінюємо від ціни авто. КАСКО можна додати в налаштуваннях: міні-КАСКО (лише крадіжка, повне знищення, стихія) — ≈<span data-dv="kaskoMini"></span> на рік; повне КАСКО — ≈<span data-dv="kaskoPct"></span>% ціни авто щороку, тож дешевшає разом з авто. Наприклад, авто за <span data-dv="depBuy"></span>: повне КАСКО ≈<span data-dv="kaskoEx"></span> у перший рік.</p>
           <p id="how-tires"><strong>Шини.</strong> У вас два комплекти, літній і зимовий, і кожен стоїть на авто пів року. Ціна комплекту з чотирьох шин залежить від розміру коліс, тобто від класу авто: від ≈<span data-dv="tyreMin"></span> для малих авто до ≈<span data-dv="tyreMax"></span> для великих позашляховиків і пікапів (шини середнього бренду, ціни кінця 2026 року). Для авто, які новими коштували понад <span data-dv="tyreUp"></span>, беремо на розмір більше, для електромобілів шини на 15% дорожчі. Один комплект служить ≈<span data-dv="tyreLife"></span> км (в електромобіля ≈<span data-dv="tyreLifeEv"></span> км, бо він важчий), але навіть без пробігу шини старіють і їх міняють років за 7. Плюс дві перевзувки на рік, вони від пробігу не залежать. Наприклад, компактне авто, комплект <span data-dv="tyreSet"></span>: за ваших <span data-dv="km"></span> км знос ≈<span data-dv="tyreWear"></span> + перевзувка <span data-dv="tyreSwap"></span> = ≈<span data-dv="tyreYr"></span> на рік.</p>
           <p id="how-gbo"><strong>Газ (ГБО).</strong> Газ дешевший за бензин, але його йде на 20% більше, тож зараз їзда на газі дешевша лише на ≈<span data-dv="gboSave"></span>%. Якщо ГБО вже стоїть, рахуємо дешевше пальне і обслуговування газової системи (≈<span data-dv="gboService"></span> на рік за <span data-dv="ref"></span> км). Якщо тільки збираєтеся ставити, додаємо установку із сертифікацією та перереєстрацією: ≈<span data-dv="gboCost"></span>, а для моторів із безпосереднім уприскуванням (TSI, GDI тощо) ≈<span data-dv="gboCostDI"></span>. Установка ділиться на роки володіння, тож за малих пробігів і коротких строків володіння ГБО часто не окупається. Для дизелів, гібридів і електромобілів нічого не змінюється.</p>
-          <p id="how-tax"><strong>Податок на розкіш</strong> — ≈<span data-dv="lux"></span> на рік (<span data-dv="luxUah"></span> грн). Його платять лише за моделі з офіційного переліку Мінекономіки на 2026 рік, і лише поки авто не старше, ніж указано в переліку для цієї моделі (зазвичай до 1–5 років). Якщо моделі в переліку немає, податку немає, хоч би скільки авто коштувало. Коли авто постаршає, податок зникає, тому ми рахуємо його лише за ті роки, коли він справді є. Авто з позначкою «оцінка» шукаємо в переліку за маркою, моделлю, версією, пальним і об’ємом.</p>
+          <p id="how-tax"><strong>Податок на розкіш</strong> — ≈<span data-dv="lux"></span> на рік (<span data-dv="luxUah"></span> грн). Його платять лише за моделі з офіційного переліку Мінекономіки на <span data-dv="luxYear">2026</span> рік, і лише поки авто не старше, ніж указано в переліку для цієї моделі (зазвичай до 1–5 років). Якщо моделі в переліку немає, податку немає, хоч би скільки авто коштувало. Коли авто постаршає, податок зникає, тому ми рахуємо його лише за ті роки, коли він справді є. Авто з позначкою «оцінка» шукаємо в переліку за маркою, моделлю, версією, пальним і об’ємом.</p>
           <p id="how-assume"><strong>Що однакове для всіх авто:</strong> <span id="builtInText"></span></p>
           <p id="how-data"><strong>Звідки дані.</strong> <span id="coverage2"></span>Ціни авто — з оголошень на AUTO.RIA; якщо ціну ще не звірено з оголошеннями, біля неї стоїть «≈». Частину авто ми розібрали вручну, решту додали з AUTO.RIA, і в їхній картці біля цифр стоїть позначка «оцінка»: витрату пального, знецінення й ремонти для них оцінено за загальними правилами (пальне, вік, марка, об’єм і потужність двигуна), а не за даними саме цієї моделі. Різні мотори одного покоління на одному пальному там часто мають одну ціну, бо AUTO.RIA не ділить ціни за об’ємом. Для всіх авто страховку рахуємо за тарифом «автоцивілки» від об’єму двигуна, шини — за розміром коліс, ТО — за класом і маркою, разові витрати — за правилами (пенсійний збір від ціни авто), податок на розкіш — за переліком Мінекономіки.</p>
           <p id="how-ua"><strong>Що не враховано:</strong> техогляд (для приватних авто в Україні його немає), кредит (рахуємо купівлю за готівку), інфляція й зростання цін на пальне та ремонти (усі суми в сьогоднішніх грошах), ваш час і зручність.</p>
@@ -988,10 +993,10 @@ body:not(.on-browse) .brand .lede{display:none}
       </div>
     </section>
 
-  <dialog class="details" id="details" aria-label="Деталі авто"><div class="dt" id="dtBody"></div>
+  <dialog class="details" id="details" aria-labelledby="dtTitle"><div class="dt" id="dtBody"></div>
   </dialog>
 
-  <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на 16 грудня 2026 року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a><span id="fbWrap" hidden><a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
+  <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на <span data-dv="asOfDay">16 грудня 2026</span> року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a><span id="fbWrap" hidden><a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
 </main>
 <script>
 (function(){
@@ -1109,8 +1114,30 @@ body:not(.on-browse) .brand .lede{display:none}
       if (RATES[cu["default"]]) DEFAULTS.currency = cu["default"];
       if (typeof cu.note === "string") RATES_NOTE = cu.note;
     }
+    applyLaw(d.law);
+    if (typeof d.updated === "string") PRICES_ASOF = d.updated;
     return true;
   }
+  // amounts set by law in hryvnias: they change on 1 January, so each year has its own line and the site takes the line for today's year
+  var LAW = {luxListYear:2026, luxTaxUah:25000};
+  function lawFor(byYear, year){ var best = null; Object.keys(byYear || {}).forEach(function(y){ if (+y <= year && (best === null || +y > +best)) best = y; }); return best === null ? null : byYear[best]; }
+  function applyLaw(law){
+    if (!law || typeof law !== "object") return;
+    if (isFinite(+law.luxListYear) && +law.luxListYear > 0) LAW.luxListYear = +law.luxListYear;
+    if (isFinite(+law.luxTaxUah) && +law.luxTaxUah > 0){ LAW.luxTaxUah = +law.luxTaxUah; DEFAULTS.shared.luxTax = Math.round(LAW.luxTaxUah / RATES.UAH); }
+    // the luxury-tax threshold of the list in use: 375 minimum wages on 1 January of the list's year
+    var ly = law.byYear && law.byYear[String(LAW.luxListYear)];
+    if (ly && isFinite(+ly.minWageUah)) DEFAULTS.shared.luxMin = Math.round(375 * +ly.minWageUah / RATES.UAH / 100) * 100;
+    var y = lawFor(law.byYear, new Date().getFullYear()), k = Array.isArray(law.pensionLivingWages) ? law.pensionLivingWages.map(Number) : null;
+    // pension levy bands: 165 and 290 living wages (for able-bodied persons) on 1 January of the year the car is registered
+    if (y && isFinite(+y.livingWageUah) && k && k.length === 2 && k.every(isFinite)) DEFAULTS.shared.pensionUah = k.map(function(n){ return n * +y.livingWageUah; });
+  }
+  // the date of the fuel prices and exchange rates, from defaults.json "updated"
+  var PRICES_ASOF = "2026-12-16";
+  var MONTHS_GEN = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+  var MONTHS_NOM = ["січень","лютий","березень","квітень","травень","червень","липень","серпень","вересень","жовтень","листопад","грудень"];
+  function asOf(kind){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(PRICES_ASOF); if (!m) return "";
+    return kind === "month" ? MONTHS_NOM[+m[2] - 1] + " " + m[1] : +m[3] + " " + MONTHS_GEN[+m[2] - 1] + " " + m[1]; }
   function describeBuiltIn(){
     var b = (typeof state !== "undefined" && state && state.shared) || DEFAULTS.shared;
     $("builtInText").textContent = "найважливіше з них — дохідність депозиту, з яким порівнюємо: " + plain(b.rate) + "% на рік (якби поставити 0% чи 9%, сума за рік змінилася б у середньому на ≈10%, а дорогі авто піднялися б чи опустилися в рейтингу). Решта впливає мало: при купівлі ви разово витрачаєте " + money(b.swapIce) + " (переоформлення й перші дрібниці), для електромобіля чи плагін-гібрида " + money(b.swapEv) + ", бо сюди входить домашня зарядна станція; при продажу втрачаєте " + plain(b.sellPct) + "% ціни на торгу чи перекупі; електромобіль бере з розетки на ≈" + plain(b.evExtra) + "% більше за паспорт (втрати при зарядці й обігрів узимку); платних доріг і кредиту не рахуємо.";
@@ -1196,7 +1223,7 @@ body:not(.on-browse) .brand .lede{display:none}
     if (c.year > 0) return;
     var m = String(c.name).match(/\b(19|20)\d{2}\b/);
     if (m){ c.year = parseInt(m[0], 10); c.name = c.name.replace(m[0], "").replace(/\s{2,}/g, " ").replace(/\s+([,)])/g, "$1").replace(/\(\s*\)/g, "").trim(); }
-    else c.year = 2026;
+    else c.year = NOW_YEAR;
   }
   function label(c){ return c.name + (c.year > 0 ? " " + c.year : ""); }
   var DEFAULTS = {
@@ -1268,7 +1295,7 @@ body:not(.on-browse) .brand .lede{display:none}
     payback: ["Лінії показують, скільки грошей ви віддали за авто на кожен момент: ціна покупки й разові витрати, плюс пальне, страховка, обслуговування, ремонти й недоотриманий дохід від грошей, вкладених в авто. Де лінія дорожчого авто перетинає лінію дешевшого, там дорожче окупилося. Після продажу ви отримуєте назад його ринкову ціну мінус витрати на продаж, і кінцева точка — це скільки авто реально коштувало. Кінцева точка — це «Вартість на рік», помножена на строк володіння.", ""],
     kasko: ["Обов’язкову ОСЦПВ рахуємо завжди. КАСКО — добровільне: міні (≈{kaskoMini} на рік) або повне (≈{kaskoPct}% ціни авто на рік). Його зазвичай беруть на нові, дорогі чи кредитні авто.", "ins"],
     ins: ["Обов’язкова «автоцивілка» (ОСЦПВ). Ціна залежить від об’єму двигуна, від {os1} до {os4} грн на рік. Якщо обрано КАСКО, воно додається до цієї суми.", "ins"],
-    tax: ["Податок на розкіш: ≈{lux} на рік. Лише для моделей з переліку Мінекономіки 2026 року і лише поки авто молодше за вказаний там вік.", "tax"],
+    tax: ["Податок на розкіш: ≈{lux} на рік. Лише для моделей з переліку Мінекономіки {luxYear} року і лише поки авто молодше за вказаний там вік.", "tax"],
     rep: ["Позапланові ремонти на рік у середньому за час володіння. З віком ростуть на ≈{repGrow} щороку, але не більше {repCapPct}% ціни авто.", "rep"],
     maint: ["Планове ТО на рік за ваших {km} км: оливи, фільтри, рідини, свічки, гальма за регламентом. Залежить від розміру й марки авто, пального й того, де ви обслуговуєтесь: СТО, дилер чи самі.", "maint"],
     tires: ["Знос двох комплектів (літо й зима) за ваш пробіг плюс дві перевзувки на рік. Ціна комплекту залежить від розміру коліс, тобто від класу авто.", "tires"],
@@ -1414,7 +1441,7 @@ body:not(.on-browse) .brand .lede{display:none}
       oppEx: money(opp / N), oppFull: money(v0 * sh.rate / 100), evPct: plain(sh.evExtra), swapIce: money(sh.swapIce), park: money(sh.parkMonth*12), swapEv: money(sh.swapEv), sellPct: plain(sh.sellPct), swapYr: money(sh.swapIce / N),
       total4: money(4000), month4: money(4000/12),
       tyreSet: money(ti.set), tyreWear: money(ti.set * Math.max(km/ti.life, 2/TYRE_MAX_AGE)), tyreSwap: money(ti.swap), tyreYr: money(ti.set * Math.max(km/ti.life, 2/TYRE_MAX_AGE) + ti.swap),
-      tyreLife: TYRE_LIFE.toLocaleString("uk-UA"), tyreLifeEv: TYRE_LIFE_EV.toLocaleString("uk-UA"), tyreMin: money(TYRE_SET.small), tyreMax: money(TYRE_SET.big), evAdd: plain(sh.evExtra), phevPct: String(Math.round(sh.phevReal * 100)), phevEx: String(Math.round(60 * sh.phevReal)), tyreUp: money(60000), kaskoMini: money(sh.kaskoMini), repGrow: money(sh.repGrow), repCapPct: plain(sh.repCapPct), repCapMin: money(sh.repCapMin), maintEx: money(RULES.servicing.compact * (0.5 + 0.5*k)), maintExP: money(RULES.servicing.compact * RULES.servicing.premium * (0.5 + 0.5*k)), gboSave: String(Math.round((1 - (1 + sh.gboUse/100) * sh.lpgPrice / sh.fuelPrice) * 100)), gboService: money(sh.gboService), gboCost: money(sh.gboCost), gboCostDI: money(sh.gboCostDI), kaskoPct: plain(sh.kaskoPct), kaskoEx: money((v0 + v0 * (1 - Math.max(0.08, sh.depFloor/100)))/2 * sh.kaskoPct/100), luxUah: (Math.round(sh.luxTax * (state.rates && state.rates.UAH || 45.3) / 100) * 100).toLocaleString("uk-UA"), lux: money(sh.luxTax), luxMin: money(sh.luxMin),
+      tyreLife: TYRE_LIFE.toLocaleString("uk-UA"), tyreLifeEv: TYRE_LIFE_EV.toLocaleString("uk-UA"), tyreMin: money(TYRE_SET.small), tyreMax: money(TYRE_SET.big), evAdd: plain(sh.evExtra), phevPct: String(Math.round(sh.phevReal * 100)), phevEx: String(Math.round(60 * sh.phevReal)), tyreUp: money(60000), kaskoMini: money(sh.kaskoMini), repGrow: money(sh.repGrow), repCapPct: plain(sh.repCapPct), repCapMin: money(sh.repCapMin), maintEx: money(RULES.servicing.compact * (0.5 + 0.5*k)), maintExP: money(RULES.servicing.compact * RULES.servicing.premium * (0.5 + 0.5*k)), gboSave: String(Math.round((1 - (1 + sh.gboUse/100) * sh.lpgPrice / sh.fuelPrice) * 100)), gboService: money(sh.gboService), gboCost: money(sh.gboCost), gboCostDI: money(sh.gboCostDI), kaskoPct: plain(sh.kaskoPct), kaskoEx: money((v0 + v0 * (1 - Math.max(0.08, sh.depFloor/100)))/2 * sh.kaskoPct/100), luxUah: LAW.luxTaxUah.toLocaleString("uk-UA"), luxYear: String(LAW.luxListYear), asOfMonth: asOf("month"), asOfDay: asOf("day"), lux: money(sh.luxTax), luxMin: money(sh.luxMin),
       newFirst: plain(sh.newFirst), depStep: plain(sh.depStep).replace('.', ','), depFloor: plain(sh.depFloor), mileSens: plain(sh.mileSens), mileHalf: plain(sh.mileSens/2).replace('.', ','),
       os1: uah(RULES.osago.uptoCc1600), os2: uah(RULES.osago.uptoCc2000), os3: uah(RULES.osago.uptoCc3000), os4: uah(RULES.osago.overCc3000), osEv: uah(RULES.osago.ev)
     };
@@ -1424,6 +1451,7 @@ body:not(.on-browse) .brand .lede{display:none}
   function fillDyn(){ var d = dynVals(); document.querySelectorAll("[data-dv]").forEach(function(el){ var v = d[el.getAttribute("data-dv")]; if (v != null) el.textContent = v; }); }
   function openDetails(id, how){
     var c = carById(id); if (!c) return;
+    if (!$("details").open) dtOpener = document.activeElement; // taken before the list redraws under the card
     if (!$("details").open || state.editing !== id) track(how || "open", c);
     if (state.editing !== id){ state.editing = id; render(); }
     var x = calc(c);
@@ -1459,7 +1487,7 @@ body:not(.on-browse) .brand .lede{display:none}
     var q = encodeURIComponent(label(c).replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim());
     $("dtBody").innerHTML =
       '<div class="dtbar"><span class="dtbn">' + esc(label(c)) + '</span><button type="button" class="dtx" data-dt-close aria-label="Закрити">' + ico("x") + '</button></div>' +
-      '<button type="button" class="dtx2" data-dt-close aria-label="Закрити" title="Закрити (Esc)">' + ico("x") + '</button><div class="head">' + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span><button type="button" class="copy ib" data-copy="' + esc(label(c)) + '">' + ico("copy") + '<span class="cl">Копіювати назву</span></button><button type="button" class="copy ib" data-copy="' + esc(carUrl(c)) + '" data-copy-label="Посилання на авто" title="Скопіювати посилання на цю версію">' + ico("link") + '<span class="cl">Посилання на авто</span></button>' + '</div>' +
+      '<button type="button" class="dtx2" data-dt-close aria-label="Закрити" title="Закрити (Esc)">' + ico("x") + '</button><div class="head">' + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3 id="dtTitle"><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span><button type="button" class="copy ib" data-copy="' + esc(label(c)) + '">' + ico("copy") + '<span class="cl">Копіювати назву</span></button><button type="button" class="copy ib" data-copy="' + esc(carUrl(c)) + '" data-copy-label="Посилання на авто" title="Скопіювати посилання на цю версію">' + ico("link") + '<span class="cl">Посилання на авто</span></button>' + '</div>' +
       '</div></div><div class="dtcols"><div class="dtl">' + pickerHtml(c) +
       '<div class="resrow"><div class="resn"><p class="big">' + esc(pm(x.total)) + ' <span style="font-size:1rem; font-weight:400; color:var(--muted); font-stretch:100%">' + perW() + '</span></p>' +
       '<p class="sub">' + (perN() === 12 ? esc(money(x.total)) + ' на рік' : esc(money(x.total/12)) + ' на місяць') + (x.perKm !== null ? ', ' + esc(money(x.perKm, 2)) + ' за км' : '') + '. ' + diff + '</p></div>' +
@@ -1474,7 +1502,7 @@ body:not(.on-browse) .brand .lede{display:none}
       '<div class="f dttags"><label for="dtTags">Ваші теги <span class="muted">— Enter або кома, щоб додати</span></label>' + tagEditor(c) + '</div>';
     var dlg = $("details");
     // an open card gets its own history step, so the phone's Back button closes the card instead of leaving the site
-    try { if (!dlg.open && !(history.state && history.state.dt)) history.pushState({dt:1}, "", "#car=" + encodeURIComponent(c.id)); else if (history.state && history.state.dt) history.replaceState({dt:1}, "", "#car=" + encodeURIComponent(c.id)); } catch(e){}
+    try { if (!dlg.open && !(history.state && history.state.dt)) history.pushState({dt:1}, "", "#car=" + encodeURIComponent(c.id)); else if (history.state && history.state.dt) history.replaceState({dt:history.state.dt}, "", "#car=" + encodeURIComponent(c.id)); } catch(e){}
     if (dlg.showModal && !dlg.open) dlg.showModal(); else dlg.setAttribute("open", "");
   }
 
@@ -1554,7 +1582,7 @@ body:not(.on-browse) .brand .lede{display:none}
         var prc = vals.map(function(v){ return first(v).value; }), pHi = Math.max.apply(null, prc);
         html += '<div class="ychart"><span class="lbl">Рік <small>стовпчик — ціна покупки; під роком — вартість на рік, ' + esc(kUnit) + '; зелений — найдешевший у володінні</small></span><div class="ybars">' + vals.map(function(v, i){
           var h = pHi > 0 ? Math.max(prc[i], 0)/pHi*100 : 0;
-          return '<button type="button" data-pick="year" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '" class="' + (tot[i] === lo ? 'low' : '') + '" title="' + esc(v + ": ціна " + money(prc[i]) + ", " + pm(tot[i]) + " " + perW()) + '"><small>' + esc(kNum(prc[i])) + '</small><b class="bw"><i style="height:' + h.toFixed(0) + '%"></i></b><span>' + (vals.length > 8 ? "’" + String(v).slice(2) : esc(v)) + '</span><em>' + esc(kNum(tot[i])) + '</em></button>';
+          return '<button type="button" data-pick="year" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '" class="' + (tot[i] === lo ? 'low' : '') + '" title="' + esc(v + ": ціна " + money(prc[i]) + ", " + pm(tot[i]) + " " + perW()) + '"><small>' + esc(kNum(prc[i])) + '<span class="sr"> ' + esc(kUnit) + ' покупка,</span></small><b class="bw"><i style="height:' + h.toFixed(0) + '%"></i></b><span>' + (vals.length > 8 ? "’" + String(v).slice(2) : esc(v)) + '</span><em>' + esc(kNum(tot[i])) + '<span class="sr"> ' + esc(kUnit) + ' ' + perW() + (tot[i] === lo ? ', найдешевший у володінні' : '') + '</span></em></button>';
         }).join("") + '</div></div>';
         prev.push(d); return;
       }
@@ -1615,8 +1643,26 @@ body:not(.on-browse) .brand .lede{display:none}
   function closeDetails(){ var dlg = $("details"); if (dlg.close && dlg.open) dlg.close(); else { dlg.removeAttribute("open"); dropCardStep(); } }
   // closing the card by ✕, Esc or a tap outside also removes its history step
   var droppingCard = false;
-  function dropCardStep(){ try { if (history.state && history.state.dt){ droppingCard = true; history.back(); } } catch(e){} }
+  // a card opened from a link has no step of its own to go back to (dt:2), so closing it only rewrites the address
+  function dropCardStep(){ try { if (history.state && history.state.dt === 2){ history.replaceState(null, "", "#" + (typeof curTab === "string" && curTab ? curTab : "browse")); } else if (history.state && history.state.dt){ droppingCard = true; history.back(); } } catch(e){} }
   $("details").addEventListener("close", dropCardStep);
+  // closing the card puts focus back on the row (or button) that opened it, even when the list is redrawn meanwhile
+  var dtOpener = null, dtBack = null;
+  function dtFocusBack(){
+    var b = dtBack, a = document.activeElement; if (!b || (a && a !== document.body)) return;
+    var seen = function(x){ return x && x.focus && x.getClientRects().length; };
+    var t = document.contains(b.el) ? b.el : null;
+    if (!seen(t) && b.k && window.CSS && CSS.escape) t = [].filter.call(document.querySelectorAll(b.sel + '="' + CSS.escape(b.k) + '"]'), seen)[0];
+    if (seen(t)) t.focus({preventScroll:true});
+  }
+  $("details").addEventListener("close", function(){
+    var o = dtOpener; dtOpener = null; if (!o || o === document.body) return;
+    var ed = o.getAttribute && o.getAttribute("data-edit");
+    dtBack = {el:o, sel:ed ? "[data-edit" : "[data-select", k:ed || (o.getAttribute && o.getAttribute("data-select"))};
+    setTimeout(dtFocusBack, 0); setTimeout(function(){ dtBack = null; }, 1000);
+  });
+  // the Back step the card leaves behind redraws the list once more
+  window.addEventListener("hashchange", function(){ if (dtBack) setTimeout(dtFocusBack, 0); });
   window.addEventListener("popstate", function(){
     var dlg = $("details");
     if (dlg.open && !(history.state && history.state.dt)){ if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
@@ -1625,6 +1671,23 @@ body:not(.on-browse) .brand .lede{display:none}
   });
 
   function $(id){ return document.getElementById(id); }
+  // a live status is read aloud only when its text really changes
+  function setText(el, t){ if (el && el.textContent !== t) el.textContent = t; }
+  // a "?" inside a field's label must not end up in the field's spoken name ("Де їздите Пояснення"),
+  // and each "?" says what it explains instead of a row of identical "Пояснення"
+  (function(){
+    function textNoHq(el){ var c = el.cloneNode(true); [].forEach.call(c.querySelectorAll(".hq"), function(b){ b.replaceWith(" "); }); return c.textContent.replace(/\s+/g, " ").trim(); }
+    [].forEach.call(document.querySelectorAll("[aria-labelledby]"), function(g){
+      var els = g.getAttribute("aria-labelledby").split(/\s+/).map($).filter(Boolean);
+      if (!els.some(function(e){ return e.querySelector(".hq"); })) return;
+      g.setAttribute("aria-label", els.map(textNoHq).join(" ")); g.removeAttribute("aria-labelledby");
+    });
+    [].forEach.call(document.querySelectorAll("label"), function(l){
+      var b = l.querySelector(".hq"); if (!b) return; var t = textNoHq(l);
+      var c = l.htmlFor && $(l.htmlFor); if (c && !c.hasAttribute("aria-label")) c.setAttribute("aria-label", t);
+      b.setAttribute("aria-label", "Пояснення: " + t);
+    });
+  })();
   function clone(o){ return JSON.parse(JSON.stringify(o)); }
   function copyCar(c){ var o = {}; for (var k in c){ var v = c[k]; o[k] = Array.isArray(v) ? v.slice() : (v && typeof v === "object") ? clone(v) : v; } return o; }
   // a fresh state: settings deep-copied, cars copied one level (only stars and tags change on them)
@@ -2080,7 +2143,7 @@ body:not(.on-browse) .brand .lede{display:none}
     var nModels = Object.keys(modelsIndex()).length;
     var filtering = activeFilterCount() > 0;
     function empty(t){ return '<p class="sub" style="margin:.2rem 0 .6rem">' + t + '</p>'; }
-    $("restCount").textContent = models.length + (models.length !== nModels ? " з " + nModels : "") + " " + plural(nModels, "модель", "моделі", "моделей") + " · " + match.length.toLocaleString("uk-UA") + " " + plural(match.length, "версія", "версії", "версій");
+    setText($("restCount"), models.length + (models.length !== nModels ? " з " + nModels : "") + " " + plural(nModels, "модель", "моделі", "моделей") + " · " + match.length.toLocaleString("uk-UA") + " " + plural(match.length, "версія", "версії", "версій"));
     var shown = restShown, page = entries.slice(0, shown), nS = 0;
     while (nS < page.length && page[nS].star) nS++;
     var body = page.map(function(e){ return e.star ? item(e.c) : mitem(e.g); });
@@ -2119,8 +2182,8 @@ body:not(.on-browse) .brand .lede{display:none}
       ["Кліренс", function(c){ return c.clear > 0 ? c.clear : null; }, function(v){ return v ? v + " мм" : dash; }, "high"],
       ["Місць", function(c){ return c.seats > 0 ? c.seats : null; }, function(v){ return v ? String(v) : dash; }, "high"]
     ]);
-    var head = '<tr><th></th>' + cars.map(function(c){
-      return '<th>' + iconFor(c) + '<span class="nm" data-select="' + esc(c.id) + '">' + esc(label(c)) + '</span><small>' + esc(classLabel(c)) + '</small>'  + '</th>'; }).join("") + '</tr>';
+    var head = '<tr><th><span class="sr">Параметр</span></th>' + cars.map(function(c){
+      return '<th>' + iconFor(c) + '<button type="button" class="nm" data-select="' + esc(c.id) + '">' + esc(label(c)) + '</button><small>' + esc(classLabel(c)) + '</small>'  + '</th>'; }).join("") + '</tr>';
     var body = rows.map(function(r){
       if (r[0] === "sec") return '<tr class="sec"><td colspan="' + (cars.length + 1) + '">' + r[1] + '</td></tr>';
       var vals = cars.map(function(c, i){ return r[1](c, R[i]); });
@@ -2368,7 +2431,7 @@ body:not(.on-browse) .brand .lede{display:none}
     var hs = Math.round(Math.min(Math.max(+state.shared.homeShare, 0), 100));
     if (!$("pane-settings").hidden) renderSettingsState(results);
     $("cmpHead").textContent = "Вартість " + perW(); $("bsortTotal").textContent = "Вартість" + perU();
-    $("homeLbl").innerHTML = '<i class="sw sw-home"></i>Вдома <b>' + hs + '%</b>'; $("pubLbl").innerHTML = 'На станціях <b>' + (100 - hs) + '%</b><i class="sw sw-pub"></i>'; $("homeShare").style.setProperty("--p", hs + "%");
+    $("homeLbl").innerHTML = '<i class="sw sw-home"></i>Вдома <b>' + hs + '%</b>'; $("homeShare").setAttribute("aria-valuetext", "Вдома " + hs + "%, на станціях " + (100 - hs) + "%"); $("pubLbl").innerHTML = 'На станціях <b>' + (100 - hs) + '%</b><i class="sw sw-pub"></i>'; $("homeShare").style.setProperty("--p", hs + "%");
     $("blendOut").textContent = "У середньому ви платите " + unitPrice(elecBlend(state.shared)) + " за кВт·год";
     var nSt = state.cars.filter(function(c){ return c.star; }).length;
     $("tabCount").textContent = nSt ? String(nSt) : "";
@@ -2436,11 +2499,11 @@ body:not(.on-browse) .brand .lede{display:none}
     });
     syncSegs();
     var hs = Math.round(Math.min(Math.max(+sh.homeShare, 0), 100));
-    $("homeLbl").innerHTML = '<i class="sw sw-home"></i>Вдома <b>' + hs + '%</b>'; $("pubLbl").innerHTML = 'На станціях <b>' + (100 - hs) + '%</b><i class="sw sw-pub"></i>'; $("homeShare").style.setProperty("--p", hs + "%");
+    $("homeLbl").innerHTML = '<i class="sw sw-home"></i>Вдома <b>' + hs + '%</b>'; $("homeShare").setAttribute("aria-valuetext", "Вдома " + hs + "%, на станціях " + (100 - hs) + "%"); $("pubLbl").innerHTML = 'На станціях <b>' + (100 - hs) + '%</b><i class="sw sw-pub"></i>'; $("homeShare").style.setProperty("--p", hs + "%");
     $("blendOut").textContent = "У середньому ви платите " + unitPrice(elecBlend(sh)) + " за кВт·год";
     describeBuiltIn();
     var cs = Math.round(Math.min(Math.max(+sh.cityShare, 0), 100));
-    $("cityLbl").innerHTML = '<i class="sw sw-city"></i>Місто <b>' + cs + '%</b>'; $("hwyLbl").innerHTML = 'Траса <b>' + (100 - cs) + '%</b><i class="sw sw-hwy"></i>'; $("cityShare").style.setProperty("--p", cs + "%");
+    $("cityLbl").innerHTML = '<i class="sw sw-city"></i>Місто <b>' + cs + '%</b>'; $("cityShare").setAttribute("aria-valuetext", "Місто " + cs + "%, траса " + (100 - cs) + "%"); $("hwyLbl").innerHTML = 'Траса <b>' + (100 - cs) + '%</b><i class="sw sw-hwy"></i>'; $("cityShare").style.setProperty("--p", cs + "%");
     var nCh = 0;
     SHARED_IDS.forEach(function(k){
       var box = $(k) && $(k).closest(".f, .chkrow"); if (!box) return;
@@ -2453,7 +2516,7 @@ body:not(.on-browse) .brand .lede{display:none}
     });
     $("reset").classList.toggle("hasch", nCh > 0);
     var pch = ["fuelPrice","dieselPrice","lpgPrice","elecPrice","pubPrice"].filter(function(k){ return !sameNum(sh[k], DEFAULTS.shared[k]); }).length;
-    $("priceSum").textContent = pch ? "Змінено цін: " + pch + "." : "Ціни в Україні на грудень 2026. Змініть, якщо платите інакше.";
+    $("priceSum").textContent = pch ? "Змінено цін: " + pch + "." : "Ціни в Україні на " + asOf("month") + ". Змініть, якщо платите інакше.";
   }
   document.addEventListener("click", function(e){
     var t = e.target.closest && e.target.closest("[data-years],[data-km],[data-def],[data-period],[data-currency],.tgl[data-for] > [data-v]"); if (!t) return;
@@ -2594,7 +2657,8 @@ body:not(.on-browse) .brand .lede{display:none}
     var h = location.hash.slice(1), m;
     if ((m = /^car=(.+)$/.exec(h))){ var id = decodeURIComponent(m[1]); if (!carById(id)) return false;
       if ($("details").open) return true;
-      try { history.replaceState(null, "", "#browse"); } catch(e){} setTab("browse", true); openDetails(id); return true; }
+      // no extra history step here: Safari and Chrome skip a step added without a tap, so Back would leave the site anyway
+      try { history.replaceState({dt:2}, "", "#browse"); } catch(e){} setTab("browse", true); openDetails(id); return true; }
     if ((m = /^compare=(.+)$/.exec(h))){
       var ids = decodeURIComponent(m[1]).split(",").filter(function(x){ return carById(x); }); if (!ids.length) return false;
       // a shared link shows exactly the shared cars; one's own list can be brought back from the note
@@ -2728,7 +2792,7 @@ body:not(.on-browse) .brand .lede{display:none}
   }
   function tourStart(){
     if (tour) return;
-    var el = document.createElement("div"); el.className = "tour"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Як користуватися сайтом");
+    var el = document.createElement("div"); el.className = "tour"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Як користуватися сайтом"); el.setAttribute("aria-describedby", "tourT tourD");
     tour = {el:el, i:-1, card:false, raf:0, key:"", added:[]};
     document.body.appendChild(el);
     el.addEventListener("click", tourClick);
@@ -2741,6 +2805,7 @@ body:not(.on-browse) .brand .lede{display:none}
     var t = tour; cancelAnimationFrame(t.raf); document.removeEventListener("keydown", tourKey, true);
     if (t.card) closeDetails();
     tour = null; t.el.remove(); tourSeen();
+    setTimeout(function(){ var a = document.activeElement; if (a && a !== document.body) return; var tb = $("tab-" + curTab); if (tb) tb.focus({preventScroll:true}); }, 0);
     if (keep && state.cars.some(function(c){ return c.star; })){ if (curTab !== "compare") setTab("compare"); window.scrollTo(0, 0); return; }
     // skipped: the example cars go away again and the visitor is back at the start
     var ch = false; t.added.forEach(function(id){ var c = carById(id); if (c && c.star){ c.star = false; ch = true; } }); if (ch) render();
@@ -2773,7 +2838,7 @@ body:not(.on-browse) .brand .lede{display:none}
       if (el.parentNode !== document.body) document.body.appendChild(el);
       el.classList.remove("spot");
       el.innerHTML = '<div class="tour-dim"></div><div class="tour-hi">' + document.querySelector(".brand .logo").outerHTML.replace(' class="logo"', '') +
-        '<h2>Вітаємо в Тачко<b>Метрі</b>!</h2><p>Тут видно, скільки авто коштує насправді: не лише покупка, а й пальне, сервіс і знецінення.</p>' +
+        '<h2 id="tourT">Вітаємо в Тачко<b>Метрі</b>!</h2><p id="tourD">Тут видно, скільки авто коштує насправді: не лише покупка, а й пальне, сервіс і знецінення.</p>' +
         '<button type="button" class="tour-go" data-tour="next">Показати, як це працює →</button><button type="button" class="tour-skip" data-tour="skip">Пропустити</button></div>';
       el.querySelector(".tour-go").focus(); return;
     }
@@ -2783,10 +2848,10 @@ body:not(.on-browse) .brand .lede{display:none}
     var bars = ""; for (var k = 0; k < n; k++) bars += '<i' + (k <= i ? ' class="on"' : '') + '></i>';
     el.classList.add("spot");
     el.innerHTML = '<div class="tour-dim"></div><svg class="tour-mask" aria-hidden="true"><path/></svg><div class="tour-tip" style="visibility:hidden"><div class="tour-k">КРОК ' + (i + 1) + ' ІЗ ' + n + '<span class="tour-bars">' + bars + '</span></div>' +
-      '<h3>' + st.title + '</h3><p>' + st.text() + '</p><div class="tour-nav' + (i === n - 1 ? ' end' : '') + '"><button type="button" class="tour-skip" data-tour="skip">' + (i === n - 1 ? 'Прибрати приклади' : 'Пропустити') + '</button>' +
+      '<h3 id="tourT">' + st.title + '</h3><p id="tourD">' + st.text() + '</p><div class="tour-nav' + (i === n - 1 ? ' end' : '') + '"><button type="button" class="tour-skip" data-tour="skip">' + (i === n - 1 ? 'Прибрати приклади' : 'Пропустити') + '</button>' +
       (i > 0 ? '<button type="button" class="tour-back" data-tour="back">Назад</button>' : '') +
       '<button type="button" class="tour-go" data-tour="next">' + (i === n - 1 ? 'Готово ✓' : 'Далі →') + '</button></div></div>';
-    el.querySelector(".tour-go").focus({preventScroll:true});
+    tour.wantFocus = true;
     tourPlace();
   }
   // runs every frame while the tour is open: the page under it re-renders and scrolls, and the spotlight follows
@@ -2815,15 +2880,19 @@ body:not(.on-browse) .brand .lede{display:none}
     });
     for (var k = boxes.length; k < rings.length; k++) rings[k].remove();
     mask.setAttribute("d", d);
-    if (!boxes.length){ tip.className = "tour-tip float"; tip.style.left = Math.round((W - tw)/2) + "px"; tip.style.top = Math.round((H - th)/2) + "px"; tip.style.visibility = ""; return; }
+    if (!boxes.length){ tip.className = "tour-tip float"; tip.style.left = Math.round((W - tw)/2) + "px"; tip.style.top = Math.round((H - th)/2) + "px"; tip.style.visibility = ""; tourFocus(tip); return; }
     var a = boxes[boxes.length - 1], cx = (a.l + a.r)/2, gap = 16, below = a.b + gap + th <= H - 8, above = a.t - gap - th >= 8;
     var x = Math.min(Math.max(12, cx - tw/2), W - tw - 12), y, cls;
     if (below){ y = a.b + gap; cls = "below"; } else if (above){ y = a.t - gap - th; cls = "above"; }
     else { cls = "float"; y = Math.min(Math.max(8, a.t), H - th - 8);   // a short screen: the tip goes beside the target, or over the bottom edge when there is no room at all
       if (a.r + gap + tw <= W - 8) x = a.r + gap; else if (a.l - gap - tw >= 8) x = a.l - gap - tw; else y = H - th - 12; }
-    tip.className = "tour-tip " + cls; tip.style.left = Math.round(x) + "px"; tip.style.top = Math.round(y) + "px"; tip.style.setProperty("--ax", Math.round(Math.min(Math.max(18, cx - x - 7), tw - 32)) + "px"); tip.style.visibility = "";
+    tip.className = "tour-tip " + cls; tip.style.left = Math.round(x) + "px"; tip.style.top = Math.round(y) + "px"; tip.style.setProperty("--ax", Math.round(Math.min(Math.max(18, cx - x - 7), tw - 32)) + "px"); tip.style.visibility = ""; tourFocus(tip);
   }
+  function tourFocus(tip){ if (!tour || !tour.wantFocus) return; tour.wantFocus = false; var g = tip.querySelector(".tour-go"); if (g) g.focus({preventScroll:true}); }
   $("tourAgain").addEventListener("click", function(){ tourStart(); });
+  // tests/calc.test.js reads the model through this hook; on the site nothing sets it, so it does nothing
+  if (window.__TM_TEST__) window.__TM_TEST__({calc:calc, applyBackendDefaults:applyBackendDefaults, initDefaults:initDefaults, DEFAULTS:DEFAULTS,
+    state:function(){ return state; }, nowYear:function(){ return NOW_YEAR; }, law:function(){ return LAW; }, rates:function(){ return RATES; }, osagoUsd:osagoUsd});
 })();
 </script>
 <script>

@@ -1,0 +1,16 @@
+name: Перевірка розрахунку
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: cars.csv відповідає довіднику
+        run: python3 scripts/build_cars.py --check
+      - name: Розрахунок
+        run: node tests/calc.test.js
