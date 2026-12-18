@@ -846,10 +846,12 @@ body:not(.on-browse) .brand .lede{display:none}
         <div class="more" id="rankMore"></div>
         <ul class="legend" id="segLegend"></ul>
       </div>
-      <div class="panel full" id="starPanel">
-        <h2>Позначені авто поруч</h2>
-        <p class="sub" id="starSub"></p>
-        <div id="starCmp"></div>
+      <div class="panel full rpanel">
+        <h2>Профіль характеристик<button type="button" class="hq" data-help="radar" aria-label="Пояснення">?</button></h2>
+        <p class="sub">Кожен промінь порівнює авто з усіма авто каталогу: що далі від центру, то краще; 50% означає, що половина авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку або торкніться її, щоб побачити число.</p>
+        <div class="rbig"><svg class="chart" id="radarBig" role="img" aria-label="Радарний графік характеристик вибраних авто"></svg>
+        <ul class="legend" id="radarLegend"></ul></div>
+        <div class="radars" id="radarGrid"></div>
       </div>
       <div class="panel full" id="cumPanel">
         <h2>Скільки грошей забере авто<button type="button" class="hq" data-help="payback" aria-label="Пояснення">?</button></h2>
@@ -858,12 +860,10 @@ body:not(.on-browse) .brand .lede{display:none}
         <svg class="chart" id="cumChart" role="img" aria-label="Гроші з кишені по роках володіння"></svg>
         <ul class="legend" id="cumLegend"></ul>
       </div>
-      <div class="panel full rpanel">
-        <h2>Профіль характеристик<button type="button" class="hq" data-help="radar" aria-label="Пояснення">?</button></h2>
-        <p class="sub">Кожен промінь порівнює авто з усіма авто каталогу: що далі від центру, то краще; 50% означає, що половина авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку або торкніться її, щоб побачити число.</p>
-        <div class="rbig"><svg class="chart" id="radarBig" role="img" aria-label="Радарний графік характеристик вибраних авто"></svg>
-        <ul class="legend" id="radarLegend"></ul></div>
-        <div class="radars" id="radarGrid"></div>
+      <div class="panel full" id="starPanel">
+        <h2>Позначені авто поруч</h2>
+        <p class="sub" id="starSub"></p>
+        <div id="starCmp"></div>
       </div>
       </div>
     </section>
