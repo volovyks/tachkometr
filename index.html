@@ -2596,7 +2596,10 @@ body:not(.on-browse) .brand .lede{display:none}
     var st = e.target.closest && e.target.closest("[data-star]");
     if (st){ e.preventDefault(); e.stopPropagation(); var c = carById(st.getAttribute("data-star")); if (c){ toggleStar(c); if ($("details").open && st.closest("#details")) openDetails(c.id); } return; }
     var sl = e.target.closest && e.target.closest("[data-select]");
-    if (sl){ e.preventDefault(); openCar(sl.getAttribute("data-select")); return; }
+    if (sl){ e.preventDefault(); var fromSim = !!sl.closest(".simlist"); openCar(sl.getAttribute("data-select"));
+      // a pick from «Схожі авто» swaps the card's content in place, so go back to its top to show the new car's name and cost
+      if (fromSim){ var dl = $("details"), calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; if (dl.scrollTo) dl.scrollTo({top:0, behavior:calm ? "auto" : "smooth"}); else dl.scrollTop = 0; }
+      return; }
     var ic = e.target.closest && e.target.closest(".cicon[data-car]");
     if (ic){ e.preventDefault(); e.stopPropagation(); openCar(ic.getAttribute("data-car")); }
   }, true);
