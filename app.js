@@ -253,7 +253,7 @@
       if (!BODIES[c.body]) c.body = "sedan";
       if (!SIZES[c.size]) c.size = defaultSize(c.body);
       if (c.gen) c.gen = genUa(c.gen);
-      c.est = o.est === "yes"; // витрати оцінено за правилом (клас, вік, марка), а не розібрано вручну
+      c.est = o.est === "yes"; // costs estimated by rule (class, age, brand), not worked out by hand
       if (!o.notes && PRICE_SRC[o.src]) o.notes = "Ціна: AUTO.RIA, " + PRICE_SRC[o.src] + "." + (c.est ? " Витрати оцінено за класом авто." : "");
       if (o.notes) NOTES[c.id] = o.notes;
       out.push(c);
@@ -1517,7 +1517,7 @@
     c.star = !c.star; render(); if (c.star){ swingNeedle(); track("star", c); hideUndo(); } else offerUndo(c);
     if (c.star && !document.body.classList.contains("howdone")){ document.body.classList.add("howdone"); try { localStorage.setItem(KEY + "-howdone", "1"); } catch(e){} }
   }
-  // a car taken out of the comparison can be put back for a few seconds (UX.md, розділ 3)
+  // a car taken out of the comparison can be put back for a few seconds (UX.md, section 3)
   var UNDO_MS = 6000, undoT = null;
   function hideUndo(){ clearTimeout(undoT); var u = $("undo"); if (u) u.hidden = true; }
   function offerUndo(c){
