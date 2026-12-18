@@ -2779,7 +2779,7 @@ body:not(.on-browse) .brand .lede{display:none}
       if (el.parentNode !== document.body) document.body.appendChild(el);
       el.classList.remove("spot");
       el.innerHTML = '<div class="tour-dim"></div><div class="tour-hi">' + document.querySelector(".brand .logo").outerHTML.replace(' class="logo"', '') +
-        '<h2>Вітаємо в Тачко<b>Метрі</b>!</h2><p>Тут видно, скільки авто коштує насправді: не лише покупка, а й пальне, сервіс і втрата вартості. Покажемо на прикладі за ' + n + ' кроки.</p>' +
+        '<h2>Вітаємо в Тачко<b>Метрі</b>!</h2><p>Тут видно, скільки авто коштує насправді: не лише покупка, а й пальне, сервіс і втрата вартості.</p>' +
         '<button type="button" class="tour-go" data-tour="next">Показати, як це працює →</button><button type="button" class="tour-skip" data-tour="skip">Пропустити</button></div>';
       el.querySelector(".tour-go").focus(); return;
     }
