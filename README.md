@@ -35,10 +35,12 @@ python3 -m http.server 8000
 |---|---|
 | Фон, текст, лінії | `--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--field`, `--field-border`, `--track` |
 | Акцент (золотий) | `--accent`, `--accent-soft`, текст на золотому — `--on-accent` |
-| Шапка | `--brand-bg`, `--brand-ink`, `--brand-strong`, `--brand-muted`, `--brand-gold`, `--brand-line`, `--brand-outline`, `--brand-hover` |
+| Шапка | `--brand-bg`, `--brand-ink`, `--brand-strong`, `--brand-muted`, `--brand-gold` (= `--accent`), `--brand-line`, `--brand-outline`, `--brand-hover` |
 | Найкраще в рядку порівняння | `--good` |
 | Частини вартості, пальне, авто на графіках | `--seg-*`, `--f-*`, `--c1`…`--c12` |
-| Радіуси | `--r-xs` 4px, `--r-sm` 6px, `--r-md` 8px, `--r-lg` 10px, `--r-xl` 14px, `--r-pill` |
-| Розміри шрифту | `--fs-2xs` .72rem, `--fs-xs` .78rem, `--fs-sm` .85rem, `--fs-md` .9rem, `--fs-lg` .95rem |
+| Радіуси | `--r-xs` 4px (дрібні позначки), `--r-sm` 6px, `--r-md` 8px (кнопки й поля), `--r-lg` 10px (панелі), `--r-xl` 14px (великі картки), `--r-pill` |
+| Розміри шрифту | `--fs-3xs` .66 · `--fs-2xs` .72 · `--fs-xs` .78 · `--fs-sm` .85 · `--fs-md` .9 · `--fs-lg` .95 · `--fs-base` 1 · `--fs-xl` 1.1 · `--fs-2xl` 1.2 · `--fs-3xl` 1.35 · `--fs-4xl` 1.55 · `--fs-5xl` 2 (rem). Інших розмірів у rem у CSS немає |
+| Тіні | `--shadow-pop` (підказки, шторка фільтрів), `--shadow-modal` (картка авто, тур) |
 | Висота полів і перемикачів | `--control-h` |
+| Кнопки | чотири вигляди: контурна `.btn`, світла `.btn.primary`, золота (головна дія екрана: `.shareb`, `.cmpb`, `.tour-go`) і текстове посилання (`.linkb` та родичі). Нова кнопка додається до одного зі списків на початку CSS, а не отримує власні кольори |
 | Рамка фокусу | `--focus-ring` (одна на весь сайт, задана в `:focus-visible`) |
