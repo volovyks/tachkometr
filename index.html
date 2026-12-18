@@ -77,7 +77,7 @@ body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-in
 .controls{grid-area:controls} .viz{grid-area:viz}
 @media (min-width:1000px){
   .layout{grid-template-columns:minmax(0,5fr) minmax(0,7fr); grid-template-areas:"controls viz"; gap:2rem 3rem; align-items:start}
-  .viz{position:sticky; top:calc(1.25rem + env(safe-area-inset-top,0px)); max-height:calc(100dvh - 2.5rem); overflow-y:auto; padding-right:.5rem}
+  .viz{position:sticky; top:calc(1.25rem + env(safe-area-inset-top,0px)); max-height:calc(100vh - 2.5rem); max-height:calc(100dvh - 2.5rem); overflow-y:auto; padding-right:.5rem}
 }
 h2{margin:0 0 .35rem; font-size:1.05rem; font-weight:600}
 .sub{margin:0 0 1rem; color:var(--muted); font-size:.9rem; max-width:64ch}
@@ -235,13 +235,13 @@ a.est{text-decoration:underline dotted; text-underline-offset:2px} a.est:hover{c
 .dt .dttags > label{font-size:.85rem; font-weight:600; color:var(--muted); margin:.2rem 0 .4rem}
 .dt .dttags > label .muted{font-weight:400}
 /* user tags: a soft tint of one of eight hues, picked from the tag's text so a tag keeps its colour everywhere */
-.utag{--tc:var(--c1); display:inline-flex; align-items:center; gap:.3rem; font-size:.72rem; line-height:1.3; padding:.08rem .5rem; border-radius:999px; color:var(--ink); background:color-mix(in srgb, var(--tc) 18%, transparent); border:1px solid color-mix(in srgb, var(--tc) 55%, transparent); margin-left:.35rem; vertical-align:middle; white-space:nowrap}
+.utag{--tc:var(--c1); display:inline-flex; align-items:center; gap:.3rem; font-size:.72rem; line-height:1.3; padding:.08rem .5rem; border-radius:999px; color:var(--ink); background:var(--grid); background:color-mix(in srgb, var(--tc) 18%, transparent); border:1px solid var(--grid); border:1px solid color-mix(in srgb, var(--tc) 55%, transparent); margin-left:.35rem; vertical-align:middle; white-space:nowrap}
 .utag::before{content:""; width:.45rem; height:.45rem; border-radius:50%; background:var(--tc); flex:none}
 .tagbox{display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; min-height:2.75rem; padding:.35rem .5rem; border:1px solid var(--field-border); border-radius:8px; background:var(--field); cursor:text}
-.tagbox:focus-within{border-color:var(--ink); box-shadow:0 0 0 3px color-mix(in srgb, var(--ink) 12%, transparent)}
+.tagbox:focus-within{border-color:var(--ink); box-shadow:0 0 0 3px rgba(128,128,128,.18); box-shadow:0 0 0 3px color-mix(in srgb, var(--ink) 12%, transparent)}
 .tagbox .utag{margin:0; font-size:.82rem; padding:.2rem .3rem .2rem .55rem}
 .tagbox .utag button{display:inline-grid; place-items:center; width:1.15rem; height:1.15rem; padding:0; border:0; border-radius:50%; background:transparent; color:var(--muted); font-size:.95rem; line-height:1; cursor:pointer}
-.tagbox .utag button:hover{background:color-mix(in srgb, var(--tc) 35%, transparent); color:var(--ink)}
+.tagbox .utag button:hover{background:var(--grid); background:color-mix(in srgb, var(--tc) 35%, transparent); color:var(--ink)}
 .tagbox input{flex:1 1 8rem; min-width:6rem; border:0; outline:0; background:transparent; color:var(--ink); font:inherit; font-size:.9rem; padding:.25rem .15rem}
 .tagsugg{display:flex; flex-wrap:wrap; gap:.3rem; margin-top:.45rem; align-items:center; font-size:.78rem; color:var(--muted)}
 .tagsugg button.utag{margin:0; cursor:pointer; font:inherit; font-size:.78rem; opacity:.8}
@@ -317,7 +317,7 @@ a.est{text-decoration:underline dotted; text-underline-offset:2px} a.est:hover{c
 .browse{display:grid; grid-template-columns:minmax(0,1fr); gap:1rem}
 @media (min-width:900px){
   .browse{grid-template-columns:320px minmax(0,1fr); gap:2.5rem; align-items:start}
-  .bside{position:sticky; top:4.2rem; max-height:calc(100dvh - 5rem); overflow-y:auto; padding-right:.4rem}
+  .bside{position:sticky; top:4.2rem; max-height:calc(100vh - 5rem); max-height:calc(100dvh - 5rem); overflow-y:auto; padding-right:.4rem}
   .bmain .lhead{margin-top:0; padding-top:0; border-top:0}
 }
 @media (min-width:1100px){
@@ -390,12 +390,12 @@ h2 .hq{vertical-align:.25em}
 #hpop p{margin:0}
 #hpop a{display:inline-block; margin-top:.45rem; color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:2px}
 .how p.flash{animation:howflash 2s ease}
-@keyframes howflash{0%,40%{background:color-mix(in srgb, var(--accent) 30%, transparent)} 100%{background:transparent}}
+@keyframes howflash{0%,40%{background:rgba(230,180,34,.30); background:color-mix(in srgb, var(--accent) 30%, transparent)} 100%{background:transparent}}
 .how p{scroll-margin:5rem; border-radius:6px}
-@media (prefers-reduced-motion:reduce){ .how p.flash{animation:none; background:color-mix(in srgb, var(--accent) 25%, transparent)} }
+@media (prefers-reduced-motion:reduce){ .how p.flash{animation:none; background:rgba(230,180,34,.25); background:color-mix(in srgb, var(--accent) 25%, transparent)} }
 .dt .gborow{margin:-.4rem 0 1rem; font-size:.85rem; color:var(--muted)} .dt .gborow strong{color:var(--ink); font-weight:600; margin-right:.3rem}
 .gbonote{margin:.35rem 0 0; font-size:.76rem; line-height:1.35}
-.how .howsum{margin:1rem 0 0; padding:.8rem 1rem; border-radius:10px; background:color-mix(in srgb, var(--accent) 14%, transparent); font-size:.95rem; scroll-margin:5rem}
+.how .howsum{margin:1rem 0 0; padding:.8rem 1rem; border-radius:10px; background:rgba(230,180,34,.14); background:color-mix(in srgb, var(--accent) 14%, transparent); font-size:.95rem; scroll-margin:5rem}
 .how .howsum ul{margin:.4rem 0 0; padding-left:1.1rem} .how .howsum li{margin:.15rem 0}
 .how .howsum.flash{animation:howflash 2s ease}
 /* chevrons for things that expand */
@@ -503,7 +503,7 @@ body:not(.on-browse) .brand .lede{display:none}
   .fbtab{display:none}
   .fbhead{display:inline-block; margin-top:.45rem; padding:.25rem .7rem; border:1px solid rgba(255,255,255,.3); border-radius:999px; color:#F4F1E6; font-size:.8rem; font-weight:600; text-decoration:none}
 }
-.list li.starred{background:color-mix(in srgb, var(--accent) 7%, transparent)}
+.list li.starred{background:rgba(230,180,34,.07); background:color-mix(in srgb, var(--accent) 7%, transparent)}
 .list li.lsep{display:block; padding:.7rem 0 .3rem; border:0; background:none; font-size:.72rem; font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
 .list li.lsep:first-child{padding-top:.2rem}
 
@@ -603,7 +603,7 @@ body:not(.on-browse) .brand .lede{display:none}
 .adv > summary h2::after{content:""; width:.45em; height:.45em; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .15s}
 .adv[open] > summary h2::after{transform:rotate(-135deg) translateY(-1px)}
 .adv[open] > summary{margin-bottom:1rem}
-.f.chg .field, .f.chg .segs{box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent)}
+.f.chg .field, .f.chg .segs{box-shadow:0 0 0 2px rgba(230,180,34,.55); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent)}
 .f.chg > label, .chkrow.chg span{color:var(--ink); font-weight:600}
 .defb{display:inline-block; align-self:flex-start; margin-top:.35rem; padding:0; border:0; background:none; color:var(--muted); font:inherit; font-size:.76rem; cursor:pointer; text-decoration:underline dotted; text-underline-offset:2px}
 .defb:hover{color:var(--ink)}
@@ -699,7 +699,7 @@ body:not(.on-browse) .brand .lede{display:none}
   .list .price{font-size:.88rem; text-align:right}
   .fhint{font-size:.74rem}
   /* 5 full-screen car card */
-  dialog.details{max-width:100vw; width:100vw; max-height:100dvh; height:100dvh; margin:0; border:0; border-radius:0; box-shadow:none}
+  dialog.details{max-width:100vw; width:100vw; max-height:100%; height:100%; max-height:100dvh; height:100dvh; margin:0; border:0; border-radius:0; box-shadow:none}
   .dt{padding:0 1rem 1.25rem}
   .dtbar{display:flex; align-items:center; gap:.6rem; position:sticky; top:0; z-index:2; margin:0 -1rem .9rem; padding:.55rem 1rem; padding-top:calc(.55rem + env(safe-area-inset-top,0px)); background:var(--surface); border-bottom:1px solid var(--line)}
   .dtbn{flex:1 1 auto; min-width:0; font-weight:650; font-size:.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
@@ -740,7 +740,7 @@ body:not(.on-browse) .brand .lede{display:none}
   .filters{margin:0}
   .filters:not([open]){display:none}
   .filters summary{display:none}
-  .filters[open]{position:absolute; left:.75rem; right:.75rem; top:calc(100% + .3rem); max-height:min(70vh, calc(100dvh - 9rem)); overflow-y:auto; overflow-x:hidden; padding:.8rem .9rem .3rem; box-shadow:0 12px 32px rgba(0,0,0,.18); z-index:11}
+  .filters[open]{position:absolute; left:.75rem; right:.75rem; top:calc(100% + .3rem); max-height:70vh; max-height:min(70vh, calc(100dvh - 9rem)); overflow-y:auto; overflow-x:hidden; padding:.8rem .9rem .3rem; box-shadow:0 12px 32px rgba(0,0,0,.18); z-index:11}
   .fdone{display:block; position:sticky; bottom:-.3rem; margin:0; padding:.55rem 0 .7rem; background:var(--surface); border-top:1px solid var(--line)}
   .fdone{display:flex !important; gap:.5rem}
   .fdone .btn{display:block; box-sizing:border-box; flex:1 1 auto; padding:.6rem; font-weight:600}
@@ -1485,7 +1485,7 @@ body:not(.on-browse) .brand .lede{display:none}
       '<div class="f dttags"><label for="dtTags">Ваші теги <span class="muted">— Enter або кома, щоб додати</span></label>' + tagEditor(c) + '</div>';
     var dlg = $("details");
     // an open card gets its own history step, so the phone's Back button closes the card instead of leaving the site
-    try { if (!dlg.open && !(history.state && history.state.dt)) history.pushState({dt:1}, "", "#car=" + encodeURIComponent(c.id)); else if (history.state && history.state.dt) history.replaceState({dt:1}, "", "#car=" + encodeURIComponent(c.id)); } catch(e){}
+    try { if (!dlg.open && !(history.state && history.state.dt)) history.pushState({dt:1}, "", "#car=" + encodeURIComponent(c.id)); else if (history.state && history.state.dt) history.replaceState({dt:history.state.dt}, "", "#car=" + encodeURIComponent(c.id)); } catch(e){}
     if (dlg.showModal && !dlg.open) dlg.showModal(); else dlg.setAttribute("open", "");
   }
 
@@ -1624,7 +1624,8 @@ body:not(.on-browse) .brand .lede{display:none}
   function closeDetails(){ var dlg = $("details"); if (dlg.close && dlg.open) dlg.close(); else { dlg.removeAttribute("open"); dropCardStep(); } }
   // closing the card by ✕, Esc or a tap outside also removes its history step
   var droppingCard = false;
-  function dropCardStep(){ try { if (history.state && history.state.dt){ droppingCard = true; history.back(); } } catch(e){} }
+  // a card opened from a link has no step of its own to go back to (dt:2), so closing it only rewrites the address
+  function dropCardStep(){ try { if (history.state && history.state.dt === 2){ history.replaceState(null, "", "#" + (typeof curTab === "string" && curTab ? curTab : "browse")); } else if (history.state && history.state.dt){ droppingCard = true; history.back(); } } catch(e){} }
   $("details").addEventListener("close", dropCardStep);
   window.addEventListener("popstate", function(){
     var dlg = $("details");
@@ -2599,7 +2600,8 @@ body:not(.on-browse) .brand .lede{display:none}
     var h = location.hash.slice(1), m;
     if ((m = /^car=(.+)$/.exec(h))){ var id = decodeURIComponent(m[1]); if (!carById(id)) return false;
       if ($("details").open) return true;
-      try { history.replaceState(null, "", "#browse"); } catch(e){} setTab("browse", true); openDetails(id); return true; }
+      // no extra history step here: Safari and Chrome skip a step added without a tap, so Back would leave the site anyway
+      try { history.replaceState({dt:2}, "", "#browse"); } catch(e){} setTab("browse", true); openDetails(id); return true; }
     if ((m = /^compare=(.+)$/.exec(h))){
       var ids = decodeURIComponent(m[1]).split(",").filter(function(x){ return carById(x); }); if (!ids.length) return false;
       // a shared link shows exactly the shared cars; one's own list can be brought back from the note
