@@ -2,6 +2,7 @@ name: Перевірка інтерфейсу
 on:
   push:
   pull_request:
+  workflow_dispatch: # повторна перевірка гілки вручну, напр. після коміту «Оновити знімки екрана»
 jobs:
   ui:
     runs-on: ubuntu-latest
