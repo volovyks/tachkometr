@@ -2808,7 +2808,8 @@ body:not(.on-browse) .brand .lede{display:none}
                r: Math.min(Math.max.apply(null, rs.map(function(r){ return r.right; })) + pad, W - 3), b: Math.min(Math.max.apply(null, rs.map(function(r){ return r.bottom; })) + pad, H - 3) };
     }).filter(function(x){ return x && x.r > x.l && x.b > x.t; });
     // a target taller than the room left for the tip is framed only as far as the tip lets it show
-    if (boxes.length){ var last = boxes[boxes.length - 1], room = H - th - 16 - 12; if (last.b > room && last.t - 16 - th < 8 && room - last.t >= 120) last.b = room; }
+    if (boxes.length){ var last = boxes[boxes.length - 1], room = H - th - 16 - 12, side = last.r + 16 + tw <= W - 8 || last.l - 16 - tw >= 8;
+      if (!side && last.b > room && last.t - 16 - th < 8 && room - last.t >= 70) last.b = room; }
     var key = boxes.map(function(x){ return [x.l, x.t, x.r, x.b].map(Math.round).join(","); }).join(";") + "|" + [tw, th, W, H].join(","); if (key === tour.key) return; tour.key = key;
     var d = "M0 0H" + W + "V" + H + "H0Z", R = 12, rings = tour.el.querySelectorAll(".tour-ring");
     boxes.forEach(function(x, k){
@@ -2822,7 +2823,9 @@ body:not(.on-browse) .brand .lede{display:none}
     if (!boxes.length){ tip.className = "tour-tip float"; tip.style.left = Math.round((W - tw)/2) + "px"; tip.style.top = Math.round((H - th)/2) + "px"; tip.style.visibility = ""; return; }
     var a = boxes[boxes.length - 1], cx = (a.l + a.r)/2, gap = 16, below = a.b + gap + th <= H - 8, above = a.t - gap - th >= 8;
     var x = Math.min(Math.max(12, cx - tw/2), W - tw - 12), y, cls;
-    if (below){ y = a.b + gap; cls = "below"; } else if (above){ y = a.t - gap - th; cls = "above"; } else { y = H - th - 12; cls = "float"; }
+    if (below){ y = a.b + gap; cls = "below"; } else if (above){ y = a.t - gap - th; cls = "above"; }
+    else { cls = "float"; y = Math.min(Math.max(8, a.t), H - th - 8);   // a short screen: the tip goes beside the target, or over the bottom edge when there is no room at all
+      if (a.r + gap + tw <= W - 8) x = a.r + gap; else if (a.l - gap - tw >= 8) x = a.l - gap - tw; else y = H - th - 12; }
     tip.className = "tour-tip " + cls; tip.style.left = Math.round(x) + "px"; tip.style.top = Math.round(y) + "px"; tip.style.setProperty("--ax", Math.round(Math.min(Math.max(18, cx - x - 7), tw - 32)) + "px"); tip.style.visibility = "";
   }
   $("tourAgain").addEventListener("click", function(){ tourStart(); });
