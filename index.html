@@ -296,6 +296,8 @@ a.est{text-decoration:underline dotted; text-underline-offset:2px} a.est:hover{c
 
 .subh{font-size:.9rem; font-weight:600; margin:1.2rem 0 .6rem}
 .settings h2 + .subh, .adv[open] > summary + .subh{margin-top:0}
+.settings .panel > .psum{margin:-.5rem 0 1rem}
+.settings .panel > .psum + .subh{margin-top:0}
 .slider{margin-top:.9rem}
 .slider input[type=range]{width:100%; accent-color:var(--ink); height:28px; margin:0}
 .sliderlbl{display:flex; justify-content:space-between; font-size:.85rem; font-weight:600; font-variant-numeric:tabular-nums}
@@ -957,8 +959,9 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
             <div class="f"><label id="perL">Показувати витрати</label><div class="tgl" role="group" aria-labelledby="perL" id="perSeg"><button type="button" data-period="month">На місяць</button><button type="button" data-period="year">На рік</button></div></div>
           </div>
         </div>
-        <details class="panel adv" id="pricePanel">
-          <summary><h2><svg class="i hi" aria-hidden="true"><use href="#i-fuel"/></svg>Ціни на пальне та електрику</h2><span class="saved" id="priceSum">Ціни в Україні на <span data-dv="asOfMonth">грудень 2026</span>. Змініть, якщо платите інакше.</span></summary>
+        <div class="panel" id="pricePanel">
+          <h2><svg class="i hi" aria-hidden="true"><use href="#i-fuel"/></svg>Ціни на пальне та електрику</h2>
+          <p class="saved psum" id="priceSum">Ціни в Україні на <span data-dv="asOfMonth">грудень 2026</span>. Змініть, якщо платите інакше.</p>
           <h3 class="subh">Пальне</h3>
           <div class="grid">
             <div class="f"><label for="fuelPrice">Бензин</label><div class="field"><input id="fuelPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="л">$/л</span></div></div>
@@ -972,7 +975,7 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
           </div>
           <p class="saved pnote" id="pricesNote"></p>
           <p class="saved pnote" id="rateNote"></p>
-        </details>
+        </div>
         <details class="how panel adv" id="how">
           <summary><h2><svg class="i hi" aria-hidden="true"><use href="#i-calc"/></svg>Як ми рахуємо</h2><span class="saved">Що входить у вартість і звідки цифри.</span></summary>
           <nav class="howtoc" id="howToc" aria-label="Розділи пояснення"></nav>
