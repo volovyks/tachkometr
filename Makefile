@@ -1,0 +1,27 @@
+# Shortcuts for the commands in DEVELOPING.md. Each target is one plain command, so it is fine to run them without make.
+.PHONY: help serve build check test lint
+
+help:
+	@echo "make serve   - site on http://localhost:8000"
+	@echo "make build   - rebuild cars.csv and cars.min.json after editing data/catalog/"
+	@echo "make check   - everything CI checks: data in sync, calculation tests, lint"
+	@echo "make test    - calculation tests only"
+	@echo "make lint    - ruff on scripts/ (skipped if ruff is not installed)"
+
+serve:
+	python3 -m http.server 8000
+
+build:
+	python3 scripts/build_cars.py
+
+check:
+	python3 scripts/build_cars.py --check
+	python3 scripts/build_site_data.py --check
+	node tests/calc.test.js
+	@$(MAKE) --no-print-directory lint
+
+test:
+	node tests/calc.test.js
+
+lint:
+	@if command -v ruff >/dev/null 2>&1; then ruff check scripts; else echo "ruff is not installed, lint skipped (pipx install ruff)"; fi

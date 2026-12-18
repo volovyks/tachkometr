@@ -14,3 +14,5 @@ jobs:
         run: python3 scripts/build_cars.py --check
       - name: Розрахунок
         run: node tests/calc.test.js
+      - name: Лінтер скриптів (ruff, налаштування в pyproject.toml)
+        run: pipx run ruff==0.16.9 check scripts

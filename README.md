@@ -39,6 +39,8 @@
 ## Локальний запуск
 
 ```
-python3 -m http.server 8000
+python3 -m http.server 8000     # або make serve
 ```
 і відкрийте http://localhost:8000 (через `file://` дані не завантажаться).
+
+Як влаштований код, які скрипти для чого і що перевіряє CI — у [DEVELOPING.md](DEVELOPING.md).

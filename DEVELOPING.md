@@ -1,0 +1,109 @@
+# Для розробника
+
+Як влаштований код ТачкоМетра і як його змінювати, нічого не зламавши.
+Що сайт робить і як оновлювати дані — у [README.md](README.md) і [UPDATING.md](UPDATING.md).
+
+## Коротко
+
+```
+make serve    # сайт на http://localhost:8000
+make check    # усе, що перевіряє GitHub на кожен PR: довідник, cars.min.json, розрахунок, лінтер скриптів
+make build    # після змін у data/catalog/: cars.csv і cars.min.json
+```
+
+Без `make`: команди — у [Makefile](Makefile), кожна з них — один рядок `python3 …` чи `node …`.
+Потрібні лише Python 3 і Node 18+ (CI бере Python 3.12 і Node 22); `pip`/`npm install` не потрібні. Лінтер (`ruff`) — за бажанням, див. нижче.
+
+## Файли
+
+| Що | Де | Як змінюється |
+|---|---|---|
+| Сайт: розмітка, стилі, увесь код | `index.html` | руками |
+| База авто для сайту | `cars.csv` | **збирається** `scripts/build_cars.py` з `data/catalog/` |
+| Стиснута копія бази, яку сайт вантажить першою | `cars.min.json` | **збирається** `scripts/build_site_data.py` (або GitHub Action на `main`) |
+| Налаштування, ціни пального, курси, закони | `defaults.json` | руками або `scripts/set_prices.py`, `scripts/popularity.py` |
+| Довідник авто (джерело правди) | `data/catalog/*.csv` | руками та скриптами `scripts/ria_*.py`; див. [його README](data/catalog/README.md) |
+| Іконки, картинка для соцмереж | `favicon*`, `apple-touch-icon.png`, `og-image.png` | руками |
+| Перевірка розрахунку | `tests/calc.test.js` | руками |
+| CI | `.github/workflows/check.yml` (перевірки), `site-data.yml` (перезбирає `cars.min.json`) | руками |
+
+Згенеровані файли (`cars.csv`, `cars.min.json`) руками не редагують: наступна збірка перезапише правку,
+а CI впаде на `--check`.
+
+## Як влаштований `index.html`
+
+Один файл без збірки: GitHub Pages віддає його як є. Усередині по черзі:
+
+1. `<head>`: мета-теги, іконки, шрифт.
+2. `<style>`: усі стилі. Розділи позначені коментарями `/* ---- назва ---- */`
+   (основа, бренд, телефон, правки після аудиту, тур).
+3. Маленький `<script>` одразу після `<body>`: до показу сторінки вибирає вкладку з адреси або `localStorage`, щоб не блимало.
+4. Розмітка: шапка з вкладками, `<main>` з трьома панелями `#pane-browse` (каталог), `#pane-compare` (порівняння),
+   `#pane-settings` (налаштування й «Як ми рахуємо»).
+5. Головний `<script>`: одна функція `(function(){ … })()`, ES5 (`var`, без модулів), щоб працювало й на старих телефонах.
+   Розділи позначені коментарями `// ---- назва ----`. Зміст:
+   ```
+   grep -n '^  // ---- ' index.html
+   ```
+   Головні: довідники (`FUELS`, `TYPES` …) на початку, `DEFAULTS` (значення за замовчуванням), `calc()` у розділі «model» (розрахунок вартості), «car data» (читання `cars.min.json`/`cars.csv`),
+   «persistence» (`localStorage`), «filtering»/«search», «ranking», «charts», «settings», «tabs», «first-visit tour».
+6. Останній `<script>`: лічильник відвідувань GoatCounter, лише на `volovyks.github.io`.
+
+Дані сайт вантажить сам (`fetch`): спершу `defaults.json` і `cars.min.json`, якщо той недоступний — `cars.csv`.
+Тому сайт не відкривається через `file://`, лише через сервер (`make serve`).
+
+### Що не можна ламати
+
+- **Хук для тестів.** Наприкінці головного скрипту `window.__TM_TEST__({calc, applyBackendDefaults, initDefaults, …})`.
+  `tests/calc.test.js` шукає в `index.html` блок `<script>`, де є `function calc(`, і запускає його в Node з порожньою заглушкою
+  замість сторінки. Якщо перейменовуєте ці функції, винесете скрипт в окремий файл чи додасте атрибути до `<script>`,
+  оновіть і тест.
+- **Ключі `localStorage`:** `car-true-cost-v4` (обрані авто й налаштування), `car-true-cost-v4-tab`, `car-true-cost-v4-howdone`.
+  Зміна ключа скидає збереження всіх відвідувачів.
+- **Адреси розділів** `#browse`, `#compare`, `#settings`, `#how-…`: на них ведуть кнопки «?» і зовнішні посилання.
+- **Текст «Як ми рахуємо».** Числа з налаштувань підставляються самі (`data-dv`, `{…}` у підказках), правила словами — ні:
+  змінили формулу в `calc()` — оновіть відповідний розділ `#how-…`.
+- **Колонки `cars.csv`.** Перелік і що з них читає сайт — у README. Нову колонку додають у `scripts/build_cars.py`,
+  а `build_site_data.py` пакує всі колонки сам.
+
+## Скрипти
+
+Усі скрипти — `python3 scripts/<назва>.py`, лише стандартна бібліотека. Шлях до репозиторію кожен визначає сам,
+запускати можна з будь-якої теки.
+
+| Скрипт | Коли |
+|---|---|
+| `build_cars.py` | після будь-якої зміни в `data/catalog/`; `--check` — у CI |
+| `build_site_data.py` | після зміни `cars.csv` (сам запускається з `build_cars.py`); `--check` — у CI |
+| `set_prices.py` | щомісяця: пальне, електрика, курси (див. UPDATING.md) |
+| `ria_prices.py` | оновлення цін авто з AUTO.RIA; потрібен `RIA_API_KEY`. Після себе запускає `ria_new_years.py`, `build_cars.py` і тест |
+| `ria_catalog.py` → `ria_map.py` → `ria_add_missing.py` | поповнення довідника з AUTO.RIA |
+| `ria_regen.py` (з `generations_tidy.py`), `ria_new_years.py` | перегрупування моторів RIA; нові роки |
+| `popularity.py` | сортування «Популярність» у `defaults.json` |
+| `catalog_split.py`, `accel_from_autoevolution.py` | одноразові, вже виконані; лишені як історія того, звідки взялися дані |
+| `sync.sh` | старий спосіб: копіює файли з Claude-артефакту й пушить просто в `main`. Зараз зміни йдуть через PR |
+
+Кеш AUTO.RIA за замовчуванням — `/mnt/project-files/ria-cache` (змінна `RIA_CACHE`); на іншій машині задайте свою теку.
+
+## Стиль коду
+
+Записано в [.editorconfig](.editorconfig), більшість редакторів підхоплює сам:
+UTF-8, `\n`, відступ 2 пробіли в HTML/CSS/JS, 4 — у Python, табуляція — лише в `Makefile`.
+
+- **Мова.** Інтерфейс, документація й повідомлення комітів — українською. Коментарі в коді — як у сусідніх рядках
+  (у `index.html` переважно англійською, у скриптах — українською).
+- **Коміти й PR.** Заголовок у форматі `Розділ: що змінилося для людини` (`Порівняння: …`, `Налаштування: …`, `Дані: …`),
+  як в історії `main`. Один PR — одна зміна; `main` одразу йде на сайт.
+- **JS** в `index.html`: ES5, як навколо (`var`, `function`), без залежностей і збірки.
+- **Python**: лише стандартна бібліотека. `ruff check scripts` (налаштування в `pyproject.toml`) ловить синтаксичні помилки,
+  невизначені імена й невикористані імпорти; CI запускає його на кожен PR. Повне форматування (`ruff format`) поки
+  не вмикали, щоб не переписати всі скрипти одним PR.
+
+## Перевірки
+
+`make check` запускає те саме, що CI ([check.yml](.github/workflows/check.yml)):
+
+1. `python3 scripts/build_cars.py --check` — `cars.csv` відповідає `data/catalog/`;
+2. `python3 scripts/build_site_data.py --check` — `cars.min.json` відповідає `cars.csv`;
+3. `node tests/calc.test.js` — розрахунок усіх авто з різними налаштуваннями, дати й закони в `defaults.json`;
+4. `ruff check scripts` — якщо `ruff` встановлено (`pipx install ruff` або `pip install ruff`).
