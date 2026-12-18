@@ -103,7 +103,7 @@ GEARBOX = [
     (r"\b(\d*AT|Tip-?tronic|Automatic|Steptronic|Geartronic|автомат)\b", "auto"),
     (r"\b(\d*MT|механіка)\b", "manual"),
 ]
-AWD = r"(4x4|4Motion|quattro|xDrive|4MATIC|AWD|4WD|ALL4|Q4|ALL-?GRIP|e-Four|SH-AWD|Haldex)"
+AWD = r"(\b\d{3}x[id]\b|\b\d{2}x[id]\b|4x4|4Motion|quattro|xDrive|4MATIC|AWD|4WD|ALL4|Q4|ALL-?GRIP|e-Four|SH-AWD|Haldex)"
 FUEL = [
     # плагін-гібриди й гібриди з розширювачем запасу ходу — до дизеля, бо бувають дизельні PHEV (300de)
     (r"\b(PHEV|Plug-in|iPerformance|Recharge|DM-i|DM-p|DM|EREV|REEV|EQ Hybrid|P\d{3}e)\b", "phev"),
@@ -115,6 +115,7 @@ FUEL = [
     (r"\b(TDI|CDI|CDTI|CRDi|CDRI|dCi|HDi|BlueHDi|TDCi|CRD|D-4D|DI-D|DID|TDDi|JTD|JTDm|MultiJet|TD|TDV\d|SDV\d|SD\d|TD\d|eD\d|ED\d|diesel|дизель|i-DTEC|DTEC|Bluetec|BlueTEC|SkyActiv-D|Skyactiv-D|D\d{3}|e-HDi|BlueMotion TDI)\b", "diesel"),
     (r"(?<![\d.])\d\.\d\s?[Dd](?![A-Za-z-])", "diesel"),  # "1.9D", "2.2d", але не "3d 2.0" (двері)
     (r"\b(\d{2,3}(x|L)?d|\d{3}sd)\b", "diesel"),
+    (r"(?<![A-Za-z])M\d{2}d\b", "diesel"),  # BMW M50d
     (r"(?:^|\s)(d)(?=\s|$)", "diesel"),  # "2.0 d", але не "3d"/"5d" (двері)
     (r"\b(e-Hybrid|eHybrid)\b", "ehybrid"),  # PHEV у VW/Audi/Porsche, м'який гібрид у Stellantis: вирішує потужність
     (r"\b(Hybrid|гібрид|HEV|FHEV|e-Power|Hybrid4)\b", "hybrid"),

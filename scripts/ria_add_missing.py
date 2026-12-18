@@ -25,6 +25,7 @@ RIA = CAT / "ria"
 SINCE = 2004
 NOW = 2026
 TAG = "мало даних"
+LOOKALIKE = str.maketrans("АВЕКМНОРСТХаеорсхі", "ABEKMHOPCTXaeopcxi")  # кирилиця в назвах RIA (320і)
 FUEL = {"petrol": "petrol", "diesel": "diesel", "electric": "ev", "phev": "phev", "hybrid": "hybrid"}
 FUEL_UA = {"petrol": "бензин", "diesel": "дизель", "ev": "електро", "phev": "плагін-гібрид", "hybrid": "гібрид"}
 GEAR_ORDER = ["manual", "auto", "robot", "cvt", "none"]
@@ -180,16 +181,18 @@ def main():
 
     def make_engines(gen, mods, prefix=""):
         """Групує модифікації за пальним і об'ємом (без об'єму в назві — за кодом мотора, напр. 320d)."""
-        groups = defaultdict(list)
+        groups, shown = defaultdict(list), {}
         for m in mods:
             if m["ria_modification_id"] in used_mod_ria:
                 continue
             fuel = FUEL.get(m["fuel_guess"], "") or ("petrol" if num(m["power_hp"]) else "")
             if fuel == "hybrid" and re.search(r"PHEV|Plug-?in", prefix, re.I):  # підмодель RIA «RAV4 PHEV»
                 fuel = "phev"
-            vol = m["engine_l"] or engine_code(m["name_raw"])
-            groups[(fuel, vol)].append(m)
+            vol = m["engine_l"] or engine_code(m["name_raw"].translate(LOOKALIKE))
+            groups[(fuel, vol.lower() if vol else vol)].append(m)  # «330Xi» і «330xi» — один мотор
+            shown.setdefault((fuel, vol.lower() if vol else vol), vol)
         for (fuel, vol), ms in sorted(groups.items()):
+            vol = shown.get((fuel, vol), vol)
             ids = sorted({m["ria_modification_id"] for m in ms}, key=int)
             # такий мотор у нас уже є: лише дописуємо id
             twin = None if prefix else next((e for e in eng_by_gen[gen["generation_id"]]

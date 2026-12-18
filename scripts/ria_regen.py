@@ -60,7 +60,9 @@ def main():
     write("ownership.csv", [o for o in os_ if o["engine_id"] not in ids], of)
     write("years.csv", [y for y in ys if y["engine_id"] not in ids], yf)
 
+    run("scripts/generations_tidy.py", "--prune")
     run("scripts/ria_add_missing.py")
+    run("scripts/generations_tidy.py")
 
     by_mod = {}
     for e in old:
@@ -90,4 +92,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # злиття поколінь і моторів може відкрити нові збіги: повторюємо, доки довідник не перестане змінюватися
+    for _ in range(5):
+        before = (CAT / "engines.csv").read_bytes() + (CAT / "years.csv").read_bytes()
+        main()
+        if (CAT / "engines.csv").read_bytes() + (CAT / "years.csv").read_bytes() == before:
+            break

@@ -3310,8 +3310,8 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 166008,3228,325i AT (218 к.с.) xDrive,,218,petrol,auto,AWD
 166005,3228,325i MT (218 к.с.),,218,petrol,manual,
 166007,3228,325i MT (218 к.с.) xDrive,,218,petrol,manual,AWD
-166010,3228,325xi AT (218 к.с.),,218,petrol,auto,
-166009,3228,325xi MT (218 к.с.),,218,petrol,manual,
+166010,3228,325xi AT (218 к.с.),,218,petrol,auto,AWD
+166009,3228,325xi MT (218 к.с.),,218,petrol,manual,AWD
 263300,3228,328i Steptronic (233 к.с.),,233,petrol,auto,
 166011,3228,330d AT (231 к.с.),,231,diesel,auto,
 2921,3228,330d MT (231 к.с.),,231,diesel,manual,
@@ -3338,16 +3338,16 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 165925,3249,325d MT (197 к.с.),,197,diesel,manual,
 165928,3249,325i AT (218 к.с.),,218,petrol,auto,
 165927,3249,325i MT (218 к.с.),,218,petrol,manual,
-165930,3249,325xi AT (218 к.с.),,218,petrol,auto,
-165929,3249,325xi MT (218 к.с.),,218,petrol,manual,
+165930,3249,325xi AT (218 к.с.),,218,petrol,auto,AWD
+165929,3249,325xi MT (218 к.с.),,218,petrol,manual,AWD
 165932,3249,330d AT (231 к.с.),,231,diesel,auto,
 165931,3249,330d MT (231 к.с.),,231,diesel,manual,
 165934,3249,330i AT (258 к.с.),,258,petrol,auto,
 165933,3249,330i MT (258 к.с.),,258,petrol,manual,
-165936,3249,330xd AT (231 к.с.),,231,diesel,auto,
-165935,3249,330xd MT (231 к.с.),,231,diesel,manual,
-165938,3249,330xi AT (258 к.с.),,258,petrol,auto,
-165937,3249,330xi MT (258 к.с.),,258,petrol,manual,
+165936,3249,330xd AT (231 к.с.),,231,diesel,auto,AWD
+165935,3249,330xd MT (231 к.с.),,231,diesel,manual,AWD
+165938,3249,330xi AT (258 к.с.),,258,petrol,auto,AWD
+165937,3249,330xi MT (258 к.с.),,258,petrol,manual,AWD
 165939,3249,335d AT (286 к.с.),,286,diesel,auto,
 165941,3249,335i AT (306 к.с.),,306,petrol,auto,
 165940,3249,335i MT (306 к.с.),,306,petrol,manual,
@@ -3400,18 +3400,18 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 165843,3251,325d MT (197 к.с.),,197,diesel,manual,
 165846,3251,325i AT (218 к.с.),,218,petrol,auto,
 165845,3251,325i MT (218 к.с.),,218,petrol,manual,
-165847,3251,325xi MT (218 к.с.),,218,petrol,manual,
+165847,3251,325xi MT (218 к.с.),,218,petrol,manual,AWD
 3940,3251,330d AT (231 к.с.),,231,diesel,auto,
 165848,3251,330d MT (231 к.с.),,231,diesel,manual,
 165850,3251,330i AT (258 к.с.),,258,petrol,auto,
 165849,3251,330i MT (258 к.с.),,258,petrol,manual,
 165851,3251,330i MT (272 к.с.),,272,petrol,manual,
-165853,3251,330xd AT (231 к.с.),,231,diesel,auto,
-165852,3251,330xd MT (231 к.с.),,231,diesel,manual,
-165855,3251,330xi AT (258 к.с.),,258,petrol,auto,
-165854,3251,330xi MT (258 к.с.),,258,petrol,manual,
+165853,3251,330xd AT (231 к.с.),,231,diesel,auto,AWD
+165852,3251,330xd MT (231 к.с.),,231,diesel,manual,AWD
+165855,3251,330xi AT (258 к.с.),,258,petrol,auto,AWD
+165854,3251,330xi MT (258 к.с.),,258,petrol,manual,AWD
 165856,3251,335i MT (306 к.с.),,306,petrol,manual,
-165857,3251,335xi MT (306 к.с.),,306,petrol,manual,
+165857,3251,335xi MT (306 к.с.),,306,petrol,manual,AWD
 165864,3252,316d MT (115 к.с.),,115,diesel,manual,
 165866,3252,316i MT (122 к.с.),,122,petrol,manual,
 165867,3252,318d MT (143 к.с.),,143,diesel,manual,
@@ -3552,7 +3552,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 165759,10068,325Ci MT (192 к.с.),,192,petrol,manual,
 165810,10068,325Ci MT (192 к.с.),,192,petrol,manual,
 165812,10068,325Ci MT (192 к.с.),,192,petrol,manual,
-264562,10068,325xi AT (192 к.с.),,192,petrol,auto,
+264562,10068,325xi AT (192 к.с.),,192,petrol,auto,AWD
 165820,10068,328Ci AT (193 к.с.),,193,petrol,auto,
 165762,10068,328Ci AT (193 к.с.),,193,petrol,auto,
 165819,10068,328Ci AT (193 к.с.),,193,petrol,auto,
@@ -3569,11 +3569,11 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 165763,10068,330Ci MT (231 к.с.),,231,petrol,manual,
 165822,10068,330Ci MT (231 к.с.),,231,petrol,manual,
 165824,10068,330Ci MT (231 к.с.),,231,petrol,manual,
-251893,10068,330Xi AT (231 к.с.),,231,petrol,auto,
-251892,10068,330Xi MT (231 к.с.),,231,petrol,manual,
-260390,10068,330xd AT (231 к.с.),,231,diesel,auto,
-262950,10068,330xi AT (231 к.с.),,231,petrol,auto,
-262949,10068,330xi MT (231 к.с.),,231,petrol,manual,
+251893,10068,330Xi AT (231 к.с.),,231,petrol,auto,AWD
+251892,10068,330Xi MT (231 к.с.),,231,petrol,manual,AWD
+260390,10068,330xd AT (231 к.с.),,231,diesel,auto,AWD
+262950,10068,330xi AT (231 к.с.),,231,petrol,auto,AWD
+262949,10068,330xi MT (231 к.с.),,231,petrol,manual,AWD
 166057,10076,320d AT (177 к.с.),,177,diesel,auto,
 166056,10076,320d MT (177 к.с.),,177,diesel,manual,
 166059,10076,320i AT (170 к.с.),,170,petrol,auto,
@@ -4078,8 +4078,8 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 166490,3248,525i AT (218 к.с),,218,petrol,auto,
 166498,3248,525i МТ (192 к.с),,192,petrol,manual,
 166491,3248,525i МТ (218 к.с.),,218,petrol,manual,
-263113,3248,525xi AТ (218 к.с),,218,petrol,auto,
-166489,3248,525xi МТ (218 к.с),,218,petrol,manual,
+263113,3248,525xi AТ (218 к.с),,218,petrol,auto,AWD
+166489,3248,525xi МТ (218 к.с),,218,petrol,manual,AWD
 166485,3248,530d AT (218 к.с),,218,diesel,auto,
 166478,3248,530d AT (231 к.с),,231,diesel,auto,
 166487,3248,530d МТ (218 к.с),,218,diesel,manual,
@@ -4088,10 +4088,10 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 166477,3248,530i AТ (231 к.с),,231,petrol,auto,
 166476,3248,530i МТ (231 к.с),,231,petrol,manual,
 166474,3248,530i МТ (258 к.с),,258,petrol,manual,
-166472,3248,530xd МТ (231 к.с),,231,diesel,manual,
-166473,3248,530xd МТ (231 кс),,231,diesel,manual,
-263090,3248,530xi AТ (258 к.с),,258,petrol,auto,
-166471,3248,530xi МТ (258 к.с),,258,petrol,manual,
+166472,3248,530xd МТ (231 к.с),,231,diesel,manual,AWD
+166473,3248,530xd МТ (231 кс),,231,diesel,manual,AWD
+263090,3248,530xi AТ (258 к.с),,258,petrol,auto,AWD
+166471,3248,530xi МТ (258 к.с),,258,petrol,manual,AWD
 262930,3248,535d AТ (285 к.с),,285,diesel,auto,
 166470,3248,535d МТ (272 к.с),,272,diesel,manual,
 166467,3248,540i AT (306 к.с),,306,petrol,auto,
@@ -4109,13 +4109,13 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 134701,3540,525i MT (218 к.с.),,218,petrol,manual,
 166529,3540,525i МТ (192 к.с),,192,petrol,manual,
 166524,3540,525i МТ (218 к.с),,218,petrol,manual,
-166523,3540,525xi МТ (218 к.с),,218,petrol,manual,
+166523,3540,525xi МТ (218 к.с),,218,petrol,manual,AWD
 166515,3540,530d AT (218 к.с),,218,diesel,auto,
 166522,3540,530d МТ (218 к.с),,218,diesel,manual,
 166513,3540,530d МТ (231 к.с),,231,diesel,manual,
 166512,3540,530i МТ (258 к.с),,258,petrol,manual,
-166511,3540,530xd МТ (231 к.с),,231,diesel,manual,
-166510,3540,530xi МТ (258 к.с),,258,petrol,manual,
+166511,3540,530xd МТ (231 к.с),,231,diesel,manual,AWD
+166510,3540,530xi МТ (258 к.с),,258,petrol,manual,AWD
 263142,3540,535d AТ (272 к.с),,272,diesel,auto,
 166508,3540,535d МТ (272 к.с),,272,diesel,manual,
 166506,3540,545i AT (333 к.с),,333,petrol,auto,
@@ -4221,18 +4221,18 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 166981,10169,525d МТ (197 к.с),,197,diesel,manual,
 166978,10169,525i Automatic (218 к.с),,218,petrol,auto,
 166979,10169,525i МТ (218 к.с),,218,petrol,manual,
-166975,10169,525xd Automatic (197 к.с),,197,diesel,auto,
-166976,10169,525xd МТ (197 к.с),,197,diesel,manual,
-166973,10169,525xi Automatic (218 к.с),,218,petrol,auto,
-166974,10169,525xi МТ (218 к.с),,218,petrol,manual,
+166975,10169,525xd Automatic (197 к.с),,197,diesel,auto,AWD
+166976,10169,525xd МТ (197 к.с),,197,diesel,manual,AWD
+166973,10169,525xi Automatic (218 к.с),,218,petrol,auto,AWD
+166974,10169,525xi МТ (218 к.с),,218,petrol,manual,AWD
 166971,10169,530d Automatic (235 к.с),,235,diesel,auto,
 166972,10169,530d МТ (235 к.с),,235,diesel,manual,
 166969,10169,530i Automatic (272 к.с),,272,petrol,auto,
 166970,10169,530i МТ (272 к.с),,272,petrol,manual,
-166967,10169,530xd Automatic (235 к.с),,235,diesel,auto,
-166968,10169,530xd МТ (235 к.с),,235,diesel,manual,
-166965,10169,530xi Automatic (272 к.с),,272,petrol,auto,
-166966,10169,530xi МТ (272 к.с),,272,petrol,manual,
+166967,10169,530xd Automatic (235 к.с),,235,diesel,auto,AWD
+166968,10169,530xd МТ (235 к.с),,235,diesel,manual,AWD
+166965,10169,530xi Automatic (272 к.с),,272,petrol,auto,AWD
+166966,10169,530xi МТ (272 к.с),,272,petrol,manual,AWD
 166964,10169,535d Automatic (286 к.с),,286,diesel,auto,
 166962,10169,550i Automatic (367 к.с),,367,petrol,auto,
 166963,10169,550i МТ (367 к.с),,367,petrol,manual,
@@ -4899,8 +4899,8 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 142961,3285,30e iPerformance AT xDrive,,,phev,auto,AWD
 258033,3285,30i AT (252 к.с.) sDrive,,252,petrol,auto,
 127687,3285,30i AT (252 к.с.) xDrive,,252,petrol,auto,AWD
-134536,3285,M40d AT (326 к.с.) xDrive,,326,,auto,AWD
-166834,3285,M40d AT (340 к.с.) MHEV xDrive,,340,,auto,AWD
+134536,3285,M40d AT (326 к.с.) xDrive,,326,diesel,auto,AWD
+166834,3285,M40d AT (340 к.с.) MHEV xDrive,,340,diesel,auto,AWD
 166835,3285,M40i AT (354 к.с.) xDrive,,354,,auto,AWD
 127688,3285,M40i AT (360 к.с.) xDrive,,360,,auto,AWD
 166836,3285,M40i AT (382 к.с.) xDrive,,382,,auto,AWD
@@ -4912,7 +4912,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 152975,9226,30e Steptronic (292 к.с.) PHEV xDrive,,292,phev,auto,AWD
 152974,9226,30i Steptronic (245 к.с.) xDrive,,245,petrol,auto,AWD
 260129,9226,30i Steptronic (252 к.с.) sDrive,,252,petrol,auto,
-152973,9226,M40d Steptronic (340 к.с.) xDrive,,340,,auto,AWD
+152973,9226,M40d Steptronic (340 к.с.) xDrive,,340,diesel,auto,AWD
 152972,9226,M40i Steptronic (360 к.с.) xDrive,,360,,auto,AWD
 262011,9226,M40i Steptronic (388 к.с.) xDrive,,388,,auto,AWD
 166760,10145,2.0d MT (150 к.с.),2.0,150,diesel,manual,
@@ -4951,15 +4951,15 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 134537,5051,30d AT (265 к.с.) xDrive,,265,diesel,auto,AWD
 166843,5051,30d AT (286 к.с.) MHEV xDrive,,286,diesel,auto,AWD
 132771,5051,30i AT (252 к.с.) xDrive,,252,petrol,auto,AWD
-134538,5051,M40d AT (326 к.с.) xDrive,,326,,auto,AWD
-166844,5051,M40d AT (340 к.с.) MHEV xDrive,,340,,auto,AWD
+134538,5051,M40d AT (326 к.с.) xDrive,,326,diesel,auto,AWD
+166844,5051,M40d AT (340 к.с.) MHEV xDrive,,340,diesel,auto,AWD
 132772,5051,M40i AT (360 к.с.) xDrive,,360,,auto,AWD
 166845,5051,M40i AT (382 к.с.) xDrive,,382,,auto,AWD
 152989,9229,20d Steptronic (190 к.с.) xDrive,,190,diesel,auto,AWD
 152990,9229,20i Steptronic (184 к.с.) xDrive,,184,petrol,auto,AWD
 152991,9229,30d Steptronic (286 к.с.) xDrive,,286,diesel,auto,AWD
 152992,9229,30i Steptronic (245 к.с.) xDrive,,245,petrol,auto,AWD
-152993,9229,M40d Steptronic (340 к.с.) xDrive,,340,,auto,AWD
+152993,9229,M40d Steptronic (340 к.с.) xDrive,,340,diesel,auto,AWD
 152994,9229,M40i Steptronic (360 к.с.) xDrive,,360,,auto,AWD
 138586,6910,3.0 Steptronic (480 к.с.) xDrive,3.0,480,petrol,auto,AWD
 166846,6910,3.0 Steptronic (510 к.с.) xDrive,3.0,510,petrol,auto,AWD
@@ -4971,7 +4971,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 225311,425,35i АТ (306 к.с.) xDrive,,306,petrol,auto,AWD
 166802,425,40d AT (306 к.с.) xDrive,,306,diesel,auto,AWD
 166803,425,50i AT (407 к.с.) xDrive,,407,petrol,auto,AWD
-125634,425,M50d АТ (381 к.с.) xDrive,,381,,auto,AWD
+125634,425,M50d АТ (381 к.с.) xDrive,,381,diesel,auto,AWD
 32349,426,25d Steptronic (218 к.с.) sDrive,,218,diesel,auto,
 29922,426,25d Steptronic (218 к.с.) xDrive,,218,diesel,auto,AWD
 122426,426,25d Steptronic (231 к.с.) sDrive,,231,diesel,auto,
@@ -4986,7 +4986,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 122427,426,40d Steptronic (313 к.с.) xDrive,,313,diesel,auto,AWD
 122424,426,40e PHEV Steptronic (313 к.с.) xDrive,,313,phev,auto,AWD
 32351,426,50i Steptronic (450 к.с.) xDrive,,450,petrol,auto,AWD
-29870,426,M50d Steptronic (381 к.с.) xDrive,,381,,auto,AWD
+29870,426,M50d Steptronic (381 к.с.) xDrive,,381,diesel,auto,AWD
 141708,5836,25d Steptronic (231 к.с.) xDrive,,231,diesel,auto,AWD
 166819,5836,30d MHEV Steptronic (286 к.с.) xDrive,,286,diesel,auto,AWD
 134541,5836,30d Steptronic (265 к.с.) xDrive,,265,diesel,auto,AWD
@@ -4997,7 +4997,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 134539,5836,40i Steptronic (340 к.с.) xDrive,,340,petrol,auto,AWD
 141707,5836,45e Steptronic (394 к.с.) xDrive,,394,phev,auto,AWD
 134540,5836,50i Steptronic (462 к.с.) xDrive,,462,petrol,auto,AWD
-134542,5836,M50d Steptronic (400 к.с.) xDrive,,400,,auto,AWD
+134542,5836,M50d Steptronic (400 к.с.) xDrive,,400,diesel,auto,AWD
 141706,5836,M50i Steptronic (530 к.с.) xDrive,,530,,auto,AWD
 166777,10148,3.0d AT (218 к.с.),3.0,218,diesel,auto,
 166776,10148,3.0d MT (218 к.с.),3.0,218,diesel,manual,
@@ -5035,13 +5035,13 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 166828,432,35i Steptronic (306 к.с.) xDrive,,306,petrol,auto,AWD
 15821,432,40d Steptronic (306 к.с.) xDrive,,306,diesel,auto,AWD
 9036,432,50i Steptronic (407 к.с.) xDrive,,407,petrol,auto,AWD
-166830,432,M50d Steptronic (381 к.с.) xDrive,,381,,auto,AWD
+166830,432,M50d Steptronic (381 к.с.) xDrive,,381,diesel,auto,AWD
 122430,433,30d Steptronic (258 к.с.) xDrive,,258,diesel,auto,AWD
 251961,433,35i Steptronic (306 к.с.) sDrive,,306,petrol,auto,
 8366,433,35i Steptronic (306 к.с.) xDrive,,306,petrol,auto,AWD
 122431,433,40d Steptronic (313 к.с.) xDrive,,313,diesel,auto,AWD
 122429,433,50i Steptronic (450 к.с.) xDrive,,450,petrol,auto,AWD
-26409,433,M50d Steptronic (381 к.с.) xDrive,,381,,auto,AWD
+26409,433,M50d Steptronic (381 к.с.) xDrive,,381,diesel,auto,AWD
 9035,3275,30d Steptronic (235 к.с.) xDrive,,235,diesel,auto,AWD
 166821,3275,30d Steptronic (245 к.с.) xDrive,,245,diesel,auto,AWD
 166822,3275,35d Steptronic (286 к.с.) xDrive,,286,diesel,auto,AWD
@@ -5053,7 +5053,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 166839,7541,40d MHEV Steptronic (333 к.с.) xDrive,,333,diesel,auto,AWD
 147412,7541,40d MHEV Steptronic (340 к.с.) xDrive,,340,diesel,auto,AWD
 141710,7541,40i Steptronic (340 к.с.) xDrive,,340,petrol,auto,AWD
-141713,7541,M50d Steptronic (400 к.с.) xDrive,,400,,auto,AWD
+141713,7541,M50d Steptronic (400 к.с.) xDrive,,400,diesel,auto,AWD
 141711,7541,M50i Steptronic (530 к.с.) xDrive,,530,,auto,AWD
 229338,16257,30d Steptronic (298 к.с.) xDrive,,298,diesel,auto,AWD
 245075,16257,40d Steptronic (352 к.с.) xDrive,,352,diesel,auto,AWD
@@ -5070,7 +5070,7 @@ ria_modification_id,ria_generation_id,name_raw,engine_l,power_hp,fuel_guess,gear
 166847,6175,40d MHEV Steptronic (340 к.с.) xDrive,,340,diesel,auto,AWD
 138068,6175,40i Steptronic (340 к.с.) xDrive,,340,petrol,auto,AWD
 138069,6175,50i Steptronic (462 к.с.) xDrive,,462,petrol,auto,AWD
-136103,6175,M50d Steptronic (400 к.с.) xDrive,,400,,auto,AWD
+136103,6175,M50d Steptronic (400 к.с.) xDrive,,400,diesel,auto,AWD
 141709,6175,M50i Steptronic (530 к.с.) xDrive,,530,,auto,AWD
 166849,10151,40d Steptronic (352 к.с.) xDrive,,352,diesel,auto,AWD
 166850,10151,40i Steptronic (381 к.с.) xDrive,,381,petrol,auto,AWD
