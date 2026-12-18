@@ -482,7 +482,7 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
 .fbtab[hidden],.fbhead[hidden]{display:none}
 .fbhead{display:none}
 @media (max-width:699px){
-  .fbtab{display:none}
+  .fbtab,.brand-end{display:none}
   .fbhead{display:inline-block; margin-top:.45rem; padding:.25rem .7rem; border:1px solid rgba(255,255,255,.3); border-radius:999px; color:#F4F1E6; font-size:.8rem; font-weight:600; text-decoration:none}
 }
 .list li.starred{background:rgba(230,180,34,.07); background:color-mix(in srgb, var(--accent) 7%, transparent)}
@@ -777,10 +777,15 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
   .brand .tabs button:hover{color:#fff; background:rgba(255,255,255,.06)}
   .brand .tabs button[aria-selected="true"]{color:#fff; border-bottom-color:#E6B422; background:transparent}
   .brand .fbtab{color:#F4F1E6; border-color:rgba(255,255,255,.28); align-self:center; margin-bottom:.35rem}
+  /* tabs sit in the middle of the bar: the logo and the feedback button take equal side columns */
+  .brand-home{flex:1 1 0; min-width:max-content}
+  .brand .tabs{flex:none}
+  .brand-end{flex:1 1 0; display:flex; justify-content:flex-end; align-items:center; min-width:max-content}
   main.wrap{padding-top:.4rem}
   .bside{top:4.7rem}
 }
 @media (min-width:700px) and (max-width:999px){ .brand .fbtab .fbt{display:none} .brand .fbtab{padding:.4rem .55rem} .brand .slogan{display:none} .brand-in{column-gap:1rem} .brand .tabs button{padding-left:.7rem; padding-right:.7rem} }
+@media (min-width:700px) and (max-width:799px){ .brand-in{column-gap:.75rem} .brand .tabs button{padding-left:.5rem; padding-right:.5rem} }
 /* ---- first-visit tour: a welcome card, then four steps that light up the real controls ---- */
 .tour{position:fixed; inset:0; z-index:200; font-size:1rem}
 .tour[hidden]{display:none}
@@ -829,14 +834,14 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
   <a class="brand-home" href="#browse" title="На початок"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#2A3843"/><g transform="translate(-1.5 -2)"><path d="M12 44A20 20 0 0 1 25.2 25.2" fill="none" stroke="#5B6875" stroke-width="5.5" stroke-linecap="round"/><path d="M29 24.2A20 20 0 0 1 42 26.7" fill="none" stroke="#E6B422" stroke-width="5.5" stroke-linecap="round"/><circle cx="49.5" cy="34" r="9" fill="#E6B422"/><text x="49.5" y="38.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="700" fill="#1F2A33">₴</text><path id="needle" d="M32 44L41.5 38.5" stroke="#E6B422" stroke-width="3.6" stroke-linecap="round"/><circle cx="32" cy="44" r="4.6" fill="#E6B422"/><circle cx="32" cy="44" r="1.8" fill="#1F2A33"/></g></svg>
   <div class="brand-txt">
     <h1>Тачко<b>Метр</b></h1>
-    <p class="slogan">Скільки авто коштує насправді, а не на ціннику</p>
+    <p class="slogan">Справжня ціна авто</p>
   </div></a>
   <nav class="tabs" aria-label="Розділи"><div class="tabl" role="tablist" aria-label="Розділи">
     <button type="button" role="tab" id="tab-browse" data-tab="browse" aria-selected="true" aria-controls="pane-browse"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></span><span>Каталог</span></button>
     <button type="button" role="tab" id="tab-compare" data-tab="compare" aria-selected="false" aria-controls="pane-compare"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><span>Порівняння</span><span class="badge" id="tabCount"></span></button>
     <button type="button" role="tab" id="tab-settings" data-tab="settings" aria-selected="false" aria-controls="pane-settings"><span class="ti"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span><span>Налаштування</span></button></div>
-      <a class="fbtab" aria-label="Залишити відгук" data-fb data-goatcounter-click="feedback" data-goatcounter-title="Відгук" href="#" target="_blank" rel="noopener" hidden><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg><span class="fbt">Залишити відгук</span></a>
   </nav>
+  <div class="brand-end"><a class="fbtab" aria-label="Залишити відгук" data-fb data-goatcounter-click="feedback" data-goatcounter-title="Відгук" href="#" target="_blank" rel="noopener" hidden><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg><span class="fbt">Залишити відгук</span></a></div>
   <div class="brand-desc">
     <a class="fbhead" data-fb data-goatcounter-click="feedback" data-goatcounter-title="Відгук" href="#" target="_blank" rel="noopener" aria-label="Залишити відгук" hidden><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg><span class="fbt">Відгук</span></a>
     <p class="saved" id="dataStatus" hidden>Завантаження авто…</p>
