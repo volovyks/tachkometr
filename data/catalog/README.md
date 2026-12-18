@@ -8,12 +8,15 @@
 | `models.csv` | модель (`model_key`), `ria_model_id` | наша назва + id AUTO.RIA |
 | `generations.csv` | наше покоління, роки, `ria_generation_ids` (через `;`, рестайлінг у RIA окремим id), `tags` | наше + id AUTO.RIA |
 | `engines.csv` | варіант мотора: паливо, об'єм, к.с., основні коробка й привід, характеристики; `gearboxes`, `drives`, `ria_modification_ids` | наше + AUTO.RIA |
-| `ownership.csv` | страховка, сервіс, шини, нотатки на варіант мотора | наше |
+| `ownership.csv` | на варіант мотора: `price_source` (звідки ціна), `costs_estimated` (витрати оцінено за правилом), нотатки | наше + `ria_new_years.py` |
 | `years.csv` | варіант мотора + рік: `id` для сайту, ціна, ремонти, нова ціна; `overrides` (JSON) для значень, що в цьому році відрізняються від варіанта мотора | AUTO.RIA (ціни) + наше |
+
+Колонки кожного файлу, одиниці й допустимі значення — у [`../SCHEMA.md`](../SCHEMA.md) (зі схеми `../schema.json`).
 
 Як працювати:
 - змінили файли тут → `python3 scripts/build_cars.py` → закомітьте `cars.csv` разом із ними;
 - `python3 scripts/build_cars.py --check` перевіряє, що `cars.csv` відповідає довіднику;
+- `python3 scripts/validate_data.py` перевіряє формат і зв’язки за схемою;
 - запити до AUTO.RIA: `scripts/ria_catalog.py` (кеш у `data/catalog/cache/`, не комітиться).
 
 Рішення про структуру й план: документ «Довідник авто ТачкоМетра: план на основі AUTO.RIA».
@@ -72,3 +75,10 @@
 - Ручні правки: Outlander Sport — окрема модель, Outlander XL = 2-го покоління, Ypsilon Elettrica — лише 2024+.
 - `ria_regen.py` повторює цикл, доки довідник не перестане змінюватися (зазвичай 2–3 проходи).
 - Пропущений рік мотора RIA між двома наявними заповнюється середнім сусідніх (з «≈»).
+
+## 0–100 з autoevolution
+
+Порожні 0–100 моторів заповнено з відкритого вивантаження autoevolution.com
+(github.com/ilyasozkurt/automobile-models-and-specs, квітень 2026), скрипт `scripts/accel_from_autoevolution.py`.
+Збіг: марка й модель, рік у межах покоління, потужність ±5%, те саме пальне; для мотора — медіана.
+На рядках, де 0–100 вже був, розбіжність у середньому 1.6%, понад 15% — у 5% випадків.

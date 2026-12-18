@@ -287,7 +287,7 @@ def main():
                 model = {k: "" for k in m_fields}
                 model["_ours"] = False
                 model.update(model_key=uniq(slug(f"{brand}-{rm['model']}"), model_keys), brand=brand,
-                             model=rm["model"], ria_model_id=rm["ria_model_id"])
+                             model=rm["model"].strip(), ria_model_id=rm["ria_model_id"])
                 models.append(model)
                 model_by_ria[rm["ria_model_id"]] = model
                 added["models"] += 1

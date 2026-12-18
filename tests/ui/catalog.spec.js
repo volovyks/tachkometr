@@ -1,0 +1,115 @@
+// Каталог: завантаження, пошук, фільтри, сортування, «Показати ще».
+"use strict";
+const { test, expect, openApp, showFilters, hideFilters, expectNoSideScroll, isPhone, saved } = require("./helpers");
+
+const rows = (page) => page.locator("#carList li.mrow");
+const restCount = (page) => page.locator("#restCount");
+/** «12 з 940 моделей · 345 версій» → {shown:12, all:940, versions:345} */
+async function counts(page) {
+  const t = (await restCount(page).textContent()).replace(/\s/g, " ").replace(/(\d) (?=\d)/g, "$1");
+  const m = /^(\d+)(?: з (\d+))? \S+ · (\d+)/.exec(t);
+  expect(m, "незрозумілий лічильник: " + t).toBeTruthy();
+  return { shown: +m[1], all: +(m[2] || m[1]), versions: +m[3] };
+}
+
+test.describe("каталог", () => {
+  test("відкривається зі списком моделей і без помилок", async ({ page }) => {
+    await openApp(page);
+    await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#dataStatus")).toBeHidden();
+    const c = await counts(page);
+    expect(c.all).toBeGreaterThan(500);
+    expect(c.versions).toBeGreaterThan(c.all);
+    expect(await rows(page).count()).toBeGreaterThanOrEqual(20);
+    // у кожному рядку є назва, роки й вартість на рік
+    const first = rows(page).first();
+    await expect(first.locator(".nm")).not.toBeEmpty();
+    await expect(first.locator(".yr")).toHaveText(/\d{4}/);
+    await expect(first.locator(".price")).toContainText("$");
+    await expectNoSideScroll(page);
+  });
+
+  test("пошук за назвою знаходить модель і очищається хрестиком", async ({ page }) => {
+    await openApp(page);
+    const before = await counts(page);
+    await page.locator("#q").fill("octavia");
+    await expect(page.locator("#qx")).toBeVisible();
+    await expect.poll(async () => (await counts(page)).shown).toBeLessThan(before.shown);
+    await expect(rows(page).first()).toContainText("Octavia");
+    for (const t of await rows(page).locator(".nm").allTextContents()) expect(t.toLowerCase()).toContain("octavia");
+    await page.locator("#qx").click();
+    await expect(page.locator("#q")).toHaveValue("");
+    await expect(page.locator("#qx")).toBeHidden();
+    await expect.poll(async () => (await counts(page)).shown).toBe(before.shown);
+  });
+
+  test("пошук без результатів пояснює, що нічого не знайдено", async ({ page }) => {
+    await openApp(page);
+    await page.locator("#q").fill("zzzqqq");
+    await expect(page.locator("#restList")).toContainText("Немає авто за запитом «zzzqqq»");
+    await expect(rows(page)).toHaveCount(0);
+  });
+
+  test("фільтр за пальним: число на кнопці збігається зі списком", async ({ page }) => {
+    await openApp(page);
+    await showFilters(page);
+    const ev = page.locator('#fuelFilter button[data-f="fuel"][data-v="ev"]');
+    const n = Number((await ev.locator("small, .n, span").last().textContent()).replace(/\D/g, "")) || Number((await ev.textContent()).replace(/\D/g, ""));
+    expect(n).toBeGreaterThan(0);
+    await ev.click();
+    await expect(ev).toHaveAttribute("aria-pressed", "true");
+    await hideFilters(page);
+    await expect.poll(async () => (await counts(page)).shown).toBe(n);
+    for (const t of (await rows(page).locator(".meta").allTextContents()).slice(0, 15)) expect(t).toMatch(/Електро/i);
+    // фільтр запам’ятовується
+    await expect.poll(async () => (await saved(page))?.filter?.fuel).toEqual(["ev"]);
+    await page.reload();
+    await expect(rows(page).first()).toBeVisible();
+    expect((await counts(page)).shown).toBe(n);
+  });
+
+  test("кілька фільтрів звужують список, «Скинути» повертає все", async ({ page }) => {
+    await openApp(page);
+    const all = await counts(page);
+    await showFilters(page);
+    await page.locator('#bodyFilter button[data-f="body"]:not([data-v="all"])').first().click();
+    await page.locator('#priceFilter button[data-f="price"]:not([data-v="all"])').first().click();
+    if (isPhone(page)) await expect(page.locator("#fbtnN")).toHaveText("2");
+    else await expect(page.locator("#filterCount")).toContainText(/\d/);
+    await hideFilters(page);
+    const narrowed = await counts(page);
+    expect(narrowed.shown).toBeLessThan(all.shown);
+    await showFilters(page);
+    await page.locator("[data-freset]:visible").first().click();
+    await hideFilters(page);
+    await expect.poll(async () => (await counts(page)).shown).toBe(all.shown);
+  });
+
+  test("«Усі» у групі фільтрів знімає вибір у цій групі", async ({ page }) => {
+    await openApp(page);
+    await showFilters(page);
+    const chips = page.locator('#fuelFilter button[data-f="fuel"]:not([data-v="all"])');
+    await chips.nth(0).click();
+    await chips.nth(1).click();
+    await expect(page.locator('#fuelFilter button[aria-pressed="true"]:not([data-v="all"])')).toHaveCount(2);
+    await page.locator('#fuelFilter button[data-v="all"]').click();
+    await expect(page.locator('#fuelFilter button[aria-pressed="true"]:not([data-v="all"])')).toHaveCount(0);
+  });
+
+  test("сортування за ціною ставить дешевші вгору", async ({ page }) => {
+    await openApp(page);
+    await page.locator("#bsort").selectOption("value");
+    await expect.poll(async () => {
+      // у рядку спершу ціна покупки (за нею дрібно — вартість на рік)
+      const prices = await rows(page).locator(".price").evaluateAll((els) => els.slice(0, 10).map((e) => Number(e.firstChild.textContent.replace(/[^\d]/g, ""))));
+      return prices.length >= 5 && prices[0] > 0 && prices.every((p, i) => i === 0 || p >= prices[i - 1]);
+    }).toBe(true);
+  });
+
+  test("«Показати ще» додає моделі в список", async ({ page }) => {
+    await openApp(page);
+    const n0 = await rows(page).count();
+    await page.locator("#showMore").click();
+    await expect.poll(() => rows(page).count()).toBeGreaterThan(n0);
+  });
+});

@@ -1,0 +1,128 @@
+// Картка моделі: відкриття, вибір покоління, модифікації й року, закриття (✕, Esc, «Назад»), посилання на авто, схожі авто.
+"use strict";
+const { test, expect, openApp, openCard, starredIds, expectNoSideScroll } = require("./helpers");
+
+const title = (page) => page.locator("#dtTitle");
+const closeBtn = (page) => page.locator("#details [data-dt-close]:visible").first();
+
+test.describe("картка моделі", () => {
+  test("відкривається з рядка списку й показує назву, вартість і вибір версії", async ({ page }) => {
+    await openApp(page);
+    const name = (await page.locator("#carList li.mrow .row").first().locator(".nm").evaluate((e) => [...e.childNodes].find((n) => n.nodeType === 3).textContent)).trim();
+    const dlg = await openCard(page);
+    await expect(page).toHaveURL(/#car=/);
+    await expect(title(page)).toContainText(name);
+    await expect(dlg.locator(".cmpb")).toBeVisible();
+    await expect(dlg.locator('[data-pick="year"]').first()).toBeVisible();
+    await expect(dlg).toContainText(/\$\s?\d/);
+    await expectNoSideScroll(page);
+  });
+
+  test("вибір іншого року, покоління й модифікації змінює версію в картці й адресі", async ({ page }) => {
+    await openApp(page);
+    await openCard(page, "Octavia");
+    const url0 = page.url(), t0 = await title(page).textContent();
+
+    const year = page.locator('#details [data-pick="year"][aria-pressed="false"]').first();
+    const y = await year.getAttribute("data-v");
+    await year.click();
+    await expect(page.locator(`#details [data-pick="year"][data-v="${y}"]`)).toHaveAttribute("aria-pressed", "true");
+    await expect(title(page)).toContainText(y);
+    expect(page.url()).not.toBe(url0);
+
+    const gen = page.locator('#details [data-pick="gen"][aria-pressed="false"]').first();
+    const g = await gen.getAttribute("data-v");
+    await gen.click();
+    await expect(title(page)).toContainText(g);
+
+    const ver = page.locator('#details [data-pick="ver"][aria-pressed="false"]').first();
+    if (await ver.count()) {
+      await ver.click();
+      await expect(title(page)).not.toHaveText(t0);
+    }
+    // картка лишається відкритою весь час
+    await expect(page.locator("#details")).toBeVisible();
+  });
+
+  test("закривається кнопкою ✕ і повертає адресу списку", async ({ page }) => {
+    await openApp(page);
+    await openCard(page);
+    await closeBtn(page).click();
+    await expect(page.locator("#details")).toBeHidden();
+    await expect(page).not.toHaveURL(/#car=/);
+  });
+
+  test("закривається клавішею Esc і повертає фокус на рядок", async ({ page, isMobile }) => {
+    test.skip(isMobile, "клавіатура — лише на комп’ютері");
+    await openApp(page);
+    await openCard(page);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#details")).toBeHidden();
+    await expect(page.locator("#carList li.mrow .row").first()).toBeFocused();
+  });
+
+  test("кнопка «Назад» браузера закриває картку, а не сайт", async ({ page }) => {
+    await openApp(page);
+    await openCard(page);
+    await page.goBack();
+    await expect(page.locator("#details")).toBeHidden();
+    await expect(page).toHaveURL(/localhost:\d+\//);
+    await expect(page.locator("#carList li.mrow").first()).toBeVisible();
+  });
+
+  test("посилання #car=… відкриває картку цієї версії", async ({ page }) => {
+    await openApp(page);
+    const id = await page.locator("#carList li.mrow .row").nth(1).getAttribute("data-edit");
+    await page.goto("/#car=" + encodeURIComponent(id));
+    await expect(page.locator("#details")).toBeVisible();
+    await expect(page.locator('#details .cmpb')).toHaveAttribute("data-star", id);
+    // закриття картки, відкритої з посилання, лишає людину на сайті
+    await closeBtn(page).click();
+    await expect(page.locator("#details")).toBeHidden();
+    await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("посилання на неіснуюче авто просто відкриває каталог", async ({ page }) => {
+    await openApp(page, { hash: "#car=nema-takoho-avto" });
+    await expect(page.locator("#details")).toBeHidden();
+  });
+
+  test("«До порівняння» додає версію, повторне натискання прибирає", async ({ page }) => {
+    await openApp(page);
+    const dlg = await openCard(page);
+    const btn = dlg.locator(".cmpb");
+    const id = await btn.getAttribute("data-star");
+    await btn.click();
+    await expect(btn).toHaveAttribute("aria-pressed", "true");
+    await expect(btn).toContainText("У порівнянні");
+    await expect(page.locator("#tabCount")).toHaveText("1");
+    await expect.poll(() => starredIds(page)).toEqual([id]);
+    await btn.click();
+    await expect(btn).toHaveAttribute("aria-pressed", "false");
+    await expect.poll(() => starredIds(page)).toEqual([]);
+  });
+
+  test("«Копіювати посилання» копіює адресу цієї версії", async ({ page, context, browserName }) => {
+    test.skip(browserName !== "chromium", "дозвіл на буфер обміну є лише в Chromium");
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await openApp(page);
+    const dlg = await openCard(page);
+    const id = await dlg.locator(".cmpb").getAttribute("data-star");
+    const link = dlg.locator('.copy[data-copy*="#car="]');
+    await expect(link).toContainText("Копіювати посилання");
+    await link.click();
+    await expect(link).toContainText("✓ Скопійовано");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(new RegExp("#car=" + encodeURIComponent(id).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"));
+  });
+
+  test("«Схожі авто» відкривають іншу модель у тій самій картці", async ({ page }) => {
+    await openApp(page);
+    await openCard(page, "Octavia");
+    const sim = page.locator("#details .simlist .row").first();
+    await sim.scrollIntoViewIfNeeded();
+    const id = await sim.getAttribute("data-select");
+    await sim.click();
+    await expect(page.locator("#details .cmpb")).toHaveAttribute("data-star", id);
+    await expect(title(page)).not.toContainText("Octavia");
+  });
+});

@@ -119,7 +119,9 @@ FUEL = [
     (r"(?:^|\s)(d)(?=\s|$)", "diesel"),  # "2.0 d", але не "3d"/"5d" (двері)
     (r"\b(e-Hybrid|eHybrid)\b", "ehybrid"),  # PHEV у VW/Audi/Porsche, м'який гібрид у Stellantis: вирішує потужність
     (r"\b(Hybrid|гібрид|HEV|FHEV|e-Power|Hybrid4)\b", "hybrid"),
-    (r"\b(EV|Electric|kWh|кВт)\b", "electric"),
+    (r"\b\d{3}h\+", "phev"),  # Lexus 450h+, 550h+ — плагін-гібриди
+    (r"\b\d{3}h\b", "hybrid"),  # Lexus 450h, 300h
+    (r"\b(EV|Electric|kWh|kWt|кВт)\b", "electric"),
     (r"\b(TFSI|TSI|FSI|TFSIe|GDI|T-GDI|MPI|VVT-?i|TCe|PureTech|EcoBoost|VTEC|SkyActiv-G|Turbo|\d{2,3}(x|L|C|s|t)?i)\b", "petrol"),
 ]
 
@@ -166,6 +168,14 @@ def norm(s):
 
 
 def write(path, rows, fields):
+    """CSV з рядками без повторів (одне покоління RIA буває в кількох моделях і приходить кілька разів)."""
+    seen, uniq = set(), []
+    for r in rows:
+        k = tuple(str(r.get(f, "")) for f in fields)
+        if k not in seen:
+            seen.add(k)
+            uniq.append(r)
+    rows = uniq
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
