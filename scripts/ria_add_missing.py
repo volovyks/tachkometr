@@ -136,6 +136,10 @@ def main():
 
     model_by_ria = {m["ria_model_id"]: m for m in models if m["ria_model_id"]}
     curated = [m for m in models if m["ria_model_id"]]
+    # наші моделі: ті, в яких є хоч одне покоління без тегу "мало даних"
+    ours_keys = {g["model_key"] for g in gens if TAG not in g["tags"]}
+    for m in models:
+        m["_ours"] = m["model_key"] in ours_keys
     gens_by_model = defaultdict(list)
     for g in gens:
         gens_by_model[g["model_key"]].append(g)
@@ -209,12 +213,13 @@ def main():
         return best
 
     def new_gen(model, rg, prefix=""):
+        # тег "мало даних" лише для моделей, яких у нас не було; нове покоління нашої моделі — без тегу
         gid = uniq(slug(f"{model['model_key']}-{prefix}-{rg['slug'] or rg['name']}"), gen_ids)
         row = {k: "" for k in g_fields}
         row.update(generation_id=gid, model_key=model["model_key"],
                    generation=" ".join(x for x in [prefix, gen_label(rg["name"])] if x),
                    year_from=rg["year_from"], year_to=(rg["year_to"] if num(rg["year_to"]) else ""),
-                   ria_generation_ids=rg["ria_generation_id"], tags=TAG)
+                   ria_generation_ids=rg["ria_generation_id"], tags=("" if model.get("_ours") else TAG))
         gens.append(row)
         gens_by_model[model["model_key"]].append(row)
         used_gen_ria.add(rg["ria_generation_id"])
@@ -248,6 +253,7 @@ def main():
             model = model_by_ria.get(rm["ria_model_id"])
             if not model:
                 model = {k: "" for k in m_fields}
+                model["_ours"] = False
                 model.update(model_key=uniq(slug(f"{brand}-{rm['model']}"), model_keys), brand=brand,
                              model=rm["model"], ria_model_id=rm["ria_model_id"])
                 models.append(model)
@@ -257,6 +263,8 @@ def main():
 
     print(dict(added))
     if not a.dry_run:
+        for m in models:
+            m.pop("_ours", None)
         write(CAT / "models.csv", models, m_fields)
         write(CAT / "generations.csv", gens, g_fields)
         write(CAT / "engines.csv", engines, e_fields)
