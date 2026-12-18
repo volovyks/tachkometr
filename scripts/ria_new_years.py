@@ -381,6 +381,14 @@ def main():
                         e[k] = Counter(vals).most_common(1)[0][0]
         if not e["fuel_use_per_100km"]:
             u = fuel_use(f, e["engine_cc"], typical, e)
+            # формула не знає моделі: Camry 2.0 виходила 9.4 л при нашій 2.5 — 7.5 л. Масштабуємо
+            # за нашими моторами тієї ж моделі й пального (дизель не чіпаємо: розрахунок додає до нього свою поправку)
+            if u and f in ("petrol", "hybrid"):
+                k = [num(x["fuel_use_per_100km"]) / fuel_use(f, x["engine_cc"], typical, x)
+                     for x in curated_by_model.get(gens[e["generation_id"]]["model_key"], [])
+                     if x["fuel"] == f and num(x["fuel_use_per_100km"]) and num(x["engine_cc"])]
+                if k:
+                    u *= min(max(statistics.median(k), 0.6), 1.3)
             if u:
                 e["fuel_use_per_100km"] = fmt(u)
         if f == "phev":

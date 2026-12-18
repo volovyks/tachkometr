@@ -119,6 +119,8 @@ FUEL = [
     (r"(?:^|\s)(d)(?=\s|$)", "diesel"),  # "2.0 d", але не "3d"/"5d" (двері)
     (r"\b(e-Hybrid|eHybrid)\b", "ehybrid"),  # PHEV у VW/Audi/Porsche, м'який гібрид у Stellantis: вирішує потужність
     (r"\b(Hybrid|гібрид|HEV|FHEV|e-Power|Hybrid4)\b", "hybrid"),
+    (r"\b\d{3}h\+", "phev"),  # Lexus 450h+, 550h+ — плагін-гібриди
+    (r"\b\d{3}h\b", "hybrid"),  # Lexus 450h, 300h
     (r"\b(EV|Electric|kWh|кВт)\b", "electric"),
     (r"\b(TFSI|TSI|FSI|TFSIe|GDI|T-GDI|MPI|VVT-?i|TCe|PureTech|EcoBoost|VTEC|SkyActiv-G|Turbo|\d{2,3}(x|L|C|s|t)?i)\b", "petrol"),
 ]
