@@ -1717,6 +1717,18 @@ h2 .hq{vertical-align:.25em}
     var ws = parseSearch(q).words.filter(function(o){ return !o.year; }); if (!ws.length) return 0;
     return ws.every(function(o){ return o.alts.some(function(a){ return nm.indexOf(" " + a) >= 0 || (a.length > 2 && nm2.indexOf(a) >= 0); }); }) ? 0 : 1;
   }
+  function visibleOnly(c, k){
+    var f = state.filter;
+    if (!f[k].length) return true;
+    if (k === "body") return has(f.body, bodyF(c));
+    if (k === "size") return has(f.size, sizeF(c));
+    if (k === "brand") return f.brand.indexOf(brandOf(c)) >= 0;
+    if (k === "fuel") return has(f.fuel, c.fuel);
+    if (k === "price") return inBands(priceBands(), f.price, c.value);
+    if (k === "acc") return c.acc > 0 && inBands(ACC_BANDS, f.acc, c.acc);
+    if (k === "tags") return (c.tags || []).some(function(t){ return f.tags.indexOf(t.toLowerCase()) >= 0; });
+    return true;
+  }
   // skip leaves one filter out, so a chip's count says how many models it would show with the other filters kept
   function visible(c, skip){
     var f = state.filter;
@@ -1735,15 +1747,37 @@ h2 .hq{vertical-align:.25em}
   var BRANDS_UA = ["VW","Toyota","Skoda","Renault","Hyundai","Kia","BMW","Mercedes","Audi","Nissan","Ford","Chevrolet","Daewoo","ZAZ","Mazda","Honda","Mitsubishi","Peugeot","Opel","Citroën","Tesla","BYD","Lexus","Volvo","Geely","Chery"];
   function renderFilters(){
     var f = state.filter;
-    var inQ = state.cars.map(function(c){ return matchesSearch(c); });
-    function chips(id, key, opts, labelText, valueOf){
-      // chip counts are models, as the list shows models: a model with versions in two price bands counts in both.
-      // all = every car (decides which chips exist), counts = cars that pass the other filters and the search
-      function tally(ok){ var n = {}, seen = {}; state.cars.forEach(function(c, i){ if (ok && !ok(c, i)) return; var v = valueOf(c), mk = c._mk || (c._mk = modelKey(c));
-        (Array.isArray(v) ? v : [v]).forEach(function(x){ if (x === undefined || x === null) return; var sx = seen[x] || (seen[x] = {}); if (sx[mk]) return; sx[mk] = 1; n[x] = (n[x] || 0) + 1; }); }); return n; }
-      var all = tally(null), counts = tally(function(c, i){ return inQ[i] && visible(c, key); });
+    // one pass over all cars: all[key] decides which chips exist; cnt[key] counts models that pass the search and every filter but that key's own,
+    // so a chip says how many models it would show. A model with versions in two price bands counts in both.
+    var pb = priceBands(), tagSet = {};
+    state.cars.forEach(function(c){ (c.tags || []).forEach(function(t){ var k = t.toLowerCase(); if (!tagSet[k]) tagSet[k] = t; }); });
+    f.tags = f.tags.filter(function(t){ return tagSet[t]; });
+    var hasTags = Object.keys(tagSet).length > 0;
+    function bandOf(bands, v){ for (var i = 0; i < bands.length; i++) if (v >= bands[i][1] && v < bands[i][2]) return String(i); return null; }
+    var G = [
+      {key:"fuel", v:function(c){ return c.fuel; }},
+      {key:"body", v:bodyF}, {key:"size", v:sizeF},
+      {key:"brand", v:function(c){ return brandOf(c); }},
+      {key:"price", v:function(c){ return bandOf(pb, c.value); }},
+      {key:"acc", v:function(c){ return c.acc > 0 ? bandOf(ACC_BANDS, c.acc) : null; }}
+    ];
+    if (hasTags) G.push({key:"tags", v:function(c){ return (c.tags || []).map(function(t){ return t.toLowerCase(); }); }});
+    var all = {}, cnt = {}, seenA = {}, seenC = {}, vm = {};
+    G.forEach(function(g){ all[g.key] = {}; cnt[g.key] = {}; seenA[g.key] = {}; seenC[g.key] = {}; });
+    function add(n, seen, v, mk){ (Array.isArray(v) ? v : [v]).forEach(function(x){ if (x === undefined || x === null) return; var sx = seen[x] || (seen[x] = {}); if (sx[mk]) return; sx[mk] = 1; n[x] = (n[x] || 0) + 1; }); }
+    state.cars.forEach(function(c){
+      var mk = c._mk || (c._mk = modelKey(c)), vals = G.map(function(g){ return g.v(c); });
+      G.forEach(function(g, j){ add(all[g.key], seenA[g.key], vals[j], mk); });
+      if (!matchesSearch(c)) return;
+      var miss = -1, nMiss = 0;
+      for (var j = 0; j < G.length && nMiss < 2; j++) if (!visibleOnly(c, G[j].key)){ miss = j; nMiss++; }
+      if (nMiss === 0){ vm[mk] = 1; G.forEach(function(g, j){ add(cnt[g.key], seenC[g.key], vals[j], mk); }); }
+      else if (nMiss === 1) add(cnt[G[miss].key], seenC[G[miss].key], vals[miss], mk);
+    });
+    function chips(id, key, opts, labelText){
+      var counts = cnt[key];
       var html = '<span class="lbl">' + labelText + '</span><button type="button" data-f="' + key + '" data-v="all" aria-pressed="' + (f[key].length === 0) + '">Усі</button>';
-      var keys = Object.keys(opts).filter(function(v){ return all[v]; });
+      var keys = Object.keys(opts).filter(function(v){ return all[key][v]; });
       var hidden = 0, many = key === "brand" && keys.length > 24;
       if (many && !showAllBrands){
         var kept = keys.filter(function(v){ return BRANDS_UA.indexOf(v) >= 0 || f.brand.indexOf(v) >= 0; }); hidden = keys.length - kept.length; keys = kept;
@@ -1756,18 +1790,14 @@ h2 .hq{vertical-align:.25em}
       if (many) html += '<button type="button" class="more" data-more-brands>' + (hidden ? '+' + hidden + ' ' + plural(hidden, "марка", "марки", "марок") : 'Менше') + '<svg class="chev' + (hidden ? '' : ' up') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
       $(id).innerHTML = html;
     }
-    function bandOpts(bands, val){ var o = {}; bands.forEach(function(b, i){ o[i] = b[0]; }); return o; }
-    function bandOf(bands, v){ for (var i = 0; i < bands.length; i++) if (v >= bands[i][1] && v < bands[i][2]) return String(i); return null; }
-    chips("fuelFilter", "fuel", FUELS, "Пальне", function(c){ return c.fuel; });
-    chips("bodyFilter", "body", BODY_F, "Кузов", bodyF);
-    chips("sizeFilter", "size", SIZE_F, "Розмір", sizeF);
-    chips("brandFilter", "brand", BRANDS, "Марка", function(c){ return brandOf(c); });
-    chips("priceFilter", "price", bandOpts(priceBands()), "Ціна", function(c){ return bandOf(priceBands(), c.value); });
-    chips("accFilter", "acc", bandOpts(ACC_BANDS), "0–100 км/год", function(c){ return c.acc > 0 ? bandOf(ACC_BANDS, c.acc) : null; });
-    var tagOpts = {}; state.cars.forEach(function(c){ (c.tags || []).forEach(function(t){ var k = t.toLowerCase(); if (!tagOpts[k]) tagOpts[k] = t; }); });
-    f.tags = f.tags.filter(function(t){ return tagOpts[t]; });
-    if (Object.keys(tagOpts).length) chips("tagFilter", "tags", tagOpts, "Теги", function(c){ return (c.tags || []).map(function(t){ return t.toLowerCase(); }); }); else $("tagFilter").innerHTML = "";
-    var vm = {}; state.cars.forEach(function(c, i){ if (inQ[i] && visible(c)) vm[modelKey(c)] = 1; });
+    function bandOpts(bands){ var o = {}; bands.forEach(function(b, i){ o[i] = b[0]; }); return o; }
+    chips("fuelFilter", "fuel", FUELS, "Пальне");
+    chips("bodyFilter", "body", BODY_F, "Кузов");
+    chips("sizeFilter", "size", SIZE_F, "Розмір");
+    chips("brandFilter", "brand", BRANDS, "Марка");
+    chips("priceFilter", "price", bandOpts(pb), "Ціна");
+    chips("accFilter", "acc", bandOpts(ACC_BANDS), "0–100 км/год");
+    if (hasTags) chips("tagFilter", "tags", tagSet, "Теги"); else $("tagFilter").innerHTML = "";
     var n = activeFilterCount(), vis = Object.keys(vm).length, nOther = Object.keys(modelsIndex()).length;
     $("filterCount").textContent = (n ? "вибрано " + n + " · " + vis + " з " + nOther : f.q ? vis + " з " + nOther + " " + plural(nOther, "модель", "моделі", "моделей") : "усі " + nOther + " " + plural(nOther, "модель", "моделі", "моделей"));
     var any = n > 0 || !!f.q;
