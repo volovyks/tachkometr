@@ -1,0 +1,4 @@
+# Only the site's own code is formatted by prettier; data and generated files are written by scripts.
+*
+!app.js
+!styles.css
