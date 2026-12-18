@@ -4,7 +4,7 @@
 node --test "tests/*.test.js"
 ```
 
-Потрібен лише Node 22+, без `npm install`. Тести беруть скрипт сторінки прямо з `index.html` і запускають `calc()` без браузера (`tests/lib/model.js`), тож перевіряють саме той код, що працює на сайті. GitHub запускає їх на кожен push і PR (`.github/workflows/check.yml`).
+Потрібен лише Node 22+, без `npm install`. Тести беруть скрипт сторінки з `app.js` і запускають `calc()` без браузера (`tests/lib/model.js`), тож перевіряють саме той код, що працює на сайті. GitHub запускає їх на кожен push і PR (`.github/workflows/check.yml`).
 
 ## Що де
 

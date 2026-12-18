@@ -102,15 +102,16 @@ test.describe("картка моделі", () => {
     await expect.poll(() => starredIds(page)).toEqual([]);
   });
 
-  test("«Посилання на авто» копіює адресу цієї версії", async ({ page, context, browserName }) => {
+  test("«Копіювати посилання» копіює адресу цієї версії", async ({ page, context, browserName }) => {
     test.skip(browserName !== "chromium", "дозвіл на буфер обміну є лише в Chromium");
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await openApp(page);
     const dlg = await openCard(page);
     const id = await dlg.locator(".cmpb").getAttribute("data-star");
-    const link = dlg.locator('[data-copy-label="Посилання на авто"]');
+    const link = dlg.locator('.copy[data-copy*="#car="]');
+    await expect(link).toContainText("Копіювати посилання");
     await link.click();
-    await expect(link).toContainText("Скопійовано");
+    await expect(link).toContainText("✓ Скопійовано");
     expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(new RegExp("#car=" + encodeURIComponent(id).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"));
   });
 

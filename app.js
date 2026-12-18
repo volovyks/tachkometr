@@ -368,7 +368,7 @@
       return '<a href="#' + p.id + '" data-how-jump="' + p.id + '">' + esc(name) + '</a>';
     }).join("");
     toc.addEventListener("click", function(e){ var a = e.target.closest("[data-how-jump]"); if (!a) return; e.preventDefault();
-      var t = document.getElementById(a.getAttribute("data-how-jump")); if (t) t.scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
+      var t = document.getElementById(a.getAttribute("data-how-jump")); if (t) t.scrollIntoView({block:"start", behavior:glide()}); });
   })();
   function goHow(sec){
     closeHelp();
@@ -377,7 +377,7 @@
     var d = $("how"); d.open = true; gcEvent("how/" + sec, "Як ми рахуємо: " + sec);
     var t = document.getElementById("how-" + sec) || d;
     try { history.replaceState(history.state, "", "#how-" + sec); } catch(e){}
-    setTimeout(function(){ t.scrollIntoView({block:"center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); }, 30);
+    setTimeout(function(){ t.scrollIntoView({block:"center", behavior:glide()}); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); }, 30);
   }
   document.addEventListener("click", function(e){
     var t = e.target; if (!t.closest) return;
@@ -528,7 +528,7 @@
     var q = encodeURIComponent(label(c).replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim());
     $("dtBody").innerHTML =
       '<div class="dtbar"><span class="dtbn">' + esc(label(c)) + '</span><button type="button" class="dtx" data-dt-close aria-label="Закрити">' + ico("x") + '</button></div>' +
-      '<button type="button" class="dtx2" data-dt-close aria-label="Закрити" title="Закрити (Esc)">' + ico("x") + '</button><div class="head">' + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3 id="dtTitle"><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span><button type="button" class="copy ib" data-copy="' + esc(label(c)) + '">' + ico("copy") + '<span class="cl">Копіювати назву</span></button><button type="button" class="copy ib" data-copy="' + esc(carUrl(c)) + '" data-copy-label="Посилання на авто" title="Скопіювати посилання на цю версію">' + ico("link") + '<span class="cl">Посилання на авто</span></button>' + '</div>' +
+      '<button type="button" class="dtx2" data-dt-close aria-label="Закрити" title="Закрити (Esc)">' + ico("x") + '</button><div class="head">' + carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) + '<div><h3 id="dtTitle"><span class="nmtext" title="Натисніть, щоб виділити назву">' + esc(label(c)) + '</span></h3><div class="tags"><span class="tag">' + esc(classLabel(c)) + '</span><span class="tag">' + fuelLabel(c) + '</span><button type="button" class="copy ib" data-copy="' + esc(label(c)) + '">' + ico("copy") + '<span class="cl">Копіювати назву</span></button><button type="button" class="copy ib" data-copy="' + esc(carUrl(c)) + '" title="Скопіювати посилання на цю версію">' + ico("link") + '<span class="cl">Копіювати посилання</span></button>' + '</div>' +
       '</div></div><div class="dtcols"><div class="dtl">' + pickerHtml(c) +
       '<div class="resrow"><div class="resn"><p class="big">' + esc(pm(x.total)) + ' <span style="font-size:1rem; font-weight:400; color:var(--muted); font-stretch:100%">' + perW() + '</span></p>' +
       '<p class="sub">' + (perN() === 12 ? esc(money(x.total)) + ' на рік' : esc(money(x.total/12)) + ' на місяць') + (x.perKm !== null ? ', ' + esc(money(x.perKm, 2)) + ' за км' : '') + '. ' + diff + '</p></div>' +
@@ -687,6 +687,8 @@
   // a card opened from a link has no step of its own to go back to (dt:2), so closing it only rewrites the address
   function dropCardStep(){ try { if (history.state && history.state.dt === 2){ history.replaceState(null, "", "#" + (typeof curTab === "string" && curTab ? curTab : "browse")); } else if (history.state && history.state.dt){ droppingCard = true; history.back(); } } catch(e){} }
   $("details").addEventListener("close", dropCardStep);
+  // an offer to put a car back outlives the card it was made in
+  $("details").addEventListener("close", function(){ var u = $("undo"); if (u && !u.hidden) document.body.appendChild(u); });
   // closing the card puts focus back on the row (or button) that opened it, even when the list is redrawn meanwhile
   var dtOpener = null, dtBack = null;
   function dtFocusBack(){
@@ -712,6 +714,30 @@
   });
 
   function $(id){ return document.getElementById(id); }
+  // Back that closes a card or the filter sheet must not move the page: the app keeps the scroll position itself
+  try { history.scrollRestoration = "manual"; } catch(e){}
+  // ---- shared feedback (see UX.md) ----
+  // motion: every scripted scroll or animation asks calm() and jumps instead of gliding for people who turned motion off
+  function calm(){ return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  function glide(){ return calm() ? "auto" : "smooth"; }
+  // a press that finishes in place answers on the button itself: «✓ Скопійовано» for FEEDBACK_MS, then the label
+  // comes back; a second press blinks the answer so it is seen again. Screen readers hear the same words.
+  var FEEDBACK_MS = 2500;
+  function confirmPress(btn, el, text){
+    el = el || btn; if (btn._lbl == null) btn._lbl = el.innerHTML;
+    clearTimeout(btn._t); clearTimeout(btn._t2);
+    var show = function(){ el.textContent = "✓ " + text; btn.classList.add("done"); };
+    if (btn.classList.contains("done")){ el.textContent = "…"; btn._t2 = setTimeout(show, 120); } else show();
+    say(text, btn);
+    btn._t = setTimeout(function(){ if (btn._lbl != null) el.innerHTML = btn._lbl; btn._lbl = null; btn.classList.remove("done"); }, FEEDBACK_MS);
+  }
+  function confirmCancel(btn){ clearTimeout(btn._t); clearTimeout(btn._t2); btn._lbl = null; btn.classList.remove("done"); }
+  // one polite live region; inside an open card it moves into the card, since a modal hides the rest of the page from screen readers
+  function say(text, near){
+    var r = $("say"); if (!r){ r = document.createElement("p"); r.id = "say"; r.className = "vh"; r.setAttribute("role", "status"); r.setAttribute("aria-live", "polite"); }
+    var host = (near && near.closest && near.closest("dialog")) || document.body; if (r.parentNode !== host) host.appendChild(r);
+    r.textContent = ""; setTimeout(function(){ r.textContent = text; }, 50);
+  }
   // a live status is read aloud only when its text really changes
   function setText(el, t){ if (el && el.textContent !== t) el.textContent = t; }
   // a "?" inside a field's label must not end up in the field's spoken name ("Де їздите Пояснення"),
@@ -1039,6 +1065,8 @@
     return true;
   }
   function selectedCars(){ return state.cars.filter(function(c){ return c.star; }); }
+  // a reset button says what it clears: the filters, the search or both
+  function resetLabel(){ var n = activeFilterCount(), q = !!state.filter.q; return n && q ? "Скинути фільтри й пошук" : q ? "Скинути пошук" : "Скинути фільтри"; }
   function activeFilterCount(){ var f = state.filter, n = 0; ["body","size","fuel","brand","price","acc","tags"].forEach(function(k){ if (f[k].length) n++; }); return n; }
   // brands most bought in Ukraine are shown first; the rest fold under «+N марок»
   var BRANDS_UA = ["VW","Toyota","Skoda","Renault","Hyundai","Kia","BMW","Mercedes","Audi","Nissan","Ford","Chevrolet","Daewoo","ZAZ","Mazda","Honda","Mitsubishi","Peugeot","Opel","Citroën","Tesla","BYD","Lexus","Volvo","Geely","Chery"];
@@ -1098,7 +1126,7 @@
     var n = activeFilterCount(), vis = Object.keys(vm).length, nOther = Object.keys(modelsIndex()).length;
     $("filterCount").textContent = (n ? "вибрано " + n + " · " + vis + " з " + nOther : f.q ? vis + " з " + nOther + " " + plural(nOther, "модель", "моделі", "моделей") : "усі " + nOther + " " + plural(nOther, "модель", "моделі", "моделей"));
     var any = n > 0 || !!f.q;
-    document.querySelectorAll("[data-freset]").forEach(function(b){ b.hidden = b.closest(".fdone") ? n === 0 : !any; });
+    document.querySelectorAll("[data-freset]").forEach(function(b){ b.hidden = b.closest(".fdone") ? n === 0 : !any; if (!b.closest(".fdone")) setText(b.querySelector("span") || b, resetLabel()); });
     $("fbtnN").textContent = n ? String(n) : ""; $("fbtn").classList.toggle("on", n > 0);
     $("fdone").textContent = "Показати " + vis + " " + plural(vis, "модель", "моделі", "моделей");
     if ($("q").value.trim() !== f.q && document.activeElement !== $("q")) $("q").value = f.q;
@@ -1185,7 +1213,7 @@
     var entries = starred.map(function(c){ return {star:true, c:c}; }).concat(models.map(function(g){ return {g:g}; }));
     var nModels = Object.keys(modelsIndex()).length;
     var filtering = activeFilterCount() > 0;
-    function empty(t){ return '<p class="sub" style="margin:.2rem 0 .6rem">' + t + '</p>'; }
+    function empty(t){ return '<div class="lempty"><p class="sub">' + t + '</p><button type="button" class="btn" data-freset>' + resetLabel() + '</button></div>'; }
     setText($("restCount"), models.length + (models.length !== nModels ? " з " + nModels : "") + " " + plural(nModels, "модель", "моделі", "моделей") + " · " + match.length.toLocaleString("uk-UA") + " " + plural(match.length, "версія", "версії", "версій"));
     var shown = restShown, page = entries.slice(0, shown), nS = 0;
     while (nS < page.length && page[nS].star) nS++;
@@ -1486,8 +1514,21 @@
   }
 
   function toggleStar(c){
-    c.star = !c.star; render(); if (c.star){ swingNeedle(); track("star", c); }
+    c.star = !c.star; render(); if (c.star){ swingNeedle(); track("star", c); hideUndo(); } else offerUndo(c);
     if (c.star && !document.body.classList.contains("howdone")){ document.body.classList.add("howdone"); try { localStorage.setItem(KEY + "-howdone", "1"); } catch(e){} }
+  }
+  // a car taken out of the comparison can be put back for a few seconds (UX.md, розділ 3)
+  var UNDO_MS = 6000, undoT = null;
+  function hideUndo(){ clearTimeout(undoT); var u = $("undo"); if (u) u.hidden = true; }
+  function offerUndo(c){
+    var u = $("undo");
+    if (!u){ u = document.createElement("div"); u.id = "undo"; u.className = "undo"; u.setAttribute("role", "status");
+      u.innerHTML = '<span class="ut"></span><button type="button" class="linkb">Повернути</button>';
+      u.querySelector("button").addEventListener("click", function(){ var x = carById(u.getAttribute("data-car")); hideUndo(); if (!x || x.star) return;
+        x.star = true; render(); swingNeedle(); if ($("details").open && state.editing === x.id) openDetails(x.id); say("Повернуто в порівняння", u); }); }
+    var host = $("details").open ? $("details") : document.body; if (u.parentNode !== host) host.appendChild(u);
+    u.setAttribute("data-car", c.id); u.querySelector(".ut").textContent = "Прибрано: " + label(c);
+    u.hidden = false; clearTimeout(undoT); undoT = setTimeout(hideUndo, UNDO_MS);
   }
   // ---- wiring ----
   function boot(text, defs){
@@ -1495,7 +1536,7 @@
     describeBuiltIn();
     initDefaults(text);
     if (!DEFAULTS.cars.length) throw new Error("таблиця порожня");
-    load(); describeBuiltIn(); fillShared(); render(); openFromHash();
+    load(); describeBuiltIn(); fillShared(); document.body.classList.remove("booting"); render(); openFromHash();
     setTimeout(tourMaybe, 350);
     // a quiet note on what the catalogue covers, e.g. «У каталозі 5 200+ авто 2004–2026 років.»
     (function(){ var ys = DEFAULTS.cars.map(function(c){ return c.year; }).filter(function(y){ return y > 0; }), n = DEFAULTS.cars.length;
@@ -1510,8 +1551,13 @@
   fetch("cars.min.json", {cache:"no-cache"}).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(rowsFromPacked).catch(csvTable).then(function(text){ return defsP.then(function(d){ boot(text, d); }); }).catch(function(e){
     var sk = document.querySelector("#restList .skel"); if (sk) sk.classList.add("failed");
-    $("dataStatus").hidden = false;
-    $("dataStatus").textContent = "Не вдалося завантажити таблицю авто (" + (e && e.message ? e.message : e) + "). Оновіть сторінку, щоб спробувати ще раз.";
+    // the same message and the same way out on every tab that needs the cars
+    document.body.classList.remove("booting"); document.body.classList.add("loadfail");
+    var msg = '<p class="sub">Не вдалося завантажити таблицю авто. Перевірте з’єднання й спробуйте ще раз.</p><button type="button" class="btn primary" data-reload>Спробувати ще раз</button>';
+    $("restList").insertAdjacentHTML("beforeend", '<div class="loaderr">' + msg + '</div>');
+    var le = document.querySelector("#pane-compare .loaderr"); le.innerHTML = msg; le.hidden = false;
+    document.querySelectorAll("[data-reload]").forEach(function(b){ b.addEventListener("click", function(){ location.reload(); }); });
+    try { console.error("ТачкоМетр: таблиця авто не завантажилася", e); } catch(err){}
   });
 
 
@@ -1585,8 +1631,8 @@
     var names = cars.slice(0, 3).map(function(c){ return c.name; }).join(", ") + (cars.length > 3 ? " і ще " + (cars.length - 3) : "");
     var text = "Моя підбірка авто: " + names + ". Скільки кожне реально коштує на рік, у ТачкоМетрі:";
     // feedback on every press: the label blinks off and back, and the timer restarts
-    var lb = b.querySelector(".sl"); if (!b._label) b._label = lb.innerHTML; var done = function(t){ clearTimeout(b._t); lb.textContent = "…"; setTimeout(function(){ lb.textContent = t; b.classList.add("done"); }, 120); b._t = setTimeout(function(){ lb.innerHTML = b._label; b.classList.remove("done"); }, 2600); };
-    var copy = function(){ if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ done("Посилання скопійовано, надішліть його"); }, function(){ prompt("Посилання на вашу підбірку:", url); }); else prompt("Посилання на вашу підбірку:", url); };
+    var done = function(t){ confirmPress(b, b.querySelector(".sl"), t); };
+    var copy = function(){ if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ done("Скопійовано, надішліть посилання"); }, function(){ prompt("Посилання на вашу підбірку:", url); }); else prompt("Посилання на вашу підбірку:", url); };
     gcEvent("share/compare", String(ids.length));
     if (navigator.share && matchMedia("(pointer:coarse)").matches){
       if (b._sharing) return; b._sharing = true;
@@ -1603,7 +1649,7 @@
     var sl = e.target.closest && e.target.closest("[data-select]");
     if (sl){ e.preventDefault(); var fromSim = !!sl.closest(".simlist"); openCar(sl.getAttribute("data-select"));
       // a pick from «Схожі авто» swaps the card's content in place, so go back to its top to show the new car's name and cost
-      if (fromSim){ var dl = $("details"), calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; if (dl.scrollTo) dl.scrollTo({top:0, behavior:calm ? "auto" : "smooth"}); else dl.scrollTop = 0; }
+      if (fromSim){ var dl = $("details"); if (dl.scrollTo) dl.scrollTo({top:0, behavior:glide()}); else dl.scrollTop = 0; }
       return; }
     var ic = e.target.closest && e.target.closest(".cicon[data-car]");
     if (ic){ e.preventDefault(); e.stopPropagation(); openCar(ic.getAttribute("data-car")); }
@@ -1621,7 +1667,7 @@
       var nx = pk.hasAttribute("data-pick-id") ? carById(pk.getAttribute("data-pick-id")) : pickVariant(cur0, pk.getAttribute("data-pick"), pk.getAttribute("data-v"));
       if (nx && nx.id !== cur0.id){ var sc = $("details").scrollTop; openDetails(nx.id, "variant"); $("details").scrollTop = sc; }
       return; }
-    var cb = t.closest("[data-copy]"); if (cb){ var txt = cb.getAttribute("data-copy"); var cl = cb.querySelector(".cl") || cb, done = function(){ cl.textContent = "Скопійовано"; cb.classList.add("done"); clearTimeout(cb._t); cb._t = setTimeout(function(){ cl.textContent = cb.getAttribute("data-copy-label") || "Копіювати назву"; cb.classList.remove("done"); }, 1500); };
+    var cb = t.closest("[data-copy]"); if (cb){ var txt = cb.getAttribute("data-copy"); var done = function(){ confirmPress(cb, cb.querySelector(".cl"), "Скопійовано"); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function(){ var r = document.createRange(); r.selectNodeContents(cb.previousSibling); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); });
       else { var r2 = document.createRange(); r2.selectNodeContents(cb.previousSibling); var sel2 = window.getSelection(); sel2.removeAllRanges(); sel2.addRange(r2); try { document.execCommand("copy"); done(); } catch(err){} }
       return; }
@@ -1673,33 +1719,38 @@
   var RESET_HTML = $("reset").innerHTML, resetArm = null;
   $("reset").addEventListener("click", function(){
     var b = $("reset");
-    if (!resetArm){ b.textContent = "Точно? Список порівняння й налаштування зникнуть. Натисніть ще раз"; b.classList.add("armed"); resetArm = setTimeout(function(){ resetArm = null; b.innerHTML = RESET_HTML; b.classList.remove("armed"); }, 4000); return; }
+    if (!resetArm){ confirmCancel(b); b.textContent = "Точно? Список порівняння й налаштування зникнуть. Натисніть ще раз"; b.classList.add("armed"); say(b.textContent, b); resetArm = setTimeout(function(){ resetArm = null; b.innerHTML = RESET_HTML; b.classList.remove("armed"); }, 4000); return; }
     clearTimeout(resetArm); resetArm = null; b.innerHTML = RESET_HTML; b.classList.remove("armed");
     try { localStorage.removeItem(KEY); } catch(e){} state = freshState(); rankLimit = 30; radarPick = null; restShown = REST_PAGE;
     $("q").value = ""; syncQx(); if ($("details").open) closeDetails();
     describeBuiltIn(); fillShared(); render();
-    b.textContent = "✓ Скинуто"; resetArm = null; setTimeout(function(){ if (!resetArm) b.innerHTML = RESET_HTML; }, 2000); });
+    confirmPress(b, null, "Скинуто"); });
 
   // the on-screen keyboard and the collapsing address bar change only the height: redraw only when the width changes
   var rt, lastW = window.innerWidth; window.addEventListener("resize", function(){ if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(render, 150); });
 
 
   // ---- tabs ----
-  var TABS = ["browse", "compare", "settings"], curTab = "browse";
+  // each tab keeps its own scroll position, so a look at «Порівняння» does not lose your place in the catalogue;
+  // pressing the tab you are already on takes you to its top
+  var TABS = ["browse", "compare", "settings"], curTab = "browse", tabY = {};
   function setTab(name, fromHash){
     if (TABS.indexOf(name) < 0) name = "browse";
-    var changed = name !== curTab, first = !curTab; curTab = name;
+    var changed = name !== curTab, first = !curTab;
+    if (changed && curTab) tabY[curTab] = window.pageYOffset;
+    curTab = name;
     document.body.classList.toggle("on-browse", name === "browse");
     TABS.forEach(function(t){ $("pane-" + t).hidden = t !== name; $("tab-" + t).setAttribute("aria-selected", String(t === name)); });
-    if (!fromHash && location.hash !== "#" + name){ try { history.replaceState(null, "", "#" + name); } catch(e){} }
+    // a tab you choose is a step in history, so the phone's Back returns to the previous tab; the tour moves between tabs without leaving steps
+    if (!fromHash && location.hash !== "#" + name){ try { if (changed && !first && !tour) history.pushState(null, "", "#" + name); else history.replaceState(null, "", "#" + name); } catch(e){} }
     try { localStorage.setItem(KEY + "-tab", name); } catch(e){}
     hideTip();
     if (state) render();
-    if (changed) window.scrollTo(0, 0);
+    if (changed) window.scrollTo(0, tabY[name] || 0);
     // visit statistics: each tab counts as a page view (the first view is counted when the counter loads)
     if (changed && !first && window.goatcounter && window.goatcounter.count){ try { window.goatcounter.count({path: location.pathname + "#" + name}); } catch(e){} }
   }
-  document.querySelectorAll(".tabs [data-tab]").forEach(function(b){ b.addEventListener("click", function(){ setTab(b.getAttribute("data-tab")); }); });
+  document.querySelectorAll(".tabs [data-tab]").forEach(function(b){ b.addEventListener("click", function(){ var t = b.getAttribute("data-tab"); if (t === curTab) window.scrollTo({top:0, behavior:glide()}); else setTab(t); }); });
   document.addEventListener("click", function(e){ var g = e.target.closest && e.target.closest("[data-goto]"); if (g){ e.preventDefault(); setTab(g.getAttribute("data-goto")); } });
   document.querySelector(".brand-home").addEventListener("click", function(e){ e.preventDefault(); if ($("details").open) closeDetails(); setTab("browse"); window.scrollTo(0, 0); });
   window.addEventListener("hashchange", function(){ var h = location.hash.slice(1); if (/^how-[a-z]+$/.test(h)){ goHow(h.slice(4)); return; } if (openFromHash()) return; setTab(h, true); });
@@ -1800,7 +1851,25 @@
   function syncFbtn(){ $("fbtn").setAttribute("aria-expanded", String($("filters").open)); document.body.classList.toggle("fopen", $("filters").open); }
   $("fbtn").addEventListener("click", function(){ $("filters").open = !$("filters").open; syncFbtn(); });
   $("fdone").addEventListener("click", function(){ $("filters").open = false; syncFbtn(); var h = $("restHead"); if (h && h.getBoundingClientRect().top < 0) h.scrollIntoView(); });
-  $("filters").addEventListener("toggle", syncFbtn);
+  // on a phone the filters open as a sheet over the list, and it closes the way the car card does:
+  // «Показати N», Esc, a tap outside it (which does nothing else) or the phone's Back button
+  var SHEET_MQ = window.matchMedia ? window.matchMedia("(max-width:699px) and (pointer:coarse)") : null;
+  function isSheet(){ return !!(SHEET_MQ && SHEET_MQ.matches); }
+  $("filters").addEventListener("toggle", function(){
+    syncFbtn(); if (!isSheet()) return;
+    var fs = history.state && history.state.fs;
+    try { if ($("filters").open && !fs) history.pushState({fs:1}, "", location.href); else if (!$("filters").open && fs) history.back(); } catch(e){}
+  });
+  window.addEventListener("popstate", function(){ if ($("filters").open && isSheet() && !(history.state && history.state.fs)) $("filters").open = false; });
+  window.addEventListener("click", function(e){
+    if (!$("filters").open || !isSheet() || tour || !e.target.closest) return;
+    if (e.target.closest(".bside, #hpop, dialog")) return;
+    e.preventDefault(); e.stopPropagation(); $("filters").open = false;
+  }, true);
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape" || !$("filters").open || !isSheet() || $("details").open || tour) return;
+    e.preventDefault(); $("filters").open = false; $("fbtn").focus();
+  });
   $("qhelp").addEventListener("click", function(){ var on = !document.body.classList.contains("hintopen"); document.body.classList.toggle("hintopen", on); $("qhelp").setAttribute("aria-expanded", String(on)); });
   (function(){ var t = location.hash.slice(1), how = /^how-[a-z]+$/.test(t) ? t.slice(4) : ""; if (how) t = "settings"; if (TABS.indexOf(t) < 0){ try { t = localStorage.getItem(KEY + "-tab"); } catch(e){ t = null; } } curTab = ""; setTab(TABS.indexOf(t) >= 0 ? t : "browse", true); if (how) goHow(how); })();
   // ---- first-visit tour ----
