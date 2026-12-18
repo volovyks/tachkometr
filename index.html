@@ -985,6 +985,7 @@ h2 .hq{vertical-align:.25em}
     if (typeof d.pricesNote === "string") $("pricesNote").textContent = d.pricesNote;
     if (typeof d.feedbackUrl === "string" && /^https:\/\//.test(d.feedbackUrl)){ $("fbLink").href = d.feedbackUrl; $("fbWrap").hidden = false;
       document.querySelectorAll("[data-fb]").forEach(function(a){ a.href = d.feedbackUrl; a.hidden = false; }); }
+    var upd = /^(\d{4})-/.exec(String(d.updated || "")); if (upd) NOW_YEAR = +upd[1]; // ages are counted from the year of the price data
     if (Array.isArray(d.previousStarred)) PREV_STARRED = d.previousStarred.map(String);
     var cu = d.currency;
     if (cu && typeof cu === "object"){
@@ -1002,7 +1003,6 @@ h2 .hq{vertical-align:.25em}
     var p = c.value || 0, ev = c.fuel === "ev";
     var R = RULES;
     if (k === "ins") return Math.round((ev ? R.insurance.baseEv : R.insurance.base) + p/R.insurance.pricePer);
-    if (k === "maint") return Math.round(ev ? R.servicing.baseEv + p/R.servicing.pricePerEv : R.servicing.base + p/R.servicing.pricePer);
     if (k === "tires") return Math.round((ev ? R.tyres.baseEv : R.tyres.base) + p/R.tyres.pricePer + ((c.body === "suv" || c.body === "pickup") ? R.tyres.suvExtra : 0));
     if (k === "swap") return ev || c.fuel === "phev" ? state.shared.swapEv : state.shared.swapIce;
     return 0;
@@ -1561,7 +1561,7 @@ h2 .hq{vertical-align:.25em}
   function homePrice(s){ return +s.night === 1 ? s.elecPrice * s.nightFactor : s.elecPrice; }
   function phevShare(c, s){ return Math.min(Math.max(c.evShare, 0), 100)/100 * s.phevReal; }
   function elecBlend(s){ var h = Math.min(Math.max(+s.homeShare, 0), 100)/100; return h*homePrice(s) + (1-h)*s.pubPrice; }
-  // ages are counted from this year; the year of the price data in defaults.json
+  // ages are counted from this year: the year of the price data, replaced by defaults.json "updated" when it loads
   var NOW_YEAR = 2026;
   function calc(c, kmOverride){
     var s = state.shared;
@@ -1608,16 +1608,18 @@ h2 .hq{vertical-align:.25em}
     function taxAt(t){ return luxAge > 0 && age0 + t <= luxAge ? s.luxTax : 0; }
     // one-off buying costs (the table's buying_cost_usd is not used): re-registration and first fixes, the LPG kit,
     // and for a brand-new non-EV car the pension levy on first registration, 3–5% of the price without VAT
+    // a car is new from the showroom only when the table has its showroom price; a current-year car from a listing is treated as used
+    var isNew = age0 === 0 && c.newPrice > 0;
     var levy = 0;
-    if (age0 === 0 && c.fuel !== "ev"){ var baseUah = c.value/1.2 * RATES.UAH, pu = s.pensionUah || [], pp = s.pensionPct || [];
+    if (isNew && c.fuel !== "ev"){ var baseUah = c.value/1.2 * RATES.UAH, pu = s.pensionUah || [], pp = s.pensionPct || [];
       levy = c.value/1.2 * (baseUah <= pu[0] ? pp[0] : baseUah <= pu[1] ? pp[1] : pp[2])/100 || 0; }
     var swap = (c.fuel === "ev" || c.fuel === "phev" ? s.swapEv : s.swapIce) + levy + gboInst;
     // a brand-new car loses at least newFirst % in its first year, then depreciates as usual
-    function rateY(t){ return age0 === 0 && t === 0 ? Math.max(rateAt(0), (s.newFirst || 0)/100) : rateAt(t); }
+    function rateY(t){ return isNew && t === 0 ? Math.max(rateAt(0), (s.newFirst || 0)/100) : rateAt(t); }
     // the ownership period, year by year (the last year may be partial)
     // voluntary КАСКО on top of ОСЦПВ: mini is a flat sum, full is a share of the car's value in that year
     // unplanned repairs grow with each year of ownership, but nobody spends more than a share of the car's value on them
-    function repAt(t, a, b){ return Math.min(c.rep + s.repGrow*t, Math.max(s.repCapPct/100 * (a + b)/2, s.repCapMin)) * Math.max(s.repMult, 0) * svcM[1] * (0.5 + 0.5*k); }
+    function repAt(t, a, b){ return Math.min((c.rep + s.repGrow*t) * Math.max(s.repMult, 0) * svcM[1] * (0.5 + 0.5*k), Math.max(s.repCapPct/100 * (a + b)/2, s.repCapMin)); }
     function kaskoAt(a, b){ return +s.kasko === 1 ? s.kaskoMini : +s.kasko === 2 ? (a + b)/2 * s.kaskoPct/100 : 0; }
     var v = c.value, oppSum = 0, taxSum = 0, kaskoSum = 0, repSum = 0;
     for (var t = 0; t < N; t++){
