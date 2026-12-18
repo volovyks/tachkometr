@@ -304,8 +304,13 @@ a.est{text-decoration:underline dotted; text-underline-offset:2px} a.est:hover{c
   .cmpbar .cbg{gap:.2rem} .cmpbar .cbl{font-size:.74rem}
   .cmpbar .segs button{padding:.3rem .2rem; min-height:36px; font-size:.84rem; white-space:nowrap}
   .cmpbar .cbact{margin:0; justify-content:flex-end}
-  .shareb{width:100%; min-height:40px}
-  .sharehint{text-align:center}
+  /* on a phone it stays a small button beside the heading: the list comes first, sharing is a step after it */
+  .phead{flex-wrap:nowrap; gap:.5rem}
+  .phead h2{min-width:0}
+  .shareb{flex:none; min-height:34px; padding:.3rem .7rem; font-size:.85rem}
+  .shareb .sw, .shareb .sn, .sharehint{display:none}
+}
+@media (max-width:374px){ .shareb .sl{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 1px 1px); white-space:nowrap} .shareb{padding:.3rem .55rem} .shareb .i{width:1.2em; height:1.2em} 
 }
 .settings{max-width:760px}
 .bhead{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.3rem 1rem}
@@ -930,7 +935,7 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
       </div>
       <div class="panel full">
         <div class="phead"><h2><svg class="i hi" aria-hidden="true"><use href="#i-wallet"/></svg><span id="cmpHead">Вартість на рік</span><button type="button" class="hq" data-help="total" aria-label="Пояснення">?</button></h2>
-        <button type="button" class="shareb" id="shareCmp" aria-describedby="shareHint"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span class="sl">Поділитися підбіркою</span><span class="sn" id="shareN"></span></button></div>
+        <button type="button" class="shareb" id="shareCmp" aria-describedby="shareHint"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span class="sl">Поділитися<span class="sw"> підбіркою</span></span><span class="sn" id="shareN"></span></button></div>
         <p class="sharehint" id="shareHint">За посиланням друзі побачать саме ці авто і скільки кожне коштує.</p>
         <p class="sub" id="rankSub"></p>
         <span id="rankCount" hidden></span>
@@ -2638,7 +2643,7 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
     var names = cars.slice(0, 3).map(function(c){ return c.name; }).join(", ") + (cars.length > 3 ? " і ще " + (cars.length - 3) : "");
     var text = "Моя підбірка авто: " + names + ". Скільки кожне реально коштує на рік, у ТачкоМетрі:";
     // feedback on every press: the label blinks off and back, and the timer restarts
-    var lb = b.querySelector(".sl"), done = function(t){ clearTimeout(b._t); lb.textContent = "…"; setTimeout(function(){ lb.textContent = t; b.classList.add("done"); }, 120); b._t = setTimeout(function(){ lb.textContent = "Поділитися підбіркою"; b.classList.remove("done"); }, 2600); };
+    var lb = b.querySelector(".sl"); if (!b._label) b._label = lb.innerHTML; var done = function(t){ clearTimeout(b._t); lb.textContent = "…"; setTimeout(function(){ lb.textContent = t; b.classList.add("done"); }, 120); b._t = setTimeout(function(){ lb.innerHTML = b._label; b.classList.remove("done"); }, 2600); };
     var copy = function(){ if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ done("Посилання скопійовано, надішліть його"); }, function(){ prompt("Посилання на вашу підбірку:", url); }); else prompt("Посилання на вашу підбірку:", url); };
     gcEvent("share/compare", String(ids.length));
     if (navigator.share && matchMedia("(pointer:coarse)").matches){
