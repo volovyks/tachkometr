@@ -112,7 +112,7 @@ FUEL = [
     (r"\b(\d{2,3}x?e|\d{2,3}de)\b", "phev"),
     # м'який гібрид (48 В) — це звичайний бензин чи дизель: пальне визначають наступні правила
     (r"\b(Mild Hybrid|MHEV|mHEV|EQ Boost|48V)\b", "mild"),
-    (r"\b(TDI|CDI|CDTI|CRDi|dCi|HDi|BlueHDi|TDCi|CRD|D-4D|DI-D|DID|TDDi|JTD|JTDm|MultiJet|TD|TDV\d|SDV\d|SD\d|TD\d|eD\d|ED\d|diesel|дизель|i-DTEC|DTEC|Bluetec|BlueTEC|SkyActiv-D|Skyactiv-D|D\d{3}|e-HDi|BlueMotion TDI)\b", "diesel"),
+    (r"\b(TDI|CDI|CDTI|CRDi|CDRI|dCi|HDi|BlueHDi|TDCi|CRD|D-4D|DI-D|DID|TDDi|JTD|JTDm|MultiJet|TD|TDV\d|SDV\d|SD\d|TD\d|eD\d|ED\d|diesel|дизель|i-DTEC|DTEC|Bluetec|BlueTEC|SkyActiv-D|Skyactiv-D|D\d{3}|e-HDi|BlueMotion TDI)\b", "diesel"),
     (r"(?<![\d.])\d\.\d\s?[Dd](?![A-Za-z-])", "diesel"),  # "1.9D", "2.2d", але не "3d 2.0" (двері)
     (r"\b(\d{2,3}(x|L)?d|\d{3}sd)\b", "diesel"),
     (r"(?:^|\s)(d)(?=\s|$)", "diesel"),  # "2.0 d", але не "3d"/"5d" (двері)
@@ -129,7 +129,7 @@ def parse_mod(name):
     m = re.search(r"(?<![\d.])(\d\.\d)(?!\d)", n)
     if m:
         out["engine_l"] = m.group(1)
-    m = re.search(r"\((\d+)\s*([кk]\.?\s*[сc]|hp|л\.?\s*[сc])", n, re.I)
+    m = re.search(r"\((\d+)(?:\+\d+)*\s*([кk]\.?\s*[сc]|hp|л\.?\s*[сc])", n, re.I)  # «(211+82 к.с.)» — ДВЗ
     if m:
         out["power_hp"] = m.group(1)
     for rx, v in GEARBOX:
