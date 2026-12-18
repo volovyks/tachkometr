@@ -191,6 +191,7 @@ dialog.details::backdrop{background:rgba(20,24,28,.45)}
 .dt .head .cicon{margin:0; flex:none}
 .dt h3{margin:0; font-size:1.2rem; font-weight:600; line-height:1.25}
 .dt .tags{margin-top:.2rem}
+.specs .est{font-weight:400; font-size:.72rem; color:var(--muted); white-space:nowrap}
 .dt .tags .tag{margin-left:0; margin-right:.3rem}
 .dt .big{font-size:2rem; font-weight:700; font-stretch:75%; letter-spacing:-.01em; font-variant-numeric:tabular-nums; line-height:1.1; margin:.2rem 0 .1rem}
 .dt .sub{margin:0 0 .9rem}
@@ -1039,6 +1040,7 @@ h2 .hq{vertical-align:.25em}
     return rows;
   }
   function parseTags(v){ var seen = {}; return (Array.isArray(v) ? v : String(v || "").split(/[;,]/)).map(function(t){ return String(t).trim().replace(/\s+/g, " ").slice(0, 40); }).filter(function(t){ var k = t.toLowerCase(); if (!t || seen[k]) return false; seen[k] = 1; return true; }); }
+  function estNote(on){ return on ? ' <small class="est" title="Ця цифра оцінена за класом авто, а не розібрана вручну для цієї моделі">оцінка за класом</small>' : ""; }
   function carsFromCSV(text){
     var rows = parseCSV(text), head = rows.shift().map(function(h){ return h.trim(); }), out = [], seen = {};
     rows.forEach(function(r){
@@ -1052,6 +1054,7 @@ h2 .hq{vertical-align:.25em}
       if (!BODIES[c.body]) c.body = "sedan";
       if (!SIZES[c.size]) c.size = defaultSize(c.body);
       if (o.notes) NOTES[c.id] = o.notes;
+      c.est = /оцінено за класом/.test(o.notes || ""); // витрати оцінено за класом авто, а не розібрано вручну
       out.push(c);
     });
     return out;
@@ -1261,14 +1264,14 @@ h2 .hq{vertical-align:.25em}
     var energyVal = c.fuel === "ev" ? plain(c.cons) + " кВт·год/100 км" : c.fuel === "phev" ? plain(c.cons) + " л + " + plain(c.consE) + " кВт·год, " + Math.round(phevShare(c, state.shared)*100) + "% на електриці" : plain(c.cons) + " л/100 км";
     if (x.gbo) energyVal = plain(c.cons) + " л бензину; на газі ≈" + plain(Math.round(c.cons*(1 + state.shared.gboUse/100)*10)/10) + " л/100 км";
     var specs = [
-      ["Ціна зараз", priceOf(c) + (c.checked ? "" : " (орієнтовна)")], ["Дешевшає", "на " + plain(Math.round(x.d0*10)/10) + "% на рік" + (x.d0 > state.shared.depFloor + 0.05 ? ", далі менше" : "")], ["Вартість через " + yrs, money(x.endValue)],
-      ["Ремонти", money(x.rep) + " у середньому за " + yearsUa(x.N)], ["Обслуговування", money(x.maint)], ["Страховка", x.kasko > 0 ? money(x.ins) + " ОСЦПВ + " + money(x.kasko) + " КАСКО" : money(x.ins) + insNote(c)], ["Шини", money(x.tires)], ["Разові витрати", "купівля " + money(x.swap) + (x.levy > 0 ? " (у т.ч. пенсійний збір " + money(x.levy) + ")" : "") + " + продаж " + money(x.sell)]
+      ["Ціна зараз", priceOf(c) + (c.checked ? "" : " (орієнтовна)")], ["Дешевшає", "на " + plain(Math.round(x.d0*10)/10) + "% на рік" + (x.d0 > state.shared.depFloor + 0.05 ? ", далі менше" : ""), c.est], ["Вартість через " + yrs, money(x.endValue)],
+      ["Ремонти", money(x.rep) + " у середньому за " + yearsUa(x.N), c.est], ["Обслуговування", money(x.maint), c.est], ["Страховка", x.kasko > 0 ? money(x.ins) + " ОСЦПВ + " + money(x.kasko) + " КАСКО" : money(x.ins) + insNote(c), c.est], ["Шини", money(x.tires)], ["Разові витрати", "купівля " + money(x.swap) + (x.levy > 0 ? " (у т.ч. пенсійний збір " + money(x.levy) + ")" : "") + " + продаж " + money(x.sell)]
     ];
     if (x.tax > 0) specs.splice(3, 0, ["Транспортний податок", money(x.tax) + " на рік у середньому"]);
     var gboRow = gboEffect(c);
     var dash = "\u2014";
     var carData = [
-      ["Потужність", c.hp > 0 ? c.hp + " к.с." : dash], ["0–100 км/год", c.acc > 0 ? plain(c.acc) + " с" : dash], [energyLabel, energyVal],
+      ["Потужність", c.hp > 0 ? c.hp + " к.с." : dash], ["0–100 км/год", c.acc > 0 ? plain(c.acc) + " с" : dash], [energyLabel, energyVal, c.est],
       ["Привід", driveUa(c.drive) || dash], ["Коробка", gearOf(c) === "Не вказано" ? dash : gearOf(c)], ["Двигун", c.engine || dash],
       ["Батарея", c.batt > 0 ? plain(c.batt) + " кВт·год" : dash], ["Реальний запас ходу", c.range > 0 ? c.range + " км" + (c.fuel === "phev" ? " на електриці" : "") : dash],
       ["Кліренс", c.clear > 0 ? c.clear + " мм" : dash], ["Місць", c.seats > 0 ? String(c.seats) : dash], ["Довжина", c.len > 0 ? plain(c.len) + " м" : dash],
@@ -1288,10 +1291,10 @@ h2 .hq{vertical-align:.25em}
       '<div class="resrow"><div class="resn"><p class="big">' + esc(pm(x.total)) + ' <span style="font-size:1rem; font-weight:400; color:var(--muted); font-stretch:100%">' + perW() + '</span></p>' +
       '<p class="sub">' + (perN() === 12 ? esc(money(x.total)) + ' на рік' : esc(money(x.total/12)) + ' на місяць') + (x.perKm !== null ? ', ' + esc(money(x.perKm, 2)) + ' за км' : '') + '. ' + diff + '</p></div>' +
       '<button type="button" class="cmpb' + (c.star ? ' on' : '') + '" data-star="' + esc(c.id) + '" aria-pressed="' + !!c.star + '" title="' + (c.star ? 'Натисніть, щоб прибрати з порівняння' : 'Додати цю версію до порівняння') + '">' + (c.star ? '<span>✓ У порівнянні</span><span class="x" aria-hidden="true">✕</span>' : '+ До порівняння') + '</button></div>' +
-      '<h4>Авто</h4><ul class="specs">' + carData.map(function(sp){ return '<li>' + esc(sp[0]) + '<strong>' + esc(sp[1]) + '</strong></li>'; }).join("") + '</ul>' +
+      '<h4>Авто</h4><ul class="specs">' + carData.map(function(sp){ return '<li>' + esc(sp[0]) + '<strong>' + esc(sp[1]) + estNote(sp[2]) + '</strong></li>'; }).join("") + '</ul>' +
       '<p class="links">' + (ria ? '<a href="' + esc(ria.url) + '" target="_blank" rel="noopener">' + (ria.exact ? 'Оголошення на AUTO.RIA' : 'Усі ' + esc(brandOf(c)) + (c.year > 0 ? ' ' + c.year : '') + ' на AUTO.RIA') + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' : '') + '<a href="https://www.google.com/search?q=' + q + '" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.2 10.2 3.3 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Пошук у Google</a></p>' +
       '<h4>Скільки коштує' + hq("total") + '</h4><div class="rbar">' + bar + '</div><ul class="rows">' + rows + '</ul>' +
-      '<ul class="specs">' + specs.map(function(sp){ return '<li>' + esc(sp[0]) + (SPEC_HELP[sp[0]] ? hq(SPEC_HELP[sp[0]]) : /^Вартість через/.test(sp[0]) ? hq("dep") : '') + '<strong>' + esc(sp[1]) + '</strong></li>'; }).join("") + '</ul>' +
+      '<ul class="specs">' + specs.map(function(sp){ return '<li>' + esc(sp[0]) + (SPEC_HELP[sp[0]] ? hq(SPEC_HELP[sp[0]]) : /^Вартість через/.test(sp[0]) ? hq("dep") : '') + '<strong>' + esc(sp[1]) + estNote(sp[2]) + '</strong></li>'; }).join("") + '</ul>' +
       (gboRow ? '<p class="gborow"><strong>ГБО' + hq("gbo") + '</strong> ' + esc(gboRow) + '</p>' : '') +
       (NOTES[c.id] ? '<p class="notes">' + esc(NOTES[c.id]) + '</p>' : '') +
       similarHtml(c) +

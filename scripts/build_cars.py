@@ -17,6 +17,13 @@ COLUMNS = ["id", "starred", "tags", "name", "year", "fuel", "body", "size", "pri
            "modification", "gearbox"]
 
 
+INTERNAL_TAGS = {"мало даних"}  # службовий тег шару (нова модель з RIA), на сайт не йде
+
+
+def public_tags(tags):
+    return ";".join(t for t in tags.split(";") if t.strip() and t.strip() not in INTERNAL_TAGS)
+
+
 def load(name, key):
     return {r[key]: r for r in csv.DictReader(open(CAT / name, encoding="utf-8"))}
 
@@ -29,7 +36,7 @@ def build():
     out = []
     for y in csv.DictReader(open(CAT / "years.csv", encoding="utf-8")):
         e = engines[y["engine_id"]]; g = gens[e["generation_id"]]; m = models[g["model_key"]]
-        row = {**e, **own[y["engine_id"]], **y, "tags": g["tags"], "brand": m["brand"], "model": m["model"],
+        row = {**e, **own[y["engine_id"]], **y, "tags": public_tags(g["tags"]), "brand": m["brand"], "model": m["model"],
                "generation": g["generation"]}
         if y["overrides"]:
             row.update(json.loads(y["overrides"]))

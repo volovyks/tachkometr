@@ -179,7 +179,7 @@ def main():
             g1 = gens[e["generation_id"]]
             note = f"Ціна: AUTO.RIA, {extra_note or 'за моделлю і роком'}. Витрати оцінено за класом авто."
             own.append({k: "" for k in o_fields} | {"engine_id": e["engine_id"],
-                        "notes": ("Мало даних. " if TAG in g1["tags"] else "") + note})
+                        "notes": note})
             own_ids.add(e["engine_id"])
         g = gens[e["generation_id"]]
         m = models[g["model_key"]]
