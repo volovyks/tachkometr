@@ -22,7 +22,7 @@ test.describe("поділитися підбіркою", () => {
     const b = page.locator("#shareCmp");
     await expect(b).toBeVisible();
     await b.click();
-    await expect(b.locator(".sl")).toContainText("Посилання скопійовано");
+    await expect(b.locator(".sl")).toContainText("✓ Скопійовано");
     const url = await page.evaluate(() => window.__copied.at(-1));
     expect(url).toMatch(/#compare=/);
     expect(decodeURIComponent(url.split("#compare=")[1]).split(",").sort()).toEqual([...ids].sort());

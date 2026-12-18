@@ -134,6 +134,11 @@ button{font:inherit}
 /* while the cars load, «Порівняння» shows the same placeholder rows as the catalogue instead of empty panels */
 .cmpskel{display:none} .booting .cmpskel{display:block} .booting #vizArea,.booting #cmpEmpty,.loadfail #vizArea,.loadfail #cmpEmpty{display:none !important}
 .loaderr .btn{margin-top:.6rem}
+.undo{position:fixed; left:50%; bottom:1.25rem; transform:translateX(-50%); z-index:70; display:flex; align-items:center; gap:.9rem; max-width:calc(100vw - 1.5rem); box-sizing:border-box; padding:.6rem .6rem .6rem 1rem; border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); color:var(--ink); box-shadow:0 10px 30px rgba(0,0,0,.35); font-size:.9rem}
+.undo[hidden]{display:none}
+.undo .ut{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.undo .linkb{flex:none; min-height:36px; padding:0 .5rem; font-weight:700; color:var(--accent)}
+@media (max-width:699px){ .undo{bottom:calc(4.6rem + env(safe-area-inset-bottom,0px)); left:.75rem; right:.75rem; transform:none} }
 .lempty{margin:.2rem 0 .6rem} .lempty .sub{margin:0 0 .6rem}
 .btn.done{border-color:var(--accent)}
 .list li{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.6rem; align-items:center; padding:.3rem 0; border-top:1px solid var(--line)}
@@ -1754,6 +1759,8 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
   // a card opened from a link has no step of its own to go back to (dt:2), so closing it only rewrites the address
   function dropCardStep(){ try { if (history.state && history.state.dt === 2){ history.replaceState(null, "", "#" + (typeof curTab === "string" && curTab ? curTab : "browse")); } else if (history.state && history.state.dt){ droppingCard = true; history.back(); } } catch(e){} }
   $("details").addEventListener("close", dropCardStep);
+  // an offer to put a car back outlives the card it was made in
+  $("details").addEventListener("close", function(){ var u = $("undo"); if (u && !u.hidden) document.body.appendChild(u); });
   // closing the card puts focus back on the row (or button) that opened it, even when the list is redrawn meanwhile
   var dtOpener = null, dtBack = null;
   function dtFocusBack(){
@@ -2579,8 +2586,21 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
   }
 
   function toggleStar(c){
-    c.star = !c.star; render(); if (c.star){ swingNeedle(); track("star", c); }
+    c.star = !c.star; render(); if (c.star){ swingNeedle(); track("star", c); hideUndo(); } else offerUndo(c);
     if (c.star && !document.body.classList.contains("howdone")){ document.body.classList.add("howdone"); try { localStorage.setItem(KEY + "-howdone", "1"); } catch(e){} }
+  }
+  // a car taken out of the comparison can be put back for a few seconds (UX.md, розділ 3)
+  var UNDO_MS = 6000, undoT = null;
+  function hideUndo(){ clearTimeout(undoT); var u = $("undo"); if (u) u.hidden = true; }
+  function offerUndo(c){
+    var u = $("undo");
+    if (!u){ u = document.createElement("div"); u.id = "undo"; u.className = "undo"; u.setAttribute("role", "status");
+      u.innerHTML = '<span class="ut"></span><button type="button" class="linkb">Повернути</button>';
+      u.querySelector("button").addEventListener("click", function(){ var x = carById(u.getAttribute("data-car")); hideUndo(); if (!x || x.star) return;
+        x.star = true; render(); swingNeedle(); if ($("details").open && state.editing === x.id) openDetails(x.id); say("Повернуто в порівняння", u); }); }
+    var host = $("details").open ? $("details") : document.body; if (u.parentNode !== host) host.appendChild(u);
+    u.setAttribute("data-car", c.id); u.querySelector(".ut").textContent = "Прибрано: " + label(c);
+    u.hidden = false; clearTimeout(undoT); undoT = setTimeout(hideUndo, UNDO_MS);
   }
   // ---- wiring ----
   function boot(text, defs){
@@ -2793,7 +2813,8 @@ h2 > .i.hi,summary h2 > .i.hi{color:var(--accent); margin-right:.5rem; width:1.0
     curTab = name;
     document.body.classList.toggle("on-browse", name === "browse");
     TABS.forEach(function(t){ $("pane-" + t).hidden = t !== name; $("tab-" + t).setAttribute("aria-selected", String(t === name)); });
-    if (!fromHash && location.hash !== "#" + name){ try { history.replaceState(null, "", "#" + name); } catch(e){} }
+    // a tab you choose is a step in history, so the phone's Back returns to the previous tab; the tour moves between tabs without leaving steps
+    if (!fromHash && location.hash !== "#" + name){ try { if (changed && !first && !tour) history.pushState(null, "", "#" + name); else history.replaceState(null, "", "#" + name); } catch(e){} }
     try { localStorage.setItem(KEY + "-tab", name); } catch(e){}
     hideTip();
     if (state) render();

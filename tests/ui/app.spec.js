@@ -53,6 +53,10 @@ test.describe("завантаження даних", () => {
   test("якщо таблиця авто не завантажилась, сайт пояснює, що сталося", async ({ page }) => {
     await page.route(/cars\.(min\.json|csv)/, (r) => r.fulfill({ status: 503, body: "" }));
     await openApp(page, { wait: "none" });
-    await expect(page.locator("#dataStatus")).toContainText("Не вдалося завантажити таблицю авто");
+    // і каталог, і порівняння кажуть те саме й дають одну дію (UX.md, розділ 6)
+    const err = page.locator("#restList .loaderr");
+    await expect(err).toContainText("Не вдалося завантажити таблицю авто");
+    await expect(err.getByRole("button", { name: "Спробувати ще раз" })).toBeVisible();
+    await expect(page.locator("#pane-compare .loaderr")).toContainText("Не вдалося завантажити таблицю авто");
   });
 });
