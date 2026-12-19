@@ -29,6 +29,8 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 | Довідник авто (джерело правди) | `data/catalog/*.csv` | руками та скриптами `scripts/ria_*.py`; див. [його README](data/catalog/README.md) |
 | Шрифт Archivo | `fonts/` | руками (ліцензія `fonts/OFL.txt`) |
 | Іконки, картинка для соцмереж | `favicon*`, `apple-touch-icon.png`, `og-image.png` | руками |
+| Застосунок: опис для встановлення й іконки | `manifest.webmanifest`, `icons/` | руками |
+| Офлайн-копія сайту (service worker) | `sw.js` | руками; див. «Застосунок» нижче |
 | Перевірка розрахунку | `tests/*.test.js`, `tests/lib/`, `tests/fixtures/` | руками; див. [tests/README.md](tests/README.md) |
 | Перевірки інтерфейсу в браузері (Playwright) | `tests/ui/`, `playwright.config.js`, `package.json` | руками; див. [tests/ui/README.md](tests/ui/README.md) |
 | Схема даних | `data/schema.json`, [data/SCHEMA.md](data/SCHEMA.md) | руками; перевіряє `scripts/validate_data.py` |
@@ -60,6 +62,22 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 
 Дані сайт вантажить сам (`fetch`): спершу `defaults.json` і `cars.min.json`, якщо той недоступний — `cars.csv`.
 Тому сайт не відкривається через `file://`, лише через сервер (`make serve`).
+
+### Застосунок (PWA)
+
+Сайт можна встановити як застосунок: на Android і в Chrome/Edge на комп’ютері — кнопкою «Встановити застосунок» у шапці
+(вона з’являється, лише коли браузер сам пропонує встановлення, подія `beforeinstallprompt`), на iPhone і iPad — через
+«Поділитися → На початковий екран» (та сама кнопка показує підказку `#installHint`). Код — розділ «installable app» в `app.js`.
+
+- `manifest.webmanifest` — назва, кольори, іконки (`icons/`, одна з них `maskable` з полями для круглих іконок Android) і швидкі переходи до «Порівняння» й «Налаштувань».
+- `sw.js` — офлайн-копія. Кожен запит спершу йде в мережу, як і без нього; збережена копія відповідає лише без інтернету.
+  Тому після злиття в `main` нова версія з’являється в застосунку під час наступного відкриття з інтернетом, і нічого в `sw.js`
+  міняти не треба. Він зберігає сторінку, `styles.css`/`app.js` тієї версії, яку називає сторінка (`?v=…`), `defaults.json`,
+  `cars.min.json`, шрифти й іконки. `CACHE` міняють, лише якщо змінився спосіб збереження: стара копія тоді стирається.
+- Сторінка, відкрита довго (вкладка чи застосунок у пам’яті), коли повертається на екран (не частіше ніж раз на 30 хв), перевіряє,
+  чи змінилися мітки `?v=…` в `index.html` або `ETag` у `defaults.json`/`cars.min.json`, і тоді показує «Вийшла нова версія ТачкоМетра · Оновити».
+- Перевірки в браузері (`playwright.config.js`) вимикають service worker, бо він відповідав би замість заглушок `page.route()`;
+  `tests/ui/pwa.spec.js` вмикає його для своєї перевірки офлайну.
 
 ### Що не можна ламати
 

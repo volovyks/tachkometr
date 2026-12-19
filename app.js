@@ -7326,6 +7326,164 @@
   $("tourAgain").addEventListener("click", function () {
     tourStart();
   });
+  // ---- installable app: offline copy (sw.js), «Встановити застосунок», notice of a new version ----
+  (function () {
+    var nav = window.navigator,
+      mm = window.matchMedia,
+      standalone = (mm && mm("(display-mode: standalone)").matches) || nav.standalone === true,
+      ios = /iPhone|iPad|iPod/.test(nav.userAgent || "") || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1),
+      hint = $("installHint"),
+      prompted = null; // Chrome's install offer, kept until the button is pressed
+    function installBtns(on) {
+      document.querySelectorAll("[data-install]").forEach(function (b) {
+        b.hidden = !on;
+      });
+      document.body.classList.toggle("caninstall", on); // makes room for the button next to the logo on phones
+    }
+    function hintOpen(on, from) {
+      if (!hint) return;
+      hint.hidden = !on;
+      document.querySelectorAll("[data-install]").forEach(function (b) {
+        b.setAttribute("aria-expanded", on ? "true" : "false");
+      });
+      if (on) hint.from = from;
+      else if (from === true && hint.from) hint.from.focus({ preventScroll: true });
+    }
+    if ("serviceWorker" in nav && /^https?:$/.test(location.protocol))
+      window.addEventListener("load", function () {
+        nav.serviceWorker.register("sw.js").catch(function () {});
+      });
+    if (standalone) return;
+    // Android and desktop Chrome/Edge offer to install themselves; the button shows that offer when asked
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      prompted = e;
+      installBtns(true);
+    });
+    window.addEventListener("appinstalled", function () {
+      prompted = null;
+      installBtns(false);
+      hintOpen(false);
+      if (window.goatcounter && window.goatcounter.count)
+        window.goatcounter.count({ path: "app-installed", title: "Застосунок встановлено", event: true });
+    });
+    // iPhone and iPad have no install offer: the button opens a short how-to instead
+    if (ios && hint) installBtns(true);
+    document.querySelectorAll("[data-install]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (prompted) {
+          var p = prompted;
+          prompted = null;
+          p.prompt();
+          p.userChoice
+            .then(function (r) {
+              if (r && r.outcome === "accepted") installBtns(false);
+            })
+            .catch(function () {});
+          installBtns(false); // Chrome offers again later if this time was declined
+          return;
+        }
+        hintOpen(hint.hidden, b);
+      });
+    });
+    if (hint) {
+      hint.querySelector(".insthx").addEventListener("click", function () {
+        hintOpen(false, true);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !hint.hidden) hintOpen(false, true);
+      });
+      document.addEventListener("click", function (e) {
+        if (!hint.hidden && !hint.contains(e.target) && !e.target.closest("[data-install]")) hintOpen(false);
+      });
+    }
+  })();
+  // A tab left open (or an installed app kept in memory) for days does not reload itself.
+  // When it comes back to the screen, it checks whether the site has changed since it was opened:
+  // the version marks of styles.css/app.js in index.html, and the data files by their ETag.
+  (function () {
+    if (!window.fetch || !document.addEventListener || !/^https?:$/.test(location.protocol)) return;
+    var CHECK_MS = 30 * 60 * 1000,
+      lastCheck = Date.now(),
+      first, // what the page started with: {marks, etags}
+      shown = false;
+    function pageMarks(html) {
+      return (html.match(/(styles\.css|app\.js)\?v=[0-9a-f]+/g) || []).sort().join(" ");
+    }
+    function etags() {
+      return Promise.all(
+        ["defaults.json", "cars.min.json"].map(function (f) {
+          return fetch(f, { method: "HEAD", cache: "no-cache" })
+            .then(function (r) {
+              return (r.ok && r.headers.get("etag")) || "";
+            })
+            .catch(function () {
+              return null;
+            });
+        })
+      );
+    }
+    function now() {
+      return Promise.all([
+        fetch("./", { cache: "no-cache" }).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.text();
+        }),
+        etags()
+      ]).then(function (a) {
+        return { marks: pageMarks(a[0]), etags: a[1] };
+      });
+    }
+    function changed(a, b) {
+      if (a.marks !== b.marks) return true;
+      for (var i = 0; i < a.etags.length; i++) if (a.etags[i] && b.etags[i] && a.etags[i] !== b.etags[i]) return true;
+      return false;
+    }
+    function notice() {
+      if (shown) return;
+      shown = true;
+      var u = document.createElement("div");
+      u.id = "updnote";
+      u.className = "undo updnote";
+      u.setAttribute("role", "status");
+      u.innerHTML =
+        '<span class="ut">Вийшла нова версія ТачкоМетра</span><button type="button" class="linkb" data-upd>Оновити</button><button type="button" class="linkb updx" aria-label="Закрити"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>';
+      u.querySelector("[data-upd]").addEventListener("click", function () {
+        location.reload();
+      });
+      u.querySelector(".updx").addEventListener("click", function () {
+        u.hidden = true;
+      });
+      var d = $("details");
+      (d && d.open ? d : document.body).appendChild(u);
+    }
+    function check() {
+      if (shown || document.visibilityState === "hidden" || window.navigator.onLine === false) return;
+      lastCheck = Date.now();
+      now()
+        .then(function (s) {
+          if (changed(first, s)) notice();
+        })
+        .catch(function () {});
+    }
+    // what this page was started with: the marks it was served with, and the data as of its load
+    var own = document.querySelectorAll('link[href^="styles.css"], script[src^="app.js"]'),
+      ownTxt = "";
+    for (var i = 0; i < own.length; i++)
+      ownTxt += '"' + (own[i].getAttribute("href") || own[i].getAttribute("src")) + '" ';
+    first = { marks: pageMarks(ownTxt), etags: [] };
+    window.addEventListener("load", function () {
+      etags().then(function (e) {
+        first.etags = e;
+      });
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && Date.now() - lastCheck > CHECK_MS) check();
+    });
+    window.addEventListener("online", check);
+    // the debug hook for the browser checks: window.__TM_CHECK_UPDATE__() checks right now
+    window.__TM_CHECK_UPDATE__ = check;
+  })();
   // the tests (tests/lib/model.js) read the model through this hook; on the site nothing sets it, so it does nothing
   if (window.__TM_TEST__)
     window.__TM_TEST__({

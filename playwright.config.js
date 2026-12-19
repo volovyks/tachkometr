@@ -28,6 +28,8 @@ module.exports = defineConfig({
     timezoneId: "Europe/Kyiv",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
+    // the offline copy (sw.js) would answer requests that page.route() stubs; pwa.spec.js turns it back on for its own checks
+    serviceWorkers: "block",
   },
   webServer: {
     command: `python3 -m http.server ${PORT} --bind 127.0.0.1`,
