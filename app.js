@@ -1135,40 +1135,152 @@
     mpv: "M2 16V5q0-3 4-3h26l8 5h5q1 0 1 3v6z",
     pickup: "M2 16V8h22V3h10l6 5h5q1 0 1 2v6z"
   };
-  function carIcon(body, color, plug, size, carId, sc) {
-    var p = body === "suv" && size === "offroad" ? ICON_PATHS.offroad : ICON_PATHS[body] || ICON_PATHS.sedan;
+  var ICON_WIN = {
+    offroad: "M8.5 4.3h6.5v3.3H8.5zM16.5 4.3H23v3.3h-6.5zM24.5 4.3h5l3.5 3.3h-8.5z",
+    suv: "M10.6 7.8l1.6-3.5h5.8v3.5zM19.5 4.3h6v3.5h-6zM27 4.3h2.7l5.3 3.5h-8z",
+    hatch: "M6.2 8.3V6.4q0-.8 1-1.1l3.6-.7h5.2v3.7zM17.5 4.6h4.3q4.2 0 8 3.7H17.5z",
+    wagon: "M4.6 8.4V5.9q0-.7.8-.7H11v3.2zM12.5 5.2H20v3.2h-7.5zM21.5 5.2h7.1l3.8 3.2H21.5z",
+    liftback: "M11.2 8.4l5.3-3.2H22v3.2zM23.5 5.2h6.1l3.6 3.2h-9.7z",
+    sedan: "M12.6 8.4l3.2-3.2H22v3.2zM23.5 5.2h6.1l3.6 3.2h-9.7z",
+    coupe: "M13.2 9.4l5.1-3.2H23v3.2zM24.5 6.2h3.7q3.6.4 7.1 3.2H24.5z",
+    mpv: "M4.4 7V4.6q0-1.3 1.4-1.3H12V7zM13.5 3.3h7.5V7h-7.5zM22.5 3.3h5.5V7h-5.5zM29.5 3.3h2.2l5.6 3.7h-7.8z",
+    pickup: "M25.5 4.3h7.9l3.5 2.9H25.5z"
+  };
+  // toy-like: the old silhouettes with soft corners, window cut-outs, big wheels and a headlight
+  var gradN = 0;
+  function carIcon(body, color, size, carId, sc) {
+    var defs = "";
+    if (Array.isArray(color)) {
+      if (color.length === 1) color = color[0];
+      else {
+        var gid = "cg" + ++gradN,
+          n = color.length;
+        defs =
+          '<defs><linearGradient id="' +
+          gid +
+          '">' +
+          color
+            .map(function (c, i) {
+              return (
+                '<stop offset="' +
+                i / n +
+                '" stop-color="' +
+                c +
+                '"/><stop offset="' +
+                (i + 1) / n +
+                '" stop-color="' +
+                c +
+                '"/>'
+              );
+            })
+            .join("") +
+          "</linearGradient></defs>";
+        color = "url(#" + gid + ")";
+      }
+    }
+    var k = body === "suv" && size === "offroad" ? "offroad" : ICON_PATHS[body] ? body : "sedan";
     var w = (SIZE_W[size] || 34) * (sc || 1),
-      h = (w * 22) / 48; // keep the drawing's proportions; bigger classes are drawn bigger
+      h = (w * 24) / 50; // keep the drawing's proportions; bigger classes are drawn bigger
     var attrs = carId
       ? ' data-car="' + esc(carId) + '" role="button" tabindex="0" aria-label="Details"'
       : ' aria-hidden="true"';
+    var wheels = [11, 37]
+      .map(function (x) {
+        return (
+          '<circle cx="' +
+          x +
+          '" cy="16.2" r="5.3" fill="var(--bg)"/><circle cx="' +
+          x +
+          '" cy="16.2" r="4" fill="' +
+          color +
+          '"/><circle cx="' +
+          x +
+          '" cy="16.2" r="1.5" fill="var(--bg)"/>'
+        );
+      })
+      .join("");
     return (
       '<svg class="cicon" style="width:' +
       w.toFixed(1) +
       "px;height:" +
       h.toFixed(1) +
-      'px" viewBox="0 0 48 22" preserveAspectRatio="xMidYMax meet"' +
+      'px" viewBox="-1 -1 50 24" preserveAspectRatio="xMidYMax meet"' +
       attrs +
       ">" +
       (carId ? "<title>Деталі</title>" : "") +
+      defs +
       '<path d="' +
-      p +
+      ICON_PATHS[k] +
       '" fill="' +
       color +
-      '"/><circle cx="11" cy="16.5" r="4.6" fill="var(--bg)"/><circle cx="37" cy="16.5" r="4.6" fill="var(--bg)"/><circle cx="11" cy="16.5" r="3.2" fill="' +
+      '" stroke="' +
       color +
-      '"/><circle cx="37" cy="16.5" r="3.2" fill="' +
-      color +
-      '"/><circle cx="11" cy="16.5" r="1.2" fill="var(--bg)"/><circle cx="37" cy="16.5" r="1.2" fill="var(--bg)"/>' +
-      (plug ? '<path d="M25 6l-4 6h3l-1.5 5 5-7h-3z" fill="var(--bg)"/>' : "") +
+      '" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<path d="' +
+      ICON_WIN[k] +
+      '" fill="var(--bg)" stroke="var(--bg)" stroke-width=".5" stroke-linejoin="round"/>' +
+      wheels +
+      '<circle cx="' +
+      (k === "coupe" ? 43.6 : 45) +
+      '" cy="' +
+      (k === "coupe" ? 12.6 : 11.6) +
+      '" r=".9" fill="var(--bg)"/>' +
       "</svg>"
     );
   }
   function ico(n) {
     return '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
   }
-  function iconFor(c) {
-    return carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null);
+  // a fuel name with its colour dot; the fuel filter shows the same dots, so it doubles as the legend
+  function fuelHtml(f, text) {
+    return FUEL_COLOR[f]
+      ? '<span class="fu"><i class="fdot" style="background:' + FUEL_COLOR[f] + '"></i>' + esc(text) + "</span>"
+      : esc(text);
+  }
+  // the silhouette shows body and size; fuel is shown by the coloured dots next to the fuel names, since a model has several
+  // the icon's colour: where the yearly cost falls among all cars, on a smooth scale from green (cheapest) to red; a hint, not a rating, so no legend
+  var COST_STOPS = [
+    [109, 179, 138],
+    [169, 196, 106],
+    [233, 185, 58],
+    [229, 154, 76],
+    [224, 100, 110]
+  ];
+  var costSorted = null;
+  function costColor(p) {
+    var x = Math.max(0, Math.min(1, p)) * (COST_STOPS.length - 1),
+      i = Math.min(COST_STOPS.length - 2, Math.floor(x)),
+      f = x - i;
+    return (
+      "rgb(" +
+      COST_STOPS[i]
+        .map(function (v, j) {
+          return Math.round(v + (COST_STOPS[i + 1][j] - v) * f);
+        })
+        .join(",") +
+      ")"
+    );
+  }
+  function iconColor(c, vs) {
+    if (!costSorted || !costSorted.length) return "currentColor";
+    var t = Math.min.apply(
+      null,
+      (vs || [c]).map(function (o) {
+        return lastResults[o.id] ? lastResults[o.id].total : Infinity;
+      })
+    );
+    if (!isFinite(t)) return "currentColor";
+    var lo = 0,
+      hi = costSorted.length;
+    while (lo < hi) {
+      var m = (lo + hi) >> 1;
+      if (costSorted[m] < t) lo = m + 1;
+      else hi = m;
+    }
+    return costColor(lo / Math.max(1, costSorted.length - 1));
+  }
+  function iconFor(c, vs) {
+    return carIcon(c.body, iconColor(c, vs), c.size, null);
   } // decorative: the row or name around it already opens the car
   function openCar(id) {
     if (!carById(id)) return;
@@ -2451,13 +2563,13 @@
       '<button type="button" class="dtx2" data-dt-close aria-label="Закрити" title="Закрити (Esc)">' +
       ico("x") +
       '</button><div class="head">' +
-      carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) +
+      carIcon(c.body, iconColor(c), c.size, null, 1.9) +
       '<div><h3 id="dtTitle"><span class="nmtext" title="Натисніть, щоб виділити назву">' +
       esc(label(c)) +
       '</span></h3><div class="tags"><span class="tag">' +
       esc(classLabel(c)) +
       '</span><span class="tag">' +
-      fuelLabel(c) +
+      fuelHtml(c.fuel, fuelLabel(c)) +
       '</span><button type="button" class="copy ib" data-copy="' +
       esc(label(c)) +
       '">' +
@@ -4196,7 +4308,6 @@
             ? carIcon(
                 v === "offroad" ? "suv" : v,
                 "currentColor",
-                false,
                 v === "offroad" ? "offroad" : v === "mpv" || v === "pickup" ? "large" : "mid",
                 null,
                 0.75
@@ -4216,7 +4327,7 @@
           ">" +
           ic +
           (key === "tags" ? '<i class="tdot" style="background:' + tagHue(v) + '"></i>' : "") +
-          esc(opts[v]) +
+          (key === "fuel" ? fuelHtml(v, opts[v]) : esc(opts[v])) +
           "<small>" +
           n +
           "</small></button>";
@@ -4414,7 +4525,7 @@
     });
     function item(c) {
       var dot = c.star ? colorFor(colorIdx[c.id]) : "var(--track)";
-      var meta = [classLabel(c), fuelLabel(c), perfText(c)].filter(Boolean).join(", ");
+      var meta = [esc(classLabel(c)), fuelHtml(c.fuel, fuelLabel(c)), esc(perfText(c))].filter(Boolean).join(", ");
       return (
         "<li" +
         (c.star ? ' class="starred"' : "") +
@@ -4435,7 +4546,7 @@
         "</span>" +
         tagChips(c) +
         '<span class="meta">' +
-        esc(meta) +
+        meta +
         "</span></span></button>" +
         priceCell(priceOf(c), lastResults[c.id] ? pm(lastResults[c.id].total) + perU() : "") +
         "</li>"
@@ -4487,7 +4598,7 @@
       );
       var fuels = [];
       vs.forEach(function (o) {
-        var f = fuelLabel(o);
+        var f = fuelHtml(o.fuel, fuelLabel(o));
         if (fuels.indexOf(f) < 0) fuels.push(f);
       });
       var hps = vs
@@ -4504,8 +4615,13 @@
           : "";
       var meta = (
         one
-          ? [classLabel(c), fuelLabel(c), perfText(c)]
-          : [vs.length + " " + plural(vs.length, "версія", "версії", "версій"), classLabel(c), fuels.join(" / "), hpT]
+          ? [esc(classLabel(c)), fuelHtml(c.fuel, fuelLabel(c)), esc(perfText(c))]
+          : [
+              esc(vs.length + " " + plural(vs.length, "версія", "версії", "версій")),
+              esc(classLabel(c)),
+              fuels.join(" / "),
+              esc(hpT)
+            ]
       )
         .filter(Boolean)
         .join(", ");
@@ -4530,7 +4646,7 @@
         esc(c.id) +
         '" data-model="1">' +
         '<span class="nm">' +
-        iconFor(c) +
+        iconFor(c, vs) +
         esc(modelInfo(c).model) +
         '<span class="yr">' +
         esc(yearSpan(vs)) +
@@ -4538,7 +4654,7 @@
         badge +
         modelTags(vs) +
         '<span class="meta">' +
-        esc(meta) +
+        meta +
         "</span></span></button>" +
         priceCell(
           one ? priceOf(c) : (lo === hi ? "" : "від ") + money(lo),
@@ -4954,7 +5070,7 @@
           '</span><span class="tag">' +
           esc(classLabel(c)) +
           '</span><span class="tag">' +
-          fuelLabel(c) +
+          fuelHtml(c.fuel, fuelLabel(c)) +
           "</span>" +
           (perf ? '<span class="tag perf">' + esc(perf) + "</span>" : "") +
           tagChips(c) +
@@ -5719,6 +5835,15 @@
       lastResKey = resKey;
     }
     lastResults = results;
+    var tot = Object.keys(results)
+      .map(function (id) {
+        return results[id].total;
+      })
+      .filter(isFinite)
+      .sort(function (x, y) {
+        return x - y;
+      });
+    costSorted = tot;
     if (!BSORTS[state.filter.bsort]) state.filter.bsort = "pop";
     if ($("bsort").value !== (state.filter.bsort || "pop")) $("bsort").value = state.filter.bsort || "pop";
     // only the visible tab is drawn; switching tabs calls render() again
