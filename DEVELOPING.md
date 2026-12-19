@@ -34,7 +34,8 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 | Перевірка розрахунку | `tests/*.test.js`, `tests/lib/`, `tests/fixtures/` | руками; див. [tests/README.md](tests/README.md) |
 | Перевірки інтерфейсу в браузері (Playwright) | `tests/ui/`, `playwright.config.js`, `package.json` | руками; див. [tests/ui/README.md](tests/ui/README.md) |
 | Схема даних | `data/schema.json`, [data/SCHEMA.md](data/SCHEMA.md) | руками; перевіряє `scripts/validate_data.py` |
-| CI | `.github/workflows/check.yml` (дані й розрахунок), `ui.yml` (браузер), `site-data.yml` (перезбирає `cars.min.json`), `snapshots.yml` (оновлює знімки екрана, запуск вручну) | руками |
+| CI | `.github/workflows/check.yml` (дані й розрахунок), `ui.yml` (браузер), `site-data.yml` (перезбирає `cars.min.json`), `snapshots.yml` (оновлює знімки екрана, запуск вручну), `traffic.yml` (щогодини статистика для віджета) | руками |
+| Статистика відвідувань для віджета на телефоні | `stats/traffic.json` | **збирається** `scripts/goatcounter_stats.py` (GitHub Action `traffic.yml`, потрібен секрет `GOATCOUNTER_KEY`) |
 
 Згенеровані файли (`cars.csv`, `cars.min.json`) руками не редагують. Мітки `?v=…` біля `styles.css` і `app.js`
 в `index.html` ставить `scripts/stamp_assets.py` (на `main` — GitHub Action), руками їх теж не міняють: наступна збірка перезапише правку,
