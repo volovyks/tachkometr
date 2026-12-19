@@ -7354,7 +7354,13 @@
       window.addEventListener("load", function () {
         nav.serviceWorker.register("sw.js").catch(function () {});
       });
-    if (standalone) return;
+    if (standalone) {
+      // Firefox on Android shares storage between the app and its tabs: the mark hides the button there
+      try {
+        localStorage.setItem("car-true-cost-v4-app", "1");
+      } catch (e) {}
+      return;
+    }
     // Android and desktop Chrome/Edge offer to install themselves; the button shows that offer when asked
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();
@@ -7369,7 +7375,11 @@
         window.goatcounter.count({ path: "app-installed", title: "Застосунок встановлено", event: true });
     });
     // iPhone, iPad and Firefox on Android make no install offer: the button opens a short how-to instead
-    if ((ios || ffAndroid) && hint) {
+    var hadApp = false;
+    try {
+      hadApp = !!localStorage.getItem("car-true-cost-v4-app");
+    } catch (e) {}
+    if ((ios || (ffAndroid && !hadApp)) && hint) {
       hint.classList.add(ios ? "for-ios" : "for-ff");
       installBtns(true);
     }
