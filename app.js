@@ -7383,23 +7383,76 @@
       hint.classList.add(ios ? "for-ios" : "for-ff");
       installBtns(true);
     }
+    function install(b) {
+      if (prompted) {
+        var p = prompted;
+        prompted = null;
+        p.prompt();
+        p.userChoice
+          .then(function (r) {
+            if (r && r.outcome === "accepted") installBtns(false);
+          })
+          .catch(function () {});
+        installBtns(false); // Chrome offers again later if this time was declined
+        return;
+      }
+      hintOpen(hint.hidden, b);
+    }
     document.querySelectorAll("[data-install]").forEach(function (b) {
       b.addEventListener("click", function () {
-        if (prompted) {
-          var p = prompted;
-          prompted = null;
-          p.prompt();
-          p.userChoice
-            .then(function (r) {
-              if (r && r.outcome === "accepted") installBtns(false);
-            })
-            .catch(function () {});
-          installBtns(false); // Chrome offers again later if this time was declined
-          return;
-        }
-        hintOpen(hint.hidden, b);
+        install(b);
       });
     });
+    // A returning visitor on a phone is asked once, in a bar at the bottom: «Встановити ТачкоМетр на телефон?»
+    var NUDGE = "car-true-cost-v4-instnudge",
+      visits = 0;
+    try {
+      visits = +localStorage.getItem("car-true-cost-v4-visits") || 0;
+      if (!sessionStorage.getItem("tm-visit")) {
+        sessionStorage.setItem("tm-visit", "1");
+        localStorage.setItem("car-true-cost-v4-visits", String(++visits));
+      }
+    } catch (e) {}
+    function nudge() {
+      var btn = null;
+      document.querySelectorAll("[data-install]").forEach(function (b) {
+        if (!b.hidden && b.offsetParent) btn = b;
+      });
+      try {
+        if (!btn || visits < 2 || localStorage.getItem(NUDGE)) return;
+      } catch (e) {
+        return;
+      }
+      // not over the first-visit tour, an open card or a page still loading; tried again a bit later
+      if (tour || $("details").open || document.body.classList.contains("booting")) {
+        setTimeout(nudge, 15000);
+        return;
+      }
+      try {
+        localStorage.setItem(NUDGE, "1");
+      } catch (e) {}
+      var u = document.createElement("div");
+      u.id = "instnote";
+      u.className = "undo instnote";
+      u.setAttribute("role", "status");
+      u.innerHTML =
+        '<span class="ut">Встановити ТачкоМетр на телефон?</span><button type="button" class="linkb" data-goatcounter-click="install-nudge" data-goatcounter-title="Встановити (плашка)">Встановити</button><button type="button" class="linkb updx" aria-label="Закрити"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>';
+      u.querySelector("[data-goatcounter-click]").addEventListener("click", function (e) {
+        e.stopPropagation(); // the click that opens the how-to must not close it right away
+        u.hidden = true;
+        install(btn);
+      });
+      u.querySelector(".updx").addEventListener("click", function () {
+        u.hidden = true;
+      });
+      document.body.appendChild(u);
+    }
+    if (mm && mm("(max-width: 699px)").matches)
+      window.addEventListener("load", function () {
+        setTimeout(nudge, 4000);
+      });
+    // a test hook: window.__TM_INSTALL_NUDGE__() asks right away
+    window.__TM_INSTALL_NUDGE__ = nudge;
     if (hint) {
       hint.querySelector(".insthx").addEventListener("click", function () {
         hintOpen(false, true);

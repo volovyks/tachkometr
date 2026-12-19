@@ -4435,8 +4435,11 @@ button.fbhead {
 .insthx:hover {
   color: var(--ink);
 }
-.updnote .updx {
+.undo .updx {
   min-width: 40px;
   padding: 0;
   color: var(--muted);
+}
+.instnote .ut {
+  white-space: normal;
 }
