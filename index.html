@@ -29,7 +29,7 @@
 <meta name="apple-mobile-web-app-title" content="ТачкоМетр">
 <meta name="claude:search" content="ТачкоМетр: an interactive Ukrainian-language calculator of the true yearly cost of owning a car (fuel or charging, insurance, servicing, depreciation, one-off buying costs and investment returns forgone). Browse 6,000+ cars from model years 2004–2026, star the ones you like and compare their yearly and ten-year costs, performance and specs side by side.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=1b28ebb6">
+<link rel="stylesheet" href="styles.css?v=eeb5d99b">
 </head>
 <body class="on-browse booting">
 <script>try { var t0 = location.hash.slice(1); if (!/^(browse|compare|settings|how-[a-z]+)$/.test(t0)) t0 = localStorage.getItem("car-true-cost-v4-tab") || "browse"; if (t0 !== "browse") document.body.classList.remove("on-browse"); if (localStorage.getItem("car-true-cost-v4-howdone")) document.body.classList.add("howdone"); } catch(e){}</script>
@@ -53,7 +53,7 @@
     <p class="saved" id="dataStatus" hidden>Завантаження авто…</p>
   </div>
 </div>
-<div class="insthint" id="installHint" role="note" hidden><button type="button" class="insthx" aria-label="Закрити підказку"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><p><b>Як встановити ТачкоМетр на iPhone чи iPad</b></p><ol><li>Натисніть «Поділитися» <svg class="i" aria-hidden="true"><use href="#i-ios-share"/></svg> у Safari. На iOS 26 воно ховається за кнопкою «•••».</li><li>Виберіть «На початковий екран» і «Додати».</li></ol><p class="sub">Застосунок відкриватиметься на весь екран і працюватиме без інтернету. Обрані авто в нього не перейдуть: перенесіть їх посиланням «Поділитися» з «Порівняння».</p></div>
+<div class="insthint" id="installHint" role="note" hidden><button type="button" class="insthx" aria-label="Закрити підказку"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><p class="ios">«Поділитися» <svg class="i" aria-hidden="true"><use href="#i-ios-share"/></svg> → «На початковий екран»</p><p class="sub ios">На iOS 26 «Поділитися» — у меню «•••».</p><p class="ff">Меню ⋮ → «Додати на головний екран»</p></div>
 </header>
 <main class="wrap">
 
@@ -227,7 +227,7 @@
 
   <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на <span data-dv="asOfDay">16 грудня 2026</span> року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a> · <a href="#how-privacy" data-howlink="privacy">Приватність</a><span id="fbWrap" hidden><a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
 </main>
-<script src="app.js?v=ae5e4378"></script>
+<script src="app.js?v=d5de52a0"></script>
 <script>
 // visit statistics with GoatCounter, only on the public site (not in previews or local copies)
 if (location.hostname === "volovyks.github.io"){

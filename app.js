@@ -7344,6 +7344,7 @@
       mm = window.matchMedia,
       standalone = (mm && mm("(display-mode: standalone)").matches) || nav.standalone === true,
       ios = /iPhone|iPad|iPod/.test(nav.userAgent || "") || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1),
+      ffAndroid = /Android/.test(nav.userAgent || "") && /Firefox\//.test(nav.userAgent || ""),
       hint = $("installHint"),
       prompted = null; // Chrome's install offer, kept until the button is pressed
     function installBtns(on) {
@@ -7365,7 +7366,13 @@
       window.addEventListener("load", function () {
         nav.serviceWorker.register("sw.js").catch(function () {});
       });
-    if (standalone) return;
+    if (standalone) {
+      // Firefox on Android shares storage between the app and its tabs: the mark hides the button there
+      try {
+        localStorage.setItem("car-true-cost-v4-app", "1");
+      } catch (e) {}
+      return;
+    }
     // Android and desktop Chrome/Edge offer to install themselves; the button shows that offer when asked
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();
@@ -7379,25 +7386,85 @@
       if (window.goatcounter && window.goatcounter.count)
         window.goatcounter.count({ path: "app-installed", title: "Застосунок встановлено", event: true });
     });
-    // iPhone and iPad have no install offer: the button opens a short how-to instead
-    if (ios && hint) installBtns(true);
+    // iPhone, iPad and Firefox on Android make no install offer: the button opens a short how-to instead
+    var hadApp = false;
+    try {
+      hadApp = !!localStorage.getItem("car-true-cost-v4-app");
+    } catch (e) {}
+    if ((ios || (ffAndroid && !hadApp)) && hint) {
+      hint.classList.add(ios ? "for-ios" : "for-ff");
+      installBtns(true);
+    }
+    function install(b) {
+      if (prompted) {
+        var p = prompted;
+        prompted = null;
+        p.prompt();
+        p.userChoice
+          .then(function (r) {
+            if (r && r.outcome === "accepted") installBtns(false);
+          })
+          .catch(function () {});
+        installBtns(false); // Chrome offers again later if this time was declined
+        return;
+      }
+      hintOpen(hint.hidden, b);
+    }
     document.querySelectorAll("[data-install]").forEach(function (b) {
       b.addEventListener("click", function () {
-        if (prompted) {
-          var p = prompted;
-          prompted = null;
-          p.prompt();
-          p.userChoice
-            .then(function (r) {
-              if (r && r.outcome === "accepted") installBtns(false);
-            })
-            .catch(function () {});
-          installBtns(false); // Chrome offers again later if this time was declined
-          return;
-        }
-        hintOpen(hint.hidden, b);
+        install(b);
       });
     });
+    // A returning visitor on a phone is asked once, in a bar at the bottom: «Встановити ТачкоМетр на телефон?»
+    var NUDGE = "car-true-cost-v4-instnudge",
+      visits = 0;
+    try {
+      visits = +localStorage.getItem("car-true-cost-v4-visits") || 0;
+      if (!sessionStorage.getItem("tm-visit")) {
+        sessionStorage.setItem("tm-visit", "1");
+        localStorage.setItem("car-true-cost-v4-visits", String(++visits));
+      }
+    } catch (e) {}
+    function nudge() {
+      var btn = null;
+      document.querySelectorAll("[data-install]").forEach(function (b) {
+        if (!b.hidden && b.offsetParent) btn = b;
+      });
+      try {
+        if (!btn || visits < 2 || localStorage.getItem(NUDGE)) return;
+      } catch (e) {
+        return;
+      }
+      // not over the first-visit tour, an open card or a page still loading; tried again a bit later
+      if (tour || $("details").open || document.body.classList.contains("booting")) {
+        setTimeout(nudge, 15000);
+        return;
+      }
+      try {
+        localStorage.setItem(NUDGE, "1");
+      } catch (e) {}
+      var u = document.createElement("div");
+      u.id = "instnote";
+      u.className = "undo instnote";
+      u.setAttribute("role", "status");
+      u.innerHTML =
+        '<span class="ut">Встановити ТачкоМетр на телефон?</span><button type="button" class="linkb" data-goatcounter-click="install-nudge" data-goatcounter-title="Встановити (плашка)">Встановити</button><button type="button" class="linkb updx" aria-label="Закрити"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>';
+      u.querySelector("[data-goatcounter-click]").addEventListener("click", function (e) {
+        e.stopPropagation(); // the click that opens the how-to must not close it right away
+        u.hidden = true;
+        install(btn);
+      });
+      u.querySelector(".updx").addEventListener("click", function () {
+        u.hidden = true;
+      });
+      document.body.appendChild(u);
+    }
+    if (mm && mm("(max-width: 699px)").matches)
+      window.addEventListener("load", function () {
+        setTimeout(nudge, 4000);
+      });
+    // a test hook: window.__TM_INSTALL_NUDGE__() asks right away
+    window.__TM_INSTALL_NUDGE__ = nudge;
     if (hint) {
       hint.querySelector(".insthx").addEventListener("click", function () {
         hintOpen(false, true);
