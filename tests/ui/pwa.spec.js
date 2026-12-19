@@ -39,7 +39,9 @@ test.describe("застосунок", () => {
     await btn.click();
     const hint = page.locator("#installHint");
     await expect(hint).toBeVisible();
+    await expect(hint.locator(".ios").first()).toBeVisible();
     await expect(hint).toContainText("На початковий екран");
+    await expect(hint.locator(".ff")).toBeHidden();
     await expect(btn).toHaveAttribute("aria-expanded", "true");
     await page.keyboard.press("Escape");
     await expect(hint).toBeHidden();
@@ -52,6 +54,20 @@ test.describe("застосунок", () => {
     await btn.click();
     await page.locator(".brand-txt h1").click(); // the logo is above the how-to, so the tap reaches it
     await expect(hint).toBeHidden();
+  });
+
+  test("у Firefox на Android кнопка показує, як додати сайт на головний екран", async ({ browser }, testInfo) => {
+    test.skip(testInfo.project.name !== "phone", "досить одного браузера з підміненим Firefox");
+    const ctx = await browser.newContext({ ...testInfo.project.use, userAgent: "Mozilla/5.0 (Android 15; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0" });
+    const page = await ctx.newPage();
+    await openApp(page);
+    const btn = page.getByRole("button", { name: "Встановити застосунок" }).filter({ visible: true });
+    await btn.click();
+    const hint = page.locator("#installHint");
+    await expect(hint.locator(".ff")).toBeVisible();
+    await expect(hint.locator(".ff")).toContainText("Додати на головний екран");
+    await expect(hint.locator(".ios").first()).toBeHidden();
+    await ctx.close();
   });
 
   test("у Chrome кнопка з’являється, лише коли браузер пропонує встановлення, і відкриває його вікно", async ({ page }, testInfo) => {

@@ -7332,6 +7332,7 @@
       mm = window.matchMedia,
       standalone = (mm && mm("(display-mode: standalone)").matches) || nav.standalone === true,
       ios = /iPhone|iPad|iPod/.test(nav.userAgent || "") || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1),
+      ffAndroid = /Android/.test(nav.userAgent || "") && /Firefox\//.test(nav.userAgent || ""),
       hint = $("installHint"),
       prompted = null; // Chrome's install offer, kept until the button is pressed
     function installBtns(on) {
@@ -7367,8 +7368,11 @@
       if (window.goatcounter && window.goatcounter.count)
         window.goatcounter.count({ path: "app-installed", title: "Застосунок встановлено", event: true });
     });
-    // iPhone and iPad have no install offer: the button opens a short how-to instead
-    if (ios && hint) installBtns(true);
+    // iPhone, iPad and Firefox on Android make no install offer: the button opens a short how-to instead
+    if ((ios || ffAndroid) && hint) {
+      hint.classList.add(ios ? "for-ios" : "for-ff");
+      installBtns(true);
+    }
     document.querySelectorAll("[data-install]").forEach(function (b) {
       b.addEventListener("click", function () {
         if (prompted) {

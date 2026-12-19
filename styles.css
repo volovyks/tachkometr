@@ -4398,7 +4398,9 @@ button.fbhead {
   font-size: var(--fs-sm);
   line-height: 1.45;
 }
-.insthint[hidden] {
+.insthint[hidden],
+.insthint:not(.for-ios) .ios,
+.insthint:not(.for-ff) .ff {
   display: none;
 }
 .insthint p {
