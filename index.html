@@ -29,7 +29,7 @@
 <meta name="apple-mobile-web-app-title" content="ТачкоМетр">
 <meta name="claude:search" content="ТачкоМетр: an interactive Ukrainian-language calculator of the true yearly cost of owning a car (fuel or charging, insurance, servicing, depreciation, one-off buying costs and investment returns forgone). Browse 6,000+ cars from model years 2004–2026, star the ones you like and compare their yearly and ten-year costs, performance and specs side by side.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=ef83a82d">
+<link rel="stylesheet" href="styles.css?v=eeb5d99b">
 </head>
 <body class="on-browse booting">
 <script>try { var t0 = location.hash.slice(1); if (!/^(browse|compare|settings|how-[a-z]+)$/.test(t0)) t0 = localStorage.getItem("car-true-cost-v4-tab") || "browse"; if (t0 !== "browse") document.body.classList.remove("on-browse"); if (localStorage.getItem("car-true-cost-v4-howdone")) document.body.classList.add("howdone"); } catch(e){}</script>
@@ -80,7 +80,6 @@
           <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount" role="status"></span><button type="button" class="freset" data-freset hidden>Скинути фільтри</button></h3>
             <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="pop">Популярність</option><option value="total" id="bsortTotal">Вартість/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
           <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель, у картці оберете покоління, модифікацію й рік. Версії, додані до порівняння, стоять угорі. ≈ — ціну ще не звіряли з оголошеннями.</p>
-          <p class="clegend" aria-hidden="true">Колір машинки — вартість на рік: <span>дешевше</span><i></i><span>дорожче</span></p>
           <div id="carList"><div id="restList"><div class="skel" aria-hidden="true"><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div></div></div></div>
         </div>
       </div>
@@ -228,7 +227,7 @@
 
   <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на <span data-dv="asOfDay">16 грудня 2026</span> року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a> · <a href="#how-privacy" data-howlink="privacy">Приватність</a><span id="fbWrap" hidden><a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
 </main>
-<script src="app.js?v=f0e1fbc0"></script>
+<script src="app.js?v=fcc0077e"></script>
 <script>
 // visit statistics with GoatCounter, only on the public site (not in previews or local copies)
 if (location.hostname === "volovyks.github.io"){

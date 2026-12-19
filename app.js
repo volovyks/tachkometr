@@ -1238,7 +1238,7 @@
       : esc(text);
   }
   // the silhouette shows body and size; fuel is shown by the coloured dots next to the fuel names, since a model has several
-  // the icon's colour: where the yearly cost falls among all cars, on a smooth scale from green (cheapest) to red; the legend sits above the list
+  // the icon's colour: where the yearly cost falls among all cars, on a smooth scale from green (cheapest) to red; a hint, not a rating, so no legend
   var COST_STOPS = [
     [109, 179, 138],
     [169, 196, 106],

@@ -4457,21 +4457,3 @@ button.fbhead {
 .list .cicon {
   color: #c3cad1;
 }
-.clegend {
-  margin: 0 0 0.6rem;
-  font-size: var(--fs-xs);
-  color: var(--muted);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem;
-}
-.clegend span {
-  margin: 0 0.2rem;
-}
-.clegend i {
-  width: 5rem;
-  height: 0.5rem;
-  border-radius: 0.25rem;
-  background: linear-gradient(90deg, #6db38a, #a9c46a, #e9b93a, #e59a4c, #e0646e);
-}
