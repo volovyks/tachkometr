@@ -1,0 +1,36 @@
+# Щогодини забирає статистику відвідувань з GoatCounter і кладе зведення в stats/traffic.json:
+# його читає віджет «Трафік ТачкоМетра» на телефоні (https://volovyks.github.io/tachkometr/stats/traffic.json).
+# Ключ API — секрет репозиторію GOATCOUNTER_KEY (Settings → Secrets and variables → Actions); без нього крок нічого не робить.
+# Коміт має [skip ci], тож перевірки check.yml і ui.yml на нього не запускаються. Файл переписується лише коли числа змінились
+# (або раз на 6 годин), щоб не засмічувати історію.
+name: Трафік для віджета
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: traffic
+  cancel-in-progress: false
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Статистика з GoatCounter
+        env:
+          GOATCOUNTER_KEY: ${{ secrets.GOATCOUNTER_KEY }}
+        run: |
+          if [ -z "$GOATCOUNTER_KEY" ]; then echo "::notice::Немає секрету GOATCOUNTER_KEY: нічого не роблю"; exit 0; fi
+          python3 scripts/goatcounter_stats.py stats/traffic.json
+      - name: Комміт
+        run: |
+          if git diff --quiet -- stats/traffic.json; then echo "без змін"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/traffic.json
+          git commit -m "Трафік для віджета: оновлено [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1

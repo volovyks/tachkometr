@@ -1,0 +1,201 @@
+"""Зведення відвідувань сайту з GoatCounter для віджета на телефоні: stats/traffic.json.
+
+Запускає GitHub Action .github/workflows/traffic.yml щогодини. Ключ API береться зі змінної GOATCOUNTER_KEY
+(секрет репозиторію) і нікуди не записується. У файл потрапляють лише агреговані числа.
+
+Періоди (за Києвом): d — сьогодні, w — останні 7 днів, m — останні 30 днів, усі разом із сьогодні.
+Запуск вручну: GOATCOUNTER_KEY=... python3 scripts/goatcounter_stats.py [шлях]
+"""
+
+import collections
+import datetime
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+import zoneinfo
+
+BASE = "https://tachkometr.goatcounter.com/api/v0/stats/"
+KYIV = zoneinfo.ZoneInfo("Europe/Kyiv")
+UTC = datetime.timezone.utc
+OUT = sys.argv[1] if len(sys.argv) > 1 else "stats/traffic.json"
+KEEP_HOURS = 6  # same numbers: rewrite the file only when it is this old, so the widget still sees that it is fresh
+
+TAB = {"browse": "Каталог", "compare": "Порівняння", "settings": "Налаштування"}
+EVENTS = {
+    "open": "Відкрили авто",
+    "star": "Додали в порівняння",
+    "variant": "Обрали версію",
+    "tour": "Тур",
+    "how": "Як ми рахуємо",
+    "share": "Поділилися",
+    "feedback": "Відгук",
+}
+DEVICES = {"phone": "Телефон", "tablet": "Планшет", "desktop": "Комп'ютер", "desktophd": "Комп'ютер", "unknown": "Інше"}
+COUNTRIES = {
+    "UA": "Україна",
+    "US": "США",
+    "PL": "Польща",
+    "DE": "Німеччина",
+    "GB": "Британія",
+    "NL": "Нідерланди",
+    "CZ": "Чехія",
+    "SK": "Словаччина",
+    "RO": "Румунія",
+    "MD": "Молдова",
+    "LT": "Литва",
+    "LV": "Латвія",
+    "EE": "Естонія",
+    "FR": "Франція",
+    "IT": "Італія",
+    "ES": "Іспанія",
+    "PT": "Португалія",
+    "AT": "Австрія",
+    "CH": "Швейцарія",
+    "BE": "Бельгія",
+    "IE": "Ірландія",
+    "SE": "Швеція",
+    "NO": "Норвегія",
+    "FI": "Фінляндія",
+    "DK": "Данія",
+    "HU": "Угорщина",
+    "BG": "Болгарія",
+    "GR": "Греція",
+    "TR": "Туреччина",
+    "GE": "Грузія",
+    "IL": "Ізраїль",
+    "CA": "Канада",
+    "EC": "Еквадор",
+    "CU": "Куба",
+    "AE": "ОАЕ",
+}
+CAR_PARTS = re.compile(r"\s*\([^)]*\)|\s*\b(4Motion|xDrive|quattro|AWD)\b")
+
+
+def get(path):
+    headers = {"Content-Type": "application/json"}
+    if os.environ.get("GOATCOUNTER_KEY"):
+        headers["Authorization"] = "Bearer " + os.environ["GOATCOUNTER_KEY"]
+    for attempt in range(6):
+        time.sleep(1)  # the API allows only a few requests a second
+        try:
+            with urllib.request.urlopen(urllib.request.Request(BASE + path, headers=headers), timeout=30) as reply:
+                return json.load(reply)
+        except urllib.error.HTTPError as error:
+            if error.code != 429:
+                raise
+            time.sleep(5 * (attempt + 1))
+    raise SystemExit("GoatCounter: too many requests")
+
+
+def rfc(moment):
+    return moment.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def midnight(day):
+    return datetime.datetime.combine(day, datetime.time(), KYIV)
+
+
+def car(title):
+    name = CAR_PARTS.sub("", title.split(", ")[0]).strip()
+    while len(name) > 26 and " " in name:
+        name = name.rsplit(" ", 1)[0]
+    return name
+
+
+def rows(counter, limit):
+    return [{"name": name, "n": n} for name, n in counter.most_common(limit) if n > 0]
+
+
+def period(first, end, days):
+    query = "start=%s&end=%s" % (rfc(midnight(first)), rfc(end))
+    hits, seen = [], []
+    for _ in range(5):
+        page = get("hits?limit=100&" + query + ("&exclude_paths=" + ",".join(seen) if seen else ""))
+        hits += page["hits"]
+        seen += [str(hit["path_id"]) for hit in page["hits"]]
+        if not page.get("more"):
+            break
+    cars, events, pages = collections.Counter(), collections.Counter(), collections.Counter()
+    for hit in hits:
+        path, n = hit["path"], hit["count"]
+        if hit["event"]:
+            kind = path.split("/")[0]
+            events[EVENTS.get(kind, kind)] += n
+            if kind in ("open", "star", "variant", "tour"):
+                cars[car(hit.get("title") or path.split("/", 1)[-1])] += n
+        else:
+            tab = path.split("#")[1] if "#" in path else ""
+            pages[TAB.get(tab, tab or "Головна")] += n
+
+    def stat(name, labels, limit):
+        counter = collections.Counter()
+        for row in get(name + "?" + query).get("stats", []):
+            key, label = row.get("id") or "", row.get("name") or ""
+            if name == "locations/UA":
+                if key:
+                    counter[key] += row["count"]
+            elif name == "toprefs":
+                counter[(key or label).split("/")[0][:20] or "Прямі заходи"] += row["count"]
+            else:
+                counter[labels.get(key, label or key)] += row["count"]
+        return rows(counter, limit)
+
+    return {
+        "n": sum(x["n"] for x in days if x["d"] >= first.isoformat()),
+        "cars": rows(cars, 10),
+        "pages": rows(pages, 5),
+        "events": rows(events, 7),
+        "refs": stat("toprefs", {}, 5),
+        "devices": stat("sizes", DEVICES, 3),
+        "systems": stat("systems", {}, 6),
+        "browsers": stat("browsers", {}, 6),
+        "countries": stat("locations", COUNTRIES, 5),
+        "regions": stat("locations/UA", {}, 27),
+        "campaigns": stat("campaigns", {}, 10),
+    }
+
+
+def main():
+    now = datetime.datetime.now(UTC)
+    today = now.astimezone(KYIV).date()
+    # Hourly counts come in UTC hours: regroup them by Kyiv day and hour.
+    total = get("total?start=%s&end=%s" % (rfc(midnight(today - datetime.timedelta(days=29))), rfc(now)))
+    daily, hours = collections.Counter(), [0] * 24
+    for row in total["stats"]:
+        for hour, n in enumerate(row["hourly"]):
+            local = datetime.datetime.fromisoformat(row["day"]).replace(hour=hour, tzinfo=UTC).astimezone(KYIV)
+            daily[local.date()] += n
+            if local.date() == today:
+                hours[local.hour] += n
+    days = [{"d": (today - datetime.timedelta(days=i)).isoformat(), "n": daily[today - datetime.timedelta(days=i)]} for i in range(29, -1, -1)]
+    data = {
+        "at": rfc(now),
+        "total": get("total?start=2020-01-01T00:00:00Z")["total"],
+        "hours": hours,
+        "days": days,
+        "d": period(today, now, days),
+        "w": period(today - datetime.timedelta(days=6), now, days),
+        "m": period(today - datetime.timedelta(days=29), now, days),
+    }
+    try:
+        with open(OUT, encoding="utf-8") as old_file:
+            old = json.load(old_file)
+        age = now - datetime.datetime.fromisoformat(old["at"].replace("Z", "+00:00"))
+        if {**old, "at": ""} == {**data, "at": ""} and age < datetime.timedelta(hours=KEEP_HOURS):
+            print("no change")
+            return
+    except (OSError, ValueError, KeyError):
+        pass
+    os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as out:
+        json.dump(data, out, ensure_ascii=False, separators=(",", ":"))
+        out.write("\n")
+    print("today %d, 7 days %d, 30 days %d" % (data["d"]["n"], data["w"]["n"], data["m"]["n"]))
+
+
+if __name__ == "__main__":
+    main()
