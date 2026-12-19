@@ -882,7 +882,10 @@ button {
   vertical-align: -1px;
   margin-right: 0.25rem;
 }
-
+.list .row .nm > .cicon,
+.simlist .cicon {
+  width: 44px !important;
+}
 .cicon[data-car] {
   cursor: pointer;
   border-radius: var(--r-xs);
@@ -2409,7 +2412,7 @@ summary h2 > .i.hi {
 }
 @media (min-width: 700px) {
   .list .row .meta {
-    padding-left: 58px;
+    padding-left: 50px;
   }
 }
 .how {
