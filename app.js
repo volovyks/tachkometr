@@ -1147,7 +1147,37 @@
     pickup: "M25.5 4.3h7.9l3.5 2.9H25.5z"
   };
   // toy-like: the old silhouettes with soft corners, window cut-outs, big wheels and a headlight
+  var gradN = 0;
   function carIcon(body, color, size, carId, sc) {
+    var defs = "";
+    if (Array.isArray(color)) {
+      if (color.length === 1) color = color[0];
+      else {
+        var gid = "cg" + ++gradN,
+          n = color.length;
+        defs =
+          '<defs><linearGradient id="' +
+          gid +
+          '">' +
+          color
+            .map(function (c, i) {
+              return (
+                '<stop offset="' +
+                i / n +
+                '" stop-color="' +
+                c +
+                '"/><stop offset="' +
+                (i + 1) / n +
+                '" stop-color="' +
+                c +
+                '"/>'
+              );
+            })
+            .join("") +
+          "</linearGradient></defs>";
+        color = "url(#" + gid + ")";
+      }
+    }
     var k = body === "suv" && size === "offroad" ? "offroad" : ICON_PATHS[body] ? body : "sedan";
     var w = (SIZE_W[size] || 34) * (sc || 1),
       h = (w * 24) / 50; // keep the drawing's proportions; bigger classes are drawn bigger
@@ -1178,6 +1208,7 @@
       attrs +
       ">" +
       (carId ? "<title>Деталі</title>" : "") +
+      defs +
       '<path d="' +
       ICON_PATHS[k] +
       '" fill="' +
@@ -1207,8 +1238,49 @@
       : esc(text);
   }
   // the silhouette shows body and size; fuel is shown by the coloured dots next to the fuel names, since a model has several
-  function iconFor(c) {
-    return carIcon(c.body, "currentColor", c.size, null);
+  // the icon's colour: where the yearly cost falls among all cars, on a smooth scale from green (cheapest) to red; the legend sits above the list
+  var COST_STOPS = [
+    [109, 179, 138],
+    [169, 196, 106],
+    [233, 185, 58],
+    [229, 154, 76],
+    [224, 100, 110]
+  ];
+  var costSorted = null;
+  function costColor(p) {
+    var x = Math.max(0, Math.min(1, p)) * (COST_STOPS.length - 1),
+      i = Math.min(COST_STOPS.length - 2, Math.floor(x)),
+      f = x - i;
+    return (
+      "rgb(" +
+      COST_STOPS[i]
+        .map(function (v, j) {
+          return Math.round(v + (COST_STOPS[i + 1][j] - v) * f);
+        })
+        .join(",") +
+      ")"
+    );
+  }
+  function iconColor(c, vs) {
+    if (!costSorted || !costSorted.length) return "currentColor";
+    var t = Math.min.apply(
+      null,
+      (vs || [c]).map(function (o) {
+        return lastResults[o.id] ? lastResults[o.id].total : Infinity;
+      })
+    );
+    if (!isFinite(t)) return "currentColor";
+    var lo = 0,
+      hi = costSorted.length;
+    while (lo < hi) {
+      var m = (lo + hi) >> 1;
+      if (costSorted[m] < t) lo = m + 1;
+      else hi = m;
+    }
+    return costColor(lo / Math.max(1, costSorted.length - 1));
+  }
+  function iconFor(c, vs) {
+    return carIcon(c.body, iconColor(c, vs), c.size, null);
   } // decorative: the row or name around it already opens the car
   function openCar(id) {
     if (!carById(id)) return;
@@ -2491,7 +2563,7 @@
       '<button type="button" class="dtx2" data-dt-close aria-label="Закрити" title="Закрити (Esc)">' +
       ico("x") +
       '</button><div class="head">' +
-      carIcon(c.body, "currentColor", c.size, null, 1.9) +
+      carIcon(c.body, iconColor(c), c.size, null, 1.9) +
       '<div><h3 id="dtTitle"><span class="nmtext" title="Натисніть, щоб виділити назву">' +
       esc(label(c)) +
       '</span></h3><div class="tags"><span class="tag">' +
@@ -4574,7 +4646,7 @@
         esc(c.id) +
         '" data-model="1">' +
         '<span class="nm">' +
-        iconFor(c) +
+        iconFor(c, vs) +
         esc(modelInfo(c).model) +
         '<span class="yr">' +
         esc(yearSpan(vs)) +
@@ -5763,6 +5835,15 @@
       lastResKey = resKey;
     }
     lastResults = results;
+    var tot = Object.keys(results)
+      .map(function (id) {
+        return results[id].total;
+      })
+      .filter(isFinite)
+      .sort(function (x, y) {
+        return x - y;
+      });
+    costSorted = tot;
     if (!BSORTS[state.filter.bsort]) state.filter.bsort = "pop";
     if ($("bsort").value !== (state.filter.bsort || "pop")) $("bsort").value = state.filter.bsort || "pop";
     // only the visible tab is drawn; switching tabs calls render() again
