@@ -1135,32 +1135,65 @@
     mpv: "M2 16V5q0-3 4-3h26l8 5h5q1 0 1 3v6z",
     pickup: "M2 16V8h22V3h10l6 5h5q1 0 1 2v6z"
   };
-  function carIcon(body, color, plug, size, carId, sc) {
-    var p = body === "suv" && size === "offroad" ? ICON_PATHS.offroad : ICON_PATHS[body] || ICON_PATHS.sedan;
+  var ICON_WIN = {
+    offroad: "M8.5 4.3h6.5v3.3H8.5zM16.5 4.3H23v3.3h-6.5zM24.5 4.3h5l3.5 3.3h-8.5z",
+    suv: "M10.6 7.8l1.6-3.5h5.8v3.5zM19.5 4.3h6v3.5h-6zM27 4.3h2.7l5.3 3.5h-8z",
+    hatch: "M6.2 8.3V6.4q0-.8 1-1.1l3.6-.7h5.2v3.7zM17.5 4.6h4.3q4.2 0 8 3.7H17.5z",
+    wagon: "M4.6 8.4V5.9q0-.7.8-.7H11v3.2zM12.5 5.2H20v3.2h-7.5zM21.5 5.2h7.1l3.8 3.2H21.5z",
+    liftback: "M11.2 8.4l5.3-3.2H22v3.2zM23.5 5.2h6.1l3.6 3.2h-9.7z",
+    sedan: "M12.6 8.4l3.2-3.2H22v3.2zM23.5 5.2h6.1l3.6 3.2h-9.7z",
+    coupe: "M13.2 9.4l5.1-3.2H23v3.2zM24.5 6.2h3.7q3.6.4 7.1 3.2H24.5z",
+    mpv: "M4.4 7V4.6q0-1.3 1.4-1.3H12V7zM13.5 3.3h7.5V7h-7.5zM22.5 3.3h5.5V7h-5.5zM29.5 3.3h2.2l5.6 3.7h-7.8z",
+    pickup: "M25.5 4.3h7.9l3.5 2.9H25.5z"
+  };
+  // toy-like: the old silhouettes with soft corners, window cut-outs, big wheels and a headlight
+  function carIcon(body, color, size, carId, sc) {
+    var k = body === "suv" && size === "offroad" ? "offroad" : ICON_PATHS[body] ? body : "sedan";
     var w = (SIZE_W[size] || 34) * (sc || 1),
-      h = (w * 22) / 48; // keep the drawing's proportions; bigger classes are drawn bigger
+      h = (w * 24) / 50; // keep the drawing's proportions; bigger classes are drawn bigger
     var attrs = carId
       ? ' data-car="' + esc(carId) + '" role="button" tabindex="0" aria-label="Details"'
       : ' aria-hidden="true"';
+    var wheels = [11, 37]
+      .map(function (x) {
+        return (
+          '<circle cx="' +
+          x +
+          '" cy="16.2" r="5.3" fill="var(--bg)"/><circle cx="' +
+          x +
+          '" cy="16.2" r="4" fill="' +
+          color +
+          '"/><circle cx="' +
+          x +
+          '" cy="16.2" r="1.5" fill="var(--bg)"/>'
+        );
+      })
+      .join("");
     return (
       '<svg class="cicon" style="width:' +
       w.toFixed(1) +
       "px;height:" +
       h.toFixed(1) +
-      'px" viewBox="0 0 48 22" preserveAspectRatio="xMidYMax meet"' +
+      'px" viewBox="-1 -1 50 24" preserveAspectRatio="xMidYMax meet"' +
       attrs +
       ">" +
       (carId ? "<title>Деталі</title>" : "") +
       '<path d="' +
-      p +
+      ICON_PATHS[k] +
       '" fill="' +
       color +
-      '"/><circle cx="11" cy="16.5" r="4.6" fill="var(--bg)"/><circle cx="37" cy="16.5" r="4.6" fill="var(--bg)"/><circle cx="11" cy="16.5" r="3.2" fill="' +
+      '" stroke="' +
       color +
-      '"/><circle cx="37" cy="16.5" r="3.2" fill="' +
-      color +
-      '"/><circle cx="11" cy="16.5" r="1.2" fill="var(--bg)"/><circle cx="37" cy="16.5" r="1.2" fill="var(--bg)"/>' +
-      (plug ? '<path d="M25 6l-4 6h3l-1.5 5 5-7h-3z" fill="var(--bg)"/>' : "") +
+      '" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<path d="' +
+      ICON_WIN[k] +
+      '" fill="var(--bg)" stroke="var(--bg)" stroke-width=".5" stroke-linejoin="round"/>' +
+      wheels +
+      '<circle cx="' +
+      (k === "coupe" ? 43.6 : 45) +
+      '" cy="' +
+      (k === "coupe" ? 12.6 : 11.6) +
+      '" r=".9" fill="var(--bg)"/>' +
       "</svg>"
     );
   }
@@ -1175,7 +1208,7 @@
   }
   // the silhouette shows body and size; fuel is shown by the coloured dots next to the fuel names, since a model has several
   function iconFor(c) {
-    return carIcon(c.body, "currentColor", false, c.size, null);
+    return carIcon(c.body, "currentColor", c.size, null);
   } // decorative: the row or name around it already opens the car
   function openCar(id) {
     if (!carById(id)) return;
@@ -2458,7 +2491,7 @@
       '<button type="button" class="dtx2" data-dt-close aria-label="Закрити" title="Закрити (Esc)">' +
       ico("x") +
       '</button><div class="head">' +
-      carIcon(c.body, "currentColor", false, c.size, null, 1.9) +
+      carIcon(c.body, "currentColor", c.size, null, 1.9) +
       '<div><h3 id="dtTitle"><span class="nmtext" title="Натисніть, щоб виділити назву">' +
       esc(label(c)) +
       '</span></h3><div class="tags"><span class="tag">' +
@@ -4203,7 +4236,6 @@
             ? carIcon(
                 v === "offroad" ? "suv" : v,
                 "currentColor",
-                false,
                 v === "offroad" ? "offroad" : v === "mpv" || v === "pickup" ? "large" : "mid",
                 null,
                 0.75
