@@ -4350,3 +4350,90 @@ summary h2 > .i.hi {
     }
   }
 }
+/* ---- installable app: «Встановити застосунок», the iPhone how-to, the new-version notice ---- */
+button.fbtab,
+button.fbhead {
+  font-family: inherit;
+  background-color: transparent;
+  cursor: pointer;
+}
+button.fbtab {
+  line-height: inherit;
+}
+button.fbhead {
+  line-height: 1;
+}
+.brand-end {
+  gap: 0.5rem;
+}
+.insttab[hidden],
+.insthead[hidden] {
+  display: none !important;
+}
+@media (max-width: 699px) {
+  .brand {
+    position: relative;
+  }
+  .insthead {
+    right: 4.1rem !important;
+  }
+  body.caninstall .brand-txt {
+    padding-right: 6.6rem;
+  }
+}
+.insthint {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 0.5rem);
+  right: 0.75rem;
+  width: min(23rem, calc(100vw - 1.5rem));
+  box-sizing: border-box;
+  padding: 0.85rem 2.8rem 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-pop);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+.insthint[hidden] {
+  display: none;
+}
+.insthint p {
+  margin: 0 0 0.45rem;
+}
+.insthint p.sub {
+  margin: 0;
+  color: var(--muted);
+}
+.insthint ol {
+  margin: 0 0 0.55rem;
+  padding-left: 1.25rem;
+}
+.insthint li {
+  margin: 0.25rem 0;
+}
+.insthx {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.3rem;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.insthx:hover {
+  color: var(--ink);
+}
+.updnote .updx {
+  min-width: 40px;
+  padding: 0;
+  color: var(--muted);
+}
