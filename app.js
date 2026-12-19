@@ -44,7 +44,6 @@
     pickup: "Пікап"
   };
   var SIZES = { small: "Малий", compact: "Компактний", mid: "Середній", large: "Великий", offroad: "Позашляховик" };
-  var SIZE_W = { small: 28, compact: 33, mid: 38, large: 44, offroad: 38 };
   // one "Тип" filter instead of separate body and size filters
   var TYPES = {
     "suv-small": ["Кросовер малий", "suv", "small"],
@@ -1124,21 +1123,54 @@
     if (shape === "hexagon") return poly(6, 0);
     return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" ' + a + ">" + inner + "</circle>";
   }
-  var ICON_PATHS = {
-    offroad: "M2 16V7h5V3h23l5 4h11q2 0 2 2v7z",
-    suv: "M2 16V9q0-2 2-2h5l2-4h19l7 4h7q2 0 2 3v6z",
-    hatch: "M3 16V8q0-2 2-3l5-1h12q6 0 11 4l11 1q2 0 2 2v5z",
-    wagon: "M2 16V7q0-3 3-3h24l6 5h9q2 0 2 2v5z",
-    liftback: "M2 16v-5q0-2 2-2h3l9-5h14l6 5h8q2 0 2 2v5z",
-    sedan: "M2 16v-5q0-2 2-2h6l5-5h15l6 5h8q2 0 2 2v5z",
-    coupe: "M2 16v-4q0-2 3-2h5l8-5h10q8 1 14 6l4 2v3z",
-    mpv: "M2 16V5q0-3 4-3h26l8 5h5q1 0 1 3v6z",
-    pickup: "M2 16V8h22V3h10l6 5h5q1 0 1 2v6z"
+  // side views in a 64x24 box: [body, windows]; the windows are cut out of the body (evenodd), wheels at x=15 and x=49
+  var CAR_SHAPES = {
+    sedan: [
+      "M3 18.5c0-2.6 1-3.6 4-4.1l11-1.6c3.5-3.4 7.4-5.6 12.5-5.6h7c4.6 0 8 2.2 11.5 5.4l9 1.1c2.6.4 3.5 1.7 3.5 4.2v1.6H3z",
+      "M21.5 12.5c2.6-2.4 5.3-3.7 9-3.7h2.7v3.7zM35.2 8.8h2.4c3.1 0 5.6 1.4 8.2 3.7H35.2z"
+    ],
+    liftback: [
+      "M3 18.5c0-2.6 1-3.6 4-4.1l11-1.6c3.5-3.4 7.4-5.6 12.5-5.6h6.5c5.4 0 10.5 3.6 15.5 6.3l5.5.6c2.6.4 3.5 1.7 3.5 4.2v1.6H3z",
+      "M21.5 12.5c2.6-2.4 5.3-3.7 9-3.7h2.7v3.7zM35.2 8.8h1.9c3.8 0 7.2 1.9 10.6 3.7H35.2z"
+    ],
+    hatch: [
+      "M4 18.5c0-2.6 1-3.6 4-4.1l9-1.6c3.5-3.6 7.6-6.2 12.8-6.2h14.5c3.6 0 5.6 1.9 6.8 5.4l.7 2.4c1.4.6 2.2 1.6 2.2 3.4v1.8H4z",
+      "M20.5 12.6c2.6-2.6 5.6-4.2 9.3-4.2h3.4v4.2zM35.2 8.4h7.4c1.9 0 3 1 3.6 2.8l.5 1.4H35.2z"
+    ],
+    wagon: [
+      "M3 18.5c0-2.6 1-3.6 4-4.1l11-1.6c3.5-3.6 7.6-6.2 12.8-6.2h22.4c2.6 0 4 1.2 5 3.6l1.3 3.4c1.3.6 1.5 1.6 1.5 3v1.9H3z",
+      "M21.5 12.6c2.6-2.6 5.6-4.2 9.3-4.2h3.4v4.2zM36.2 8.4h9v4.2h-9zM47.2 8.4h4.9c1.3 0 2 .6 2.5 1.8l.9 2.4h-8.3z"
+    ],
+    suv: [
+      "M3 18.3c0-3 .9-4.4 3.8-4.9l9.7-1.6c3.2-3.7 7-6.3 12.6-6.3h21.6c2.9 0 4.4 1.3 5.4 4l1.3 3.6c1.6.7 2.6 1.8 2.6 3.6v2.1H3z",
+      "M19.5 11.5c2.6-2.8 5.6-4.4 9.5-4.4h4.3v4.4zM35.3 7.1h9.4v4.4h-9.4zM46.7 7.1h3.7c1.5 0 2.2.7 2.8 2.1l1 2.3h-7.5z"
+    ],
+    offroad: [
+      "M3 18.3V13c0-1.2.7-2 1.9-2.1l10.3-.9 4-5.1c.6-.7 1.3-1 2.2-1h33.4c1.1 0 1.8.6 2 1.7l1.1 6c1.5.5 2.1 1.4 2.1 2.9v3.8H3z",
+      "M18 10.1l3.2-4.1h10.3v4.1zM33.5 6h9.5v4.1h-9.5zM45 6h7.9c.5 0 .8.3.9.8l.6 3.3H45z"
+    ],
+    mpv: [
+      "M3 18.4c0-2.8 1-4 3.8-4.6l7.7-1.5c4.8-4.7 9.6-8.2 16-8.2h23.3c2.4 0 3.6 1.2 4.3 3.4l1.4 5.2c1.3.7 1.5 1.6 1.5 3v1.6H3z",
+      "M18.1 11.8c3.4-3.1 7.4-5.6 12.5-5.6h2.7v5.6zM35.3 6.2h8.4v5.6h-8.4zM45.7 6.2h7.2c1.2 0 1.9.6 2.3 1.8l1.1 3.8H45.7z"
+    ],
+    pickup: [
+      "M3 18.3c0-2.8 1-4.1 3.8-4.6l9.6-1.6 4.6-5.7c.7-.8 1.6-1.3 2.7-1.3h11.2c1.2 0 2.1.8 2.2 2v5h22.6c1 0 1.6.7 1.6 1.6v6.6H3z",
+      "M19.4 11.9l3.8-4.8c.4-.5.9-.7 1.5-.7h3.8v5.5zM30.5 6.4h5.1c.6 0 1 .4 1 1v4.5h-6.1z"
+    ],
+    coupe: [
+      "M3 18.6c0-2.4 1-3.4 4-3.9l13-1.8c3.6-3.3 7.3-5.2 12.3-5.2h3.4c6 0 11.4 3.4 17.1 6.3l5.2.7c2.6.4 3.3 1.6 3.3 3.9v1.4H3z",
+      "M23.5 12.7c2.7-2.2 5.4-3.4 8.9-3.4h1.8v3.4zM36.2 9.3h.3c4.3 0 8.2 1.6 12.2 3.4H36.2z"
+    ]
   };
-  function carIcon(body, color, plug, size, carId, sc) {
-    var p = body === "suv" && size === "offroad" ? ICON_PATHS.offroad : ICON_PATHS[body] || ICON_PATHS.sedan;
-    var w = (SIZE_W[size] || 34) * (sc || 1),
-      h = (w * 22) / 48; // keep the drawing's proportions; bigger classes are drawn bigger
+  // the box is the same for every car; the class shows as the drawing's scale inside it, so rows stay aligned
+  var SIZE_SCALE = { small: 0.74, compact: 0.83, mid: 0.92, large: 1, offroad: 1 };
+  // fuels are shown next to the icon as coloured dots, so the drawing itself stays neutral: body type and size class
+  function carIcon(body, size, carId, sc) {
+    var k = body === "suv" && size === "offroad" ? "offroad" : CAR_SHAPES[body] ? body : "sedan",
+      s = CAR_SHAPES[k],
+      w = 52 * (sc || 1),
+      h = (w * 24) / 64,
+      kk = SIZE_SCALE[size] || 0.92;
     var attrs = carId
       ? ' data-car="' + esc(carId) + '" role="button" tabindex="0" aria-label="Details"'
       : ' aria-hidden="true"';
@@ -1147,28 +1179,44 @@
       w.toFixed(1) +
       "px;height:" +
       h.toFixed(1) +
-      'px" viewBox="0 0 48 22" preserveAspectRatio="xMidYMax meet"' +
+      'px" viewBox="0 0 64 24" preserveAspectRatio="xMidYMax meet"' +
       attrs +
       ">" +
       (carId ? "<title>Деталі</title>" : "") +
-      '<path d="' +
-      p +
-      '" fill="' +
-      color +
-      '"/><circle cx="11" cy="16.5" r="4.6" fill="var(--bg)"/><circle cx="37" cy="16.5" r="4.6" fill="var(--bg)"/><circle cx="11" cy="16.5" r="3.2" fill="' +
-      color +
-      '"/><circle cx="37" cy="16.5" r="3.2" fill="' +
-      color +
-      '"/><circle cx="11" cy="16.5" r="1.2" fill="var(--bg)"/><circle cx="37" cy="16.5" r="1.2" fill="var(--bg)"/>' +
-      (plug ? '<path d="M25 6l-4 6h3l-1.5 5 5-7h-3z" fill="var(--bg)"/>' : "") +
-      "</svg>"
+      '<g transform="translate(32 23.6) scale(' +
+      kk +
+      ') translate(-32 -23.6)"><path d="' +
+      s[0] +
+      " " +
+      s[1] +
+      '" fill-rule="evenodd" fill="currentColor"/>' +
+      [15, 49]
+        .map(function (x) {
+          return (
+            '<circle cx="' +
+            x +
+            '" cy="19" r="4.7" fill="var(--bg)"/><circle cx="' +
+            x +
+            '" cy="19" r="3.5" fill="currentColor"/><circle cx="' +
+            x +
+            '" cy="19" r="1.3" fill="var(--bg)"/>'
+          );
+        })
+        .join("") +
+      "</g></svg>"
     );
+  }
+  // a fuel name with its colour dot; the fuel filter shows the same dots, so it doubles as the legend
+  function fuelHtml(f, text) {
+    return FUEL_COLOR[f]
+      ? '<span class="fu"><i class="fdot" style="background:' + FUEL_COLOR[f] + '"></i>' + esc(text) + "</span>"
+      : esc(text);
   }
   function ico(n) {
     return '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
   }
   function iconFor(c) {
-    return carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null);
+    return carIcon(c.body, c.size, null);
   } // decorative: the row or name around it already opens the car
   function openCar(id) {
     if (!carById(id)) return;
@@ -2451,13 +2499,13 @@
       '<button type="button" class="dtx2" data-dt-close aria-label="Закрити" title="Закрити (Esc)">' +
       ico("x") +
       '</button><div class="head">' +
-      carIcon(c.body, FUEL_COLOR[c.fuel] || "currentColor", c.fuel === "ev" || c.fuel === "phev", c.size, null, 1.9) +
+      carIcon(c.body, c.size, null, 1.9) +
       '<div><h3 id="dtTitle"><span class="nmtext" title="Натисніть, щоб виділити назву">' +
       esc(label(c)) +
       '</span></h3><div class="tags"><span class="tag">' +
       esc(classLabel(c)) +
       '</span><span class="tag">' +
-      fuelLabel(c) +
+      fuelHtml(c.fuel, fuelLabel(c)) +
       '</span><button type="button" class="copy ib" data-copy="' +
       esc(label(c)) +
       '">' +
@@ -4192,16 +4240,7 @@
       }
       keys.forEach(function (v) {
         var ic =
-          key === "body"
-            ? carIcon(
-                v === "offroad" ? "suv" : v,
-                "currentColor",
-                false,
-                v === "offroad" ? "offroad" : v === "mpv" || v === "pickup" ? "large" : "mid",
-                null,
-                0.75
-              )
-            : "";
+          key === "body" ? carIcon(v === "offroad" ? "suv" : v, v === "offroad" ? "offroad" : "large", null, 0.75) : "";
         var on = f[key].indexOf(v) >= 0,
           n = counts[v] || 0;
         html +=
@@ -4216,7 +4255,7 @@
           ">" +
           ic +
           (key === "tags" ? '<i class="tdot" style="background:' + tagHue(v) + '"></i>' : "") +
-          esc(opts[v]) +
+          (key === "fuel" ? fuelHtml(v, opts[v]) : esc(opts[v])) +
           "<small>" +
           n +
           "</small></button>";
@@ -4414,7 +4453,7 @@
     });
     function item(c) {
       var dot = c.star ? colorFor(colorIdx[c.id]) : "var(--track)";
-      var meta = [classLabel(c), fuelLabel(c), perfText(c)].filter(Boolean).join(", ");
+      var meta = [esc(classLabel(c)), fuelHtml(c.fuel, fuelLabel(c)), esc(perfText(c))].filter(Boolean).join(", ");
       return (
         "<li" +
         (c.star ? ' class="starred"' : "") +
@@ -4435,7 +4474,7 @@
         "</span>" +
         tagChips(c) +
         '<span class="meta">' +
-        esc(meta) +
+        meta +
         "</span></span></button>" +
         priceCell(priceOf(c), lastResults[c.id] ? pm(lastResults[c.id].total) + perU() : "") +
         "</li>"
@@ -4487,7 +4526,7 @@
       );
       var fuels = [];
       vs.forEach(function (o) {
-        var f = fuelLabel(o);
+        var f = fuelHtml(o.fuel, fuelLabel(o));
         if (fuels.indexOf(f) < 0) fuels.push(f);
       });
       var hps = vs
@@ -4504,8 +4543,13 @@
           : "";
       var meta = (
         one
-          ? [classLabel(c), fuelLabel(c), perfText(c)]
-          : [vs.length + " " + plural(vs.length, "версія", "версії", "версій"), classLabel(c), fuels.join(" / "), hpT]
+          ? [esc(classLabel(c)), fuelHtml(c.fuel, fuelLabel(c)), esc(perfText(c))]
+          : [
+              esc(vs.length + " " + plural(vs.length, "версія", "версії", "версій")),
+              esc(classLabel(c)),
+              fuels.join(" / "),
+              esc(hpT)
+            ]
       )
         .filter(Boolean)
         .join(", ");
@@ -4538,7 +4582,7 @@
         badge +
         modelTags(vs) +
         '<span class="meta">' +
-        esc(meta) +
+        meta +
         "</span></span></button>" +
         priceCell(
           one ? priceOf(c) : (lo === hi ? "" : "від ") + money(lo),
@@ -4954,7 +4998,7 @@
           '</span><span class="tag">' +
           esc(classLabel(c)) +
           '</span><span class="tag">' +
-          fuelLabel(c) +
+          fuelHtml(c.fuel, fuelLabel(c)) +
           "</span>" +
           (perf ? '<span class="tag perf">' + esc(perf) + "</span>" : "") +
           tagChips(c) +

@@ -45,7 +45,7 @@
   --f-diesel: #b9b96a;
   --f-hybrid: #6db38a;
   --f-ev: #e9b93a;
-  --f-lpg: #5fb3d1;
+  --f-lpg: #d27e9a;
   --f-phev: #b59be0;
   --c1: #8fb0c9;
   --c2: #e9b93a;
@@ -882,10 +882,7 @@ button {
   vertical-align: -1px;
   margin-right: 0.25rem;
 }
-.list .row .nm > .cicon,
-.simlist .cicon {
-  width: 44px !important;
-}
+
 .cicon[data-car] {
   cursor: pointer;
   border-radius: var(--r-xs);
@@ -2412,7 +2409,7 @@ summary h2 > .i.hi {
 }
 @media (min-width: 700px) {
   .list .row .meta {
-    padding-left: 50px;
+    padding-left: 58px;
   }
 }
 .how {
@@ -4436,4 +4433,18 @@ button.fbhead {
   min-width: 40px;
   padding: 0;
   color: var(--muted);
+}
+.fdot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  margin-right: 0.3rem;
+  vertical-align: 0.05em;
+}
+.fu {
+  white-space: nowrap;
+}
+.list .cicon {
+  color: #c3cad1;
 }
