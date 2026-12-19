@@ -50,7 +50,7 @@ test.describe("застосунок", () => {
     await btn.click();
     await expect(hint).toBeHidden();
     await btn.click();
-    await page.locator("#restHead").click();
+    await page.locator(".brand-txt h1").click(); // the logo is above the how-to, so the tap reaches it
     await expect(hint).toBeHidden();
   });
 
