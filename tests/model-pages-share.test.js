@@ -39,7 +39,7 @@ describe("сторінки моделей: поділитися і підрах�
       assert.ok(data[id], id + ": немає на сторінці моделі");
       const text = m.api.shareCarText(c);
       assert.ok(text.includes(data[id][1]), id + ": на сторінці «" + data[id][1] + "», у повідомленні «" + text + "»");
-      assert.match(data[id][1], /^≈\$[\d\u00A0]+ на рік \(≈[\d\u00A0]+\u00A0грн на місяць\)$/);
+      assert.match(data[id][1], /^≈[\d\u00A0]+\u00A0грн на місяць$/);
     }
   });
 
