@@ -3453,20 +3453,23 @@
     if (c === "UAH") return sg + grp(fmt(v, dec)) + "\u00A0грн";
     return sg + CUR_SYM[c] + grp(fmt(v, dec));
   }
-  function shortMoney(n) {
+  // step: the gap between neighbouring chart labels (in the shown currency), so that they don't round to the same text
+  function shortMoney(n, step) {
     var c = cur(),
       v = n * RATES[c],
       a = Math.abs(v),
       sg = v < 0 ? "−" : "",
       t;
-    if (a >= 1e6) t = String(Math.round(a / 1e5) / 10).replace(".", ",") + " млн";
-    else if (a >= 1000)
+    if (a >= 1000) {
+      var unit = a >= 1e6 ? 1e6 : 1000,
+        q = a >= 1e6 ? 1e5 : a >= 1e5 ? 1000 : 100; // what the number is rounded to
+      if (step) while (q > 1 && Math.round(step) % q) q /= 10;
       t =
-        (a >= 1e5 ? Math.round(a / 1000) : Math.round(a / 100) / 10)
-          .toLocaleString("en-US")
+        ((Math.round(a / q) * q) / unit)
+          .toLocaleString("en-US", { maximumFractionDigits: 3 })
           .replace(/,/g, "\u00A0")
-          .replace(".", ",") + " тис.";
-    else t = String(Math.round(a));
+          .replace(".", ",") + (unit === 1e6 ? " млн" : " тис.");
+    } else t = String(Math.round(a));
     return c === "UAH" ? sg + t + "\u00A0грн" : sg + CUR_SYM[c] + t;
   }
   // prices not yet checked against listings carry a "≈"
@@ -5705,12 +5708,21 @@
   }
 
   // ---- charts ----
-  function niceMax(v) {
-    if (v <= 0) return 1;
-    var p = Math.pow(10, Math.floor(Math.log10(v)));
-    var m = v / p;
-    var n = m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10;
-    return n * p;
+  // a round grid step (1, 2, 2.5 or 5 × 10ⁿ, 4 to 8 of them) that wastes the least height around the values lo..hi
+  function niceGrid(lo, hi) {
+    var best = null,
+      range = hi - lo || Math.abs(hi) || 1,
+      p0 = Math.pow(10, Math.floor(Math.log10(range / 7)));
+    [p0, p0 * 10].forEach(function (p) {
+      [1, 2, 2.5, 5].forEach(function (k) {
+        var step = k * p,
+          from = Math.floor(lo / step),
+          n = Math.max(1, Math.ceil(hi / step) - from);
+        if (n < 4 || n > 8) return;
+        if (!best || n * step < best.n * best.step) best = { step: step, from: from * step, n: n };
+      });
+    });
+    return best || { step: range, from: lo, n: 1 };
   }
   function chartWidth(el) {
     var w = el.getBoundingClientRect().width || el.parentNode.getBoundingClientRect().width;
@@ -5828,15 +5840,16 @@
           : "<li>Жодне дорожче авто не окупається за " +
             esc(yearsUa(HZ)) +
             ", поки ви ним володієте: дешевші на старті залишаються дешевшими.</li>";
-    var hi = Math.max.apply(
-        null,
-        sel.map(function (c) {
-          return results[c.id].cash[L];
-        })
-      ),
-      lo = Math.min.apply(null, sel.map(netOf).concat([0]));
-    var maxY = niceMax(rate() * hi) / rate(),
-      minY = lo < 0 ? -niceMax(-rate() * lo) / rate() : 0;
+    // the axis spans only the money the lines cover, not from zero, so the lines fill the height of the chart
+    var vals = [];
+    sel.forEach(function (c) {
+      vals = vals.concat(cashOf(c), [netOf(c)]);
+    });
+    var grid = niceGrid(rate() * Math.min.apply(null, vals), rate() * Math.max.apply(null, vals)),
+      step = grid.step,
+      nTicks = grid.n,
+      minY = grid.from / rate(),
+      maxY = (grid.from + nTicks * step) / rate();
     var X = function (t) {
         return m.l + (t / (HZ + 0.35)) * iw;
       },
@@ -5844,8 +5857,8 @@
         return m.t + ih - ((v - minY) / (maxY - minY)) * ih;
       };
     var out = ['<g class="grid">'];
-    for (var i = 0; i <= 5; i++) {
-      var v = minY + ((maxY - minY) * i) / 5,
+    for (var i = 0; i <= nTicks; i++) {
+      var v = minY + ((maxY - minY) * i) / nTicks,
         y = Y(v);
       out.push(
         '<line x1="' +
@@ -5861,11 +5874,11 @@
           '" y="' +
           (y + 4) +
           '" text-anchor="end">' +
-          esc(shortMoney(v)) +
+          esc(shortMoney(v, step)) +
           "</text>"
       );
     }
-    out.push('</g><g class="axis"><path d="M' + m.l + " " + Y(0) + "H" + (m.l + iw) + '"/>');
+    out.push('</g><g class="axis"><path d="M' + m.l + " " + Y(minY > 0 ? minY : 0) + "H" + (m.l + iw) + '"/>');
     // on a narrow chart the last year's label would collide with «продаж», which marks the same moment
     for (var t = 0; t <= L; t++) {
       var tt = TS[t];
