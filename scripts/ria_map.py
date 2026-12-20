@@ -250,7 +250,7 @@ def main():
                 e["drives"] = ";".join(sorted(dr))
             rep["engines_mapped"] += 1
         else:
-            unmatched["engines"].append(f"{e['engine_id']} ({e['hp']} к.с.)")
+            unmatched["engines"].append(f"{e['engine_id']} ({e['hp']} hp)")
 
     # RIA models from 2004 on that we do not have
     ours = {m["ria_model_id"] for m in models if m["ria_model_id"]}

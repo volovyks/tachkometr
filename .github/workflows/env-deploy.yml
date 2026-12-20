@@ -1,17 +1,17 @@
-# Публікує тестову копію сайту на Cloudflare Pages: гілку develop на dev.tachkometr.com.ua.
-# Прод (main) і далі публікує pages.yml на GitHub Pages. Схема гілок і релізів: DEVELOPING.md, «Середовища й релізи».
+# Deploys the test copy of the site to Cloudflare Pages: the develop branch at dev.tachkometr.com.ua.
+# Production (main) is still deployed by pages.yml to GitHub Pages. Branches and releases: docs/development.md, "Environments and releases".
 #
-# Збирається так само, як прод (сторінки моделей, рейтинг — обов'язкові), лише без картинок для прев'ю, а scripts/mark_env.py
-# додає мітку DEV, закриває копію від Google і вимикає або перенаправляє лічильник відвідувань.
+# Built the same way as production (model pages and the ranking are required), only without preview pictures, and scripts/mark_env.py
+# adds a DEV label, closes the copy to Google and turns the visit counter off or points it elsewhere.
 #
-# Потрібно один раз (Settings → Secrets and variables → Actions):
-#   секрети   CLOUDFLARE_API_TOKEN  (токен з правом Account → Cloudflare Pages → Edit)
+# Needed once (Settings → Secrets and variables → Actions):
+#   secrets   CLOUDFLARE_API_TOKEN  (a token with Account → Cloudflare Pages → Edit)
 #             CLOUDFLARE_ACCOUNT_ID
-#   змінна    GOATCOUNTER_DEV — необов'язково: код окремого сайту в GoatCounter (напр. tachkometr-dev);
-#             без неї заходи на тестовій копії не рахуються зовсім.
-# Проєкт tachkometr-dev і адресу dev.tachkometr.com.ua workflow створює сам при першому запуску.
-# DNS на NIC.UA: CNAME dev → tachkometr-dev.pages.dev.
-name: Тестове середовище (dev)
+#   variable  GOATCOUNTER_DEV — optional: the code of a separate GoatCounter site (e.g. tachkometr-dev);
+#             without it visits to the test copy are not counted at all.
+# The workflow creates the tachkometr-dev project and the dev.tachkometr.com.ua domain itself on the first run.
+# DNS at NIC.UA: CNAME dev → tachkometr-dev.pages.dev.
+name: Test environment (dev)
 on:
   push:
     branches: [develop]
@@ -29,7 +29,7 @@ jobs:
       BRANCH: ${{ github.ref_name }}
     if: github.ref_name == 'develop'
     steps:
-      - name: Середовище
+      - name: Environment
         id: env
         run: |
           echo "name=develop" >> "$GITHUB_OUTPUT"; echo "host=dev.tachkometr.com.ua" >> "$GITHUB_OUTPUT"
@@ -40,28 +40,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Файли сайту
-        run: |
-          mkdir _site
-          git archive HEAD $(grep -v '^#' scripts/site_files.txt) | tar -x -C _site
-      # cars.min.json і мітки ?v= у index.html: на main їх комітить бот (site-data.yml), а в develop він не пушить
-      # (гілка захищена правилом з обов'язковими перевірками), тож для dev перезбираємо тут, без коміту.
-      - name: cars.min.json і мітки версій
+      # cars.min.json and the ?v= marks in index.html: the bot commits them on main (site-data.yml) but does not push to develop
+      # (the branch is protected by a ruleset with required checks), so for dev they are rebuilt here, without a commit.
+      - name: cars.min.json and version marks
         run: |
           python3 scripts/build_site_data.py
           python3 scripts/stamp_assets.py
-          cp cars.min.json index.html _site/
-      # обов'язкові, як і на проді (pages.yml): збій тут видно на dev ще до релізу
-      - name: Сторінки моделей і рейтинг
+      # Everything in site/ is public; data/, scripts/, tests/ and docs stay in the repository only.
+      - name: Site files (site/)
+        run: cp -r site _site
+      # required, as on production (pages.yml): a failure here shows on dev before a release
+      - name: Model pages and the ranking
         run: |
           node scripts/build_model_pages.js --out _site --base "https://${{ steps.env.outputs.host }}/"
           rm -f _site/auto/og-data.json
           node scripts/build_rating.js --out _site --base "https://${{ steps.env.outputs.host }}/"
-      - name: Мітка середовища, noindex, лічильник
+      - name: Environment label, noindex, counter
         run: |
           python3 scripts/mark_env.py _site --env "${{ steps.env.outputs.name }}" --host "${{ steps.env.outputs.host }}" \
             --version "$BRANCH · $(git rev-parse --short HEAD)" --goatcounter "${{ steps.env.outputs.counter }}"
-      - name: Публікація на Cloudflare Pages
+      - name: Deploy to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -69,13 +67,13 @@ jobs:
           HOST: ${{ steps.env.outputs.host }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::warning::Немає секретів CLOUDFLARE_API_TOKEN і CLOUDFLARE_ACCOUNT_ID: $BRANCH не опубліковано"; exit 0
+            echo "::warning::No CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets: $BRANCH was not deployed"; exit 0
           fi
           W="npx --yes wrangler@4"
-          $W pages project create "$PROJECT" --production-branch=main || true # уже є — нічого страшного
+          $W pages project create "$PROJECT" --production-branch=main || true # already exists — fine
           $W pages deploy _site --project-name="$PROJECT" --branch=main --commit-dirty=true
-          # свій піддомен (повторне додавання просто повертає помилку «вже є»)
+          # own subdomain (adding it again just returns an "already exists" error)
           curl -s -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT/domains" \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
             --data "{\"name\":\"$HOST\"}" | grep -o '"success":[a-z]*' || true
-          echo "Опубліковано: https://$HOST/ (і https://$PROJECT.pages.dev/)"
+          echo "Deployed: https://$HOST/ (and https://$PROJECT.pages.dev/)"

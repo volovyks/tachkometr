@@ -23,8 +23,8 @@ async function walk(page) {
   return titles;
 }
 
-test.describe("підказки для першого візиту", () => {
-  test("новий відвідувач проходить усі кроки й опиняється в порівнянні з двома прикладами", async ({ page }) => {
+test.describe("first-visit hints", () => {
+  test("a new visitor goes through all steps and ends up in the comparison with two examples", async ({ page }) => {
     await openApp(page, { tour: true });
     const titles = await walk(page);
     expect(titles).toEqual(["Знайдіть модель", "Додайте до порівняння", "Порівняйте", "Підлаштуйте під себе"]);
@@ -35,7 +35,7 @@ test.describe("підказки для першого візиту", () => {
     await expect.poll(() => starredIds(page)).toHaveLength(2);
   });
 
-  test("«Пропустити» прибирає підказки й приклади, і вдруге вони не з’являються", async ({ page }) => {
+  test("«Пропустити» removes the hints and examples, and they do not appear again", async ({ page }) => {
     await openApp(page, { tour: true });
     await expect(tour(page)).toBeVisible();
     await next(page).click();
@@ -52,8 +52,8 @@ test.describe("підказки для першого візиту", () => {
     await expect(tour(page)).toHaveCount(0);
   });
 
-  test("клавіші: → далі, ← назад, Esc закриває", async ({ page, isMobile }) => {
-    test.skip(isMobile, "клавіатура — лише на комп’ютері");
+  test("keys: → next, ← back, Esc closes", async ({ page, isMobile }) => {
+    test.skip(isMobile, "keyboard is desktop only");
     await openApp(page, { tour: true });
     await expect(tour(page)).toBeVisible();
     await expect(next(page)).toBeFocused();
@@ -67,7 +67,7 @@ test.describe("підказки для першого візиту", () => {
     await expect(tour(page)).toHaveCount(0);
   });
 
-  test("хто вже має авто в порівнянні, підказок не бачить", async ({ page }) => {
+  test("someone who already has cars in the comparison does not see the hints", async ({ page }) => {
     await openApp(page, { tour: true, storage: savedWith(pickCars(1)) });
     await page.waitForTimeout(800);
     await expect(tour(page)).toHaveCount(0);
@@ -75,17 +75,17 @@ test.describe("підказки для першого візиту", () => {
 
   // a link shows what was sent first: a car someone sent, a part of «Як ми рахуємо» from a model page or the ranking
   for (const [what, hash] of [
-    ["старе «Моє авто» друга", () => "?s=my#my=" + pickCars(1)[0] + "~15"],
-    ["«Як ми рахуємо» за посиланням", () => "#how-what"],
+    ["a friend's old \"My car\"", () => "?s=my#my=" + pickCars(1)[0] + "~15"],
+    ["«Як ми рахуємо» from a link", () => "#how-what"],
   ]) {
-    test(`новачок за посиланням на ${what} бачить спершу його, а не тур`, async ({ page }) => {
+    test(`a newcomer from a link to ${what} sees it first, not the tour`, async ({ page }) => {
       await openApp(page, { tour: true, hash: hash() });
       await page.waitForTimeout(1000); // the tour would start 350 ms after the cars load
       await expect(tour(page)).toHaveCount(0);
     });
   }
 
-  test("«Показати підказки» в налаштуваннях запускає їх знову", async ({ page }) => {
+  test("«Показати підказки» in settings starts them again", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
     await page.locator("#tourAgain").click();
     await expect(tour(page)).toBeVisible();

@@ -1,4 +1,4 @@
-# Common editor settings, see DEVELOPING.md. Most editors read this file on their own.
+# Common editor settings, see docs/development.md. Most editors read this file on their own.
 root = true
 
 [*]

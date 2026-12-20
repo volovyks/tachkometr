@@ -15,9 +15,9 @@ async function stubShare(page, { share, files = false }) {
   }, { share, files });
 }
 
-test.describe("поділитися підбіркою", () => {
-  test("на комп’ютері копіює посилання з усіма авто порівняння", async ({ page, isMobile }) => {
-    test.skip(isMobile, "на телефоні — системне меню, див. наступну перевірку");
+test.describe("sharing a selection", () => {
+  test("on a computer copies a link with all the comparison's cars", async ({ page, isMobile }) => {
+    test.skip(isMobile, "on a phone it is the system menu, see the next check");
     const ids = pickCars(3);
     await stubShare(page, { share: false });
     await openApp(page, { storage: savedWith(ids), hash: "#compare" });
@@ -32,8 +32,8 @@ test.describe("поділитися підбіркою", () => {
     await expect(b.locator(".sl")).toHaveText("Поділитися підбіркою", { timeout: 5000 });
   });
 
-  test("на телефоні відкриває системне меню з назвами авто", async ({ page, isMobile }) => {
-    test.skip(!isMobile, "лише для сенсорних екранів");
+  test("on a phone opens the system menu with the car names", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "touch screens only");
     const ids = pickCars(2);
     await stubShare(page, { share: true });
     await openApp(page, { storage: savedWith(ids), hash: "#compare" });
@@ -45,7 +45,7 @@ test.describe("поділитися підбіркою", () => {
     expect(decodeURIComponent(d.url.split("#compare=")[1]).split(",").sort()).toEqual([...ids].sort());
   });
 
-  test("посилання на підбірку відкриває саме ці авто в порівнянні", async ({ page }) => {
+  test("a selection link opens exactly these cars in the comparison", async ({ page }) => {
     const ids = pickCars(2);
     await openApp(page, { unfold: true, hash: "#compare=" + ids.join(","), tour: true });
     await expect(page.locator("#tab-compare")).toHaveAttribute("aria-selected", "true");
@@ -57,22 +57,22 @@ test.describe("поділитися підбіркою", () => {
     await expect(page.locator(".tour")).toHaveCount(0);
   });
 
-  test("чужа підбірка замінює свій список", async ({ page }) => {
+  test("someone else's selection replaces your own list", async ({ page }) => {
     const [a, b, c, d] = pickCars(4);
     await openApp(page, { unfold: true, storage: savedWith([a, b]), hash: "#compare=" + [c, d].join(",") });
     await expect.poll(async () => (await starredIds(page)).sort()).toEqual([c, d].sort());
     await expect(page.locator(`#starCmp [data-select="${c}"]`)).toBeVisible();
   });
 
-  test("невідомі id у посиланні пропускаються", async ({ page }) => {
+  test("unknown ids in the link are skipped", async ({ page }) => {
     const [a] = pickCars(1);
     await openApp(page, { hash: "#compare=" + a + ",nema-takoho-avto" });
     await expect(page.locator("#starCmp table.cmp thead th:not(:first-child)")).toHaveCount(1);
   });
 });
 
-test.describe("вердикт і картинка порівняння", () => {
-  test("над рейтингом лише посилання на картинку, без текстового вердикту", async ({ page }) => {
+test.describe("verdict and comparison picture", () => {
+  test("above the ranking only the picture link, no text verdict", async ({ page }) => {
     const ids = pickCars(2);
     await openApp(page, { storage: savedWith(ids), hash: "#compare" });
     const v = page.locator("#cmpVerdict");
@@ -81,14 +81,14 @@ test.describe("вердикт і картинка порівняння", () => {
     await expect(v).not.toContainText(/обійдеться|обійдуться/);
   });
 
-  test("з одним авто вердикту немає", async ({ page }) => {
+  test("with one car there is no verdict", async ({ page }) => {
     await openApp(page, { storage: savedWith(pickCars(1)), hash: "#compare" });
     await expect(page.locator("#rank .rrow")).toHaveCount(1);
     await expect(page.locator("#cmpVerdict")).toBeHidden();
   });
 
-  test("на телефоні «Поділитися» шле картинку, а посилання — у тексті й у буфері", async ({ page, isMobile }) => {
-    test.skip(!isMobile, "лише для сенсорних екранів");
+  test("on a phone «Поділитися» sends a picture, with the link in the text and the clipboard", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "touch screens only");
     const ids = pickCars(2);
     await stubShare(page, { share: true, files: true });
     await openApp(page, { storage: savedWith(ids), hash: "#compare" });
@@ -102,8 +102,8 @@ test.describe("вердикт і картинка порівняння", () => {
     expect(await page.evaluate(() => window.__copied.at(-1))).toMatch(/#compare=/);
   });
 
-  test("картинка для сторіз: на телефоні в меню «Поділитися», 1080×1920", async ({ page, isMobile }) => {
-    test.skip(!isMobile, "лише для сенсорних екранів");
+  test("a stories picture: on a phone in the «Поділитися» menu, 1080×1920", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "touch screens only");
     await stubShare(page, { share: true, files: true });
     await openApp(page, { storage: savedWith(pickCars(3)), hash: "#compare" });
     await page.locator('#cmpVerdict [data-cmpimg="story"]').click();
@@ -116,8 +116,8 @@ test.describe("вердикт і картинка порівняння", () => {
     expect(size).toEqual([1080, 1920]);
   });
 
-  test("на комп’ютері картинка завантажується, а посилання копіюється", async ({ page, isMobile }) => {
-    test.skip(isMobile, "на телефоні — системне меню");
+  test("on a computer the picture downloads and the link is copied", async ({ page, isMobile }) => {
+    test.skip(isMobile, "on a phone it is the system menu");
     await stubShare(page, { share: false });
     await openApp(page, { storage: savedWith(pickCars(2)), hash: "#compare" });
     const [dl] = await Promise.all([page.waitForEvent("download"), page.locator('#cmpVerdict [data-cmpimg="post"]').click()]);

@@ -1,28 +1,29 @@
-name: Перевірка розрахунку
-# Гілки з PR перевіряються один раз (подією pull_request), а не двічі (push + pull_request).
-# Коли змінено лише вигляд чи UI-тести (SKIP нижче), розрахунок не перевіряється.
+name: Calculation check
+# Branches with a PR are checked once (by the pull_request event), not twice (push + pull_request).
+# When only the look or the UI tests changed (SKIP below), the calculation is not checked.
 on:
   push:
     branches: [main, develop]
   pull_request:
-  workflow_dispatch: # повторна перевірка гілки вручну
+  workflow_dispatch: # re-check a branch by hand
 concurrency:
   group: check-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-# Зміни, після яких check не потрібна (шаблони як у paths-ignore). Workflow запускається завжди, щоб
-# підсумкова перевірка check-ok з'являлась на кожному PR (вона обов'язкова на develop для автозлиття),
-# а важка задача просто пропускається. Розбирає .github/scripts/needs_run.py.
+# Changes that need no check (patterns as in paths-ignore). The workflow always runs, so that
+# the summary check check-ok appears on every PR (it is required on develop for auto-merge),
+# and the heavy job is simply skipped. Parsed by .github/scripts/needs_run.py.
 env:
   SKIP: |
     tests/ui/**
-    playwright.config.js
+    tests/ui/playwright.config.js
     **.md
-    fonts/**
-    icons/**
-    *.png
-    *.svg
-    CNAME
-    robots.txt
+    docs/**
+    site/fonts/**
+    site/icons/**
+    site/*.png
+    site/*.svg
+    site/CNAME
+    site/robots.txt
     .github/workflows/ui.yml
     .github/workflows/pages.yml
     .github/workflows/site-data.yml
@@ -37,7 +38,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Чи є зміни, що потребують перевірки
+      - name: Are there changes that need a check
         id: diff
         run: |
           if [ "${{ github.event_name }}" = workflow_dispatch ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
@@ -51,19 +52,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Дані за схемою (data/schema.json)
+      - name: Data against the schema (data/schema.json)
         run: python3 scripts/validate_data.py
-      - name: cars.csv відповідає довіднику
+      - name: site/cars.csv matches data/catalog/
         run: python3 scripts/build_cars.py --check
-      - name: Розрахунок
+      - name: Calculation
         run: node --test --test-reporter=spec "tests/*.test.js"
-      - name: Лінтер скриптів (ruff, налаштування в pyproject.toml)
+      - name: Script lint (ruff, settings in scripts/ruff.toml)
         run: pipx run ruff==0.16.9 check scripts
-      - name: Форматування скриптів (ruff format)
+      - name: Script formatting (ruff format)
         run: pipx run ruff==0.16.9 format --check scripts
-      - name: Форматування app.js і styles.css (prettier, налаштування в .prettierrc.json)
-        run: npx --yes prettier@3.10.3 --check app.js styles.css
-  # Підсумок для правила на develop: зелений, коли check пройшла або не була потрібна; червоний, коли впала.
+      - name: Formatting of app.js and styles.css (prettier, settings in .prettierrc.json)
+        run: npx --yes prettier@3.10.3 --check site/app.js site/styles.css
+  # Summary for the develop ruleset: green when check passed or was not needed; red when it failed.
   check-ok:
     needs: [changes, check]
     if: always()

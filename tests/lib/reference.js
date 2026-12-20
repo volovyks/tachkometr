@@ -4,10 +4,10 @@ const {loadModel, readJson, readText} = require("./model");
 
 // drivers with different habits; each is a set of changes to the default settings
 const PROFILES = {
-  "за замовчуванням": {},
-  "таксі: 40 000 км, 5 років, місто, ставлю ГБО, сам": {km: 40000, years: 5, cityShare: 80, gbo: 2, svcMode: 2},
-  "дбайливий: 8 000 км, 10 років, траса, дилер, повне КАСКО, вдома вдень": {km: 8000, years: 10, cityShare: 20, svcMode: 1, kasko: 2, homeShare: 100, night: 0},
-  "на пів року, без пробігу, лише швидкі зарядки": {km: 0, years: 0.5, homeShare: 0, kasko: 1}
+  "default": {},
+  "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {km: 40000, years: 5, cityShare: 80, gbo: 2, svcMode: 2},
+  "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {km: 8000, years: 10, cityShare: 20, svcMode: 1, kasko: 2, homeShare: 100, night: 0},
+  "half a year, no mileage, fast chargers only": {km: 0, years: 0.5, homeShare: 0, kasko: 1}
 };
 // the parts that are stored for each car and profile
 const FIELDS = ["total", "energy", "svc", "fees", "depYr", "opp", "extra", "endValue", "levy", "tax", "ins", "maint", "tires", "rep"];

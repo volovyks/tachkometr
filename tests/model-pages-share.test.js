@@ -22,30 +22,30 @@ function modelSlugs() {
 }
 const scripts = (html) => [...html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)].map((m) => ({tag: m[0], code: m[1]}));
 
-describe("сторінки моделей: поділитися і підрахунок", () => {
-  it("скрипт сторінки — правильний JavaScript і рахує поширення", () => {
+describe("model pages: sharing and counting", () => {
+  it("the page script is valid JavaScript and counts shares", () => {
     const own = scripts(pageOf(modelSlugs()[0])).filter((x) => /fromshare\//.test(x.code));
     assert.equal(own.length, 1);
     assert.doesNotThrow(() => new vm.Script(own[0].code));
     for (const re of [/\?s=page/, /fromshare\/page\//, /shared\/page-copy\//, /count\.v5\.js/]) assert.match(own[0].code, re);
   });
 
-  it("посилання на версію показує ту саму суму, що й повідомлення з застосунку", () => {
+  it("a link to a version shows the same amount as the message from the app", () => {
     const {loadModel} = require("./lib/model");
     const m = loadModel();
     for (const id of ["octavia4-22", "skoda-octavia-2-ho-pokolinnia-a5--14-benzyn-2008", "egolf15-14"]) {
       const c = m.byId(id);
       const data = JSON.parse(pageOf(m.api.modelSlug(c)).match(/<script type="application\/json" id="sent-data">([^<]*)<\/script>/)[1]);
-      assert.ok(data[id], id + ": немає на сторінці моделі");
+      assert.ok(data[id], id + ": not on the model page");
       const text = m.api.shareCarText(c);
-      assert.ok(text.includes(data[id][1]), id + ": на сторінці «" + data[id][1] + "», у повідомленні «" + text + "»");
+      assert.ok(text.includes(data[id][1]), id + ": on the page «" + data[id][1] + "», in the message «" + text + "»");
       assert.match(data[id][1], /^≈[\d\u00A0]+\u00A0грн на місяць$/);
     }
   });
 
-  it("кнопка «Поділитися» є на кожній сторінці моделі", () => {
+  it("the «Поділитися» button is on every model page", () => {
     const withLead = modelSlugs();
-    assert.ok(withLead.length > 500, "замало сторінок моделей: " + withLead.length);
+    assert.ok(withLead.length > 500, "too few model pages: " + withLead.length);
     const missing = withLead.filter((s) => !/<button type="button" class="btn" data-share="[^"]+">/.test(pageOf(s)));
     assert.deepEqual(missing.slice(0, 5), []);
   });

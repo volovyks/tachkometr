@@ -18,7 +18,8 @@ import csv, hashlib, io, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC, OUT = ROOT / "cars.csv", ROOT / "cars.min.json"
+SITE = ROOT / "site"  # the files the site serves
+SRC, OUT = SITE / "cars.csv", SITE / "cars.min.json"
 NUM = re.compile(r"-?(0|[1-9]\d{0,14})(\.\d{0,8}[1-9])?")
 
 

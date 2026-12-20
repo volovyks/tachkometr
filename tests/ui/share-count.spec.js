@@ -31,9 +31,9 @@ async function stubCounter(page, { late = false, share = false } = {}) {
 }
 const events = (page) => page.evaluate(() => window.__gc.filter((v) => v.event).map((v) => v.path));
 
-test.describe("підрахунок поширень", () => {
-  test("посилання на підбірку має ?s=share, а копіювання рахується", async ({ page, isMobile }) => {
-    test.skip(isMobile, "на телефоні — системне меню, див. наступну перевірку");
+test.describe("share counting", () => {
+  test("a selection link has ?s=share, and copying is counted", async ({ page, isMobile }) => {
+    test.skip(isMobile, "on a phone it is the system menu, see the next check");
     const ids = pickCars(2);
     await stubCounter(page);
     await openApp(page, { storage: savedWith(ids), hash: "#compare" });
@@ -42,8 +42,8 @@ test.describe("підрахунок поширень", () => {
     await expect.poll(() => events(page)).toEqual(["share/compare", "shared/compare-copy"]);
   });
 
-  test("на телефоні рахується лише надіслане через меню", async ({ page, isMobile }) => {
-    test.skip(!isMobile, "лише для сенсорних екранів");
+  test("on a phone only what is sent through the menu is counted", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "touch screens only");
     await stubCounter(page, { share: true });
     await openApp(page, { storage: savedWith(pickCars(2)), hash: "#compare" });
     await page.locator("#shareCmp").click();
@@ -51,7 +51,7 @@ test.describe("підрахунок поширень", () => {
     expect((await page.evaluate(() => window.__shared[0])).url).toMatch(/\?s=share#compare=/);
   });
 
-  test("візит за посиланням рахується один раз, мітка зникає з адреси", async ({ page }) => {
+  test("a visit from a link is counted once, the mark leaves the address", async ({ page }) => {
     const ids = pickCars(2);
     await stubCounter(page, { late: true });
     await openApp(page, { hash: "?s=share#compare=" + ids.join(",") });
@@ -64,7 +64,7 @@ test.describe("підрахунок поширень", () => {
     expect(await events(page)).toEqual([]);
   });
 
-  test("посилання на авто: ?s=car і подія при відкритті", async ({ page }) => {
+  test("a car link: ?s=car and an event on opening", async ({ page }) => {
     const [id] = pickCars(1);
     await stubCounter(page);
     await openApp(page, { hash: "?s=car#car=" + id });
@@ -79,7 +79,7 @@ test.describe("підрахунок поширень", () => {
     expect(await events(page)).toContainEqual("share/car/" + id);
   });
 
-  test("звичайний візит без мітки нічого не рахує", async ({ page }) => {
+  test("an ordinary visit without a mark counts nothing", async ({ page }) => {
     await stubCounter(page);
     await openApp(page, { hash: "#compare=" + pickCars(2).join(",") });
     await page.waitForTimeout(500);

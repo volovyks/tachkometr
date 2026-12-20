@@ -86,7 +86,7 @@ def fetch(name, params, key):
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "replace")[:200]
             if e.code in (403, 429):
-                raise SystemExit(f"RIA відмовила ({e.code}): {body}. Ліміт пакета вичерпано; вже завантажене збережено в кеші.")
+                raise SystemExit(f"RIA refused ({e.code}): {body}. The plan limit is used up; what was already fetched is saved in the cache.")
             if e.code == 404:
                 return {}
             if attempt == 2:
@@ -99,12 +99,12 @@ def fetch(name, params, key):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--budget", type=int, default=0, help="скільки запитів до RIA можна зробити (0 = жодного)")
-    ap.add_argument("--max-age", type=int, default=30, help="ціна в кеші старша за стільки днів вважається застарілою")
-    ap.add_argument("--per-hour", type=int, default=1500, help="не частіше за стільки запитів на годину")
-    ap.add_argument("--offline", action="store_true", help="без запитів до RIA")
-    ap.add_argument("--dry-run", action="store_true", help="нічого не записувати")
-    ap.add_argument("--no-build", action="store_true", help="не запускати ria_new_years.py, build_cars.py і тести")
+    ap.add_argument("--budget", type=int, default=0, help="how many RIA requests may be made (0 = none)")
+    ap.add_argument("--max-age", type=int, default=30, help="a cached price older than this many days counts as stale")
+    ap.add_argument("--per-hour", type=int, default=1500, help="no more than this many requests per hour")
+    ap.add_argument("--offline", action="store_true", help="no RIA requests")
+    ap.add_argument("--dry-run", action="store_true", help="write nothing")
+    ap.add_argument("--no-build", action="store_true", help="do not run ria_new_years.py, build_cars.py and the tests")
     a = ap.parse_args()
 
     brands = {b["brand"]: b["ria_brand_id"] for b in read(CAT / "brands.csv")}
@@ -125,12 +125,12 @@ def main():
     mtime = {e.name: e.stat().st_mtime for e in os.scandir(CACHE) if e.name.startswith("average_price")} if CACHE.exists() else {}
     age = {n: (now - mtime[n]) / 86400 if n in mtime else 1e9 for n in uniq}
     stale = sorted((n for n in uniq if age[n] > a.max_age), key=lambda n: -age[n])
-    print(f"Рядків з ціною RIA: {len(req)}, різних запитів: {len(uniq)}, застарілих або відсутніх: {len(stale)}")
+    print(f"Rows with a RIA price: {len(req)}, distinct requests: {len(uniq)}, stale or missing: {len(stale)}")
     budget = 0 if a.offline else a.budget
     if budget and stale:
         key = os.environ.get("RIA_API_KEY", "")
         if not key:
-            sys.exit("Немає RIA_API_KEY")
+            sys.exit("No RIA_API_KEY")
         CACHE.mkdir(parents=True, exist_ok=True)
         gap = 3600 / max(a.per_hour, 1)
         done = 0
@@ -144,7 +144,7 @@ def main():
                 done += 1
                 time.sleep(max(0, gap - (time.time() - t)))
         finally:
-            print(f"Завантажено: {done}; лишилося застарілих: {len(stale) - done}")
+            print(f"Fetched: {done}; stale left: {len(stale) - done}")
 
     # 2. apply prices from the cache (each file read once, in parallel: the network drive is slow on small files)
     def load(n):
@@ -170,16 +170,16 @@ def main():
         new, old = int(round(float(med) / 100) * 100), int(float(y["price_usd"] or 0))
         checked = datetime.date.fromtimestamp(mtime[n]).isoformat()
         if old and abs(new - old) / old > MAX_JUMP:
-            jumps.append(f"{y['id']}: ${old} → ${new} ({d.get('total')} оголошень)")
+            jumps.append(f"{y['id']}: ${old} → ${new} ({d.get('total')} listings)")
             continue
         if new != old:
             changed += 1
             e = engines[y["engine_id"]]
             log.append([today, y["id"], y["name"], y["year"], e["fuel"], old, new, d.get("total")])
             y["price_usd"], y["price_checked"] = str(new), checked
-    print(f"Змінено цін: {changed}")
+    print(f"Prices changed: {changed}")
     if jumps:
-        print(f"Не застосовано, зміна понад {int(MAX_JUMP * 100)}% (гляньте руками): {len(jumps)}")
+        print(f"Not applied, change over {int(MAX_JUMP * 100)}% (check by hand): {len(jumps)}")
         for j in jumps[:20]:
             print("  " + j)
     if a.dry_run:
@@ -208,7 +208,7 @@ def main():
             print("$ " + " ".join(cmd))
             r = subprocess.run(cmd, cwd=ROOT, env=env)
             if r.returncode:
-                sys.exit(f"{cmd[-1]} завершився з помилкою")
+                sys.exit(f"{cmd[-1]} failed")
 
 
 if __name__ == "__main__":

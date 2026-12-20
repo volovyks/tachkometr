@@ -6,19 +6,19 @@ const fs = require("fs"), os = require("os"), path = require("path");
 const {execFileSync} = require("child_process");
 const {ROOT} = require("./lib/model");
 
-describe("рейтинг вартості володіння", () => {
+describe("cost-of-owning ranking", () => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), "rating-"));
   execFileSync(process.execPath, [path.join(ROOT, "scripts", "build_rating.js"), "--out", out]);
   const html = fs.readFileSync(path.join(out, "rating", "index.html"), "utf8");
-  it("усі розділи на місці", () => {
+  it("all sections are in place", () => {
     for (const id of ["budget", "popular", "trap", "fuel", "how"]) assert.ok(html.includes(`id="${id}"`), id);
   });
-  it("у кожному бюджеті є авто, а суми без NaN", () => {
+  it("every budget has cars, and amounts have no NaN", () => {
     assert.equal((html.match(/<h3>(до|\$)[^<]*<\/h3>/g) || []).length, 5);
     assert.ok(!/NaN|undefined/.test(html));
   });
-  it("без сторінок моделей рядки ведуть на картки застосунку", () => assert.ok(html.includes('href="../#car=')));
-  it("сторінка моделі й sitemap.xml використовуються, коли є", () => {
+  it("without model pages, rows lead to the app's cards", () => assert.ok(html.includes('href="../#car=')));
+  it("the model page and sitemap.xml are used when they exist", () => {
     const out2 = fs.mkdtempSync(path.join(os.tmpdir(), "rating-"));
     fs.mkdirSync(path.join(out2, "auto", "daewoo-matiz"), {recursive: true});
     fs.writeFileSync(path.join(out2, "auto", "daewoo-matiz", "index.html"), "");
