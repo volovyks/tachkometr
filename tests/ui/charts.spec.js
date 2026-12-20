@@ -38,10 +38,10 @@ test.describe("comparison charts", () => {
     await expect(page.locator("#radarBig")).toBeHidden();
     await expect(page.locator("#cumChart")).toBeHidden();
     await expect(page.locator("#starCmp")).toBeHidden();
-    await expect(page.locator("#radarSum li")).toHaveCount(2);
+    await expect(page.locator("#radarSum .rsn")).toHaveCount(2);
     await expect(page.locator("#radarSum")).toBeVisible();
-    await expect(page.locator("#cumLegend li")).toHaveCount(2);
-    await expect(page.locator("#cumLegend")).toBeVisible();
+    await expect(page.locator("#cumSum li")).toHaveCount(2);
+    await expect(page.locator("#cumSum li").first()).toContainText("$");
     // «?» in the header opens the explanation instead of expanding the section
     await page.locator("#cumPanel .hq").click();
     await expect(tog("cum")).toHaveAttribute("aria-expanded", "false");
@@ -53,6 +53,7 @@ test.describe("comparison charts", () => {
     await tog("cum").click();
     await expect(page.locator("#cumChart")).toBeVisible();
     await expect(page.locator("#cumChart .ln")).toHaveCount(2);
+    await expect(page.locator("#cumSum")).toBeHidden(); // expanded: the chart instead of the short list
     await tog("radar").click();
     await expect(page.locator("#radarBig")).toBeHidden();
     await page.reload();
@@ -61,6 +62,13 @@ test.describe("comparison charts", () => {
     await expect(tog("star")).toHaveAttribute("aria-expanded", "false");
     await tog("star").click();
     await expect(page.locator("#starCmp table.cmp")).toBeVisible();
+    // згортається й шевроном праворуч у заголовку, і кнопкою «Згорнути» в кінці розділу
+    await page.locator("#starPanel > h2 > .chev").click();
+    await expect(tog("star")).toHaveAttribute("aria-expanded", "false");
+    await page.locator("#cumPanel [data-fold-close]").click();
+    await expect(tog("cum")).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator("#cumChart")).toBeHidden();
+    await expect(tog("cum")).toBeInViewport();
   });
 
   test("with no cars the charts are empty", async ({ page }) => {

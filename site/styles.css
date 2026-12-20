@@ -1478,12 +1478,6 @@ a.est:hover {
 .shareb.done .sn {
   display: none;
 }
-.sharehint {
-  margin: 0.3rem 0 0.2rem;
-  text-align: right;
-  font-size: var(--fs-xs);
-  color: var(--muted);
-}
 /* the comparison in one sentence, above the bars */
 .verdict {
   margin: 0.5rem 0 0.8rem;
@@ -1571,8 +1565,7 @@ a.est:hover {
     font-size: var(--fs-sm);
   }
   .shareb .sw,
-  .shareb .sn,
-  .sharehint {
+  .shareb .sn {
     display: none;
   }
 }
@@ -4697,27 +4690,11 @@ body.howscreen #how > :not(summary) {
   -webkit-mask-image: linear-gradient(to left, transparent, #000 2.5rem);
   mask-image: linear-gradient(to left, transparent, #000 2.5rem);
 }
-/* the verdict: one headline, the reasons under «Чому так» (open on a computer) */
+/* the verdict: one headline, the reasons in a line under it */
 .verdict .vwhy {
   display: block;
   margin-top: 0.3rem;
-}
-.verdict .vwhy summary {
-  display: inline-block;
-  cursor: pointer;
-  color: var(--accent);
-  font-size: var(--fs-sm);
-  list-style: none;
-  padding: 0.5rem 0;
-}
-.verdict .vwhy summary::-webkit-details-marker {
-  display: none;
-}
-.verdict .vwhy summary::after {
-  content: " ›";
-}
-.verdict .vwhy[open] summary {
-  display: none;
+  line-height: 1.45;
 }
 .cmp .lnm {
   display: none;
@@ -4772,26 +4749,135 @@ body.howscreen #how > :not(summary) {
 .fold.shut > .fbody {
   display: none;
 }
-.rsum {
-  list-style: none;
-  margin: 0.4rem 0 0.9rem;
-  padding: 0;
-  display: grid;
+.fold {
+  scroll-margin-top: 4.5rem;
+}
+.fclose {
+  display: inline-flex;
+  align-items: center;
   gap: 0.35rem;
+  min-height: 44px;
+  margin-top: 0.6rem;
   font-size: var(--fs-sm);
-  line-height: 1.45;
 }
-.rsum li {
+/* folded profile: one row per car, six percentile numbers with a bar under each (100 = better than every car in the catalogue) */
+.rsum {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr));
+  gap: 0.25rem 0.3rem;
+  margin: 0.4rem 0 0.9rem;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+.rsum .rsx {
+  display: none;
+}
+.rsum .rsh {
+  color: var(--muted);
+  font-size: var(--fs-2xs);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rsum .rsn {
+  grid-column: 1 / -1;
   display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+  font-weight: 600;
+  min-width: 0;
 }
-.rsum .chip {
+.rsum .rsn .chip {
   flex: none;
 }
+.rsum .rsc {
+  display: grid;
+  gap: 0.2rem;
+  justify-items: center;
+}
+.rsum .rsc b {
+  font-weight: 700;
+}
+.rsum .rsc i {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--muted) var(--p), var(--line) var(--p));
+}
+.rsum .rsc.hi b {
+  color: var(--good);
+}
+.rsum .rsc.hi i {
+  background: linear-gradient(to right, var(--good) var(--p), var(--line) var(--p));
+}
+.rsum .rsc.lo b {
+  color: var(--seg-dep);
+}
+.rsum .rsc.lo i {
+  background: linear-gradient(to right, var(--seg-dep) var(--p), var(--line) var(--p));
+}
+.rsum .rsc.na b {
+  color: var(--muted);
+  font-weight: 400;
+}
+@media (min-width: 700px) {
+  .rsum {
+    grid-template-columns: minmax(12rem, 18rem) repeat(var(--n, 7), minmax(3.5rem, 6rem));
+    gap: 0.35rem 1rem;
+    align-items: center;
+  }
+  .rsum .rsx {
+    display: block;
+  }
+  .rsum .rsn {
+    grid-column: auto;
+    margin-top: 0;
+  }
+}
+/* the short versions are for the folded state; opened, the charts say the same */
+.fold:not(.shut) > .rsum,
+.fold:not(.shut) > .csum,
+.fold:not(.shut) > .csy {
+  display: none;
+}
 .fold.shut > .rsum,
-.fold.shut > .legend {
+.fold.shut > .csum {
+  margin-top: 0;
   margin-bottom: 0;
+}
+.csy {
+  margin: 0.3rem 0 0.5rem;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.csum {
+  list-style: none;
+  max-width: 34rem;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  font-size: var(--fs-lg);
+  font-variant-numeric: tabular-nums;
+}
+.csum li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.csum .chip {
+  flex: none;
+}
+.csum .csn {
+  flex: 1;
+  min-width: 0;
+}
+.csum b {
+  font-weight: 700;
+  white-space: nowrap;
 }
 @media (hover: hover) {
   .ftog:hover .ftt {
