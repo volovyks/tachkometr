@@ -53,6 +53,7 @@ test.describe("settings", () => {
 
   test("a comma in a price is the decimal part, not an extra digit; a too-large number is highlighted", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
+    await page.locator('#curSeg [data-currency="USD"]').click(); // saved prices are in dollars: type them in dollars
     await openPrices(page);
     const f = page.locator("#fuelPrice");
     await f.fill("1,8");
@@ -87,15 +88,17 @@ test.describe("settings", () => {
     expect(await firstCost(page)).not.toBe(cost0);
   });
 
-  test("currency: hryvnia recalculates prices in the fields and on the site", async ({ page }) => {
+  test("currency: hryvnia by default, dollar recalculates prices in the fields and on the site", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
-    const usd = num(await page.locator("#fuelPrice").inputValue());
-    await page.locator('#curSeg [data-currency="UAH"]').click();
     await expect(page.locator('#curSeg [data-currency="UAH"]')).toHaveAttribute("aria-pressed", "true");
-    await expect.poll(async () => num(await page.locator("#fuelPrice").inputValue())).toBeGreaterThan(usd * 20);
-    await expect(page.locator('#pricePanel .unit[data-unit="л"]').first()).toContainText("грн");
+    await expect(page.locator('#perSeg [data-period="month"]')).toHaveAttribute("aria-pressed", "true");
+    const uah = num(await page.locator("#fuelPrice").inputValue());
+    await page.locator('#curSeg [data-currency="USD"]').click();
+    await expect(page.locator('#curSeg [data-currency="USD"]')).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(async () => num(await page.locator("#fuelPrice").inputValue())).toBeLessThan(uah / 20);
+    await expect(page.locator('#pricePanel .unit[data-unit="л"]').first()).toContainText("$");
     await goTab(page, "browse");
-    await expect(page.locator("#carList li.mrow .price").first()).toContainText("грн");
+    await expect(page.locator("#carList li.mrow .price").first()).toContainText("$");
   });
 
   test("«Скинути все» with confirmation clears the comparison and the changes", async ({ page }) => {

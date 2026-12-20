@@ -951,8 +951,8 @@
       bsort: "pop"
     },
     editing: "",
-    currency: "USD",
-    period: "year",
+    currency: "UAH",
+    period: "month",
     cars: []
   };
   var DEFAULT_BY = {},
@@ -3532,7 +3532,7 @@
         ("parkMonth" in s.shared && isFinite(+s.shared.parkMonth) ? +s.shared.parkMonth : fmt >= 11 ? 10 : 100 / 12) +
         ("misc" in s.shared && isFinite(+s.shared.misc) ? +s.shared.misc : fmt >= 11 ? 180 : 200) / 12;
     if (RATES[s.currency]) st.currency = s.currency;
-    if (s.period === "month") st.period = "month";
+    if (s.period === "month" || s.period === "year") st.period = s.period;
     // saved cars by id (a map, not a list: indexOf over 17 602 ids took seconds on phones)
     var byId = {};
     s.cars.forEach(function (o) {
@@ -3632,7 +3632,7 @@
       });
       var out = { fmt: 13, shared: sh, filter: state.filter, editing: state.editing };
       if (state.currency !== DEFAULTS.currency) out.currency = state.currency;
-      if (state.period === "month") out.period = "month";
+      if (state.period !== DEFAULTS.period) out.period = state.period;
       // from format 13 only cars you starred or tagged are saved (format 12 listed all 17 000+ ids, ≈ 650 KB, on every tap)
       out.cars = [];
       state.cars.forEach(function (c) {
@@ -5475,13 +5475,13 @@
     }
     g.fillStyle = bg;
     g.fillRect(0, 0, W, H);
-    // brand line: the gold mark and the name, like the site's header
-    g.fillStyle = acc;
-    g.fillRect(P, T, 14, 44);
-    font("800", 40);
+    // brand line: «Тачко» white and «Метр» gold, as on the picture of one car
+    font("800", 44);
     g.fillStyle = ink;
     g.textBaseline = "alphabetic";
-    g.fillText("ТачкоМетр", P + 30, T + 38);
+    g.fillText("Тачко", P, T + 38);
+    g.fillStyle = acc;
+    g.fillText("Метр", P + g.measureText("Тачко").width, T + 38);
     font("500", 28);
     g.fillStyle = muted;
     g.textAlign = "right";
@@ -5518,21 +5518,42 @@
           .concat([1])
       ),
       footTop = B - 150,
+      NAME_LH = 44;
+    // the generation in brackets is left out: the year already tells it, and the name then fits more often
+    function imgName(c) {
+      return label(c).replace(/\s*\([^()]*поколін[^()]*\)/, "");
+    }
+    var rowsAt = shown.map(function (c) {
+        font("800", 38);
+        var aw = g.measureText(pm(results[c.id].total) + perU()).width;
+        font("700", 34);
+        var ls = wrapLines(g, imgName(c), W - 2 * P - aw - 30);
+        if (ls.length > 2) ls = [ls[0], fit(ls.slice(1).join(" "), W - 2 * P - aw - 30)];
+        return ls;
+      }),
+      extra = rowsAt.reduce(function (a, ls) {
+        return a + (ls.length - 1) * NAME_LH;
+      }, 0),
+      more = cars.length > shown.length ? 50 : 0,
       rowH = Math.min(
         shown.length < 4 ? 190 : 150,
-        Math.floor((footTop - y - (cars.length > shown.length ? 50 : 0)) / Math.max(shown.length, 1))
-      );
+        Math.floor((footTop - y - more - extra) / Math.max(shown.length, 1))
+      ),
+      ROW_INK = 130, // a row's visible height: name, bar and the line under it
+      block = rowH * Math.max(shown.length - 1, 0) + ROW_INK + extra;
+    // what is left above the legend is split evenly above and below the rows
+    y += Math.max(0, Math.floor((footTop - 20 - more - y - block) / 2));
+    var top = y;
     shown.forEach(function (c, i) {
       var x = results[c.id],
-        top = y + i * rowH,
-        best = i === 0 && !(v && v.tie);
+        best = i === 0 && !(v && v.tie),
+        ls = rowsAt[i];
+      var amt = pm(x.total) + perU();
       font("700", 34);
       g.fillStyle = ink;
-      var amt = pm(x.total) + perU();
-      font("800", 38);
-      var aw = g.measureText(amt).width;
-      font("700", 34);
-      g.fillText(fit(label(c), W - 2 * P - aw - 30), P, top + 38);
+      ls.forEach(function (l, k) {
+        g.fillText(l, P, top + 38 + k * NAME_LH);
+      });
       font("800", 38);
       g.fillStyle = best ? good : ink;
       g.textAlign = "right";
@@ -5540,7 +5561,7 @@
       g.textAlign = "left";
       var bw = W - 2 * P,
         bh = 26,
-        by = top + 62,
+        by = top + 62 + (ls.length - 1) * NAME_LH,
         full = (Math.max(x.total, 0) / maxT) * bw,
         pos =
           SEGS.reduce(function (a, sg) {
@@ -5563,11 +5584,12 @@
         P,
         by + bh + 36
       );
+      top += rowH + (ls.length - 1) * NAME_LH;
     });
     if (cars.length > shown.length) {
       font("400", 26);
       g.fillStyle = muted;
-      g.fillText("і ще " + (cars.length - shown.length) + " авто за посиланням", P, y + shown.length * rowH + 24);
+      g.fillText("і ще " + (cars.length - shown.length) + " авто за посиланням", P, top + 24);
     }
     // legend, the assumptions the numbers depend on, and where to check them
     var ly = footTop + 10,
@@ -7195,7 +7217,15 @@
     y += 70;
     g.font = "500 40px " + F;
     g.fillStyle = "#c9cfd5";
-    g.fillText("на місяць · " + kmLine(d.km).replace(", ≈", " · ≈"), x0, y);
+    // the yearly sum depends on how long the car is kept (depreciation, the purchase spread over the years), so the picture says it
+    g.fillText(
+      "на місяць · " +
+        grp(fmt(d.km)) +
+        "\u00A0км на рік · володіння " +
+        yearsUa(state.shared.years > 0 ? state.shared.years : 1),
+      x0,
+      y
+    );
     y += 80;
     var rows = SEGS.map(function (sg) {
         return { k: sg.k, c: sg.c, v: d.mo(sg.k) };
