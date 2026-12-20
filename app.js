@@ -1512,17 +1512,37 @@
       if (t) t.scrollIntoView({ block: "start", behavior: glide() });
     });
   })();
+  // «Як ми рахуємо» opened from a card is a step on top of the card: Back (or «‹ До авто») brings the card back
+  var howFrom = null,
+    keepCardStep = false;
+  function setHowBack() {
+    var b = document.querySelector("#how .howback"),
+      t = b && b.lastChild;
+    if (t && t.nodeType === 3) t.textContent = howFrom ? "До авто" : "Налаштування";
+  }
   function goHow(sec) {
     closeHelp();
-    if ($("details").open) closeDetails();
+    var from = null;
+    if ($("details").open) {
+      from = { id: state.editing, tab: curTab };
+      // the card's own history step stays: it is where Back returns to
+      if (history.state && history.state.dt) keepCardStep = true;
+      closeDetails();
+    }
     setTab("settings");
     var d = $("how");
     d.open = true;
     gcEvent("how/" + sec, "Як ми рахуємо: " + sec);
     var t = document.getElementById("how-" + sec) || d;
     try {
-      history.replaceState(history.state, "", "#how-" + sec);
+      if (from && history.state && history.state.dt) history.pushState({ how: 1 }, "", "#how-" + sec);
+      else if (from) history.replaceState({ how: 1 }, "", "#how-" + sec);
+      else history.replaceState(history.state, "", "#how-" + sec);
     } catch (e) {}
+    if (from) {
+      howFrom = from;
+      setHowBack();
+    }
     setTimeout(function () {
       t.scrollIntoView({ block: "center", behavior: glide() });
       t.classList.remove("flash");
@@ -3329,6 +3349,10 @@
   var droppingCard = false;
   // a card opened from a link has no step of its own to go back to (dt:2), so closing it only rewrites the address
   function dropCardStep() {
+    if (keepCardStep) {
+      keepCardStep = false;
+      return;
+    }
     try {
       if (history.state && history.state.dt === 2) {
         history.replaceState(null, "", "#" + (typeof curTab === "string" && curTab ? curTab : "browse"));
@@ -3518,6 +3542,18 @@
   function numOf(x) {
     var n = parseFloat(x);
     return isFinite(n) ? n : 0;
+  }
+  // number fields are plain text with a numeric keyboard: a comma and a dot both mean the decimal point
+  // (type="number" silently drops the comma, so «1,8» became 18), spaces between thousands are ignored
+  function numIn(x) {
+    var t = String(x == null ? "" : x)
+      .replace(/[\s\u00A0\u202F]/g, "")
+      .replace(",", ".");
+    if (!/^\d*\.?\d*$/.test(t) || !/\d/.test(t)) return NaN;
+    return parseFloat(t);
+  }
+  function numOut(v) {
+    return String(v).replace(".", ",");
   }
   function plain(n) {
     return Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100).replace(".", ",");
@@ -4556,7 +4592,10 @@
   function fillShared() {
     SHARED_IDS.forEach(function (k) {
       if (k === "night") $(k).checked = +state.shared[k] === 1;
-      else $(k).value = toShown(k, state.shared[k]);
+      else if ($(k).hasAttribute("data-num")) {
+        if (document.activeElement !== $(k)) $(k).value = numOut(toShown(k, state.shared[k]));
+        numWarn(k);
+      } else $(k).value = toShown(k, state.shared[k]);
     });
     $("currency").value = cur();
     fillUnits();
@@ -6866,11 +6905,78 @@
         state.shared.night = $(k).checked ? 1 : 0;
         render();
       });
-    else
+    else if ($(k).hasAttribute("data-num")) {
+      // a field being cleared to type a new number keeps the old value until a number is there
+      $(k).addEventListener("input", function () {
+        var v = numIn($(k).value);
+        if (!isFinite(v)) return;
+        state.shared[k] = fromShown(k, v);
+        numWarn(k);
+        render();
+      });
+      $(k).addEventListener("blur", function () {
+        $(k).value = numOut(toShown(k, state.shared[k]));
+        numWarn(k);
+      });
+    } else
       $(k).addEventListener("input", function () {
         state.shared[k] = fromShown(k, numOf($(k).value));
         render();
       });
+  });
+  // a number far above the usual one is most likely a slip (a lost comma, a digit too many): say so under the field,
+  // without blocking it
+  var NUM_HIGH = { km: 100000 };
+  function numWarn(k) {
+    var inp = $(k),
+      box = inp && inp.closest(".f");
+    if (!box) return;
+    var v = +state.shared[k],
+      d = +DEFAULTS.shared[k],
+      msg = "";
+    if (NUM_HIGH[k]) {
+      if (v > NUM_HIGH[k]) msg = "Понад " + fmt(NUM_HIGH[k]).replace(/,/g, "\u00A0") + " км на рік. Перевірте число.";
+    } else if (d > 0 && v >= d * 4) {
+      var n = Math.round(v / d),
+        w10 = n % 10,
+        w100 = n % 100;
+      msg =
+        "Це в " +
+        n +
+        (w10 === 1 && w100 !== 11 ? " раз" : w10 >= 2 && w10 <= 4 && (w100 < 12 || w100 > 14) ? " рази" : " разів") +
+        " більше за звичайне (" +
+        defShown(k) +
+        "). Перевірте кому.";
+    }
+    var w = box.querySelector(":scope > .numwarn");
+    if (!msg) {
+      if (w) w.remove();
+      return;
+    }
+    if (!w) {
+      w = document.createElement("p");
+      w.className = "numwarn";
+      w.setAttribute("role", "status");
+      box.appendChild(w);
+    }
+    w.textContent = msg;
+  }
+  // tapping a number field selects the whole number, so what you type replaces it instead of landing in front of it
+  document.addEventListener("focusin", function (e) {
+    var t = e.target;
+    if (!t || !t.hasAttribute || !t.hasAttribute("data-num")) return;
+    var v0 = t.value;
+    try {
+      t.select();
+    } catch (er) {}
+    // again after the tap itself, which puts the caret where the finger was; not if typing has already begun
+    setTimeout(function () {
+      if (document.activeElement === t && t.value === v0) {
+        try {
+          t.select();
+        } catch (er) {}
+      }
+    }, 0);
   });
   $("currency").addEventListener("change", function () {
     if (!RATES[$("currency").value]) return;
@@ -6985,7 +7091,7 @@
     }
   });
   $("pkBudget").addEventListener("input", function () {
-    var v = parseFloat(this.value);
+    var v = numIn(this.value);
     if (!(v > 0)) return;
     pickPrefs().budget = v / rate();
     render();
@@ -7567,7 +7673,8 @@
   document.querySelectorAll(".tabs [data-tab]").forEach(function (b) {
     b.addEventListener("click", function () {
       var t = b.getAttribute("data-tab");
-      if (t === curTab) window.scrollTo({ top: 0, behavior: glide() });
+      if (t === "settings" && t === curTab && document.body.classList.contains("howscreen")) closeHowScreen();
+      else if (t === curTab) window.scrollTo({ top: 0, behavior: glide() });
       else setTab(t);
     });
   });
@@ -7692,6 +7799,10 @@
   }
   $("how").addEventListener("toggle", function () {
     howScreen();
+    if (!$("how").open && howFrom && !(HOW_MQ && HOW_MQ.matches)) {
+      howFrom = null;
+      setHowBack();
+    }
     if (!(HOW_MQ && HOW_MQ.matches)) return;
     var hs = history.state && history.state.how;
     try {
@@ -7701,7 +7812,33 @@
   });
   window.addEventListener("popstate", function () {
     if ($("how").open && HOW_MQ && HOW_MQ.matches && !(history.state && history.state.how)) $("how").open = false;
+    // Back from «Як ми рахуємо» opened from a card lands on the card's step: the card opens again over its tab
+    if (!howFrom || (history.state && history.state.how)) return;
+    var f = howFrom;
+    howFrom = null;
+    setHowBack();
+    if (history.state && history.state.dt && carById(f.id)) {
+      if ($("how").open) $("how").open = false;
+      setTab(f.tab, true);
+      openDetails(f.id);
+    }
   });
+  // on a phone «Як ми рахуємо» is a button at the top of «Налаштування»: the panel itself sits at the bottom
+  $("howJump").addEventListener("click", function () {
+    $("how").open = true;
+  });
+  // pressing «Налаштування» at the bottom while «Як ми рахуємо» fills the phone screen closes it, like a tab bar in an app
+  function closeHowScreen() {
+    if (howFrom) {
+      howFrom = null;
+      setHowBack();
+      try {
+        history.replaceState(null, "", "#settings");
+      } catch (e) {}
+    }
+    $("how").open = false;
+    window.scrollTo(0, 0);
+  }
   if (HOW_MQ && HOW_MQ.addEventListener) HOW_MQ.addEventListener("change", howScreen);
 
   // ---- chart tooltips (hover with a mouse, tap on a phone) ----
