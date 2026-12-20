@@ -188,6 +188,22 @@ function similar(x) {
 }
 
 // ---- HTML ----
+// «Поділитися» on a model page and the visit from its link, inside the page's script above (m, t, ev come from it).
+// Event names are the app's: "share/page/<slug>" a press, "shared/page-app/<slug>" a pick in the phone's share menu
+// (closing the menu is not counted), "shared/page-copy/<slug>" a copied link, "fromshare/page/<slug>" a visit from it.
+const PAGE_JS = `var slug=location.pathname.replace(/^.*[/]auto[/]/,"").replace(/[/]$/,"")||"auto",name=document.title.replace(/[:|].*$/,"").trim();
+if(t&&t[1]==="car"&&m)ev("fromshare/car/"+decodeURIComponent(m[1]),"Відкрили авто за посиланням (сторінка моделі)");
+else if(t&&t[1]==="page")ev("fromshare/page/"+slug,name);
+var b=document.querySelector("[data-share]");if(!b)return;
+var l=b.querySelector("span"),t0=l.textContent,tm;
+function said(x){l.textContent=x;clearTimeout(tm);tm=setTimeout(function(){l.textContent=t0;},2500);}
+b.addEventListener("click",function(){
+var url=location.origin+location.pathname+"?s=page";
+var copy=function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(function(){ev("shared/page-copy/"+slug,name);said("✓ Скопійовано");},function(){prompt("Посилання:",url);});else prompt("Посилання:",url);};
+ev("share/page/"+slug,name);
+if(navigator.share&&matchMedia("(pointer:coarse)").matches){if(b._on)return;b._on=1;
+navigator.share({title:document.title,text:b.getAttribute("data-share"),url:url}).then(function(){ev("shared/page-app/"+slug,name);},function(e){if(!e||e.name!=="AbortError")copy();}).then(function(){b._on=0;});return;}
+copy();});`;
 const appUrl = id => BASE + (id ? "#car=" + encodeURIComponent(id) : "");
 function page({ title, desc, url, img, imgAlt, crumbs, body, depth }) {
   const up = "../".repeat(depth);
@@ -239,18 +255,22 @@ ${body}
 // a link to one version (…/?car=<id> or #car=<id>) opens that version in the calculator
 var m=/[?#&]car=([^&#]+)/.exec(location.search+location.hash),i,a=document.querySelectorAll("a[data-app]");
 if(m)for(i=0;i<a.length;i++)a[i].href=${JSON.stringify(BASE)}+"#car="+m[1];
-// ?s=car: a link someone sent from the app. Counted once as "fromshare/car/<id>", as the app counts it, and taken off
-// the address, so a reload or a copy from the address bar is not counted again
-var shared=m&&/[?&]s=car(&|$)/.test(location.search);
-if(shared){var rest=location.search.slice(1).split("&").filter(function(x){return !/^s=/.test(x);}).join("&");
+// a shared link: ?s=car (a car sent from the app) or ?s=page («Поділитися» on this page). Counted once, as the app
+// counts it, and taken off the address, so a reload or a copy from the address bar is not counted again
+var t=/[?&]s=(car|page)(&|$)/.exec(location.search);
+if(t){var rest=location.search.slice(1).split("&").filter(function(x){return !/^s=/.test(x);}).join("&");
 try{history.replaceState(null,"",location.pathname+(rest?"?"+rest:"")+location.hash);}catch(e){}}
 // visit statistics with GoatCounter, only on the public site, the same pinned script as on the main page
-if(location.hostname!=="volovyks.github.io")return;
-var gc=document.createElement("script");gc.async=true;gc.src="https://gc.zgo.at/count.v5.js";gc.crossOrigin="anonymous";
+var gc=null;
+if(location.hostname==="volovyks.github.io"){
+gc=document.createElement("script");gc.async=true;gc.src="https://gc.zgo.at/count.v5.js";gc.crossOrigin="anonymous";
 gc.integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ";
 gc.setAttribute("data-goatcounter","https://tachkometr.goatcounter.com/count");
-if(shared)gc.addEventListener("load",function(){try{window.goatcounter.count({path:"fromshare/car/"+decodeURIComponent(m[1]),title:"Відкрили авто за посиланням (сторінка моделі)",event:true});}catch(e){}});
-document.body.appendChild(gc);
+document.body.appendChild(gc);}
+// an event from the first moments waits for the counter script instead of being lost
+function ev(p,tt){if(!gc)return;var s=function(){try{window.goatcounter.count({path:p,title:tt,event:true});}catch(e){}};
+if(window.goatcounter&&window.goatcounter.count)s();else gc.addEventListener("load",s);}
+${PAGE_JS}
 })();
 </script>
 </body>
@@ -303,6 +323,7 @@ function modelPage(x) {
 <div><span>Ціна б/у</span><b>${range(x.pMin, x.pMax, usd10)}</b></div>
 <div><span>Пальне</span><b class="sm">${esc(fuelList(x.fuels))}</b></div>
 </div>
+<p class="shr"><button type="button" class="btn" data-share="${esc(x.name)}: ${usd10(x.tMed)} на рік з усіма витратами, у ТачкоМетрі"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Поділитися</span></button> <span class="muted">Посилання відкриється з картинкою: модель і її вартість на рік.</span></p>
 <section class="card">
 <h2>З чого складається ${usd10(x.rep.total)} на рік</h2>
 <p class="muted">На прикладі: ${esc(c.name)}, ${c.year} рік, ${usd(c.value)}.</p>
