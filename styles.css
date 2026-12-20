@@ -198,14 +198,6 @@ body::before {
   color: var(--muted);
   max-width: 66ch;
 }
-
-.layout {
-  display: grid;
-  gap: 2.5rem;
-  margin-top: 2.25rem;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "controls" "viz";
-}
 .controls {
   grid-area: controls;
 }
@@ -213,12 +205,6 @@ body::before {
   grid-area: viz;
 }
 @media (min-width: 1000px) {
-  .layout {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-areas: "controls viz";
-    gap: 2rem 3rem;
-    align-items: start;
-  }
   .viz {
     position: sticky;
     top: calc(1.25rem + env(safe-area-inset-top, 0px));
@@ -441,15 +427,6 @@ h2 {
 #restHead {
   scroll-margin-top: 90px;
 }
-
-/* car list */
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0 0 0.8rem;
-  align-items: center;
-}
 button {
   font: inherit;
 }
@@ -489,8 +466,6 @@ button {
   filter: brightness(1.06);
 }
 .linkb,
-.linkbtn,
-.hlink,
 .tocmp,
 .defb,
 .freset,
@@ -704,22 +679,6 @@ button {
   margin-left: 0.35rem;
   vertical-align: middle;
 }
-.tag.g-suggested {
-  border-style: dashed;
-}
-.tag.g-shortlist {
-  border-color: var(--accent);
-  border-width: 2px;
-  color: var(--ink);
-}
-.tag.g-evsuv {
-  border-color: var(--f-ev);
-  color: var(--ink);
-}
-.tag.g-lineup {
-  border-color: var(--muted);
-  color: var(--ink);
-}
 .chips .more {
   border-style: dashed;
   color: var(--muted);
@@ -728,23 +687,6 @@ button {
   margin: -0.2rem 0 0.7rem;
   font-size: var(--fs-xs);
   color: var(--muted);
-}
-.tag.g-fun {
-  border-style: dotted;
-  border-color: var(--ink);
-  color: var(--ink);
-}
-.tag.g-us {
-  border-color: var(--f-petrol);
-  color: var(--ink);
-}
-.tag.g-kr {
-  border-color: var(--f-hybrid);
-  color: var(--ink);
-}
-.tag.g-popular {
-  border-color: var(--f-phev);
-  color: var(--ink);
 }
 .tag.perf {
   font-variant-numeric: tabular-nums;
@@ -1482,9 +1424,6 @@ a.est:hover {
 .pane[hidden] {
   display: none;
 }
-.linkbtn {
-  color: var(--ink);
-}
 .cmpEmpty {
   padding: 2rem 0;
 }
@@ -1838,9 +1777,6 @@ a.est:hover {
   .pane {
     padding-top: 1rem;
   }
-  .intro .lede {
-    display: none;
-  }
 }
 
 #radarBig {
@@ -2028,24 +1964,6 @@ svg.hovering .ln.hi {
   border: 1px dashed var(--line);
   border-radius: var(--r-md);
 }
-
-/* editor */
-.ehead {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-}
-.ehead h2 {
-  margin: 0;
-}
-.ehead .acts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
 .how {
   margin-top: 1rem;
   border-top: 1px solid var(--line);
@@ -2158,11 +2076,6 @@ h2 .hq {
   color: var(--ink);
   font-weight: 600;
   margin-right: 0.3rem;
-}
-.gbonote {
-  margin: 0.35rem 0 0;
-  font-size: var(--fs-xs);
-  line-height: 1.35;
 }
 .how .howsum {
   margin: 1rem 0 0;
@@ -2571,9 +2484,6 @@ summary h2 > .i.hi {
     justify-self: start;
   }
 }
-.hlink {
-  color: var(--accent);
-}
 @media (max-width: 899px) {
   .bhead {
     margin-top: 0;
@@ -2971,25 +2881,6 @@ summary h2 > .i.hi {
 .fdone .btn[hidden] {
   display: none;
 }
-.yrsrow {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 2.6rem;
-}
-.yrsrow input[type="range"] {
-  flex: 1 1 auto;
-  min-width: 0;
-  accent-color: var(--ink);
-  height: 28px;
-}
-.yrsrow output {
-  flex: none;
-  min-width: 4.6rem;
-  text-align: right;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-}
 .ftop {
   display: flex;
   margin: -0.2rem 0 0.5rem;
@@ -3324,21 +3215,7 @@ summary h2 > .i.hi {
 .prefs .field select {
   text-align: left;
 }
-.curpick {
-  display: inline-flex;
-}
-.curpick .field {
-  padding: 0 0.5rem;
-}
-.curpick select {
-  padding: 0.4rem 1.2rem 0.4rem 0;
-  font-size: var(--fs-sm);
-  text-align: left;
-}
 @media (max-width: 699px) {
-  .setbar .curpick {
-    flex: none;
-  }
   .segs {
     flex-wrap: nowrap;
     width: 100%;
@@ -4795,12 +4672,6 @@ button.fbhead {
   padding: 0.45rem 0.7rem;
   min-width: 2.2rem;
 }
-.pkform .segu {
-  align-self: center;
-  padding: 0 0.5rem 0 0.2rem;
-  color: var(--muted);
-  font-size: var(--fs-xs);
-}
 .pklist {
   list-style: none;
   margin: 0;
@@ -5136,14 +5007,6 @@ button.fbhead {
   .cmpbar .cbg:nth-child(2) .segs {
     flex: 1 1 auto;
     min-width: 0;
-  }
-  /* the two picture links on one line */
-  .verdict .vlong {
-    display: none;
-  }
-  .verdict .vimg {
-    gap: 0 1.1rem;
-    white-space: nowrap;
   }
   .verdict .vimg .linkb {
     min-height: 36px;
