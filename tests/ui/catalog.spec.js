@@ -113,3 +113,17 @@ test.describe("каталог", () => {
     await expect.poll(() => rows(page).count()).toBeGreaterThan(n0);
   });
 });
+
+test("на телефоні рядок моделі — два рядки, і на першому екрані щонайменше 5 моделей", async ({ page }) => {
+  test.skip(page.viewportSize().width >= 700, "лише телефон");
+  await openApp(page);
+  const rows = page.locator("#carList li.mrow");
+  await expect(rows.first()).toBeVisible();
+  const h = await rows.first().evaluate((e) => e.getBoundingClientRect().height);
+  expect(h, "висота рядка").toBeLessThan(70);
+  const onScreen = await rows.evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().bottom <= innerHeight - 70).length);
+  expect(onScreen, "моделей на першому екрані").toBeGreaterThanOrEqual(5);
+  // years moved to the second line, and the count text still names the versions for screen readers
+  await expect(rows.first().locator(".meta .yrm")).toBeVisible();
+  await expect(page.locator("#restCount")).toContainText("верс");
+});

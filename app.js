@@ -4704,7 +4704,9 @@
         esc(c.year || "") +
         "</span>" +
         tagChips(c) +
-        '<span class="meta">' +
+        '<span class="meta"><span class="yrm">' +
+        esc(c.year || "") +
+        " · </span>" +
         meta +
         "</span></span></button>" +
         priceCell(priceOf(c), lastResults[c.id] ? pm(lastResults[c.id].total) + perU() : "") +
@@ -4772,18 +4774,28 @@
               ? hps[0]
               : Math.min.apply(null, hps) + "–" + Math.max.apply(null, hps)) + " к.с."
           : "";
+      // each part in its own span: on a phone the count of versions and the power are left out, so the line fits (Mobile First)
       var meta = (
         one
-          ? [esc(classLabel(c)), fuelHtml(c.fuel, fuelLabel(c)), esc(perfText(c))]
+          ? [
+              ["", esc(classLabel(c))],
+              ["", fuelHtml(c.fuel, fuelLabel(c))],
+              ["mx", esc(perfText(c))]
+            ]
           : [
-              esc(vs.length + " " + plural(vs.length, "версія", "версії", "версій")),
-              esc(classLabel(c)),
-              fuels.join(" / "),
-              esc(hpT)
+              ["mx", esc(vs.length + " " + plural(vs.length, "версія", "версії", "версій"))],
+              ["", esc(classLabel(c))],
+              ["", fuels.join(" / ")],
+              ["mx", esc(hpT)]
             ]
       )
-        .filter(Boolean)
-        .join(", ");
+        .filter(function (p) {
+          return p[1];
+        })
+        .map(function (p, i) {
+          return '<span class="mp' + (p[0] ? " " + p[0] : "") + '">' + (i ? "<i>, </i>" : "") + p[1] + "</span>";
+        })
+        .join("");
       var ed = vs.some(function (o) {
         return o.id === state.editing;
       });
@@ -4812,7 +4824,9 @@
         "</span>" +
         badge +
         modelTags(vs) +
-        '<span class="meta">' +
+        '<span class="meta"><span class="yrm">' +
+        esc(yearSpan(vs)) +
+        " · </span>" +
         meta +
         "</span></span></button>" +
         priceCell(
@@ -4875,17 +4889,20 @@
         "</button></div>"
       );
     }
-    setText(
-      $("restCount"),
-      models.length +
-        (models.length !== nModels ? " з " + nModels : "") +
-        " " +
-        plural(nModels, "модель", "моделі", "моделей") +
-        " · " +
-        match.length.toLocaleString("uk-UA") +
-        " " +
-        plural(match.length, "версія", "версії", "версій")
-    );
+    var cntHtml =
+      esc(
+        models.length +
+          (models.length !== nModels ? " з " + nModels : "") +
+          " " +
+          plural(nModels, "модель", "моделі", "моделей")
+      ) +
+      '<span class="cntv"> · ' +
+      esc(match.length.toLocaleString("uk-UA") + " " + plural(match.length, "версія", "версії", "версій")) +
+      "</span>";
+    if ($("restCount").getAttribute("data-h") !== cntHtml) {
+      $("restCount").setAttribute("data-h", cntHtml);
+      $("restCount").innerHTML = cntHtml;
+    }
     var shown = restShown,
       page = entries.slice(0, shown),
       nS = 0;
@@ -8536,7 +8553,7 @@
       box.innerHTML =
         '<p><span class="mi">' +
         ico("car") +
-        "</span><span><b>Скільки коштує ваше авто на місяць?</b> Знайдіть його в списку й натисніть у картці «Це моє авто».</span>" +
+        '</span><span><b>Скільки коштує ваше авто на місяць?</b> <span class="mil">Знайдіть його в списку й натисніть у картці «Це моє авто».</span><span class="mis">Відкрийте його картку й натисніть «Це моє авто».</span></span>' +
         '</p><button type="button" class="linkb" data-mine-hide aria-label="Сховати">' +
         ico("x") +
         "</button>";
