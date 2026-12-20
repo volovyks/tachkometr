@@ -2601,7 +2601,7 @@
       (c.star ? "Натисніть, щоб прибрати з порівняння" : "Додати цю версію до порівняння") +
       '">' +
       (c.star
-        ? ico("check") + '<span>У порівнянні</span><span class="x" aria-hidden="true">' + ico("x") + "</span>"
+        ? ico("star") + '<span>У порівнянні</span><span class="x" aria-hidden="true">' + ico("x") + "</span>"
         : ico("star") + "<span>До порівняння</span>") +
       "</button>" +
       // the link's line is kept while the car is not in the comparison yet (invisible), so adding it
