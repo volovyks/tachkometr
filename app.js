@@ -2515,14 +2515,15 @@
       depFloor: plain(sh.depFloor),
       mileSens: plain(sh.mileSens),
       mileHalf: plain(sh.mileSens / 2).replace(".", ","),
-      os1: uah(RULES.osagoUah.uptoCc1600),
-      os2: uah(RULES.osagoUah.uptoCc2000),
-      os3: uah(RULES.osagoUah.uptoCc3000),
-      os4: uah(RULES.osagoUah.overCc3000),
-      osEv: uah(RULES.osagoUah.ev)
+      os1: uahPlain(RULES.osagoUah.uptoCc1600),
+      os2: uahPlain(RULES.osagoUah.uptoCc2000),
+      os3: uahPlain(RULES.osagoUah.uptoCc3000),
+      os4: uahPlain(RULES.osagoUah.overCc3000),
+      osEv: uahPlain(RULES.osagoUah.ev)
     };
   }
-  function uah(v) {
+  // a sum already in hryvnias (laws, insurance), formatted; not uah() of «Моє авто», which converts dollars
+  function uahPlain(v) {
     return Math.round(v).toLocaleString("uk-UA");
   }
   function fillT(t) {
@@ -2815,7 +2816,7 @@
   $("details").addEventListener("scroll", dtScrolled, { passive: true });
 
   // ---- similar cars: same kind of car at a similar price and power ----
-  var SIZE_ORDER = { small: 0, compact: 1, mid: 2, large: 3, offroad: 3 };
+  var SIMILAR_SIZE_ORDER = { small: 0, compact: 1, mid: 2, large: 3, offroad: 3 };
   function fuelGroup(f) {
     return f === "ev" ? "ev" : f === "phev" ? "phev" : "ice";
   }
@@ -3250,7 +3251,7 @@
       mk = modelKey(c),
       seen = {};
     var len0 = c.len > 0 ? c.len : null,
-      sz = SIZE_ORDER[c.size];
+      sz = SIMILAR_SIZE_ORDER[c.size];
     var pool = state.cars.filter(function (o) {
       return o.id !== c.id && o.body === c.body && o.value > 0 && modelKey(o) !== mk;
     });
@@ -3262,7 +3263,10 @@
         if (len0 && o.len > 0) d += ((4 * Math.abs(o.len - len0)) / len0) * 4;
         else
           d +=
-            1.2 * Math.abs((SIZE_ORDER[o.size] === undefined ? 1 : SIZE_ORDER[o.size]) - (sz === undefined ? 1 : sz));
+            1.2 *
+            Math.abs(
+              (SIMILAR_SIZE_ORDER[o.size] === undefined ? 1 : SIMILAR_SIZE_ORDER[o.size]) - (sz === undefined ? 1 : sz)
+            );
         if (c.hp > 0 && o.hp > 0) d += 2 * Math.abs(Math.log(o.hp / c.hp));
         else d += 0.5;
         if (c.acc > 0 && o.acc > 0) d += 1.5 * Math.abs(Math.log(o.acc / c.acc));
