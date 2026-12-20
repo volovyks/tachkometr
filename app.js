@@ -7674,6 +7674,28 @@
     .addEventListener("click", function () {
       if (!$("how").open) gcEvent("how/open", "Як ми рахуємо");
     });
+  // on a phone «Як ми рахуємо» opens as its own screen: the rest of «Налаштування» steps aside, the heading stays on top
+  // with «‹ Налаштування», and the phone's Back button closes it (UX.md, section 4)
+  var HOW_MQ = window.matchMedia ? window.matchMedia("(max-width: 699px)") : null;
+  function howScreen() {
+    var on = !!(HOW_MQ && HOW_MQ.matches && $("how").open);
+    if (document.body.classList.contains("howscreen") === on) return;
+    document.body.classList.toggle("howscreen", on);
+    if (on) window.scrollTo(0, 0);
+  }
+  $("how").addEventListener("toggle", function () {
+    howScreen();
+    if (!(HOW_MQ && HOW_MQ.matches)) return;
+    var hs = history.state && history.state.how;
+    try {
+      if ($("how").open && !hs) history.pushState({ how: 1 }, "", location.href);
+      else if (!$("how").open && hs) history.back();
+    } catch (e) {}
+  });
+  window.addEventListener("popstate", function () {
+    if ($("how").open && HOW_MQ && HOW_MQ.matches && !(history.state && history.state.how)) $("how").open = false;
+  });
+  if (HOW_MQ && HOW_MQ.addEventListener) HOW_MQ.addEventListener("change", howScreen);
 
   // ---- chart tooltips (hover with a mouse, tap on a phone) ----
   var tipEl = document.createElement("div");

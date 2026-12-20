@@ -118,3 +118,17 @@ test("звідки ціни: на телефоні згорнуто в один 
     await expect(box.locator("summary")).toBeHidden();
   }
 });
+
+test("«Як ми рахуємо» на телефоні — окремий екран, «Назад» повертає в налаштування", async ({ page }) => {
+  test.skip(page.viewportSize().width >= 700, "лише телефон");
+  await openApp(page, { hash: "#settings" });
+  await page.locator("#how > summary").click();
+  await expect(page.locator("body")).toHaveClass(/howscreen/);
+  await expect(page.locator("#pricePanel")).toBeHidden();
+  await expect(page.locator("#how .howback")).toBeVisible();
+  await page.goBack();
+  await expect(page.locator("#how")).not.toHaveAttribute("open", "");
+  await expect(page.locator("body")).not.toHaveClass(/howscreen/);
+  await expect(page.locator("#pricePanel")).toBeVisible();
+  await expect(page.locator("#pane-settings")).toBeVisible();
+});
