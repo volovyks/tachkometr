@@ -473,8 +473,6 @@
       });
     if (typeof d.pricesNote === "string") $("pricesNote").textContent = d.pricesNote;
     if (typeof d.feedbackUrl === "string" && /^https:\/\//.test(d.feedbackUrl)) {
-      $("fbLink").href = d.feedbackUrl;
-      $("fbWrap").hidden = false;
       document.querySelectorAll("[data-fb]").forEach(function (a) {
         a.href = d.feedbackUrl;
         a.hidden = false;
