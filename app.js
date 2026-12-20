@@ -7133,13 +7133,9 @@
   // the link itself is only #car=<id>: whoever opens it sees the cost with their own settings
   function shareCarText(c) {
     var d = monthOf(c),
-      // in dollars a year (the defaults) the same words and rounding as the model page the link opens
-      // (sentSum in scripts/build_model_pages.js): dollars a year, then hryvnias a month for the household budget;
-      // in any other currency or period, the sum as the sender sees it
-      sum =
-        cur() === "USD" && perN() === 1
-          ? "≈$" + grp(fmt(Math.round((d.month * 12) / 10) * 10)) + " на рік (≈" + uah(d.month, 100) + " на місяць)"
-          : "≈" + shareSum(d.month) + " " + perW();
+      // in the sender's currency and period; in the default hryvnias a month the same words and rounding
+      // as the model page the link opens (sentSum in scripts/build_model_pages.js)
+      sum = "≈" + shareSum(d.month, 100) + " " + perW();
     return (
       label(c) +
       " коштує " +
@@ -7215,7 +7211,7 @@
     g.font = "800 150px " + F;
     g.fillStyle = acc;
     var isUah = cur() === "UAH",
-      big = (isUah ? "" : CUR_SYM[cur()]) + grp(fmt(shareNum(d.month)));
+      big = (isUah ? "" : CUR_SYM[cur()]) + grp(fmt(shareNum(d.month, 100)));
     g.fillText(big, x0, y);
     var bw = g.measureText(big).width;
     g.font = "700 56px " + F;
@@ -7265,7 +7261,7 @@
       var yy = y;
       g.font = "700 34px " + F;
       g.fillStyle = "#fff";
-      g.fillText(title + " " + shareSum(sum), cx, yy);
+      g.fillText(title + " " + shareSum(sum, 100), cx, yy);
       yy += 58;
       list.forEach(function (r) {
         g.fillStyle = colOf(r);
@@ -8513,14 +8509,15 @@
   });
   // ---- one car: the text and the picture «Поділитися» sends, in the sender's currency and period ----
   // a monthly sum in dollars → the chosen currency per the chosen period, rounded to 3–4 significant digits
-  function shareNum(usdMonth) {
+  // uahStep: a fixed rounding in hryvnias (the headline sum, to 100 as on the model pages)
+  function shareNum(usdMonth, uahStep) {
     var v = (usdMonth * 12 * RATES[cur()]) / perN(),
       a = Math.abs(v),
-      step = a >= 10000 ? 100 : a >= 1000 ? 10 : 1;
+      step = uahStep && cur() === "UAH" ? uahStep : a >= 10000 ? 100 : a >= 1000 ? 10 : 1;
     return Math.round(v / step) * step;
   }
-  function shareSum(usdMonth) {
-    var v = shareNum(usdMonth),
+  function shareSum(usdMonth, uahStep) {
+    var v = shareNum(usdMonth, uahStep),
       t = (v < 0 ? "−" : "") + grp(fmt(v));
     return cur() === "UAH" ? t + "\u00A0грн" : CUR_SYM[cur()] + t;
   }
