@@ -297,22 +297,6 @@
       if (!BRAND_ALIAS[b]) BRANDS[b] = b;
     });
   BRANDS.Other = "Інші";
-  var COUNTRIES = {
-    Japan: "Japan",
-    Germany: "Germany",
-    USA: "USA",
-    Korea: "Korea",
-    China: "China",
-    Italy: "Italy",
-    France: "France",
-    Sweden: "Sweden",
-    UK: "UK",
-    Czechia: "Czechia",
-    Spain: "Spain",
-    Romania: "Romania",
-    Ukraine: "Ukraine",
-    Other: "Other"
-  };
   var BAND_EDGES = {
     USD: [10000, 15000, 20000, 30000],
     EUR: [10000, 15000, 20000, 30000],
@@ -350,12 +334,6 @@
     ["6–8 с", 6, 8],
     ["8–10 с", 8, 10],
     ["10 с+", 10, 1e9]
-  ];
-  var HP_BANDS = [
-    ["under 120 hp", 0, 120],
-    ["120–180", 120, 180],
-    ["180–250", 180, 250],
-    ["250+", 250, 1e9]
   ];
   var HORIZON = 10;
 
@@ -698,46 +676,6 @@
     gearbox: "gear",
     ria: "ria"
   };
-  var CSV_ORDER = [
-    "id",
-    "starred",
-    "tags",
-    "name",
-    "year",
-    "fuel",
-    "body",
-    "size",
-    "price_usd",
-    "price_checked",
-    "depreciation_pct_per_year",
-    "fuel_use_per_100km",
-    "phev_kwh_per_100km",
-    "phev_electric_share_pct",
-    "repairs_usd",
-    "hp",
-    "accel_0_100_s",
-    "drive",
-    "engine",
-    "battery_kwh",
-    "range_km",
-    "range_official_km",
-    "range_standard",
-    "clearance_mm",
-    "seats",
-    "length_m",
-    "notes",
-    "new_price_usd",
-    "engine_cc",
-    "lux_tax_max_age",
-    "brand",
-    "model",
-    "generation",
-    "modification",
-    "gearbox",
-    "ria",
-    "price_source",
-    "costs_estimated"
-  ];
   var TEXT_KEYS = {
     rangeStd: 1,
     id: 1,
@@ -1029,101 +967,6 @@
     state = freshState();
   }
 
-  function markerSvg(shape, x, y, r, fill, inner) {
-    var a = 'fill="' + fill + '" stroke="var(--bg)" stroke-width="2" stroke-linejoin="round"',
-      f = function (n) {
-        return (+n).toFixed(1);
-      };
-    inner = inner || "";
-    function poly(n, rot) {
-      var p = [];
-      for (var k = 0; k < n; k++) {
-        var t = rot + ((2 * Math.PI) / n) * k;
-        p.push(f(x + r * 1.15 * Math.cos(t)) + "," + f(y + r * 1.15 * Math.sin(t)));
-      }
-      return '<polygon points="' + p.join(" ") + '" ' + a + ">" + inner + "</polygon>";
-    }
-    if (shape === "diamond")
-      return (
-        '<rect x="' +
-        f(x - r) +
-        '" y="' +
-        f(y - r) +
-        '" width="' +
-        f(2 * r) +
-        '" height="' +
-        f(2 * r) +
-        '" transform="rotate(45 ' +
-        f(x) +
-        " " +
-        f(y) +
-        ')" ' +
-        a +
-        ">" +
-        inner +
-        "</rect>"
-      );
-    if (shape === "square")
-      return (
-        '<rect x="' +
-        f(x - r) +
-        '" y="' +
-        f(y - r) +
-        '" width="' +
-        f(2 * r) +
-        '" height="' +
-        f(2 * r) +
-        '" ' +
-        a +
-        ">" +
-        inner +
-        "</rect>"
-      );
-    if (shape === "triangle") return poly(3, -Math.PI / 2);
-    if (shape === "octagon") return poly(8, Math.PI / 8);
-    if (shape === "cross") {
-      var k = r * 0.45,
-        R = r * 1.15;
-      return (
-        '<polygon points="' +
-        [
-          [-k, -R],
-          [k, -R],
-          [k, -k],
-          [R, -k],
-          [R, k],
-          [k, k],
-          [k, R],
-          [-k, R],
-          [-k, k],
-          [-R, k],
-          [-R, -k],
-          [-k, -k]
-        ]
-          .map(function (q) {
-            return f(x + q[0]) + "," + f(y + q[1]);
-          })
-          .join(" ") +
-        '" ' +
-        a +
-        ">" +
-        inner +
-        "</polygon>"
-      );
-    }
-    if (shape === "star") {
-      var sp = [];
-      for (var q = 0; q < 10; q++) {
-        var tt = -Math.PI / 2 + (Math.PI / 5) * q,
-          rr = (q % 2 ? 0.55 : 1.3) * r;
-        sp.push(f(x + rr * Math.cos(tt)) + "," + f(y + rr * Math.sin(tt)));
-      }
-      return '<polygon points="' + sp.join(" ") + '" ' + a + ">" + inner + "</polygon>";
-    }
-    if (shape === "pentagon") return poly(5, -Math.PI / 2);
-    if (shape === "hexagon") return poly(6, 0);
-    return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" ' + a + ">" + inner + "</circle>";
-  }
   var ICON_PATHS = {
     offroad: "M2 16V7h5V3h23l5 4h11q2 0 2 2v7z",
     suv: "M2 16V9q0-2 2-2h5l2-4h19l7 4h7q2 0 2 3v6z",
@@ -5335,8 +5178,6 @@
         .concat([Infinity])
     );
     var yrs = yearsUa(state.shared.years);
-    $("rankSub").textContent = "";
-    $("rankCount").textContent = sel.length ? sel.length + " авто" : "";
     if (!sel.length) {
       $("rank").innerHTML = '<div class="empty">Відкрийте модель у каталозі й додайте версії до порівняння.</div>';
       $("segLegend").innerHTML = "";
@@ -6755,15 +6596,6 @@
     });
     document.querySelectorAll("button[data-km]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(+b.getAttribute("data-km") === +sh.km));
-    });
-    document.querySelectorAll("#cmpBar [data-currency]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-currency") === cur()));
-    });
-    document.querySelectorAll("#cmpBar [data-period]").forEach(function (b) {
-      b.setAttribute(
-        "aria-pressed",
-        String(b.getAttribute("data-period") === (state.period === "month" ? "month" : "year"))
-      );
     });
   }
   function renderSettingsState(results) {
