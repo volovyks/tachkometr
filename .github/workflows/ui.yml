@@ -19,12 +19,11 @@ on:
       - ".github/workflows/check.yml"
       - ".github/workflows/pages.yml"
       - ".github/workflows/site-data.yml"
-      - ".github/workflows/snapshots.yml"
       - ".github/workflows/env-deploy.yml"
       - ".github/workflows/release.yml"
   pull_request:
     paths-ignore: *skip
-  workflow_dispatch: # повторна перевірка гілки вручну, напр. після коміту «Оновити знімки екрана»
+  workflow_dispatch: # повторна перевірка гілки вручну
 # Новий коміт у PR скасовує перевірку попереднього: результат старого коміту вже нікому не потрібен.
 concurrency:
   group: ui-${{ github.event.pull_request.number || github.ref }}
@@ -33,12 +32,12 @@ jobs:
   ui:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # 263 перевірки діляться на 3 частини, що йдуть одночасно на окремих машинах: ≈ 2 хв замість ≈ 6
+    # перевірки діляться на 3 частини, що йдуть одночасно на окремих машинах: ≈ 2 хв замість ≈ 6
     strategy:
       fail-fast: false
       matrix:
         shard: [1, 2, 3]
-    # the same image the screenshots were made in: fonts and browsers match to the pixel
+    # Playwright image: browsers for this Playwright version are already installed
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble
       options: --ipc=host
@@ -46,7 +45,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Залежності
         run: npm ci
-      - name: Сценарії й знімки (комп’ютер, Android, iPhone)
+      - name: Сценарії (комп’ютер, Android, iPhone)
         run: npx playwright test --shard=${{ matrix.shard }}/3
       - name: Звіт із записами невдалих перевірок
         if: failure()

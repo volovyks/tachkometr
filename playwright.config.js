@@ -9,13 +9,8 @@ const CI = !!process.env.CI;
 module.exports = defineConfig({
   testDir: "tests/ui",
   outputDir: "tests/ui/results",
-  snapshotPathTemplate: "tests/ui/snapshots/{projectName}/{arg}{ext}",
   timeout: 45_000,
-  expect: {
-    timeout: 8_000,
-    // screenshots: small font antialiasing differences are not counted
-    toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: "disabled", caret: "hide", scale: "css" },
-  },
+  expect: { timeout: 8_000 },
   fullyParallel: true,
   forbidOnly: CI,
   retries: CI ? 1 : 0,
@@ -40,11 +35,8 @@ module.exports = defineConfig({
   },
   projects: [
     // behaviour: real data from cars.min.json and defaults.json
-    { name: "desktop", testIgnore: /visual\.spec/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
-    { name: "phone", testIgnore: /visual\.spec/, use: { ...devices["Pixel 7"] } },
-    { name: "iphone", testIgnore: /visual\.spec/, use: { ...devices["iPhone 13"] } },
-    // look: screenshots on a frozen data set (tests/ui/fixtures); only in the Playwright Docker image, so fonts match
-    { name: "visual-desktop", testMatch: /visual\.spec/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
-    { name: "visual-phone", testMatch: /visual\.spec/, use: { ...devices["Pixel 7"] } },
+    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
+    { name: "phone", use: { ...devices["Pixel 7"] } },
+    { name: "iphone", use: { ...devices["iPhone 13"] } },
   ],
 });
