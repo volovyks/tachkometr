@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#14191E">
 <title>ТачкоМетр</title>
-<meta name="description" content="Скільки авто коштує насправді: пальне, страховка, ремонти й знецінення — сума на рік і за 10 років для 6 000+ авто 2004–2026 років з українського ринку.">
+<meta name="description" content="Скільки авто коштує насправді: пальне, страховка, ремонти й знецінення — сума на рік і за 10 років для 17 000+ версій авто 2004–2026 років з українського ринку.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ТачкоМетр">
 <meta property="og:title" content="ТачкоМетр — скільки авто коштує насправді">
-<meta property="og:description" content="Скільки авто коштує насправді: пальне, страховка, ремонти й знецінення — сума на рік і за 10 років для 6 000+ авто 2004–2026 років з українського ринку.">
+<meta property="og:description" content="Скільки авто коштує насправді: пальне, страховка, ремонти й знецінення — сума на рік і за 10 років для 17 000+ версій авто 2004–2026 років з українського ринку.">
 <meta property="og:url" content="https://tachkometr.com.ua/">
 <link rel="canonical" href="https://tachkometr.com.ua/">
 <meta property="og:image" content="https://tachkometr.com.ua/og-image.png">
@@ -21,17 +21,17 @@
 <meta property="og:locale" content="uk_UA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ТачкоМетр — скільки авто коштує насправді">
-<meta name="twitter:description" content="Скільки авто коштує насправді: пальне, страховка, ремонти й знецінення — сума на рік і за 10 років для 6 000+ авто 2004–2026 років з українського ринку.">
+<meta name="twitter:description" content="Скільки авто коштує насправді: пальне, страховка, ремонти й знецінення — сума на рік і за 10 років для 17 000+ версій авто 2004–2026 років з українського ринку.">
 <meta name="twitter:image" content="https://tachkometr.com.ua/og-image.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="ТачкоМетр">
-<meta name="claude:search" content="ТачкоМетр: an interactive Ukrainian-language calculator of the true yearly cost of owning a car (fuel or charging, insurance, servicing, depreciation, one-off buying costs and investment returns forgone). Browse 6,000+ cars from model years 2004–2026, star the ones you like and compare their yearly and ten-year costs, performance and specs side by side.">
+<meta name="claude:search" content="ТачкоМетр: an interactive Ukrainian-language calculator of the true yearly cost of owning a car (fuel or charging, insurance, servicing, depreciation, one-off buying costs and investment returns forgone). Browse 17,000+ car versions (940 models) from model years 2004–2026, star the ones you like and compare their yearly and ten-year costs, performance and specs side by side.">
 <script>/* the car table and settings start downloading now, alongside app.js, instead of after it (app.js picks these up) */ try { window.__tmEarly = { defs: fetch("defaults.json", { cache: "no-cache" }), cars: fetch("cars.min.json", { cache: "no-cache" }) }; } catch (e) {}</script>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=d242011b">
+<link rel="stylesheet" href="styles.css?v=dd345d80">
 </head>
 <body class="on-browse booting">
 <script>try { var t0 = location.hash.slice(1); if (!/^(browse|compare|settings|how-[a-z]+)$/.test(t0)) t0 = localStorage.getItem("car-true-cost-v4-tab") || "browse"; if (t0 !== "browse") document.body.classList.remove("on-browse"); if (localStorage.getItem("car-true-cost-v4-howdone")) document.body.classList.add("howdone"); } catch(e){}</script>
@@ -128,6 +128,7 @@
       </div>
       <div class="panel full rpanel">
         <h2><svg class="i hi" aria-hidden="true"><use href="#i-radar"/></svg>Профіль характеристик<button type="button" class="hq" data-help="radar" aria-label="Пояснення">?</button></h2>
+        <button type="button" class="rshow linkb" aria-expanded="false" aria-controls="radarBig radarGrid">Показати профіль</button>
         <p class="sub">Кожен промінь порівнює авто з усіма авто каталогу: що далі від центру, то краще; 50% означає, що половина авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку або торкніться її, щоб побачити число.</p>
         <div class="rbig"><svg class="chart" id="radarBig" role="img" aria-label="Радарний графік характеристик вибраних авто"></svg>
         <ul class="legend" id="radarLegend"></ul></div>
@@ -241,10 +242,10 @@
 
   <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на <span data-dv="asOfDay">16 грудня 2026</span> року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a> · <a href="#how-privacy" data-howlink="privacy">Приватність</a> · <a href="auto/">Усі моделі</a> · <a href="rating/" data-goatcounter-click="rating">Рейтинг 2027</a><span id="fbWrap" hidden><a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
 </main>
-<script src="app.js?v=6ca2513d"></script>
+<script src="app.js?v=ccad3e51"></script>
 <script>
 // visit statistics with GoatCounter, only on the public site (not in previews or local copies)
-if (location.hostname === "tachkometr.com.ua" || location.hostname === "volovyks.github.io"){
+if (location.hostname === "tachkometr.com.ua"){
   // the first view is the tab actually shown: a returning visitor opens on their last tab while the address has no "#…"
   window.goatcounter = {path: function(){ var t = document.querySelector(".tabs [aria-selected=\"true\"][data-tab]"); return location.pathname + "#" + (t ? t.getAttribute("data-tab") : "browse"); }};
   var gc = document.createElement("script"); gc.async = true; gc.src = "https://gc.zgo.at/count.v5.js"; gc.crossOrigin = "anonymous"; gc.integrity = "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"; // a fixed version checked by its hash: a changed file on their server will not run here

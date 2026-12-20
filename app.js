@@ -1132,6 +1132,14 @@
   // visit statistics: events such as "star/Tesla Cybertruck AWD 2024" (only where the counter is loaded)
   // the counter script loads after the page, so an event from the first moments waits for it instead of being lost
   function gcEvent(path, title) {
+    // the counter is set up by the script after app.js: an event from before the page finished parsing
+    // (cars.min.json can arrive that early, see window.__tmEarly) waits for it instead of being lost
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () {
+        gcEvent(path, title);
+      });
+      return;
+    }
     if (!window.goatcounter) return;
     var send = function () {
       try {
@@ -2477,7 +2485,15 @@
       [energyLabel, energyVal, c.est],
       ["Привід", driveUa(c.drive) || dash],
       ["Коробка", gearOf(c) === "Не вказано" ? dash : gearOf(c)],
-      ["Двигун", c.engine || dash],
+      // power has its own row above, so a range of power in the engine line («1.4 бензин 75–122 к.с.») only confuses
+      [
+        "Двигун",
+        (c.hp > 0
+          ? String(c.engine || "")
+              .replace(/,?\s*\d+(?:\s*[–-]\s*\d+)?\s*к\.\s*с\.?/g, "")
+              .trim()
+          : c.engine) || dash
+      ],
       ["Батарея", c.batt > 0 ? plain(c.batt) + " кВт·год" : dash],
       [
         "Запас ходу",
@@ -2503,13 +2519,14 @@
     var ria = riaLinks(c);
     var q = encodeURIComponent(
       label(c)
-        .replace(/\(.*?\)/g, "")
+        .replace(/\([^()]*\)/g, "") // inner brackets first: «(2-ге покоління (A5))»
+        .replace(/\([^()]*\)/g, "")
         .replace(/\s+/g, " ")
         .trim()
     );
     $("dtBody").innerHTML =
       '<div class="dtbar"><span class="dtbn">' +
-      esc(label(c)) +
+      esc(shortName(c)) +
       '</span><button type="button" class="dtx" data-dt-close aria-label="Закрити">' +
       ico("x") +
       "</button></div>" +
@@ -2518,8 +2535,10 @@
       '</button><div class="head">' +
       carIcon(c.body, iconColor(c), c.size, null, 1.9) +
       '<div><h3 id="dtTitle"><span class="nmtext" title="Натисніть, щоб виділити назву">' +
-      esc(label(c)) +
-      '</span></h3><div class="tags"><span class="tag">' +
+      esc(shortName(c)) +
+      "</span>" +
+      (nameSub(c) ? '<span class="dtsub">' + esc(nameSub(c)) + "</span>" : "") +
+      '</h3><div class="tags"><span class="tag">' +
       esc(classLabel(c)) +
       '</span><span class="tag">' +
       fuelHtml(c.fuel, fuelLabel(c)) +
@@ -2626,7 +2645,7 @@
       (NOTES[c.id] ? '<p class="notes">' + esc(NOTES[c.id]) + "</p>" : "") +
       "</div></div>" +
       similarHtml(c) +
-      '<div class="f dttags"><label for="dtTags">Ваші теги <span class="muted">— Enter або кома, щоб додати</span></label>' +
+      '<div class="f dttags"><label for="dtTags">Ваші теги <span class="muted thint">— Enter або кома, щоб додати</span></label>' +
       tagEditor(c) +
       "</div>";
     var dlg = $("details");
@@ -2687,6 +2706,14 @@
   }
   function genOf(c) {
     return c.gen || "";
+  }
+  // the card's heading on two lines: «Skoda Octavia 2008» and under it «1.4 бензин · 2-ге покоління (A5)»
+  // instead of one long name with brackets inside brackets (Mobile First audit, Dec 2026)
+  function shortName(c) {
+    return c.brand && c.model ? modelInfo(c).model + (c.year > 0 ? " " + c.year : "") : label(c);
+  }
+  function nameSub(c) {
+    return c.brand && c.model ? [c.mod || "", genUa(genOf(c))].filter(Boolean).join(" · ") : "";
   }
   // AUTO.RIA names generations in the genitive («1-го покоління»); a chip reads better in the nominative («1-ше покоління»)
   function genUa(g) {
@@ -2760,17 +2787,25 @@
   function modKey(c) {
     return [modelInfo(c).ver, c.fuel, c.hp || 0, gearOf(c), c.drive || "", c.body].join("|");
   }
+  // what every version in the list shares is not repeated in each chip: the body only on the versions whose body is
+  // not the usual one («· універсал»), the gearbox only when the versions differ in it
   function modLabel(c, pool) {
-    var bodies = {};
+    var bodies = {},
+      gears = {};
     pool.forEach(function (o) {
-      bodies[o.body] = 1;
+      bodies[o.body] = (bodies[o.body] || 0) + 1;
+      gears[gearOf(o)] = 1;
     });
+    var usual = Object.keys(bodies).sort(function (a, b) {
+      return bodies[b] - bodies[a];
+    })[0];
     var g = gearOf(c),
       p = [modelInfo(c).ver || String(c.engine || "").split(",")[0] || FUELS[c.fuel]];
-    if (g !== "Не вказано" && !/^Без коробки/.test(g)) p.push(g.toLowerCase());
+    if (g !== "Не вказано" && !/^Без коробки/.test(g) && (pool.length < 2 || Object.keys(gears).length > 1))
+      p.push(g.toLowerCase());
     if (c.hp > 0) p.push(c.hp + " к.с.");
     if (/^(AWD|4WD)$/i.test(c.drive || "")) p.push("повний привід");
-    if (Object.keys(bodies).length > 1) p.push((BODIES[c.body] || c.body).toLowerCase());
+    if (Object.keys(bodies).length > 1 && c.body !== usual) p.push((BODIES[c.body] || c.body).toLowerCase());
     return p.join(" · ");
   }
   var PICK_DIMS = [
@@ -2878,9 +2913,9 @@
           }),
           pHi = Math.max.apply(null, prc);
         html +=
-          '<div class="ychart"><span class="lbl">Рік <small>стовпчик — ціна покупки; під роком — вартість на рік, ' +
+          '<div class="ychart"><span class="lbl">Рік <small>ціна, ' +
           esc(kUnit) +
-          '; зелений — найдешевший у володінні</small></span><div class="ybars">' +
+          '; <b class="lowk">зелений</b> — найдешевший у володінні</small></span><div class="ybars">' +
           vals
             .map(function (v, i) {
               var h = pHi > 0 ? (Math.max(prc[i], 0) / pHi) * 100 : 0;
@@ -3132,8 +3167,7 @@
       sim
         .map(function (o) {
           var x = calc(o),
-            g = genOf(o),
-            meta = [g, modLabel(o, [o]), priceOf(o) + " покупка"].filter(Boolean).join(", ");
+            meta = modLabel(o, [o]);
           return (
             '<li class="mrow"><button type="button" class="row" data-select="' +
             esc(o.id) +
@@ -3148,7 +3182,9 @@
             esc(pm(x.total)) +
             "<small>" +
             perU() +
-            "</small></span></li>"
+            '</small><small class="buy">' +
+            esc(priceOf(o)) +
+            " покупка</small></span></li>"
           );
         })
         .join("") +
@@ -3826,10 +3862,16 @@
   var SEGS = [
     { k: "energy", name: "Пальне чи зарядка", c: "var(--seg-fuel)", h: "energy" },
     { k: "svc", name: "ТО, ремонти й шини", c: "var(--seg-svc)", h: "svc" },
-    { k: "fees", name: "Страховка, податок, паркування та інше", c: "var(--seg-run)", h: "fees" },
+    {
+      k: "fees",
+      name: "Страховка, податок, паркування та інше",
+      sh: "Страховка й податки",
+      c: "var(--seg-run)",
+      h: "fees"
+    },
     { k: "depYr", name: "Знецінення", c: "var(--seg-dep)", h: "dep" },
-    { k: "opp", name: "Недоотриманий дохід від грошей", c: "var(--seg-opp)", h: "opp" },
-    { k: "extra", name: "Разові витрати: купівля й продаж", c: "var(--seg-loan)", h: "extra" }
+    { k: "opp", name: "Недоотриманий дохід від грошей", sh: "Втрачений дохід", c: "var(--seg-opp)", h: "opp" },
+    { k: "extra", name: "Разові витрати: купівля й продаж", sh: "Купівля й продаж", c: "var(--seg-loan)", h: "extra" }
   ];
 
   // ---- filtering ----
@@ -5027,7 +5069,9 @@
             function (v) {
               return money(v);
             },
-            "low"
+            "low",
+            false,
+            g.sh
           ];
         })
       )
@@ -5104,10 +5148,12 @@
             iconFor(c) +
             '<button type="button" class="nm" data-select="' +
             esc(c.id) +
-            '">' +
+            '" title="' +
             esc(label(c)) +
+            '">' +
+            esc(shortName(c)) +
             "</button><small>" +
-            esc(classLabel(c)) +
+            esc(c.brand && c.model && c.mod ? c.mod : classLabel(c)) +
             "</small>" +
             "</th>"
           );
@@ -5116,7 +5162,8 @@
       "</tr>";
     var body = rows
       .map(function (r) {
-        if (r[0] === "sec") return '<tr class="sec"><td colspan="' + (cars.length + 1) + '">' + r[1] + "</td></tr>";
+        if (r[0] === "sec")
+          return '<tr class="sec"><td colspan="' + (cars.length + 1) + '"><span>' + r[1] + "</span></td></tr>";
         var vals = cars.map(function (c, i) {
           return r[1](c, R[i]);
         });
@@ -5132,7 +5179,7 @@
         }
         return (
           "<tr><td>" +
-          esc(r[0]) +
+          (r[5] ? '<span class="lnm">' + esc(r[0]) + '</span><span class="snm">' + esc(r[5]) + "</span>" : esc(r[0])) +
           "</td>" +
           vals
             .map(function (v, vi) {
@@ -5147,7 +5194,7 @@
       })
       .join("");
     $("starCmp").innerHTML =
-      '<div class="cmpwrap"><table class="cmp"><colgroup><col>' +
+      '<p class="cmpmore" hidden></p><div class="cmpwrap"><table class="cmp"><colgroup><col>' +
       cars
         .map(function () {
           return "<col>";
@@ -5158,6 +5205,40 @@
       "</thead><tbody>" +
       body +
       "</tbody></table></div>";
+    cmpMore();
+  }
+  // a table wider than the phone: the edge fades and a line says how many cars are still to the right
+  // (NN/g, «Mobile Tables»: show that the content goes on), until the table is scrolled to its end
+  function cmpMore() {
+    var w = document.querySelector("#starCmp .cmpwrap"),
+      p = document.querySelector("#starCmp .cmpmore");
+    if (!w || !p) return;
+    if (!w._ro && window.ResizeObserver) {
+      // the table is often drawn while «Порівняння» is hidden; measure again once it has a size
+      w._ro = new ResizeObserver(function () {
+        cmpMore();
+      });
+      w._ro.observe(w);
+    }
+    if (!w.clientWidth) return;
+    var cols = w.querySelectorAll("thead th:not(:first-child)"),
+      right = w.getBoundingClientRect().right,
+      hid = 0;
+    for (var i = 0; i < cols.length; i++) if (cols[i].getBoundingClientRect().left + 24 > right) hid++;
+    var more = w.scrollLeft + w.clientWidth < w.scrollWidth - 4;
+    w.classList.toggle("more", more);
+    p.hidden = !hid;
+    p.textContent = hid ? "Гортайте таблицю вбік: ще " + hid + " авто →" : "";
+    if (!w._more) {
+      w._more = 1;
+      w.addEventListener(
+        "scroll",
+        function () {
+          cmpMore();
+        },
+        { passive: true }
+      );
+    }
   }
 
   // ---- ranking ----
@@ -5382,8 +5463,14 @@
       '<b class="vh">' +
       esc(hs[0].replace(/\.$/, "") + ".") +
       "</b>" +
-      (rest ? ' <span class="vw">' + esc(rest) + "</span>" : "") +
-      (v.more ? ' <span class="vm">' + esc(v.more) + "</span>" : "") +
+      (rest || v.more
+        ? '<details class="vwhy"' +
+          (wideCard() ? " open" : "") +
+          "><summary>Чому так</summary>" +
+          (rest ? '<span class="vw">' + esc(rest) + "</span>" : "") +
+          (v.more ? ' <span class="vm">' + esc(v.more) + "</span>" : "") +
+          "</details>"
+        : "") +
       // one picture link: «Поділитися» on a phone already sends the 4:5 picture, so there only the stories one is added;
       // a computer has no share menu, so there it is the 4:5 picture to download
       (matchMedia("(pointer:coarse)").matches
@@ -6145,6 +6232,17 @@
     });
     return out.join("");
   }
+  // on a phone the characteristics profile is folded under one button: a radar on 330 px is hard to read and long
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".rshow");
+    if (!b) return;
+    var pn = b.closest(".rpanel"),
+      on = !pn.classList.contains("open");
+    pn.classList.toggle("open", on);
+    b.setAttribute("aria-expanded", String(on));
+    b.textContent = on ? "Сховати профіль" : "Показати профіль";
+    if (on) renderRadar(lastResults);
+  });
   function renderRadar(results) {
     var sel = sortCars(selectedCars(), results),
       all = selectedCars(),
@@ -7962,7 +8060,9 @@
       tourSeen();
       return;
     } // a returning visitor already knows the way
-    if ($("details").open || !$("sharedNote").hidden) return; // a shared link shows its own thing first
+    // a link shows its own thing first: a car, a shared list, a friend's «Моє авто» or a part of «Як ми рахуємо»
+    // (from a model page or the ranking); the tour waits for the next visit
+    if ($("details").open || !$("sharedNote").hidden || mineShared || $("how").open) return;
     tourStart();
   }
   function tourStart() {
@@ -8631,6 +8731,12 @@
     if (location.hostname !== "tachkometr.com.ua" || Date.now() > Date.parse("2027-03-01")) return;
     try {
       if (localStorage.getItem(KEY)) return;
+      // someone who came by a shared link, from a model page or from the ranking found the new address already:
+      // the note («…обрані на старій адресі…») would only puzzle them, so it is not shown now or later
+      if (shareTag || /^#(car|compare|my)=/.test(location.hash) || /\/(auto|rating)\//.test(document.referrer)) {
+        localStorage.setItem(KEY, "1");
+        return;
+      }
     } catch (e) {
       return;
     }
