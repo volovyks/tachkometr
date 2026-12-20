@@ -459,7 +459,6 @@ button {
   filter: brightness(1.06);
 }
 .linkb,
-.tocmp,
 .defb,
 .freset,
 .more button,
@@ -2613,27 +2612,13 @@ summary h2 > .i.hi,
 .cmpb.on:hover .x {
   color: var(--ink);
 }
-/* the button and the «Перейти до порівняння» line under it: the line is always there (invisible until
-   the car is added) and both button labels fit the same width, so a click changes the look, not the place */
-.cmpw {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.15rem;
-}
+/* both labels fit the same width, so a click changes the button's look, not its place.
+   No «Перейти до порівняння» link next to it: the «Порівняння» tab with its counter is the way there */
 .cmpb {
   min-width: 12.5rem;
   justify-content: center;
 }
-.cmpw .tocmp.off {
-  visibility: hidden;
-}
 @media (max-width: 699px) {
-  .cmpw {
-    width: 100%;
-    align-items: center;
-  }
   .cmpb {
     width: 100%;
   }
@@ -2805,15 +2790,6 @@ summary h2 > .i.hi,
   width: 1.1em;
   height: 1.1em;
   flex: none;
-}
-.tocmp {
-  padding: 0.3rem 0;
-  color: var(--muted);
-  font-size: var(--fs-sm);
-  white-space: nowrap;
-}
-.tocmp:hover {
-  color: var(--ink);
 }
 
 .qx {

@@ -140,7 +140,6 @@ test.describe("картка моделі", () => {
     await openApp(page);
     const dlg = await openCard(page);
     const btn = dlg.locator(".cmpb");
-    await expect(dlg.locator(".tocmp")).toBeHidden();
     // places inside the card, so the card sliding in or scrolling on click does not count as a move
     const places = () =>
       page.evaluate(() => {
@@ -154,7 +153,7 @@ test.describe("картка моделі", () => {
     const before = await places();
     await btn.click();
     await expect(btn).toHaveAttribute("aria-pressed", "true");
-    await expect(dlg.locator(".tocmp")).toBeVisible();
+    await expect(dlg.locator("[data-goto=compare]")).toHaveCount(0);
     const after = await places();
     for (const k of ["x", "y", "w", "h"]) expect(Math.abs(after.btn[k] - before.btn[k])).toBeLessThan(1);
     expect(Math.abs(after.next.y - before.next.y)).toBeLessThan(1);
