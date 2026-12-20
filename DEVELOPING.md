@@ -51,7 +51,7 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 | Перевірки інтерфейсу в браузері (Playwright) | `tests/ui/`, `playwright.config.js`, `package.json` | руками; див. [tests/ui/README.md](tests/ui/README.md) |
 | Схема даних | `data/schema.json`, [data/SCHEMA.md](data/SCHEMA.md) | руками; перевіряє `scripts/validate_data.py` |
 | CI | `.github/workflows/check.yml` (дані й розрахунок), `ui.yml` (браузер), `site-data.yml` (перезбирає `cars.min.json`), `snapshots.yml` (оновлює знімки екрана, запуск вручну), `pages.yml` (публікує сайт на Pages після змін у `main` і щогодини, зі статистикою для віджета) | руками |
-| Сторінки моделей для Google і прев’ю в месенджерах (`auto/<модель>/`, картинка `og.png`, `sitemap.xml`) | у репозиторії немає, **збирає** `.github/workflows/pages.yml`: `scripts/build_model_pages.js` (суми з `calc()` з налаштуваннями за замовчуванням), `scripts/render_og_images.js` (Playwright), стиль `model-pages.css` | скриптами; локально: `node scripts/build_model_pages.js --out /tmp/site` |
+| Сторінки моделей для Google і прев’ю в месенджерах (`auto/<модель>/`, картинка `og.png`, `sitemap.xml`) | у репозиторії немає, **збирає** `.github/workflows/pages.yml`: `scripts/build_model_pages.js` (суми з `calc()` з налаштуваннями за замовчуванням), `scripts/render_og_images.js` (Playwright), стиль `model-pages.css` | скриптами; локально: `node scripts/build_model_pages.js --out /tmp/site`. Адреси бере з `modelSlug()` в `app.js`, тож «Поділитися» в картці веде на ту саму сторінку (`auto/<модель>/?car=<id>&s=car`) |
 | Рейтинг вартості володіння (`rating/`) | лише на сайті, не в репозиторії | **збирається** `scripts/build_rating.js` у `pages.yml` на кожну публікацію, тож числа завжди за поточними цінами; локально `make rating` |
 | Статистика відвідувань для віджета на телефоні | `stats/traffic.json` лише на сайті, не в репозиторії | **збирається** `scripts/goatcounter_stats.py` у `pages.yml` щогодини (потрібен секрет `GOATCOUNTER_KEY`) |
 
@@ -77,7 +77,7 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
    ```
    Головні: довідники (`FUELS`, `TYPES` …) на початку, `DEFAULTS` (значення за замовчуванням), `calc()` у розділі «model» (розрахунок вартості), «car data» (читання `cars.min.json`/`cars.csv`),
    «persistence» (`localStorage`), «filtering»/«search», «ranking», «charts», «settings», «tabs», «first-visit tour».
-6. Останній `<script>`: лічильник відвідувань GoatCounter, лише на `volovyks.github.io`.
+6. Останній `<script>`: лічильник відвідувань GoatCounter, лише на `tachkometr.com.ua` (і старій `volovyks.github.io`).
 
 Дані сайт вантажить сам (`fetch`): спершу `defaults.json` і `cars.min.json`, якщо той недоступний — `cars.csv`.
 Тому сайт не відкривається через `file://`, лише через сервер (`make serve`).
@@ -104,7 +104,7 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 - **Хук для тестів.** Наприкінці `app.js` `window.__TM_TEST__({calc, applyBackendDefaults, initDefaults, …})`.
   `tests/lib/model.js` читає `app.js` і запускає його в Node з порожньою заглушкою замість сторінки.
   Якщо перейменовуєте ці функції чи ділите `app.js` на кілька файлів, оновіть і тест.
-- **Ключі `localStorage`:** `car-true-cost-v4` (обрані авто й налаштування), `car-true-cost-v4-tab`, `car-true-cost-v4-howdone`, `car-true-cost-v4-app` (сайт хоч раз відкривали як встановлений застосунок), `car-true-cost-v4-visits` і `car-true-cost-v4-instnudge` (скільки разів відкривали сайт і чи вже пропонували встановлення).
+- **Ключі `localStorage`:** `car-true-cost-v4` (обрані авто, налаштування й вибір панелі «Що взяти за мої гроші» в полі `pick`), `car-true-cost-v4-tab`, `car-true-cost-v4-howdone`, `car-true-cost-v4-app` (сайт хоч раз відкривали як встановлений застосунок), `car-true-cost-v4-visits` і `car-true-cost-v4-instnudge` (скільки разів відкривали сайт і чи вже пропонували встановлення).
   Зміна ключа скидає збереження всіх відвідувачів.
 - **Адреси розділів** `#browse`, `#compare`, `#settings`, `#how-…`: на них ведуть кнопки «?» і зовнішні посилання.
 - **Текст «Як ми рахуємо».** Числа з налаштувань підставляються самі (`data-dv`, `{…}` у підказках), правила словами — ні:

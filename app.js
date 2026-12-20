@@ -1636,6 +1636,84 @@
     );
   }
 
+  // ---- model pages: auto/<model>/, static pages for search engines and link previews ----
+  // Built by scripts/build_model_pages.js, which takes the addresses from here, so the app and the pages agree.
+  // Names people type into Google: the table keeps the short ones.
+  var BRAND_FULL = { VW: "Volkswagen", Mercedes: "Mercedes-Benz", ZAZ: "ЗАЗ" };
+  // Ukrainian letters in Latin (the national transliteration), for addresses
+  var UA_LAT = {
+    а: "a",
+    б: "b",
+    в: "v",
+    г: "h",
+    ґ: "g",
+    д: "d",
+    е: "e",
+    є: "ye",
+    ж: "zh",
+    з: "z",
+    и: "y",
+    і: "i",
+    ї: "yi",
+    й: "y",
+    к: "k",
+    л: "l",
+    м: "m",
+    н: "n",
+    о: "o",
+    п: "p",
+    р: "r",
+    с: "s",
+    т: "t",
+    у: "u",
+    ф: "f",
+    х: "kh",
+    ц: "ts",
+    ч: "ch",
+    ш: "sh",
+    щ: "shch",
+    ь: "",
+    ю: "yu",
+    я: "ya",
+    "’": "",
+    "'": ""
+  };
+  function brandFull(b) {
+    return BRAND_FULL[b] || b;
+  }
+  function slugOf(str) {
+    var s = String(str)
+      .toLowerCase()
+      .replace(/[а-яієїґ’']/g, function (ch) {
+        return UA_LAT[ch] !== undefined ? UA_LAT[ch] : ch;
+      });
+    if (s.normalize) s = s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+    return s
+      .replace(/&/g, " and ")
+      .replace(/\+/g, " plus ")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+  function modelSlug(c) {
+    return slugOf(brandFull(c.brand) + " " + c.model);
+  }
+  function brandSlug(brand) {
+    return slugOf(brandFull(brand));
+  }
+  // the model page with this version picked: its buttons open this version, and messengers show the model and its cost;
+  // tag "car" marks a link someone shared (the page counts the visit, like ?s=car on the site)
+  function modelPageUrl(c, tag) {
+    return (
+      location.origin +
+      location.pathname.replace(/[^/]*$/, "") +
+      "auto/" +
+      modelSlug(c) +
+      "/?car=" +
+      encodeURIComponent(c.id) +
+      (tag ? "&s=" + tag : "")
+    );
+  }
+
   // ---- AUTO.RIA links: brand and model pages checked on auto.ria.com (Dec 2026), with the car's year ----
   var RIA_BRAND = {
     Alfa: ["alfa-romeo", 2],
@@ -3191,8 +3269,10 @@
       "</ul>"
     );
   }
+  // a shared car goes to its model page: messengers show the model and its cost there, and the page opens this version
+  // ("?s=car" is counted on that page, as it is here for older "?s=car#car=…" links)
   function carUrl(c) {
-    return shareLink("car", "car=" + encodeURIComponent(c.id));
+    return modelPageUrl(c, "car");
   }
   function closeDetails() {
     var dlg = $("details");
@@ -3615,6 +3695,15 @@
       bsort: ["pop", "total", "value", "acc", "hp", "year", "name"].indexOf(f.bsort) >= 0 ? f.bsort : "pop"
     };
     st.editing = DEFAULT_BY[s.editing] ? s.editing : st.cars[0] ? st.cars[0].id : "";
+    var pk = s.pick;
+    if (pk && typeof pk === "object")
+      st.pick = {
+        budget: +pk.budget > 0 ? +pk.budget : PICK_DEF.budget,
+        need: { any: 1, family: 1, suv: 1 }[pk.need] ? pk.need : "any",
+        noEv: !!pk.noEv,
+        cheap: !!pk.cheap
+      };
+    if (st.pick && typeof pk.open === "boolean") st.pick.open = pk.open;
     state = st;
   }
   // saves only what differs from the table and the default settings, so later changes to cars.csv show up wherever you haven't edited
@@ -3625,6 +3714,7 @@
         if (state.shared[k] !== DEFAULTS.shared[k]) sh[k] = state.shared[k];
       });
       var out = { fmt: 13, shared: sh, filter: state.filter, editing: state.editing };
+      if (state.pick) out.pick = state.pick;
       if (state.currency !== DEFAULTS.currency) out.currency = state.currency;
       if (state.period === "month") out.period = "month";
       // from format 13 only cars you starred or tagged are saved (format 12 listed all 17 000+ ids, ≈ 650 KB, on every tap)
@@ -4797,6 +4887,132 @@
 
   // ---- editor ----
 
+  // ---- «Що взяти за мої гроші»: a budget and yearly mileage give the five models cheapest to own ----
+  // one row per model (its cheapest version within the budget); by default only cars from half the budget up,
+  // otherwise the top five are always the same old microcars and first-generation electric cars whatever the budget
+  var PICK_DEF = { budget: 15000, need: "any", noEv: false, cheap: false };
+  var PICK_FAMILY_BODY = { sedan: 1, hatch: 1, liftback: 1, wagon: 1, mpv: 1 };
+  function pickPrefs() {
+    if (!state.pick) state.pick = Object.assign({}, PICK_DEF);
+    return state.pick;
+  }
+  function pickFits(c, p) {
+    if (p.noEv && (c.fuel === "ev" || c.fuel === "phev")) return false;
+    if (p.need === "family") {
+      var z = sizeF(c);
+      return (
+        !!PICK_FAMILY_BODY[c.body] && (z === "compact" || z === "mid" || z === "large") && !(c.seats > 0 && c.seats < 5)
+      );
+    }
+    if (p.need === "suv") return c.body === "suv";
+    return true;
+  }
+  function pickTop(results, p) {
+    var hi = p.budget,
+      lo = p.cheap ? 0 : hi / 2,
+      best = {};
+    state.cars.forEach(function (c) {
+      if (!(c.value > 0) || c.value > hi || c.value < lo || !pickFits(c, p)) return;
+      var r = results[c.id];
+      if (!r || !isFinite(r.total)) return;
+      var k = modelKey(c);
+      if (!best[k] || r.total < best[k].t) best[k] = { c: c, t: r.total };
+    });
+    var all = Object.keys(best)
+      .map(function (k) {
+        return best[k];
+      })
+      .sort(function (a, b) {
+        return a.t - b.t;
+      });
+    return {
+      top: all.slice(0, 5),
+      n: all.length,
+      mid: all.length ? all[Math.floor(all.length / 2)].t : 0,
+      lo: lo,
+      hi: hi
+    };
+  }
+  var pickLast = [],
+    pickInit = false;
+  function renderPick(results) {
+    var p = pickPrefs(),
+      inp = $("pkBudget");
+    // on a phone the panel starts folded to its title, so the catalogue stays on the first screen; it opens the way you left it
+    if (!pickInit) {
+      pickInit = true;
+      $("pick").open = typeof p.open === "boolean" ? p.open : matchMedia("(min-width:700px)").matches;
+      $("pick").addEventListener("toggle", function () {
+        pickPrefs().open = $("pick").open;
+        saveSoon();
+      });
+    }
+    if (document.activeElement !== inp) inp.value = Math.round(p.budget * rate());
+    $("pkCur").textContent = CUR_SYM[cur()];
+    [].forEach.call($("pkKm").querySelectorAll("[data-pkkm]"), function (b) {
+      b.setAttribute("aria-pressed", String(+b.getAttribute("data-pkkm") === +state.shared.km));
+    });
+    [].forEach.call($("pkNeed").querySelectorAll("[data-pkneed]"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-pkneed") === p.need));
+    });
+    $("pkNoEv").checked = !!p.noEv;
+    var res = pickTop(results, p);
+    pickLast = res.top.map(function (o) {
+      return o.c.id;
+    });
+    $("pkList").innerHTML = res.top
+      .map(function (o, i) {
+        var c = o.c,
+          save = res.mid - o.t;
+        var meta = [esc(classLabel(c)), fuelHtml(c.fuel, fuelLabel(c)), esc(priceOf(c)) + " покупка"].join(", ");
+        return (
+          "<li>" +
+          '<button type="button" class="pkrow" data-edit="' +
+          esc(c.id) +
+          '"><span class="pkn">' +
+          (i + 1) +
+          '</span><span class="nm">' +
+          iconFor(c) +
+          esc(c.name) +
+          '<span class="yr">' +
+          esc(c.year || "") +
+          '</span><span class="meta">' +
+          meta +
+          '</span></span><span class="price">' +
+          esc(pm(o.t) + perU()) +
+          (save > 0 ? "<small>на " + esc(pm(save)) + " дешевше</small>" : "") +
+          "</span></button>" +
+          starBtn(c) +
+          "</li>"
+        );
+      })
+      .join("");
+    var range = res.lo > 0 ? shortMoney(res.lo) + "–" + shortMoney(res.hi) : "до " + shortMoney(res.hi);
+    var yrs = state.shared.years || 1;
+    $("pkNote").innerHTML = res.n
+      ? "Найдешевші у володінні з " +
+        res.n +
+        " " +
+        plural(res.n, "моделі", "моделей", "моделей") +
+        " за " +
+        esc(range) +
+        " (" +
+        yrs +
+        " " +
+        plural(yrs, "рік", "роки", "років") +
+        " володіння, " +
+        esc(Math.round(state.shared.km / 1000) + " тис. км") +
+        " на рік). «Дешевше» — порівняно з середньою моделлю за ці гроші. " +
+        '<button type="button" class="linkb" id="pkCheap">' +
+        (p.cheap ? "Лише від половини бюджету" : "Показати й дешевші авто") +
+        "</button>"
+      : "За ці гроші в каталозі немає авто з такими умовами. Збільште бюджет або приберіть обмеження.";
+    var unstar = res.top.filter(function (o) {
+      return !o.c.star;
+    }).length;
+    $("pkStar").hidden = !res.top.length;
+    $("pkStar").textContent = unstar ? "Порівняти " + (res.top.length === 5 ? "ці 5" : "їх") : "Відкрити порівняння";
+  }
   function starBtn(c, tag) {
     tag = tag || "button";
     var on = !!c.star,
@@ -5448,7 +5664,7 @@
     font("700", 28);
     g.fillStyle = acc;
     g.textAlign = "right";
-    g.fillText("volovyks.github.io/tachkometr", W - P, B - 22);
+    g.fillText("tachkometr.com.ua", W - P, B - 22);
     g.textAlign = "left";
     return cv;
   }
@@ -6266,6 +6482,7 @@
       renderFilters();
       renderList();
       renderMine();
+      renderPick(results);
     }
     if (!$("pane-compare").hidden) {
       syncSegs();
@@ -6657,6 +6874,51 @@
     var b = e.target.closest("[data-edit]");
     if (b) openCar(b.getAttribute("data-edit"));
   });
+  $("pick").addEventListener("click", function (e) {
+    var p = pickPrefs(),
+      b = e.target.closest("[data-edit]");
+    if (b) return openCar(b.getAttribute("data-edit"));
+    var k = e.target.closest("[data-pkkm]");
+    if (k) {
+      state.shared.km = +k.getAttribute("data-pkkm");
+      return render();
+    }
+    var n = e.target.closest("[data-pkneed]");
+    if (n) {
+      p.need = n.getAttribute("data-pkneed");
+      return render();
+    }
+    if (e.target.id === "pkCheap") {
+      p.cheap = !p.cheap;
+      return render();
+    }
+    if (e.target.id === "pkStar") {
+      var added = 0;
+      pickLast.forEach(function (id) {
+        var c = carById(id);
+        if (c && !c.star) {
+          c.star = true;
+          added++;
+        }
+      });
+      if (added) swingNeedle();
+      gcEvent("pick/compare", "Що взяти за мої гроші → порівняти");
+      setTab("compare");
+    }
+  });
+  $("pkBudget").addEventListener("input", function () {
+    var v = parseFloat(this.value);
+    if (!(v > 0)) return;
+    pickPrefs().budget = v / rate();
+    render();
+  });
+  $("pkBudget").addEventListener("blur", function () {
+    render();
+  });
+  $("pkNoEv").addEventListener("change", function () {
+    pickPrefs().noEv = this.checked;
+    render();
+  });
   document.addEventListener(
     "click",
     function (e) {
@@ -6918,7 +7180,7 @@
     g.fillText("А скільки коштує ваше?", x0, H - 92);
     g.font = "500 32px " + F;
     g.fillStyle = acc;
-    g.fillText("volovyks.github.io/tachkometr", x0, H - 44);
+    g.fillText("tachkometr.com.ua", x0, H - 44);
     return cv;
   }
   function shareCar(c, b) {
@@ -8433,6 +8695,40 @@
     }, 120);
   });
 
+  // ---- moved: the site left volovyks.github.io/tachkometr for tachkometr.com.ua (December 2026) ----
+  // GitHub sends every old link here by itself, so the note is shown here, once per browser, until spring.
+  // Stars and settings are kept per address by the browser: the old ones stay at the old address, and the note says so.
+  (function () {
+    var KEY = "car-true-cost-v4-moved";
+    if (location.hostname !== "tachkometr.com.ua" || Date.now() > Date.parse("2027-03-01")) return;
+    try {
+      if (localStorage.getItem(KEY)) return;
+    } catch (e) {
+      return;
+    }
+    function show() {
+      // not over the first-visit tour, an open card or a page still loading; tried again a bit later
+      if (tour || $("details").open || document.body.classList.contains("booting")) {
+        setTimeout(show, 15000);
+        return;
+      }
+      try {
+        localStorage.setItem(KEY, "1");
+      } catch (e) {}
+      var u = document.createElement("div");
+      u.id = "movednote";
+      u.className = "undo movednote";
+      u.setAttribute("role", "status");
+      u.innerHTML =
+        '<span class="ut">ТачкоМетр переїхав на tachkometr.com.ua: збережіть нову адресу. Авто, обрані на старій адресі, тут треба додати знову.</span><button type="button" class="linkb updx" aria-label="Закрити"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>';
+      u.querySelector(".updx").addEventListener("click", function () {
+        u.hidden = true;
+      });
+      document.body.appendChild(u);
+    }
+    setTimeout(show, 3000);
+  })();
+
   // ---- installable app: offline copy (sw.js), «Встановити застосунок», notice of a new version ----
   (function () {
     var nav = window.navigator,
@@ -8679,6 +8975,10 @@
       rates: function () {
         return RATES;
       },
-      osagoUsd: osagoUsd
+      osagoUsd: osagoUsd,
+      modelSlug: modelSlug,
+      brandSlug: brandSlug,
+      brandFull: brandFull,
+      modelPageUrl: modelPageUrl
     });
 })();

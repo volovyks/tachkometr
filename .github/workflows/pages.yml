@@ -1,6 +1,6 @@
 # Публікує сайт на GitHub Pages: після кожної зміни в main і щогодини.
 # Щогодинна збірка додає до сайту свіже зведення відвідувань stats/traffic.json, яке читає віджет «Трафік ТачкоМетра»
-# на телефоні (https://volovyks.github.io/tachkometr/stats/traffic.json). У репозиторій статистика не потрапляє: її немає в коді й історії.
+# на телефоні (https://tachkometr.com.ua/stats/traffic.json). У репозиторій статистика не потрапляє: її немає в коді й історії.
 # Ключ GoatCounter — секрет GOATCOUNTER_KEY (Settings → Secrets and variables → Actions). Без нього, або коли API не відповідає,
 # сайт однаково публікується, а файл статистики лишається той, що вже був на сайті.
 # Потрібно: Settings → Pages → Build and deployment → Source: GitHub Actions.
@@ -80,7 +80,7 @@ jobs:
           mkdir -p _site/stats
           if [ -n "$GOATCOUNTER_KEY" ] && python3 scripts/goatcounter_stats.py _site/stats/traffic.json; then exit 0; fi
           echo "::warning::Статистика не оновилась: лишаю ту, що вже на сайті"
-          curl -fsSL -o _site/stats/traffic.json https://volovyks.github.io/tachkometr/stats/traffic.json || rm -f _site/stats/traffic.json
+          curl -fsSL -o _site/stats/traffic.json https://tachkometr.com.ua/stats/traffic.json || rm -f _site/stats/traffic.json
       # Версія в підвалі: тег останнього релізу (release.yml), а якщо після нього вже були коміти — ще й коміт.
       - name: Версія
         run: |
