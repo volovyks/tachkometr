@@ -2603,10 +2603,29 @@ summary h2 > .i.hi {
 .cmpb.on:hover .x {
   color: var(--ink);
 }
+/* the button and the «Перейти до порівняння» line under it: the line is always there (invisible until
+   the car is added) and both button labels fit the same width, so a click changes the look, not the place */
+.cmpw {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+}
+.cmpb {
+  min-width: 12.5rem;
+  justify-content: center;
+}
+.cmpw .tocmp.off {
+  visibility: hidden;
+}
 @media (max-width: 699px) {
+  .cmpw {
+    width: 100%;
+    align-items: center;
+  }
   .cmpb {
     width: 100%;
-    justify-content: center;
   }
 }
 .ychart .lbl {
