@@ -8038,8 +8038,7 @@
     if (!tipSvg && tipEl.classList.contains("show") && e.target.closest && e.target.closest("[data-tip]"))
       placeTip(e.clientX, e.clientY);
   });
-  if (window.matchMedia && window.matchMedia("(max-width:699px) and (pointer:coarse)").matches)
-    $("filters").open = false;
+  if (window.matchMedia && window.matchMedia("(max-width:899px)").matches) $("filters").open = false;
   if (/[?&]debug\b/.test(location.search))
     window.__tm = {
       calc: calc,
@@ -8066,9 +8065,9 @@
     var h = $("restHead");
     if (h && h.getBoundingClientRect().top < 0) h.scrollIntoView();
   });
-  // on a phone the filters open as a sheet over the list, and it closes the way the car card does:
+  // without the sidebar (phones, tablets, narrow windows) the filters open as a sheet over the list, and it closes the way the car card does:
   // «Показати N», Esc, a tap outside it (which does nothing else) or the phone's Back button
-  var SHEET_MQ = window.matchMedia ? window.matchMedia("(max-width:699px) and (pointer:coarse)") : null;
+  var SHEET_MQ = window.matchMedia ? window.matchMedia("(max-width:899px)") : null;
   function isSheet() {
     return !!(SHEET_MQ && SHEET_MQ.matches);
   }
