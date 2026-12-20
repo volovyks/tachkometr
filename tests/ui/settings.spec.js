@@ -4,6 +4,8 @@ const { test, expect, openApp, goTab, savedWith, saved, money, pickCars, expectN
 
 const num = (v) => Number(String(v).replace(",", "."));
 const shown = (n) => String(n).replace(".", ",");
+// fuel and electricity prices sit folded under their heading: a tap on it opens them
+const openPrices = (page) => page.locator("#pricePanel > summary").click();
 const firstCost = async (page) => money(await page.locator("#starCmp table.cmp tbody tr:nth-child(2) td").nth(1).textContent());
 
 test.describe("налаштування", () => {
@@ -41,6 +43,7 @@ test.describe("налаштування", () => {
   test("зміна ціни пального підсумовується над цінами й зберігається після перезавантаження", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
     const p0 = num(await page.locator("#fuelPrice").inputValue());
+    await openPrices(page);
     await page.locator("#fuelPrice").fill(shown(+(p0 * 2).toFixed(2)));
     await expect(page.locator("#priceSum")).toContainText("Змінено цін: 1");
     await page.reload();
@@ -50,6 +53,7 @@ test.describe("налаштування", () => {
 
   test("кома в ціні — десяткова частина, а не зайва цифра; надто велике число підсвічується", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
+    await openPrices(page);
     const f = page.locator("#fuelPrice");
     await f.fill("1,8");
     await expect.poll(async () => (await saved(page))?.shared?.fuelPrice).toBeCloseTo(1.8, 5);
@@ -131,8 +135,21 @@ test.describe("налаштування", () => {
   });
 });
 
+test("ціни на пальне й електрику згорнуті під заголовком; тап розгортає, зміна видна в підсумку", async ({ page }) => {
+  await openApp(page, { hash: "#settings" });
+  await expect(page.locator("#pricePanel")).not.toHaveAttribute("open", "");
+  await expect(page.locator("#fuelPrice")).toBeHidden();
+  await expect(page.locator("#priceSum")).toBeVisible();
+  await openPrices(page);
+  await expect(page.locator("#fuelPrice")).toBeVisible();
+  await expect(page.locator("#elecPrice")).toBeVisible();
+  await page.locator("#pricePanel > summary").click();
+  await expect(page.locator("#fuelPrice")).toBeHidden();
+});
+
 test("звідки ціни: згорнуто в один рядок, тап розгортає", async ({ page }) => {
   await openApp(page, { hash: "#settings" });
+  await openPrices(page);
   const box = page.locator("#priceNotes");
   await expect(page.locator("#rateNote")).toBeHidden();
   await box.locator("summary").click();

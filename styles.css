@@ -1696,12 +1696,6 @@ a.est:hover {
 .adv[open] > summary + .subh {
   margin-top: 0;
 }
-.settings .panel > .psum {
-  margin: -0.5rem 0 1rem;
-}
-.settings .panel > .psum + .subh {
-  margin-top: 0;
-}
 .slider {
   margin-top: 0.9rem;
 }
