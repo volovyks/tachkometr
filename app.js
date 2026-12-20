@@ -2634,7 +2634,15 @@
       [energyLabel, energyVal, c.est],
       ["Привід", driveUa(c.drive) || dash],
       ["Коробка", gearOf(c) === "Не вказано" ? dash : gearOf(c)],
-      ["Двигун", c.engine || dash],
+      // power has its own row above, so a range of power in the engine line («1.4 бензин 75–122 к.с.») only confuses
+      [
+        "Двигун",
+        (c.hp > 0
+          ? String(c.engine || "")
+              .replace(/,?\s*\d+(?:\s*[–-]\s*\d+)?\s*к\.\s*с\.?/g, "")
+              .trim()
+          : c.engine) || dash
+      ],
       ["Батарея", c.batt > 0 ? plain(c.batt) + " кВт·год" : dash],
       [
         "Запас ходу",
@@ -2666,7 +2674,7 @@
     );
     $("dtBody").innerHTML =
       '<div class="dtbar"><span class="dtbn">' +
-      esc(label(c)) +
+      esc(shortName(c)) +
       '</span><button type="button" class="dtx" data-dt-close aria-label="Закрити">' +
       ico("x") +
       "</button></div>" +
@@ -2675,8 +2683,10 @@
       '</button><div class="head">' +
       carIcon(c.body, iconColor(c), c.size, null, 1.9) +
       '<div><h3 id="dtTitle"><span class="nmtext" title="Натисніть, щоб виділити назву">' +
-      esc(label(c)) +
-      '</span></h3><div class="tags"><span class="tag">' +
+      esc(shortName(c)) +
+      "</span>" +
+      (nameSub(c) ? '<span class="dtsub">' + esc(nameSub(c)) + "</span>" : "") +
+      '</h3><div class="tags"><span class="tag">' +
       esc(classLabel(c)) +
       '</span><span class="tag">' +
       fuelHtml(c.fuel, fuelLabel(c)) +
@@ -2783,7 +2793,7 @@
       (NOTES[c.id] ? '<p class="notes">' + esc(NOTES[c.id]) + "</p>" : "") +
       "</div></div>" +
       similarHtml(c) +
-      '<div class="f dttags"><label for="dtTags">Ваші теги <span class="muted">— Enter або кома, щоб додати</span></label>' +
+      '<div class="f dttags"><label for="dtTags">Ваші теги <span class="muted thint">— Enter або кома, щоб додати</span></label>' +
       tagEditor(c) +
       "</div>";
     var dlg = $("details");
@@ -2844,6 +2854,14 @@
   }
   function genOf(c) {
     return c.gen || "";
+  }
+  // the card's heading on two lines: «Skoda Octavia 2008» and under it «1.4 бензин · 2-ге покоління (A5)»
+  // instead of one long name with brackets inside brackets (Mobile First audit, Dec 2026)
+  function shortName(c) {
+    return c.brand && c.model ? modelInfo(c).model + (c.year > 0 ? " " + c.year : "") : label(c);
+  }
+  function nameSub(c) {
+    return c.brand && c.model ? [c.mod || "", genUa(genOf(c))].filter(Boolean).join(" · ") : "";
   }
   // AUTO.RIA names generations in the genitive («1-го покоління»); a chip reads better in the nominative («1-ше покоління»)
   function genUa(g) {
@@ -2917,17 +2935,25 @@
   function modKey(c) {
     return [modelInfo(c).ver, c.fuel, c.hp || 0, gearOf(c), c.drive || "", c.body].join("|");
   }
+  // what every version in the list shares is not repeated in each chip: the body only on the versions whose body is
+  // not the usual one («· універсал»), the gearbox only when the versions differ in it
   function modLabel(c, pool) {
-    var bodies = {};
+    var bodies = {},
+      gears = {};
     pool.forEach(function (o) {
-      bodies[o.body] = 1;
+      bodies[o.body] = (bodies[o.body] || 0) + 1;
+      gears[gearOf(o)] = 1;
     });
+    var usual = Object.keys(bodies).sort(function (a, b) {
+      return bodies[b] - bodies[a];
+    })[0];
     var g = gearOf(c),
       p = [modelInfo(c).ver || String(c.engine || "").split(",")[0] || FUELS[c.fuel]];
-    if (g !== "Не вказано" && !/^Без коробки/.test(g)) p.push(g.toLowerCase());
+    if (g !== "Не вказано" && !/^Без коробки/.test(g) && (pool.length < 2 || Object.keys(gears).length > 1))
+      p.push(g.toLowerCase());
     if (c.hp > 0) p.push(c.hp + " к.с.");
     if (/^(AWD|4WD)$/i.test(c.drive || "")) p.push("повний привід");
-    if (Object.keys(bodies).length > 1) p.push((BODIES[c.body] || c.body).toLowerCase());
+    if (Object.keys(bodies).length > 1 && c.body !== usual) p.push((BODIES[c.body] || c.body).toLowerCase());
     return p.join(" · ");
   }
   var PICK_DIMS = [
@@ -3035,9 +3061,9 @@
           }),
           pHi = Math.max.apply(null, prc);
         html +=
-          '<div class="ychart"><span class="lbl">Рік <small>стовпчик — ціна покупки; під роком — вартість на рік, ' +
+          '<div class="ychart"><span class="lbl">Рік <small>ціна, ' +
           esc(kUnit) +
-          '; зелений — найдешевший у володінні</small></span><div class="ybars">' +
+          '; <b class="lowk">зелений</b> — найдешевший у володінні</small></span><div class="ybars">' +
           vals
             .map(function (v, i) {
               var h = pHi > 0 ? (Math.max(prc[i], 0) / pHi) * 100 : 0;
@@ -3289,8 +3315,7 @@
       sim
         .map(function (o) {
           var x = calc(o),
-            g = genOf(o),
-            meta = [g, modLabel(o, [o]), priceOf(o) + " покупка"].filter(Boolean).join(", ");
+            meta = modLabel(o, [o]);
           return (
             '<li class="mrow"><button type="button" class="row" data-select="' +
             esc(o.id) +
@@ -3305,7 +3330,9 @@
             esc(pm(x.total)) +
             "<small>" +
             perU() +
-            "</small></span></li>"
+            '</small><small class="buy">' +
+            esc(priceOf(o)) +
+            " покупка</small></span></li>"
           );
         })
         .join("") +

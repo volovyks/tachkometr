@@ -5269,3 +5269,37 @@ button.fbhead {
     margin-right: 1rem;
   }
 }
+
+/* ---- card after the Mobile First audit (Dec 2026) ---- */
+/* the heading on two lines: model and year, then version and generation */
+#dtTitle .dtsub {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--muted);
+}
+/* «Схожі авто»: the purchase price under the cost per year, so the meta line no longer cuts it off */
+.dt .simlist .price small.buy {
+  display: block;
+  margin: 0.1rem 0 0;
+  text-align: right;
+}
+.ychart .lbl .lowk {
+  color: var(--f-hybrid);
+  font-weight: 600;
+}
+@media (max-width: 699px) {
+  /* the year chart: on a phone the cost under each year is shown only for the picked year and the cheapest one;
+     the others stay in place (and are read by a screen reader) but are not painted, nine near-equal numbers were noise */
+  .ybars button:not(.low):not([aria-pressed="true"]) em {
+    color: transparent;
+  }
+  /* a hint for a keyboard, and 16 px so that iOS Safari does not zoom the page when the field gets the cursor */
+  .dttags .thint {
+    display: none;
+  }
+  #dtTags {
+    font-size: 16px;
+  }
+}
