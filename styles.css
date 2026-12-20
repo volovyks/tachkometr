@@ -851,8 +851,8 @@ button {
   user-select: text;
 }
 .dt h3 .nmtext {
-  -webkit-user-select: all;
-  user-select: all;
+  -webkit-user-select: text;
+  user-select: text;
   cursor: text;
 }
 .dt .copy {

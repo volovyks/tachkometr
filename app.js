@@ -2560,7 +2560,7 @@
       ico("x") +
       '</button><div class="head">' +
       carIcon(c.body, iconColor(c), c.size, null, 1.9) +
-      '<div><h3 id="dtTitle"><span class="nmtext" title="Натисніть, щоб виділити назву">' +
+      '<div><h3 id="dtTitle"><span class="nmtext">' +
       esc(shortName(c)) +
       "</span>" +
       (nameSub(c) ? '<span class="dtsub">' + esc(nameSub(c)) + "</span>" : "") +
@@ -2568,11 +2568,7 @@
       esc(classLabel(c)) +
       '</span><span class="tag">' +
       fuelHtml(c.fuel, fuelLabel(c)) +
-      '</span><button type="button" class="copy ib" data-copy="' +
-      esc(label(c)) +
-      '">' +
-      ico("copy") +
-      '<span class="cl">Копіювати назву</span></button><button type="button" class="copy ib shcar" data-share-car="' +
+      '</span><button type="button" class="copy ib shcar" data-share-car="' +
       esc(c.id) +
       '" title="Надіслати цю версію з її вартістю на рік">' +
       ico("share") +
@@ -7109,26 +7105,6 @@
     if (shb) {
       var shc = carById(shb.getAttribute("data-share-car"));
       if (shc) shareCar(shc, shb);
-      return;
-    }
-    var cb = t.closest("[data-copy]");
-    if (cb) {
-      var txt = cb.getAttribute("data-copy");
-      var done = function () {
-        if (cb.hasAttribute("data-share")) track("shared/car-copy", carById(state.editing) || { id: "?" });
-        confirmPress(cb, cb.querySelector(".cl"), "Скопійовано");
-      };
-      // without the clipboard the name is selected, so a long press or Ctrl+C copies it
-      copyText(txt, done, function () {
-        var r = document.createRange();
-        r.selectNodeContents(cb.previousSibling);
-        var sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(r);
-        try {
-          if (document.execCommand("copy")) done();
-        } catch (err) {}
-      });
       return;
     }
   });
