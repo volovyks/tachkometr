@@ -31,7 +31,7 @@
 <meta name="claude:search" content="ТачкоМетр: an interactive Ukrainian-language calculator of the true yearly cost of owning a car (fuel or charging, insurance, servicing, depreciation, one-off buying costs and investment returns forgone). Browse 17,000+ car versions (940 models) from model years 2004–2026, star the ones you like and compare their yearly and ten-year costs, performance and specs side by side.">
 <script>/* the car table and settings start downloading now, alongside app.js, instead of after it (app.js picks these up) */ try { window.__tmEarly = { defs: fetch("defaults.json", { cache: "no-cache" }), cars: fetch("cars.min.json", { cache: "no-cache" }) }; } catch (e) {}</script>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=34e4e3d1">
+<link rel="stylesheet" href="styles.css?v=e66e6426">
 </head>
 <body class="on-browse booting">
 <script>try { var t0 = location.hash.slice(1); if (!/^(browse|compare|settings|how-[a-z]+)$/.test(t0)) t0 = localStorage.getItem("car-true-cost-v4-tab") || "browse"; if (t0 !== "browse") document.body.classList.remove("on-browse"); if (localStorage.getItem("car-true-cost-v4-howdone")) document.body.classList.add("howdone"); } catch(e){}</script>
@@ -50,8 +50,6 @@
   </nav>
   <div class="brand-end"><button type="button" class="fbtab insttab" data-install data-goatcounter-click="install" data-goatcounter-title="Встановити застосунок" aria-label="Встановити застосунок" aria-controls="installHint" aria-expanded="false" hidden><svg class="i" aria-hidden="true"><use href="#i-install"/></svg><span class="fbt">Встановити застосунок</span></button><a class="fbtab" aria-label="Залишити відгук" data-fb data-goatcounter-click="feedback" data-goatcounter-title="Відгук" href="#" target="_blank" rel="noopener" hidden><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg><span class="fbt">Залишити відгук</span></a></div>
   <div class="brand-desc">
-    <button type="button" class="fbhead insthead" data-install data-goatcounter-click="install" data-goatcounter-title="Встановити застосунок" aria-label="Встановити застосунок" aria-controls="installHint" aria-expanded="false" hidden><svg class="i" aria-hidden="true"><use href="#i-install"/></svg><span class="fbt">Встановити</span></button>
-    <a class="fbhead" data-fb data-goatcounter-click="feedback" data-goatcounter-title="Відгук" href="#" target="_blank" rel="noopener" aria-label="Залишити відгук" hidden><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg><span class="fbt">Відгук</span></a>
     <p class="saved" id="dataStatus" hidden>Завантаження авто…</p>
   </div>
 </div>
@@ -68,7 +66,6 @@
           <div class="fapplied" id="fapplied" role="group" aria-label="Вибрані фільтри" hidden></div>
           <details class="filters" id="filters" open>
             <summary><span class="stl">Фільтри<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cnt" id="filterCount"></span></summary>
-            <div class="ftop"><button type="button" class="btn fclear" data-freset hidden><svg class="xi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Скинути фільтри й пошук</span></button></div>
             <p class="fhint">У кожному рядку можна вибрати кілька варіантів. «Усі» скидає вибір.</p>
             <div class="chips" id="fuelFilter"></div>
             <div class="chips" id="bodyFilter"></div>
@@ -230,9 +227,9 @@
   <dialog class="details" id="details" aria-labelledby="dtTitle"><div class="dt" id="dtBody"></div>
   </dialog>
 
-  <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на <span data-dv="asOfDay">16 грудня 2026</span> року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a> · <a href="#how-privacy" data-howlink="privacy">Приватність</a> · <a href="auto/">Усі моделі</a> · <a href="rating/" data-goatcounter-click="rating">Рейтинг 2027</a><span id="fbWrap" hidden><a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
+  <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на <span data-dv="asOfDay">16 грудня 2026</span> року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a> · <a href="#how-privacy" data-howlink="privacy">Приватність</a> · <a href="auto/">Усі моделі</a> · <a href="rating/" data-goatcounter-click="rating">Рейтинг 2027</a></footer>
 </main>
-<script src="app.js?v=15ce83b4"></script>
+<script src="app.js?v=874a37a7"></script>
 <script>
 // visit statistics with GoatCounter, only on the public site (not in previews or local copies)
 if (location.hostname === "tachkometr.com.ua"){

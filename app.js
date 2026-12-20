@@ -473,8 +473,6 @@
       });
     if (typeof d.pricesNote === "string") $("pricesNote").textContent = d.pricesNote;
     if (typeof d.feedbackUrl === "string" && /^https:\/\//.test(d.feedbackUrl)) {
-      $("fbLink").href = d.feedbackUrl;
-      $("fbWrap").hidden = false;
       document.querySelectorAll("[data-fb]").forEach(function (a) {
         a.href = d.feedbackUrl;
         a.hidden = false;
@@ -1180,6 +1178,9 @@
   function shareLink(tag, hash) {
     return location.origin + location.pathname + "?s=" + tag + "#" + hash;
   }
+  // Event names: "<action>/<kind>[-variant]/<id>", the car's id (or a model page's slug) always last in the path,
+  // never in the title, so GoatCounter keeps one row per car: "share/car/<id>" a press, "shared/car-copy/<id>",
+  // "fromshare/car/<id>"; a comparison has no id ("share/compare", "shared/compare-copy").
   // by id: a name and year can be shared by several versions (different engines or power), and their stats must not merge
   function track(kind, c) {
     gcEvent(kind + "/" + c.id, label(c) + (c.hp ? ", " + c.hp + " к.с." : "") + (c.drive ? ", " + c.drive : ""));
@@ -7235,7 +7236,7 @@
       );
     };
     if (!(navigator.share && matchMedia("(pointer:coarse)").matches)) {
-      gcEvent("share/" + kind, c.id);
+      track("share/" + kind, c);
       copy();
       return;
     }
@@ -7249,7 +7250,7 @@
         data.text = text + " " + url;
         delete data.url;
       }
-      gcEvent("share/" + kind + (data.files ? "-img" : ""), c.id);
+      track("share/" + kind + (data.files ? "-img" : ""), c);
       navigator
         .share(data)
         .then(function () {
