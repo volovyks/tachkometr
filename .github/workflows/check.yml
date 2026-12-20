@@ -1,7 +1,12 @@
 name: Перевірка розрахунку
+# Гілки з PR перевіряються один раз (подією pull_request), а не двічі (push + pull_request).
 on:
   push:
+    branches: [main, develop]
   pull_request:
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   check:
     runs-on: ubuntu-latest
