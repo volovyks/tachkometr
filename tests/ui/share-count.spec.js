@@ -71,9 +71,9 @@ test.describe("підрахунок поширень", () => {
     await expect(page.locator("#details")).toBeVisible();
     await expect.poll(() => events(page)).toContainEqual("fromshare/car/" + id);
     expect(page.url()).not.toContain("s=car");
-    // «Поділитися» in the card: the text carries the tagged link
+    // «Поділитися» in the card: the text carries the model page with the tag (the page counts the visit)
     await page.locator("#details [data-share-car]").click();
-    await expect.poll(() => page.evaluate(() => window.__copied.join(" "))).toMatch(/\?s=car#car=/);
+    await expect.poll(() => page.evaluate(() => window.__copied.join(" "))).toMatch(/\/auto\/[a-z0-9-]+\/\?car=[^ ]+&s=car/);
     await expect.poll(() => events(page)).toContainEqual("shared/car-copy/" + id);
   });
 

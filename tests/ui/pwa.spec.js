@@ -70,7 +70,7 @@ test.describe("застосунок", () => {
     await ctx.close();
   });
 
-  test("на телефоні з другого відкриття один раз пропонує встановити застосунок", async ({ browser }, testInfo) => {
+  test("на телефоні пропонує встановити з другого відкриття, а далі кожне десяте", async ({ browser }, testInfo) => {
     test.skip(testInfo.project.name !== "phone", "лише телефон");
     const ctx = await browser.newContext({ ...testInfo.project.use, userAgent: "Mozilla/5.0 (Android 15; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0" });
     const page = await ctx.newPage();
@@ -89,12 +89,22 @@ test.describe("застосунок", () => {
     await note.getByRole("button", { name: "Встановити" }).click();
     await expect(note).toBeHidden();
     await expect(page.locator("#installHint")).toBeVisible();
-    // only once
+    // not on the next visit
     await page.evaluate(() => sessionStorage.removeItem("tm-visit"));
     await page.reload();
     await expect(page.locator("#coverage")).toContainText("У каталозі", { timeout: 20_000 });
     await page.evaluate(() => window.__TM_INSTALL_NUDGE__());
     await expect(page.locator("#instnote")).toHaveCount(0);
+    // but again ten visits after the last ask (the 2nd → the 12th)
+    await page.evaluate(() => {
+      localStorage.setItem("car-true-cost-v4-visits", "11");
+      sessionStorage.removeItem("tm-visit");
+    });
+    await page.reload();
+    await expect(page.locator("#coverage")).toContainText("У каталозі", { timeout: 20_000 });
+    await page.evaluate(() => window.__TM_INSTALL_NUDGE__());
+    await expect(page.locator("#instnote")).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem("car-true-cost-v4-instnudge"))).toBe("12");
     await ctx.close();
   });
 

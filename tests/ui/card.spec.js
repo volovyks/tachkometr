@@ -114,7 +114,8 @@ test.describe("картка моделі", () => {
     await expect(btn).toContainText("✓ Скопійовано");
     const txt = await page.evaluate(() => navigator.clipboard.readText());
     expect(txt).toContain("на рік");
-    expect(txt).toMatch(new RegExp("#car=" + encodeURIComponent(id).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"));
+    // the link is the model page with this version, so a messenger shows the model and its cost
+    expect(txt).toMatch(new RegExp("/auto/[a-z0-9-]+/\\?car=" + encodeURIComponent(id).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "&s=car$"));
   });
 
   test("«Схожі авто» відкривають іншу модель у тій самій картці", async ({ page }) => {
