@@ -5402,10 +5402,11 @@
       esc(hs[0].replace(/\.$/, "") + ".") +
       "</b>" +
       (rest || v.more
-        ? '<details class="vwhy"><summary>Чому так</summary>' +
+        ? // the reasons sit right under the headline: they are a line or two, not worth a button
+          '<span class="vwhy">' +
           (rest ? '<span class="vw">' + esc(rest) + "</span>" : "") +
           (v.more ? ' <span class="vm">' + esc(v.more) + "</span>" : "") +
-          "</details>"
+          "</span>"
         : "") +
       // one picture link: «Поділитися» on a phone already sends the 4:5 picture, so there only the stories one is added;
       // a computer has no share menu, so there it is the 4:5 picture to download
@@ -5744,6 +5745,7 @@
         '" text-anchor="middle">Додайте авто до порівняння, щоб побачити, скільки грошей вони заберуть.</text>';
       $("cumLegend").innerHTML = "";
       $("payback").innerHTML = "";
+      $("cumSum").innerHTML = "";
       return;
     }
     if (tooMany(svg, "cumLegend", sel.length, W, H)) return;
@@ -5987,6 +5989,27 @@
         );
       })
       .join("");
+    // the short version, seen with the section folded: one line per car, the cheapest first
+    $("cumSum").innerHTML = sel
+      .map(function (c, i) {
+        return { c: c, i: i, v: netOf(c) };
+      })
+      .sort(function (a, b) {
+        return a.v - b.v;
+      })
+      .map(function (r) {
+        return (
+          '<li><span class="chip round" style="background:' +
+          colorFor(r.i) +
+          '"></span><span class="csn">' +
+          esc(label(r.c)) +
+          "</span><b>" +
+          esc(money(r.v)) +
+          "</b></li>"
+        );
+      })
+      .join("");
+    $("cumSumYrs").textContent = "За " + yearsUa(NY) + " володіння, з урахуванням продажу";
   }
 
   // ---- render all ----
@@ -6195,12 +6218,23 @@
   document.querySelectorAll(".ftog").forEach(function (b) {
     applyFold(b, !!foldState()[b.dataset.fold]);
   });
+  // the whole heading row toggles (not only the words), and an opened section has «Згорнути» at its end too:
+  // a chart on a phone is taller than the screen, and its heading is out of sight by the time one has read it
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest(".ftog");
+    var t = e.target.closest ? e.target : e.target.parentNode;
+    if (!t || !t.closest || t.closest(".hq")) return;
+    var b = t.closest(".ftog"),
+      end = t.closest("[data-fold-close]");
+    if (!b) {
+      var h = t.closest(".fold > h2");
+      if (h) b = h.querySelector(".ftog");
+      else if (end) b = end.closest(".fold").querySelector(".ftog");
+    }
     if (!b) return;
-    var k = b.dataset.fold,
+    var pn = b.closest(".fold"),
+      k = b.dataset.fold,
       st = Object.assign({}, foldState()),
-      shut = !b.closest(".fold").classList.contains("shut");
+      shut = !pn.classList.contains("shut");
     applyFold(b, shut);
     if (shut) st[k] = 1;
     else delete st[k];
@@ -6212,6 +6246,9 @@
       if (k === "radar") renderRadar(lastResults);
       else if (k === "cum") renderCumulative(lastResults);
     }
+    // folded from its end: the heading may now be above the screen, so bring it back into view
+    if (shut && pn.getBoundingClientRect().top < 0) pn.scrollIntoView({ block: "start", behavior: glide() });
+    if (end) b.focus();
   });
   function renderRadar(results) {
     var sel = sortCars(selectedCars(), results),
@@ -6229,44 +6266,51 @@
       return;
     }
     var scores = radarScores(results);
-    // the short version, seen with the section folded too: each car's strong and weak sides in words
-    $("radarSum").innerHTML = sel
-      .map(function (c) {
-        var got = RADAR_AXES.filter(function (ax) {
-            return scores[c.id][ax.k].s !== null;
-          }).sort(function (a, b) {
-            return scores[c.id][b.k].s - scores[c.id][a.k].s;
-          }),
-          nameOf = function (ax) {
-            return ax.name.toLowerCase();
-          },
-          hi = got
-            .filter(function (ax) {
-              return scores[c.id][ax.k].s >= 0.7;
-            })
-            .slice(0, 2)
-            .map(nameOf),
-          lo = got
-            .filter(function (ax) {
-              return scores[c.id][ax.k].s <= 0.3;
-            })
-            .reverse()
-            .slice(0, 2)
-            .map(nameOf),
-          txt = [];
-        if (hi.length) txt.push("краще за більшість: " + hi.join(", "));
-        if (lo.length) txt.push("слабше: " + lo.join(", "));
+    // the short version, seen with the section folded too: each car's percentile on every axis as a number with a bar
+    var SHORT = {
+      hp: "Потуж.",
+      acc: "Розгін",
+      eco: "Екон.",
+      own: "Утрим.",
+      clr: "Клір.",
+      seat: "Місця",
+      len: "Розмір"
+    };
+    $("radarSum").style.setProperty("--n", RADAR_AXES.length);
+    $("radarSum").innerHTML =
+      '<span class="rsx" aria-hidden="true"></span>' +
+      RADAR_AXES.map(function (ax) {
         return (
-          '<li><span class="chip round" style="background:' +
-          colorFor(colorIdx[c.id]) +
-          '"></span><span><b>' +
-          esc(label(c)) +
-          "</b> — " +
-          esc(txt.length ? txt.join("; ") : "усе на рівні більшості авто") +
-          "</span></li>"
+          '<span class="rsh" title="' + esc(ax.name) + '" aria-hidden="true">' + esc(SHORT[ax.k] || ax.name) + "</span>"
         );
-      })
-      .join("");
+      }).join("") +
+      sel
+        .map(function (c) {
+          return (
+            '<span class="rsn"><span class="chip round" style="background:' +
+            colorFor(colorIdx[c.id]) +
+            '"></span>' +
+            esc(label(c)) +
+            "</span>" +
+            RADAR_AXES.map(function (ax) {
+              var v = scores[c.id][ax.k].s,
+                p = v === null ? null : Math.round(v * 100),
+                cls = p === null ? " na" : p >= 70 ? " hi" : p <= 30 ? " lo" : "";
+              return (
+                '<span class="rsc' +
+                cls +
+                '" aria-label="' +
+                esc(ax.name + ": " + (p === null ? "немає даних" : p + "%")) +
+                '"><b>' +
+                (p === null ? "—" : p) +
+                '</b><i style="--p:' +
+                (p || 0) +
+                '%"></i></span>'
+              );
+            }).join("")
+          );
+        })
+        .join("");
     var pick = (radarPick || []).filter(function (id) {
       var c = carById(id);
       return c && c.star;
