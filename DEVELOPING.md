@@ -16,6 +16,24 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 Для сайту, даних і розрахунку потрібні лише Python 3 і Node 22+ (`node --test` з шаблоном файлів; CI бере Python 3.12 і Node 22), без `pip`/`npm install`.
 Лінтер (`ruff`) — за бажанням, див. нижче. Лише для перевірок у браузері — `npm ci` (Playwright), `make ui`.
 
+## Середовища й релізи
+
+Три копії сайту з трьох гілок (GitLab flow):
+
+| Гілка | Адреса | Що там | Публікує |
+|---|---|---|---|
+| `develop` | dev.tachkometr.com.ua | усе нове, експерименти | `env-deploy.yml`, Cloudflare Pages |
+| `stage` | stage.tachkometr.com.ua | кандидат на реліз | `env-deploy.yml`, Cloudflare Pages |
+| `main` | tachkometr.com.ua | прод | `pages.yml`, GitHub Pages |
+
+- **Нова робота:** гілка від `develop` → PR у `develop`. Перевірки (`check.yml`, `ui.yml`) ідуть на кожен PR.
+- **Підготувати реліз:** PR `develop` → `stage` з назвою «Реліз». Перевіряємо на stage.tachkometr.com.ua.
+- **Випустити:** PR `stage` → `main`. Після злиття `release.yml` ставить тег за датою (`v2026.12.20`, другий того ж дня — `v2026.12.20.2`), створює GitHub Release зі списком PR і перезапускає публікацію, щоб версія з'явилась у підвалі сайту.
+- **Термінова правка проду:** гілка `hotfix/…` від `main` → PR у `main` (теж стає релізом), потім той самий коміт — у `stage` і `develop` (`git cherry-pick`), щоб правка не загубилась.
+- У `main` і `stage` напряму нічого не зливаємо, лише за схемою вище.
+
+Тестові копії позначені плашкою DEV / STAGE вгорі сторінки, закриті від пошуковиків (`noindex`, `robots.txt`, `X-Robots-Tag`), а відвідування там або не рахуються, або йдуть в окремий сайт GoatCounter (змінні `GOATCOUNTER_DEV`, `GOATCOUNTER_STAGE`). Усе це робить `scripts/mark_env.py` під час збірки, у репозиторії нічого не змінюється. Що налаштувати один раз (Cloudflare, DNS) — на початку `env-deploy.yml`.
+
 ## Файли
 
 | Що | Де | Як змінюється |
