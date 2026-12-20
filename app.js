@@ -643,9 +643,6 @@
       " км — взимку з обігрівом, приблизно на 30% менше. Для вживаного авто зі зношеною батареєю всі цифри нижчі."
     );
   }
-  function insNote(c) {
-    return osagoUsd(c) !== null ? " (ОСЦПВ)" : isAuto(c, "ins") ? " (оцінка)" : "";
-  }
   // ---- car data: read from cars.csv, the table served with this page ----
   var CSV_COLS = {
     id: "id",
@@ -1269,45 +1266,13 @@
     kasko: [
       "Обов’язкову ОСЦПВ рахуємо завжди. КАСКО — добровільне: міні (≈{kaskoMini} на рік) або повне (≈{kaskoPct}% ціни авто на рік). Його зазвичай беруть на нові, дорогі чи кредитні авто.",
       "ins"
-    ],
-    ins: [
-      "Обов’язкова «автоцивілка» (ОСЦПВ). Ціна залежить від об’єму двигуна, від {os1} до {os4} грн на рік. Якщо обрано КАСКО, воно додається до цієї суми.",
-      "ins"
-    ],
-    tax: [
-      "Податок на розкіш: ≈{lux} на рік. Лише для моделей з переліку Мінекономіки {luxYear} року і лише поки авто молодше за вказаний там вік.",
-      "tax"
-    ],
-    rep: [
-      "Позапланові ремонти на рік у середньому за час володіння. З віком ростуть на ≈{repGrow} щороку, але не більше {repCapPct}% ціни авто.",
-      "rep"
-    ],
-    maint: [
-      "Планове ТО на рік за ваших {km} км: оливи, фільтри, рідини, свічки, гальма за регламентом. Залежить від розміру й марки авто, пального й того, де ви обслуговуєтесь: СТО, дилер чи самі.",
-      "maint"
-    ],
-    tires: [
-      "Знос двох комплектів (літо й зима) за ваш пробіг плюс дві перевзувки на рік. Ціна комплекту залежить від розміру коліс, тобто від класу авто.",
-      "tires"
-    ],
-    data: [
-      "Ціна, за яку таке авто зараз продають на AUTO.RIA. «Орієнтовна» означає, що ми її ще не звіряли з оголошеннями.",
-      "data"
     ]
   };
   var SPEC_HELP = {
-    "Разові витрати": "extra",
-    Дешевшає: "dep",
-    Страховка: "ins",
-    "Податок на розкіш": "tax",
     "Витрата пального": "cons",
     Споживання: "cons",
     "Бензин / електрика": "cons",
-    ГБО: "gbo",
-    Ремонти: "rep",
-    Обслуговування: "maint",
-    "Ціна зараз": "data",
-    Шини: "tires"
+    ГБО: "gbo"
   };
   function hq(k) {
     return k && HELP[k]
@@ -2426,6 +2391,43 @@
         '"></i>'
       );
     }).join("");
+    // what each part is made of goes on a line under it, so no sum is shown twice in the card
+    var parts = {
+      svc:
+        "ремонти " +
+        pm(x.rep) +
+        " · ТО " +
+        pm(x.maint) +
+        " · шини " +
+        pm(x.tires) +
+        (x.gboSvc > 0 ? " · ГБО " + pm(x.gboSvc) : ""),
+      fees:
+        (osagoUsd(c) !== null ? "ОСЦПВ " : "страховка ") +
+        pm(x.ins) +
+        (x.kasko > 0 ? " · КАСКО " + pm(x.kasko) : "") +
+        (x.tax > 0 ? " · податок на розкіш " + pm(x.tax) : "") +
+        (state.shared.parkMonth > 0 ? " · паркування й інше " + pm(state.shared.parkMonth * 12) : ""),
+      depYr:
+        priceOf(c) +
+        (c.checked ? "" : " (орієнтовна)") +
+        " зараз, " +
+        money(x.endValue) +
+        " через " +
+        yrs +
+        ": дешевшає на " +
+        plain(Math.round(x.d0 * 10) / 10) +
+        "% на рік" +
+        (x.d0 > state.shared.depFloor + 0.05 ? ", далі менше" : ""),
+      extra:
+        "купівля " +
+        money(x.swap) +
+        (x.levy > 0 ? " (зокрема пенсійний збір " + money(x.levy) + ")" : "") +
+        " + продаж " +
+        money(x.sell) +
+        ", один раз, розкладено на " +
+        yrs
+    };
+    var partEst = { svc: c.est, depYr: c.est };
     var rows = SEGS.map(function (sg) {
       var pct = x.total > 0 ? Math.round((x[sg.k] / x.total) * 100) : 0;
       return (
@@ -2438,7 +2440,9 @@
         esc(pm(x[sg.k])) +
         '<span class="pct">' +
         pct +
-        "%</span></span></li>"
+        "%</span></span>" +
+        (parts[sg.k] ? '<span class="part">' + esc(parts[sg.k]) + estNote(partEst[sg.k]) + "</span>" : "") +
+        "</li>"
       );
     }).join("");
     var diff = "";
@@ -2462,38 +2466,6 @@
         " л бензину; на газі ≈" +
         plain(Math.round(c.cons * (1 + state.shared.gboUse / 100) * 10) / 10) +
         " л/100 км";
-    var specs = [
-      ["Ціна зараз", priceOf(c) + (c.checked ? "" : " (орієнтовна)")],
-      [
-        "Дешевшає",
-        "на " +
-          plain(Math.round(x.d0 * 10) / 10) +
-          "% на рік" +
-          (x.d0 > state.shared.depFloor + 0.05 ? ", далі менше" : ""),
-        c.est
-      ],
-      ["Ціна через " + yrs, money(x.endValue)],
-      ["Ремонти", money(x.rep) + " на рік, у середньому за " + yearsUa(x.N), c.est],
-      ["Обслуговування", money(x.maint) + " на рік", c.est],
-      [
-        "Страховка",
-        x.kasko > 0
-          ? money(x.ins) + " ОСЦПВ + " + money(x.kasko) + " КАСКО на рік"
-          : money(x.ins) + " на рік" + insNote(c),
-        c.est
-      ],
-      ["Шини", money(x.tires) + " на рік"],
-      [
-        "Разові витрати",
-        "купівля " +
-          money(x.swap) +
-          (x.levy > 0 ? " (зокрема пенсійний збір " + money(x.levy) + ")" : "") +
-          " + продаж " +
-          money(x.sell) +
-          ", один раз"
-      ]
-    ];
-    if (x.tax > 0) specs.splice(3, 0, ["Податок на розкіш", money(x.tax) + " на рік у середньому"]);
     var gboRow = gboEffect(c);
     var dash = "\u2014";
     var carData = [
@@ -2642,21 +2614,6 @@
       bar +
       '</div><ul class="rows">' +
       rows +
-      "</ul>" +
-      '<ul class="specs">' +
-      specs
-        .map(function (sp) {
-          return (
-            "<li>" +
-            esc(sp[0]) +
-            (SPEC_HELP[sp[0]] ? hq(SPEC_HELP[sp[0]]) : /^Ціна через/.test(sp[0]) ? hq("dep") : "") +
-            "<strong>" +
-            esc(sp[1]) +
-            estNote(sp[2]) +
-            "</strong></li>"
-          );
-        })
-        .join("") +
       "</ul>" +
       (gboRow ? '<p class="gborow"><strong>ГБО' + hq("gbo") + "</strong> " + esc(gboRow) + "</p>" : "") +
       (NOTES[c.id] ? '<p class="notes">' + esc(NOTES[c.id]) + "</p>" : "") +
