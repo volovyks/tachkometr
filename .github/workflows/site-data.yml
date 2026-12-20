@@ -6,7 +6,9 @@
 name: Build cars.min.json
 on:
   push:
-    branches: [main, develop]
+    # лише main: develop захищений правилом (обов'язкові check-ok / ui-ok), туди бот не пушить.
+    # На dev ці самі два скрипти запускає env-deploy.yml під час збірки, без коміту.
+    branches: [main]
     paths: [cars.csv, scripts/build_site_data.py, index.html, styles.css, app.js, scripts/stamp_assets.py]
   pull_request:
     paths: [cars.csv, cars.min.json, scripts/build_site_data.py]
