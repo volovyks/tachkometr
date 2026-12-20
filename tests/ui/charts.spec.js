@@ -38,10 +38,10 @@ test.describe("графіки порівняння", () => {
     await expect(page.locator("#radarBig")).toBeHidden();
     await expect(page.locator("#cumChart")).toBeHidden();
     await expect(page.locator("#starCmp")).toBeHidden();
-    await expect(page.locator("#radarSum li")).toHaveCount(2);
+    await expect(page.locator("#radarSum .rsn")).toHaveCount(2);
     await expect(page.locator("#radarSum")).toBeVisible();
-    await expect(page.locator("#cumLegend li")).toHaveCount(2);
-    await expect(page.locator("#cumLegend")).toBeVisible();
+    await expect(page.locator("#cumSum li")).toHaveCount(2);
+    await expect(page.locator("#cumSum li").first()).toContainText("$");
     // «?» у заголовку відкриває пояснення, а не розгортає розділ
     await page.locator("#cumPanel .hq").click();
     await expect(tog("cum")).toHaveAttribute("aria-expanded", "false");
@@ -53,6 +53,7 @@ test.describe("графіки порівняння", () => {
     await tog("cum").click();
     await expect(page.locator("#cumChart")).toBeVisible();
     await expect(page.locator("#cumChart .ln")).toHaveCount(2);
+    await expect(page.locator("#cumSum")).toBeHidden(); // розгорнуте — графік замість короткого списку
     await tog("radar").click();
     await expect(page.locator("#radarBig")).toBeHidden();
     await page.reload();
