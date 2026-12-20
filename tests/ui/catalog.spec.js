@@ -71,10 +71,13 @@ test.describe("каталог", () => {
   test("кілька фільтрів звужують список, «Скинути» повертає все", async ({ page }) => {
     await openApp(page);
     const all = await counts(page);
+    // price chips stand under the search box, outside the filter sheet
+    await page.locator('#priceFilter button[data-f="price"]:not([data-v="all"])').first().click();
+    await expect.poll(async () => (await counts(page)).shown).toBeLessThan(all.shown);
     await showFilters(page);
     await page.locator('#bodyFilter button[data-f="body"]:not([data-v="all"])').first().click();
-    await page.locator('#priceFilter button[data-f="price"]:not([data-v="all"])').first().click();
-    if (isPhone(page)) await expect(page.locator("#fbtnN")).toHaveText("2");
+    // the badge on «Фільтри» counts only what is inside the sheet
+    if (isPhone(page)) await expect(page.locator("#fbtnN")).toHaveText("1");
     else await expect(page.locator("#filterCount")).toContainText(/\d/);
     await hideFilters(page);
     const narrowed = await counts(page);
@@ -112,4 +115,27 @@ test.describe("каталог", () => {
     await page.locator("#showMore").click();
     await expect.poll(() => rows(page).count()).toBeGreaterThan(n0);
   });
+});
+
+test("рядок моделі — два рядки, і список починається в першій половині екрана", async ({ page }) => {
+  await openApp(page);
+  const rows = page.locator("#carList li.mrow");
+  await expect(rows.first()).toBeVisible();
+  const h = await rows.first().evaluate((e) => e.getBoundingClientRect().height);
+  expect(h, "висота рядка").toBeLessThan(70);
+  // screens differ in height (iPhone 13 has 664 px, Pixel 7 839 px), so the check is where the list starts, not how many rows fit
+  const top = await rows.first().evaluate((e) => e.getBoundingClientRect().top);
+  if (isPhone(page)) expect(top, "де починається список").toBeLessThan(420);
+  // years moved to the second line, and the count text still names the versions for screen readers
+  await expect(rows.first().locator(".meta .yrm")).toBeVisible();
+  await expect(page.locator("#restCount")).toContainText("верс");
+});
+
+test("пошук лишається вгорі, коли гортаєш довгий список", async ({ page }) => {
+  await openApp(page);
+  await expect(page.locator("#carList li.mrow").first()).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 2500));
+  await expect(page.locator("#q")).toBeInViewport();
+  const top = await page.locator("#q").evaluate((e) => e.getBoundingClientRect().top);
+  expect(top, "поле пошуку біля верху екрана").toBeLessThan(140);
 });

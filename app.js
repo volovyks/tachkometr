@@ -95,6 +95,12 @@
   function defaultSize(body) {
     return body === "sedan" || body === "liftback" ? "mid" : body === "pickup" || body === "mpv" ? "large" : "compact";
   }
+  // the size word in its own span: on a phone the catalogue row leaves it out, so the line fits (the size filter and the card still show it)
+  function classHtml(c) {
+    var cl = classLabel(c),
+      sp = cl.indexOf(" ");
+    return sp > 0 ? '<span class="cla">' + esc(cl.slice(0, sp + 1)) + "</span>" + esc(cl.slice(sp + 1)) : esc(cl);
+  }
   function classLabel(c) {
     var sz = SIZES[c.size] ? c.size : defaultSize(c.body);
     if (c.body === "suv" && sz === "offroad") return "Позашляховик";
@@ -297,22 +303,6 @@
       if (!BRAND_ALIAS[b]) BRANDS[b] = b;
     });
   BRANDS.Other = "Інші";
-  var COUNTRIES = {
-    Japan: "Japan",
-    Germany: "Germany",
-    USA: "USA",
-    Korea: "Korea",
-    China: "China",
-    Italy: "Italy",
-    France: "France",
-    Sweden: "Sweden",
-    UK: "UK",
-    Czechia: "Czechia",
-    Spain: "Spain",
-    Romania: "Romania",
-    Ukraine: "Ukraine",
-    Other: "Other"
-  };
   var BAND_EDGES = {
     USD: [10000, 15000, 20000, 30000],
     EUR: [10000, 15000, 20000, 30000],
@@ -350,12 +340,6 @@
     ["6–8 с", 6, 8],
     ["8–10 с", 8, 10],
     ["10 с+", 10, 1e9]
-  ];
-  var HP_BANDS = [
-    ["under 120 hp", 0, 120],
-    ["120–180", 120, 180],
-    ["180–250", 180, 250],
-    ["250+", 250, 1e9]
   ];
   var HORIZON = 10;
 
@@ -489,8 +473,6 @@
       });
     if (typeof d.pricesNote === "string") $("pricesNote").textContent = d.pricesNote;
     if (typeof d.feedbackUrl === "string" && /^https:\/\//.test(d.feedbackUrl)) {
-      $("fbLink").href = d.feedbackUrl;
-      $("fbWrap").hidden = false;
       document.querySelectorAll("[data-fb]").forEach(function (a) {
         a.href = d.feedbackUrl;
         a.hidden = false;
@@ -659,9 +641,6 @@
       " км — взимку з обігрівом, приблизно на 30% менше. Для вживаного авто зі зношеною батареєю всі цифри нижчі."
     );
   }
-  function insNote(c) {
-    return osagoUsd(c) !== null ? " (ОСЦПВ)" : isAuto(c, "ins") ? " (оцінка)" : "";
-  }
   // ---- car data: read from cars.csv, the table served with this page ----
   var CSV_COLS = {
     id: "id",
@@ -698,46 +677,6 @@
     gearbox: "gear",
     ria: "ria"
   };
-  var CSV_ORDER = [
-    "id",
-    "starred",
-    "tags",
-    "name",
-    "year",
-    "fuel",
-    "body",
-    "size",
-    "price_usd",
-    "price_checked",
-    "depreciation_pct_per_year",
-    "fuel_use_per_100km",
-    "phev_kwh_per_100km",
-    "phev_electric_share_pct",
-    "repairs_usd",
-    "hp",
-    "accel_0_100_s",
-    "drive",
-    "engine",
-    "battery_kwh",
-    "range_km",
-    "range_official_km",
-    "range_standard",
-    "clearance_mm",
-    "seats",
-    "length_m",
-    "notes",
-    "new_price_usd",
-    "engine_cc",
-    "lux_tax_max_age",
-    "brand",
-    "model",
-    "generation",
-    "modification",
-    "gearbox",
-    "ria",
-    "price_source",
-    "costs_estimated"
-  ];
   var TEXT_KEYS = {
     rangeStd: 1,
     id: 1,
@@ -1029,101 +968,6 @@
     state = freshState();
   }
 
-  function markerSvg(shape, x, y, r, fill, inner) {
-    var a = 'fill="' + fill + '" stroke="var(--bg)" stroke-width="2" stroke-linejoin="round"',
-      f = function (n) {
-        return (+n).toFixed(1);
-      };
-    inner = inner || "";
-    function poly(n, rot) {
-      var p = [];
-      for (var k = 0; k < n; k++) {
-        var t = rot + ((2 * Math.PI) / n) * k;
-        p.push(f(x + r * 1.15 * Math.cos(t)) + "," + f(y + r * 1.15 * Math.sin(t)));
-      }
-      return '<polygon points="' + p.join(" ") + '" ' + a + ">" + inner + "</polygon>";
-    }
-    if (shape === "diamond")
-      return (
-        '<rect x="' +
-        f(x - r) +
-        '" y="' +
-        f(y - r) +
-        '" width="' +
-        f(2 * r) +
-        '" height="' +
-        f(2 * r) +
-        '" transform="rotate(45 ' +
-        f(x) +
-        " " +
-        f(y) +
-        ')" ' +
-        a +
-        ">" +
-        inner +
-        "</rect>"
-      );
-    if (shape === "square")
-      return (
-        '<rect x="' +
-        f(x - r) +
-        '" y="' +
-        f(y - r) +
-        '" width="' +
-        f(2 * r) +
-        '" height="' +
-        f(2 * r) +
-        '" ' +
-        a +
-        ">" +
-        inner +
-        "</rect>"
-      );
-    if (shape === "triangle") return poly(3, -Math.PI / 2);
-    if (shape === "octagon") return poly(8, Math.PI / 8);
-    if (shape === "cross") {
-      var k = r * 0.45,
-        R = r * 1.15;
-      return (
-        '<polygon points="' +
-        [
-          [-k, -R],
-          [k, -R],
-          [k, -k],
-          [R, -k],
-          [R, k],
-          [k, k],
-          [k, R],
-          [-k, R],
-          [-k, k],
-          [-R, k],
-          [-R, -k],
-          [-k, -k]
-        ]
-          .map(function (q) {
-            return f(x + q[0]) + "," + f(y + q[1]);
-          })
-          .join(" ") +
-        '" ' +
-        a +
-        ">" +
-        inner +
-        "</polygon>"
-      );
-    }
-    if (shape === "star") {
-      var sp = [];
-      for (var q = 0; q < 10; q++) {
-        var tt = -Math.PI / 2 + (Math.PI / 5) * q,
-          rr = (q % 2 ? 0.55 : 1.3) * r;
-        sp.push(f(x + rr * Math.cos(tt)) + "," + f(y + rr * Math.sin(tt)));
-      }
-      return '<polygon points="' + sp.join(" ") + '" ' + a + ">" + inner + "</polygon>";
-    }
-    if (shape === "pentagon") return poly(5, -Math.PI / 2);
-    if (shape === "hexagon") return poly(6, 0);
-    return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" ' + a + ">" + inner + "</circle>";
-  }
   var ICON_PATHS = {
     offroad: "M2 16V7h5V3h23l5 4h11q2 0 2 2v7z",
     suv: "M2 16V9q0-2 2-2h5l2-4h19l7 4h7q2 0 2 3v6z",
@@ -1234,7 +1078,11 @@
   // a fuel name with its colour dot; the fuel filter shows the same dots, so it doubles as the legend
   function fuelHtml(f, text) {
     return FUEL_COLOR[f]
-      ? '<span class="fu"><i class="fdot" style="background:' + FUEL_COLOR[f] + '"></i>' + esc(text) + "</span>"
+      ? '<span class="fu"><i class="fdot" style="background:' +
+          FUEL_COLOR[f] +
+          '"></i><span class="fnm">' +
+          esc(text) +
+          "</span></span>"
       : esc(text);
   }
   // the silhouette shows body and size; fuel is shown by the coloured dots next to the fuel names, since a model has several
@@ -1287,13 +1135,52 @@
     openDetails(id);
   }
   // visit statistics: events such as "star/Tesla Cybertruck AWD 2024" (only where the counter is loaded)
+  // the counter script loads after the page, so an event from the first moments waits for it instead of being lost
   function gcEvent(path, title) {
-    if (window.goatcounter && window.goatcounter.count) {
+    // the counter is set up by the script after app.js: an event from before the page finished parsing
+    // (cars.min.json can arrive that early, see window.__tmEarly) waits for it instead of being lost
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () {
+        gcEvent(path, title);
+      });
+      return;
+    }
+    if (!window.goatcounter) return;
+    var send = function () {
       try {
         window.goatcounter.count({ path: path, title: title || path, event: true });
       } catch (e) {}
-    }
+    };
+    if (window.goatcounter.count) return send();
+    var s = document.querySelector("script[data-goatcounter]");
+    if (s) s.addEventListener("load", send);
   }
+  // ---- share tags: ?s=share on a shared comparison, ?s=car on a copied car link ----
+  // Read once on arrival and taken off the address, so a reload, a bookmark or a link copied
+  // from the address bar is not counted as a new visit from a shared link. The tag says only
+  // that the link was shared, not by whom: GoatCounter sees the same as for any visit.
+  var SHARE_TAGS = { share: "compare", car: "car", my: "my" };
+  var shareTag = (function () {
+    var m = /[?&]s=([a-z]+)/.exec(location.search);
+    if (!m) return "";
+    var rest = location.search
+      .slice(1)
+      .split("&")
+      .filter(function (x) {
+        return !/^s=/.test(x);
+      })
+      .join("&");
+    try {
+      history.replaceState(history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+    } catch (e) {}
+    return SHARE_TAGS[m[1]] || "";
+  })();
+  function shareLink(tag, hash) {
+    return location.origin + location.pathname + "?s=" + tag + "#" + hash;
+  }
+  // Event names: "<action>/<kind>[-variant]/<id>", the car's id (or a model page's slug) always last in the path,
+  // never in the title, so GoatCounter keeps one row per car: "share/car/<id>" a press, "shared/car-copy/<id>",
+  // "fromshare/car/<id>"; a comparison has no id ("share/compare", "shared/compare-copy").
   // by id: a name and year can be shared by several versions (different engines or power), and their stats must not merge
   function track(kind, c) {
     gcEvent(kind + "/" + c.id, label(c) + (c.hp ? ", " + c.hp + " к.с." : "") + (c.drive ? ", " + c.drive : ""));
@@ -1369,7 +1256,10 @@
       "Яку частку електромобіль заряджає вдома, а яку на швидких станціях (зараз {home}% вдома). Вдома електрика в кілька разів дешевша, а з нічним тарифом — ще вдвічі. Плагін-гібриди рахуємо із зарядкою лише вдома. Ціни за кВт·год можна змінити в «Цінах на пальне та електрику».",
       "charge"
     ],
-    radar: ["Що далі точка від центру, то краще авто за цією характеристикою порівняно з усіма авто в каталозі.", ""],
+    radar: [
+      "Що далі точка від центру, то краще авто за цією характеристикою порівняно з усіма авто в каталозі: 50% означає, що половина авто гірші. Торкніться малого профілю, щоб додати його на великий графік (до 3 одночасно), або точки, щоб побачити число.",
+      ""
+    ],
     payback: [
       "Лінії показують, скільки грошей ви віддали за авто на кожен момент: ціна покупки й разові витрати, плюс пальне, страховка, обслуговування, ремонти й недоотриманий дохід від грошей, вкладених в авто. Де лінія дорожчого авто перетинає лінію дешевшого, там дорожче окупилося. Після продажу ви отримуєте назад його ринкову ціну мінус витрати на продаж, і кінцева точка — це скільки авто реально коштувало. Кінцева точка — це «Вартість на рік», помножена на строк володіння.",
       ""
@@ -1377,45 +1267,13 @@
     kasko: [
       "Обов’язкову ОСЦПВ рахуємо завжди. КАСКО — добровільне: міні (≈{kaskoMini} на рік) або повне (≈{kaskoPct}% ціни авто на рік). Його зазвичай беруть на нові, дорогі чи кредитні авто.",
       "ins"
-    ],
-    ins: [
-      "Обов’язкова «автоцивілка» (ОСЦПВ). Ціна залежить від об’єму двигуна, від {os1} до {os4} грн на рік. Якщо обрано КАСКО, воно додається до цієї суми.",
-      "ins"
-    ],
-    tax: [
-      "Податок на розкіш: ≈{lux} на рік. Лише для моделей з переліку Мінекономіки {luxYear} року і лише поки авто молодше за вказаний там вік.",
-      "tax"
-    ],
-    rep: [
-      "Позапланові ремонти на рік у середньому за час володіння. З віком ростуть на ≈{repGrow} щороку, але не більше {repCapPct}% ціни авто.",
-      "rep"
-    ],
-    maint: [
-      "Планове ТО на рік за ваших {km} км: оливи, фільтри, рідини, свічки, гальма за регламентом. Залежить від розміру й марки авто, пального й того, де ви обслуговуєтесь: СТО, дилер чи самі.",
-      "maint"
-    ],
-    tires: [
-      "Знос двох комплектів (літо й зима) за ваш пробіг плюс дві перевзувки на рік. Ціна комплекту залежить від розміру коліс, тобто від класу авто.",
-      "tires"
-    ],
-    data: [
-      "Ціна, за яку таке авто зараз продають на AUTO.RIA. «Орієнтовна» означає, що ми її ще не звіряли з оголошеннями.",
-      "data"
     ]
   };
   var SPEC_HELP = {
-    "Разові витрати": "extra",
-    Дешевшає: "dep",
-    Страховка: "ins",
-    "Податок на розкіш": "tax",
     "Витрата пального": "cons",
     Споживання: "cons",
     "Бензин / електрика": "cons",
-    ГБО: "gbo",
-    Ремонти: "rep",
-    Обслуговування: "maint",
-    "Ціна зараз": "data",
-    Шини: "tires"
+    ГБО: "gbo"
   };
   function hq(k) {
     return k && HELP[k]
@@ -1481,17 +1339,37 @@
       if (t) t.scrollIntoView({ block: "start", behavior: glide() });
     });
   })();
+  // «Як ми рахуємо» opened from a card is a step on top of the card: Back (or «‹ До авто») brings the card back
+  var howFrom = null,
+    keepCardStep = false;
+  function setHowBack() {
+    var b = document.querySelector("#how .howback"),
+      t = b && b.lastChild;
+    if (t && t.nodeType === 3) t.textContent = howFrom ? "До авто" : "Налаштування";
+  }
   function goHow(sec) {
     closeHelp();
-    if ($("details").open) closeDetails();
+    var from = null;
+    if ($("details").open) {
+      from = { id: state.editing, tab: curTab };
+      // the card's own history step stays: it is where Back returns to
+      if (history.state && history.state.dt) keepCardStep = true;
+      closeDetails();
+    }
     setTab("settings");
     var d = $("how");
     d.open = true;
     gcEvent("how/" + sec, "Як ми рахуємо: " + sec);
     var t = document.getElementById("how-" + sec) || d;
     try {
-      history.replaceState(history.state, "", "#how-" + sec);
+      if (from && history.state && history.state.dt) history.pushState({ how: 1 }, "", "#how-" + sec);
+      else if (from) history.replaceState({ how: 1 }, "", "#how-" + sec);
+      else history.replaceState(history.state, "", "#how-" + sec);
     } catch (e) {}
+    if (from) {
+      howFrom = from;
+      setHowBack();
+    }
     setTimeout(function () {
       t.scrollIntoView({ block: "center", behavior: glide() });
       t.classList.remove("flash");
@@ -1605,6 +1483,84 @@
       "−" +
       money(-gain) +
       (net > 0 ? ", окупиться за ≈" + plain(Math.round((inst / net) * 10) / 10) + " р." : ", не окупиться")
+    );
+  }
+
+  // ---- model pages: auto/<model>/, static pages for search engines and link previews ----
+  // Built by scripts/build_model_pages.js, which takes the addresses from here, so the app and the pages agree.
+  // Names people type into Google: the table keeps the short ones.
+  var BRAND_FULL = { VW: "Volkswagen", Mercedes: "Mercedes-Benz", ZAZ: "ЗАЗ" };
+  // Ukrainian letters in Latin (the national transliteration), for addresses
+  var UA_LAT = {
+    а: "a",
+    б: "b",
+    в: "v",
+    г: "h",
+    ґ: "g",
+    д: "d",
+    е: "e",
+    є: "ye",
+    ж: "zh",
+    з: "z",
+    и: "y",
+    і: "i",
+    ї: "yi",
+    й: "y",
+    к: "k",
+    л: "l",
+    м: "m",
+    н: "n",
+    о: "o",
+    п: "p",
+    р: "r",
+    с: "s",
+    т: "t",
+    у: "u",
+    ф: "f",
+    х: "kh",
+    ц: "ts",
+    ч: "ch",
+    ш: "sh",
+    щ: "shch",
+    ь: "",
+    ю: "yu",
+    я: "ya",
+    "’": "",
+    "'": ""
+  };
+  function brandFull(b) {
+    return BRAND_FULL[b] || b;
+  }
+  function slugOf(str) {
+    var s = String(str)
+      .toLowerCase()
+      .replace(/[а-яієїґ’']/g, function (ch) {
+        return UA_LAT[ch] !== undefined ? UA_LAT[ch] : ch;
+      });
+    if (s.normalize) s = s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+    return s
+      .replace(/&/g, " and ")
+      .replace(/\+/g, " plus ")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+  function modelSlug(c) {
+    return slugOf(brandFull(c.brand) + " " + c.model);
+  }
+  function brandSlug(brand) {
+    return slugOf(brandFull(brand));
+  }
+  // the model page with this version picked: its buttons open this version, and messengers show the model and its cost;
+  // tag "car" marks a link someone shared (the page counts the visit, like ?s=car on the site)
+  function modelPageUrl(c, tag) {
+    return (
+      location.origin +
+      location.pathname.replace(/[^/]*$/, "") +
+      "auto/" +
+      modelSlug(c) +
+      "/?car=" +
+      encodeURIComponent(c.id) +
+      (tag ? "&s=" + tag : "")
     );
   }
 
@@ -2398,14 +2354,15 @@
       depFloor: plain(sh.depFloor),
       mileSens: plain(sh.mileSens),
       mileHalf: plain(sh.mileSens / 2).replace(".", ","),
-      os1: uah(RULES.osagoUah.uptoCc1600),
-      os2: uah(RULES.osagoUah.uptoCc2000),
-      os3: uah(RULES.osagoUah.uptoCc3000),
-      os4: uah(RULES.osagoUah.overCc3000),
-      osEv: uah(RULES.osagoUah.ev)
+      os1: uahPlain(RULES.osagoUah.uptoCc1600),
+      os2: uahPlain(RULES.osagoUah.uptoCc2000),
+      os3: uahPlain(RULES.osagoUah.uptoCc3000),
+      os4: uahPlain(RULES.osagoUah.overCc3000),
+      osEv: uahPlain(RULES.osagoUah.ev)
     };
   }
-  function uah(v) {
+  // a sum already in hryvnias (laws, insurance), formatted; not uah() of «Моє авто», which converts dollars
+  function uahPlain(v) {
     return Math.round(v).toLocaleString("uk-UA");
   }
   function fillT(t) {
@@ -2448,7 +2405,44 @@
         '"></i>'
       );
     }).join("");
-    var rows = SEGS.map(function (sg) {
+    // what each part is made of goes on a line under it, so no sum is shown twice in the card
+    var parts = {
+      svc:
+        "ремонти " +
+        pm(x.rep) +
+        " · ТО " +
+        pm(x.maint) +
+        " · шини " +
+        pm(x.tires) +
+        (x.gboSvc > 0 ? " · ГБО " + pm(x.gboSvc) : ""),
+      fees:
+        (osagoUsd(c) !== null ? "ОСЦПВ " : "страховка ") +
+        pm(x.ins) +
+        (x.kasko > 0 ? " · КАСКО " + pm(x.kasko) : "") +
+        (x.tax > 0 ? " · податок на розкіш " + pm(x.tax) : "") +
+        (state.shared.parkMonth > 0 ? " · паркування й інше " + pm(state.shared.parkMonth * 12) : ""),
+      depYr:
+        priceOf(c) +
+        (c.checked ? "" : " (орієнтовна)") +
+        " зараз, " +
+        money(x.endValue) +
+        " через " +
+        yrs +
+        ": дешевшає на " +
+        plain(Math.round(x.d0 * 10) / 10) +
+        "% на рік" +
+        (x.d0 > state.shared.depFloor + 0.05 ? ", далі менше" : ""),
+      extra:
+        "купівля " +
+        money(x.swap) +
+        (x.levy > 0 ? " (зокрема пенсійний збір " + money(x.levy) + ")" : "") +
+        " + продаж " +
+        money(x.sell) +
+        ", один раз, розкладено на " +
+        yrs
+    };
+    var partEst = { svc: c.est, depYr: c.est };
+    var segRow = function (sg) {
       var pct = x.total > 0 ? Math.round((x[sg.k] / x.total) * 100) : 0;
       return (
         '<li><span class="chip" style="background:' +
@@ -2460,9 +2454,34 @@
         esc(pm(x[sg.k])) +
         '<span class="pct">' +
         pct +
-        "%</span></span></li>"
+        "%</span></span>" +
+        (parts[sg.k] ? '<span class="part">' + esc(parts[sg.k]) + estNote(partEst[sg.k]) + "</span>" : "") +
+        "</li>"
       );
-    }).join("");
+    };
+    // the first three parts are paid from the pocket, the other three are not seen: the car gets cheaper,
+    // the money in it earns nothing, and buying and selling cost once
+    var grp3 = function (cls, title, sub, list) {
+      var sum = list.reduce(function (a, sg) {
+        return a + x[sg.k];
+      }, 0);
+      return (
+        '<h5 class="rgrp ' +
+        cls +
+        '"><span>' +
+        title +
+        '</span><span class="amt">' +
+        esc(pm(sum)) +
+        "</span>" +
+        (sub ? '<span class="rsub">' + sub + "</span>" : "") +
+        '</h5><ul class="rows">' +
+        list.map(segRow).join("") +
+        "</ul>"
+      );
+    };
+    var rows =
+      grp3("pocket", "З кишені", "", SEGS.slice(0, 3)) +
+      grp3("hidden", "Невидимі", "авто дешевшає, а гроші в ньому не заробляють", SEGS.slice(3));
     var diff = "";
     var energyLabel = c.fuel === "ev" ? "Споживання" : c.fuel === "phev" ? "Бензин / електрика" : "Витрата пального";
     var energyVal =
@@ -2484,38 +2503,6 @@
         " л бензину; на газі ≈" +
         plain(Math.round(c.cons * (1 + state.shared.gboUse / 100) * 10) / 10) +
         " л/100 км";
-    var specs = [
-      ["Ціна зараз", priceOf(c) + (c.checked ? "" : " (орієнтовна)")],
-      [
-        "Дешевшає",
-        "на " +
-          plain(Math.round(x.d0 * 10) / 10) +
-          "% на рік" +
-          (x.d0 > state.shared.depFloor + 0.05 ? ", далі менше" : ""),
-        c.est
-      ],
-      ["Ціна через " + yrs, money(x.endValue)],
-      ["Ремонти", money(x.rep) + " на рік, у середньому за " + yearsUa(x.N), c.est],
-      ["Обслуговування", money(x.maint) + " на рік", c.est],
-      [
-        "Страховка",
-        x.kasko > 0
-          ? money(x.ins) + " ОСЦПВ + " + money(x.kasko) + " КАСКО на рік"
-          : money(x.ins) + " на рік" + insNote(c),
-        c.est
-      ],
-      ["Шини", money(x.tires) + " на рік"],
-      [
-        "Разові витрати",
-        "купівля " +
-          money(x.swap) +
-          (x.levy > 0 ? " (зокрема пенсійний збір " + money(x.levy) + ")" : "") +
-          " + продаж " +
-          money(x.sell) +
-          ", один раз"
-      ]
-    ];
-    if (x.tax > 0) specs.splice(3, 0, ["Податок на розкіш", money(x.tax) + " на рік у середньому"]);
     var gboRow = gboEffect(c);
     var dash = "\u2014";
     var carData = [
@@ -2524,7 +2511,15 @@
       [energyLabel, energyVal, c.est],
       ["Привід", driveUa(c.drive) || dash],
       ["Коробка", gearOf(c) === "Не вказано" ? dash : gearOf(c)],
-      ["Двигун", c.engine || dash],
+      // power has its own row above, so a range of power in the engine line («1.4 бензин 75–122 к.с.») only confuses
+      [
+        "Двигун",
+        (c.hp > 0
+          ? String(c.engine || "")
+              .replace(/,?\s*\d+(?:\s*[–-]\s*\d+)?\s*к\.\s*с\.?/g, "")
+              .trim()
+          : c.engine) || dash
+      ],
       ["Батарея", c.batt > 0 ? plain(c.batt) + " кВт·год" : dash],
       [
         "Запас ходу",
@@ -2550,13 +2545,14 @@
     var ria = riaLinks(c);
     var q = encodeURIComponent(
       label(c)
-        .replace(/\(.*?\)/g, "")
+        .replace(/\([^()]*\)/g, "") // inner brackets first: «(2-ге покоління (A5))»
+        .replace(/\([^()]*\)/g, "")
         .replace(/\s+/g, " ")
         .trim()
     );
     $("dtBody").innerHTML =
       '<div class="dtbar"><span class="dtbn">' +
-      esc(label(c)) +
+      esc(shortName(c)) +
       '</span><button type="button" class="dtx" data-dt-close aria-label="Закрити">' +
       ico("x") +
       "</button></div>" +
@@ -2565,8 +2561,10 @@
       '</button><div class="head">' +
       carIcon(c.body, iconColor(c), c.size, null, 1.9) +
       '<div><h3 id="dtTitle"><span class="nmtext" title="Натисніть, щоб виділити назву">' +
-      esc(label(c)) +
-      '</span></h3><div class="tags"><span class="tag">' +
+      esc(shortName(c)) +
+      "</span>" +
+      (nameSub(c) ? '<span class="dtsub">' + esc(nameSub(c)) + "</span>" : "") +
+      '</h3><div class="tags"><span class="tag">' +
       esc(classLabel(c)) +
       '</span><span class="tag">' +
       fuelHtml(c.fuel, fuelLabel(c)) +
@@ -2574,11 +2572,11 @@
       esc(label(c)) +
       '">' +
       ico("copy") +
-      '<span class="cl">Копіювати назву</span></button><button type="button" class="copy ib" data-copy="' +
-      esc(carUrl(c)) +
-      '" title="Скопіювати посилання на цю версію">' +
-      ico("link") +
-      '<span class="cl">Копіювати посилання</span></button>' +
+      '<span class="cl">Копіювати назву</span></button><button type="button" class="copy ib shcar" data-share-car="' +
+      esc(c.id) +
+      '" title="Надіслати цю версію з її вартістю на рік">' +
+      ico("share") +
+      '<span class="cl">Поділитися</span></button>' +
       "</div>" +
       '</div></div><div class="dtcols"><div class="dtl">' +
       pickerHtml(c) +
@@ -2610,7 +2608,7 @@
         ? '<button type="button" class="tocmp" data-goto="compare" data-dt-close>Перейти до порівняння →</button>'
         : "") +
       "</div>" +
-      '</div><div class="dtr"><h4>Авто</h4><ul class="specs">' +
+      '</div><div class="dtr"><h4 class="dtcar">Авто</h4><ul class="specs dtcar">' +
       carData
         .map(function (sp) {
           return (
@@ -2625,7 +2623,7 @@
         })
         .join("") +
       "</ul>" +
-      '<p class="links">' +
+      '<p class="links dtcar">' +
       ria
         .map(function (l) {
           return (
@@ -2644,29 +2642,13 @@
       hq("total") +
       '</h4><div class="rbar">' +
       bar +
-      '</div><ul class="rows">' +
+      "</div>" +
       rows +
-      "</ul>" +
-      '<ul class="specs">' +
-      specs
-        .map(function (sp) {
-          return (
-            "<li>" +
-            esc(sp[0]) +
-            (SPEC_HELP[sp[0]] ? hq(SPEC_HELP[sp[0]]) : /^Ціна через/.test(sp[0]) ? hq("dep") : "") +
-            "<strong>" +
-            esc(sp[1]) +
-            estNote(sp[2]) +
-            "</strong></li>"
-          );
-        })
-        .join("") +
-      "</ul>" +
       (gboRow ? '<p class="gborow"><strong>ГБО' + hq("gbo") + "</strong> " + esc(gboRow) + "</p>" : "") +
       (NOTES[c.id] ? '<p class="notes">' + esc(NOTES[c.id]) + "</p>" : "") +
       "</div></div>" +
       similarHtml(c) +
-      '<div class="f dttags"><label for="dtTags">Ваші теги <span class="muted">— Enter або кома, щоб додати</span></label>' +
+      '<div class="f dttags"><label for="dtTags">Ваші теги <span class="muted thint">— Enter або кома, щоб додати</span></label>' +
       tagEditor(c) +
       "</div>";
     var dlg = $("details");
@@ -2679,10 +2661,18 @@
     } catch (e) {}
     if (dlg.showModal && !dlg.open) dlg.showModal();
     else dlg.setAttribute("open", "");
+    dtScrolled();
   }
+  // on a phone the name sits in the top strip only once the big title has scrolled away, so it is never shown twice
+  function dtScrolled() {
+    var dlg = $("details"),
+      h = dlg.querySelector(".head");
+    dlg.classList.toggle("scrolled", !!h && dlg.scrollTop > h.offsetTop + h.offsetHeight - 40);
+  }
+  $("details").addEventListener("scroll", dtScrolled, { passive: true });
 
   // ---- similar cars: same kind of car at a similar price and power ----
-  var SIZE_ORDER = { small: 0, compact: 1, mid: 2, large: 3, offroad: 3 };
+  var SIMILAR_SIZE_ORDER = { small: 0, compact: 1, mid: 2, large: 3, offroad: 3 };
   function fuelGroup(f) {
     return f === "ev" ? "ev" : f === "phev" ? "phev" : "ice";
   }
@@ -2719,6 +2709,14 @@
   }
   function genOf(c) {
     return c.gen || "";
+  }
+  // the card's heading on two lines: «Skoda Octavia 2008» and under it «1.4 бензин · 2-ге покоління (A5)»
+  // instead of one long name with brackets inside brackets (Mobile First audit, Dec 2026)
+  function shortName(c) {
+    return c.brand && c.model ? modelInfo(c).model + (c.year > 0 ? " " + c.year : "") : label(c);
+  }
+  function nameSub(c) {
+    return c.brand && c.model ? [c.mod || "", genUa(genOf(c))].filter(Boolean).join(" · ") : "";
   }
   // AUTO.RIA names generations in the genitive («1-го покоління»); a chip reads better in the nominative («1-ше покоління»)
   function genUa(g) {
@@ -2792,17 +2790,25 @@
   function modKey(c) {
     return [modelInfo(c).ver, c.fuel, c.hp || 0, gearOf(c), c.drive || "", c.body].join("|");
   }
+  // what every version in the list shares is not repeated in each chip: the body only on the versions whose body is
+  // not the usual one («· універсал»), the gearbox only when the versions differ in it
   function modLabel(c, pool) {
-    var bodies = {};
+    var bodies = {},
+      gears = {};
     pool.forEach(function (o) {
-      bodies[o.body] = 1;
+      bodies[o.body] = (bodies[o.body] || 0) + 1;
+      gears[gearOf(o)] = 1;
     });
+    var usual = Object.keys(bodies).sort(function (a, b) {
+      return bodies[b] - bodies[a];
+    })[0];
     var g = gearOf(c),
       p = [modelInfo(c).ver || String(c.engine || "").split(",")[0] || FUELS[c.fuel]];
-    if (g !== "Не вказано" && !/^Без коробки/.test(g)) p.push(g.toLowerCase());
+    if (g !== "Не вказано" && !/^Без коробки/.test(g) && (pool.length < 2 || Object.keys(gears).length > 1))
+      p.push(g.toLowerCase());
     if (c.hp > 0) p.push(c.hp + " к.с.");
     if (/^(AWD|4WD)$/i.test(c.drive || "")) p.push("повний привід");
-    if (Object.keys(bodies).length > 1) p.push((BODIES[c.body] || c.body).toLowerCase());
+    if (Object.keys(bodies).length > 1 && c.body !== usual) p.push((BODIES[c.body] || c.body).toLowerCase());
     return p.join(" · ");
   }
   var PICK_DIMS = [
@@ -2905,9 +2911,9 @@
           }),
           pHi = Math.max.apply(null, prc);
         html +=
-          '<div class="ychart"><span class="lbl">Рік <small>стовпчик — ціна покупки; під роком — вартість на рік, ' +
+          '<div class="ychart"><span class="lbl">Рік <small>ціна, ' +
           esc(kUnit) +
-          '; зелений — найдешевший у володінні</small></span><div class="ybars">' +
+          '; <b class="lowk">зелений</b> — найдешевший у володінні</small></span><div class="ybars">' +
           vals
             .map(function (v, i) {
               var h = pHi > 0 ? (Math.max(prc[i], 0) / pHi) * 100 : 0;
@@ -2951,7 +2957,29 @@
             return first(v).fuel !== first(vals[0]).fuel;
           }),
         lastF = null;
+      // on a phone each choice is one line with the current pick; a tap opens the full list (Mobile First, Dec 2026)
+      var co = groups[cur] ? first(cur) : c,
+        curLbl = d.k === "gen" ? cur || otherGenLabel(groups[cur] || [c], pool) : modLabel(co, compat);
       html +=
+        '<details class="vsel"' +
+        '><summary><span class="vsl">' +
+        d.t +
+        '</span><span class="vsv">' +
+        esc(curLbl) +
+        (d.k === "gen"
+          ? "<small>" +
+            esc(
+              yearSpan(
+                modelCars(c).filter(function (x) {
+                  return genOf(x) === cur;
+                })
+              )
+            ) +
+            "</small>"
+          : "") +
+        '</span><span class="vsn">' +
+        vals.length +
+        '</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>' +
         '<div class="chips vpick' +
         (fuelHead ? " vgrouped" : "") +
         '"><span class="lbl">' +
@@ -3004,7 +3032,7 @@
             );
           })
           .join("") +
-        "</div>";
+        "</div></details>";
       prev.push(d);
     });
     var best = pool.slice().sort(function (a, b) {
@@ -3089,7 +3117,7 @@
       mk = modelKey(c),
       seen = {};
     var len0 = c.len > 0 ? c.len : null,
-      sz = SIZE_ORDER[c.size];
+      sz = SIMILAR_SIZE_ORDER[c.size];
     var pool = state.cars.filter(function (o) {
       return o.id !== c.id && o.body === c.body && o.value > 0 && modelKey(o) !== mk;
     });
@@ -3101,7 +3129,10 @@
         if (len0 && o.len > 0) d += ((4 * Math.abs(o.len - len0)) / len0) * 4;
         else
           d +=
-            1.2 * Math.abs((SIZE_ORDER[o.size] === undefined ? 1 : SIZE_ORDER[o.size]) - (sz === undefined ? 1 : sz));
+            1.2 *
+            Math.abs(
+              (SIMILAR_SIZE_ORDER[o.size] === undefined ? 1 : SIMILAR_SIZE_ORDER[o.size]) - (sz === undefined ? 1 : sz)
+            );
         if (c.hp > 0 && o.hp > 0) d += 2 * Math.abs(Math.log(o.hp / c.hp));
         else d += 0.5;
         if (c.acc > 0 && o.acc > 0) d += 1.5 * Math.abs(Math.log(o.acc / c.acc));
@@ -3133,8 +3164,7 @@
       sim
         .map(function (o) {
           var x = calc(o),
-            g = genOf(o),
-            meta = [g, modLabel(o, [o]), priceOf(o) + " покупка"].filter(Boolean).join(", ");
+            meta = modLabel(o, [o]);
           return (
             '<li class="mrow"><button type="button" class="row" data-select="' +
             esc(o.id) +
@@ -3149,15 +3179,19 @@
             esc(pm(x.total)) +
             "<small>" +
             perU() +
-            "</small></span></li>"
+            '</small><small class="buy">' +
+            esc(priceOf(o)) +
+            " покупка</small></span></li>"
           );
         })
         .join("") +
       "</ul>"
     );
   }
+  // a shared car goes to its model page: messengers show the model and its cost there, and the page opens this version
+  // ("?s=car" is counted on that page, as it is here for older "?s=car#car=…" links)
   function carUrl(c) {
-    return location.origin + location.pathname + "#car=" + encodeURIComponent(c.id);
+    return modelPageUrl(c, "car");
   }
   function closeDetails() {
     var dlg = $("details");
@@ -3171,6 +3205,10 @@
   var droppingCard = false;
   // a card opened from a link has no step of its own to go back to (dt:2), so closing it only rewrites the address
   function dropCardStep() {
+    if (keepCardStep) {
+      keepCardStep = false;
+      return;
+    }
     try {
       if (history.state && history.state.dt === 2) {
         history.replaceState(null, "", "#" + (typeof curTab === "string" && curTab ? curTab : "browse"));
@@ -3360,6 +3398,18 @@
   function numOf(x) {
     var n = parseFloat(x);
     return isFinite(n) ? n : 0;
+  }
+  // number fields are plain text with a numeric keyboard: a comma and a dot both mean the decimal point
+  // (type="number" silently drops the comma, so «1,8» became 18), spaces between thousands are ignored
+  function numIn(x) {
+    var t = String(x == null ? "" : x)
+      .replace(/[\s\u00A0\u202F]/g, "")
+      .replace(",", ".");
+    if (!/^\d*\.?\d*$/.test(t) || !/\d/.test(t)) return NaN;
+    return parseFloat(t);
+  }
+  function numOut(v) {
+    return String(v).replace(".", ",");
   }
   function plain(n) {
     return Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100).replace(".", ",");
@@ -3815,10 +3865,16 @@
   var SEGS = [
     { k: "energy", name: "Пальне чи зарядка", c: "var(--seg-fuel)", h: "energy" },
     { k: "svc", name: "ТО, ремонти й шини", c: "var(--seg-svc)", h: "svc" },
-    { k: "fees", name: "Страховка, податок, паркування та інше", c: "var(--seg-run)", h: "fees" },
+    {
+      k: "fees",
+      name: "Страховка, податок, паркування та інше",
+      sh: "Страховка й податки",
+      c: "var(--seg-run)",
+      h: "fees"
+    },
     { k: "depYr", name: "Знецінення", c: "var(--seg-dep)", h: "dep" },
-    { k: "opp", name: "Недоотриманий дохід від грошей", c: "var(--seg-opp)", h: "opp" },
-    { k: "extra", name: "Разові витрати: купівля й продаж", c: "var(--seg-loan)", h: "extra" }
+    { k: "opp", name: "Недоотриманий дохід від грошей", sh: "Втрачений дохід", c: "var(--seg-opp)", h: "opp" },
+    { k: "extra", name: "Разові витрати: купівля й продаж", sh: "Купівля й продаж", c: "var(--seg-loan)", h: "extra" }
   ];
 
   // ---- filtering ----
@@ -4364,23 +4420,100 @@
       : f.q
         ? vis + " з " + nOther + " " + plural(nOther, "модель", "моделі", "моделей")
         : "усі " + nOther + " " + plural(nOther, "модель", "моделі", "моделей");
-    var any = n > 0 || !!f.q;
+    $("fdone").textContent = "Показати " + vis + " " + plural(vis, "модель", "моделі", "моделей");
+    filtersStale = false;
+    renderFilterBar();
+  }
+  var filtersStale = false;
+  // the price chips stand outside the filter sheet, under the search box (Dec 2026: instead of the «Що взяти за мої гроші» panel);
+  // while the sheet is closed on a phone they are drawn without counts, which only the full renderFilters() works out
+  function renderPriceBar() {
+    var f = state.filter,
+      html =
+        '<span class="lbl">Ціна</span><button type="button" data-f="price" data-v="all" aria-pressed="' +
+        (f.price.length === 0) +
+        '">Усі</button>';
+    priceBands().forEach(function (b, i) {
+      html +=
+        '<button type="button" data-f="price" data-v="' +
+        i +
+        '" aria-pressed="' +
+        (f.price.indexOf(String(i)) >= 0) +
+        '">' +
+        esc(b[0]) +
+        "</button>";
+    });
+    $("priceFilter").innerHTML = html;
+  }
+  // what shows outside the filter sheet: the count on «Фільтри», the reset buttons and the search box
+  function renderFilterBar() {
+    var f = state.filter,
+      n = activeFilterCount(),
+      any = n > 0 || !!f.q;
     document.querySelectorAll("[data-freset]").forEach(function (b) {
       b.hidden = b.closest(".fdone") ? n === 0 : !any;
       if (!b.closest(".fdone")) setText(b.querySelector("span") || b, resetLabel());
     });
-    $("fbtnN").textContent = n ? String(n) : "";
-    $("fbtn").classList.toggle("on", n > 0);
-    $("fdone").textContent = "Показати " + vis + " " + plural(vis, "модель", "моделі", "моделей");
+    // the badge counts only what is inside the sheet; price chips stand outside it
+    var nIn = n - (f.price.length ? 1 : 0);
+    $("fbtnN").textContent = nIn ? String(nIn) : "";
+    $("fbtn").classList.toggle("on", nIn > 0);
+    // while searching, the phone hides what stands between the search box and the results (UX.md, «Телефон»)
+    document.body.classList.toggle("searching", !!f.q);
+    document.body.classList.toggle("filtered", n > 0);
+    renderApplied();
     if ($("q").value.trim() !== f.q && document.activeElement !== $("q")) $("q").value = f.q;
     $("qx").hidden = !$("q").value; // never rewrite the box while someone is typing in it
+  }
+
+  // the chosen filters under the search box, each removable with one tap (shown on phones, where the filter sheet is closed)
+  function renderApplied() {
+    var box = $("fapplied");
+    if (!box) return;
+    var pb = priceBands(),
+      names = {
+        fuel: FUELS,
+        body: BODY_F,
+        size: SIZE_F,
+        brand: BRANDS,
+        price: pb.map(function (b) {
+          return b[0];
+        }),
+        acc: ACC_BANDS.map(function (b) {
+          return b[0];
+        })
+      },
+      html = "";
+    // price is left out: its chips sit right above, always in view
+    ["fuel", "body", "size", "brand", "acc", "tags"].forEach(function (k) {
+      (state.filter[k] || []).forEach(function (v) {
+        var t = (names[k] && names[k][v]) || v;
+        if (k === "brand" && v === "Other") t = "Інші марки";
+        html +=
+          '<button type="button" data-f="' +
+          k +
+          '" data-v="' +
+          esc(v) +
+          '" aria-label="' +
+          esc("Прибрати фільтр: " + t) +
+          '">' +
+          esc(t) +
+          ico("x") +
+          "</button>";
+      });
+    });
+    box.innerHTML = html;
+    box.hidden = !html;
   }
 
   // ---- controls ----
   function fillShared() {
     SHARED_IDS.forEach(function (k) {
       if (k === "night") $(k).checked = +state.shared[k] === 1;
-      else $(k).value = toShown(k, state.shared[k]);
+      else if ($(k).hasAttribute("data-num")) {
+        if (document.activeElement !== $(k)) $(k).value = numOut(toShown(k, state.shared[k]));
+        numWarn(k);
+      } else $(k).value = toShown(k, state.shared[k]);
     });
     $("currency").value = cur();
     fillUnits();
@@ -4545,7 +4678,9 @@
         esc(c.year || "") +
         "</span>" +
         tagChips(c) +
-        '<span class="meta">' +
+        '<span class="meta"><span class="yrm">' +
+        esc(c.year || "") +
+        " · </span>" +
         meta +
         "</span></span></button>" +
         priceCell(priceOf(c), lastResults[c.id] ? pm(lastResults[c.id].total) + perU() : "") +
@@ -4613,18 +4748,29 @@
               ? hps[0]
               : Math.min.apply(null, hps) + "–" + Math.max.apply(null, hps)) + " к.с."
           : "";
+      // each part in its own span: on a phone the count of versions and the power are left out, so the line fits (Mobile First)
       var meta = (
         one
-          ? [esc(classLabel(c)), fuelHtml(c.fuel, fuelLabel(c)), esc(perfText(c))]
+          ? [
+              ["", classHtml(c)],
+              ["", fuelHtml(c.fuel, fuelLabel(c))],
+              ["mx", esc(perfText(c))]
+            ]
           : [
-              esc(vs.length + " " + plural(vs.length, "версія", "версії", "версій")),
-              esc(classLabel(c)),
-              fuels.join(" / "),
-              esc(hpT)
+              ["mx", esc(vs.length + " " + plural(vs.length, "версія", "версії", "версій"))],
+              ["", classHtml(c)],
+              // several fuels: on a phone only their dots, the names stay for screen readers
+              [fuels.length > 1 ? "fmany" : "", fuels.join('<i class="fsep"> / </i>')],
+              ["mx", esc(hpT)]
             ]
       )
-        .filter(Boolean)
-        .join(", ");
+        .filter(function (p) {
+          return p[1];
+        })
+        .map(function (p, i) {
+          return '<span class="mp' + (p[0] ? " " + p[0] : "") + '">' + (i ? "<i>, </i>" : "") + p[1] + "</span>";
+        })
+        .join("");
       var ed = vs.some(function (o) {
         return o.id === state.editing;
       });
@@ -4653,7 +4799,9 @@
         "</span>" +
         badge +
         modelTags(vs) +
-        '<span class="meta">' +
+        '<span class="meta"><span class="yrm">' +
+        esc(yearSpan(vs)) +
+        " · </span>" +
         meta +
         "</span></span></button>" +
         priceCell(
@@ -4716,17 +4864,20 @@
         "</button></div>"
       );
     }
-    setText(
-      $("restCount"),
-      models.length +
-        (models.length !== nModels ? " з " + nModels : "") +
-        " " +
-        plural(nModels, "модель", "моделі", "моделей") +
-        " · " +
-        match.length.toLocaleString("uk-UA") +
-        " " +
-        plural(match.length, "версія", "версії", "версій")
-    );
+    var cntHtml =
+      esc(
+        models.length +
+          (models.length !== nModels ? " з " + nModels : "") +
+          " " +
+          plural(nModels, "модель", "моделі", "моделей")
+      ) +
+      '<span class="cntv"> · ' +
+      esc(match.length.toLocaleString("uk-UA") + " " + plural(match.length, "версія", "версії", "версій")) +
+      "</span>";
+    if ($("restCount").getAttribute("data-h") !== cntHtml) {
+      $("restCount").setAttribute("data-h", cntHtml);
+      $("restCount").innerHTML = cntHtml;
+    }
     var shown = restShown,
       page = entries.slice(0, shown),
       nS = 0;
@@ -4865,7 +5016,9 @@
             function (v) {
               return money(v);
             },
-            "low"
+            "low",
+            false,
+            g.sh
           ];
         })
       )
@@ -4942,10 +5095,12 @@
             iconFor(c) +
             '<button type="button" class="nm" data-select="' +
             esc(c.id) +
-            '">' +
+            '" title="' +
             esc(label(c)) +
+            '">' +
+            esc(shortName(c)) +
             "</button><small>" +
-            esc(classLabel(c)) +
+            esc(c.brand && c.model && c.mod ? c.mod : classLabel(c)) +
             "</small>" +
             "</th>"
           );
@@ -4954,7 +5109,8 @@
       "</tr>";
     var body = rows
       .map(function (r) {
-        if (r[0] === "sec") return '<tr class="sec"><td colspan="' + (cars.length + 1) + '">' + r[1] + "</td></tr>";
+        if (r[0] === "sec")
+          return '<tr class="sec"><td colspan="' + (cars.length + 1) + '"><span>' + r[1] + "</span></td></tr>";
         var vals = cars.map(function (c, i) {
           return r[1](c, R[i]);
         });
@@ -4970,7 +5126,7 @@
         }
         return (
           "<tr><td>" +
-          esc(r[0]) +
+          (r[5] ? '<span class="lnm">' + esc(r[0]) + '</span><span class="snm">' + esc(r[5]) + "</span>" : esc(r[0])) +
           "</td>" +
           vals
             .map(function (v, vi) {
@@ -4985,7 +5141,7 @@
       })
       .join("");
     $("starCmp").innerHTML =
-      '<div class="cmpwrap"><table class="cmp"><colgroup><col>' +
+      '<p class="cmpmore" hidden></p><div class="cmpwrap"><table class="cmp"><colgroup><col>' +
       cars
         .map(function () {
           return "<col>";
@@ -4996,6 +5152,40 @@
       "</thead><tbody>" +
       body +
       "</tbody></table></div>";
+    cmpMore();
+  }
+  // a table wider than the phone: the edge fades and a line says how many cars are still to the right
+  // (NN/g, «Mobile Tables»: show that the content goes on), until the table is scrolled to its end
+  function cmpMore() {
+    var w = document.querySelector("#starCmp .cmpwrap"),
+      p = document.querySelector("#starCmp .cmpmore");
+    if (!w || !p) return;
+    if (!w._ro && window.ResizeObserver) {
+      // the table is often drawn while «Порівняння» is hidden; measure again once it has a size
+      w._ro = new ResizeObserver(function () {
+        cmpMore();
+      });
+      w._ro.observe(w);
+    }
+    if (!w.clientWidth) return;
+    var cols = w.querySelectorAll("thead th:not(:first-child)"),
+      right = w.getBoundingClientRect().right,
+      hid = 0;
+    for (var i = 0; i < cols.length; i++) if (cols[i].getBoundingClientRect().left + 24 > right) hid++;
+    var more = w.scrollLeft + w.clientWidth < w.scrollWidth - 4;
+    w.classList.toggle("more", more);
+    p.hidden = !hid;
+    p.textContent = hid ? "Гортайте таблицю вбік: ще " + hid + " авто →" : "";
+    if (!w._more) {
+      w._more = 1;
+      w.addEventListener(
+        "scroll",
+        function () {
+          cmpMore();
+        },
+        { passive: true }
+      );
+    }
   }
 
   // ---- ranking ----
@@ -5016,8 +5206,6 @@
         .concat([Infinity])
     );
     var yrs = yearsUa(state.shared.years);
-    $("rankSub").textContent = "";
-    $("rankCount").textContent = sel.length ? sel.length + " авто" : "";
     if (!sel.length) {
       $("rank").innerHTML = '<div class="empty">Відкрийте модель у каталозі й додайте версії до порівняння.</div>';
       $("segLegend").innerHTML = "";
@@ -5115,6 +5303,403 @@
         "</span></li>"
       );
     }).join("");
+  }
+
+  // ---- verdict: the comparison in one plain sentence, and a picture of it to send ----
+  // names short enough for a sentence, but never two cars with the same name: then the year, then the engine or fuel
+  function shortNames(cars) {
+    var keyF = [
+      function (c) {
+        return modelInfo(c).model;
+      },
+      function (c) {
+        return modelInfo(c).model + " " + (c.year || "");
+      },
+      function (c) {
+        return c.name;
+      },
+      function (c) {
+        return label(c);
+      }
+    ];
+    var out = {};
+    cars.forEach(function (c) {
+      for (var i = 0; i < keyF.length; i++) {
+        var nm = keyF[i](c),
+          same = cars.filter(function (o) {
+            return keyF[i](o) === nm;
+          }).length;
+        if (same === 1 || i === keyF.length - 1) {
+          out[c.id] = nm;
+          break;
+        }
+      }
+    });
+    return out;
+  }
+  // each cost as the image legend names it, and as a sentence says it («економить на …»)
+  var SEG_WHY = {
+    energy: ["пальне", "на пальному чи зарядці"],
+    svc: ["ТО й ремонти", "на ТО, ремонтах і шинах"],
+    fees: ["страховка й податок", "на страховці, податку й паркуванні"],
+    depYr: ["знецінення", "на знеціненні"],
+    opp: ["дохід від грошей", "на недоотриманому доході від грошей"],
+    extra: ["купівля й продаж", "на разових витратах при купівлі й продажу"]
+  };
+  // returns { head, why, more } in plain words, or null when there is nothing to compare
+  function verdictOf(sel, results) {
+    var cars = sel
+      .filter(function (c) {
+        return results[c.id] && isFinite(results[c.id].total);
+      })
+      .sort(function (a, b) {
+        return results[a.id].total - results[b.id].total;
+      });
+    if (cars.length < 2) return null;
+    var nm = shortNames(cars),
+      a = cars[0],
+      b = cars[1],
+      z = cars[cars.length - 1],
+      ra = results[a.id],
+      rb = results[b.id],
+      d = rb.total - ra.total,
+      N = state.shared.years > 0 ? state.shared.years : 1,
+      out = { cheap: a.id };
+    // under 3% (or under $50 a year) the difference is smaller than what the estimate can tell apart
+    if (d < Math.max(50, rb.total * 0.03)) {
+      out.head = nm[a.id] + " і " + nm[b.id] + " обійдуться майже однаково: різниця лише " + pm(d) + " " + perW() + ".";
+      out.tie = true;
+    } else {
+      out.head = nm[a.id] + " обійдеться на " + pm(d) + " " + perW() + " дешевше, ніж " + nm[b.id] + ".";
+      if (N > 1) out.head += " За " + yearsUa(N) + " володіння це " + money(d * N) + ".";
+      // the one cost that makes most of the difference, and the biggest one that pulls the other way
+      var by = SEGS.map(function (sg) {
+        return { k: sg.k, v: (rb[sg.k] || 0) - (ra[sg.k] || 0) };
+      });
+      var plus = by.slice().sort(function (x, y) {
+          return y.v - x.v;
+        })[0],
+        minus = by.slice().sort(function (x, y) {
+          return x.v - y.v;
+        })[0];
+      var why = [];
+      if (plus.v > 0) why.push("Найбільше економить " + SEG_WHY[plus.k][1] + ": " + pm(plus.v) + " " + perW());
+      if (minus.v < -Math.max(30, d * 0.2)) why.push("хоча " + SEG_WHY[minus.k][1] + " втрачає " + pm(-minus.v));
+      // the cheaper car to own is often the dearer one to buy: say so, it is the point of the whole site
+      var dv = a.value - b.value;
+      if (dv > Math.max(500, b.value * 0.05))
+        why.push((why.length ? "і " : "Хоча ") + "купити його на " + shortMoney(dv) + " дорожче");
+      if (why.length) out.why = why.join(", ") + ".";
+    }
+    if (cars.length > 2) {
+      var dz = results[z.id].total - ra.total;
+      out.more = "Найдорожче з " + cars.length + " — " + nm[z.id] + ": +" + pm(dz) + " " + perW() + ".";
+    }
+    return out;
+  }
+  function renderVerdict(results) {
+    var el = $("cmpVerdict");
+    if (!el) return;
+    var v = verdictOf(selectedCars(), results);
+    el.hidden = !v;
+    if (!v) return (el.innerHTML = "");
+    el.className = "verdict" + (v.tie ? " tie" : "");
+    var hs = v.head.split(". "),
+      rest = (hs.slice(1).join(". ") + " " + (v.why || "")).trim();
+    el.innerHTML =
+      '<b class="vh">' +
+      esc(hs[0].replace(/\.$/, "") + ".") +
+      "</b>" +
+      (rest || v.more
+        ? '<details class="vwhy"><summary>Чому так</summary>' +
+          (rest ? '<span class="vw">' + esc(rest) + "</span>" : "") +
+          (v.more ? ' <span class="vm">' + esc(v.more) + "</span>" : "") +
+          "</details>"
+        : "") +
+      // one picture link: «Поділитися» on a phone already sends the 4:5 picture, so there only the stories one is added;
+      // a computer has no share menu, so there it is the 4:5 picture to download
+      (matchMedia("(pointer:coarse)").matches
+        ? '<span class="vimg"><button type="button" class="linkb" data-cmpimg="story">Картинка для сторіз</button></span>'
+        : '<span class="vimg"><button type="button" class="linkb" data-cmpimg="post">Завантажити картинку порівняння</button></span>');
+  }
+
+  // a picture of the comparison: the verdict, then a bar per car.
+  // "post": 1080×1350 (4:5), shown whole in messengers and in Facebook and Instagram feeds;
+  // "story": 1080×1920 (9:16) for Instagram, Facebook and Telegram stories, with the top and bottom 250 px kept clear for their buttons
+  function cssVar(n, fb) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    return v || fb;
+  }
+  function cmpCanvas(sel, results, story) {
+    var W = 1080,
+      H = story ? 1920 : 1350,
+      P = 72,
+      T = story ? 250 : P, // top of the content
+      B = story ? H - 250 : H - P, // bottom of the content
+      cv = document.createElement("canvas");
+    cv.width = W;
+    cv.height = H;
+    var g = cv.getContext("2d");
+    if (!g) return null;
+    var F = '"Archivo", "Helvetica Neue", Arial, sans-serif',
+      bg = cssVar("--brand-bg", "#14191e"),
+      ink = cssVar("--brand-ink", "#f4f1e6"),
+      muted = cssVar("--muted", "#a2abb3"),
+      acc = cssVar("--accent", "#e9b93a"),
+      track = cssVar("--track", "#2e3236"),
+      good = cssVar("--good", "#6db38a");
+    var segC = SEGS.map(function (sg) {
+      return cssVar(sg.c.replace(/^var\((.*)\)$/, "$1"), "#888");
+    });
+    function font(w, s) {
+      g.font = w + " " + s + "px " + F;
+    }
+    // wraps text into lines that fit `mw`; returns the y after the last line
+    function para(t, x, y, mw, lh, maxL) {
+      var words = t.split(" "),
+        line = "",
+        n = 0;
+      for (var i = 0; i < words.length; i++) {
+        var test = line ? line + " " + words[i] : words[i];
+        if (g.measureText(test).width > mw && line) {
+          if (maxL && n === maxL - 1) {
+            while (g.measureText(line + "…").width > mw) line = line.slice(0, -1);
+            g.fillText(line + "…", x, y);
+            return y + lh;
+          }
+          g.fillText(line, x, y);
+          y += lh;
+          n++;
+          line = words[i];
+        } else line = test;
+      }
+      if (line) g.fillText(line, x, y);
+      return y + lh;
+    }
+    function fit(t, mw) {
+      if (g.measureText(t).width <= mw) return t;
+      while (t.length > 1 && g.measureText(t + "…").width > mw) t = t.slice(0, -1);
+      return t + "…";
+    }
+    g.fillStyle = bg;
+    g.fillRect(0, 0, W, H);
+    // brand line: the gold mark and the name, like the site's header
+    g.fillStyle = acc;
+    g.fillRect(P, T, 14, 44);
+    font("800", 40);
+    g.fillStyle = ink;
+    g.textBaseline = "alphabetic";
+    g.fillText("ТачкоМетр", P + 30, T + 38);
+    font("500", 28);
+    g.fillStyle = muted;
+    g.textAlign = "right";
+    g.fillText("скільки авто коштує насправді", W - P, T + 36);
+    g.textAlign = "left";
+    var cars = sel
+        .filter(function (c) {
+          return results[c.id] && isFinite(results[c.id].total);
+        })
+        .sort(function (a, b) {
+          return results[a.id].total - results[b.id].total;
+        }),
+      v = verdictOf(cars, results),
+      nm = shortNames(cars),
+      y = T + (story ? 170 : 130);
+    font("800", 52);
+    g.fillStyle = ink;
+    y = para(v ? v.head.split(". ")[0].replace(/\.$/, "") + "." : "Вартість " + perW(), P, y, W - 2 * P, 64, 3);
+    var sub = v ? (v.head.split(". ").slice(1).join(". ") + " " + (v.why || "")).trim() : "";
+    if (sub) {
+      font("400", 30);
+      g.fillStyle = muted;
+      y = para(sub, P, y + 4, W - 2 * P, 40, 3);
+    }
+    y += 28;
+    // the rows: name, total, a stacked bar of what the money goes on, the purchase price
+    var shown = cars.slice(0, story ? 5 : 4),
+      maxT = Math.max.apply(
+        null,
+        shown
+          .map(function (c) {
+            return Math.max(results[c.id].total, 0);
+          })
+          .concat([1])
+      ),
+      footTop = B - 150,
+      rowH = Math.min(
+        shown.length < 4 ? 190 : 150,
+        Math.floor((footTop - y - (cars.length > shown.length ? 50 : 0)) / Math.max(shown.length, 1))
+      );
+    shown.forEach(function (c, i) {
+      var x = results[c.id],
+        top = y + i * rowH,
+        best = i === 0 && !(v && v.tie);
+      font("700", 34);
+      g.fillStyle = ink;
+      var amt = pm(x.total) + perU();
+      font("800", 38);
+      var aw = g.measureText(amt).width;
+      font("700", 34);
+      g.fillText(fit(label(c), W - 2 * P - aw - 30), P, top + 38);
+      font("800", 38);
+      g.fillStyle = best ? good : ink;
+      g.textAlign = "right";
+      g.fillText(amt, W - P, top + 40);
+      g.textAlign = "left";
+      var bw = W - 2 * P,
+        bh = 26,
+        by = top + 62,
+        full = (Math.max(x.total, 0) / maxT) * bw,
+        pos =
+          SEGS.reduce(function (a, sg) {
+            return a + Math.max(x[sg.k], 0);
+          }, 0) || 1,
+        bx = P;
+      g.fillStyle = track;
+      g.fillRect(P, by, bw, bh);
+      SEGS.forEach(function (sg, j) {
+        var w = (Math.max(x[sg.k], 0) / pos) * full;
+        g.fillStyle = segC[j];
+        g.fillRect(bx, by, w, bh);
+        bx += w;
+      });
+      font("400", 26);
+      g.fillStyle = muted;
+      var dlt = x.total - results[shown[0].id].total;
+      g.fillText(
+        priceOf(c) + " покупка" + (i > 0 && dlt >= 0.5 ? "   ·   +" + pm(dlt) + perU() + " до найдешевшого" : ""),
+        P,
+        by + bh + 36
+      );
+    });
+    if (cars.length > shown.length) {
+      font("400", 26);
+      g.fillStyle = muted;
+      g.fillText("і ще " + (cars.length - shown.length) + " авто за посиланням", P, y + shown.length * rowH + 24);
+    }
+    // legend, the assumptions the numbers depend on, and where to check them
+    var ly = footTop + 10,
+      lx = P;
+    font("400", 22);
+    SEGS.forEach(function (sg, j) {
+      var t = SEG_WHY[sg.k][0],
+        w = g.measureText(t).width + 40;
+      if (lx + w > W - P) {
+        lx = P;
+        ly += 34;
+      }
+      g.fillStyle = segC[j];
+      g.fillRect(lx, ly - 16, 18, 18);
+      g.fillStyle = muted;
+      g.fillText(t, lx + 26, ly);
+      lx += w + 14;
+    });
+    g.fillStyle = track;
+    g.fillRect(P, B - 70, W - 2 * P, 2);
+    font("400", 26);
+    g.fillStyle = muted;
+    g.fillText(
+      fmt(state.shared.km / 1000) +
+        " тис. км на рік · володіння " +
+        yearsUa(state.shared.years > 0 ? state.shared.years : 1),
+      P,
+      B - 22
+    );
+    font("700", 28);
+    g.fillStyle = acc;
+    g.textAlign = "right";
+    g.fillText("tachkometr.com.ua", W - P, B - 22);
+    g.textAlign = "left";
+    return cv;
+  }
+  // canvas → File without waiting: navigator.share needs the tap's user activation, which an async toBlob can outlive on iOS
+  function canvasFile(cv, name) {
+    try {
+      var u = cv.toDataURL("image/png"),
+        bin = atob(u.split(",")[1]),
+        arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new File([arr], name, { type: "image/png" });
+    } catch (e) {
+      return null;
+    }
+  }
+  // under the picture the message says the verdict, not the list of names the picture already shows
+  function imgText(fallback) {
+    var v = verdictOf(selectedCars(), lastResults || {});
+    return v ? v.head.split(". ")[0].replace(/\.$/, "") + ". Порахуйте свої авто в ТачкоМетрі:" : fallback;
+  }
+  function cmpImageName(story) {
+    return "tachkometr-porivnyannya" + (story ? "-storis" : "") + ".png";
+  }
+  function cmpImageFile(story) {
+    var cv = cmpCanvas(selectedCars(), lastResults || {}, story);
+    return cv ? canvasFile(cv, cmpImageName(story)) : null;
+  }
+  function cmpUrl(cars) {
+    return shareLink(
+      "share",
+      "compare=" +
+        cars
+          .map(function (c) {
+            return encodeURIComponent(c.id);
+          })
+          .join(",")
+    );
+  }
+  // Facebook and Instagram drop the text that comes with a picture, so the link also goes to the clipboard, ready to paste
+  function copyQuiet(t) {
+    copyText(
+      t,
+      function () {},
+      function () {}
+    );
+  }
+  // the one way the site copies: the clipboard when the browser allows it, otherwise `fail` (a prompt with the text, or a selection)
+  function copyText(t, ok, fail) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        return void navigator.clipboard.writeText(t).then(ok, fail);
+    } catch (e) {}
+    fail();
+  }
+  // the picture buttons under the verdict: the phone's share menu when it takes files, otherwise a download
+  function shareCmpImage(btn) {
+    var story = btn.getAttribute("data-cmpimg") === "story",
+      cars = selectedCars();
+    if (cars.length < 2 || btn._sharing) return;
+    var url = cmpUrl(cars);
+    copyQuiet(url);
+    gcEvent("share/compare-image-" + (story ? "story" : "post"), String(cars.length));
+    var done = function (t) {
+      confirmPress(btn, null, t);
+    };
+    var f =
+      navigator.share && navigator.canShare && matchMedia("(pointer:coarse)").matches ? cmpImageFile(story) : null;
+    if (f && navigator.canShare({ files: [f] })) {
+      btn._sharing = true;
+      navigator
+        .share({ files: [f], title: "Моя підбірка авто в ТачкоМетрі", text: imgText("") + " " + url })
+        .then(
+          function () {
+            done("Посилання теж скопійовано");
+          },
+          function () {}
+        )
+        .then(function () {
+          btn._sharing = false;
+        });
+      return;
+    }
+    var cv = cmpCanvas(cars, lastResults || {}, story);
+    if (!cv) return;
+    var l = document.createElement("a");
+    l.download = cmpImageName(story);
+    l.href = cv.toDataURL("image/png");
+    document.body.appendChild(l);
+    l.click();
+    l.remove();
+    done("Збережено, посилання скопійовано");
   }
 
   // ---- charts ----
@@ -5592,6 +6177,17 @@
     });
     return out.join("");
   }
+  // on a phone the characteristics profile is folded under one button: a radar on 330 px is hard to read and long
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".rshow");
+    if (!b) return;
+    var pn = b.closest(".rpanel"),
+      on = !pn.classList.contains("open");
+    pn.classList.toggle("open", on);
+    b.setAttribute("aria-expanded", String(on));
+    b.textContent = on ? "Сховати профіль" : "Показати профіль";
+    if (on) renderRadar(lastResults);
+  });
   function renderRadar(results) {
     var sel = sortCars(selectedCars(), results),
       all = selectedCars(),
@@ -5631,7 +6227,7 @@
         '" y="' +
         (cy - R * (0.06 + 0.94 * 0.5) - 3).toFixed(1) +
         '" style="font-size:' +
-        (narrow ? 15 : 9) +
+        (narrow ? 22 : 12) +
         'px">50%</text>'
     );
     pick.forEach(function (id) {
@@ -5848,13 +6444,19 @@
     if ($("bsort").value !== (state.filter.bsort || "pop")) $("bsort").value = state.filter.bsort || "pop";
     // only the visible tab is drawn; switching tabs calls render() again
     if (!$("pane-browse").hidden) {
-      renderFilters();
+      // on a phone the filter chips sit in a closed sheet: count them when the sheet opens, not on every redraw (the slowest part of the first load)
+      if (isSheet() && !$("filters").open) {
+        filtersStale = true;
+        renderPriceBar();
+        renderFilterBar();
+      } else renderFilters();
       renderList();
     }
     if (!$("pane-compare").hidden) {
       syncSegs();
       renderStarred(results);
       renderRanking(results);
+      renderVerdict(results);
       renderCumulative(results);
       renderRadar(results);
     }
@@ -5967,7 +6569,13 @@
       : "Не вдалося завантажити типові налаштування, тому використано вбудовані значення.";
     $("dataStatus").hidden = ok;
   }
-  var defsP = fetch("defaults.json", { cache: "no-cache" })
+  // index.html starts both downloads in <head>, so they run while app.js is still loading; plain fetch if it couldn't
+  var early = window.__tmEarly || {};
+  window.__tmEarly = null;
+  function earlyOr(p, url) {
+    return p && typeof p.then === "function" ? p : fetch(url, { cache: "no-cache" });
+  }
+  var defsP = earlyOr(early.defs, "defaults.json")
     .then(function (r) {
       return r.ok ? r.json() : null;
     })
@@ -5981,7 +6589,7 @@
       return r.text();
     });
   };
-  fetch("cars.min.json", { cache: "no-cache" })
+  earlyOr(early.cars, "cars.min.json")
     .then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
@@ -6043,15 +6651,6 @@
     });
     document.querySelectorAll("button[data-km]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(+b.getAttribute("data-km") === +sh.km));
-    });
-    document.querySelectorAll("#cmpBar [data-currency]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-currency") === cur()));
-    });
-    document.querySelectorAll("#cmpBar [data-period]").forEach(function (b) {
-      b.setAttribute(
-        "aria-pressed",
-        String(b.getAttribute("data-period") === (state.period === "month" ? "month" : "year"))
-      );
     });
   }
   function renderSettingsState(results) {
@@ -6154,11 +6753,126 @@
         state.shared.night = $(k).checked ? 1 : 0;
         render();
       });
-    else
+    else if ($(k).hasAttribute("data-num")) {
+      // a field being cleared to type a new number keeps the old value until a number is there
+      $(k).addEventListener("input", function () {
+        var v = numIn($(k).value);
+        if (!isFinite(v)) return;
+        state.shared[k] = fromShown(k, v);
+        numWarn(k);
+        render();
+      });
+      $(k).addEventListener("blur", function () {
+        $(k).value = numOut(toShown(k, state.shared[k]));
+        numWarn(k);
+      });
+    } else
       $(k).addEventListener("input", function () {
         state.shared[k] = fromShown(k, numOf($(k).value));
         render();
       });
+  });
+  // a number far above the usual one is most likely a slip (a lost comma, a digit too many): say so under the field,
+  // without blocking it
+  var NUM_HIGH = { km: 100000 };
+  function numWarn(k) {
+    var inp = $(k),
+      box = inp && inp.closest(".f");
+    if (!box) return;
+    var v = +state.shared[k],
+      d = +DEFAULTS.shared[k],
+      msg = "";
+    if (NUM_HIGH[k]) {
+      if (v > NUM_HIGH[k]) msg = "Понад " + fmt(NUM_HIGH[k]).replace(/,/g, "\u00A0") + " км на рік. Перевірте число.";
+    } else if (d > 0 && v >= d * 4) {
+      var n = Math.round(v / d),
+        w10 = n % 10,
+        w100 = n % 100;
+      msg =
+        "Це в " +
+        n +
+        (w10 === 1 && w100 !== 11 ? " раз" : w10 >= 2 && w10 <= 4 && (w100 < 12 || w100 > 14) ? " рази" : " разів") +
+        " більше за звичайне (" +
+        defShown(k) +
+        "). Перевірте кому.";
+    }
+    var w = box.querySelector(":scope > .numwarn");
+    if (!msg) {
+      if (w) w.remove();
+      return;
+    }
+    if (!w) {
+      w = document.createElement("p");
+      w.className = "numwarn";
+      w.setAttribute("role", "status");
+      box.appendChild(w);
+    }
+    w.textContent = msg;
+  }
+  // tapping a number field selects the whole number, so what you type replaces it instead of landing in front of it.
+  // Safari places the caret on mouseup, after focus, so the tap that focused the field selects once more there
+  var numTapped = null;
+  // Safari on iPhone ignores select() on a field it is focusing; setSelectionRange works there and everywhere else
+  function numSelectAll(t) {
+    try {
+      t.setSelectionRange(0, t.value.length);
+    } catch (er) {
+      t.select();
+    }
+  }
+  document.addEventListener("focusin", function (e) {
+    var t = e.target;
+    if (!t || !t.hasAttribute || !t.hasAttribute("data-num")) return;
+    numTapped = t;
+    var v0 = t.value;
+    t.setAttribute("data-v0", v0);
+    try {
+      numSelectAll(t);
+    } catch (er) {}
+    // again after the tap itself, which puts the caret where the finger was; not if typing has already begun
+    setTimeout(function () {
+      if (document.activeElement === t && t.value === v0) {
+        try {
+          numSelectAll(t);
+        } catch (er) {}
+      }
+    }, 0);
+  });
+  function numReselect(e, stop) {
+    var t = numTapped;
+    if (!t || e.target !== t || document.activeElement !== t) return;
+    if (t.selectionStart === t.selectionEnd && t.value === t.getAttribute("data-v0")) {
+      if (stop) e.preventDefault();
+      try {
+        numSelectAll(t);
+      } catch (er) {}
+    }
+  }
+  document.addEventListener("mouseup", function (e) {
+    numReselect(e, true);
+  });
+  document.addEventListener("click", function (e) {
+    numReselect(e, false);
+    if (e.target === numTapped) numTapped = null;
+  });
+  document.addEventListener("focusout", function (e) {
+    if (e.target === numTapped) numTapped = null;
+  });
+  // the first digit typed after the tap replaces the old number even where the browser kept the caret instead of
+  // the selection (Safari); starting with Backspace edits the number as usual
+  document.addEventListener("beforeinput", function (e) {
+    var t = e.target;
+    if (!t || !t.hasAttribute || !t.hasAttribute("data-num") || !t.hasAttribute("data-v0")) return;
+    var whole = t.selectionStart === 0 && t.selectionEnd === t.value.length;
+    var fresh = t.value === t.getAttribute("data-v0");
+    t.removeAttribute("data-v0");
+    if (e.inputType !== "insertText" || whole || !fresh || !e.data) return;
+    e.preventDefault();
+    t.value = e.data;
+    try {
+      t.setSelectionRange(t.value.length, t.value.length);
+    } catch (er) {}
+    t.dispatchEvent(new Event("input", { bubbles: true }));
   });
   $("currency").addEventListener("change", function () {
     if (!RATES[$("currency").value]) return;
@@ -6175,7 +6889,7 @@
         return c.id;
       });
     if (!ids.length) return;
-    var url = location.origin + location.pathname + "#compare=" + ids.map(encodeURIComponent).join(",");
+    var url = cmpUrl(cars);
     // the message names the cars, so whoever gets it sees it is a list of cars to look at, not an ad for the site
     var names =
       cars
@@ -6190,23 +6904,37 @@
       confirmPress(b, b.querySelector(".sl"), t);
     };
     var copy = function () {
-      if (navigator.clipboard && navigator.clipboard.writeText)
-        navigator.clipboard.writeText(url).then(
-          function () {
-            done("Скопійовано, надішліть посилання");
-          },
-          function () {
-            prompt("Посилання на вашу підбірку:", url);
-          }
-        );
-      else prompt("Посилання на вашу підбірку:", url);
+      copyText(
+        url,
+        function () {
+          gcEvent("shared/compare-copy", "Скопіювали посилання на підбірку");
+          done("Скопійовано, надішліть посилання");
+        },
+        function () {
+          prompt("Посилання на вашу підбірку:", url);
+        }
+      );
     };
     gcEvent("share/compare", String(ids.length));
     if (navigator.share && matchMedia("(pointer:coarse)").matches) {
       if (b._sharing) return;
       b._sharing = true;
+      // with a picture of the comparison when the phone can send files; some apps then drop `url`, so the link goes in the text too
+      var img = ids.length > 1 && navigator.canShare ? cmpImageFile(false) : null,
+        data =
+          img && navigator.canShare({ files: [img] })
+            ? { files: [img], title: "Моя підбірка авто в ТачкоМетрі", text: imgText(text) + " " + url }
+            : { title: "Моя підбірка авто в ТачкоМетрі", text: text, url: url };
+      if (data.files) {
+        gcEvent("share/compare-image", String(ids.length));
+        copyQuiet(url);
+      }
       navigator
-        .share({ title: "Моя підбірка авто в ТачкоМетрі", text: text, url: url })
+        .share(data)
+        .then(function () {
+          // the menu resolves only when a target was picked; closing it rejects with AbortError
+          gcEvent("shared/compare-app", "Надіслали підбірку через меню");
+        })
         .catch(function (e) {
           if (!e || e.name !== "AbortError") copy();
         })
@@ -6216,6 +6944,10 @@
       return;
     }
     copy();
+  });
+  $("cmpVerdict").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cmpimg]");
+    if (b) shareCmpImage(b);
   });
   $("carList").addEventListener("click", function (e) {
     var b = e.target.closest("[data-edit]");
@@ -6295,34 +7027,242 @@
       }
       return;
     }
+    var shb = t.closest("[data-share-car]");
+    if (shb) {
+      var shc = carById(shb.getAttribute("data-share-car"));
+      if (shc) shareCar(shc, shb);
+      return;
+    }
     var cb = t.closest("[data-copy]");
     if (cb) {
       var txt = cb.getAttribute("data-copy");
       var done = function () {
+        if (cb.hasAttribute("data-share")) track("shared/car-copy", carById(state.editing) || { id: "?" });
         confirmPress(cb, cb.querySelector(".cl"), "Скопійовано");
       };
-      if (navigator.clipboard && navigator.clipboard.writeText)
-        navigator.clipboard.writeText(txt).then(done, function () {
-          var r = document.createRange();
-          r.selectNodeContents(cb.previousSibling);
-          var sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(r);
-        });
-      else {
-        var r2 = document.createRange();
-        r2.selectNodeContents(cb.previousSibling);
-        var sel2 = window.getSelection();
-        sel2.removeAllRanges();
-        sel2.addRange(r2);
+      // without the clipboard the name is selected, so a long press or Ctrl+C copies it
+      copyText(txt, done, function () {
+        var r = document.createRange();
+        r.selectNodeContents(cb.previousSibling);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(r);
         try {
-          document.execCommand("copy");
-          done();
+          if (document.execCommand("copy")) done();
         } catch (err) {}
-      }
+      });
       return;
     }
   });
+  // ---- share one car ----
+  // the message carries the name and the yearly cost, so it reads as advice from a friend and the link has a reason to be opened;
+  // the link itself is only #car=<id>: whoever opens it sees the cost with their own settings
+  function shareCarText(c) {
+    var d = monthOf(c);
+    // the same words and rounding as the model page the link opens (sentSum in scripts/build_model_pages.js):
+    // dollars a year as everywhere on the site, hryvnias a month for the household budget
+    return (
+      label(c) +
+      " коштує ≈$" +
+      grp(fmt(Math.round((d.month * 12) / 10) * 10)) +
+      " на рік (≈" +
+      uah(d.month, 100) +
+      " на місяць) з усім: пальне, ремонти, страховка й знецінення (при " +
+      grp(fmt(d.km)) +
+      " км на рік). Порахуйте зі своїми цифрами в ТачкоМетрі:"
+    );
+  }
+  function shareCarUrl(c) {
+    return carUrl(c);
+  }
+  function wrapLines(g, text, maxW) {
+    var words = text.split(" "),
+      lines = [],
+      cur = "";
+    words.forEach(function (w) {
+      var t = cur ? cur + " " + w : w;
+      if (cur && g.measureText(t).width > maxW) {
+        lines.push(cur);
+        cur = w;
+      } else cur = t;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  // a square picture: name, the yearly cost, what it is made of, and the site's address; built on the phone, nothing is uploaded
+  // one picture for any car (1080×1350, 4:5, shown whole by messengers): the monthly cost in hryvnias, what is paid
+  // from the pocket and what is not seen, the mileage, the site; built synchronously, nothing is uploaded
+  function shareCarImage(c) {
+    var d = monthOf(c),
+      W = 1080,
+      H = 1350,
+      cv = document.createElement("canvas");
+    cv.width = W;
+    cv.height = H;
+    var g = cv.getContext("2d");
+    if (!g) return null;
+    var v = cssVar;
+    var F = '"Archivo", "Helvetica Neue", Arial, sans-serif',
+      acc = v("--accent", "#e9b93a"),
+      x0 = 84;
+    g.fillStyle = "#14191E";
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = acc;
+    g.fillRect(0, 0, W, 14);
+    g.textBaseline = "alphabetic";
+    g.font = "800 52px " + F;
+    g.fillStyle = "#fff";
+    g.fillText("Тачко", x0, 130);
+    var tw = g.measureText("Тачко").width;
+    g.fillStyle = acc;
+    g.fillText("Метр", x0 + tw, 130);
+    g.font = "500 30px " + F;
+    g.fillStyle = "#9aa3ab";
+    g.fillText(classLabel(c) + " · " + fuelLabel(c), x0, 178);
+    g.font = "700 54px " + F;
+    g.fillStyle = "#fff";
+    var y = 300;
+    wrapLines(g, label(c), W - 2 * x0)
+      .slice(0, 2)
+      .forEach(function (l) {
+        g.fillText(l, x0, y);
+        y += 66;
+      });
+    y += 30;
+    g.font = "500 40px " + F;
+    g.fillStyle = "#c9cfd5";
+    g.fillText("коштує власнику", x0, y);
+    y += 150;
+    g.font = "800 150px " + F;
+    g.fillStyle = acc;
+    var big = uah(d.month, 100).replace("\u00A0грн", "");
+    g.fillText(big, x0, y);
+    var bw = g.measureText(big).width;
+    g.font = "700 56px " + F;
+    g.fillText("грн", x0 + bw + 22, y);
+    y += 70;
+    g.font = "500 40px " + F;
+    g.fillStyle = "#c9cfd5";
+    g.fillText("на місяць · " + kmLine(d.km).replace(", ≈", " · ≈"), x0, y);
+    y += 80;
+    var rows = SEGS.map(function (sg) {
+        return { k: sg.k, c: sg.c, v: d.mo(sg.k) };
+      }),
+      pos =
+        rows.reduce(function (a, r) {
+          return a + r.v;
+        }, 0) || 1,
+      bx = x0,
+      colOf = function (r) {
+        return v(r.c.replace(/^var\((.*)\)$/, "$1"), "#888");
+      };
+    rows.forEach(function (r) {
+      var w = ((W - 2 * x0) * r.v) / pos;
+      g.fillStyle = colOf(r);
+      g.fillRect(bx, y, Math.max(w - 4, 0), 36);
+      bx += w;
+    });
+    y += 96;
+    var colW = (W - 2 * x0 - 60) / 2,
+      SHORT = {
+        energy: "Пальне",
+        svc: "ТО й ремонти",
+        fees: "Страховка й ін.",
+        depYr: "Знецінення",
+        opp: "Гроші в авто",
+        extra: "Купівля, продаж"
+      };
+    var col = function (title, sum, list, cx) {
+      var yy = y;
+      g.font = "700 34px " + F;
+      g.fillStyle = "#fff";
+      g.fillText(title + " " + uah(sum, 100), cx, yy);
+      yy += 58;
+      list.forEach(function (r) {
+        g.fillStyle = colOf(r);
+        g.beginPath();
+        g.arc(cx + 11, yy - 11, 11, 0, 7);
+        g.fill();
+        g.font = "500 30px " + F;
+        g.fillStyle = "#c9cfd5";
+        g.fillText(SHORT[r.k], cx + 36, yy);
+        g.textAlign = "right";
+        g.fillStyle = "#fff";
+        g.fillText(uah(r.v, 10), cx + colW, yy);
+        g.textAlign = "left";
+        yy += 50;
+      });
+    };
+    col("З кишені", d.pocket, rows.slice(0, 3), x0);
+    col("Невидимі", d.hidden, rows.slice(3), x0 + colW + 60);
+    y += 250;
+    g.font = "500 30px " + F;
+    g.fillStyle = "#9aa3ab";
+    g.fillText("Невидимі: авто дешевшає, а гроші в ньому не заробляють.", x0, y);
+    g.fillStyle = "#1f262d";
+    g.fillRect(0, H - 170, W, 170);
+    g.font = "700 44px " + F;
+    g.fillStyle = "#fff";
+    g.fillText("А скільки коштує ваше?", x0, H - 92);
+    g.font = "500 32px " + F;
+    g.fillStyle = acc;
+    g.fillText("tachkometr.com.ua", x0, H - 44);
+    return cv;
+  }
+  function shareCar(c, b) {
+    var url = shareCarUrl(c),
+      text = shareCarText(c),
+      el = b.querySelector(".cl"),
+      kind = "car";
+    var copy = function () {
+      var all = text + " " + url;
+      copyText(
+        all,
+        function () {
+          track("shared/" + kind + "-copy", c);
+          confirmPress(b, el, "Скопійовано, вставте в чат");
+        },
+        function () {
+          prompt("Скопіюйте й надішліть:", all);
+        }
+      );
+    };
+    if (!(navigator.share && matchMedia("(pointer:coarse)").matches)) {
+      track("share/" + kind, c);
+      copy();
+      return;
+    }
+    if (b._sharing) return;
+    b._sharing = true;
+    var send = function (files) {
+      var data = { title: label(c), text: text, url: url };
+      if (files && navigator.canShare && navigator.canShare({ files: files, text: text, url: url })) {
+        // several apps drop the separate url when a file comes with it, so the link goes into the text instead
+        data.files = files;
+        data.text = text + " " + url;
+        delete data.url;
+      }
+      track("share/" + kind + (data.files ? "-img" : ""), c);
+      navigator
+        .share(data)
+        .then(function () {
+          track("shared/" + kind + "-app", c);
+        })
+        .catch(function (e) {
+          if (!e || e.name !== "AbortError") copy();
+        })
+        .then(function () {
+          b._sharing = false;
+        });
+    };
+    // the picture is built synchronously (toDataURL, not toBlob): Safari opens the share sheet only straight from the tap
+    var cv = null;
+    try {
+      cv = window.File && navigator.canShare ? shareCarImage(c) : null;
+    } catch (e) {}
+    var f = cv && canvasFile(cv, "tachkometr-" + c.id + ".png");
+    send(f ? [f] : null);
+  }
   // tag editor: Enter, comma or Tab adds, Backspace on an empty field removes the last, × removes one
   function setTags(c, tags) {
     c.tags = parseTags(tags);
@@ -6478,11 +7418,18 @@
     }
     render();
   }
-  ["bodyFilter", "sizeFilter", "fuelFilter", "brandFilter", "priceFilter", "accFilter", "tagFilter"].forEach(
-    function (id) {
-      $(id).addEventListener("click", onFilterClick);
-    }
-  );
+  [
+    "bodyFilter",
+    "sizeFilter",
+    "fuelFilter",
+    "brandFilter",
+    "priceFilter",
+    "accFilter",
+    "tagFilter",
+    "fapplied"
+  ].forEach(function (id) {
+    $(id).addEventListener("click", onFilterClick);
+  });
   var RESET_HTML = $("reset").innerHTML,
     resetArm = null;
   $("reset").addEventListener("click", function () {
@@ -6569,7 +7516,8 @@
   document.querySelectorAll(".tabs [data-tab]").forEach(function (b) {
     b.addEventListener("click", function () {
       var t = b.getAttribute("data-tab");
-      if (t === curTab) window.scrollTo({ top: 0, behavior: glide() });
+      if (t === "settings" && t === curTab && document.body.classList.contains("howscreen")) closeHowScreen();
+      else if (t === curTab) window.scrollTo({ top: 0, behavior: glide() });
       else setTab(t);
     });
   });
@@ -6616,6 +7564,8 @@
     if (!state) return false;
     var h = location.hash.slice(1),
       m;
+    // «Моє авто» is gone: a link to someone's own car (#my=<id>~<thousand km>) sent earlier opens that car's card
+    if ((m = /^my=([^~]+)~\d+$/.exec(h))) h = "car=" + m[1];
     if ((m = /^car=(.+)$/.exec(h))) {
       var id = decodeURIComponent(m[1]);
       if (!carById(id)) return false;
@@ -6626,6 +7576,8 @@
       } catch (e) {}
       setTab("browse", true);
       openDetails(id);
+      if (shareTag) track("fromshare/" + shareTag, carById(id));
+      shareTag = "";
       return true;
     }
     if ((m = /^compare=(.+)$/.exec(h))) {
@@ -6656,6 +7608,8 @@
       } catch (e) {}
       setTab("compare", true);
       render();
+      if (shareTag) gcEvent("fromshare/" + shareTag, "Відкрили підбірку за посиланням");
+      shareTag = "";
       return true;
     }
     return false;
@@ -6665,6 +7619,51 @@
     .addEventListener("click", function () {
       if (!$("how").open) gcEvent("how/open", "Як ми рахуємо");
     });
+  // «Як ми рахуємо» opens as its own screen on every width: the rest of «Налаштування» steps aside, the heading stays on top
+  // with «‹ Налаштування», and Back closes it (UX.md, section 4)
+  function howScreen() {
+    var on = $("how").open;
+    if (document.body.classList.contains("howscreen") === on) return;
+    document.body.classList.toggle("howscreen", on);
+    if (on) window.scrollTo(0, 0);
+  }
+  $("how").addEventListener("toggle", function () {
+    howScreen();
+    var hs = history.state && history.state.how;
+    try {
+      if ($("how").open && !hs) history.pushState({ how: 1 }, "", location.href);
+      else if (!$("how").open && hs) history.back();
+    } catch (e) {}
+  });
+  window.addEventListener("popstate", function () {
+    if ($("how").open && !(history.state && history.state.how)) $("how").open = false;
+    // Back from «Як ми рахуємо» opened from a card lands on the card's step: the card opens again over its tab
+    if (!howFrom || (history.state && history.state.how)) return;
+    var f = howFrom;
+    howFrom = null;
+    setHowBack();
+    if (history.state && history.state.dt && carById(f.id)) {
+      if ($("how").open) $("how").open = false;
+      setTab(f.tab, true);
+      openDetails(f.id);
+    }
+  });
+  // on a phone «Як ми рахуємо» is a button at the top of «Налаштування»: the panel itself sits at the bottom
+  $("howJump").addEventListener("click", function () {
+    $("how").open = true;
+  });
+  // pressing «Налаштування» at the bottom while «Як ми рахуємо» fills the phone screen closes it, like a tab bar in an app
+  function closeHowScreen() {
+    if (howFrom) {
+      howFrom = null;
+      setHowBack();
+      try {
+        history.replaceState(null, "", "#settings");
+      } catch (e) {}
+    }
+    $("how").open = false;
+    window.scrollTo(0, 0);
+  }
 
   // ---- chart tooltips (hover with a mouse, tap on a phone) ----
   var tipEl = document.createElement("div");
@@ -6881,8 +7880,7 @@
     if (!tipSvg && tipEl.classList.contains("show") && e.target.closest && e.target.closest("[data-tip]"))
       placeTip(e.clientX, e.clientY);
   });
-  if (window.matchMedia && window.matchMedia("(max-width:699px) and (pointer:coarse)").matches)
-    $("filters").open = false;
+  if (window.matchMedia && window.matchMedia("(max-width:899px)").matches) $("filters").open = false;
   if (/[?&]debug\b/.test(location.search))
     window.__tm = {
       calc: calc,
@@ -6899,6 +7897,7 @@
     document.body.classList.toggle("fopen", $("filters").open);
   }
   $("fbtn").addEventListener("click", function () {
+    if (!$("filters").open && filtersStale && state) renderFilters();
     $("filters").open = !$("filters").open;
     syncFbtn();
   });
@@ -6908,13 +7907,14 @@
     var h = $("restHead");
     if (h && h.getBoundingClientRect().top < 0) h.scrollIntoView();
   });
-  // on a phone the filters open as a sheet over the list, and it closes the way the car card does:
+  // without the sidebar (phones, tablets, narrow windows) the filters open as a sheet over the list, and it closes the way the car card does:
   // «Показати N», Esc, a tap outside it (which does nothing else) or the phone's Back button
-  var SHEET_MQ = window.matchMedia ? window.matchMedia("(max-width:699px) and (pointer:coarse)") : null;
+  var SHEET_MQ = window.matchMedia ? window.matchMedia("(max-width:899px)") : null;
   function isSheet() {
     return !!(SHEET_MQ && SHEET_MQ.matches);
   }
   $("filters").addEventListener("toggle", function () {
+    if ($("filters").open && filtersStale && state) renderFilters();
     syncFbtn();
     if (!isSheet()) return;
     var fs = history.state && history.state.fs;
@@ -7096,7 +8096,9 @@
       tourSeen();
       return;
     } // a returning visitor already knows the way
-    if ($("details").open || !$("sharedNote").hidden) return; // a shared link shows its own thing first
+    // a link shows its own thing first: a car, a shared list or a part of «Як ми рахуємо»
+    // (from a model page or the ranking); the tour waits for the next visit
+    if ($("details").open || !$("sharedNote").hidden || $("how").open) return;
     tourStart();
   }
   function tourStart() {
@@ -7451,6 +8453,34 @@
   $("tourAgain").addEventListener("click", function () {
     tourStart();
   });
+  // ---- one car per month, in hryvnias: the text and the picture «Поділитися» sends ----
+  // always hryvnias here: a monthly sum to send in a chat is a household-budget number, people think of it in UAH
+  function uah(usd, step) {
+    var v = usd * RATES.UAH;
+    if (step) v = Math.round(v / step) * step;
+    return (v < 0 ? "−" : "") + grp(fmt(v)) + "\u00A0грн";
+  }
+  // at the mileage in the settings, as the card; parts below zero count as zero (as on the model pages)
+  function monthOf(c) {
+    var km = +state.shared.km || 15000,
+      x = calc(c, km),
+      mo = function (k) {
+        return Math.max(x[k], 0) / 12;
+      };
+    return {
+      c: c,
+      km: km,
+      x: x,
+      month: x.total / 12,
+      pocket: mo("energy") + mo("svc") + mo("fees"),
+      hidden: mo("depYr") + mo("opp") + mo("extra"),
+      mo: mo
+    };
+  }
+  function kmLine(km) {
+    return grp(fmt(km)) + "\u00A0км на рік, ≈\u00A0" + Math.round(km / 365) + "\u00A0км на день";
+  }
+
   // ---- moved: the site left volovyks.github.io/tachkometr for tachkometr.com.ua (December 2026) ----
   // GitHub sends every old link here by itself, so the note is shown here, once per browser, until spring.
   // Stars and settings are kept per address by the browser: the old ones stay at the old address, and the note says so.
@@ -7459,6 +8489,12 @@
     if (location.hostname !== "tachkometr.com.ua" || Date.now() > Date.parse("2027-03-01")) return;
     try {
       if (localStorage.getItem(KEY)) return;
+      // someone who came by a shared link, from a model page or from the ranking found the new address already:
+      // the note («…обрані на старій адресі…») would only puzzle them, so it is not shown now or later
+      if (shareTag || /^#(car|compare|my)=/.test(location.hash) || /\/(auto|rating)\//.test(document.referrer)) {
+        localStorage.setItem(KEY, "1");
+        return;
+      }
     } catch (e) {
       return;
     }
@@ -7540,6 +8576,12 @@
     } catch (e) {}
     if ((ios || (ffAndroid && !hadApp)) && hint) {
       hint.classList.add(ios ? "for-ios" : "for-ff");
+      // Safari 26 and later hide «Поширити» in its compact layout (the default): 26 in «•••», 27 in the ≡ page menu.
+      // Chrome, Firefox and Edge on iPhone keep it in the address bar, so they get no extra line.
+      var sv = /CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(nav.userAgent || "")
+        ? null
+        : /Version\/(\d+)/.exec(nav.userAgent || "");
+      if (ios && sv && +sv[1] >= 26) $(+sv[1] >= 27 ? "instIos27" : "instIos26").hidden = false;
       installBtns(true);
     }
     function install(b) {
@@ -7562,7 +8604,8 @@
         install(b);
       });
     });
-    // A returning visitor on a phone is asked once, in a bar at the bottom: «Встановити ТачкоМетр на телефон?»
+    // A returning visitor on a phone is asked in a bar at the bottom: «Встановити ТачкоМетр на телефон?»
+    // First on the second visit, then again every tenth visit after the last ask (the mark keeps that visit's number)
     var NUDGE = "car-true-cost-v4-instnudge",
       visits = 0;
     try {
@@ -7578,7 +8621,8 @@
         if (!b.hidden && b.offsetParent) btn = b;
       });
       try {
-        if (!btn || visits < 2 || localStorage.getItem(NUDGE)) return;
+        var last = +localStorage.getItem(NUDGE) || 0;
+        if (!btn || visits < 2 || (last && visits - last < 10)) return;
       } catch (e) {
         return;
       }
@@ -7588,7 +8632,7 @@
         return;
       }
       try {
-        localStorage.setItem(NUDGE, "1");
+        localStorage.setItem(NUDGE, String(visits));
       } catch (e) {}
       var u = document.createElement("div");
       u.id = "instnote";
@@ -7729,6 +8773,11 @@
       rates: function () {
         return RATES;
       },
-      osagoUsd: osagoUsd
+      osagoUsd: osagoUsd,
+      modelSlug: modelSlug,
+      brandSlug: brandSlug,
+      brandFull: brandFull,
+      modelPageUrl: modelPageUrl,
+      shareCarText: shareCarText
     });
 })();

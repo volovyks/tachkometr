@@ -1,6 +1,6 @@
 // Comparison: empty state, cars from the catalog, table, years and mileage, removing, keeping between visits.
 "use strict";
-const { test, expect, openApp, openCard, goTab, savedWith, starredIds, money, pickCars, expectNoSideScroll } = require("./helpers");
+const { test, expect, openApp, openCard, goTab, savedWith, starredIds, money, pickCars, expectNoSideScroll, isPhone } = require("./helpers");
 
 const cmpCols = (page) => page.locator("#starCmp table.cmp thead th:not(:first-child)");
 /** Values of a comparison table row by its label (first column). */
@@ -133,4 +133,18 @@ test.describe("порівняння", () => {
     await expect(page.locator("#tab-compare")).toHaveAttribute("aria-selected", "true");
     await expect(cmpCols(page)).toHaveCount(2);
   });
+});
+
+test("роки й пробіг — по рядку, усі кнопки влазять в екран", async ({ page }) => {
+  await openApp(page, { hash: "#compare", storage: savedWith(pickCars(3)) });
+  const w = page.viewportSize().width;
+  for (const sel of ['[data-years="10"]', '[data-km="30000"]']) {
+    const b = await page.locator("#cmpBar " + sel).boundingBox();
+    expect(b.x + b.width, sel + " у межах екрана").toBeLessThanOrEqual(w);
+  }
+  const lbl = await page.locator("#cmpBar .cbg").first().locator(".cbl").boundingBox();
+  const seg = await page.locator("#cmpBar .cbg").first().locator(".segs").boundingBox();
+  expect(Math.abs(lbl.y + lbl.height / 2 - (seg.y + seg.height / 2)), "підпис поруч із кнопками").toBeLessThan(12);
+  // the story picture goes to the share menu, which only phones have
+  if (isPhone(page)) await expect(page.locator('#cmpVerdict [data-cmpimg="story"]')).toBeVisible();
 });

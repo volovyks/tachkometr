@@ -1,6 +1,13 @@
 // Model card: opening, choosing generation, version and year, closing (✕, Esc, "Назад"), link to the car, similar cars.
 "use strict";
-const { test, expect, openApp, openCard, starredIds, expectNoSideScroll } = require("./helpers");
+const { test, expect, openApp, openCard, starredIds, expectNoSideScroll, isPhone, pickCars } = require("./helpers");
+
+// Opens the line «Покоління»/«Модифікація» on a phone; on a computer the choices are always shown.
+async function openChoice(page, k) {
+  const box = page.locator(`#details details.vsel:has([data-pick="${k}"])`);
+  if (!(await box.count())) return;
+  if ((await box.getAttribute("open")) === null) await box.locator("summary").click();
+}
 
 const title = (page) => page.locator("#dtTitle");
 const closeBtn = (page) => page.locator("#details [data-dt-close]:visible").first();
@@ -18,6 +25,30 @@ test.describe("картка моделі", () => {
     await expectNoSideScroll(page);
   });
 
+  test("«Скільки коштує» ділить вартість на «З кишені» й «Невидимі», і суми груп складаються в загальну", async ({ page }) => {
+    await openApp(page);
+    const dlg = await openCard(page, "Octavia");
+    const groups = dlg.locator(".rgrp");
+    await expect(groups).toHaveCount(2);
+    await expect(groups.nth(0)).toContainText("З кишені");
+    await expect(groups.nth(1)).toContainText("Невидимі");
+    await expect(dlg.locator(".rgrp + .rows li")).toHaveCount(6);
+    const num = (t) => +t.replace(/[^\d]/g, "");
+    const sums = await groups.locator(".amt").allTextContents();
+    const parts = await dlg.locator(".rows li > .amt").evaluateAll((els) => els.map((e) => e.firstChild.textContent));
+    const total = parts.reduce((a, t) => a + num(t), 0);
+    // each sum is rounded on its own, so they may differ by a few units
+    expect(Math.abs(num(sums[0]) + num(sums[1]) - total)).toBeLessThanOrEqual(30);
+  });
+
+  test("старе посилання «Моє авто» (#my=<id>~<тис. км>) відкриває картку цієї версії", async ({ page }) => {
+    const id = pickCars(1)[0];
+    await openApp(page, { hash: "?s=my#my=" + encodeURIComponent(id) + "~25" });
+    await expect(page.locator("#details")).toBeVisible();
+    await expect(page).toHaveURL(/#car=/);
+    expect(decodeURIComponent(page.url().split("#car=")[1])).toBe(id);
+  });
+
   test("вибір іншого року, покоління й модифікації змінює версію в картці й адресі", async ({ page }) => {
     await openApp(page);
     await openCard(page, "Octavia");
@@ -30,11 +61,14 @@ test.describe("картка моделі", () => {
     await expect(title(page)).toContainText(y);
     expect(page.url()).not.toBe(url0);
 
+    // on a phone generation and modification are one line each; a tap opens the list
+    await openChoice(page, "gen");
     const gen = page.locator('#details [data-pick="gen"][aria-pressed="false"]').first();
     const g = await gen.getAttribute("data-v");
     await gen.click();
     await expect(title(page)).toContainText(g);
 
+    await openChoice(page, "ver");
     const ver = page.locator('#details [data-pick="ver"][aria-pressed="false"]').first();
     if (await ver.count()) {
       await ver.click();
@@ -102,17 +136,20 @@ test.describe("картка моделі", () => {
     await expect.poll(() => starredIds(page)).toEqual([]);
   });
 
-  test("«Копіювати посилання» копіює адресу цієї версії", async ({ page, context, browserName }) => {
+  test("«Поділитися» на комп’ютері копіює текст із вартістю й адресу цієї версії", async ({ page, context, browserName }) => {
     test.skip(browserName !== "chromium", "дозвіл на буфер обміну є лише в Chromium");
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await openApp(page);
     const dlg = await openCard(page);
     const id = await dlg.locator(".cmpb").getAttribute("data-star");
-    const link = dlg.locator('.copy[data-copy*="#car="]');
-    await expect(link).toContainText("Копіювати посилання");
-    await link.click();
-    await expect(link).toContainText("✓ Скопійовано");
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(new RegExp("#car=" + encodeURIComponent(id).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"));
+    const btn = dlg.locator("[data-share-car]");
+    await expect(btn).toContainText("Поділитися");
+    await btn.click();
+    await expect(btn).toContainText("✓ Скопійовано");
+    const txt = await page.evaluate(() => navigator.clipboard.readText());
+    expect(txt).toContain("на рік");
+    // the link is the model page with this version, so a messenger shows the model and its cost
+    expect(txt).toMatch(new RegExp("/auto/[a-z0-9-]+/\\?car=" + encodeURIComponent(id).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "&s=car$"));
   });
 
   test("«Схожі авто» відкривають іншу модель у тій самій картці", async ({ page }) => {
@@ -124,5 +161,16 @@ test.describe("картка моделі", () => {
     await sim.click();
     await expect(page.locator("#details .cmpb")).toHaveAttribute("data-star", id);
     await expect(title(page)).not.toContainText("Octavia");
+  });
+
+  test("ціна й «До порівняння» стоять над вибором версії, а вибір згорнутий", async ({ page }) => {
+    await openApp(page);
+    const dlg = await openCard(page, "Octavia");
+    const price = await dlg.locator(".resrow").boundingBox();
+    const pick = await dlg.locator(".vpicker").boundingBox();
+    expect(price.y).toBeLessThan(pick.y);
+    await expect(dlg.locator(".cmpb")).toBeInViewport();
+    await expect(dlg.locator('details.vsel:has([data-pick="ver"])')).not.toHaveAttribute("open", "");
+    await expect(dlg.locator('details.vsel:has([data-pick="ver"]) summary')).toContainText("Модифікація");
   });
 });

@@ -73,6 +73,18 @@ test.describe("підказки для першого візиту", () => {
     await expect(tour(page)).toHaveCount(0);
   });
 
+  // a link shows what was sent first: a car someone sent, a part of «Як ми рахуємо» from a model page or the ranking
+  for (const [what, hash] of [
+    ["старе «Моє авто» друга", () => "?s=my#my=" + pickCars(1)[0] + "~15"],
+    ["«Як ми рахуємо» за посиланням", () => "#how-what"],
+  ]) {
+    test(`новачок за посиланням на ${what} бачить спершу його, а не тур`, async ({ page }) => {
+      await openApp(page, { tour: true, hash: hash() });
+      await page.waitForTimeout(1000); // the tour would start 350 ms after the cars load
+      await expect(tour(page)).toHaveCount(0);
+    });
+  }
+
   test("«Показати підказки» в налаштуваннях запускає їх знову", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
     await page.locator("#tourAgain").click();

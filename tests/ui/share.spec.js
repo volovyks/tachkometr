@@ -3,14 +3,16 @@
 const { test, expect, openApp, savedWith, starredIds, pickCars } = require("./helpers");
 
 // The clipboard and the system share menu are stubbed: the check sees exactly what the site passed to them.
-async function stubShare(page, { share }) {
-  await page.addInitScript((share) => {
+async function stubShare(page, { share, files = false }) {
+  await page.addInitScript(({ share, files }) => {
     window.__copied = []; window.__shared = [];
     const clip = { writeText: (t) => { window.__copied.push(t); return Promise.resolve(); }, readText: () => Promise.resolve(window.__copied.at(-1) || "") };
     Object.defineProperty(navigator, "clipboard", { value: clip, configurable: true });
     if (share) Object.defineProperty(navigator, "share", { value: (d) => { window.__shared.push(d); return Promise.resolve(); }, configurable: true });
     else try { delete Navigator.prototype.share; } catch (e) {}
-  }, share);
+    if (files) Object.defineProperty(navigator, "canShare", { value: (d) => !!(d && d.files), configurable: true });
+    else try { delete Navigator.prototype.canShare; } catch (e) {}
+  }, { share, files });
 }
 
 test.describe("поділитися підбіркою", () => {
@@ -73,5 +75,59 @@ test.describe("поділитися підбіркою", () => {
     const [a] = pickCars(1);
     await openApp(page, { hash: "#compare=" + a + ",nema-takoho-avto" });
     await expect(page.locator("#starCmp table.cmp thead th:not(:first-child)")).toHaveCount(1);
+  });
+});
+
+test.describe("вердикт і картинка порівняння", () => {
+  test("над рейтингом одне речення: хто дешевший і на скільки", async ({ page }) => {
+    const ids = pickCars(2);
+    await openApp(page, { storage: savedWith(ids), hash: "#compare" });
+    const v = page.locator("#cmpVerdict");
+    await expect(v).toBeVisible();
+    await expect(v.locator(".vh")).toHaveText(/(обійдеться на .+ дешевше, ніж|обійдуться майже однаково)/);
+  });
+
+  test("з одним авто вердикту немає", async ({ page }) => {
+    await openApp(page, { storage: savedWith(pickCars(1)), hash: "#compare" });
+    await expect(page.locator("#rank .rrow")).toHaveCount(1);
+    await expect(page.locator("#cmpVerdict")).toBeHidden();
+  });
+
+  test("на телефоні «Поділитися» шле картинку, а посилання — у тексті й у буфері", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "лише для сенсорних екранів");
+    const ids = pickCars(2);
+    await stubShare(page, { share: true, files: true });
+    await openApp(page, { storage: savedWith(ids), hash: "#compare" });
+    await page.locator("#shareCmp").click();
+    await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(1);
+    const d = await page.evaluate(() => { const x = window.__shared[0]; return { text: x.text, n: x.files.length, type: x.files[0].type, size: x.files[0].size }; });
+    expect(d.n).toBe(1);
+    expect(d.type).toBe("image/png");
+    expect(d.size).toBeGreaterThan(10000);
+    expect(d.text).toMatch(/#compare=/);
+    expect(await page.evaluate(() => window.__copied.at(-1))).toMatch(/#compare=/);
+  });
+
+  test("картинка для сторіз: на телефоні в меню «Поділитися», 1080×1920", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "лише для сенсорних екранів");
+    await stubShare(page, { share: true, files: true });
+    await openApp(page, { storage: savedWith(pickCars(3)), hash: "#compare" });
+    await page.locator('#cmpVerdict [data-cmpimg="story"]').click();
+    await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(1);
+    const size = await page.evaluate(async () => {
+      const f = window.__shared[0].files[0];
+      const img = await createImageBitmap(f);
+      return [img.width, img.height];
+    });
+    expect(size).toEqual([1080, 1920]);
+  });
+
+  test("на комп’ютері картинка завантажується, а посилання копіюється", async ({ page, isMobile }) => {
+    test.skip(isMobile, "на телефоні — системне меню");
+    await stubShare(page, { share: false });
+    await openApp(page, { storage: savedWith(pickCars(2)), hash: "#compare" });
+    const [dl] = await Promise.all([page.waitForEvent("download"), page.locator('#cmpVerdict [data-cmpimg="post"]').click()]);
+    expect(dl.suggestedFilename()).toBe("tachkometr-porivnyannya.png");
+    expect(await page.evaluate(() => window.__copied.at(-1))).toMatch(/#compare=/);
   });
 });

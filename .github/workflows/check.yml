@@ -1,7 +1,30 @@
 name: Перевірка розрахунку
+# Гілки з PR перевіряються один раз (подією pull_request), а не двічі (push + pull_request).
+# Коли змінено лише вигляд чи UI-тести (paths-ignore), розрахунок не перевіряється.
 on:
   push:
+    branches: [main, develop]
+    paths-ignore: &skip
+      - "tests/ui/**"
+      - "playwright.config.js"
+      - "**.md"
+      - "fonts/**"
+      - "icons/**"
+      - "*.png"
+      - "*.svg"
+      - "CNAME"
+      - "robots.txt"
+      - ".github/workflows/ui.yml"
+      - ".github/workflows/pages.yml"
+      - ".github/workflows/site-data.yml"
+      - ".github/workflows/snapshots.yml"
+      - ".github/workflows/env-deploy.yml"
+      - ".github/workflows/release.yml"
   pull_request:
+    paths-ignore: *skip
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   check:
     runs-on: ubuntu-latest

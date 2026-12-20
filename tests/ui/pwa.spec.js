@@ -40,7 +40,7 @@ test.describe("застосунок", () => {
     const hint = page.locator("#installHint");
     await expect(hint).toBeVisible();
     await expect(hint.locator(".ios").first()).toBeVisible();
-    await expect(hint).toContainText("На початковий екран");
+    await expect(hint).toContainText("На Початковий екран");
     await expect(hint.locator(".ff")).toBeHidden();
     await expect(btn).toHaveAttribute("aria-expanded", "true");
     await page.keyboard.press("Escape");
@@ -56,6 +56,29 @@ test.describe("застосунок", () => {
     await expect(hint).toBeHidden();
   });
 
+  test("у Safari 26 і 27 підказка каже, де сховано «Поширити», а в Chrome на iPhone — ні", async ({ browser }, testInfo) => {
+    test.skip(testInfo.project.name !== "phone", "досить одного браузера з підміненим iPhone");
+    const ios = (v, extra = "") =>
+      `Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ${extra}Version/${v}.0 Mobile/15E148 Safari/604.1`;
+    for (const [ua, line] of [
+      [ios(27), "#instIos27"],
+      [ios(26), "#instIos26"],
+      [ios(18), null],
+      [ios(27, "CriOS/143.0.0.0 "), null],
+    ]) {
+      const ctx = await browser.newContext({ ...testInfo.project.use, userAgent: ua });
+      const page = await ctx.newPage();
+      await openApp(page);
+      await page.getByRole("button", { name: "Встановити застосунок" }).filter({ visible: true }).click();
+      const hint = page.locator("#installHint");
+      await expect(hint).toContainText("На Початковий екран");
+      for (const id of ["#instIos27", "#instIos26"])
+        if (id === line) await expect(hint.locator(id), ua).toBeVisible();
+        else await expect(hint.locator(id), ua).toBeHidden();
+      await ctx.close();
+    }
+  });
+
   test("у Firefox на Android кнопка показує, як додати сайт на головний екран", async ({ browser }, testInfo) => {
     test.skip(testInfo.project.name !== "phone", "досить одного браузера з підміненим Firefox");
     const ctx = await browser.newContext({ ...testInfo.project.use, userAgent: "Mozilla/5.0 (Android 15; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0" });
@@ -65,12 +88,12 @@ test.describe("застосунок", () => {
     await btn.click();
     const hint = page.locator("#installHint");
     await expect(hint.locator(".ff")).toBeVisible();
-    await expect(hint.locator(".ff")).toContainText("Додати на головний екран");
+    await expect(hint.locator(".ff")).toContainText("«Більше» → «Додати на головний екран»");
     await expect(hint.locator(".ios").first()).toBeHidden();
     await ctx.close();
   });
 
-  test("на телефоні з другого відкриття один раз пропонує встановити застосунок", async ({ browser }, testInfo) => {
+  test("на телефоні пропонує встановити з другого відкриття, а далі кожне десяте", async ({ browser }, testInfo) => {
     test.skip(testInfo.project.name !== "phone", "лише телефон");
     const ctx = await browser.newContext({ ...testInfo.project.use, userAgent: "Mozilla/5.0 (Android 15; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0" });
     const page = await ctx.newPage();
@@ -89,12 +112,22 @@ test.describe("застосунок", () => {
     await note.getByRole("button", { name: "Встановити" }).click();
     await expect(note).toBeHidden();
     await expect(page.locator("#installHint")).toBeVisible();
-    // only once
+    // not on the next visit
     await page.evaluate(() => sessionStorage.removeItem("tm-visit"));
     await page.reload();
     await expect(page.locator("#coverage")).toContainText("У каталозі", { timeout: 20_000 });
     await page.evaluate(() => window.__TM_INSTALL_NUDGE__());
     await expect(page.locator("#instnote")).toHaveCount(0);
+    // but again ten visits after the last ask (the 2nd → the 12th)
+    await page.evaluate(() => {
+      localStorage.setItem("car-true-cost-v4-visits", "11");
+      sessionStorage.removeItem("tm-visit");
+    });
+    await page.reload();
+    await expect(page.locator("#coverage")).toContainText("У каталозі", { timeout: 20_000 });
+    await page.evaluate(() => window.__TM_INSTALL_NUDGE__());
+    await expect(page.locator("#instnote")).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem("car-true-cost-v4-instnudge"))).toBe("12");
     await ctx.close();
   });
 
