@@ -52,7 +52,7 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 | Перевірка розрахунку | `tests/*.test.js`, `tests/lib/`, `tests/fixtures/` | руками; див. [tests/README.md](tests/README.md) |
 | Перевірки інтерфейсу в браузері (Playwright) | `tests/ui/`, `playwright.config.js`, `package.json` | руками; див. [tests/ui/README.md](tests/ui/README.md) |
 | Схема даних | `data/schema.json`, [data/SCHEMA.md](data/SCHEMA.md) | руками; перевіряє `scripts/validate_data.py` |
-| CI | `.github/workflows/check.yml` (дані й розрахунок), `ui.yml` (браузер), `site-data.yml` (перезбирає `cars.min.json`), `snapshots.yml` (оновлює знімки екрана, запуск вручну), `pages.yml` (публікує прод на Pages з `main`, зі статистикою для віджета), `pages-trigger.yml` (щогодини й після бота запускає `pages.yml` з `main`), `env-deploy.yml` (dev), `release.yml` (тег і реліз) | руками |
+| CI | `.github/workflows/check.yml` (дані й розрахунок), `ui.yml` (браузер), `site-data.yml` (перезбирає `cars.min.json`), `pages.yml` (публікує прод на Pages з `main`, зі статистикою для віджета), `pages-trigger.yml` (щогодини й після бота запускає `pages.yml` з `main`), `env-deploy.yml` (dev), `release.yml` (тег і реліз) | руками |
 | Що публікується | `scripts/site_files.txt`: лише ці файли (і зібрані `auto/`, `rating/`, `sitemap.xml`, `stats/`) потрапляють на сайт; `data/`, `scripts/`, `tests/` і документація лишаються тільки в репозиторії. Новий файл, який завантажує сторінка, допишіть туди | руками |
 | Сторінки моделей для Google і прев’ю в месенджерах (`auto/<модель>/`, картинка `og.png`, `sitemap.xml`) | у репозиторії немає, **збирає** `.github/workflows/pages.yml`: `scripts/build_model_pages.js` (суми з `calc()` з налаштуваннями за замовчуванням), `scripts/render_og_images.js` (Playwright), стиль `model-pages.css` | скриптами; локально: `node scripts/build_model_pages.js --out /tmp/site`. Адреси бере з `modelSlug()` в `app.js`, тож «Поділитися» в картці веде на ту саму сторінку (`auto/<модель>/?car=<id>&s=car`) |
 | Рейтинг вартості володіння (`rating/`) | лише на сайті, не в репозиторії | **збирається** `scripts/build_rating.js` у `pages.yml` на кожну публікацію, тож числа завжди за поточними цінами; локально `make rating` |
@@ -163,4 +163,4 @@ UTF-8, `\n`, відступ 2 пробіли в HTML/CSS/JS, 4 — у Python, т
 1. `node --test "tests/*.test.js"` — формули, еталонні авто, увесь каталог, дати й закони в `defaults.json`;
 1. `ruff check scripts` і `ruff format --check scripts` — якщо `ruff` встановлено (`pipx install ruff` або `pip install ruff`).
 
-Окремо CI запускає перевірки в браузері (`ui.yml`, Playwright): сценарії й знімки екрана; локально — `make ui`.
+Окремо CI запускає перевірки в браузері (`ui.yml`, Playwright): сценарії на комп’ютері, Android та iPhone; локально — `make ui`.
