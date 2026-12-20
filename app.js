@@ -4010,10 +4010,16 @@
   var SEGS = [
     { k: "energy", name: "Пальне чи зарядка", c: "var(--seg-fuel)", h: "energy" },
     { k: "svc", name: "ТО, ремонти й шини", c: "var(--seg-svc)", h: "svc" },
-    { k: "fees", name: "Страховка, податок, паркування та інше", c: "var(--seg-run)", h: "fees" },
+    {
+      k: "fees",
+      name: "Страховка, податок, паркування та інше",
+      sh: "Страховка й податки",
+      c: "var(--seg-run)",
+      h: "fees"
+    },
     { k: "depYr", name: "Знецінення", c: "var(--seg-dep)", h: "dep" },
-    { k: "opp", name: "Недоотриманий дохід від грошей", c: "var(--seg-opp)", h: "opp" },
-    { k: "extra", name: "Разові витрати: купівля й продаж", c: "var(--seg-loan)", h: "extra" }
+    { k: "opp", name: "Недоотриманий дохід від грошей", sh: "Втрачений дохід", c: "var(--seg-opp)", h: "opp" },
+    { k: "extra", name: "Разові витрати: купівля й продаж", sh: "Купівля й продаж", c: "var(--seg-loan)", h: "extra" }
   ];
 
   // ---- filtering ----
@@ -5211,7 +5217,9 @@
             function (v) {
               return money(v);
             },
-            "low"
+            "low",
+            false,
+            g.sh
           ];
         })
       )
@@ -5288,10 +5296,12 @@
             iconFor(c) +
             '<button type="button" class="nm" data-select="' +
             esc(c.id) +
-            '">' +
+            '" title="' +
             esc(label(c)) +
+            '">' +
+            esc(shortName(c)) +
             "</button><small>" +
-            esc(classLabel(c)) +
+            esc(c.brand && c.model && c.mod ? c.mod : classLabel(c)) +
             "</small>" +
             "</th>"
           );
@@ -5300,7 +5310,8 @@
       "</tr>";
     var body = rows
       .map(function (r) {
-        if (r[0] === "sec") return '<tr class="sec"><td colspan="' + (cars.length + 1) + '">' + r[1] + "</td></tr>";
+        if (r[0] === "sec")
+          return '<tr class="sec"><td colspan="' + (cars.length + 1) + '"><span>' + r[1] + "</span></td></tr>";
         var vals = cars.map(function (c, i) {
           return r[1](c, R[i]);
         });
@@ -5316,7 +5327,7 @@
         }
         return (
           "<tr><td>" +
-          esc(r[0]) +
+          (r[5] ? '<span class="lnm">' + esc(r[0]) + '</span><span class="snm">' + esc(r[5]) + "</span>" : esc(r[0])) +
           "</td>" +
           vals
             .map(function (v, vi) {
@@ -5331,7 +5342,7 @@
       })
       .join("");
     $("starCmp").innerHTML =
-      '<div class="cmpwrap"><table class="cmp"><colgroup><col>' +
+      '<p class="cmpmore" hidden></p><div class="cmpwrap"><table class="cmp"><colgroup><col>' +
       cars
         .map(function () {
           return "<col>";
@@ -5342,6 +5353,40 @@
       "</thead><tbody>" +
       body +
       "</tbody></table></div>";
+    cmpMore();
+  }
+  // a table wider than the phone: the edge fades and a line says how many cars are still to the right
+  // (NN/g, «Mobile Tables»: show that the content goes on), until the table is scrolled to its end
+  function cmpMore() {
+    var w = document.querySelector("#starCmp .cmpwrap"),
+      p = document.querySelector("#starCmp .cmpmore");
+    if (!w || !p) return;
+    if (!w._ro && window.ResizeObserver) {
+      // the table is often drawn while «Порівняння» is hidden; measure again once it has a size
+      w._ro = new ResizeObserver(function () {
+        cmpMore();
+      });
+      w._ro.observe(w);
+    }
+    if (!w.clientWidth) return;
+    var cols = w.querySelectorAll("thead th:not(:first-child)"),
+      right = w.getBoundingClientRect().right,
+      hid = 0;
+    for (var i = 0; i < cols.length; i++) if (cols[i].getBoundingClientRect().left + 24 > right) hid++;
+    var more = w.scrollLeft + w.clientWidth < w.scrollWidth - 4;
+    w.classList.toggle("more", more);
+    p.hidden = !hid;
+    p.textContent = hid ? "Гортайте таблицю вбік: ще " + hid + " авто →" : "";
+    if (!w._more) {
+      w._more = 1;
+      w.addEventListener(
+        "scroll",
+        function () {
+          cmpMore();
+        },
+        { passive: true }
+      );
+    }
   }
 
   // ---- ranking ----
@@ -5568,8 +5613,14 @@
       '<b class="vh">' +
       esc(hs[0].replace(/\.$/, "") + ".") +
       "</b>" +
-      (rest ? ' <span class="vw">' + esc(rest) + "</span>" : "") +
-      (v.more ? ' <span class="vm">' + esc(v.more) + "</span>" : "") +
+      (rest || v.more
+        ? '<details class="vwhy"' +
+          (wideCard() ? " open" : "") +
+          "><summary>Чому так</summary>" +
+          (rest ? '<span class="vw">' + esc(rest) + "</span>" : "") +
+          (v.more ? ' <span class="vm">' + esc(v.more) + "</span>" : "") +
+          "</details>"
+        : "") +
       '<span class="vimg">Картинка порівняння: <button type="button" class="linkb" data-cmpimg="post">для допису<span class="vlong"> й месенджерів</span></button>' +
       '<button type="button" class="linkb" data-cmpimg="story">для сторіз</button></span>';
   }
@@ -6318,6 +6369,17 @@
     });
     return out.join("");
   }
+  // on a phone the characteristics profile is folded under one button: a radar on 330 px is hard to read and long
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".rshow");
+    if (!b) return;
+    var pn = b.closest(".rpanel"),
+      on = !pn.classList.contains("open");
+    pn.classList.toggle("open", on);
+    b.setAttribute("aria-expanded", String(on));
+    b.textContent = on ? "Сховати профіль" : "Показати профіль";
+    if (on) renderRadar(lastResults);
+  });
   function renderRadar(results) {
     var sel = sortCars(selectedCars(), results),
       all = selectedCars(),

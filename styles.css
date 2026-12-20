@@ -5303,3 +5303,67 @@ button.fbhead {
     font-size: 16px;
   }
 }
+
+/* ---- «Порівняння» after the Mobile First audit (Dec 2026) ---- */
+/* group headings of the detailed table stay at the left edge while the table scrolls sideways */
+.cmp tr.sec td {
+  position: static;
+}
+.cmp tr.sec td > span {
+  position: sticky;
+  left: 0.9rem;
+}
+.cmp .snm {
+  display: none;
+}
+.cmpmore {
+  margin: -0.4rem 0 0.5rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.cmpwrap.more {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 2.5rem);
+  mask-image: linear-gradient(to left, transparent, #000 2.5rem);
+}
+/* the verdict: one headline, the reasons under «Чому так» (open on a computer) */
+.verdict .vwhy {
+  display: block;
+  margin-top: 0.3rem;
+}
+.verdict .vwhy summary {
+  display: inline-block;
+  cursor: pointer;
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  list-style: none;
+  padding: 0.5rem 0;
+}
+.verdict .vwhy summary::-webkit-details-marker {
+  display: none;
+}
+.verdict .vwhy summary::after {
+  content: " ›";
+}
+.verdict .vwhy[open] summary {
+  display: none;
+}
+.rshow {
+  display: none;
+}
+@media (max-width: 699px) {
+  .cmp .lnm {
+    display: none;
+  }
+  .cmp .snm {
+    display: inline;
+  }
+  .rshow {
+    display: inline-block;
+    min-height: 44px;
+    font-size: var(--fs-sm);
+  }
+  .rpanel:not(.open) .rbig,
+  .rpanel:not(.open) .radars {
+    display: none;
+  }
+}
