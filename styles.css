@@ -5104,3 +5104,77 @@ button.fbhead {
     display: inline;
   }
 }
+
+/* ---- Mobile First: comparison (Dec 2026) ---- */
+@media (max-width: 699px) {
+  /* years and kilometres: the label beside the buttons, one line each */
+  .cmpbar .cbg:nth-child(1),
+  .cmpbar .cbg:nth-child(2) {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .cmpbar .cbg:nth-child(1) .cbl,
+  .cmpbar .cbg:nth-child(2) .cbl {
+    flex: none;
+    width: 4.2rem;
+    line-height: 1.25;
+  }
+  .cmpbar .cbg:nth-child(1) .segs button,
+  .cmpbar .cbg:nth-child(2) .segs button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .cmpbar .cbg:nth-child(1) .segs,
+  .cmpbar .cbg:nth-child(2) .segs {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  /* the two picture links on one line */
+  .verdict .vlong {
+    display: none;
+  }
+  .verdict .vimg {
+    gap: 0 1.1rem;
+    white-space: nowrap;
+  }
+  .verdict .vimg .linkb {
+    min-height: 36px;
+  }
+  /* a car in the ranking: name and cost on top, year and fuel under the name, then the bar and the price */
+  .rrow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name amt" "bar bar" "diff diff";
+    padding: 0.45rem 0.4rem;
+  }
+  .rrow .amt {
+    text-align: right;
+    justify-self: end;
+  }
+  .rrow .amt small {
+    display: block;
+    margin-left: 0;
+  }
+  .rrow .nm .tag:not(:has(.fu)),
+  .rrow .nm .tag.perf {
+    display: none;
+  }
+  /* long how-to-read notes live behind the "?" on a phone */
+  .rpanel > .sub,
+  #cumPanel > .sub {
+    display: none;
+  }
+}
+@media (max-width: 699px) {
+  /* row names on one or two lines instead of four; the cars still scroll sideways under them */
+  .cmp th:first-child,
+  .cmp td:first-child {
+    min-width: 7.4rem;
+    max-width: 8rem;
+    line-height: 1.3;
+  }
+  .cmp thead th,
+  .cmp td.txt {
+    min-width: 5.6rem;
+  }
+}
