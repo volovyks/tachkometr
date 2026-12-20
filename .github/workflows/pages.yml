@@ -66,6 +66,12 @@ jobs:
           fi
       - name: Прибрати службові файли
         run: rm -f _site/auto/og-data.json
+      # Рейтинг вартості володіння (rating/): у репозиторії його немає, збирається тут з тих самих app.js, cars.csv і defaults.json,
+      # тож після оновлення цін оновлюється сам. Іде після сторінок моделей: тому рядки ведуть на них, а rating/ потрапляє в sitemap.xml.
+      # Якщо збірка впаде, сайт однаково публікується, лише без рейтингу.
+      - name: Рейтинг вартості володіння
+        continue-on-error: true
+        run: node scripts/build_rating.js --out _site
       - name: Статистика з GoatCounter
         env:
           GOATCOUNTER_KEY: ${{ secrets.GOATCOUNTER_KEY }}
