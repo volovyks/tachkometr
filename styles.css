@@ -1570,6 +1570,46 @@ a.est:hover {
   font-size: var(--fs-xs);
   color: var(--muted);
 }
+/* the comparison in one sentence, above the bars */
+.verdict {
+  margin: 0.5rem 0 0.8rem;
+  padding: 0.65rem 0.9rem;
+  border-left: 3px solid var(--good);
+  border-radius: 0 var(--r-sm, 8px) var(--r-sm, 8px) 0;
+  background: color-mix(in srgb, var(--good) 10%, transparent);
+  line-height: 1.45;
+}
+.verdict.tie {
+  border-left-color: var(--muted);
+  background: color-mix(in srgb, var(--muted) 10%, transparent);
+}
+.verdict .vh {
+  font-weight: 700;
+}
+.verdict .vw,
+.verdict .vm {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.verdict .vm {
+  display: block;
+  margin-top: 0.2rem;
+}
+.verdict .vimg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.9rem;
+  margin-top: 0.45rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.verdict .vimg .linkb {
+  min-height: 40px;
+  text-align: left;
+  font-size: inherit;
+  color: var(--accent);
+}
 .cmpbar .linkb {
   color: var(--muted);
   font-size: var(--fs-sm);
