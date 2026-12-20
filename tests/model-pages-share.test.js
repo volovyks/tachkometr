@@ -30,6 +30,19 @@ describe("сторінки моделей: поділитися і підрах�
     for (const re of [/\?s=page/, /fromshare\/page\//, /shared\/page-copy\//, /count\.v5\.js/]) assert.match(own[0].code, re);
   });
 
+  it("посилання на версію показує ту саму суму, що й повідомлення з застосунку", () => {
+    const {loadModel} = require("./lib/model");
+    const m = loadModel();
+    for (const id of ["octavia4-22", "skoda-octavia-2-ho-pokolinnia-a5--14-benzyn-2008", "egolf15-14"]) {
+      const c = m.byId(id);
+      const data = JSON.parse(pageOf(m.api.modelSlug(c)).match(/<script type="application\/json" id="sent-data">([^<]*)<\/script>/)[1]);
+      assert.ok(data[id], id + ": немає на сторінці моделі");
+      const text = m.api.shareCarText(c);
+      assert.ok(text.includes(data[id][1]), id + ": на сторінці «" + data[id][1] + "», у повідомленні «" + text + "»");
+      assert.match(data[id][1], /^≈\$[\d\u00A0]+ на рік \(≈[\d\u00A0]+\u00A0грн на місяць\)$/);
+    }
+  });
+
   it("кнопка «Поділитися» є на кожній сторінці моделі", () => {
     const withLead = modelSlugs();
     assert.ok(withLead.length > 500, "замало сторінок моделей: " + withLead.length);

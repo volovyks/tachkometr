@@ -84,13 +84,16 @@
   --r-lg: 10px;
   --r-xl: 14px;
   --r-pill: 999px;
-  /* type scale: every font-size in the CSS is one of these */
-  --fs-3xs: 0.66rem;
-  --fs-2xs: 0.72rem;
-  --fs-xs: 0.78rem;
-  --fs-sm: 0.85rem;
-  --fs-md: 0.9rem;
-  --fs-lg: 0.95rem;
+  /* type scale: every font-size in the CSS is one of these. Mobile first: nothing under 12px
+     (Material 3 body small, Apple caption), labels 13–14, body text 16 (Apple body 17, Material 16).
+     The two smallest steps are kept as names so short labels (a year, a unit) stay marked as such.
+     tests/typography.test.js keeps every step at 12px or more. */
+  --fs-3xs: 0.75rem;
+  --fs-2xs: 0.75rem;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1rem;
   --fs-base: 1rem;
   --fs-xl: 1.1rem;
   --fs-2xl: 1.2rem;
@@ -102,6 +105,10 @@
   --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.5);
   --control-h: 2.75rem;
   --focus-ring: 2px solid var(--accent);
+}
+/* the browser makes <small> "smaller" (5/6 of its parent): inside 13px text that is under 11px, so keep the floor */
+small {
+  font-size: max(var(--fs-3xs), 0.84em);
 }
 [hidden]:not([hidden="until-found" i]) {
   display: none !important;
@@ -120,7 +127,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -1104,6 +1111,14 @@ a.est:hover {
   min-width: 2.4rem;
   text-align: right;
 }
+/* what a part of the cost is made of, under its row in the car card */
+.dt .rows .part {
+  grid-column: 2 / -1;
+  margin-top: -0.15rem;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+}
 .dt .notes {
   font-size: var(--fs-md);
   color: var(--ink);
@@ -1905,10 +1920,11 @@ svg.hovering .ln.hi {
 }
 .radar-lbl {
   fill: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
 }
+/* the narrow radar is drawn in a 520-wide box and shown about 290px wide, so 22 here is about 12px on screen */
 #radarBig.narrow .radar-lbl {
-  font-size: 20px;
+  font-size: 22px;
 }
 .radar-pt {
   stroke: var(--bg);
@@ -1937,7 +1953,7 @@ svg.hovering .ln.hi {
 .chart text {
   font-family: inherit;
   fill: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 .chart .axis line,
 .chart .grid line {
@@ -4718,7 +4734,6 @@ button.fbhead {
 }
 .pkrow .yr {
   margin-left: 0.4rem;
-  color: var(--muted);
   font-size: var(--fs-sm);
 }
 .pkrow .meta {
