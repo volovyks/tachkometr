@@ -6300,7 +6300,7 @@
         '" y="' +
         (cy - R * (0.06 + 0.94 * 0.5) - 3).toFixed(1) +
         '" style="font-size:' +
-        (narrow ? 15 : 9) +
+        (narrow ? 22 : 12) +
         'px">50%</text>'
     );
     pick.forEach(function (id) {
