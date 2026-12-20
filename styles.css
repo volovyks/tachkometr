@@ -2116,7 +2116,8 @@ h2 .hq {
   stroke-linejoin: round;
 }
 h2 > .i.hi,
-summary h2 > .i.hi {
+summary h2 > .i.hi,
+.ftog > .i.hi {
   color: var(--accent);
   margin-right: 0.5rem;
   width: 1.05em;
@@ -4503,8 +4504,8 @@ dialog.details.scrolled .dtbn {
   display: none;
 }
 /* long how-to-read notes live behind the "?" on a phone */
-.rpanel > .sub,
-#cumPanel > .sub {
+.rpanel .fbody > .sub,
+#cumPanel .fbody > .sub {
   display: none;
 }
 /* row names on one or two lines instead of four; the cars still scroll sideways under them */
@@ -4805,23 +4806,84 @@ body.howscreen #how > :not(summary) {
 .verdict .vwhy[open] summary {
   display: none;
 }
-.rshow {
-  display: none;
-}
 .cmp .lnm {
   display: none;
 }
 .cmp .snm {
   display: inline;
 }
-.rshow {
-  display: inline-block;
+/* comparison sections fold under their heading: the whole heading row is the toggle, the "?" keeps its own tap */
+.fold > h2 {
+  position: relative;
+  display: flex;
+  align-items: center;
   min-height: 44px;
-  font-size: var(--fs-sm);
+  margin: -0.35rem 0 0.35rem;
 }
-.rpanel:not(.open) .rbig,
-.rpanel:not(.open) .radars {
+.ftog {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ftog::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.ftog .i.hi {
+  flex: none;
+}
+.fold > h2 .hq {
+  z-index: 1;
+}
+.fold > h2 > .chev {
+  margin-left: auto;
+  padding-left: 0.5rem;
+  width: 1.5em;
+  color: var(--muted);
+  transform: rotate(180deg);
+}
+.fold.shut > h2 > .chev {
+  transform: none;
+}
+.fold.shut > h2 {
+  margin-bottom: -0.35rem;
+}
+.fold.shut > .fbody {
   display: none;
+}
+.rsum {
+  list-style: none;
+  margin: 0.4rem 0 0.9rem;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+.rsum li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.rsum .chip {
+  flex: none;
+}
+.fold.shut > .rsum,
+.fold.shut > .legend {
+  margin-bottom: 0;
+}
+@media (hover: hover) {
+  .ftog:hover .ftt {
+    color: var(--accent);
+  }
 }
 
 /* price chips under the search box, outside the filter sheet (Dec 2026: replaced the «Що взяти за мої гроші» panel) */
