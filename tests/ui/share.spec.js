@@ -47,7 +47,7 @@ test.describe("поділитися підбіркою", () => {
 
   test("посилання на підбірку відкриває саме ці авто в порівнянні", async ({ page }) => {
     const ids = pickCars(2);
-    await openApp(page, { hash: "#compare=" + ids.join(","), tour: true });
+    await openApp(page, { unfold: true, hash: "#compare=" + ids.join(","), tour: true });
     await expect(page.locator("#tab-compare")).toHaveAttribute("aria-selected", "true");
     await expect(page).toHaveURL(/#compare$/);
     await expect(page.locator("#starCmp table.cmp thead th:not(:first-child)")).toHaveCount(2);
@@ -61,7 +61,7 @@ test.describe("поділитися підбіркою", () => {
 
   test("чужа підбірка замінює свій список, а «Повернути мій список» його повертає", async ({ page }) => {
     const [a, b, c, d] = pickCars(4);
-    await openApp(page, { storage: savedWith([a, b]), hash: "#compare=" + [c, d].join(",") });
+    await openApp(page, { unfold: true, storage: savedWith([a, b]), hash: "#compare=" + [c, d].join(",") });
     await expect(page.locator("#sharedNote")).toBeVisible();
     await expect(page.locator("#sharedNoteText")).toContainText("2 авто");
     await expect.poll(async () => (await starredIds(page)).sort()).toEqual([c, d].sort());

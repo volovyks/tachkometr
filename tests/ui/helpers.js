@@ -38,14 +38,16 @@ const isPhone = (page) => page.viewportSize().width < 900;
  * Opens the site and waits until the list of models appears.
  * tour: false (default): the first-visit tips are already "seen"; true: as for a new visitor.
  * storage: an object put into localStorage under KEY before loading (saved cars and settings).
+ * unfold: true opens all the folded sections of the comparison (profile, money over the years, details), as if the visitor had opened them.
  */
-async function openApp(page, { hash = "", tour = false, storage = null, wait = "list" } = {}) {
-  await page.addInitScript(({ KEY, tour, storage }) => {
+async function openApp(page, { hash = "", tour = false, storage = null, wait = "list", unfold = false } = {}) {
+  await page.addInitScript(({ KEY, tour, storage, unfold }) => {
     if (sessionStorage.getItem("__tm_init")) return; // first load only: after that the page lives on its own saved state
     sessionStorage.setItem("__tm_init", "1");
     if (!tour) localStorage.setItem(KEY + "-tour", "1");
     if (storage) localStorage.setItem(KEY, JSON.stringify(storage));
-  }, { KEY, tour, storage });
+    if (unfold) localStorage.setItem(KEY + "-fold", "{}");
+  }, { KEY, tour, storage, unfold });
   await page.goto("/" + hash);
   // car table loaded: boot() in app.js writes the catalog summary into #coverage
   if (wait === "list") await expect(page.locator("#coverage")).toContainText("У каталозі", { timeout: 20_000 });
