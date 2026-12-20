@@ -131,21 +131,15 @@ test.describe("налаштування", () => {
   });
 });
 
-test("звідки ціни: на телефоні згорнуто в один рядок, на комп’ютері відкрито", async ({ page }) => {
+test("звідки ціни: згорнуто в один рядок, тап розгортає", async ({ page }) => {
   await openApp(page, { hash: "#settings" });
   const box = page.locator("#priceNotes");
-  if (page.viewportSize().width < 700) {
-    await expect(page.locator("#rateNote")).toBeHidden();
-    await box.locator("summary").click();
-    await expect(page.locator("#rateNote")).toBeVisible();
-  } else {
-    await expect(page.locator("#rateNote")).toBeVisible();
-    await expect(box.locator("summary")).toBeHidden();
-  }
+  await expect(page.locator("#rateNote")).toBeHidden();
+  await box.locator("summary").click();
+  await expect(page.locator("#rateNote")).toBeVisible();
 });
 
-test("«Як ми рахуємо» на телефоні — окремий екран, «Назад» повертає в налаштування", async ({ page }) => {
-  test.skip(page.viewportSize().width >= 700, "лише телефон");
+test("«Як ми рахуємо» — окремий екран, «Назад» повертає в налаштування", async ({ page }) => {
   await openApp(page, { hash: "#settings" });
   await page.locator("#how > summary").click();
   await expect(page.locator("body")).toHaveClass(/howscreen/);
@@ -167,7 +161,7 @@ test("«Як ми рахуємо» з картки: «Назад» поверт�
   await page.locator("#hpop [data-howlink]").click();
   await expect(page.locator("#how")).toHaveAttribute("open", "");
   await expect(page.locator("#details")).not.toHaveAttribute("open", "");
-  if (page.viewportSize().width < 700) await expect(page.locator("#how .howback")).toContainText("До авто");
+  await expect(page.locator("#how .howback")).toContainText("До авто");
   await page.goBack();
   await expect(page.locator("#details")).toHaveAttribute("open", "");
   await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
@@ -175,8 +169,7 @@ test("«Як ми рахуємо» з картки: «Назад» поверт�
   await expect(page.locator("#details")).not.toHaveAttribute("open", "");
 });
 
-test("на телефоні вкладка «Налаштування» закриває «Як ми рахуємо»", async ({ page }) => {
-  test.skip(page.viewportSize().width >= 700, "лише телефон");
+test("вкладка «Налаштування» закриває «Як ми рахуємо»", async ({ page }) => {
   await openApp(page, { hash: "#settings" });
   await page.locator("#howJump").click();
   await expect(page.locator("body")).toHaveClass(/howscreen/);

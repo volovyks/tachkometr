@@ -204,16 +204,6 @@ body::before {
 .viz {
   grid-area: viz;
 }
-@media (min-width: 1000px) {
-  .viz {
-    position: sticky;
-    top: calc(1.25rem + env(safe-area-inset-top, 0px));
-    max-height: calc(100vh - 2.5rem);
-    max-height: calc(100dvh - 2.5rem);
-    overflow-y: auto;
-    padding-right: 0.5rem;
-  }
-}
 h2 {
   margin: 0 0 0.35rem;
   font-size: var(--fs-xl);
@@ -953,21 +943,6 @@ dialog.details::backdrop {
 }
 .dt .tags .copy {
   margin-left: 0.3rem;
-}
-@media (min-width: 1000px) {
-  dialog.details {
-    max-width: min(1040px, calc(100vw - 3rem));
-  }
-  .dtcols {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 0 1.8rem;
-    align-items: start;
-  }
-  .dtcols .dtr {
-    border-left: 1px solid var(--line);
-    padding-left: 1.8rem;
-  }
 }
 @media (max-width: 699px) {
   .dtx2 {
@@ -1762,16 +1737,6 @@ a.est:hover {
     border-top: 0;
   }
 }
-@media (min-width: 1100px) {
-  .viz {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 0 3rem;
-  }
-  .viz .panel.full {
-    grid-column: 1 / -1;
-  }
-}
 @media (max-width: 699px) {
   .tabs {
     position: fixed;
@@ -2388,30 +2353,9 @@ summary h2 > .i.hi {
   gap: 1.25rem;
   margin: 0 auto;
 }
-@media (min-width: 1100px) {
-  /* «Як ви їздите» on the left, «Інші витрати» and «Вподобання» on the right stretched to the same bottom; the two fold-out panels run full width below */
-  .settings {
-    max-width: 1180px;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: stretch;
-  }
-  .settings > .setbar,
-  .settings > #how,
-  .settings > #pricePanel {
-    grid-column: 1 / -1;
-  }
-  .settings > .panel:nth-child(2) {
-    grid-row: span 2;
-  }
-  #how > p,
-  #how > .howsum {
-    max-width: 82ch;
-  }
-}
-@media (min-width: 700px) {
-  .list .row .meta {
-    padding-left: 50px;
-  }
+#how > p,
+#how > .howsum {
+  max-width: 82ch;
 }
 .how {
   border-top: 0;
@@ -2445,31 +2389,6 @@ summary h2 > .i.hi {
 }
 .radars > button {
   max-width: 170px;
-}
-@media (min-width: 900px) {
-  .rpanel {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    column-gap: 2.5rem;
-    align-items: start;
-  }
-  .rpanel > h2,
-  .rpanel > .sub {
-    grid-column: 1 / -1;
-  }
-  .rpanel .rbig {
-    grid-column: 1;
-    grid-row: 3;
-    position: sticky;
-    top: 4.5rem;
-    align-self: start;
-  }
-  .rpanel .radars {
-    grid-column: 2;
-    grid-row: 3;
-    margin-top: 0.5rem;
-    align-self: center;
-  }
 }
 @media (max-width: 699px) {
   .brand-in {
@@ -2749,17 +2668,6 @@ summary h2 > .i.hi {
   color: var(--muted);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-}
-@media (min-width: 700px) {
-  .ybars small {
-    font-size: var(--fs-2xs);
-  }
-  .ybars span {
-    font-size: var(--fs-xs);
-  }
-  .ybars em {
-    font-size: var(--fs-2xs);
-  }
 }
 .ybars span {
   font-size: var(--fs-2xs);
@@ -4451,155 +4359,128 @@ button.fbtab {
 .vsel > .vpick > .lbl {
   display: none;
 }
-@media (min-width: 700px) {
-  .dtl > .resrow {
-    order: 0;
-  }
-  .vsel > summary {
-    display: none;
-  }
-  .vsel > .vpick > .lbl {
-    display: inline-block;
-  }
-  .vsel > .vpick {
-    padding-top: 0;
-  }
+.dtbn {
+  opacity: 0;
+  transition: opacity 0.15s;
 }
-@media (max-width: 699px) {
-  .dtbn {
-    opacity: 0;
-    transition: opacity 0.15s;
-  }
-  dialog.details.scrolled .dtbn {
-    opacity: 1;
-  }
-  /* what it costs first, the car's data after it */
-  .dtr {
-    display: flex;
-    flex-direction: column;
-  }
-  .dtr > .dtcar {
-    order: 2;
-  }
+dialog.details.scrolled .dtbn {
+  opacity: 1;
 }
-
+/* what it costs first, the car's data after it */
+.dtr {
+  display: flex;
+  flex-direction: column;
+}
+.dtr > .dtcar {
+  order: 2;
+}
 /* ---- Mobile First: catalogue (Dec 2026) ---- */
 .row .meta .mp > i {
   font-style: normal;
 }
-@media (max-width: 699px) {
-  /* one line of description: kind of car and fuels; versions and power are in the card */
-  .row .meta {
-    -webkit-line-clamp: 1;
-    font-size: var(--fs-xs);
-    margin-top: 0.15rem;
-  }
-  .row .meta .mx,
-  .row .meta .mx + .mp > i {
-    display: none;
-  }
-  .list .price {
-    font-size: var(--fs-base);
-    font-weight: 700;
-  }
-  .list .price small {
-    font-size: var(--fs-2xs);
-    font-weight: 400;
-  }
-  .list li.mrow {
-    align-items: center;
-  }
-  .bhead .cntv {
-    display: none;
-  }
+/* one line of description: kind of car and fuels; versions and power are in the card */
+.row .meta {
+  -webkit-line-clamp: 1;
+  font-size: var(--fs-xs);
+  margin-top: 0.15rem;
+}
+.row .meta .mx,
+.row .meta .mx + .mp > i {
+  display: none;
+}
+.list .price {
+  font-size: var(--fs-base);
+  font-weight: 700;
+}
+.list .price small {
+  font-size: var(--fs-2xs);
+  font-weight: 400;
+}
+.list li.mrow {
+  align-items: center;
+}
+.bhead .cntv {
+  display: none;
 }
 .row .meta .yrm {
   display: none;
 }
-@media (max-width: 699px) {
-  /* years go to the second line, so the name stays on one */
-  .list .row .nm > .yr {
-    display: none;
-  }
-  .list .row .meta .yrm {
-    display: inline;
-  }
-  .list .row .nm {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .list .price {
-    font-size: var(--fs-md);
-  }
+/* years go to the second line, so the name stays on one */
+.list .row .nm > .yr {
+  display: none;
 }
-
+.list .row .meta .yrm {
+  display: inline;
+}
+.list .row .nm {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.list .price {
+  font-size: var(--fs-md);
+}
 /* ---- Mobile First: comparison (Dec 2026) ---- */
-@media (max-width: 699px) {
-  /* years and kilometres: the label beside the buttons, one line each */
-  .cmpbar .cbg:nth-child(1),
-  .cmpbar .cbg:nth-child(2) {
-    flex-direction: row;
-    align-items: center;
-    gap: 0.6rem;
-  }
-  .cmpbar .cbg:nth-child(1) .cbl,
-  .cmpbar .cbg:nth-child(2) .cbl {
-    flex: none;
-    width: 4.2rem;
-    line-height: 1.25;
-  }
-  .cmpbar .cbg:nth-child(1) .segs button,
-  .cmpbar .cbg:nth-child(2) .segs button {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-  .cmpbar .cbg:nth-child(1) .segs,
-  .cmpbar .cbg:nth-child(2) .segs {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-  .verdict .vimg .linkb {
-    min-height: 36px;
-  }
-  /* a car in the ranking: name and cost on top, year and fuel under the name, then the bar and the price */
-  .rrow {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "name amt" "bar bar" "diff diff";
-    padding: 0.45rem 0.4rem;
-  }
-  .rrow .amt {
-    text-align: right;
-    justify-self: end;
-  }
-  .rrow .amt small {
-    display: block;
-    margin-left: 0;
-  }
-  .rrow .nm .tag:not(:has(.fu)),
-  .rrow .nm .tag.perf {
-    display: none;
-  }
-  /* long how-to-read notes live behind the "?" on a phone */
-  .rpanel > .sub,
-  #cumPanel > .sub {
-    display: none;
-  }
+/* years and kilometres: the label beside the buttons, one line each */
+.cmpbar .cbg:nth-child(1),
+.cmpbar .cbg:nth-child(2) {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
 }
-@media (max-width: 699px) {
-  /* row names on one or two lines instead of four; the cars still scroll sideways under them */
-  .cmp th:first-child,
-  .cmp td:first-child {
-    min-width: 7.4rem;
-    max-width: 8rem;
-    line-height: 1.3;
-  }
-  .cmp thead th,
-  .cmp td.txt {
-    min-width: 5.6rem;
-  }
+.cmpbar .cbg:nth-child(1) .cbl,
+.cmpbar .cbg:nth-child(2) .cbl {
+  flex: none;
+  width: 4.2rem;
+  line-height: 1.25;
 }
-
+.cmpbar .cbg:nth-child(1) .segs button,
+.cmpbar .cbg:nth-child(2) .segs button {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.cmpbar .cbg:nth-child(1) .segs,
+.cmpbar .cbg:nth-child(2) .segs {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.verdict .vimg .linkb {
+  min-height: 36px;
+}
+/* a car in the ranking: name and cost on top, year and fuel under the name, then the bar and the price */
+.rrow {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name amt" "bar bar" "diff diff";
+  padding: 0.45rem 0.4rem;
+}
+.rrow .amt {
+  text-align: right;
+  justify-self: end;
+}
+.rrow .amt small {
+  display: block;
+  margin-left: 0;
+}
+.rrow .nm .tag:not(:has(.fu)),
+.rrow .nm .tag.perf {
+  display: none;
+}
+/* long how-to-read notes live behind the "?" on a phone */
+.rpanel > .sub,
+#cumPanel > .sub {
+  display: none;
+}
+/* row names on one or two lines instead of four; the cars still scroll sideways under them */
+.cmp th:first-child,
+.cmp td:first-child {
+  min-width: 7.4rem;
+  max-width: 8rem;
+  line-height: 1.3;
+}
+.cmp thead th,
+.cmp td.txt {
+  min-width: 5.6rem;
+}
 /* ---- Mobile First: finger-sized targets (Dec 2026) ---- */
 @media (max-width: 699px) and (pointer: coarse) {
   /* text-like buttons keep their look, but a tap a few pixels off still lands */
@@ -4625,69 +4506,60 @@ button.fbtab {
   }
 }
 .pnotes > summary {
-  display: none;
+  display: list-item;
+  min-height: 40px;
+  padding: 0.55rem 0 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  cursor: pointer;
 }
-@media (max-width: 699px) {
-  .pnotes > summary {
-    display: list-item;
-    min-height: 40px;
-    padding: 0.55rem 0 0;
-    font-size: var(--fs-sm);
-    color: var(--muted);
-    cursor: pointer;
-  }
-}
-
 /* ---- Mobile First: «Як ми рахуємо» as its own screen on a phone (Dec 2026) ---- */
 .howback {
   display: none;
 }
-@media (max-width: 699px) {
-  body.howscreen #pane-settings .settings > :not(#how) {
-    display: none;
-  }
-  body.howscreen #how.panel {
-    margin: 0 -1rem;
-    padding-top: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-  }
-  body.howscreen #how > summary {
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    margin: 0 0 0.8rem;
-    padding: 0.4rem 1rem 0.6rem;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.1rem;
-  }
-  body.howscreen #how > summary .howback {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.2rem;
-    min-height: 40px;
-    color: var(--accent);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-  }
-  body.howscreen #how > summary .howback svg {
-    width: 1.1rem;
-    height: 1.1rem;
-  }
-  body.howscreen #how > summary h2::after,
-  body.howscreen #how > summary .saved {
-    display: none;
-  }
-  body.howscreen #how > :not(summary) {
-    margin-left: 1rem;
-    margin-right: 1rem;
-  }
+body.howscreen #pane-settings .settings > :not(#how) {
+  display: none;
 }
-
+body.howscreen #how.panel {
+  margin: 0 -1rem;
+  padding-top: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+body.howscreen #how > summary {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin: 0 0 0.8rem;
+  padding: 0.4rem 1rem 0.6rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+}
+body.howscreen #how > summary .howback {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 40px;
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+body.howscreen #how > summary .howback svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+body.howscreen #how > summary h2::after,
+body.howscreen #how > summary .saved {
+  display: none;
+}
+body.howscreen #how > :not(summary) {
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
 /* ---- number fields: warning under a number far above the usual ---- */
 .numwarn {
   margin: 0.35rem 0 0;
@@ -4700,54 +4572,49 @@ button.fbtab {
     min-height: 44px;
   }
 }
-
 /* ---- settings on a phone: «Як ми рахуємо» first, the rare «Показати підказки» and «Скинути все» last ---- */
 .howjump {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.howjump .i {
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--accent);
+}
+.howjump span {
+  margin-left: auto;
+  color: var(--muted);
+}
+.settings > .setbar {
+  order: 1;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.settings > .setbar .saved {
+  display: block;
+  flex: 1 1 100%;
+  font-size: var(--fs-sm);
+}
+.settings > .setbar .btn {
+  min-height: 44px;
+}
+/* the unit is in the field below and in the group name, so the chips fit 320 px */
+#kmSeg .kmt {
   display: none;
 }
-@media (max-width: 699px) {
-  .howjump {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    padding: 0 0.9rem;
-    border: 1px solid var(--line);
-    border-radius: var(--r-md);
-    background: var(--surface);
-    color: var(--ink);
-    font: inherit;
-    font-weight: 600;
-    text-align: left;
-    cursor: pointer;
-  }
-  .howjump .i {
-    width: 1.1em;
-    height: 1.1em;
-    color: var(--accent);
-  }
-  .howjump span {
-    margin-left: auto;
-    color: var(--muted);
-  }
-  .settings > .setbar {
-    order: 1;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-  }
-  .settings > .setbar .saved {
-    display: block;
-    flex: 1 1 100%;
-    font-size: var(--fs-sm);
-  }
-  .settings > .setbar .btn {
-    min-height: 44px;
-  }
-  /* the unit is in the field below and in the group name, so the chips fit 320 px */
-  #kmSeg .kmt {
-    display: none;
-  }
-}
+
 /* ---- Mobile First: catalogue audit, 20 Dec 2026 ---- */
 /* the whole row opens the card, the price on the right included */
 .list li.mrow {
@@ -4808,22 +4675,6 @@ button.fbtab {
   body.searching:not(.filtered) .lhead .freset {
     display: none;
   }
-  /* second line of a model: years, body and fuels, without a cut-off word */
-  .list .row .meta .cla {
-    display: none;
-  }
-  .list .row .meta .fmany .fnm,
-  .list .row .meta .fmany .fsep {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .list .row .meta .fmany .fu {
-    margin-right: 0.15rem;
-  }
   /* filter sheet: each label above its chips, and the chips wrap, so no choice hides past the edge; brands still scroll */
   .bside .chips:not(#brandFilter) {
     flex-wrap: wrap;
@@ -4851,6 +4702,22 @@ button.fbtab {
     height: 40px;
   }
 }
+/* second line of a model: years, body and fuels, without a cut-off word */
+.list .row .meta .cla {
+  display: none;
+}
+.list .row .meta .fmany .fnm,
+.list .row .meta .fmany .fsep {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.list .row .meta .fmany .fu {
+  margin-right: 0.15rem;
+}
 /* ---- card after the Mobile First audit (Dec 2026) ---- */
 /* the heading on two lines: model and year, then version and generation */
 #dtTitle .dtsub {
@@ -4870,21 +4737,18 @@ button.fbtab {
   color: var(--f-hybrid);
   font-weight: 600;
 }
-@media (max-width: 699px) {
-  /* the year chart: on a phone the cost under each year is shown only for the picked year and the cheapest one;
-     the others stay in place (and are read by a screen reader) but are not painted, nine near-equal numbers were noise */
-  .ybars button:not(.low):not([aria-pressed="true"]) em {
-    color: transparent;
-  }
-  /* a hint for a keyboard, and 16 px so that iOS Safari does not zoom the page when the field gets the cursor */
-  .dttags .thint {
-    display: none;
-  }
-  #dtTags {
-    font-size: 16px;
-  }
+/* the year chart: on a phone the cost under each year is shown only for the picked year and the cheapest one;
+   the others stay in place (and are read by a screen reader) but are not painted, nine near-equal numbers were noise */
+.ybars button:not(.low):not([aria-pressed="true"]) em {
+  color: transparent;
 }
-
+/* a hint for a keyboard, and 16 px so that iOS Safari does not zoom the page when the field gets the cursor */
+.dttags .thint {
+  display: none;
+}
+#dtTags {
+  font-size: 16px;
+}
 /* ---- «Порівняння» after the Mobile First audit (Dec 2026) ---- */
 /* group headings of the detailed table stay at the left edge while the table scrolls sideways */
 .cmp tr.sec td {
@@ -4931,22 +4795,20 @@ button.fbtab {
 .rshow {
   display: none;
 }
-@media (max-width: 699px) {
-  .cmp .lnm {
-    display: none;
-  }
-  .cmp .snm {
-    display: inline;
-  }
-  .rshow {
-    display: inline-block;
-    min-height: 44px;
-    font-size: var(--fs-sm);
-  }
-  .rpanel:not(.open) .rbig,
-  .rpanel:not(.open) .radars {
-    display: none;
-  }
+.cmp .lnm {
+  display: none;
+}
+.cmp .snm {
+  display: inline;
+}
+.rshow {
+  display: inline-block;
+  min-height: 44px;
+  font-size: var(--fs-sm);
+}
+.rpanel:not(.open) .rbig,
+.rpanel:not(.open) .radars {
+  display: none;
 }
 
 /* price chips under the search box, outside the filter sheet (Dec 2026: replaced the «Що взяти за мої гроші» panel) */

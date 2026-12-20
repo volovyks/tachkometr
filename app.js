@@ -2826,11 +2826,6 @@
     var k = (n * rate()) / 1000;
     return k >= 100 ? String(Math.round(k)) : k.toFixed(1).replace(".", ",");
   }
-  // price sources in «Налаштування»: open on a computer as before, folded under one line on a phone (Mobile First)
-  if ($("priceNotes") && !wideCard()) $("priceNotes").open = false;
-  function wideCard() {
-    return !!(window.matchMedia && window.matchMedia("(min-width: 700px)").matches);
-  }
   function pickerHtml(c) {
     var all = modelCars(c);
     if (pickModel !== modelKey(c)) {
@@ -2967,7 +2962,6 @@
         curLbl = d.k === "gen" ? cur || otherGenLabel(groups[cur] || [c], pool) : modLabel(co, compat);
       html +=
         '<details class="vsel"' +
-        (wideCard() ? " open" : "") +
         '><summary><span class="vsl">' +
         d.t +
         '</span><span class="vsv">' +
@@ -5417,9 +5411,7 @@
       esc(hs[0].replace(/\.$/, "") + ".") +
       "</b>" +
       (rest || v.more
-        ? '<details class="vwhy"' +
-          (wideCard() ? " open" : "") +
-          "><summary>Чому так</summary>" +
+        ? '<details class="vwhy"><summary>Чому так</summary>' +
           (rest ? '<span class="vw">' + esc(rest) + "</span>" : "") +
           (v.more ? ' <span class="vm">' + esc(v.more) + "</span>" : "") +
           "</details>"
@@ -7627,22 +7619,16 @@
     .addEventListener("click", function () {
       if (!$("how").open) gcEvent("how/open", "Як ми рахуємо");
     });
-  // on a phone «Як ми рахуємо» opens as its own screen: the rest of «Налаштування» steps aside, the heading stays on top
-  // with «‹ Налаштування», and the phone's Back button closes it (UX.md, section 4)
-  var HOW_MQ = window.matchMedia ? window.matchMedia("(max-width: 699px)") : null;
+  // «Як ми рахуємо» opens as its own screen on every width: the rest of «Налаштування» steps aside, the heading stays on top
+  // with «‹ Налаштування», and Back closes it (UX.md, section 4)
   function howScreen() {
-    var on = !!(HOW_MQ && HOW_MQ.matches && $("how").open);
+    var on = $("how").open;
     if (document.body.classList.contains("howscreen") === on) return;
     document.body.classList.toggle("howscreen", on);
     if (on) window.scrollTo(0, 0);
   }
   $("how").addEventListener("toggle", function () {
     howScreen();
-    if (!$("how").open && howFrom && !(HOW_MQ && HOW_MQ.matches)) {
-      howFrom = null;
-      setHowBack();
-    }
-    if (!(HOW_MQ && HOW_MQ.matches)) return;
     var hs = history.state && history.state.how;
     try {
       if ($("how").open && !hs) history.pushState({ how: 1 }, "", location.href);
@@ -7650,7 +7636,7 @@
     } catch (e) {}
   });
   window.addEventListener("popstate", function () {
-    if ($("how").open && HOW_MQ && HOW_MQ.matches && !(history.state && history.state.how)) $("how").open = false;
+    if ($("how").open && !(history.state && history.state.how)) $("how").open = false;
     // Back from «Як ми рахуємо» opened from a card lands on the card's step: the card opens again over its tab
     if (!howFrom || (history.state && history.state.how)) return;
     var f = howFrom;
@@ -7678,7 +7664,6 @@
     $("how").open = false;
     window.scrollTo(0, 0);
   }
-  if (HOW_MQ && HOW_MQ.addEventListener) HOW_MQ.addEventListener("change", howScreen);
 
   // ---- chart tooltips (hover with a mouse, tap on a phone) ----
   var tipEl = document.createElement("div");
