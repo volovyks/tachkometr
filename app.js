@@ -3588,6 +3588,7 @@
         noEv: !!pk.noEv,
         cheap: !!pk.cheap
       };
+    if (st.pick && typeof pk.open === "boolean") st.pick.open = pk.open;
     state = st;
   }
   // saves only what differs from the table and the default settings, so later changes to cars.csv show up wherever you haven't edited
@@ -4817,10 +4818,20 @@
       hi: hi
     };
   }
-  var pickLast = [];
+  var pickLast = [],
+    pickInit = false;
   function renderPick(results) {
     var p = pickPrefs(),
       inp = $("pkBudget");
+    // on a phone the panel starts folded to its title, so the catalogue stays on the first screen; it opens the way you left it
+    if (!pickInit) {
+      pickInit = true;
+      $("pick").open = typeof p.open === "boolean" ? p.open : matchMedia("(min-width:700px)").matches;
+      $("pick").addEventListener("toggle", function () {
+        pickPrefs().open = $("pick").open;
+        saveSoon();
+      });
+    }
     if (document.activeElement !== inp) inp.value = Math.round(p.budget * rate());
     $("pkCur").textContent = CUR_SYM[cur()];
     [].forEach.call($("pkKm").querySelectorAll("[data-pkkm]"), function (b) {
