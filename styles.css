@@ -4583,31 +4583,7 @@ body.howscreen #how > :not(summary) {
     min-height: 44px;
   }
 }
-/* ---- settings on a phone: «Як ми рахуємо» first, the rare «Показати підказки» and «Скинути все» last ---- */
-.howjump {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-}
-.howjump .i {
-  width: 1.1em;
-  height: 1.1em;
-  color: var(--accent);
-}
-.howjump span {
-  margin-left: auto;
-  color: var(--muted);
-}
+/* ---- settings: the rare «Показати підказки» and «Скинути все» last, «Як ми рахуємо» only at the bottom ---- */
 .settings > .setbar {
   order: 1;
   flex-wrap: wrap;
