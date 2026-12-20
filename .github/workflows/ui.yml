@@ -1,9 +1,27 @@
 name: Перевірка інтерфейсу
 # Гілки з PR перевіряються один раз (подією pull_request), а не двічі (push + pull_request).
+# Коли змінено лише те, що не потрапляє в браузер (paths-ignore), перевірка не запускається; вручну її можна запустити завжди.
 on:
   push:
     branches: [main, develop]
+    paths-ignore: &skip # зміни, що не впливають на сайт у браузері: скрипти даних, довідник, тести розрахунку, документація
+      - "scripts/**"
+      - "data/**"
+      - "tests/*.test.js"
+      - "tests/lib/**"
+      - "tests/fixtures/**"
+      - "**.md"
+      - "model-pages.css"
+      - "pyproject.toml"
+      - "Makefile"
+      - "CNAME"
+      - "robots.txt"
+      - ".github/workflows/check.yml"
+      - ".github/workflows/pages.yml"
+      - ".github/workflows/site-data.yml"
+      - ".github/workflows/snapshots.yml"
   pull_request:
+    paths-ignore: *skip
   workflow_dispatch: # повторна перевірка гілки вручну, напр. після коміту «Оновити знімки екрана»
 # Новий коміт у PR скасовує перевірку попереднього: результат старого коміту вже нікому не потрібен.
 concurrency:
