@@ -139,3 +139,16 @@ test("пошук лишається вгорі, коли гортаєш довг
   const top = await page.locator("#q").evaluate((e) => e.getBoundingClientRect().top);
   expect(top, "поле пошуку біля верху екрана").toBeLessThan(140);
 });
+
+test("«Скинути фільтри» видно поруч із пошуком і після прокрутки списку", async ({ page }) => {
+  await openApp(page);
+  const reset = page.locator(".bside .freset");
+  await expect(reset).toBeHidden();
+  await page.locator("#priceFilter button").nth(1).click();
+  await expect(reset).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await expect(reset).toBeInViewport();
+  await reset.click();
+  await expect(reset).toBeHidden();
+  await expect(page.locator("#priceFilter button").nth(1)).toHaveAttribute("aria-pressed", "false");
+});

@@ -64,6 +64,7 @@
           <div class="sbar"><div class="search"><div class="field"><svg class="i sfi" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Пошук за назвою…" aria-label="Пошук авто за назвою"><button type="button" class="qx" id="qx" aria-label="Очистити пошук" title="Очистити пошук" hidden><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div></div><button type="button" class="fbtn" id="fbtn" aria-controls="filters" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-filter"/></svg>Фільтри<span class="fn" id="fbtnN"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           <div class="chips pricebar" id="priceFilter" role="group" aria-label="Ціна"></div>
           <div class="fapplied" id="fapplied" role="group" aria-label="Вибрані фільтри" hidden></div>
+          <button type="button" class="freset" data-freset hidden><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span>Скинути фільтри</span></button>
           <details class="filters" id="filters" open>
             <summary><span class="stl">Фільтри<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cnt" id="filterCount"></span></summary>
             <p class="fhint">У кожному рядку можна вибрати кілька варіантів. «Усі» скидає вибір.</p>
@@ -77,7 +78,7 @@
           </details>
         </div>
         <div class="bmain">
-          <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount" role="status"></span><button type="button" class="freset" data-freset hidden>Скинути фільтри</button></h3>
+          <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount" role="status"></span></h3>
             <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="pop">Популярність</option><option value="total" id="bsortTotal">Вартість/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
           <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель, у картці оберете покоління, модифікацію й рік. Версії, додані до порівняння, стоять угорі. ≈ — ціну ще не звіряли з оголошеннями.</p>
           <div id="carList"><div id="restList"><div class="skel" aria-hidden="true"><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div></div></div></div>
