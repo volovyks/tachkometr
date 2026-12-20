@@ -5849,6 +5849,17 @@
       nTicks = grid.n,
       minY = grid.from / rate(),
       maxY = (grid.from + nTicks * step) / rate();
+    // room on the left for the longest axis label: «1,25 млн грн» is twice as long as «$25k»
+    var axisLabels = [];
+    for (var j = 0; j <= nTicks; j++) axisLabels.push(shortMoney(minY + ((maxY - minY) * j) / nTicks, step));
+    var longest = Math.max.apply(
+      null,
+      axisLabels.map(function (s) {
+        return s.length;
+      })
+    );
+    m.l = Math.max(m.l, Math.ceil(longest * 6.5) + 12);
+    iw = W - m.l - m.r;
     var X = function (t) {
         return m.l + (t / (HZ + 0.35)) * iw;
       },
@@ -5873,7 +5884,7 @@
           '" y="' +
           (y + 4) +
           '" text-anchor="end">' +
-          esc(shortMoney(v, step)) +
+          esc(axisLabels[i]) +
           "</text>"
       );
     }
@@ -6257,9 +6268,10 @@
       if (k === "radar") renderRadar(lastResults);
       else if (k === "cum") renderCumulative(lastResults);
     }
-    // folded from its end: the heading may now be above the screen, so bring it back into view
-    if (shut && pn.getBoundingClientRect().top < 0) pn.scrollIntoView({ block: "start", behavior: glide() });
-    if (end) b.focus();
+    // folded from its end: the heading may now be above the screen or under the sticky top bar, so bring it back into view
+    if (shut && pn.getBoundingClientRect().top < (parseFloat(getComputedStyle(pn).scrollMarginTop) || 0))
+      pn.scrollIntoView({ block: "start", behavior: glide() });
+    if (end) b.focus({ preventScroll: true }); // a plain focus() would scroll on its own and cut the glide short
   });
   function renderRadar(results) {
     var sel = sortCars(selectedCars(), results),

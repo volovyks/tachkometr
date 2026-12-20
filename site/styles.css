@@ -3245,7 +3245,7 @@ summary h2 > .i.hi,
   flex: 0 1 auto;
 }
 .settings .f.inl > .field {
-  flex: 0 0 7.5rem;
+  flex: 0 0 9rem; /* fits «11 330 грн/міс» */
   box-sizing: border-box;
 }
 .settings .f.inl > .defb {
