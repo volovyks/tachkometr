@@ -136,6 +136,30 @@ test.describe("картка моделі", () => {
     await expect.poll(() => starredIds(page)).toEqual([]);
   });
 
+  test("«До порівняння» лишається на тому ж місці й тієї ж ширини після додавання, і картка не зсувається", async ({ page }) => {
+    await openApp(page);
+    const dlg = await openCard(page);
+    const btn = dlg.locator(".cmpb");
+    await expect(dlg.locator(".tocmp")).toBeHidden();
+    // places inside the card, so the card sliding in or scrolling on click does not count as a move
+    const places = () =>
+      page.evaluate(() => {
+        const d = document.querySelector("#details");
+        const at = (el) => {
+          const r = el.getBoundingClientRect();
+          return { x: r.x, y: r.y - d.getBoundingClientRect().y + d.scrollTop, w: r.width, h: r.height };
+        };
+        return { btn: at(d.querySelector(".cmpb")), next: at(d.querySelector(".dtl > :not(.resrow)")) };
+      });
+    const before = await places();
+    await btn.click();
+    await expect(btn).toHaveAttribute("aria-pressed", "true");
+    await expect(dlg.locator(".tocmp")).toBeVisible();
+    const after = await places();
+    for (const k of ["x", "y", "w", "h"]) expect(Math.abs(after.btn[k] - before.btn[k])).toBeLessThan(1);
+    expect(Math.abs(after.next.y - before.next.y)).toBeLessThan(1);
+  });
+
   test("«Поділитися» на комп’ютері копіює текст із вартістю й адресу цієї версії", async ({ page, context, browserName }) => {
     test.skip(browserName !== "chromium", "дозвіл на буфер обміну є лише в Chromium");
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
