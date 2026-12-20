@@ -24,7 +24,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -36,12 +36,39 @@ jobs:
         run: |
           mkdir _site
           git archive HEAD | tar -x -C _site
-      # Рейтинг вартості володіння (rating/): у репозиторії його немає, збирається тут з тих самих app.js, cars.csv і defaults.json,
-      # тож після оновлення цін оновлюється сам. Ставити після сторінок моделей: тоді рядки ведуть на них, а rating/ потрапляє в sitemap.xml.
-      # Якщо збірка впаде, сайт однаково публікується, лише без рейтингу.
+      # Сторінки моделей для Google і месенджерів (auto/…, sitemap.xml): у репозиторії їх немає, збираються тут.
+      # Якщо збірка впаде, сайт однаково публікується, лише без цих сторінок.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Сторінки моделей і sitemap.xml
+        id: pages
+        continue-on-error: true
+        run: node scripts/build_model_pages.js --out _site
+      # Картинки для прев'ю (940 PNG, ≈ 30 с у Playwright) малюються лише коли змінились дані чи скрипти, інакше беруться з кешу.
+      - name: Картинки для прев'ю з кешу
+        id: og
+        if: steps.pages.outcome == 'success'
+        uses: actions/cache@v4
+        with:
+          path: og-cache
+          key: og-${{ hashFiles('cars.csv', 'defaults.json', 'scripts/build_model_pages.js', 'scripts/render_og_images.js') }}
+      - name: Картинки для прев'ю
+        if: steps.pages.outcome == 'success'
+        continue-on-error: true
+        run: |
+          if [ "${{ steps.og.outputs.cache-hit }}" != "true" ]; then
+            npm ci && npx playwright install --with-deps chromium
+            node scripts/render_og_images.js _site
+            mkdir -p og-cache && (cd _site/auto && find . -name og.png -exec cp --parents {} ../../og-cache/ \;)
+          else
+            cp -r og-cache/. _site/auto/
+          fi
+      - name: Прибрати службові файли
+        run: rm -f _site/auto/og-data.json
+      # Рейтинг вартості володіння (rating/): у репозиторії його немає, збирається тут з тих самих app.js, cars.csv і defaults.json,
+      # тож після оновлення цін оновлюється сам. Іде після сторінок моделей: тому рядки ведуть на них, а rating/ потрапляє в sitemap.xml.
+      # Якщо збірка впаде, сайт однаково публікується, лише без рейтингу.
       - name: Рейтинг вартості володіння
         continue-on-error: true
         run: node scripts/build_rating.js --out _site
