@@ -41,21 +41,7 @@ const SEGS = [
   ["opp", "Недоотриманий дохід від грошей", "#7ccb96"],
   ["extra", "Разові витрати: купівля й продаж", "#a58ad6"]
 ];
-// names people type into Google; the table keeps the short ones
-const BRAND_FULL = { VW: "Volkswagen", Mercedes: "Mercedes-Benz", ZAZ: "ЗАЗ" };
-
-const UA = { а: "a", б: "b", в: "v", г: "h", ґ: "g", д: "d", е: "e", є: "ye", ж: "zh", з: "z", и: "y", і: "i", ї: "yi", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "kh", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ь: "", ю: "yu", я: "ya", "’": "", "'": "" };
-function slug(s) {
-  return s
-    .toLowerCase()
-    .replace(/[а-яієїґ’']/g, ch => UA[ch] ?? ch)
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/&/g, " and ")
-    .replace(/\+/g, " plus ")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
+// addresses and full brand names come from app.js (modelSlug, brandSlug, brandFull), so the app links to the same pages
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const grp = n => Math.round(n).toLocaleString("en-US").replace(/,/g, "\u00A0");
 const usd = n => "$" + grp(n);
@@ -69,7 +55,7 @@ const median = xs => {
 };
 const plural = (n, one, few, many) =>
   n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? few : many;
-const brandName = b => BRAND_FULL[b] || b;
+const brandName = b => m.api.brandFull(b);
 const modelName = (b, mo) => brandName(b) + " " + mo;
 
 // ---- every car with its yearly cost at the default settings ----
@@ -138,8 +124,8 @@ const models = [...byModel.entries()].map(([k, xs]) => {
     brand,
     model,
     name: modelName(brand, model),
-    slug: slug(brandName(brand) + " " + model),
-    bslug: slug(brandName(brand)),
+    slug: m.api.modelSlug(rep.c),
+    bslug: m.api.brandSlug(brand),
     rows: xs,
     tMin: Math.min(...totals),
     tMax: Math.max(...totals),
@@ -202,31 +188,22 @@ function similar(x) {
 }
 
 // ---- HTML ----
-// Sharing a page and counting it (GoatCounter events, the same names as in app.js):
-// «Поділитися» gives the page's address with ?s=page; a visit from such a link sends "fromshare/page/<slug>"
-// and drops the tag from the address, so a reload or a bookmark is not counted again.
-// "share/page/…" is a press, "shared/page-app/…" a pick in the phone's share menu, "shared/page-copy/…" a copied link.
-// The counter script loads after the page, so an event from the first moments waits for it (this script goes after its tag).
-const PAGE_JS = `(function(){
-var gc=document.querySelector("script[data-goatcounter]");
-function ev(p,t){var s=function(){try{window.goatcounter.count({path:p,title:t,event:true});}catch(e){}};
-if(window.goatcounter&&window.goatcounter.count)s();else if(gc)gc.addEventListener("load",s);}
-var slug=location.pathname.replace(/^.*[/]auto[/]/,"").replace(/[/]$/,"")||"auto",name=document.title.replace(/[:|].*$/,"").trim();
-var m=/[?&]s=([a-z]+)/.exec(location.search);
-if(m){var q=location.search.slice(1).split("&").filter(function(x){return!/^s=/.test(x);}).join("&");
-try{history.replaceState(history.state,"",location.pathname+(q?"?"+q:"")+location.hash);}catch(e){}
-ev("fromshare/"+(m[1]==="page"?"page":m[1])+"/"+slug,name);}
+// «Поділитися» on a model page and the visit from its link, inside the page's script above (m, t, ev come from it).
+// Event names are the app's: "share/page/<slug>" a press, "shared/page-app/<slug>" a pick in the phone's share menu
+// (closing the menu is not counted), "shared/page-copy/<slug>" a copied link, "fromshare/page/<slug>" a visit from it.
+const PAGE_JS = `var slug=location.pathname.replace(/^.*[/]auto[/]/,"").replace(/[/]$/,"")||"auto",name=document.title.replace(/[:|].*$/,"").trim();
+if(t&&t[1]==="car"&&m)ev("fromshare/car/"+decodeURIComponent(m[1]),"Відкрили авто за посиланням (сторінка моделі)");
+else if(t&&t[1]==="page")ev("fromshare/page/"+slug,name);
 var b=document.querySelector("[data-share]");if(!b)return;
 var l=b.querySelector("span"),t0=l.textContent,tm;
-function said(t){l.textContent=t;clearTimeout(tm);tm=setTimeout(function(){l.textContent=t0;},2500);}
+function said(x){l.textContent=x;clearTimeout(tm);tm=setTimeout(function(){l.textContent=t0;},2500);}
 b.addEventListener("click",function(){
 var url=location.origin+location.pathname+"?s=page";
 var copy=function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(function(){ev("shared/page-copy/"+slug,name);said("✓ Скопійовано");},function(){prompt("Посилання:",url);});else prompt("Посилання:",url);};
 ev("share/page/"+slug,name);
 if(navigator.share&&matchMedia("(pointer:coarse)").matches){if(b._on)return;b._on=1;
 navigator.share({title:document.title,text:b.getAttribute("data-share"),url:url}).then(function(){ev("shared/page-app/"+slug,name);},function(e){if(!e||e.name!=="AbortError")copy();}).then(function(){b._on=0;});return;}
-copy();});
-})();`;
+copy();});`;
 const appUrl = id => BASE + (id ? "#car=" + encodeURIComponent(id) : "");
 function page({ title, desc, url, img, imgAlt, crumbs, body, depth }) {
   const up = "../".repeat(depth);
@@ -274,12 +251,28 @@ ${body}
 </main>
 <footer>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні, ціни пального й курси валют станом на ${asOf} року. Перед покупкою перевіряйте конкретне авто. <a href="${up}#how-what">Як ми рахуємо</a> · <a href="${BASE}auto/">Усі моделі</a></footer>
 <script>
+(function(){
 // a link to one version (…/?car=<id> or #car=<id>) opens that version in the calculator
-(function(){var m=/[?#&]car=([^&#]+)/.exec(location.search+location.hash);if(!m)return;
-var a=document.querySelectorAll("a[data-app]");for(var i=0;i<a.length;i++)a[i].href=${JSON.stringify(BASE)}+"#car="+m[1];})();
+var m=/[?#&]car=([^&#]+)/.exec(location.search+location.hash),i,a=document.querySelectorAll("a[data-app]");
+if(m)for(i=0;i<a.length;i++)a[i].href=${JSON.stringify(BASE)}+"#car="+m[1];
+// a shared link: ?s=car (a car sent from the app) or ?s=page («Поділитися» on this page). Counted once, as the app
+// counts it, and taken off the address, so a reload or a copy from the address bar is not counted again
+var t=/[?&]s=(car|page)(&|$)/.exec(location.search);
+if(t){var rest=location.search.slice(1).split("&").filter(function(x){return !/^s=/.test(x);}).join("&");
+try{history.replaceState(null,"",location.pathname+(rest?"?"+rest:"")+location.hash);}catch(e){}}
+// visit statistics with GoatCounter, only on the public site, the same pinned script as on the main page
+var gc=null;
+if(location.hostname==="volovyks.github.io"){
+gc=document.createElement("script");gc.async=true;gc.src="https://gc.zgo.at/count.v5.js";gc.crossOrigin="anonymous";
+gc.integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ";
+gc.setAttribute("data-goatcounter","https://tachkometr.goatcounter.com/count");
+document.body.appendChild(gc);}
+// an event from the first moments waits for the counter script instead of being lost
+function ev(p,tt){if(!gc)return;var s=function(){try{window.goatcounter.count({path:p,title:tt,event:true});}catch(e){}};
+if(window.goatcounter&&window.goatcounter.count)s();else gc.addEventListener("load",s);}
+${PAGE_JS}
+})();
 </script>
-<script data-goatcounter="https://tachkometr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>${PAGE_JS}</script>
 </body>
 </html>
 `;
@@ -400,7 +393,7 @@ function modelList(xs) {
   return `<ul class="sim">${xs.map(o => `<li><a href="${BASE}auto/${o.slug}/">${esc(o.name)}</a><span>${years(o.y0, o.y1)} · ${usd10(o.tMed)} на рік</span></li>`).join("")}</ul>`;
 }
 function brandPage(b, xs) {
-  const bs = slug(brandName(b)),
+  const bs = m.api.brandSlug(b),
     url = BASE + "auto/" + bs + "/";
   const med = median(xs.map(x => x.tMed));
   return page({
@@ -435,7 +428,7 @@ function indexPage() {
       modelList(models.slice(0, 24)) +
       `<h2>Усі марки</h2><ul class="brands">${[...brands.keys()]
         .sort((a, b) => brandName(a).localeCompare(brandName(b)))
-        .map(b => `<li><a href="${BASE}auto/${slug(brandName(b))}/">${esc(brandName(b))}</a> <span class="muted">${brands.get(b).length}</span></li>`)
+        .map(b => `<li><a href="${BASE}auto/${m.api.brandSlug(b)}/">${esc(brandName(b))}</a> <span class="muted">${brands.get(b).length}</span></li>`)
         .join("")}</ul>`,
     depth: 1
   });
@@ -450,7 +443,7 @@ const write = (rel, s) => {
 fs.rmSync(path.join(OUT, "auto"), { recursive: true, force: true });
 models.forEach(x => write("auto/" + x.slug + "/index.html", modelPage(x)));
 brands.forEach((xs, b) => {
-  const bs = slug(brandName(b));
+  const bs = m.api.brandSlug(b);
   if (slugs.has(bs)) throw new Error("марка й модель з одним slug: " + bs);
   write("auto/" + bs + "/index.html", brandPage(b, xs));
 });
@@ -471,7 +464,7 @@ write(
   )
 );
 const urls = [BASE, BASE + "auto/"]
-  .concat([...brands.keys()].map(b => BASE + "auto/" + slug(brandName(b)) + "/"))
+  .concat([...brands.keys()].map(b => BASE + "auto/" + m.api.brandSlug(b) + "/"))
   .concat(models.map(x => BASE + "auto/" + x.slug + "/"));
 write(
   "sitemap.xml",

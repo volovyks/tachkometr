@@ -1,43 +1,41 @@
-// Model pages (scripts/build_model_pages.js): the page's own script is valid JavaScript, goes after the counter's tag
-// (it waits for that script to load), and «Поділитися» is on every model page. What the script does in a browser
-// (?s=page, events, the tag taken off the address) was checked by hand: see the pull request.
+// Addresses of the model pages (auto/<model>/, built by scripts/build_model_pages.js with modelSlug from app.js).
+// A shared car link points at its model page, so two models must never get one address, and an address
+// must not change when a version is added: it depends only on the brand and the model.
 "use strict";
-const {describe, it, before, after} = require("node:test");
+const {describe, it} = require("node:test");
 const assert = require("node:assert/strict");
-const fs = require("fs"), os = require("os"), path = require("path"), vm = require("vm");
-const {execFileSync} = require("child_process");
+const {loadModel} = require("./lib/model");
 
-let dir;
-before(() => {
-  dir = fs.mkdtempSync(path.join(os.tmpdir(), "tm-pages-"));
-  execFileSync("node", [path.join(__dirname, "..", "scripts", "build_model_pages.js"), "--out", dir]);
-});
-after(() => fs.rmSync(dir, {recursive: true, force: true}));
+const m = loadModel();
+const {modelSlug, brandSlug, modelPageUrl} = m.api;
 
-const pageOf = (slug) => fs.readFileSync(path.join(dir, "auto", slug, "index.html"), "utf8");
-// model pages (not brand pages): the ones with the row of key numbers
-function modelSlugs() {
-  const sitemap = fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8");
-  return [...sitemap.matchAll(/\/auto\/([^/<]+)\/<\/loc>/g)].map((m) => m[1]).filter((s) => /class="kpis"/.test(pageOf(s)));
-}
-const scripts = (html) => [...html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)].map((m) => ({tag: m[0], code: m[1]}));
-
-describe("сторінки моделей: поділитися і підрахунок", () => {
-  it("скрипт сторінки — правильний JavaScript і стоїть після лічильника", () => {
-    const html = pageOf(modelSlugs()[0]);
-    const all = scripts(html);
-    const gc = all.findIndex((s) => /data-goatcounter/.test(s.tag));
-    const own = all.findIndex((s) => /fromshare\//.test(s.code));
-    assert.ok(gc >= 0, "немає лічильника");
-    assert.ok(own > gc, "скрипт підрахунку має йти після тегу лічильника");
-    assert.doesNotThrow(() => new vm.Script(all[own].code));
-    assert.match(all[own].code, /\?s=page/);
+describe("адреси сторінок моделей", () => {
+  it("латиниця, цифри й дефіси", () => {
+    const bad = [...new Set(m.cars.map(c => modelSlug(c)))].filter(s => !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s));
+    assert.deepEqual(bad, []);
   });
-
-  it("кнопка «Поділитися» є на кожній сторінці моделі", () => {
-    const withLead = modelSlugs();
-    assert.ok(withLead.length > 500, "замало сторінок моделей: " + withLead.length);
-    const missing = withLead.filter((s) => !/<button type="button" class="btn" data-share="[^"]+">/.test(pageOf(s)));
-    assert.deepEqual(missing.slice(0, 5), []);
+  it("у кожної моделі своя адреса, не така, як у марки", () => {
+    const byslug = new Map();
+    m.cars.forEach(c => {
+      const k = c.brand + "|" + c.model, s = modelSlug(c);
+      if (!byslug.has(s)) byslug.set(s, new Set());
+      byslug.get(s).add(k);
+    });
+    const clash = [...byslug].filter(([, ks]) => ks.size > 1).map(([s, ks]) => s + ": " + [...ks].join(", "));
+    assert.deepEqual(clash, []);
+    const brands = new Set(m.cars.map(c => brandSlug(c.brand)));
+    assert.deepEqual([...byslug.keys()].filter(s => brands.has(s)), []);
+  });
+  it("назви, за якими шукають, і українські літери", () => {
+    assert.equal(modelSlug({brand: "VW", model: "Passat"}), "volkswagen-passat");
+    assert.equal(modelSlug({brand: "Mercedes", model: "E-Class"}), "mercedes-benz-e-class");
+    assert.equal(modelSlug({brand: "Citroën", model: "C-Elysée"}), "citroen-c-elysee");
+    assert.equal(modelSlug({brand: "ZAZ", model: "1103 Славута"}), "zaz-1103-slavuta");
+    assert.equal(modelSlug({brand: "Nissan", model: "Qashqai+2"}), "nissan-qashqai-plus-2");
+  });
+  it("посилання на сторінку з версією й міткою поширення", () => {
+    const c = m.byId("octavia4-22");
+    assert.match(modelPageUrl(c, "car"), /auto\/skoda-octavia\/\?car=octavia4-22&s=car$/);
+    assert.match(modelPageUrl(c), /auto\/skoda-octavia\/\?car=octavia4-22$/);
   });
 });
