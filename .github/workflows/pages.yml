@@ -21,8 +21,12 @@ permissions:
 concurrency:
   group: pages
   cancel-in-progress: false
+# Гілка за замовчуванням — develop, тож щогодинний запуск і workflow_run беруть цей файл з develop (а код сайту — з main,
+# див. checkout нижче): правки цього файлу на develop діють на прод одразу, ще до релізу.
+# Після збірки cars.min.json на develop прод не перепубліковується: там нічого не змінилось.
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment:

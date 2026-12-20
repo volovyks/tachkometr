@@ -1289,6 +1289,14 @@
   // visit statistics: events such as "star/Tesla Cybertruck AWD 2024" (only where the counter is loaded)
   // the counter script loads after the page, so an event from the first moments waits for it instead of being lost
   function gcEvent(path, title) {
+    // the counter is set up by the script after app.js: an event from before the page finished parsing
+    // (cars.min.json can arrive that early, see window.__tmEarly) waits for it instead of being lost
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () {
+        gcEvent(path, title);
+      });
+      return;
+    }
     if (!window.goatcounter) return;
     var send = function () {
       try {
@@ -8132,7 +8140,9 @@
       tourSeen();
       return;
     } // a returning visitor already knows the way
-    if ($("details").open || !$("sharedNote").hidden) return; // a shared link shows its own thing first
+    // a link shows its own thing first: a car, a shared list, a friend's «Моє авто» or a part of «Як ми рахуємо»
+    // (from a model page or the ranking); the tour waits for the next visit
+    if ($("details").open || !$("sharedNote").hidden || mineShared || $("how").open) return;
     tourStart();
   }
   function tourStart() {
@@ -8801,6 +8811,12 @@
     if (location.hostname !== "tachkometr.com.ua" || Date.now() > Date.parse("2027-03-01")) return;
     try {
       if (localStorage.getItem(KEY)) return;
+      // someone who came by a shared link, from a model page or from the ranking found the new address already:
+      // the note («…обрані на старій адресі…») would only puzzle them, so it is not shown now or later
+      if (shareTag || /^#(car|compare|my)=/.test(location.hash) || /\/(auto|rating)\//.test(document.referrer)) {
+        localStorage.setItem(KEY, "1");
+        return;
+      }
     } catch (e) {
       return;
     }
