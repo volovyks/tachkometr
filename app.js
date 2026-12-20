@@ -2591,7 +2591,7 @@
       ". " +
       diff +
       "</p></div>" +
-      '<div class="cmpw"><button type="button" class="cmpb' +
+      '<button type="button" class="cmpb' +
       (c.star ? " on" : "") +
       '" data-star="' +
       esc(c.id) +
@@ -2604,11 +2604,6 @@
         ? ico("star") + '<span>У порівнянні</span><span class="x" aria-hidden="true">' + ico("x") + "</span>"
         : ico("star") + "<span>До порівняння</span>") +
       "</button>" +
-      // the link's line is kept while the car is not in the comparison yet (invisible), so adding it
-      // does not move the button or push the card down
-      '<button type="button" class="tocmp' +
-      (c.star ? "" : " off") +
-      '" data-goto="compare" data-dt-close>Перейти до порівняння →</button></div>' +
       "</div>" +
       '</div><div class="dtr"><h4 class="dtcar">Авто</h4><ul class="specs dtcar">' +
       carData
