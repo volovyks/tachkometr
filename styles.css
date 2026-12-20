@@ -4822,8 +4822,8 @@ body.howscreen #how > :not(summary) {
   font-weight: 600;
   color: var(--ink);
 }
-@media (max-width: 699px) {
-  /* one row that scrolls sideways, always in view; counts are left to the filter sheet */
+@media (max-width: 899px) {
+  /* one row that scrolls sideways, always in view, wherever the filters are a sheet (SHEET_MQ in app.js); counts are left to the sheet */
   .bside .chips#priceFilter {
     flex-wrap: nowrap;
     overflow-x: auto;
