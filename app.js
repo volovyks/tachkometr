@@ -2667,7 +2667,8 @@
     var ria = riaLinks(c);
     var q = encodeURIComponent(
       label(c)
-        .replace(/\(.*?\)/g, "")
+        .replace(/\([^()]*\)/g, "") // inner brackets first: «(2-ге покоління (A5))»
+        .replace(/\([^()]*\)/g, "")
         .replace(/\s+/g, " ")
         .trim()
     );
