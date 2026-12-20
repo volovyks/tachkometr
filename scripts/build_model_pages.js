@@ -202,6 +202,31 @@ function similar(x) {
 }
 
 // ---- HTML ----
+// Sharing a page and counting it (GoatCounter events, the same names as in app.js):
+// «Поділитися» gives the page's address with ?s=page; a visit from such a link sends "fromshare/page/<slug>"
+// and drops the tag from the address, so a reload or a bookmark is not counted again.
+// "share/page/…" is a press, "shared/page-app/…" a pick in the phone's share menu, "shared/page-copy/…" a copied link.
+// The counter script loads after the page, so an event from the first moments waits for it (this script goes after its tag).
+const PAGE_JS = `(function(){
+var gc=document.querySelector("script[data-goatcounter]");
+function ev(p,t){var s=function(){try{window.goatcounter.count({path:p,title:t,event:true});}catch(e){}};
+if(window.goatcounter&&window.goatcounter.count)s();else if(gc)gc.addEventListener("load",s);}
+var slug=location.pathname.replace(/^.*[/]auto[/]/,"").replace(/[/]$/,"")||"auto",name=document.title.replace(/[:|].*$/,"").trim();
+var m=/[?&]s=([a-z]+)/.exec(location.search);
+if(m){var q=location.search.slice(1).split("&").filter(function(x){return!/^s=/.test(x);}).join("&");
+try{history.replaceState(history.state,"",location.pathname+(q?"?"+q:"")+location.hash);}catch(e){}
+ev("fromshare/"+(m[1]==="page"?"page":m[1])+"/"+slug,name);}
+var b=document.querySelector("[data-share]");if(!b)return;
+var l=b.querySelector("span"),t0=l.textContent,tm;
+function said(t){l.textContent=t;clearTimeout(tm);tm=setTimeout(function(){l.textContent=t0;},2500);}
+b.addEventListener("click",function(){
+var url=location.origin+location.pathname+"?s=page";
+var copy=function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(function(){ev("shared/page-copy/"+slug,name);said("✓ Скопійовано");},function(){prompt("Посилання:",url);});else prompt("Посилання:",url);};
+ev("share/page/"+slug,name);
+if(navigator.share&&matchMedia("(pointer:coarse)").matches){if(b._on)return;b._on=1;
+navigator.share({title:document.title,text:b.getAttribute("data-share"),url:url}).then(function(){ev("shared/page-app/"+slug,name);},function(e){if(!e||e.name!=="AbortError")copy();}).then(function(){b._on=0;});return;}
+copy();});
+})();`;
 const appUrl = id => BASE + (id ? "#car=" + encodeURIComponent(id) : "");
 function page({ title, desc, url, img, imgAlt, crumbs, body, depth }) {
   const up = "../".repeat(depth);
@@ -254,6 +279,7 @@ ${body}
 var a=document.querySelectorAll("a[data-app]");for(var i=0;i<a.length;i++)a[i].href=${JSON.stringify(BASE)}+"#car="+m[1];})();
 </script>
 <script data-goatcounter="https://tachkometr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>${PAGE_JS}</script>
 </body>
 </html>
 `;
@@ -304,6 +330,7 @@ function modelPage(x) {
 <div><span>Ціна б/у</span><b>${range(x.pMin, x.pMax, usd10)}</b></div>
 <div><span>Пальне</span><b class="sm">${esc(fuelList(x.fuels))}</b></div>
 </div>
+<p class="shr"><button type="button" class="btn" data-share="${esc(x.name)}: ${usd10(x.tMed)} на рік з усіма витратами, у ТачкоМетрі"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Поділитися</span></button> <span class="muted">Посилання відкриється з картинкою: модель і її вартість на рік.</span></p>
 <section class="card">
 <h2>З чого складається ${usd10(x.rep.total)} на рік</h2>
 <p class="muted">На прикладі: ${esc(c.name)}, ${c.year} рік, ${usd(c.value)}.</p>
