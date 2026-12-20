@@ -72,12 +72,13 @@ test.describe("sharing a selection", () => {
 });
 
 test.describe("verdict and comparison picture", () => {
-  test("one sentence above the ranking: who is cheaper and by how much", async ({ page }) => {
+  test("above the ranking only the picture link, no text verdict", async ({ page }) => {
     const ids = pickCars(2);
     await openApp(page, { storage: savedWith(ids), hash: "#compare" });
     const v = page.locator("#cmpVerdict");
     await expect(v).toBeVisible();
-    await expect(v.locator(".vh")).toHaveText(/(обійдеться на .+ дешевше, ніж|обійдуться майже однаково)/);
+    await expect(v.locator("[data-cmpimg]")).toBeVisible();
+    await expect(v).not.toContainText(/обійдеться|обійдуться/);
   });
 
   test("with one car there is no verdict", async ({ page }) => {

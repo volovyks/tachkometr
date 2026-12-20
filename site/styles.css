@@ -1478,32 +1478,11 @@ a.est:hover {
 .shareb.done .sn {
   display: none;
 }
-/* the comparison in one sentence, above the bars */
-.verdict {
-  margin: 0.5rem 0 0.8rem;
-  padding: 0.65rem 0.9rem;
-  border-left: 3px solid var(--good);
-  border-radius: 0 var(--r-sm, 8px) var(--r-sm, 8px) 0;
-  background: color-mix(in srgb, var(--good) 10%, transparent);
-  line-height: 1.45;
+/* the picture link above the ranking */
+.cmpimg {
+  margin: 0.2rem 0 0.4rem;
 }
-.verdict.tie {
-  border-left-color: var(--muted);
-  background: color-mix(in srgb, var(--muted) 10%, transparent);
-}
-.verdict .vh {
-  font-weight: 700;
-}
-.verdict .vw,
-.verdict .vm {
-  color: var(--muted);
-  font-size: var(--fs-sm);
-}
-.verdict .vm {
-  display: block;
-  margin-top: 0.2rem;
-}
-.verdict .vimg {
+.cmpimg .vimg {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1512,7 +1491,7 @@ a.est:hover {
   font-size: var(--fs-sm);
   color: var(--muted);
 }
-.verdict .vimg .linkb {
+.cmpimg .vimg .linkb {
   min-height: 40px;
   text-align: left;
   font-size: inherit;
@@ -4388,7 +4367,7 @@ dialog.details.scrolled .dtbn {
   flex: 1 1 auto;
   min-width: 0;
 }
-.verdict .vimg .linkb {
+.cmpimg .vimg .linkb {
   min-height: 36px;
 }
 /* a car in the ranking: name and cost on top, year and fuel under the name, then the bar and the price */
@@ -4689,12 +4668,6 @@ body.howscreen #how > :not(summary) {
 .cmpwrap.more {
   -webkit-mask-image: linear-gradient(to left, transparent, #000 2.5rem);
   mask-image: linear-gradient(to left, transparent, #000 2.5rem);
-}
-/* the verdict: one headline, the reasons in a line under it */
-.verdict .vwhy {
-  display: block;
-  margin-top: 0.3rem;
-  line-height: 1.45;
 }
 .cmp .lnm {
   display: none;
