@@ -164,7 +164,7 @@
       "columns": ["ria_model_id", "brand", {"name": "model", "trim": false},
                   {"name": "generations", "type": "int", "min": 0}, {"name": "modifications", "type": "int", "min": 0}, "year_from", "year_to"]
     },
-    "cars.csv": {
+    "site/cars.csv": {
       "desc": "База для сайту: один рядок — одна версія одного року. Збирає scripts/build_cars.py з data/catalog/, руками не редагується",
       "source": "data/catalog/* (build_cars.py дораховує знецінення й ремонти оцінених рядків, об’єм, податок на розкіш)",
       "key": ["id"],

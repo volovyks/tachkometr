@@ -7,7 +7,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const css = fs.readFileSync(path.join(__dirname, "..", "styles.css"), "utf8");
+const css = fs.readFileSync(path.join(__dirname, "..", "site", "styles.css"), "utf8");
 const MIN_PX = 12;
 const px = (v, unit) => (unit === "rem" ? v * 16 : v);
 

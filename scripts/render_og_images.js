@@ -11,7 +11,7 @@ const fs = require("fs"),
   path = require("path");
 const { chromium } = require("playwright");
 
-const DIR = path.resolve(process.argv[2] || path.join(__dirname, ".."));
+const DIR = path.resolve(process.argv[2] || path.join(__dirname, "..", "site"));
 const ONLY = process.argv[3] ? process.argv[3].split(",") : null;
 const data = JSON.parse(fs.readFileSync(path.join(DIR, "auto", "og-data.json"), "utf8"));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);

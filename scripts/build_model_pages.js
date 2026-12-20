@@ -14,18 +14,18 @@
 "use strict";
 const fs = require("fs"),
   path = require("path");
-const { loadModel, readJson, ROOT } = require("../tests/lib/model.js");
+const { loadModel, readJson, SITE_DIR } = require("../tests/lib/model.js");
 
 const args = process.argv.slice(2);
 const arg = (k, d) => (args.indexOf(k) >= 0 ? args[args.indexOf(k) + 1] : d);
-const OUT = path.resolve(arg("--out", ROOT));
+const OUT = path.resolve(arg("--out", SITE_DIR));
 // the site's address: the custom domain from CNAME (GitHub Pages reads the same file), otherwise the github.io one
-const SITE = fs.existsSync(path.join(ROOT, "CNAME"))
-  ? "https://" + fs.readFileSync(path.join(ROOT, "CNAME"), "utf8").trim() + "/"
+const SITE = fs.existsSync(path.join(SITE_DIR, "CNAME"))
+  ? "https://" + fs.readFileSync(path.join(SITE_DIR, "CNAME"), "utf8").trim() + "/"
   : "https://volovyks.github.io/tachkometr/";
 const BASE = arg("--base", SITE).replace(/\/?$/, "/");
 
-const defaults = readJson("defaults.json");
+const defaults = readJson("site/defaults.json");
 const m = loadModel({ defaults });
 const RATE_UAH = defaults.currency.rates.UAH;
 const S = m.sh;
@@ -150,7 +150,7 @@ const models = [...byModel.entries()].map(([k, xs]) => {
 // notes live in cars.csv (the app shows them on the card)
 const NOTES = new Map();
 {
-  const lines = fs.readFileSync(path.join(ROOT, "cars.csv"), "utf8");
+  const lines = fs.readFileSync(path.join(SITE_DIR, "cars.csv"), "utf8");
   const csv = parseCsv(lines);
   const h = csv[0],
     iId = h.indexOf("id"),

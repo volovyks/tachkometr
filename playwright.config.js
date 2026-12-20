@@ -27,7 +27,7 @@ module.exports = defineConfig({
     serviceWorkers: "block",
   },
   webServer: {
-    command: `python3 -m http.server ${PORT} --bind 127.0.0.1`,
+    command: `python3 -m http.server ${PORT} --bind 127.0.0.1 --directory site`,
     url: `http://localhost:${PORT}/index.html`,
     reuseExistingServer: !CI,
     stdout: "ignore",

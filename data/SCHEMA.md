@@ -31,7 +31,7 @@ _Згенеровано з `data/schema.json` командою `python3 scripts/
 | `data/catalog/ria/ria_generations.csv` | Кеш довідника AUTO.RIA: покоління | API AUTO.RIA (scripts/ria_catalog.py) |
 | `data/catalog/ria/ria_modifications.csv` | Кеш довідника AUTO.RIA: модифікації (розібрані з назви) | API AUTO.RIA (scripts/ria_catalog.py, --reparse без запитів) |
 | `data/catalog/ria/ria_missing_models.csv` | Звіт: моделі RIA, яких немає в довіднику | scripts/ria_map.py |
-| `cars.csv` | База для сайту: один рядок — одна версія одного року. Збирає scripts/build_cars.py з data/catalog/, руками не редагується | data/catalog/* (build_cars.py дораховує знецінення й ремонти оцінених рядків, об’єм, податок на розкіш) |
+| `site/cars.csv` | База для сайту: один рядок — одна версія одного року. Збирає scripts/build_cars.py з data/catalog/, руками не редагується | data/catalog/* (build_cars.py дораховує знецінення й ремонти оцінених рядків, об’єм, податок на розкіш) |
 
 ## `data/catalog/brands.csv`
 
@@ -217,7 +217,7 @@ _Згенеровано з `data/schema.json` командою `python3 scripts/
 | `year_from` | ціле |  | 1950…наступний рік | Перший модельний рік |
 | `year_to` | ціле |  | 1950…наступний рік | Останній модельний рік; порожньо — випускається досі (у RIA немає року кінця) |
 
-## `cars.csv`
+## `site/cars.csv`
 
 База для сайту: один рядок — одна версія одного року. Збирає scripts/build_cars.py з data/catalog/, руками не редагується.
 

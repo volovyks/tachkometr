@@ -8,7 +8,7 @@ const path = require("path");
 
 test("app.js: жодна функція чи змінна верхнього рівня не оголошена двічі", () => {
   const seen = new Map(), dup = [];
-  fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8").split("\n").forEach((l, i) => {
+  fs.readFileSync(path.join(__dirname, "..", "site", "app.js"), "utf8").split("\n").forEach((l, i) => {
     const m = /^  (?:function\s+([\w$]+)|var\s+([\w$]+))/.exec(l);
     if (!m) return;
     const n = m[1] || m[2];

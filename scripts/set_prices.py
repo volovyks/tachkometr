@@ -8,14 +8,15 @@ Whatever is not given stays the same in hryvnias (only converted at the new rate
   python3 scripts/set_prices.py --date 2027-01-15 --nbu          # rates from the NBU API for that date
   python3 scripts/set_prices.py --show                            # only show the current values in hryvnias
 
-After running: check `git diff defaults.json`, run `node --test "tests/*.test.js"`, commit.
+After running: check `git diff site/defaults.json`, run `node --test "tests/*.test.js"`, commit.
 """
 
 import argparse, datetime, json, sys, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULTS = ROOT / "defaults.json"
+SITE = ROOT / "site"  # the files the site serves
+DEFAULTS = SITE / "defaults.json"
 # key in defaults.json -> (argument, name in the note, unit)
 PRICES = {
     "fuelPrice": ("a95", "А-95", "л"),
@@ -89,7 +90,7 @@ def main():
     )
     DEFAULTS.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(d["pricesNote"])
-    print("Збережено в defaults.json. Перевірте: git diff defaults.json && node --test 'tests/*.test.js'")
+    print("Збережено в defaults.json. Перевірте: git diff site/defaults.json && node --test 'tests/*.test.js'")
 
 
 if __name__ == "__main__":

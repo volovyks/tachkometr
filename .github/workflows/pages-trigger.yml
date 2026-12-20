@@ -1,8 +1,8 @@
-# Запускає публікацію проду (pages.yml) з гілки main: щогодини (свіжа статистика для віджета) і після того,
-# як бот перезібрав cars.min.json у main (його коміти не запускають push-подій).
-# Окремим файлом, бо GitHub бере schedule і workflow_run з гілки за замовчуванням (develop): якби вони були в pages.yml,
-# прод публікувався б за версією pages.yml з develop, ще до релізу. Цей файл нічого не збирає й не публікує сам.
-name: Запуск публікації проду
+# Starts the production deploy (pages.yml) from main: every hour (fresh visit stats for the widget) and after
+# the bot has rebuilt cars.min.json on main (its commits do not trigger push events).
+# A separate file because GitHub takes schedule and workflow_run from the default branch (develop): if they lived in pages.yml,
+# production would deploy with the develop version of pages.yml before a release. This file builds and deploys nothing itself.
+name: Start production deploy
 on:
   schedule:
     - cron: "17 * * * *"
@@ -13,7 +13,7 @@ permissions:
   actions: write
 jobs:
   run:
-    # після бота — лише коли він щось змінив у main; на develop публікує env-deploy.yml
+    # after the bot only when it changed something on main; develop is deployed by env-deploy.yml
     if: github.event_name == 'schedule' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:

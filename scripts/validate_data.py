@@ -216,7 +216,7 @@ def check_catalog(rep, schema, tables):
     eng = {e["engine_id"]: e for e in engines}
     gen = {g["generation_id"]: g for g in gens}
     has_own = {o["engine_id"] for o in own}
-    cars_cols = set(schema["files"]["cars.csv"]["columns"])
+    cars_cols = set(schema["files"]["site/cars.csv"]["columns"])
     fixed = {"id", "name", "year", "brand", "model", "generation", "ria", "starred"}
     for y in years:
         e = eng.get(y["engine_id"])
@@ -250,10 +250,10 @@ def check_catalog(rep, schema, tables):
             )
         if e["fuel"] == "ev" and e["engine_cc"]:
             rep.err(cat + "engines.csv", "електро з об’ємом двигуна", e["engine_id"])
-    if "cars.csv" in tables:
-        for r in tables["cars.csv"][0]:
+    if "site/cars.csv" in tables:
+        for r in tables["site/cars.csv"][0]:
             if r["fuel"] == "ev" and r["engine_cc"]:
-                rep.err("cars.csv", "електро з об’ємом двигуна", r["id"])
+                rep.err("site/cars.csv", "електро з об’ємом двигуна", r["id"])
 
 
 def flatten(obj, path=()):
@@ -277,7 +277,7 @@ def match_key(keys, parts):
 
 
 def check_defaults(rep, schema):
-    where = "defaults.json"
+    where = "site/defaults.json"
     path = ROOT / where
     try:
         d = json.loads(path.read_text(encoding="utf-8"))

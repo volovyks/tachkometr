@@ -6,12 +6,12 @@ const {describe, it} = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs"), os = require("os"), path = require("path");
 const {execFileSync} = require("child_process");
-const {ROOT} = require("./lib/model");
+const {ROOT, SITE_DIR} = require("./lib/model");
 
 const HOST = "dev.tachkometr.com.ua";
 function build(counter) {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), "env-"));
-  for (const f of ["index.html", "robots.txt"]) fs.copyFileSync(path.join(ROOT, f), path.join(out, f));
+  for (const f of ["index.html", "robots.txt"]) fs.copyFileSync(path.join(SITE_DIR, f), path.join(out, f));
   const base = ["--out", out, "--base", "https://" + HOST + "/"];
   execFileSync(process.execPath, [path.join(ROOT, "scripts", "build_model_pages.js"), ...base]);
   execFileSync(process.execPath, [path.join(ROOT, "scripts", "build_rating.js"), ...base]);

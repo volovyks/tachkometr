@@ -24,7 +24,7 @@ let idSet = null;
 function pickCars(n) {
   if (!idSet) {
     const fs = require("fs"), path = require("path");
-    const col = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "cars.min.json"), "utf8")).cols.id;
+    const col = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "site", "cars.min.json"), "utf8")).cols.id;
     idSet = new Set(col.s || col.d);
   }
   const ids = PREFERRED_CARS.filter((id) => idSet.has(id)).slice(0, n);
