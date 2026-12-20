@@ -2816,14 +2816,27 @@ summary h2 > .i.hi {
     height: 32px;
   }
 }
-.freset {
-  margin-left: auto;
-  align-self: center;
-  padding: 0.1rem 0;
+/* «Скинути фільтри» sits in the pinned search area, so it stays in view while the list scrolls */
+.bside .freset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  margin-top: 0.5rem;
+  padding: 0 0.8rem 0 0.65rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--r-pill);
   color: var(--ink);
   font-size: var(--fs-sm);
-  font-weight: 500;
+  font-weight: 600;
+  text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
+}
+.bside .freset .i {
+  width: 1em;
+  height: 1em;
+  color: var(--accent);
 }
 .freset[hidden] {
   display: none;
@@ -3427,12 +3440,6 @@ summary h2 > .i.hi {
   .bhead .lhead .cnt {
     white-space: nowrap;
   }
-  .lhead .freset {
-    flex-basis: 100%;
-    margin: 0;
-    text-align: left;
-    font-size: var(--fs-xs);
-  }
   .bsort {
     margin: 0 0 0 auto;
     gap: 0.3rem;
@@ -3650,6 +3657,10 @@ summary h2 > .i.hi {
 }
 /* filter sheet and sideways chips: every screen without the filter sidebar; the search bar above them stays pinned while the list scrolls */
 @media (max-width: 899px) {
+  /* the open sheet has its own «Скинути»; hiding this one keeps the sheet's «Показати N» above the tab bar on short phones */
+  body.fopen .bside .freset {
+    display: none;
+  }
   .chips .lbl {
     flex-basis: auto;
     margin: 0 0.2rem 0 0;
@@ -3821,9 +3832,6 @@ summary h2 > .i.hi {
   .dt .copy {
     min-height: 32px;
     padding: 0.2rem 0.6rem;
-  }
-  .lhead .freset {
-    padding: 0.45rem 0;
   }
   .qhelp {
     width: 36px;
@@ -4674,8 +4682,8 @@ body.howscreen #how > :not(summary) {
     height: 1em;
     color: var(--muted);
   }
-  /* the ✕ in the search box already clears it; the link under the count stays only when filters are on too */
-  body.searching:not(.filtered) .lhead .freset {
+  /* the ✕ in the search box already clears it; «Скинути фільтри» stays only when filters are on too */
+  body.searching:not(.filtered) .bside .freset {
     display: none;
   }
   /* filter sheet: each label above its chips, and the chips wrap, so no choice hides past the edge; brands still scroll */
