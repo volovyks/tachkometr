@@ -4,3 +4,6 @@ tests/ui/report/
 tests/ui/results/
 stats/
 _site/
+# built by scripts/build_model_pages.js and render_og_images.js in .github/workflows/pages.yml, not kept in git
+/auto/
+/sitemap.xml

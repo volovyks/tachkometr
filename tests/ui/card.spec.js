@@ -102,17 +102,19 @@ test.describe("картка моделі", () => {
     await expect.poll(() => starredIds(page)).toEqual([]);
   });
 
-  test("«Копіювати посилання» копіює адресу цієї версії", async ({ page, context, browserName }) => {
+  test("«Поділитися» на комп’ютері копіює текст із вартістю й адресу цієї версії", async ({ page, context, browserName }) => {
     test.skip(browserName !== "chromium", "дозвіл на буфер обміну є лише в Chromium");
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await openApp(page);
     const dlg = await openCard(page);
     const id = await dlg.locator(".cmpb").getAttribute("data-star");
-    const link = dlg.locator('.copy[data-copy*="#car="]');
-    await expect(link).toContainText("Копіювати посилання");
-    await link.click();
-    await expect(link).toContainText("✓ Скопійовано");
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(new RegExp("#car=" + encodeURIComponent(id).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"));
+    const btn = dlg.locator("[data-share-car]");
+    await expect(btn).toContainText("Поділитися");
+    await btn.click();
+    await expect(btn).toContainText("✓ Скопійовано");
+    const txt = await page.evaluate(() => navigator.clipboard.readText());
+    expect(txt).toContain("на рік");
+    expect(txt).toMatch(new RegExp("#car=" + encodeURIComponent(id).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"));
   });
 
   test("«Схожі авто» відкривають іншу модель у тій самій картці", async ({ page }) => {

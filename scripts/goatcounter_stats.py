@@ -32,6 +32,8 @@ EVENTS = {
     "tour": "Тур",
     "how": "Як ми рахуємо",
     "share": "Поділилися",
+    "shared": "Надіслали посилання",
+    "fromshare": "Прийшли за посиланням",
     "feedback": "Відгук",
 }
 DEVICES = {"phone": "Телефон", "tablet": "Планшет", "desktop": "Комп'ютер", "desktophd": "Комп'ютер", "unknown": "Інше"}

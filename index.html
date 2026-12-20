@@ -29,7 +29,7 @@
 <meta name="apple-mobile-web-app-title" content="ТачкоМетр">
 <meta name="claude:search" content="ТачкоМетр: an interactive Ukrainian-language calculator of the true yearly cost of owning a car (fuel or charging, insurance, servicing, depreciation, one-off buying costs and investment returns forgone). Browse 6,000+ cars from model years 2004–2026, star the ones you like and compare their yearly and ten-year costs, performance and specs side by side.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=15c13af1">
+<link rel="stylesheet" href="styles.css?v=abd8dd80">
 </head>
 <body class="on-browse booting">
 <script>try { var t0 = location.hash.slice(1); if (!/^(browse|compare|settings|how-[a-z]+)$/.test(t0)) t0 = localStorage.getItem("car-true-cost-v4-tab") || "browse"; if (t0 !== "browse") document.body.classList.remove("on-browse"); if (localStorage.getItem("car-true-cost-v4-howdone")) document.body.classList.add("howdone"); } catch(e){}</script>
@@ -77,6 +77,7 @@
           </details>
         </div>
         <div class="bmain">
+          <div class="mycar" id="myCar" role="region" aria-label="Моє авто" hidden></div>
           <details class="pick" id="pick" open>
             <summary><span class="pkt"><svg class="i hi" aria-hidden="true"><use href="#i-wallet"/></svg>Що взяти за мої гроші</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
             <div class="pkform">
@@ -229,7 +230,7 @@
           <p id="how-assume"><strong>Що однакове для всіх авто:</strong> <span id="builtInText"></span></p>
           <p id="how-data"><strong>Звідки дані.</strong> <span id="coverage2"></span>Ціни авто — з оголошень на AUTO.RIA; якщо ціну ще не звірено з оголошеннями, біля неї стоїть «≈». Частину авто ми розібрали вручну, решту додали з AUTO.RIA, і в їхній картці біля цифр стоїть позначка «оцінка»: витрату пального, знецінення й ремонти для них оцінено за загальними правилами (пальне, вік, марка, об’єм і потужність двигуна), а не за даними саме цієї моделі. Різні мотори одного покоління на одному пальному там часто мають одну ціну, бо AUTO.RIA не ділить ціни за об’ємом. Для всіх авто страховку рахуємо за тарифом «автоцивілки» від об’єму двигуна, шини — за розміром коліс, ТО — за класом і маркою, разові витрати — за правилами (пенсійний збір від ціни авто), податок на розкіш — за переліком Мінекономіки.</p>
           <p id="how-ua"><strong>Що не враховано:</strong> техогляд (для приватних авто в Україні його немає), кредит (рахуємо купівлю за готівку), інфляція й зростання цін на пальне та ремонти (усі суми в сьогоднішніх грошах), ваш час і зручність.</p>
-          <p id="how-privacy"><strong>Приватність.</strong> Сайт не просить імені, пошти чи телефону й не ставить кукі. Зірочки, теги, фільтри й налаштування зберігаються лише в цьому браузері й нікуди не надсилаються; кнопка «Скинути все» в налаштуваннях їх стирає. Посилання «Поділитися» містить лише список авто. Відвідування рахує <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">GoatCounter</a>: він не зберігає IP-адрес і не стежить за вами між сайтами, а бачить лише загальні числа — які вкладки й авто відкривають, браузер, країну, ширину екрана. Сайт розміщено на GitHub Pages, який, як і будь-який хостинг, бачить технічні дані запитів. Форма відгуку — це Google Форма: що ви в неї впишете, бачить автор сайту.</p>
+          <p id="how-privacy"><strong>Приватність.</strong> Сайт не просить імені, пошти чи телефону й не ставить кукі. Зірочки, теги, фільтри й налаштування зберігаються лише в цьому браузері й нікуди не надсилаються; кнопка «Скинути все» в налаштуваннях їх стирає. Посилання «Поділитися» містить лише список авто й позначку <code>?s=share</code>: з неї видно, що посилання хтось надіслав, але не хто саме. Відвідування рахує <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">GoatCounter</a>: він не зберігає IP-адрес і не стежить за вами між сайтами, а бачить лише загальні числа — які вкладки й авто відкривають, браузер, країну, ширину екрана. Сайт розміщено на GitHub Pages, який, як і будь-який хостинг, бачить технічні дані запитів. Форма відгуку — це Google Форма: що ви в неї впишете, бачить автор сайту.</p>
         </details>
       </div>
     </section>
@@ -237,9 +238,9 @@
   <dialog class="details" id="details" aria-labelledby="dtTitle"><div class="dt" id="dtBody"></div>
   </dialog>
 
-  <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на <span data-dv="asOfDay">16 грудня 2026</span> року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a> · <a href="#how-privacy" data-howlink="privacy">Приватність</a><span id="fbWrap" hidden><a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
+  <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на <span data-dv="asOfDay">16 грудня 2026</span> року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a> · <a href="#how-privacy" data-howlink="privacy">Приватність</a> · <a href="auto/">Усі моделі</a><span id="fbWrap" hidden><a id="fbLink" href="#" target="_blank" rel="noopener">Залишити відгук</a></span></footer>
 </main>
-<script src="app.js?v=bae569dc"></script>
+<script src="app.js?v=ed154192"></script>
 <script>
 // visit statistics with GoatCounter, only on the public site (not in previews or local copies)
 if (location.hostname === "volovyks.github.io"){
