@@ -4528,14 +4528,22 @@
       : f.q
         ? vis + " з " + nOther + " " + plural(nOther, "модель", "моделі", "моделей")
         : "усі " + nOther + " " + plural(nOther, "модель", "моделі", "моделей");
-    var any = n > 0 || !!f.q;
+    $("fdone").textContent = "Показати " + vis + " " + plural(vis, "модель", "моделі", "моделей");
+    filtersStale = false;
+    renderFilterBar();
+  }
+  var filtersStale = false;
+  // what shows outside the filter sheet: the count on «Фільтри», the reset buttons and the search box
+  function renderFilterBar() {
+    var f = state.filter,
+      n = activeFilterCount(),
+      any = n > 0 || !!f.q;
     document.querySelectorAll("[data-freset]").forEach(function (b) {
       b.hidden = b.closest(".fdone") ? n === 0 : !any;
       if (!b.closest(".fdone")) setText(b.querySelector("span") || b, resetLabel());
     });
     $("fbtnN").textContent = n ? String(n) : "";
     $("fbtn").classList.toggle("on", n > 0);
-    $("fdone").textContent = "Показати " + vis + " " + plural(vis, "модель", "моделі", "моделей");
     if ($("q").value.trim() !== f.q && document.activeElement !== $("q")) $("q").value = f.q;
     $("qx").hidden = !$("q").value; // never rewrite the box while someone is typing in it
   }
@@ -6535,7 +6543,11 @@
     if ($("bsort").value !== (state.filter.bsort || "pop")) $("bsort").value = state.filter.bsort || "pop";
     // only the visible tab is drawn; switching tabs calls render() again
     if (!$("pane-browse").hidden) {
-      renderFilters();
+      // on a phone the filter chips sit in a closed sheet: count them when the sheet opens, not on every redraw (the slowest part of the first load)
+      if (isSheet() && !$("filters").open) {
+        filtersStale = true;
+        renderFilterBar();
+      } else renderFilters();
       renderList();
       renderMine();
       renderPick(results);
@@ -6657,7 +6669,13 @@
       : "Не вдалося завантажити типові налаштування, тому використано вбудовані значення.";
     $("dataStatus").hidden = ok;
   }
-  var defsP = fetch("defaults.json", { cache: "no-cache" })
+  // index.html starts both downloads in <head>, so they run while app.js is still loading; plain fetch if it couldn't
+  var early = window.__tmEarly || {};
+  window.__tmEarly = null;
+  function earlyOr(p, url) {
+    return p && typeof p.then === "function" ? p : fetch(url, { cache: "no-cache" });
+  }
+  var defsP = earlyOr(early.defs, "defaults.json")
     .then(function (r) {
       return r.ok ? r.json() : null;
     })
@@ -6671,7 +6689,7 @@
       return r.text();
     });
   };
-  fetch("cars.min.json", { cache: "no-cache" })
+  earlyOr(early.cars, "cars.min.json")
     .then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
@@ -7659,6 +7677,28 @@
     .addEventListener("click", function () {
       if (!$("how").open) gcEvent("how/open", "Як ми рахуємо");
     });
+  // on a phone «Як ми рахуємо» opens as its own screen: the rest of «Налаштування» steps aside, the heading stays on top
+  // with «‹ Налаштування», and the phone's Back button closes it (UX.md, section 4)
+  var HOW_MQ = window.matchMedia ? window.matchMedia("(max-width: 699px)") : null;
+  function howScreen() {
+    var on = !!(HOW_MQ && HOW_MQ.matches && $("how").open);
+    if (document.body.classList.contains("howscreen") === on) return;
+    document.body.classList.toggle("howscreen", on);
+    if (on) window.scrollTo(0, 0);
+  }
+  $("how").addEventListener("toggle", function () {
+    howScreen();
+    if (!(HOW_MQ && HOW_MQ.matches)) return;
+    var hs = history.state && history.state.how;
+    try {
+      if ($("how").open && !hs) history.pushState({ how: 1 }, "", location.href);
+      else if (!$("how").open && hs) history.back();
+    } catch (e) {}
+  });
+  window.addEventListener("popstate", function () {
+    if ($("how").open && HOW_MQ && HOW_MQ.matches && !(history.state && history.state.how)) $("how").open = false;
+  });
+  if (HOW_MQ && HOW_MQ.addEventListener) HOW_MQ.addEventListener("change", howScreen);
 
   // ---- chart tooltips (hover with a mouse, tap on a phone) ----
   var tipEl = document.createElement("div");
@@ -7893,6 +7933,7 @@
     document.body.classList.toggle("fopen", $("filters").open);
   }
   $("fbtn").addEventListener("click", function () {
+    if (!$("filters").open && filtersStale && state) renderFilters();
     $("filters").open = !$("filters").open;
     syncFbtn();
   });
@@ -7909,6 +7950,7 @@
     return !!(SHEET_MQ && SHEET_MQ.matches);
   }
   $("filters").addEventListener("toggle", function () {
+    if ($("filters").open && filtersStale && state) renderFilters();
     syncFbtn();
     if (!isSheet()) return;
     var fs = history.state && history.state.fs;

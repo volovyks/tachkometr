@@ -5219,3 +5219,53 @@ button.fbhead {
     cursor: pointer;
   }
 }
+
+/* ---- Mobile First: «Як ми рахуємо» as its own screen on a phone (Dec 2026) ---- */
+.howback {
+  display: none;
+}
+@media (max-width: 699px) {
+  body.howscreen #pane-settings .settings > :not(#how) {
+    display: none;
+  }
+  body.howscreen #how.panel {
+    margin: 0 -1rem;
+    padding-top: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  body.howscreen #how > summary {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    margin: 0 0 0.8rem;
+    padding: 0.4rem 1rem 0.6rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+  }
+  body.howscreen #how > summary .howback {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    min-height: 40px;
+    color: var(--accent);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+  body.howscreen #how > summary .howback svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  body.howscreen #how > summary h2::after,
+  body.howscreen #how > summary .saved {
+    display: none;
+  }
+  body.howscreen #how > :not(summary) {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+}
