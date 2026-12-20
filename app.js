@@ -3212,11 +3212,6 @@
     } catch (e) {}
   }
   $("details").addEventListener("close", dropCardStep);
-  // an offer to put a car back outlives the card it was made in
-  $("details").addEventListener("close", function () {
-    var u = $("undo");
-    if (u && !u.hidden) document.body.appendChild(u);
-  });
   // closing the card puts focus back on the row (or button) that opened it, even when the list is redrawn meanwhile
   var dtOpener = null,
     dtBack = null;
@@ -6555,49 +6550,13 @@
     if (c.star) {
       swingNeedle();
       track("star", c);
-      hideUndo();
-    } else offerUndo(c);
+    }
     if (c.star && !document.body.classList.contains("howdone")) {
       document.body.classList.add("howdone");
       try {
         localStorage.setItem(KEY + "-howdone", "1");
       } catch (e) {}
     }
-  }
-  // a car taken out of the comparison can be put back for a few seconds (UX.md, section 3)
-  var UNDO_MS = 6000,
-    undoT = null;
-  function hideUndo() {
-    clearTimeout(undoT);
-    var u = $("undo");
-    if (u) u.hidden = true;
-  }
-  function offerUndo(c) {
-    var u = $("undo");
-    if (!u) {
-      u = document.createElement("div");
-      u.id = "undo";
-      u.className = "undo";
-      u.setAttribute("role", "status");
-      u.innerHTML = '<span class="ut"></span><button type="button" class="linkb">Повернути</button>';
-      u.querySelector("button").addEventListener("click", function () {
-        var x = carById(u.getAttribute("data-car"));
-        hideUndo();
-        if (!x || x.star) return;
-        x.star = true;
-        render();
-        swingNeedle();
-        if ($("details").open && state.editing === x.id) openDetails(x.id);
-        say("Повернуто в порівняння", u);
-      });
-    }
-    var host = $("details").open ? $("details") : document.body;
-    if (u.parentNode !== host) host.appendChild(u);
-    u.setAttribute("data-car", c.id);
-    u.querySelector(".ut").textContent = "Прибрано: " + label(c);
-    u.hidden = false;
-    clearTimeout(undoT);
-    undoT = setTimeout(hideUndo, UNDO_MS);
   }
   // ---- wiring ----
   function boot(text, defs) {
@@ -7593,22 +7552,6 @@
     setTab(h, true);
   });
   // links: #car=<id> opens that version's card, #compare=<id>,<id> shows a shared comparison
-  var sharedPrev = null;
-  $("sharedUndo").addEventListener("click", function () {
-    if (!sharedPrev) return;
-    var keep = sharedPrev;
-    state.cars.forEach(function (c) {
-      c.star = keep.indexOf(c.id) >= 0;
-    });
-    sharedPrev = null;
-    $("sharedNote").hidden = true;
-    save();
-    render();
-  });
-  $("sharedOk").addEventListener("click", function () {
-    sharedPrev = null;
-    $("sharedNote").hidden = true;
-  });
   function openFromHash() {
     if (!state) return false;
     var h = location.hash.slice(1),
@@ -7636,21 +7579,10 @@
           return carById(x);
         });
       if (!ids.length) return false;
-      // a shared link shows exactly the shared cars; one's own list can be brought back from the note
-      var prev = selectedCars().map(function (c) {
-        return c.id;
-      });
+      // a shared link shows exactly the shared cars
       state.cars.forEach(function (c) {
         c.star = ids.indexOf(c.id) >= 0;
       });
-      var lost = prev.filter(function (x) {
-        return ids.indexOf(x) < 0;
-      }).length;
-      sharedPrev = lost ? prev : null;
-      $("sharedNoteText").textContent = "Підбірка за посиланням: " + ids.length + " авто.";
-      $("sharedUndo").textContent = "Повернути мій список (" + prev.length + ")";
-      $("sharedUndo").hidden = !lost;
-      $("sharedNote").hidden = !lost;
       save();
       try {
         history.replaceState(null, "", "#compare");
@@ -8143,7 +8075,7 @@
     } // a returning visitor already knows the way
     // a link shows its own thing first: a car, a shared list or a part of «Як ми рахуємо»
     // (from a model page or the ranking); the tour waits for the next visit
-    if ($("details").open || !$("sharedNote").hidden || $("how").open) return;
+    if ($("details").open || $("how").open) return;
     tourStart();
   }
   function tourStart() {
@@ -8526,47 +8458,7 @@
     return grp(fmt(km)) + "\u00A0км на рік, ≈\u00A0" + Math.round(km / 365) + "\u00A0км на день";
   }
 
-  // ---- moved: the site left volovyks.github.io/tachkometr for tachkometr.com.ua (December 2026) ----
-  // GitHub sends every old link here by itself, so the note is shown here, once per browser, until spring.
-  // Stars and settings are kept per address by the browser: the old ones stay at the old address, and the note says so.
-  (function () {
-    var KEY = "car-true-cost-v4-moved";
-    if (location.hostname !== "tachkometr.com.ua" || Date.now() > Date.parse("2027-03-01")) return;
-    try {
-      if (localStorage.getItem(KEY)) return;
-      // someone who came by a shared link, from a model page or from the ranking found the new address already:
-      // the note («…обрані на старій адресі…») would only puzzle them, so it is not shown now or later
-      if (shareTag || /^#(car|compare|my)=/.test(location.hash) || /\/(auto|rating)\//.test(document.referrer)) {
-        localStorage.setItem(KEY, "1");
-        return;
-      }
-    } catch (e) {
-      return;
-    }
-    function show() {
-      // not over the first-visit tour, an open card or a page still loading; tried again a bit later
-      if (tour || $("details").open || document.body.classList.contains("booting")) {
-        setTimeout(show, 15000);
-        return;
-      }
-      try {
-        localStorage.setItem(KEY, "1");
-      } catch (e) {}
-      var u = document.createElement("div");
-      u.id = "movednote";
-      u.className = "undo movednote";
-      u.setAttribute("role", "status");
-      u.innerHTML =
-        '<span class="ut">ТачкоМетр переїхав на tachkometr.com.ua: збережіть нову адресу. Авто, обрані на старій адресі, тут треба додати знову.</span><button type="button" class="linkb updx" aria-label="Закрити"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>';
-      u.querySelector(".updx").addEventListener("click", function () {
-        u.hidden = true;
-      });
-      document.body.appendChild(u);
-    }
-    setTimeout(show, 3000);
-  })();
-
-  // ---- installable app: offline copy (sw.js), «Встановити застосунок», notice of a new version ----
+  // ---- installable app: offline copy (sw.js), «Встановити застосунок» ----
   (function () {
     var nav = window.navigator,
       mm = window.matchMedia,
@@ -8649,58 +8541,6 @@
         install(b);
       });
     });
-    // A returning visitor on a phone is asked in a bar at the bottom: «Встановити ТачкоМетр на телефон?»
-    // First on the second visit, then again every tenth visit after the last ask (the mark keeps that visit's number)
-    var NUDGE = "car-true-cost-v4-instnudge",
-      visits = 0;
-    try {
-      visits = +localStorage.getItem("car-true-cost-v4-visits") || 0;
-      if (!sessionStorage.getItem("tm-visit")) {
-        sessionStorage.setItem("tm-visit", "1");
-        localStorage.setItem("car-true-cost-v4-visits", String(++visits));
-      }
-    } catch (e) {}
-    function nudge() {
-      var btn = null;
-      document.querySelectorAll("[data-install]").forEach(function (b) {
-        if (!b.hidden && b.offsetParent) btn = b;
-      });
-      try {
-        var last = +localStorage.getItem(NUDGE) || 0;
-        if (!btn || visits < 2 || (last && visits - last < 10)) return;
-      } catch (e) {
-        return;
-      }
-      // not over the first-visit tour, an open card or a page still loading; tried again a bit later
-      if (tour || $("details").open || document.body.classList.contains("booting")) {
-        setTimeout(nudge, 15000);
-        return;
-      }
-      try {
-        localStorage.setItem(NUDGE, String(visits));
-      } catch (e) {}
-      var u = document.createElement("div");
-      u.id = "instnote";
-      u.className = "undo instnote";
-      u.setAttribute("role", "status");
-      u.innerHTML =
-        '<span class="ut">Встановити ТачкоМетр на телефон?</span><button type="button" class="linkb" data-goatcounter-click="install-nudge" data-goatcounter-title="Встановити (плашка)">Встановити</button><button type="button" class="linkb updx" aria-label="Закрити"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>';
-      u.querySelector("[data-goatcounter-click]").addEventListener("click", function (e) {
-        e.stopPropagation(); // the click that opens the how-to must not close it right away
-        u.hidden = true;
-        install(btn);
-      });
-      u.querySelector(".updx").addEventListener("click", function () {
-        u.hidden = true;
-      });
-      document.body.appendChild(u);
-    }
-    if (mm && mm("(max-width: 699px)").matches)
-      window.addEventListener("load", function () {
-        setTimeout(nudge, 4000);
-      });
-    // a test hook: window.__TM_INSTALL_NUDGE__() asks right away
-    window.__TM_INSTALL_NUDGE__ = nudge;
     if (hint) {
       hint.querySelector(".insthx").addEventListener("click", function () {
         hintOpen(false, true);
@@ -8712,92 +8552,6 @@
         if (!hint.hidden && !hint.contains(e.target) && !e.target.closest("[data-install]")) hintOpen(false);
       });
     }
-  })();
-  // A tab left open (or an installed app kept in memory) for days does not reload itself.
-  // When it comes back to the screen, it checks whether the site has changed since it was opened:
-  // the version marks of styles.css/app.js in index.html, and the data files by their ETag.
-  (function () {
-    if (!window.fetch || !document.addEventListener || !/^https?:$/.test(location.protocol)) return;
-    var CHECK_MS = 30 * 60 * 1000,
-      lastCheck = Date.now(),
-      first, // what the page started with: {marks, etags}
-      shown = false;
-    function pageMarks(html) {
-      return (html.match(/(styles\.css|app\.js)\?v=[0-9a-f]+/g) || []).sort().join(" ");
-    }
-    function etags() {
-      return Promise.all(
-        ["defaults.json", "cars.min.json"].map(function (f) {
-          return fetch(f, { method: "HEAD", cache: "no-cache" })
-            .then(function (r) {
-              return (r.ok && r.headers.get("etag")) || "";
-            })
-            .catch(function () {
-              return null;
-            });
-        })
-      );
-    }
-    function now() {
-      return Promise.all([
-        fetch("./", { cache: "no-cache" }).then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.text();
-        }),
-        etags()
-      ]).then(function (a) {
-        return { marks: pageMarks(a[0]), etags: a[1] };
-      });
-    }
-    function changed(a, b) {
-      if (a.marks !== b.marks) return true;
-      for (var i = 0; i < a.etags.length; i++) if (a.etags[i] && b.etags[i] && a.etags[i] !== b.etags[i]) return true;
-      return false;
-    }
-    function notice() {
-      if (shown) return;
-      shown = true;
-      var u = document.createElement("div");
-      u.id = "updnote";
-      u.className = "undo updnote";
-      u.setAttribute("role", "status");
-      u.innerHTML =
-        '<span class="ut">Вийшла нова версія ТачкоМетра</span><button type="button" class="linkb" data-upd>Оновити</button><button type="button" class="linkb updx" aria-label="Закрити"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>';
-      u.querySelector("[data-upd]").addEventListener("click", function () {
-        location.reload();
-      });
-      u.querySelector(".updx").addEventListener("click", function () {
-        u.hidden = true;
-      });
-      var d = $("details");
-      (d && d.open ? d : document.body).appendChild(u);
-    }
-    function check() {
-      if (shown || document.visibilityState === "hidden" || window.navigator.onLine === false) return;
-      lastCheck = Date.now();
-      now()
-        .then(function (s) {
-          if (changed(first, s)) notice();
-        })
-        .catch(function () {});
-    }
-    // what this page was started with: the marks it was served with, and the data as of its load
-    var own = document.querySelectorAll('link[href^="styles.css"], script[src^="app.js"]'),
-      ownTxt = "";
-    for (var i = 0; i < own.length; i++)
-      ownTxt += '"' + (own[i].getAttribute("href") || own[i].getAttribute("src")) + '" ';
-    first = { marks: pageMarks(ownTxt), etags: [] };
-    window.addEventListener("load", function () {
-      etags().then(function (e) {
-        first.etags = e;
-      });
-    });
-    document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "visible" && Date.now() - lastCheck > CHECK_MS) check();
-    });
-    window.addEventListener("online", check);
-    // the debug hook for the browser checks: window.__TM_CHECK_UPDATE__() checks right now
-    window.__TM_CHECK_UPDATE__ = check;
   })();
   // the tests (tests/lib/model.js) read the model through this hook; on the site nothing sets it, so it does nothing
   if (window.__TM_TEST__)

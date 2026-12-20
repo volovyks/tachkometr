@@ -52,23 +52,16 @@ test.describe("поділитися підбіркою", () => {
     await expect(page).toHaveURL(/#compare$/);
     await expect(page.locator("#starCmp table.cmp thead th:not(:first-child)")).toHaveCount(2);
     for (const id of ids) await expect(page.locator(`#starCmp [data-select="${id}"]`)).toBeVisible();
-    // there was no own list, so nothing to bring back
-    await expect(page.locator("#sharedNote")).toBeHidden();
-    // and a first visit from a link is not covered by the tips
+    // a first visit from a link is not covered by the tips
     await page.waitForTimeout(800); // the tips appear 350 ms after loading
     await expect(page.locator(".tour")).toHaveCount(0);
   });
 
-  test("чужа підбірка замінює свій список, а «Повернути мій список» його повертає", async ({ page }) => {
+  test("чужа підбірка замінює свій список", async ({ page }) => {
     const [a, b, c, d] = pickCars(4);
     await openApp(page, { unfold: true, storage: savedWith([a, b]), hash: "#compare=" + [c, d].join(",") });
-    await expect(page.locator("#sharedNote")).toBeVisible();
-    await expect(page.locator("#sharedNoteText")).toContainText("2 авто");
     await expect.poll(async () => (await starredIds(page)).sort()).toEqual([c, d].sort());
-    await page.locator("#sharedUndo").click();
-    await expect(page.locator("#sharedNote")).toBeHidden();
-    await expect.poll(async () => (await starredIds(page)).sort()).toEqual([a, b].sort());
-    await expect(page.locator(`#starCmp [data-select="${a}"]`)).toBeVisible();
+    await expect(page.locator(`#starCmp [data-select="${c}"]`)).toBeVisible();
   });
 
   test("невідомі id у посиланні пропускаються", async ({ page }) => {

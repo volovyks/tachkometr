@@ -103,19 +103,6 @@ test.describe("порівняння", () => {
     await expect.poll(() => starredIds(page)).toEqual([b]);
   });
 
-  test("прибране авто можна повернути з плашки «Повернути»", async ({ page }) => {
-    const [a, b] = pickCars(2);
-    await openApp(page, { storage: savedWith([a, b]), hash: "#compare" });
-    await page.locator(`#rank [data-star="${a}"]`).click();
-    await expect(cmpCols(page)).toHaveCount(1);
-    const undo = page.locator("#undo");
-    await expect(undo).toBeVisible();
-    await undo.getByRole("button", { name: "Повернути" }).click();
-    await expect(undo).toBeHidden();
-    await expect(cmpCols(page)).toHaveCount(2);
-    await expect.poll(() => starredIds(page).then((x) => x.sort())).toEqual([a, b].sort());
-  });
-
   test("«Назад» повертає на попередню вкладку", async ({ page }) => {
     await openApp(page, { hash: "#browse" });
     await page.locator("#tab-compare").click();
