@@ -14,7 +14,11 @@ const {loadModel, ROOT} = require("../tests/lib/model");
 const args = process.argv.slice(2);
 const arg = (k, d) => (args.indexOf(k) >= 0 ? args[args.indexOf(k) + 1] : d);
 const OUT = path.resolve(arg("--out", ROOT));
-const BASE = arg("--base", "https://volovyks.github.io/tachkometr/").replace(/\/?$/, "/");
+// the site's address: the custom domain from CNAME (GitHub Pages reads the same file), otherwise the github.io one
+const SITE = fs.existsSync(path.join(ROOT, "CNAME"))
+  ? "https://" + fs.readFileSync(path.join(ROOT, "CNAME"), "utf8").trim() + "/"
+  : "https://volovyks.github.io/tachkometr/";
+const BASE = arg("--base", SITE).replace(/\/?$/, "/");
 const CSV = arg("--csv", "");
 
 const m = loadModel();

@@ -4480,7 +4480,8 @@ button.fbhead {
   padding: 0;
   color: var(--muted);
 }
-.instnote .ut {
+.instnote .ut,
+.movednote .ut {
   white-space: normal;
 }
 .fdot {
