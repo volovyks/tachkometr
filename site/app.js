@@ -3471,6 +3471,8 @@
   function toShown(k, v) {
     if (!MONEY_INPUTS[k]) return v;
     var x = v * rate();
+    // a monthly sum in hryvnia needs no kopecks: «1133», not «1133,25» (the stored dollars stay exact until edited)
+    if (k === "parkMonth" && cur() === "UAH") return Math.round(x);
     return +x.toFixed(cur() === "UAH" ? 2 : 3);
   }
   function fromShown(k, v) {
