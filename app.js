@@ -5117,6 +5117,387 @@
     }).join("");
   }
 
+  // ---- verdict: the comparison in one plain sentence, and a picture of it to send ----
+  // names short enough for a sentence, but never two cars with the same name: then the year, then the engine or fuel
+  function shortNames(cars) {
+    var keyF = [
+      function (c) {
+        return modelInfo(c).model;
+      },
+      function (c) {
+        return modelInfo(c).model + " " + (c.year || "");
+      },
+      function (c) {
+        return c.name;
+      },
+      function (c) {
+        return label(c);
+      }
+    ];
+    var out = {};
+    cars.forEach(function (c) {
+      for (var i = 0; i < keyF.length; i++) {
+        var nm = keyF[i](c),
+          same = cars.filter(function (o) {
+            return keyF[i](o) === nm;
+          }).length;
+        if (same === 1 || i === keyF.length - 1) {
+          out[c.id] = nm;
+          break;
+        }
+      }
+    });
+    return out;
+  }
+  // each cost as the image legend names it, and as a sentence says it («економить на …»)
+  var SEG_WHY = {
+    energy: ["пальне", "на пальному чи зарядці"],
+    svc: ["ТО й ремонти", "на ТО, ремонтах і шинах"],
+    fees: ["страховка й податок", "на страховці, податку й паркуванні"],
+    depYr: ["знецінення", "на знеціненні"],
+    opp: ["дохід від грошей", "на недоотриманому доході від грошей"],
+    extra: ["купівля й продаж", "на разових витратах при купівлі й продажу"]
+  };
+  // returns { head, why, more } in plain words, or null when there is nothing to compare
+  function verdictOf(sel, results) {
+    var cars = sel
+      .filter(function (c) {
+        return results[c.id] && isFinite(results[c.id].total);
+      })
+      .sort(function (a, b) {
+        return results[a.id].total - results[b.id].total;
+      });
+    if (cars.length < 2) return null;
+    var nm = shortNames(cars),
+      a = cars[0],
+      b = cars[1],
+      z = cars[cars.length - 1],
+      ra = results[a.id],
+      rb = results[b.id],
+      d = rb.total - ra.total,
+      N = state.shared.years > 0 ? state.shared.years : 1,
+      out = { cheap: a.id };
+    // under 3% (or under $50 a year) the difference is smaller than what the estimate can tell apart
+    if (d < Math.max(50, rb.total * 0.03)) {
+      out.head = nm[a.id] + " і " + nm[b.id] + " обійдуться майже однаково: різниця лише " + pm(d) + " " + perW() + ".";
+      out.tie = true;
+    } else {
+      out.head = nm[a.id] + " обійдеться на " + pm(d) + " " + perW() + " дешевше, ніж " + nm[b.id] + ".";
+      if (N > 1) out.head += " За " + yearsUa(N) + " володіння це " + money(d * N) + ".";
+      // the one cost that makes most of the difference, and the biggest one that pulls the other way
+      var by = SEGS.map(function (sg) {
+        return { k: sg.k, v: (rb[sg.k] || 0) - (ra[sg.k] || 0) };
+      });
+      var plus = by.slice().sort(function (x, y) {
+          return y.v - x.v;
+        })[0],
+        minus = by.slice().sort(function (x, y) {
+          return x.v - y.v;
+        })[0];
+      var why = [];
+      if (plus.v > 0) why.push("Найбільше економить " + SEG_WHY[plus.k][1] + ": " + pm(plus.v) + " " + perW());
+      if (minus.v < -Math.max(30, d * 0.2)) why.push("хоча " + SEG_WHY[minus.k][1] + " втрачає " + pm(-minus.v));
+      // the cheaper car to own is often the dearer one to buy: say so, it is the point of the whole site
+      var dv = a.value - b.value;
+      if (dv > Math.max(500, b.value * 0.05))
+        why.push((why.length ? "і " : "Хоча ") + "купити його на " + shortMoney(dv) + " дорожче");
+      if (why.length) out.why = why.join(", ") + ".";
+    }
+    if (cars.length > 2) {
+      var dz = results[z.id].total - ra.total;
+      out.more = "Найдорожче з " + cars.length + " — " + nm[z.id] + ": +" + pm(dz) + " " + perW() + ".";
+    }
+    return out;
+  }
+  function renderVerdict(results) {
+    var el = $("cmpVerdict");
+    if (!el) return;
+    var v = verdictOf(selectedCars(), results);
+    el.hidden = !v;
+    if (!v) return (el.innerHTML = "");
+    el.className = "verdict" + (v.tie ? " tie" : "");
+    var hs = v.head.split(". "),
+      rest = (hs.slice(1).join(". ") + " " + (v.why || "")).trim();
+    el.innerHTML =
+      '<b class="vh">' +
+      esc(hs[0].replace(/\.$/, "") + ".") +
+      "</b>" +
+      (rest ? ' <span class="vw">' + esc(rest) + "</span>" : "") +
+      (v.more ? ' <span class="vm">' + esc(v.more) + "</span>" : "") +
+      '<span class="vimg">Картинка порівняння: <button type="button" class="linkb" data-cmpimg="post">для допису й месенджерів</button>' +
+      '<button type="button" class="linkb" data-cmpimg="story">для сторіз</button></span>';
+  }
+
+  // a picture of the comparison: the verdict, then a bar per car.
+  // "post": 1080×1350 (4:5), shown whole in messengers and in Facebook and Instagram feeds;
+  // "story": 1080×1920 (9:16) for Instagram, Facebook and Telegram stories, with the top and bottom 250 px kept clear for their buttons
+  function cssVar(n, fb) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    return v || fb;
+  }
+  function cmpCanvas(sel, results, story) {
+    var W = 1080,
+      H = story ? 1920 : 1350,
+      P = 72,
+      T = story ? 250 : P, // top of the content
+      B = story ? H - 250 : H - P, // bottom of the content
+      cv = document.createElement("canvas");
+    cv.width = W;
+    cv.height = H;
+    var g = cv.getContext("2d");
+    if (!g) return null;
+    var F = '"Archivo", "Helvetica Neue", Arial, sans-serif',
+      bg = cssVar("--brand-bg", "#14191e"),
+      ink = cssVar("--brand-ink", "#f4f1e6"),
+      muted = cssVar("--muted", "#a2abb3"),
+      acc = cssVar("--accent", "#e9b93a"),
+      track = cssVar("--track", "#2e3236"),
+      good = cssVar("--good", "#6db38a");
+    var segC = SEGS.map(function (sg) {
+      return cssVar(sg.c.replace(/^var\((.*)\)$/, "$1"), "#888");
+    });
+    function font(w, s) {
+      g.font = w + " " + s + "px " + F;
+    }
+    // wraps text into lines that fit `mw`; returns the y after the last line
+    function para(t, x, y, mw, lh, maxL) {
+      var words = t.split(" "),
+        line = "",
+        n = 0;
+      for (var i = 0; i < words.length; i++) {
+        var test = line ? line + " " + words[i] : words[i];
+        if (g.measureText(test).width > mw && line) {
+          if (maxL && n === maxL - 1) {
+            while (g.measureText(line + "…").width > mw) line = line.slice(0, -1);
+            g.fillText(line + "…", x, y);
+            return y + lh;
+          }
+          g.fillText(line, x, y);
+          y += lh;
+          n++;
+          line = words[i];
+        } else line = test;
+      }
+      if (line) g.fillText(line, x, y);
+      return y + lh;
+    }
+    function fit(t, mw) {
+      if (g.measureText(t).width <= mw) return t;
+      while (t.length > 1 && g.measureText(t + "…").width > mw) t = t.slice(0, -1);
+      return t + "…";
+    }
+    g.fillStyle = bg;
+    g.fillRect(0, 0, W, H);
+    // brand line: the gold mark and the name, like the site's header
+    g.fillStyle = acc;
+    g.fillRect(P, T, 14, 44);
+    font("800", 40);
+    g.fillStyle = ink;
+    g.textBaseline = "alphabetic";
+    g.fillText("ТачкоМетр", P + 30, T + 38);
+    font("500", 28);
+    g.fillStyle = muted;
+    g.textAlign = "right";
+    g.fillText("скільки авто коштує насправді", W - P, T + 36);
+    g.textAlign = "left";
+    var cars = sel
+        .filter(function (c) {
+          return results[c.id] && isFinite(results[c.id].total);
+        })
+        .sort(function (a, b) {
+          return results[a.id].total - results[b.id].total;
+        }),
+      v = verdictOf(cars, results),
+      nm = shortNames(cars),
+      y = T + (story ? 170 : 130);
+    font("800", 52);
+    g.fillStyle = ink;
+    y = para(v ? v.head.split(". ")[0].replace(/\.$/, "") + "." : "Вартість " + perW(), P, y, W - 2 * P, 64, 3);
+    var sub = v ? (v.head.split(". ").slice(1).join(". ") + " " + (v.why || "")).trim() : "";
+    if (sub) {
+      font("400", 30);
+      g.fillStyle = muted;
+      y = para(sub, P, y + 4, W - 2 * P, 40, 3);
+    }
+    y += 28;
+    // the rows: name, total, a stacked bar of what the money goes on, the purchase price
+    var shown = cars.slice(0, story ? 5 : 4),
+      maxT = Math.max.apply(
+        null,
+        shown
+          .map(function (c) {
+            return Math.max(results[c.id].total, 0);
+          })
+          .concat([1])
+      ),
+      footTop = B - 150,
+      rowH = Math.min(
+        shown.length < 4 ? 190 : 150,
+        Math.floor((footTop - y - (cars.length > shown.length ? 50 : 0)) / Math.max(shown.length, 1))
+      );
+    shown.forEach(function (c, i) {
+      var x = results[c.id],
+        top = y + i * rowH,
+        best = i === 0 && !(v && v.tie);
+      font("700", 34);
+      g.fillStyle = ink;
+      var amt = pm(x.total) + perU();
+      font("800", 38);
+      var aw = g.measureText(amt).width;
+      font("700", 34);
+      g.fillText(fit(label(c), W - 2 * P - aw - 30), P, top + 38);
+      font("800", 38);
+      g.fillStyle = best ? good : ink;
+      g.textAlign = "right";
+      g.fillText(amt, W - P, top + 40);
+      g.textAlign = "left";
+      var bw = W - 2 * P,
+        bh = 26,
+        by = top + 62,
+        full = (Math.max(x.total, 0) / maxT) * bw,
+        pos =
+          SEGS.reduce(function (a, sg) {
+            return a + Math.max(x[sg.k], 0);
+          }, 0) || 1,
+        bx = P;
+      g.fillStyle = track;
+      g.fillRect(P, by, bw, bh);
+      SEGS.forEach(function (sg, j) {
+        var w = (Math.max(x[sg.k], 0) / pos) * full;
+        g.fillStyle = segC[j];
+        g.fillRect(bx, by, w, bh);
+        bx += w;
+      });
+      font("400", 26);
+      g.fillStyle = muted;
+      var dlt = x.total - results[shown[0].id].total;
+      g.fillText(
+        priceOf(c) + " покупка" + (i > 0 && dlt >= 0.5 ? "   ·   +" + pm(dlt) + perU() + " до найдешевшого" : ""),
+        P,
+        by + bh + 36
+      );
+    });
+    if (cars.length > shown.length) {
+      font("400", 26);
+      g.fillStyle = muted;
+      g.fillText("і ще " + (cars.length - shown.length) + " авто за посиланням", P, y + shown.length * rowH + 24);
+    }
+    // legend, the assumptions the numbers depend on, and where to check them
+    var ly = footTop + 10,
+      lx = P;
+    font("400", 22);
+    SEGS.forEach(function (sg, j) {
+      var t = SEG_WHY[sg.k][0],
+        w = g.measureText(t).width + 40;
+      if (lx + w > W - P) {
+        lx = P;
+        ly += 34;
+      }
+      g.fillStyle = segC[j];
+      g.fillRect(lx, ly - 16, 18, 18);
+      g.fillStyle = muted;
+      g.fillText(t, lx + 26, ly);
+      lx += w + 14;
+    });
+    g.fillStyle = track;
+    g.fillRect(P, B - 70, W - 2 * P, 2);
+    font("400", 26);
+    g.fillStyle = muted;
+    g.fillText(
+      fmt(state.shared.km / 1000) +
+        " тис. км на рік · володіння " +
+        yearsUa(state.shared.years > 0 ? state.shared.years : 1),
+      P,
+      B - 22
+    );
+    font("700", 28);
+    g.fillStyle = acc;
+    g.textAlign = "right";
+    g.fillText("volovyks.github.io/tachkometr", W - P, B - 22);
+    g.textAlign = "left";
+    return cv;
+  }
+  // canvas → File without waiting: navigator.share needs the tap's user activation, which an async toBlob can outlive on iOS
+  function canvasFile(cv, name) {
+    try {
+      var u = cv.toDataURL("image/png"),
+        bin = atob(u.split(",")[1]),
+        arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new File([arr], name, { type: "image/png" });
+    } catch (e) {
+      return null;
+    }
+  }
+  // under the picture the message says the verdict, not the list of names the picture already shows
+  function imgText(fallback) {
+    var v = verdictOf(selectedCars(), lastResults || {});
+    return v ? v.head.split(". ")[0].replace(/\.$/, "") + ". Порахуйте свої авто в ТачкоМетрі:" : fallback;
+  }
+  function cmpImageName(story) {
+    return "tachkometr-porivnyannya" + (story ? "-storis" : "") + ".png";
+  }
+  function cmpImageFile(story) {
+    var cv = cmpCanvas(selectedCars(), lastResults || {}, story);
+    return cv ? canvasFile(cv, cmpImageName(story)) : null;
+  }
+  function cmpUrl(cars) {
+    return (
+      location.origin +
+      location.pathname +
+      "#compare=" +
+      cars
+        .map(function (c) {
+          return encodeURIComponent(c.id);
+        })
+        .join(",")
+    );
+  }
+  // Facebook and Instagram drop the text that comes with a picture, so the link also goes to the clipboard, ready to paste
+  function copyQuiet(t) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(function () {});
+    } catch (e) {}
+  }
+  // the picture buttons under the verdict: the phone's share menu when it takes files, otherwise a download
+  function shareCmpImage(btn) {
+    var story = btn.getAttribute("data-cmpimg") === "story",
+      cars = selectedCars();
+    if (cars.length < 2 || btn._sharing) return;
+    var url = cmpUrl(cars);
+    copyQuiet(url);
+    gcEvent("share/compare-image-" + (story ? "story" : "post"), String(cars.length));
+    var done = function (t) {
+      confirmPress(btn, null, t);
+    };
+    var f =
+      navigator.share && navigator.canShare && matchMedia("(pointer:coarse)").matches ? cmpImageFile(story) : null;
+    if (f && navigator.canShare({ files: [f] })) {
+      btn._sharing = true;
+      navigator
+        .share({ files: [f], title: "Моя підбірка авто в ТачкоМетрі", text: imgText("") + " " + url })
+        .then(
+          function () {
+            done("Посилання теж скопійовано");
+          },
+          function () {}
+        )
+        .then(function () {
+          btn._sharing = false;
+        });
+      return;
+    }
+    var cv = cmpCanvas(cars, lastResults || {}, story);
+    if (!cv) return;
+    var l = document.createElement("a");
+    l.download = cmpImageName(story);
+    l.href = cv.toDataURL("image/png");
+    document.body.appendChild(l);
+    l.click();
+    l.remove();
+    done("Збережено, посилання скопійовано");
+  }
+
   // ---- charts ----
   function niceMax(v) {
     if (v <= 0) return 1;
@@ -5855,6 +6236,7 @@
       syncSegs();
       renderStarred(results);
       renderRanking(results);
+      renderVerdict(results);
       renderCumulative(results);
       renderRadar(results);
     }
@@ -6175,7 +6557,7 @@
         return c.id;
       });
     if (!ids.length) return;
-    var url = location.origin + location.pathname + "#compare=" + ids.map(encodeURIComponent).join(",");
+    var url = cmpUrl(cars);
     // the message names the cars, so whoever gets it sees it is a list of cars to look at, not an ad for the site
     var names =
       cars
@@ -6205,8 +6587,18 @@
     if (navigator.share && matchMedia("(pointer:coarse)").matches) {
       if (b._sharing) return;
       b._sharing = true;
+      // with a picture of the comparison when the phone can send files; some apps then drop `url`, so the link goes in the text too
+      var img = ids.length > 1 && navigator.canShare ? cmpImageFile(false) : null,
+        data =
+          img && navigator.canShare({ files: [img] })
+            ? { files: [img], title: "Моя підбірка авто в ТачкоМетрі", text: imgText(text) + " " + url }
+            : { title: "Моя підбірка авто в ТачкоМетрі", text: text, url: url };
+      if (data.files) {
+        gcEvent("share/compare-image", String(ids.length));
+        copyQuiet(url);
+      }
       navigator
-        .share({ title: "Моя підбірка авто в ТачкоМетрі", text: text, url: url })
+        .share(data)
         .catch(function (e) {
           if (!e || e.name !== "AbortError") copy();
         })
@@ -6216,6 +6608,10 @@
       return;
     }
     copy();
+  });
+  $("cmpVerdict").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cmpimg]");
+    if (b) shareCmpImage(b);
   });
   $("carList").addEventListener("click", function (e) {
     var b = e.target.closest("[data-edit]");
