@@ -5664,7 +5664,7 @@
     font("700", 28);
     g.fillStyle = acc;
     g.textAlign = "right";
-    g.fillText("volovyks.github.io/tachkometr", W - P, B - 22);
+    g.fillText("tachkometr.com.ua", W - P, B - 22);
     g.textAlign = "left";
     return cv;
   }
@@ -7180,7 +7180,7 @@
     g.fillText("А скільки коштує ваше?", x0, H - 92);
     g.font = "500 32px " + F;
     g.fillStyle = acc;
-    g.fillText("volovyks.github.io/tachkometr", x0, H - 44);
+    g.fillText("tachkometr.com.ua", x0, H - 44);
     return cv;
   }
   function shareCar(c, b) {
@@ -8694,6 +8694,40 @@
       if (f && $("mineKm")) $("mineKm").focus();
     }, 120);
   });
+
+  // ---- moved: the site left volovyks.github.io/tachkometr for tachkometr.com.ua (December 2026) ----
+  // GitHub sends every old link here by itself, so the note is shown here, once per browser, until spring.
+  // Stars and settings are kept per address by the browser: the old ones stay at the old address, and the note says so.
+  (function () {
+    var KEY = "car-true-cost-v4-moved";
+    if (location.hostname !== "tachkometr.com.ua" || Date.now() > Date.parse("2027-03-01")) return;
+    try {
+      if (localStorage.getItem(KEY)) return;
+    } catch (e) {
+      return;
+    }
+    function show() {
+      // not over the first-visit tour, an open card or a page still loading; tried again a bit later
+      if (tour || $("details").open || document.body.classList.contains("booting")) {
+        setTimeout(show, 15000);
+        return;
+      }
+      try {
+        localStorage.setItem(KEY, "1");
+      } catch (e) {}
+      var u = document.createElement("div");
+      u.id = "movednote";
+      u.className = "undo movednote";
+      u.setAttribute("role", "status");
+      u.innerHTML =
+        '<span class="ut">ТачкоМетр переїхав на tachkometr.com.ua: збережіть нову адресу. Авто, обрані на старій адресі, тут треба додати знову.</span><button type="button" class="linkb updx" aria-label="Закрити"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>';
+      u.querySelector(".updx").addEventListener("click", function () {
+        u.hidden = true;
+      });
+      document.body.appendChild(u);
+    }
+    setTimeout(show, 3000);
+  })();
 
   // ---- installable app: offline copy (sw.js), «Встановити застосунок», notice of a new version ----
   (function () {

@@ -19,7 +19,11 @@ const { loadModel, readJson, ROOT } = require("../tests/lib/model.js");
 const args = process.argv.slice(2);
 const arg = (k, d) => (args.indexOf(k) >= 0 ? args[args.indexOf(k) + 1] : d);
 const OUT = path.resolve(arg("--out", ROOT));
-const BASE = arg("--base", "https://volovyks.github.io/tachkometr/").replace(/\/?$/, "/");
+// the site's address: the custom domain from CNAME (GitHub Pages reads the same file), otherwise the github.io one
+const SITE = fs.existsSync(path.join(ROOT, "CNAME"))
+  ? "https://" + fs.readFileSync(path.join(ROOT, "CNAME"), "utf8").trim() + "/"
+  : "https://volovyks.github.io/tachkometr/";
+const BASE = arg("--base", SITE).replace(/\/?$/, "/");
 
 const defaults = readJson("defaults.json");
 const m = loadModel({ defaults });
@@ -260,9 +264,9 @@ if(m)for(i=0;i<a.length;i++)a[i].href=${JSON.stringify(BASE)}+"#car="+m[1];
 var t=/[?&]s=(car|page)(&|$)/.exec(location.search);
 if(t){var rest=location.search.slice(1).split("&").filter(function(x){return !/^s=/.test(x);}).join("&");
 try{history.replaceState(null,"",location.pathname+(rest?"?"+rest:"")+location.hash);}catch(e){}}
-// visit statistics with GoatCounter, only on the public site, the same pinned script as on the main page
+// visit statistics with GoatCounter, only on the public site (the host of BASE), the same pinned script as on the main page
 var gc=null;
-if(location.hostname==="volovyks.github.io"){
+if(location.hostname===${JSON.stringify(new URL(BASE).hostname)}){
 gc=document.createElement("script");gc.async=true;gc.src="https://gc.zgo.at/count.v5.js";gc.crossOrigin="anonymous";
 gc.integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ";
 gc.setAttribute("data-goatcounter","https://tachkometr.goatcounter.com/count");

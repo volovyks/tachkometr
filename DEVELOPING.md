@@ -61,7 +61,7 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
    ```
    Головні: довідники (`FUELS`, `TYPES` …) на початку, `DEFAULTS` (значення за замовчуванням), `calc()` у розділі «model» (розрахунок вартості), «car data» (читання `cars.min.json`/`cars.csv`),
    «persistence» (`localStorage`), «filtering»/«search», «ranking», «charts», «settings», «tabs», «first-visit tour».
-6. Останній `<script>`: лічильник відвідувань GoatCounter, лише на `volovyks.github.io`.
+6. Останній `<script>`: лічильник відвідувань GoatCounter, лише на `tachkometr.com.ua` (і старій `volovyks.github.io`).
 
 Дані сайт вантажить сам (`fetch`): спершу `defaults.json` і `cars.min.json`, якщо той недоступний — `cars.csv`.
 Тому сайт не відкривається через `file://`, лише через сервер (`make serve`).
