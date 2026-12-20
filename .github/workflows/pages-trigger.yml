@@ -1,0 +1,22 @@
+# Запускає публікацію проду (pages.yml) з гілки main: щогодини (свіжа статистика для віджета) і після того,
+# як бот перезібрав cars.min.json у main (його коміти не запускають push-подій).
+# Окремим файлом, бо GitHub бере schedule і workflow_run з гілки за замовчуванням (develop): якби вони були в pages.yml,
+# прод публікувався б за версією pages.yml з develop, ще до релізу. Цей файл нічого не збирає й не публікує сам.
+name: Запуск публікації проду
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_run:
+    workflows: ["Build cars.min.json"]
+    types: [completed]
+permissions:
+  actions: write
+jobs:
+  run:
+    # після бота — лише коли він щось змінив у main; на develop публікує env-deploy.yml
+    if: github.event_name == 'schedule' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main --repo "${{ github.repository }}"
