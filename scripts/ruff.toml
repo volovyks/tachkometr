@@ -1,16 +1,14 @@
-# Not a Python package: this file only holds the settings for ruff, the linter for scripts/.
+# Settings for ruff, the linter for scripts/ (ruff picks up this file for everything under scripts/).
 # Run: ruff check scripts && ruff format scripts   (CI checks both on every push and pull request, see docs/development.md)
 
-[tool.ruff]
 target-version = "py310"
 line-length = 160
-extend-exclude = ["data/catalog/cache"]
 
-[tool.ruff.lint]
+[lint]
 # Real mistakes only for now: syntax errors, undefined names, unused imports and variables.
 # Formatting is `ruff format` with the settings above; style lint rules can be switched on later.
 select = ["E9", "F"]
 
-[tool.ruff.lint.per-file-ignores]
+[lint.per-file-ignores]
 # leftovers from earlier versions of the script; remove when it is next edited
-"scripts/ria_new_years.py" = ["F841"]
+"ria_new_years.py" = ["F841"]

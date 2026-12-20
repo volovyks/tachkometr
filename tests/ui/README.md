@@ -34,9 +34,9 @@ Then:
 
 ```
 npm run test:ui                       # scenarios on all three screens
-npx playwright test --project=desktop # desktop only
-npx playwright test card              # only card.spec.js
-npx playwright test --ui              # a window that shows every step
+npx playwright test -c tests/ui --project=desktop  # desktop only
+npx playwright test -c tests/ui card               # only card.spec.js
+npx playwright test -c tests/ui --ui               # a window that shows every step
 npm run report                        # the report of the last run
 ```
 

@@ -66,7 +66,7 @@ The test copy has a DEV label at the top of the page, is closed to search engine
 | Installable app: manifest and icons | `site/manifest.webmanifest`, `site/icons/` | by hand |
 | Offline copy of the site (service worker) | `site/sw.js` | by hand; see "Installable app" below |
 | Calculation tests | `tests/*.test.js`, `tests/lib/`, `tests/fixtures/` | by hand; see [tests/README.md](../tests/README.md) |
-| Browser checks (Playwright) | `tests/ui/`, `playwright.config.js`, `package.json` | by hand; see [tests/ui/README.md](../tests/ui/README.md) |
+| Browser checks (Playwright) | `tests/ui/` (with its `playwright.config.js`), `package.json` | by hand; see [tests/ui/README.md](../tests/ui/README.md) |
 | Data schema | `data/schema.json`, [data/SCHEMA.md](../data/SCHEMA.md) | by hand; checked by `scripts/validate_data.py` |
 | CI | `.github/workflows/check.yml` (data and calculation), `ui.yml` (browser), `site-data.yml` (rebuilds `cars.min.json`), `pages.yml` (deploys production to Pages from `main`, with stats for the widget), `pages-trigger.yml` (runs `pages.yml` from `main` hourly and after the bot), `env-deploy.yml` (dev), `release.yml` (tag and release) | by hand |
 | Model pages for Google and messenger previews (`auto/<model>/`, picture `og.png`, `sitemap.xml`) | not in the repository, **built** by `.github/workflows/pages.yml`: `scripts/build_model_pages.js` (amounts from `calc()` with default settings), `scripts/render_og_images.js` (Playwright), style `site/model-pages.css` | by scripts; locally: `node scripts/build_model_pages.js --out /tmp/site`. Addresses come from `modelSlug()` in `app.js`, so "Share" in the card leads to the same page (`auto/<model>/?car=<id>&s=car`) |
@@ -118,7 +118,7 @@ The site can be installed as an app: on Android and in Chrome/Edge on a computer
   So after a merge into `main` the new version appears in the app the next time it is opened online, and nothing in `sw.js`
   needs changing. It saves the page, the `styles.css`/`app.js` of the version the page names (`?v=…`), `defaults.json`,
   `cars.min.json`, fonts and icons. Change `CACHE` only if the way of saving changed: the old copy is then wiped.
-- The browser checks (`playwright.config.js`) block the service worker, because it would answer instead of the `page.route()` stubs;
+- The browser checks (`tests/ui/playwright.config.js`) block the service worker, because it would answer instead of the `page.route()` stubs;
   `tests/ui/pwa.spec.js` turns it on for its offline check.
 
 ### Do not break
@@ -172,7 +172,7 @@ UTF-8, `\n`, 2-space indent in HTML/CSS/JS, 4 in Python, tabs only in the `Makef
 - **Formatting of `site/app.js` and `site/styles.css`**: Prettier (`.prettierrc.json`, lines up to 120 characters): `make format`
   or `npm run format`. CI checks it on every PR, so run the formatter after an edit.
 - **Python**: standard library only. Formatting: `ruff format scripts` (`make format`), CI checks it on every PR.
-  `ruff check scripts` (settings in `pyproject.toml`) catches syntax errors, undefined names and unused imports.
+  `ruff check scripts` (settings in `scripts/ruff.toml`) catches syntax errors, undefined names and unused imports.
 
 ## Checks
 

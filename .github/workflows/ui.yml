@@ -23,7 +23,7 @@ env:
     **.md
     docs/**
     site/model-pages.css
-    pyproject.toml
+    scripts/ruff.toml
     Makefile
     site/CNAME
     site/robots.txt
@@ -65,7 +65,7 @@ jobs:
       - name: Dependencies
         run: npm ci
       - name: Scenarios (desktop, Android, iPhone)
-        run: npx playwright test --shard=${{ matrix.shard }}/3
+        run: npx playwright test -c tests/ui --shard=${{ matrix.shard }}/3
       - name: Report with recordings of failed checks
         if: failure()
         uses: actions/upload-artifact@v4
