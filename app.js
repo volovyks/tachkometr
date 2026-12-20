@@ -1287,40 +1287,12 @@
     openDetails(id);
   }
   // visit statistics: events such as "star/Tesla Cybertruck AWD 2024" (only where the counter is loaded)
-  // the counter script loads after the page, so an event from the first moments waits for it instead of being lost
   function gcEvent(path, title) {
-    if (!window.goatcounter) return;
-    var send = function () {
+    if (window.goatcounter && window.goatcounter.count) {
       try {
         window.goatcounter.count({ path: path, title: title || path, event: true });
       } catch (e) {}
-    };
-    if (window.goatcounter.count) return send();
-    var s = document.querySelector("script[data-goatcounter]");
-    if (s) s.addEventListener("load", send);
-  }
-  // ---- share tags: ?s=share on a shared comparison, ?s=car on a copied car link ----
-  // Read once on arrival and taken off the address, so a reload, a bookmark or a link copied
-  // from the address bar is not counted as a new visit from a shared link. The tag says only
-  // that the link was shared, not by whom: GoatCounter sees the same as for any visit.
-  var SHARE_TAGS = { share: "compare", car: "car", my: "my" };
-  var shareTag = (function () {
-    var m = /[?&]s=([a-z]+)/.exec(location.search);
-    if (!m) return "";
-    var rest = location.search
-      .slice(1)
-      .split("&")
-      .filter(function (x) {
-        return !/^s=/.test(x);
-      })
-      .join("&");
-    try {
-      history.replaceState(history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
-    } catch (e) {}
-    return SHARE_TAGS[m[1]] || "";
-  })();
-  function shareLink(tag, hash) {
-    return location.origin + location.pathname + "?s=" + tag + "#" + hash;
+    }
   }
   // by id: a name and year can be shared by several versions (different engines or power), and their stats must not merge
   function track(kind, c) {
@@ -1633,84 +1605,6 @@
       "−" +
       money(-gain) +
       (net > 0 ? ", окупиться за ≈" + plain(Math.round((inst / net) * 10) / 10) + " р." : ", не окупиться")
-    );
-  }
-
-  // ---- model pages: auto/<model>/, static pages for search engines and link previews ----
-  // Built by scripts/build_model_pages.js, which takes the addresses from here, so the app and the pages agree.
-  // Names people type into Google: the table keeps the short ones.
-  var BRAND_FULL = { VW: "Volkswagen", Mercedes: "Mercedes-Benz", ZAZ: "ЗАЗ" };
-  // Ukrainian letters in Latin (the national transliteration), for addresses
-  var UA_LAT = {
-    а: "a",
-    б: "b",
-    в: "v",
-    г: "h",
-    ґ: "g",
-    д: "d",
-    е: "e",
-    є: "ye",
-    ж: "zh",
-    з: "z",
-    и: "y",
-    і: "i",
-    ї: "yi",
-    й: "y",
-    к: "k",
-    л: "l",
-    м: "m",
-    н: "n",
-    о: "o",
-    п: "p",
-    р: "r",
-    с: "s",
-    т: "t",
-    у: "u",
-    ф: "f",
-    х: "kh",
-    ц: "ts",
-    ч: "ch",
-    ш: "sh",
-    щ: "shch",
-    ь: "",
-    ю: "yu",
-    я: "ya",
-    "’": "",
-    "'": ""
-  };
-  function brandFull(b) {
-    return BRAND_FULL[b] || b;
-  }
-  function slugOf(str) {
-    var s = String(str)
-      .toLowerCase()
-      .replace(/[а-яієїґ’']/g, function (ch) {
-        return UA_LAT[ch] !== undefined ? UA_LAT[ch] : ch;
-      });
-    if (s.normalize) s = s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
-    return s
-      .replace(/&/g, " and ")
-      .replace(/\+/g, " plus ")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
-  }
-  function modelSlug(c) {
-    return slugOf(brandFull(c.brand) + " " + c.model);
-  }
-  function brandSlug(brand) {
-    return slugOf(brandFull(brand));
-  }
-  // the model page with this version picked: its buttons open this version, and messengers show the model and its cost;
-  // tag "car" marks a link someone shared (the page counts the visit, like ?s=car on the site)
-  function modelPageUrl(c, tag) {
-    return (
-      location.origin +
-      location.pathname.replace(/[^/]*$/, "") +
-      "auto/" +
-      modelSlug(c) +
-      "/?car=" +
-      encodeURIComponent(c.id) +
-      (tag ? "&s=" + tag : "")
     );
   }
 
@@ -2680,11 +2574,11 @@
       esc(label(c)) +
       '">' +
       ico("copy") +
-      '<span class="cl">Копіювати назву</span></button><button type="button" class="copy ib shcar" data-share-car="' +
-      esc(c.id) +
-      '" title="Надіслати цю версію з її вартістю на рік">' +
-      ico("share") +
-      '<span class="cl">Поділитися</span></button>' +
+      '<span class="cl">Копіювати назву</span></button><button type="button" class="copy ib" data-copy="' +
+      esc(carUrl(c)) +
+      '" title="Скопіювати посилання на цю версію">' +
+      ico("link") +
+      '<span class="cl">Копіювати посилання</span></button>' +
       "</div>" +
       '</div></div><div class="dtcols"><div class="dtl">' +
       pickerHtml(c) +
@@ -2715,13 +2609,6 @@
       (c.star
         ? '<button type="button" class="tocmp" data-goto="compare" data-dt-close>Перейти до порівняння →</button>'
         : "") +
-      (mine && mine.id === c.id
-        ? '<button type="button" class="tomine" data-goto="browse" data-dt-close>' +
-          ico("check") +
-          "Моє авто: ≈" +
-          esc(uah(calc(c, mineKm(mine)).total / 12, 100)) +
-          " на місяць →</button>"
-        : '<button type="button" class="tomine" data-mine="' + esc(c.id) + '">' + ico("car") + "Це моє авто</button>") +
       "</div>" +
       '</div><div class="dtr"><h4>Авто</h4><ul class="specs">' +
       carData
@@ -3269,10 +3156,8 @@
       "</ul>"
     );
   }
-  // a shared car goes to its model page: messengers show the model and its cost there, and the page opens this version
-  // ("?s=car" is counted on that page, as it is here for older "?s=car#car=…" links)
   function carUrl(c) {
-    return modelPageUrl(c, "car");
+    return location.origin + location.pathname + "#car=" + encodeURIComponent(c.id);
   }
   function closeDetails() {
     var dlg = $("details");
@@ -3695,15 +3580,6 @@
       bsort: ["pop", "total", "value", "acc", "hp", "year", "name"].indexOf(f.bsort) >= 0 ? f.bsort : "pop"
     };
     st.editing = DEFAULT_BY[s.editing] ? s.editing : st.cars[0] ? st.cars[0].id : "";
-    var pk = s.pick;
-    if (pk && typeof pk === "object")
-      st.pick = {
-        budget: +pk.budget > 0 ? +pk.budget : PICK_DEF.budget,
-        need: { any: 1, family: 1, suv: 1 }[pk.need] ? pk.need : "any",
-        noEv: !!pk.noEv,
-        cheap: !!pk.cheap
-      };
-    if (st.pick && typeof pk.open === "boolean") st.pick.open = pk.open;
     state = st;
   }
   // saves only what differs from the table and the default settings, so later changes to cars.csv show up wherever you haven't edited
@@ -3714,7 +3590,6 @@
         if (state.shared[k] !== DEFAULTS.shared[k]) sh[k] = state.shared[k];
       });
       var out = { fmt: 13, shared: sh, filter: state.filter, editing: state.editing };
-      if (state.pick) out.pick = state.pick;
       if (state.currency !== DEFAULTS.currency) out.currency = state.currency;
       if (state.period === "month") out.period = "month";
       // from format 13 only cars you starred or tagged are saved (format 12 listed all 17 000+ ids, ≈ 650 KB, on every tap)
@@ -4887,132 +4762,6 @@
 
   // ---- editor ----
 
-  // ---- «Що взяти за мої гроші»: a budget and yearly mileage give the five models cheapest to own ----
-  // one row per model (its cheapest version within the budget); by default only cars from half the budget up,
-  // otherwise the top five are always the same old microcars and first-generation electric cars whatever the budget
-  var PICK_DEF = { budget: 15000, need: "any", noEv: false, cheap: false };
-  var PICK_FAMILY_BODY = { sedan: 1, hatch: 1, liftback: 1, wagon: 1, mpv: 1 };
-  function pickPrefs() {
-    if (!state.pick) state.pick = Object.assign({}, PICK_DEF);
-    return state.pick;
-  }
-  function pickFits(c, p) {
-    if (p.noEv && (c.fuel === "ev" || c.fuel === "phev")) return false;
-    if (p.need === "family") {
-      var z = sizeF(c);
-      return (
-        !!PICK_FAMILY_BODY[c.body] && (z === "compact" || z === "mid" || z === "large") && !(c.seats > 0 && c.seats < 5)
-      );
-    }
-    if (p.need === "suv") return c.body === "suv";
-    return true;
-  }
-  function pickTop(results, p) {
-    var hi = p.budget,
-      lo = p.cheap ? 0 : hi / 2,
-      best = {};
-    state.cars.forEach(function (c) {
-      if (!(c.value > 0) || c.value > hi || c.value < lo || !pickFits(c, p)) return;
-      var r = results[c.id];
-      if (!r || !isFinite(r.total)) return;
-      var k = modelKey(c);
-      if (!best[k] || r.total < best[k].t) best[k] = { c: c, t: r.total };
-    });
-    var all = Object.keys(best)
-      .map(function (k) {
-        return best[k];
-      })
-      .sort(function (a, b) {
-        return a.t - b.t;
-      });
-    return {
-      top: all.slice(0, 5),
-      n: all.length,
-      mid: all.length ? all[Math.floor(all.length / 2)].t : 0,
-      lo: lo,
-      hi: hi
-    };
-  }
-  var pickLast = [],
-    pickInit = false;
-  function renderPick(results) {
-    var p = pickPrefs(),
-      inp = $("pkBudget");
-    // on a phone the panel starts folded to its title, so the catalogue stays on the first screen; it opens the way you left it
-    if (!pickInit) {
-      pickInit = true;
-      $("pick").open = typeof p.open === "boolean" ? p.open : matchMedia("(min-width:700px)").matches;
-      $("pick").addEventListener("toggle", function () {
-        pickPrefs().open = $("pick").open;
-        saveSoon();
-      });
-    }
-    if (document.activeElement !== inp) inp.value = Math.round(p.budget * rate());
-    $("pkCur").textContent = CUR_SYM[cur()];
-    [].forEach.call($("pkKm").querySelectorAll("[data-pkkm]"), function (b) {
-      b.setAttribute("aria-pressed", String(+b.getAttribute("data-pkkm") === +state.shared.km));
-    });
-    [].forEach.call($("pkNeed").querySelectorAll("[data-pkneed]"), function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-pkneed") === p.need));
-    });
-    $("pkNoEv").checked = !!p.noEv;
-    var res = pickTop(results, p);
-    pickLast = res.top.map(function (o) {
-      return o.c.id;
-    });
-    $("pkList").innerHTML = res.top
-      .map(function (o, i) {
-        var c = o.c,
-          save = res.mid - o.t;
-        var meta = [esc(classLabel(c)), fuelHtml(c.fuel, fuelLabel(c)), esc(priceOf(c)) + " покупка"].join(", ");
-        return (
-          "<li>" +
-          '<button type="button" class="pkrow" data-edit="' +
-          esc(c.id) +
-          '"><span class="pkn">' +
-          (i + 1) +
-          '</span><span class="nm">' +
-          iconFor(c) +
-          esc(c.name) +
-          '<span class="yr">' +
-          esc(c.year || "") +
-          '</span><span class="meta">' +
-          meta +
-          '</span></span><span class="price">' +
-          esc(pm(o.t) + perU()) +
-          (save > 0 ? "<small>на " + esc(pm(save)) + " дешевше</small>" : "") +
-          "</span></button>" +
-          starBtn(c) +
-          "</li>"
-        );
-      })
-      .join("");
-    var range = res.lo > 0 ? shortMoney(res.lo) + "–" + shortMoney(res.hi) : "до " + shortMoney(res.hi);
-    var yrs = state.shared.years || 1;
-    $("pkNote").innerHTML = res.n
-      ? "Найдешевші у володінні з " +
-        res.n +
-        " " +
-        plural(res.n, "моделі", "моделей", "моделей") +
-        " за " +
-        esc(range) +
-        " (" +
-        yrs +
-        " " +
-        plural(yrs, "рік", "роки", "років") +
-        " володіння, " +
-        esc(Math.round(state.shared.km / 1000) + " тис. км") +
-        " на рік). «Дешевше» — порівняно з середньою моделлю за ці гроші. " +
-        '<button type="button" class="linkb" id="pkCheap">' +
-        (p.cheap ? "Лише від половини бюджету" : "Показати й дешевші авто") +
-        "</button>"
-      : "За ці гроші в каталозі немає авто з такими умовами. Збільште бюджет або приберіть обмеження.";
-    var unstar = res.top.filter(function (o) {
-      return !o.c.star;
-    }).length;
-    $("pkStar").hidden = !res.top.length;
-    $("pkStar").textContent = unstar ? "Порівняти " + (res.top.length === 5 ? "ці 5" : "їх") : "Відкрити порівняння";
-  }
   function starBtn(c, tag) {
     tag = tag || "button";
     var on = !!c.star,
@@ -5366,386 +5115,6 @@
         "</span></li>"
       );
     }).join("");
-  }
-
-  // ---- verdict: the comparison in one plain sentence, and a picture of it to send ----
-  // names short enough for a sentence, but never two cars with the same name: then the year, then the engine or fuel
-  function shortNames(cars) {
-    var keyF = [
-      function (c) {
-        return modelInfo(c).model;
-      },
-      function (c) {
-        return modelInfo(c).model + " " + (c.year || "");
-      },
-      function (c) {
-        return c.name;
-      },
-      function (c) {
-        return label(c);
-      }
-    ];
-    var out = {};
-    cars.forEach(function (c) {
-      for (var i = 0; i < keyF.length; i++) {
-        var nm = keyF[i](c),
-          same = cars.filter(function (o) {
-            return keyF[i](o) === nm;
-          }).length;
-        if (same === 1 || i === keyF.length - 1) {
-          out[c.id] = nm;
-          break;
-        }
-      }
-    });
-    return out;
-  }
-  // each cost as the image legend names it, and as a sentence says it («економить на …»)
-  var SEG_WHY = {
-    energy: ["пальне", "на пальному чи зарядці"],
-    svc: ["ТО й ремонти", "на ТО, ремонтах і шинах"],
-    fees: ["страховка й податок", "на страховці, податку й паркуванні"],
-    depYr: ["знецінення", "на знеціненні"],
-    opp: ["дохід від грошей", "на недоотриманому доході від грошей"],
-    extra: ["купівля й продаж", "на разових витратах при купівлі й продажу"]
-  };
-  // returns { head, why, more } in plain words, or null when there is nothing to compare
-  function verdictOf(sel, results) {
-    var cars = sel
-      .filter(function (c) {
-        return results[c.id] && isFinite(results[c.id].total);
-      })
-      .sort(function (a, b) {
-        return results[a.id].total - results[b.id].total;
-      });
-    if (cars.length < 2) return null;
-    var nm = shortNames(cars),
-      a = cars[0],
-      b = cars[1],
-      z = cars[cars.length - 1],
-      ra = results[a.id],
-      rb = results[b.id],
-      d = rb.total - ra.total,
-      N = state.shared.years > 0 ? state.shared.years : 1,
-      out = { cheap: a.id };
-    // under 3% (or under $50 a year) the difference is smaller than what the estimate can tell apart
-    if (d < Math.max(50, rb.total * 0.03)) {
-      out.head = nm[a.id] + " і " + nm[b.id] + " обійдуться майже однаково: різниця лише " + pm(d) + " " + perW() + ".";
-      out.tie = true;
-    } else {
-      out.head = nm[a.id] + " обійдеться на " + pm(d) + " " + perW() + " дешевше, ніж " + nm[b.id] + ".";
-      if (N > 1) out.head += " За " + yearsUa(N) + " володіння це " + money(d * N) + ".";
-      // the one cost that makes most of the difference, and the biggest one that pulls the other way
-      var by = SEGS.map(function (sg) {
-        return { k: sg.k, v: (rb[sg.k] || 0) - (ra[sg.k] || 0) };
-      });
-      var plus = by.slice().sort(function (x, y) {
-          return y.v - x.v;
-        })[0],
-        minus = by.slice().sort(function (x, y) {
-          return x.v - y.v;
-        })[0];
-      var why = [];
-      if (plus.v > 0) why.push("Найбільше економить " + SEG_WHY[plus.k][1] + ": " + pm(plus.v) + " " + perW());
-      if (minus.v < -Math.max(30, d * 0.2)) why.push("хоча " + SEG_WHY[minus.k][1] + " втрачає " + pm(-minus.v));
-      // the cheaper car to own is often the dearer one to buy: say so, it is the point of the whole site
-      var dv = a.value - b.value;
-      if (dv > Math.max(500, b.value * 0.05))
-        why.push((why.length ? "і " : "Хоча ") + "купити його на " + shortMoney(dv) + " дорожче");
-      if (why.length) out.why = why.join(", ") + ".";
-    }
-    if (cars.length > 2) {
-      var dz = results[z.id].total - ra.total;
-      out.more = "Найдорожче з " + cars.length + " — " + nm[z.id] + ": +" + pm(dz) + " " + perW() + ".";
-    }
-    return out;
-  }
-  function renderVerdict(results) {
-    var el = $("cmpVerdict");
-    if (!el) return;
-    var v = verdictOf(selectedCars(), results);
-    el.hidden = !v;
-    if (!v) return (el.innerHTML = "");
-    el.className = "verdict" + (v.tie ? " tie" : "");
-    var hs = v.head.split(". "),
-      rest = (hs.slice(1).join(". ") + " " + (v.why || "")).trim();
-    el.innerHTML =
-      '<b class="vh">' +
-      esc(hs[0].replace(/\.$/, "") + ".") +
-      "</b>" +
-      (rest ? ' <span class="vw">' + esc(rest) + "</span>" : "") +
-      (v.more ? ' <span class="vm">' + esc(v.more) + "</span>" : "") +
-      '<span class="vimg">Картинка порівняння: <button type="button" class="linkb" data-cmpimg="post">для допису й месенджерів</button>' +
-      '<button type="button" class="linkb" data-cmpimg="story">для сторіз</button></span>';
-  }
-
-  // a picture of the comparison: the verdict, then a bar per car.
-  // "post": 1080×1350 (4:5), shown whole in messengers and in Facebook and Instagram feeds;
-  // "story": 1080×1920 (9:16) for Instagram, Facebook and Telegram stories, with the top and bottom 250 px kept clear for their buttons
-  function cssVar(n, fb) {
-    var v = getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-    return v || fb;
-  }
-  function cmpCanvas(sel, results, story) {
-    var W = 1080,
-      H = story ? 1920 : 1350,
-      P = 72,
-      T = story ? 250 : P, // top of the content
-      B = story ? H - 250 : H - P, // bottom of the content
-      cv = document.createElement("canvas");
-    cv.width = W;
-    cv.height = H;
-    var g = cv.getContext("2d");
-    if (!g) return null;
-    var F = '"Archivo", "Helvetica Neue", Arial, sans-serif',
-      bg = cssVar("--brand-bg", "#14191e"),
-      ink = cssVar("--brand-ink", "#f4f1e6"),
-      muted = cssVar("--muted", "#a2abb3"),
-      acc = cssVar("--accent", "#e9b93a"),
-      track = cssVar("--track", "#2e3236"),
-      good = cssVar("--good", "#6db38a");
-    var segC = SEGS.map(function (sg) {
-      return cssVar(sg.c.replace(/^var\((.*)\)$/, "$1"), "#888");
-    });
-    function font(w, s) {
-      g.font = w + " " + s + "px " + F;
-    }
-    // wraps text into lines that fit `mw`; returns the y after the last line
-    function para(t, x, y, mw, lh, maxL) {
-      var words = t.split(" "),
-        line = "",
-        n = 0;
-      for (var i = 0; i < words.length; i++) {
-        var test = line ? line + " " + words[i] : words[i];
-        if (g.measureText(test).width > mw && line) {
-          if (maxL && n === maxL - 1) {
-            while (g.measureText(line + "…").width > mw) line = line.slice(0, -1);
-            g.fillText(line + "…", x, y);
-            return y + lh;
-          }
-          g.fillText(line, x, y);
-          y += lh;
-          n++;
-          line = words[i];
-        } else line = test;
-      }
-      if (line) g.fillText(line, x, y);
-      return y + lh;
-    }
-    function fit(t, mw) {
-      if (g.measureText(t).width <= mw) return t;
-      while (t.length > 1 && g.measureText(t + "…").width > mw) t = t.slice(0, -1);
-      return t + "…";
-    }
-    g.fillStyle = bg;
-    g.fillRect(0, 0, W, H);
-    // brand line: the gold mark and the name, like the site's header
-    g.fillStyle = acc;
-    g.fillRect(P, T, 14, 44);
-    font("800", 40);
-    g.fillStyle = ink;
-    g.textBaseline = "alphabetic";
-    g.fillText("ТачкоМетр", P + 30, T + 38);
-    font("500", 28);
-    g.fillStyle = muted;
-    g.textAlign = "right";
-    g.fillText("скільки авто коштує насправді", W - P, T + 36);
-    g.textAlign = "left";
-    var cars = sel
-        .filter(function (c) {
-          return results[c.id] && isFinite(results[c.id].total);
-        })
-        .sort(function (a, b) {
-          return results[a.id].total - results[b.id].total;
-        }),
-      v = verdictOf(cars, results),
-      nm = shortNames(cars),
-      y = T + (story ? 170 : 130);
-    font("800", 52);
-    g.fillStyle = ink;
-    y = para(v ? v.head.split(". ")[0].replace(/\.$/, "") + "." : "Вартість " + perW(), P, y, W - 2 * P, 64, 3);
-    var sub = v ? (v.head.split(". ").slice(1).join(". ") + " " + (v.why || "")).trim() : "";
-    if (sub) {
-      font("400", 30);
-      g.fillStyle = muted;
-      y = para(sub, P, y + 4, W - 2 * P, 40, 3);
-    }
-    y += 28;
-    // the rows: name, total, a stacked bar of what the money goes on, the purchase price
-    var shown = cars.slice(0, story ? 5 : 4),
-      maxT = Math.max.apply(
-        null,
-        shown
-          .map(function (c) {
-            return Math.max(results[c.id].total, 0);
-          })
-          .concat([1])
-      ),
-      footTop = B - 150,
-      rowH = Math.min(
-        shown.length < 4 ? 190 : 150,
-        Math.floor((footTop - y - (cars.length > shown.length ? 50 : 0)) / Math.max(shown.length, 1))
-      );
-    shown.forEach(function (c, i) {
-      var x = results[c.id],
-        top = y + i * rowH,
-        best = i === 0 && !(v && v.tie);
-      font("700", 34);
-      g.fillStyle = ink;
-      var amt = pm(x.total) + perU();
-      font("800", 38);
-      var aw = g.measureText(amt).width;
-      font("700", 34);
-      g.fillText(fit(label(c), W - 2 * P - aw - 30), P, top + 38);
-      font("800", 38);
-      g.fillStyle = best ? good : ink;
-      g.textAlign = "right";
-      g.fillText(amt, W - P, top + 40);
-      g.textAlign = "left";
-      var bw = W - 2 * P,
-        bh = 26,
-        by = top + 62,
-        full = (Math.max(x.total, 0) / maxT) * bw,
-        pos =
-          SEGS.reduce(function (a, sg) {
-            return a + Math.max(x[sg.k], 0);
-          }, 0) || 1,
-        bx = P;
-      g.fillStyle = track;
-      g.fillRect(P, by, bw, bh);
-      SEGS.forEach(function (sg, j) {
-        var w = (Math.max(x[sg.k], 0) / pos) * full;
-        g.fillStyle = segC[j];
-        g.fillRect(bx, by, w, bh);
-        bx += w;
-      });
-      font("400", 26);
-      g.fillStyle = muted;
-      var dlt = x.total - results[shown[0].id].total;
-      g.fillText(
-        priceOf(c) + " покупка" + (i > 0 && dlt >= 0.5 ? "   ·   +" + pm(dlt) + perU() + " до найдешевшого" : ""),
-        P,
-        by + bh + 36
-      );
-    });
-    if (cars.length > shown.length) {
-      font("400", 26);
-      g.fillStyle = muted;
-      g.fillText("і ще " + (cars.length - shown.length) + " авто за посиланням", P, y + shown.length * rowH + 24);
-    }
-    // legend, the assumptions the numbers depend on, and where to check them
-    var ly = footTop + 10,
-      lx = P;
-    font("400", 22);
-    SEGS.forEach(function (sg, j) {
-      var t = SEG_WHY[sg.k][0],
-        w = g.measureText(t).width + 40;
-      if (lx + w > W - P) {
-        lx = P;
-        ly += 34;
-      }
-      g.fillStyle = segC[j];
-      g.fillRect(lx, ly - 16, 18, 18);
-      g.fillStyle = muted;
-      g.fillText(t, lx + 26, ly);
-      lx += w + 14;
-    });
-    g.fillStyle = track;
-    g.fillRect(P, B - 70, W - 2 * P, 2);
-    font("400", 26);
-    g.fillStyle = muted;
-    g.fillText(
-      fmt(state.shared.km / 1000) +
-        " тис. км на рік · володіння " +
-        yearsUa(state.shared.years > 0 ? state.shared.years : 1),
-      P,
-      B - 22
-    );
-    font("700", 28);
-    g.fillStyle = acc;
-    g.textAlign = "right";
-    g.fillText("tachkometr.com.ua", W - P, B - 22);
-    g.textAlign = "left";
-    return cv;
-  }
-  // canvas → File without waiting: navigator.share needs the tap's user activation, which an async toBlob can outlive on iOS
-  function canvasFile(cv, name) {
-    try {
-      var u = cv.toDataURL("image/png"),
-        bin = atob(u.split(",")[1]),
-        arr = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-      return new File([arr], name, { type: "image/png" });
-    } catch (e) {
-      return null;
-    }
-  }
-  // under the picture the message says the verdict, not the list of names the picture already shows
-  function imgText(fallback) {
-    var v = verdictOf(selectedCars(), lastResults || {});
-    return v ? v.head.split(". ")[0].replace(/\.$/, "") + ". Порахуйте свої авто в ТачкоМетрі:" : fallback;
-  }
-  function cmpImageName(story) {
-    return "tachkometr-porivnyannya" + (story ? "-storis" : "") + ".png";
-  }
-  function cmpImageFile(story) {
-    var cv = cmpCanvas(selectedCars(), lastResults || {}, story);
-    return cv ? canvasFile(cv, cmpImageName(story)) : null;
-  }
-  function cmpUrl(cars) {
-    return shareLink(
-      "share",
-      "compare=" +
-        cars
-          .map(function (c) {
-            return encodeURIComponent(c.id);
-          })
-          .join(",")
-    );
-  }
-  // Facebook and Instagram drop the text that comes with a picture, so the link also goes to the clipboard, ready to paste
-  function copyQuiet(t) {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(function () {});
-    } catch (e) {}
-  }
-  // the picture buttons under the verdict: the phone's share menu when it takes files, otherwise a download
-  function shareCmpImage(btn) {
-    var story = btn.getAttribute("data-cmpimg") === "story",
-      cars = selectedCars();
-    if (cars.length < 2 || btn._sharing) return;
-    var url = cmpUrl(cars);
-    copyQuiet(url);
-    gcEvent("share/compare-image-" + (story ? "story" : "post"), String(cars.length));
-    var done = function (t) {
-      confirmPress(btn, null, t);
-    };
-    var f =
-      navigator.share && navigator.canShare && matchMedia("(pointer:coarse)").matches ? cmpImageFile(story) : null;
-    if (f && navigator.canShare({ files: [f] })) {
-      btn._sharing = true;
-      navigator
-        .share({ files: [f], title: "Моя підбірка авто в ТачкоМетрі", text: imgText("") + " " + url })
-        .then(
-          function () {
-            done("Посилання теж скопійовано");
-          },
-          function () {}
-        )
-        .then(function () {
-          btn._sharing = false;
-        });
-      return;
-    }
-    var cv = cmpCanvas(cars, lastResults || {}, story);
-    if (!cv) return;
-    var l = document.createElement("a");
-    l.download = cmpImageName(story);
-    l.href = cv.toDataURL("image/png");
-    document.body.appendChild(l);
-    l.click();
-    l.remove();
-    done("Збережено, посилання скопійовано");
   }
 
   // ---- charts ----
@@ -6481,14 +5850,11 @@
     if (!$("pane-browse").hidden) {
       renderFilters();
       renderList();
-      renderMine();
-      renderPick(results);
     }
     if (!$("pane-compare").hidden) {
       syncSegs();
       renderStarred(results);
       renderRanking(results);
-      renderVerdict(results);
       renderCumulative(results);
       renderRadar(results);
     }
@@ -6809,7 +6175,7 @@
         return c.id;
       });
     if (!ids.length) return;
-    var url = cmpUrl(cars);
+    var url = location.origin + location.pathname + "#compare=" + ids.map(encodeURIComponent).join(",");
     // the message names the cars, so whoever gets it sees it is a list of cars to look at, not an ad for the site
     var names =
       cars
@@ -6827,7 +6193,6 @@
       if (navigator.clipboard && navigator.clipboard.writeText)
         navigator.clipboard.writeText(url).then(
           function () {
-            gcEvent("shared/compare-copy", "Скопіювали посилання на підбірку");
             done("Скопійовано, надішліть посилання");
           },
           function () {
@@ -6840,22 +6205,8 @@
     if (navigator.share && matchMedia("(pointer:coarse)").matches) {
       if (b._sharing) return;
       b._sharing = true;
-      // with a picture of the comparison when the phone can send files; some apps then drop `url`, so the link goes in the text too
-      var img = ids.length > 1 && navigator.canShare ? cmpImageFile(false) : null,
-        data =
-          img && navigator.canShare({ files: [img] })
-            ? { files: [img], title: "Моя підбірка авто в ТачкоМетрі", text: imgText(text) + " " + url }
-            : { title: "Моя підбірка авто в ТачкоМетрі", text: text, url: url };
-      if (data.files) {
-        gcEvent("share/compare-image", String(ids.length));
-        copyQuiet(url);
-      }
       navigator
-        .share(data)
-        .then(function () {
-          // the menu resolves only when a target was picked; closing it rejects with AbortError
-          gcEvent("shared/compare-app", "Надіслали підбірку через меню");
-        })
+        .share({ title: "Моя підбірка авто в ТачкоМетрі", text: text, url: url })
         .catch(function (e) {
           if (!e || e.name !== "AbortError") copy();
         })
@@ -6866,58 +6217,9 @@
     }
     copy();
   });
-  $("cmpVerdict").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-cmpimg]");
-    if (b) shareCmpImage(b);
-  });
   $("carList").addEventListener("click", function (e) {
     var b = e.target.closest("[data-edit]");
     if (b) openCar(b.getAttribute("data-edit"));
-  });
-  $("pick").addEventListener("click", function (e) {
-    var p = pickPrefs(),
-      b = e.target.closest("[data-edit]");
-    if (b) return openCar(b.getAttribute("data-edit"));
-    var k = e.target.closest("[data-pkkm]");
-    if (k) {
-      state.shared.km = +k.getAttribute("data-pkkm");
-      return render();
-    }
-    var n = e.target.closest("[data-pkneed]");
-    if (n) {
-      p.need = n.getAttribute("data-pkneed");
-      return render();
-    }
-    if (e.target.id === "pkCheap") {
-      p.cheap = !p.cheap;
-      return render();
-    }
-    if (e.target.id === "pkStar") {
-      var added = 0;
-      pickLast.forEach(function (id) {
-        var c = carById(id);
-        if (c && !c.star) {
-          c.star = true;
-          added++;
-        }
-      });
-      if (added) swingNeedle();
-      gcEvent("pick/compare", "Що взяти за мої гроші → порівняти");
-      setTab("compare");
-    }
-  });
-  $("pkBudget").addEventListener("input", function () {
-    var v = parseFloat(this.value);
-    if (!(v > 0)) return;
-    pickPrefs().budget = v / rate();
-    render();
-  });
-  $("pkBudget").addEventListener("blur", function () {
-    render();
-  });
-  $("pkNoEv").addEventListener("change", function () {
-    pickPrefs().noEv = this.checked;
-    render();
   });
   document.addEventListener(
     "click",
@@ -6993,17 +6295,10 @@
       }
       return;
     }
-    var shb = t.closest("[data-share-car]");
-    if (shb) {
-      var shc = carById(shb.getAttribute("data-share-car"));
-      if (shc) shareCar(shc, shb);
-      return;
-    }
     var cb = t.closest("[data-copy]");
     if (cb) {
       var txt = cb.getAttribute("data-copy");
       var done = function () {
-        if (cb.hasAttribute("data-share")) track("shared/car-copy", carById(state.editing) || { id: "?" });
         confirmPress(cb, cb.querySelector(".cl"), "Скопійовано");
       };
       if (navigator.clipboard && navigator.clipboard.writeText)
@@ -7028,221 +6323,6 @@
       return;
     }
   });
-  // ---- share one car ----
-  // the message carries the name and the yearly cost, so it reads as advice from a friend and the link has a reason to be opened;
-  // the link itself is only #car=<id>: whoever opens it sees the cost with their own settings
-  var SHARE_CARD_IMAGE = true; // experiment: on phones that can share files, attach a picture of the cost as well
-  function shareCarText(c) {
-    var d = monthOf(c);
-    if (isMine(c)) return mineText(d);
-    return (
-      label(c) +
-      " коштує ≈" +
-      uah(d.month, 100) +
-      " на місяць з усім: пальне, ремонти, страховка й знецінення (при " +
-      grp(fmt(d.km)) +
-      " км на рік). Порахуйте зі своїми цифрами в ТачкоМетрі:"
-    );
-  }
-  function shareCarUrl(c) {
-    return isMine(c) ? mineLink(mine) : carUrl(c);
-  }
-  function wrapLines(g, text, maxW) {
-    var words = text.split(" "),
-      lines = [],
-      cur = "";
-    words.forEach(function (w) {
-      var t = cur ? cur + " " + w : w;
-      if (cur && g.measureText(t).width > maxW) {
-        lines.push(cur);
-        cur = w;
-      } else cur = t;
-    });
-    if (cur) lines.push(cur);
-    return lines;
-  }
-  // a square picture: name, the yearly cost, what it is made of, and the site's address; built on the phone, nothing is uploaded
-  // one picture for any car (1080×1350, 4:5, shown whole by messengers): the monthly cost in hryvnias, what is paid
-  // from the pocket and what is not seen, the mileage, the site; built synchronously, nothing is uploaded
-  function shareCarImage(c) {
-    var d = monthOf(c),
-      mineCar = isMine(c),
-      W = 1080,
-      H = 1350,
-      cv = document.createElement("canvas");
-    cv.width = W;
-    cv.height = H;
-    var g = cv.getContext("2d");
-    if (!g) return null;
-    var cs = getComputedStyle(document.documentElement),
-      v = function (n, f) {
-        return (cs.getPropertyValue(n) || "").trim() || f;
-      };
-    var F = '"Archivo", "Helvetica Neue", Arial, sans-serif',
-      acc = v("--accent", "#e9b93a"),
-      x0 = 84;
-    g.fillStyle = "#14191E";
-    g.fillRect(0, 0, W, H);
-    g.fillStyle = acc;
-    g.fillRect(0, 0, W, 14);
-    g.textBaseline = "alphabetic";
-    g.font = "800 52px " + F;
-    g.fillStyle = "#fff";
-    g.fillText("Тачко", x0, 130);
-    var tw = g.measureText("Тачко").width;
-    g.fillStyle = acc;
-    g.fillText("Метр", x0 + tw, 130);
-    g.font = "500 30px " + F;
-    g.fillStyle = "#9aa3ab";
-    g.fillText(classLabel(c) + " · " + fuelLabel(c), x0, 178);
-    g.font = "700 54px " + F;
-    g.fillStyle = "#fff";
-    var y = 300;
-    wrapLines(g, label(c), W - 2 * x0)
-      .slice(0, 2)
-      .forEach(function (l) {
-        g.fillText(l, x0, y);
-        y += 66;
-      });
-    y += 30;
-    g.font = "500 40px " + F;
-    g.fillStyle = "#c9cfd5";
-    g.fillText(mineCar ? "коштує мені" : "коштує власнику", x0, y);
-    y += 150;
-    g.font = "800 150px " + F;
-    g.fillStyle = acc;
-    var big = uah(d.month, 100).replace("\u00A0грн", "");
-    g.fillText(big, x0, y);
-    var bw = g.measureText(big).width;
-    g.font = "700 56px " + F;
-    g.fillText("грн", x0 + bw + 22, y);
-    y += 70;
-    g.font = "500 40px " + F;
-    g.fillStyle = "#c9cfd5";
-    g.fillText("на місяць · " + mineKmLine(d.km).replace(", ≈", " · ≈"), x0, y);
-    y += 80;
-    var rows = mineRows(d),
-      pos =
-        rows.reduce(function (a, r) {
-          return a + r.v;
-        }, 0) || 1,
-      bx = x0,
-      colOf = function (r) {
-        return v(r.c.replace(/^var\((.*)\)$/, "$1"), "#888");
-      };
-    rows.forEach(function (r) {
-      var w = ((W - 2 * x0) * r.v) / pos;
-      g.fillStyle = colOf(r);
-      g.fillRect(bx, y, Math.max(w - 4, 0), 36);
-      bx += w;
-    });
-    y += 96;
-    var colW = (W - 2 * x0 - 60) / 2,
-      SHORT = {
-        energy: "Пальне",
-        svc: "ТО й ремонти",
-        fees: "Страховка й ін.",
-        depYr: "Знецінення",
-        opp: "Гроші в авто",
-        extra: "Купівля, продаж"
-      };
-    var col = function (title, sum, list, cx) {
-      var yy = y;
-      g.font = "700 34px " + F;
-      g.fillStyle = "#fff";
-      g.fillText(title + " " + uah(sum, 100), cx, yy);
-      yy += 58;
-      list.forEach(function (r) {
-        g.fillStyle = colOf(r);
-        g.beginPath();
-        g.arc(cx + 11, yy - 11, 11, 0, 7);
-        g.fill();
-        g.font = "500 30px " + F;
-        g.fillStyle = "#c9cfd5";
-        g.fillText(SHORT[r.k], cx + 36, yy);
-        g.textAlign = "right";
-        g.fillStyle = "#fff";
-        g.fillText(uah(r.v, 10), cx + colW, yy);
-        g.textAlign = "left";
-        yy += 50;
-      });
-    };
-    col("З кишені", d.pocket, rows.slice(0, 3), x0);
-    col("Невидимі", d.hidden, rows.slice(3), x0 + colW + 60);
-    y += 250;
-    g.font = "500 30px " + F;
-    g.fillStyle = "#9aa3ab";
-    g.fillText("Невидимі: авто дешевшає, а гроші в ньому не заробляють.", x0, y);
-    g.fillStyle = "#1f262d";
-    g.fillRect(0, H - 170, W, 170);
-    g.font = "700 44px " + F;
-    g.fillStyle = "#fff";
-    g.fillText("А скільки коштує ваше?", x0, H - 92);
-    g.font = "500 32px " + F;
-    g.fillStyle = acc;
-    g.fillText("tachkometr.com.ua", x0, H - 44);
-    return cv;
-  }
-  function shareCar(c, b) {
-    var url = shareCarUrl(c),
-      text = shareCarText(c),
-      el = b.querySelector(".cl"),
-      kind = isMine(c) ? "my" : "car";
-    var copy = function () {
-      var all = text + " " + url;
-      if (navigator.clipboard && navigator.clipboard.writeText)
-        navigator.clipboard.writeText(all).then(
-          function () {
-            track("shared/" + kind + "-copy", c);
-            confirmPress(b, el, "Скопійовано, вставте в чат");
-          },
-          function () {
-            prompt("Скопіюйте й надішліть:", all);
-          }
-        );
-      else prompt("Скопіюйте й надішліть:", all);
-    };
-    if (!(navigator.share && matchMedia("(pointer:coarse)").matches)) {
-      gcEvent("share/" + kind, c.id);
-      copy();
-      return;
-    }
-    if (b._sharing) return;
-    b._sharing = true;
-    var send = function (files) {
-      var data = { title: label(c), text: text, url: url };
-      if (files && navigator.canShare && navigator.canShare({ files: files, text: text, url: url })) {
-        // several apps drop the separate url when a file comes with it, so the link goes into the text instead
-        data.files = files;
-        data.text = text + " " + url;
-        delete data.url;
-      }
-      gcEvent("share/" + kind + (data.files ? "-img" : ""), c.id);
-      navigator
-        .share(data)
-        .then(function () {
-          track("shared/" + kind + "-app", c);
-        })
-        .catch(function (e) {
-          if (!e || e.name !== "AbortError") copy();
-        })
-        .then(function () {
-          b._sharing = false;
-        });
-    };
-    // the picture is built synchronously (toDataURL, not toBlob): Safari opens the share sheet only straight from the tap
-    var files = null;
-    try {
-      var cv = SHARE_CARD_IMAGE && window.File && navigator.canShare && shareCarImage(c);
-      if (cv) {
-        var bin = atob(cv.toDataURL("image/png").split(",")[1]),
-          arr = new Uint8Array(bin.length);
-        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-        files = [new File([arr], "tachkometr-" + c.id + ".png", { type: "image/png" })];
-      }
-    } catch (e) {}
-    send(files);
-  }
   // tag editor: Enter, comma or Tab adds, Backspace on an empty field removes the last, × removes one
   function setTags(c, tags) {
     c.tags = parseTags(tags);
@@ -7546,22 +6626,6 @@
       } catch (e) {}
       setTab("browse", true);
       openDetails(id);
-      if (shareTag) track("fromshare/" + shareTag, carById(id));
-      shareTag = "";
-      return true;
-    }
-    if ((m = /^my=([^~]+)~(\d+)$/.exec(h))) {
-      var mid = decodeURIComponent(m[1]);
-      if (!carById(mid)) return false;
-      mineShared = { id: mid, km: +m[2] * 1000 };
-      if (shareTag) track("fromshare/" + shareTag, carById(mid));
-      shareTag = "";
-      try {
-        history.replaceState(null, "", "#browse");
-      } catch (e) {}
-      setTab("browse", true);
-      render();
-      window.scrollTo(0, 0);
       return true;
     }
     if ((m = /^compare=(.+)$/.exec(h))) {
@@ -7592,8 +6656,6 @@
       } catch (e) {}
       setTab("compare", true);
       render();
-      if (shareTag) gcEvent("fromshare/" + shareTag, "Відкрили підбірку за посиланням");
-      shareTag = "";
       return true;
     }
     return false;
@@ -8389,312 +7451,6 @@
   $("tourAgain").addEventListener("click", function () {
     tourStart();
   });
-  // ---- my car: «Моє авто» — your own car at your own mileage, per month, with a picture card to send in chats ----
-  // kept apart from the main save (its own key), so it never changes the saved format
-  var MINE_KEY = KEY + "-mine",
-    MINE_KM = [2000, 60000],
-    mine = null, // { id, km } of your own car
-    mineShared = null; // { id, km } from a link a friend sent; never saved
-  try {
-    var m0 = JSON.parse(localStorage.getItem(MINE_KEY) || "null");
-    if (m0 && m0.id) mine = { id: String(m0.id), km: +m0.km || 0 };
-  } catch (e) {}
-  function mineSave() {
-    try {
-      if (mine) localStorage.setItem(MINE_KEY, JSON.stringify(mine));
-      else localStorage.removeItem(MINE_KEY);
-    } catch (e) {}
-  }
-  function mineKm(m) {
-    var k = +m.km > 0 ? +m.km : +state.shared.km || 15000;
-    return Math.min(Math.max(Math.round(k / 1000) * 1000, MINE_KM[0]), MINE_KM[1]);
-  }
-  // always hryvnias here: «скільки коштує мені на місяць» is a household-budget number, people think of it in UAH
-  function uah(usd, step) {
-    var v = usd * RATES.UAH;
-    if (step) v = Math.round(v / step) * step;
-    return (v < 0 ? "−" : "") + grp(fmt(v)) + "\u00A0грн";
-  }
-  function isMine(c) {
-    return !!(mine && c && mine.id === c.id);
-  }
-  // any car, per month: your own car at your mileage, any other at the mileage in the settings
-  function monthOf(c) {
-    return mineCalc(isMine(c) ? mine : { id: c.id, km: +state.shared.km || 15000 });
-  }
-  function mineCalc(m) {
-    var c = carById(m.id);
-    if (!c) return null;
-    var km = mineKm(m),
-      x = calc(c, km),
-      mo = function (k) {
-        return Math.max(x[k], 0) / 12;
-      };
-    var pocket = mo("energy") + mo("svc") + mo("fees"),
-      hidden = mo("depYr") + mo("opp") + mo("extra");
-    return { c: c, km: km, x: x, month: x.total / 12, pocket: pocket, hidden: hidden, mo: mo };
-  }
-  // share of the catalogue that costs more under the same settings
-  function mineBeats(c) {
-    var r = lastResults && lastResults[c.id];
-    if (!r || !costSorted || !costSorted.length) return null;
-    var lo = 0,
-      hi = costSorted.length;
-    while (lo < hi) {
-      var md = (lo + hi) >> 1;
-      if (costSorted[md] < r.total) lo = md + 1;
-      else hi = md;
-    }
-    return Math.round((1 - lo / costSorted.length) * 100);
-  }
-  // a similar car (same body, price, power) that would cost noticeably less per month at your mileage
-  function mineCheaper(d) {
-    var best = null;
-    similarCars(d.c, 12).forEach(function (o) {
-      if (fuelGroup(o.fuel) !== fuelGroup(d.c.fuel)) return;
-      var t = calc(o, d.km).total / 12;
-      if (t < d.month * 0.9 && (!best || t < best.t)) best = { c: o, t: t };
-    });
-    return best;
-  }
-  function mineRows(d) {
-    return SEGS.map(function (sg) {
-      return { k: sg.k, name: sg.name, c: sg.c, v: d.mo(sg.k) };
-    });
-  }
-  function mineKmLine(km) {
-    return grp(fmt(km)) + "\u00A0км на рік, ≈\u00A0" + Math.round(km / 365) + "\u00A0км на день";
-  }
-  function mineLink(m) {
-    return shareLink("my", "my=" + encodeURIComponent(m.id) + "~" + Math.round(mineKm(m) / 1000));
-  }
-  function mineText(d) {
-    return (
-      "Моє авто, " +
-      label(d.c) +
-      ", коштує мені ≈" +
-      uah(d.month, 100) +
-      " на місяць, якщо чесно порахувати знецінення й ремонти (при " +
-      grp(fmt(d.km)) +
-      " км на рік). А скільки коштує ваше?"
-    );
-  }
-  // the breakdown is open on a computer; on a phone it starts folded, so the catalogue is still on the first screen
-  var mineDetUser = null;
-  function mineDetOpen() {
-    return mineDetUser !== null ? mineDetUser : matchMedia("(min-width:700px)").matches;
-  }
-  document.addEventListener(
-    "toggle",
-    function (e) {
-      if (e.target && e.target.classList && e.target.classList.contains("mydet")) mineDetUser = e.target.open;
-    },
-    true
-  );
-  function renderMine() {
-    var box = $("myCar");
-    if (!box || !state) return;
-    var src = mineShared || mine,
-      d = src ? mineCalc(src) : null;
-    if (!d) {
-      box.className = "mycar invite";
-      box.hidden = !!localStorage.getItem(MINE_KEY + "-hide");
-      box.innerHTML =
-        '<p><span class="mi">' +
-        ico("car") +
-        "</span><span><b>Скільки коштує ваше авто на місяць?</b> Знайдіть його в списку й натисніть у картці «Це моє авто».</span>" +
-        '</p><button type="button" class="linkb" data-mine-hide aria-label="Сховати">' +
-        ico("x") +
-        "</button>";
-      return;
-    }
-    box.hidden = false;
-    box.className = "mycar" + (mineShared ? " friend" : "");
-    var rows = mineRows(d),
-      pos =
-        rows.reduce(function (a, r) {
-          return a + r.v;
-        }, 0) || 1;
-    var bar = rows
-      .map(function (r) {
-        return '<i style="width:' + ((r.v / pos) * 100).toFixed(2) + "%;background:" + r.c + '"></i>';
-      })
-      .join("");
-    var li = function (r) {
-      return (
-        '<li><span class="chip" style="background:' +
-        r.c +
-        '"></span><span>' +
-        esc(r.name) +
-        '</span><span class="amt">' +
-        esc(uah(r.v, 10)) +
-        "</span></li>"
-      );
-    };
-    var beats = mineBeats(d.c),
-      cheaper = mineShared ? null : mineCheaper(d),
-      own = mineShared && mine ? mineCalc(mine) : null;
-    box.innerHTML =
-      '<div class="myhd"><span class="myk">' +
-      (mineShared ? "Авто друга" : "Моє авто") +
-      "</span>" +
-      (mineShared
-        ? '<button type="button" class="linkb" data-mine-close>Закрити</button>'
-        : '<button type="button" class="linkb" data-edit="' +
-          esc(d.c.id) +
-          '">Змінити</button> <button type="button" class="linkb" data-mine-clear>Прибрати</button>') +
-      "</div>" +
-      '<div class="mytop">' +
-      carIcon(d.c.body, iconColor(d.c), d.c.size, null, 1.5) +
-      '<div><button type="button" class="myname" data-edit="' +
-      esc(d.c.id) +
-      '">' +
-      esc(label(d.c)) +
-      "</button></div></div>" +
-      '<p class="mybig"><span class="myl myl1">' +
-      (mineShared ? "коштує власнику" : "коштує вам") +
-      '</span> <span class="myn">≈' +
-      esc(uah(d.month, 100)) +
-      '</span> <span class="myl">на місяць</span></p>' +
-      '<p class="sub">З кишені щомісяця ≈' +
-      esc(uah(d.pocket, 100)) +
-      ", ще ≈" +
-      esc(uah(d.hidden, 100)) +
-      " не видно: авто дешевшає, а гроші в ньому не заробляють." +
-      (beats !== null ? " Дешевше у володінні, ніж " + beats + "% авто в каталозі." : "") +
-      "</p>" +
-      (mineShared
-        ? '<p class="mykm">' + esc(mineKmLine(d.km)) + "</p>"
-        : '<label class="mykm" for="mineKm"><span>Ваш пробіг: <b id="mineKmOut">' +
-          esc(mineKmLine(d.km)) +
-          '</b></span><input id="mineKm" class="split" type="range" min="' +
-          MINE_KM[0] +
-          '" max="' +
-          MINE_KM[1] +
-          '" step="1000" value="' +
-          d.km +
-          '" style="--p:' +
-          (((d.km - MINE_KM[0]) / (MINE_KM[1] - MINE_KM[0])) * 100).toFixed(1) +
-          '%"></label>') +
-      '<details class="mydet"' +
-      (mineDetOpen() ? " open" : "") +
-      "><summary>З чого складається</summary>" +
-      '<div class="rbar mybar">' +
-      bar +
-      "</div>" +
-      '<div class="mycols"><div><h4>З кишені <b>' +
-      esc(uah(d.pocket, 10)) +
-      '</b></h4><ul class="rows">' +
-      rows.slice(0, 3).map(li).join("") +
-      "</ul></div><div><h4>Невидимі <b>" +
-      esc(uah(d.hidden, 10)) +
-      '</b></h4><ul class="rows">' +
-      rows.slice(3).map(li).join("") +
-      "</ul></div></div></details>" +
-      (cheaper
-        ? '<p class="mytip">Схоже авто за ваш пробіг: <button type="button" class="linkb" data-edit="' +
-          esc(cheaper.c.id) +
-          '">' +
-          esc(label(cheaper.c)) +
-          "</button> — на ≈" +
-          esc(uah(d.month - cheaper.t, 100)) +
-          " на місяць дешевше.</p>"
-        : "") +
-      (own
-        ? '<p class="mytip">Ваше ' +
-          esc(label(own.c)) +
-          ": ≈" +
-          esc(uah(own.month, 100)) +
-          " на місяць (" +
-          (own.month <= d.month
-            ? "на ≈" + uah(d.month - own.month, 100) + " дешевше"
-            : "на ≈" + uah(own.month - d.month, 100) + " дорожче") +
-          ").</p>"
-        : "") +
-      '<div class="myact">' +
-      (mineShared
-        ? (mine
-            ? ""
-            : '<button type="button" class="btn primary ib" data-mine-find>' +
-              ico("search") +
-              "Порахувати своє авто</button>") +
-          '<button type="button" class="btn ib" data-edit="' +
-          esc(d.c.id) +
-          '">' +
-          ico("car") +
-          "Відкрити це авто</button>"
-        : '<button type="button" class="btn primary ib" id="mineShare">' +
-          ico("share") +
-          '<span class="cl">Поділитися</span></button>') +
-      "</div>";
-  }
-  function mineSetCar(c) {
-    mine = { id: c.id, km: mine && mine.km ? mine.km : 0 };
-    mineShared = null;
-    mineSave();
-    track("mine", c);
-  }
-  document.addEventListener("click", function (e) {
-    var t =
-      e.target.closest &&
-      e.target.closest("[data-mine],[data-mine-clear],[data-mine-hide],[data-mine-close],[data-mine-find],#mineShare");
-    if (!t) return;
-    if (t.hasAttribute("data-mine")) {
-      var c = carById(t.getAttribute("data-mine"));
-      if (!c) return;
-      mineSetCar(c);
-      openDetails(c.id);
-      renderMine();
-      say("Збережено як ваше авто. Його вартість — нагорі «Каталогу».", t);
-      return;
-    }
-    if (t.hasAttribute("data-mine-clear")) {
-      mine = null;
-      mineSave();
-      renderMine();
-      return;
-    }
-    if (t.hasAttribute("data-mine-hide")) {
-      try {
-        localStorage.setItem(MINE_KEY + "-hide", "1");
-      } catch (e2) {}
-      renderMine();
-      return;
-    }
-    if (t.hasAttribute("data-mine-close")) {
-      mineShared = null;
-      renderMine();
-      return;
-    }
-    if (t.hasAttribute("data-mine-find")) {
-      mineShared = null;
-      renderMine();
-      try {
-        $("q").focus();
-      } catch (e3) {}
-      return;
-    }
-    // the same «Поділитися» as in any car's card: for your own car it says «коштує мені» and carries your mileage
-    var mc = mine && carById(mine.id);
-    if (mc) shareCar(mc, t);
-  });
-  document.addEventListener("input", function (e) {
-    if (!e.target || e.target.id !== "mineKm" || !mine) return;
-    mine.km = +e.target.value;
-    mineSave();
-    var d = mineCalc(mine);
-    // redraw the whole panel but keep the slider under the finger: only refresh numbers when dragging
-    var out = $("mineKmOut");
-    if (out) out.textContent = mineKmLine(d.km);
-    e.target.style.setProperty("--p", (((d.km - MINE_KM[0]) / (MINE_KM[1] - MINE_KM[0])) * 100).toFixed(1) + "%");
-    clearTimeout(e.target._t);
-    e.target._t = setTimeout(function () {
-      var f = document.activeElement === e.target;
-      renderMine();
-      if (f && $("mineKm")) $("mineKm").focus();
-    }, 120);
-  });
-
   // ---- moved: the site left volovyks.github.io/tachkometr for tachkometr.com.ua (December 2026) ----
   // GitHub sends every old link here by itself, so the note is shown here, once per browser, until spring.
   // Stars and settings are kept per address by the browser: the old ones stay at the old address, and the note says so.
@@ -8806,8 +7562,7 @@
         install(b);
       });
     });
-    // A returning visitor on a phone is asked in a bar at the bottom: «Встановити ТачкоМетр на телефон?»
-    // First on the second visit, then again every tenth visit after the last ask (the mark keeps that visit's number)
+    // A returning visitor on a phone is asked once, in a bar at the bottom: «Встановити ТачкоМетр на телефон?»
     var NUDGE = "car-true-cost-v4-instnudge",
       visits = 0;
     try {
@@ -8823,8 +7578,7 @@
         if (!b.hidden && b.offsetParent) btn = b;
       });
       try {
-        var last = +localStorage.getItem(NUDGE) || 0;
-        if (!btn || visits < 2 || (last && visits - last < 10)) return;
+        if (!btn || visits < 2 || localStorage.getItem(NUDGE)) return;
       } catch (e) {
         return;
       }
@@ -8834,7 +7588,7 @@
         return;
       }
       try {
-        localStorage.setItem(NUDGE, String(visits));
+        localStorage.setItem(NUDGE, "1");
       } catch (e) {}
       var u = document.createElement("div");
       u.id = "instnote";
@@ -8975,10 +7729,6 @@
       rates: function () {
         return RATES;
       },
-      osagoUsd: osagoUsd,
-      modelSlug: modelSlug,
-      brandSlug: brandSlug,
-      brandFull: brandFull,
-      modelPageUrl: modelPageUrl
+      osagoUsd: osagoUsd
     });
 })();

@@ -1,5 +1,5 @@
 # Shortcuts for the commands in DEVELOPING.md. Each target is one plain command, so it is fine to run them without make.
-.PHONY: help serve build check test ui lint format rating
+.PHONY: help serve build check test ui lint format
 
 help:
 	@echo "make serve   - site on http://localhost:8000"
@@ -8,7 +8,6 @@ help:
 	@echo "make test    - calculation tests only"
 	@echo "make ui      - browser tests (npm ci first; see tests/ui/README.md)"
 	@echo "make lint    - ruff lint and format check on scripts/ (skipped if ruff is not installed)"
-	@echo "make rating  - build rating/index.html (the yearly ranking by cost of owning; not kept in git, Pages builds it)"
 	@echo "make format  - format scripts/ (ruff) and app.js, styles.css (prettier)"
 
 serve:
@@ -38,6 +37,3 @@ lint:
 format:
 	ruff format scripts
 	npx --yes prettier@3.10.3 --write app.js styles.css
-
-rating:
-	node scripts/build_rating.js
