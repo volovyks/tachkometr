@@ -80,7 +80,7 @@
         <div class="bmain">
           <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount" role="status"></span></h3>
             <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="pop">Популярність</option><option value="total" id="bsortTotal">Вартість/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
-          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель, у картці оберете покоління, модифікацію й рік. Версії, додані до порівняння, стоять угорі. ≈ — ціну ще не звіряли з оголошеннями.</p>
+          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель, у картці оберете покоління, модифікацію й рік.</p>
           <div id="carList"><div id="restList"><div class="skel" aria-hidden="true"><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div></div></div></div>
         </div>
       </div>
@@ -113,25 +113,31 @@
         <button type="button" class="addslot" data-goto="browse"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Додати ще авто</button>
         <ul class="legend" id="segLegend"></ul>
       </div>
-      <div class="panel full rpanel">
-        <h2><svg class="i hi" aria-hidden="true"><use href="#i-radar"/></svg>Профіль характеристик<button type="button" class="hq" data-help="radar" aria-label="Пояснення">?</button></h2>
-        <button type="button" class="rshow linkb" aria-expanded="false" aria-controls="radarBig radarGrid">Показати профіль</button>
+      <div class="panel full rpanel fold" id="radarPanel">
+        <h2><button type="button" class="ftog" data-fold="radar" aria-expanded="true" aria-controls="radarBody"><svg class="i hi" aria-hidden="true"><use href="#i-radar"/></svg><span class="ftt">Профіль характеристик</span></button><button type="button" class="hq" data-help="radar" aria-label="Пояснення">?</button><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h2>
+        <ul class="rsum" id="radarSum"></ul>
+        <div class="fbody" id="radarBody">
         <p class="sub">Кожен промінь порівнює авто з усіма авто каталогу: що далі від центру, то краще; 50% означає, що половина авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку або торкніться її, щоб побачити число.</p>
         <div class="rbig"><svg class="chart" id="radarBig" role="img" aria-label="Радарний графік характеристик вибраних авто"></svg>
         <ul class="legend" id="radarLegend"></ul></div>
         <div class="radars" id="radarGrid"></div>
+        </div>
       </div>
-      <div class="panel full" id="cumPanel">
-        <h2><svg class="i hi" aria-hidden="true"><use href="#i-trend"/></svg>Скільки грошей забере авто<button type="button" class="hq" data-help="payback" aria-label="Пояснення">?</button></h2>
+      <div class="panel full fold" id="cumPanel">
+        <h2><button type="button" class="ftog" data-fold="cum" aria-expanded="true" aria-controls="cumBody"><svg class="i hi" aria-hidden="true"><use href="#i-trend"/></svg><span class="ftt">Скільки грошей забере авто</span></button><button type="button" class="hq" data-help="payback" aria-label="Пояснення">?</button><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h2>
+        <div class="fbody" id="cumBody">
         <ul class="payback" id="payback" hidden></ul>
         <p class="sub">Старт — ціна покупки й разові витрати, далі щороку додаються пальне, страховка, обслуговування, ремонти й недоотриманий дохід від грошей, вкладених в авто. Пунктир у кінці — продаж: точка показує, скільки авто коштувало вам насправді. Де лінії перетинаються, дорожче авто окупилося. Строк володіння — <span id="cumYrs">3 роки</span>, його можна змінити вгорі сторінки.</p>
         <svg class="chart" id="cumChart" role="img" aria-label="Гроші з кишені за роками володіння"></svg>
+        </div>
         <ul class="legend" id="cumLegend"></ul>
       </div>
-      <div class="panel full" id="starPanel">
-        <h2><svg class="i hi" aria-hidden="true"><use href="#i-table"/></svg>Детально про кожне авто</h2>
+      <div class="panel full fold" id="starPanel">
+        <h2><button type="button" class="ftog" data-fold="star" aria-expanded="true" aria-controls="starBody"><svg class="i hi" aria-hidden="true"><use href="#i-table"/></svg><span class="ftt">Детально про кожне авто</span></button><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h2>
+        <div class="fbody" id="starBody">
         <p class="sub" id="starSub"></p>
         <div id="starCmp"></div>
+        </div>
       </div>
       </div>
     </section>
@@ -173,9 +179,8 @@
             <div class="f"><label id="perL">Показувати витрати</label><div class="tgl" role="group" aria-labelledby="perL" id="perSeg"><button type="button" data-period="month">На місяць</button><button type="button" data-period="year">На рік</button></div></div>
           </div>
         </div>
-        <div class="panel" id="pricePanel">
-          <h2><svg class="i hi" aria-hidden="true"><use href="#i-fuel"/></svg>Ціни на пальне та електрику</h2>
-          <p class="saved psum" id="priceSum">Ціни в Україні на <span data-dv="asOfMonth">грудень 2026</span>. Змініть, якщо платите інакше.</p>
+        <details class="panel adv" id="pricePanel">
+          <summary><h2><svg class="i hi" aria-hidden="true"><use href="#i-fuel"/></svg>Ціни на пальне та електрику</h2><span class="saved psum" id="priceSum">Ціни в Україні на <span data-dv="asOfMonth">грудень 2026</span>. Змініть, якщо платите інакше.</span></summary>
           <h3 class="subh">Пальне</h3>
           <div class="grid">
             <div class="f"><label for="fuelPrice">Бензин</label><div class="field"><input id="fuelPrice" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" data-num><span class="unit" data-unit="л">$/л</span></div></div>
@@ -190,7 +195,7 @@
           <details class="pnotes" id="priceNotes"><summary>Звідки ці ціни й курс</summary>
           <p class="saved pnote" id="pricesNote"></p>
           <p class="saved pnote" id="rateNote"></p></details>
-        </div>
+        </details>
         <details class="how panel adv" id="how">
           <summary><span class="howback" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Налаштування</span><h2><svg class="i hi" aria-hidden="true"><use href="#i-calc"/></svg>Як ми рахуємо</h2><span class="saved">Що входить у вартість і звідки цифри.</span></summary>
           <nav class="howtoc" id="howToc" aria-label="Розділи пояснення"></nav>

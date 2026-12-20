@@ -7,7 +7,7 @@ const firstCost = async (page) => money(await page.locator("#starCmp table.cmp t
 
 test.describe("графіки порівняння", () => {
   test("«Скільки грошей забере авто»: лінія й підпис для кожного авто, підказка при наведенні", async ({ page }) => {
-    await openApp(page, { storage: savedWith(["octavia", "tesla3", "logan"]), hash: "#compare" });
+    await openApp(page, { unfold: true, storage: savedWith(["octavia", "tesla3", "logan"]), hash: "#compare" });
     await expect(page.locator("#cumChart .ln")).toHaveCount(3);
     const legend = page.locator("#cumLegend li");
     await expect(legend).toHaveCount(3);
@@ -28,6 +28,39 @@ test.describe("графіки порівняння", () => {
     await expect(page.locator("#radarBig")).not.toBeEmpty();
     await expect(page.locator("#radarLegend li")).not.toHaveCount(0);
     await expect(page.locator("#radarGrid svg")).toHaveCount(2);
+  });
+
+  test("розділи порівняння згорнуті з коротким підсумком, розгортаються заголовком, вибір пам’ятається", async ({ page }) => {
+    await openApp(page, { storage: savedWith(["octavia", "tesla3"]), hash: "#compare" });
+    const tog = (k) => page.locator(`.ftog[data-fold="${k}"]`);
+    // спершу всі три згорнуті, але профіль і гроші показують коротко по кожному авто
+    for (const k of ["radar", "cum", "star"]) await expect(tog(k)).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator("#radarBig")).toBeHidden();
+    await expect(page.locator("#cumChart")).toBeHidden();
+    await expect(page.locator("#starCmp")).toBeHidden();
+    await expect(page.locator("#radarSum li")).toHaveCount(2);
+    await expect(page.locator("#radarSum")).toBeVisible();
+    await expect(page.locator("#cumLegend li")).toHaveCount(2);
+    await expect(page.locator("#cumLegend")).toBeVisible();
+    // «?» у заголовку відкриває пояснення, а не розгортає розділ
+    await page.locator("#cumPanel .hq").click();
+    await expect(tog("cum")).toHaveAttribute("aria-expanded", "false");
+    await page.keyboard.press("Escape");
+    await tog("radar").click();
+    await expect(tog("radar")).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#radarBig")).toBeVisible();
+    await expect(page.locator("#radarGrid svg")).toHaveCount(2);
+    await tog("cum").click();
+    await expect(page.locator("#cumChart")).toBeVisible();
+    await expect(page.locator("#cumChart .ln")).toHaveCount(2);
+    await tog("radar").click();
+    await expect(page.locator("#radarBig")).toBeHidden();
+    await page.reload();
+    await expect(tog("radar")).toHaveAttribute("aria-expanded", "false");
+    await expect(tog("cum")).toHaveAttribute("aria-expanded", "true");
+    await expect(tog("star")).toHaveAttribute("aria-expanded", "false");
+    await tog("star").click();
+    await expect(page.locator("#starCmp table.cmp")).toBeVisible();
   });
 
   test("без авто графіки порожні", async ({ page }) => {

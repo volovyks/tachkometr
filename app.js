@@ -6188,16 +6188,40 @@
     });
     return out.join("");
   }
-  // on a phone the characteristics profile is folded under one button: a radar on 330 px is hard to read and long
+  // the comparison sections (profile, money over the years, details) fold under their heading; the choice is kept in this browser
+  var FOLD_KEY = KEY + "-fold",
+    FOLD_DEFAULT = { radar: 1, cum: 1, star: 1 }; // all start folded, so the ranking is the first thing seen; what one opens stays open
+  function foldState() {
+    try {
+      return JSON.parse(localStorage.getItem(FOLD_KEY)) || FOLD_DEFAULT;
+    } catch (e) {
+      return FOLD_DEFAULT;
+    }
+  }
+  function applyFold(b, shut) {
+    b.closest(".fold").classList.toggle("shut", shut);
+    b.setAttribute("aria-expanded", String(!shut));
+  }
+  document.querySelectorAll(".ftog").forEach(function (b) {
+    applyFold(b, !!foldState()[b.dataset.fold]);
+  });
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest(".rshow");
+    var b = e.target.closest && e.target.closest(".ftog");
     if (!b) return;
-    var pn = b.closest(".rpanel"),
-      on = !pn.classList.contains("open");
-    pn.classList.toggle("open", on);
-    b.setAttribute("aria-expanded", String(on));
-    b.textContent = on ? "Сховати профіль" : "Показати профіль";
-    if (on) renderRadar(lastResults);
+    var k = b.dataset.fold,
+      st = Object.assign({}, foldState()),
+      shut = !b.closest(".fold").classList.contains("shut");
+    applyFold(b, shut);
+    if (shut) st[k] = 1;
+    else delete st[k];
+    try {
+      localStorage.setItem(FOLD_KEY, JSON.stringify(st));
+    } catch (e2) {}
+    // charts measure their width, so a section opened for the first time is drawn now
+    if (!shut) {
+      if (k === "radar") renderRadar(lastResults);
+      else if (k === "cum") renderCumulative(lastResults);
+    }
   });
   function renderRadar(results) {
     var sel = sortCars(selectedCars(), results),
@@ -6211,9 +6235,48 @@
       $("radarBig").setAttribute("viewBox", "0 0 10 1");
       $("radarLegend").innerHTML = "";
       $("radarGrid").innerHTML = '<div class="empty">Додайте авто до порівняння, щоб побачити їхні профілі.</div>';
+      $("radarSum").innerHTML = "";
       return;
     }
     var scores = radarScores(results);
+    // the short version, seen with the section folded too: each car's strong and weak sides in words
+    $("radarSum").innerHTML = sel
+      .map(function (c) {
+        var got = RADAR_AXES.filter(function (ax) {
+            return scores[c.id][ax.k].s !== null;
+          }).sort(function (a, b) {
+            return scores[c.id][b.k].s - scores[c.id][a.k].s;
+          }),
+          nameOf = function (ax) {
+            return ax.name.toLowerCase();
+          },
+          hi = got
+            .filter(function (ax) {
+              return scores[c.id][ax.k].s >= 0.7;
+            })
+            .slice(0, 2)
+            .map(nameOf),
+          lo = got
+            .filter(function (ax) {
+              return scores[c.id][ax.k].s <= 0.3;
+            })
+            .reverse()
+            .slice(0, 2)
+            .map(nameOf),
+          txt = [];
+        if (hi.length) txt.push("краще за більшість: " + hi.join(", "));
+        if (lo.length) txt.push("слабше: " + lo.join(", "));
+        return (
+          '<li><span class="chip round" style="background:' +
+          colorFor(colorIdx[c.id]) +
+          '"></span><span><b>' +
+          esc(label(c)) +
+          "</b> — " +
+          esc(txt.length ? txt.join("; ") : "усе на рівні більшості авто") +
+          "</span></li>"
+        );
+      })
+      .join("");
     var pick = (radarPick || []).filter(function (id) {
       var c = carById(id);
       return c && c.star;

@@ -69,7 +69,7 @@ test.describe("порівняння", () => {
   });
 
   test("«На місяць» і гривня з налаштувань діють і в порівнянні", async ({ page }) => {
-    await openApp(page, { storage: savedWith(pickCars(2)), hash: "#compare" });
+    await openApp(page, { unfold: true, storage: savedWith(pickCars(2)), hash: "#compare" });
     const year = await yearlyCosts(page);
     await goTab(page, "settings");
     await page.locator('#perSeg [data-period="month"]').click();
@@ -85,7 +85,7 @@ test.describe("порівняння", () => {
 
   test("натискання на назву в таблиці відкриває картку цього авто", async ({ page }) => {
     const [a] = pickCars(2);
-    await openApp(page, { storage: savedWith(pickCars(2)), hash: "#compare" });
+    await openApp(page, { unfold: true, storage: savedWith(pickCars(2)), hash: "#compare" });
     await page.locator(`#starCmp [data-select="${a}"]`).click();
     await expect(page.locator("#details")).toBeVisible();
     await expect(page.locator("#details .cmpb")).toHaveAttribute("data-star", a);
@@ -93,7 +93,7 @@ test.describe("порівняння", () => {
 
   test("прибране з картки авто зникає з порівняння", async ({ page }) => {
     const [a, b] = pickCars(2);
-    await openApp(page, { storage: savedWith([a, b]), hash: "#compare" });
+    await openApp(page, { unfold: true, storage: savedWith([a, b]), hash: "#compare" });
     await page.locator(`#starCmp [data-select="${a}"]`).click();
     await page.locator("#details .cmpb").click();
     await expect(page.locator("#details .cmpb")).toHaveAttribute("aria-pressed", "false");
