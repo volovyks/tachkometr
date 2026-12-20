@@ -84,7 +84,7 @@
           <details class="pick" id="pick" open>
             <summary><span class="pkt"><svg class="i hi" aria-hidden="true"><use href="#i-wallet"/></svg>Що взяти за мої гроші</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
             <div class="pkform">
-              <div class="f"><label for="pkBudget">Маю на авто</label><div class="field"><input id="pkBudget" type="number" inputmode="numeric" step="any" min="0"><span class="unit" id="pkCur">$</span></div></div>
+              <div class="f"><label for="pkBudget">Маю на авто</label><div class="field"><input id="pkBudget" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" spellcheck="false" data-num><span class="unit" id="pkCur">$</span></div></div>
               <div class="f"><label id="pkKmL">Проїжджаю, тис. км/рік</label><div class="segs" role="group" aria-labelledby="pkKmL" id="pkKm"><button type="button" data-pkkm="5000">5</button><button type="button" data-pkkm="10000">10</button><button type="button" data-pkkm="15000">15</button><button type="button" data-pkkm="20000">20</button><button type="button" data-pkkm="30000">30</button></div></div>
               <div class="f"><label id="pkNeedL">Потрібне</label><div class="segs" role="group" aria-labelledby="pkNeedL" id="pkNeed"><button type="button" data-pkneed="any">Будь-яке</button><button type="button" data-pkneed="family">Для родини</button><button type="button" data-pkneed="suv">Кросовер</button></div></div>
               <label class="chkrow" for="pkNoEv"><input id="pkNoEv" type="checkbox"><span>Нема де заряджати: без електро й плагін-гібридів</span></label>
@@ -151,6 +151,7 @@
     </section>
     <section class="pane" id="pane-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
       <div class="settings">
+        <button type="button" class="howjump" id="howJump"><svg class="i" aria-hidden="true"><use href="#i-calc"/></svg>Як ми рахуємо<span aria-hidden="true">→</span></button>
         <div class="setbar"><span class="saved">Налаштування зберігаються лише в цьому браузері.</span><button type="button" class="btn" id="tourAgain">Показати підказки</button><button type="button" class="btn" id="reset"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 3.5v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Скинути все</span></button></div>
         <div class="panel">
           <h2><svg class="i hi" aria-hidden="true"><use href="#i-car"/></svg>Як ви їздите</h2>
@@ -158,8 +159,8 @@
             <div class="segs" role="group" aria-labelledby="yearsL" id="yearsSeg"><button type="button" data-years="1">1</button><button type="button" data-years="2">2</button><button type="button" data-years="3">3</button><button type="button" data-years="4">4</button><button type="button" data-years="5">5</button><button type="button" data-years="7">7</button><button type="button" data-years="10">10</button></div>
             <input id="years" type="hidden"></div>
           <div class="f segf" data-f="km"><label for="km">Кілометрів на рік<button type="button" class="hq" data-help="km" aria-label="Пояснення">?</button></label>
-            <div class="segrow"><div class="segs" role="group" aria-label="Типовий пробіг" id="kmSeg"><button type="button" data-km="5000">5 тис.</button><button type="button" data-km="10000">10 тис.</button><button type="button" data-km="15000">15 тис.</button><button type="button" data-km="20000">20 тис.</button><button type="button" data-km="30000">30 тис.</button></div>
-            <div class="field kmfield"><input id="km" type="number" inputmode="decimal" step="any" min="0" aria-label="Свій пробіг, км на рік"><span class="unit">км</span></div></div></div>
+            <div class="segrow"><div class="segs" role="group" aria-label="Типовий пробіг, тисяч км" id="kmSeg"><button type="button" data-km="5000">5<span class="kmt"> тис.</span></button><button type="button" data-km="10000">10<span class="kmt"> тис.</span></button><button type="button" data-km="15000">15<span class="kmt"> тис.</span></button><button type="button" data-km="20000">20<span class="kmt"> тис.</span></button><button type="button" data-km="30000">30<span class="kmt"> тис.</span></button></div>
+            <div class="field kmfield"><input id="km" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" spellcheck="false" data-num aria-label="Свій пробіг, км на рік"><span class="unit">км</span></div></div></div>
           <div class="f slider" data-f="cityShare">
             <label for="cityShare">Де їздите<button type="button" class="hq" data-help="city" aria-label="Пояснення">?</button></label>
             <div class="sliderlbl"><span id="cityLbl"></span><span id="hwyLbl"></span></div>
@@ -178,7 +179,7 @@
           <h2><svg class="i hi" aria-hidden="true"><use href="#i-receipt"/></svg>Інші типові витрати</h2>
           <div class="f segf"><label id="kaskoL">КАСКО<button type="button" class="hq" data-help="kasko" aria-label="Пояснення">?</button><small class="lnote">обов’язкову ОСЦПВ рахуємо завжди</small></label><div class="tgl" role="group" aria-labelledby="kaskoL" data-for="kasko"><button type="button" data-v="0">Ні</button><button type="button" data-v="1">Міні</button><button type="button" data-v="2">Повне</button></div><select id="kasko" hidden><option value="0">Ні</option><option value="1">Міні-КАСКО</option><option value="2">Повне КАСКО</option></select></div>
           <div class="f segf"><label id="svcL">Де обслуговуєте авто<button type="button" class="hq" data-help="svcMode" aria-label="Пояснення">?</button></label><div class="tgl" role="group" aria-labelledby="svcL" data-for="svcMode"><button type="button" data-v="1">Дилер</button><button type="button" data-v="0">СТО</button><button type="button" data-v="2">Власноруч</button></div><select id="svcMode" hidden><option value="0">СТО</option><option value="1">Дилер</option><option value="2">Власноруч</option></select></div>
-          <div class="f inl"><label for="parkMonth">Паркування, мийка, <span class="nw">штрафи<button type="button" class="hq" data-help="park" aria-label="Пояснення">?</button></span></label><div class="field"><input id="parkMonth" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="міс">$/міс</span></div></div>
+          <div class="f inl"><label for="parkMonth">Паркування, мийка, <span class="nw">штрафи<button type="button" class="hq" data-help="park" aria-label="Пояснення">?</button></span></label><div class="field"><input id="parkMonth" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" data-num><span class="unit" data-unit="міс">$/міс</span></div></div>
         </div>
         <div class="panel">
           <h2><svg class="i hi" aria-hidden="true"><use href="#i-eye"/></svg>Вподобання</h2>
@@ -192,14 +193,14 @@
           <p class="saved psum" id="priceSum">Ціни в Україні на <span data-dv="asOfMonth">грудень 2026</span>. Змініть, якщо платите інакше.</p>
           <h3 class="subh">Пальне</h3>
           <div class="grid">
-            <div class="f"><label for="fuelPrice">Бензин</label><div class="field"><input id="fuelPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="л">$/л</span></div></div>
-            <div class="f"><label for="dieselPrice">Дизель</label><div class="field"><input id="dieselPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="л">$/л</span></div></div>
-            <div class="f"><label for="lpgPrice">Газ (LPG)</label><div class="field"><input id="lpgPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="л">$/л</span></div></div>
+            <div class="f"><label for="fuelPrice">Бензин</label><div class="field"><input id="fuelPrice" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" data-num><span class="unit" data-unit="л">$/л</span></div></div>
+            <div class="f"><label for="dieselPrice">Дизель</label><div class="field"><input id="dieselPrice" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" data-num><span class="unit" data-unit="л">$/л</span></div></div>
+            <div class="f"><label for="lpgPrice">Газ (LPG)</label><div class="field"><input id="lpgPrice" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" data-num><span class="unit" data-unit="л">$/л</span></div></div>
           </div>
           <h3 class="subh">Електрика</h3>
           <div class="grid">
-            <div class="f"><label for="elecPrice">Вдома</label><div class="field"><input id="elecPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="кВт·год">$/кВт·год</span></div></div>
-            <div class="f"><label for="pubPrice">На швидких станціях</label><div class="field"><input id="pubPrice" type="number" inputmode="decimal" step="any" min="0"><span class="unit" data-unit="кВт·год">$/кВт·год</span></div></div>
+            <div class="f"><label for="elecPrice">Вдома</label><div class="field"><input id="elecPrice" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" data-num><span class="unit" data-unit="кВт·год">$/кВт·год</span></div></div>
+            <div class="f"><label for="pubPrice">На швидких станціях</label><div class="field"><input id="pubPrice" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" data-num><span class="unit" data-unit="кВт·год">$/кВт·год</span></div></div>
           </div>
           <details class="pnotes" id="priceNotes" open><summary>Звідки ці ціни й курс</summary>
           <p class="saved pnote" id="pricesNote"></p>

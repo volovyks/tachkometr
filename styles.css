@@ -310,7 +310,7 @@ h2 {
   -webkit-appearance: none;
   margin: 0;
 }
-.field input[type="text"],
+.field input[type="text"]:not([data-num]),
 .field input[type="search"] {
   text-align: left;
 }
@@ -5157,6 +5157,66 @@ button.fbhead {
   }
 }
 
+/* ---- number fields: warning under a number far above the usual ---- */
+.numwarn {
+  margin: 0.35rem 0 0;
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+}
+@media (pointer: coarse) {
+  .field {
+    min-height: 44px;
+  }
+}
+
+/* ---- settings on a phone: «Як ми рахуємо» first, the rare «Показати підказки» and «Скинути все» last ---- */
+.howjump {
+  display: none;
+}
+@media (max-width: 699px) {
+  .howjump {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+  .howjump .i {
+    width: 1.1em;
+    height: 1.1em;
+    color: var(--accent);
+  }
+  .howjump span {
+    margin-left: auto;
+    color: var(--muted);
+  }
+  .settings > .setbar {
+    order: 1;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .settings > .setbar .saved {
+    display: block;
+    flex: 1 1 100%;
+    font-size: var(--fs-sm);
+  }
+  .settings > .setbar .btn {
+    min-height: 44px;
+  }
+  /* the unit is in the field below and in the group name, so the chips fit 320 px */
+  #kmSeg .kmt {
+    display: none;
+  }
+}
 /* ---- Mobile First: catalogue audit, 20 Dec 2026 ---- */
 /* the whole row opens the card, the price on the right included */
 .list li.mrow {
