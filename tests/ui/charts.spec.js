@@ -30,16 +30,14 @@ test.describe("графіки порівняння", () => {
     await expect(page.locator("#radarGrid svg")).toHaveCount(2);
   });
 
-  test("розділи порівняння згорнуті з коротким підсумком, розгортаються заголовком, вибір пам’ятається", async ({ page }) => {
+  test("розділи порівняння згорнуті, розгортаються заголовком, вибір пам’ятається", async ({ page }) => {
     await openApp(page, { storage: savedWith(["octavia", "tesla3"]), hash: "#compare" });
     const tog = (k) => page.locator(`.ftog[data-fold="${k}"]`);
-    // спершу всі три згорнуті, але профіль і гроші показують коротко по кожному авто
+    // спершу всі три згорнуті; лише гроші показують коротко по кожному авто
     for (const k of ["radar", "cum", "star"]) await expect(tog(k)).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator("#radarBig")).toBeHidden();
     await expect(page.locator("#cumChart")).toBeHidden();
     await expect(page.locator("#starCmp")).toBeHidden();
-    await expect(page.locator("#radarSum .rsn")).toHaveCount(2);
-    await expect(page.locator("#radarSum")).toBeVisible();
     await expect(page.locator("#cumSum li")).toHaveCount(2);
     await expect(page.locator("#cumSum li").first()).toContainText("грн");
     // «?» у заголовку відкриває пояснення, а не розгортає розділ
