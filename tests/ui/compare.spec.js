@@ -134,3 +134,17 @@ test.describe("порівняння", () => {
     await expect(cmpCols(page)).toHaveCount(2);
   });
 });
+
+test("на телефоні роки й пробіг — по рядку, усі кнопки влазять в екран", async ({ page }) => {
+  test.skip(page.viewportSize().width >= 700, "лише телефон");
+  await openApp(page, { hash: "#compare", storage: savedWith(pickCars(3)) });
+  const w = page.viewportSize().width;
+  for (const sel of ['[data-years="10"]', '[data-km="30000"]']) {
+    const b = await page.locator("#cmpBar " + sel).boundingBox();
+    expect(b.x + b.width, sel + " у межах екрана").toBeLessThanOrEqual(w);
+  }
+  const lbl = await page.locator("#cmpBar .cbg").first().locator(".cbl").boundingBox();
+  const seg = await page.locator("#cmpBar .cbg").first().locator(".segs").boundingBox();
+  expect(Math.abs(lbl.y + lbl.height / 2 - (seg.y + seg.height / 2)), "підпис поруч із кнопками").toBeLessThan(12);
+  await expect(page.locator('#cmpVerdict [data-cmpimg="story"]')).toBeVisible();
+});
