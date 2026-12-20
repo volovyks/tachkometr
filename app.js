@@ -6961,10 +6961,13 @@
     }
     w.textContent = msg;
   }
-  // tapping a number field selects the whole number, so what you type replaces it instead of landing in front of it
+  // tapping a number field selects the whole number, so what you type replaces it instead of landing in front of it.
+  // Safari places the caret on mouseup, after focus, so the tap that focused the field selects once more there
+  var numTapped = null;
   document.addEventListener("focusin", function (e) {
     var t = e.target;
     if (!t || !t.hasAttribute || !t.hasAttribute("data-num")) return;
+    numTapped = t;
     var v0 = t.value;
     try {
       t.select();
@@ -6977,6 +6980,20 @@
         } catch (er) {}
       }
     }, 0);
+  });
+  document.addEventListener("mouseup", function (e) {
+    var t = numTapped;
+    numTapped = null;
+    if (!t || e.target !== t || document.activeElement !== t) return;
+    if (t.selectionStart === t.selectionEnd) {
+      e.preventDefault();
+      try {
+        t.select();
+      } catch (er) {}
+    }
+  });
+  document.addEventListener("focusout", function (e) {
+    if (e.target === numTapped) numTapped = null;
   });
   $("currency").addEventListener("change", function () {
     if (!RATES[$("currency").value]) return;
