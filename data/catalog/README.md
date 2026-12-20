@@ -1,84 +1,84 @@
-# Довідник авто
+# Car catalog
 
-Джерело правди для `cars.csv`. Сайт читає лише зібраний `cars.csv`; його складає `scripts/build_cars.py`.
+The source of truth for `site/cars.csv`. The site reads only the built `site/cars.csv`; `scripts/build_cars.py` puts it together.
 
-| Файл | Рядок | Звідки |
+| File | Row | Source |
 |---|---|---|
-| `brands.csv` | марка, `ria_brand_id` | наша назва + id AUTO.RIA |
-| `models.csv` | модель (`model_key`), `ria_model_id` | наша назва + id AUTO.RIA |
-| `generations.csv` | наше покоління, роки, `ria_generation_ids` (через `;`, рестайлінг у RIA окремим id), `tags` | наше + id AUTO.RIA |
-| `engines.csv` | варіант мотора: паливо, об'єм, к.с., основні коробка й привід, характеристики; `gearboxes`, `drives`, `ria_modification_ids` | наше + AUTO.RIA |
-| `ownership.csv` | на варіант мотора: `price_source` (звідки ціна), `costs_estimated` (витрати оцінено за правилом), нотатки | наше + `ria_new_years.py` |
-| `years.csv` | варіант мотора + рік: `id` для сайту, ціна, ремонти, нова ціна; `overrides` (JSON) для значень, що в цьому році відрізняються від варіанта мотора | AUTO.RIA (ціни) + наше |
+| `brands.csv` | brand, `ria_brand_id` | our name + AUTO.RIA id |
+| `models.csv` | model (`model_key`), `ria_model_id` | our name + AUTO.RIA id |
+| `generations.csv` | our generation, years, `ria_generation_ids` (separated by `;`, a facelift has its own RIA id), `tags` | ours + AUTO.RIA ids |
+| `engines.csv` | engine variant: fuel, displacement, hp, main gearbox and drive, specs; `gearboxes`, `drives`, `ria_modification_ids` | ours + AUTO.RIA |
+| `ownership.csv` | per engine variant: `price_source` (where the price comes from), `costs_estimated` (costs estimated by a rule), notes | ours + `ria_new_years.py` |
+| `years.csv` | engine variant + year: the `id` for the site, price, repairs, new price; `overrides` (JSON) for values that differ in that year from the engine variant | AUTO.RIA (prices) + ours |
 
-Колонки кожного файлу, одиниці й допустимі значення — у [`../SCHEMA.md`](../SCHEMA.md) (зі схеми `../schema.json`).
+The columns of every file, units and allowed values are in [`../SCHEMA.md`](../SCHEMA.md) (from the schema `../schema.json`).
 
-Як працювати:
-- змінили файли тут → `python3 scripts/build_cars.py` → закомітьте `cars.csv` разом із ними;
-- `python3 scripts/build_cars.py --check` перевіряє, що `cars.csv` відповідає довіднику;
-- `python3 scripts/validate_data.py` перевіряє формат і зв’язки за схемою;
-- запити до AUTO.RIA: `scripts/ria_catalog.py` (кеш у `data/catalog/cache/`, не комітиться).
+How to work:
+- changed files here → `python3 scripts/build_cars.py` → commit `site/cars.csv` together with them;
+- `python3 scripts/build_cars.py --check` checks that `site/cars.csv` matches the catalog;
+- `python3 scripts/validate_data.py` checks the format and links against the schema;
+- AUTO.RIA requests: `scripts/ria_catalog.py` (cache in `data/catalog/cache/`, not committed).
 
-Рішення про структуру й план: документ «Довідник авто ТачкоМетра: план на основі AUTO.RIA».
+Structure decisions and the plan: the document «Довідник авто ТачкоМетра: план на основі AUTO.RIA» (TachkoMetr car catalog: a plan based on AUTO.RIA).
 
-## Повнота за AUTO.RIA
+## Completeness against AUTO.RIA
 
-- `scripts/ria_catalog.py` збирає довідник RIA (моделі, покоління, модифікації з 2004 року) у `data/catalog/ria/`.
-- `scripts/ria_map.py` проставляє id RIA нашим моделям, поколінням і моторам (лише порожні поля).
-- `scripts/ria_add_missing.py` додає все, чого в нас немає: моделі, покоління з тегом `мало даних` і мотори,
-  згруповані за пальним, об'ємом і потужністю. `drives`: `2WD` означає, що RIA не вказує повний привід.
-  Рядків у `years.csv` не додає, тож `cars.csv` змінюється лише тоді, коли для мотора з'являються рік і ціна.
+- `scripts/ria_catalog.py` collects the RIA catalog (models, generations, modifications since 2004) into `data/catalog/ria/`.
+- `scripts/ria_map.py` puts RIA ids on our models, generations and engines (empty fields only).
+- `scripts/ria_add_missing.py` adds everything we do not have: models, generations tagged `мало даних` (little data) and engines,
+  grouped by fuel, displacement and power. `drives`: `2WD` means RIA does not list all-wheel drive.
+  It adds no rows to `years.csv`, so `site/cars.csv` changes only when an engine gets a year and a price.
 
-## Запас ходу електромобілів
+## EV range
 
-- `range_km` — реальний змішаний запас ходу (новий авто, помірна погода). Орієнтир: WLTP × ~0.82, EPA × ~0.9, CLTC × ~0.72, NEDC × ~0.65.
-- `range_official_km` + `range_standard` — офіційна цифра і цикл, за яким її виміряно (`WLTP`, `EPA`, `CLTC`, `NEDC`).
-- Зимовий запас сайт рахує сам: `range_km` × 0.7.
-- Джерела: дані виробників і відкриті довідники. EV Database не використовуємо: її умови забороняють автоматичний збір.
+- `range_km`: real mixed range (a new car, mild weather). Guide: WLTP × ~0.82, EPA × ~0.9, CLTC × ~0.72, NEDC × ~0.65.
+- `range_official_km` + `range_standard`: the official figure and the cycle it was measured on (`WLTP`, `EPA`, `CLTC`, `NEDC`).
+- The site works out the winter range itself: `range_km` × 0.7.
+- Sources: manufacturer data and open references. EV Database is not used: its terms forbid automated collection.
 
-## Дозаповнення характеристик (грудень 2026)
+## Filling in specs (December 2026)
 
-- 0–100, довжина, кліренс, обʼєм і привід — з відкритої бази autoevolution (github.com/ilyasozkurt/automobile-models-and-specs, зріз 2024-10):
-  збіг за маркою, моделлю, роком покоління, паливом і потужністю (±4%), медіана по збігах. Заповнено лише порожні клітинки.
-- Кузов, клас, місця, типова довжина й кліренс для моделей без даних — вручну по моделі (одне значення на модель).
-- Привід без даних — за іншими моторами покоління, моделі або марки (якщо ≥80% моторів марки мають той самий привід).
-- Якщо змінюється групування моторів RIA, перегенеровуйте лише через `scripts/ria_regen.py`:
-  він переносить ручні дозаповнення (кузов, розміри, батарея, запас ходу, витрата тощо) на нові id
-  за спільними id модифікацій RIA.
+- 0–100, length, ground clearance, displacement and drive from the open autoevolution database (github.com/ilyasozkurt/automobile-models-and-specs, 2024-10 snapshot):
+  matched by brand, model, generation year, fuel and power (±4%), median of the matches. Only empty cells were filled.
+- Body, class, seats, typical length and clearance for models without data: by hand per model (one value per model).
+- Drive without data: from the other engines of the generation, the model or the brand (if ≥80% of the brand's engines have the same drive).
+- If the RIA engine grouping changes, regenerate only through `scripts/ria_regen.py`:
+  it carries the manual additions (body, dimensions, battery, range, consumption and so on) over to the new ids
+  through shared RIA modification ids.
 
-## Пальне з назв модифікацій RIA
+## Fuel from RIA modification names
 
-- `ria_catalog.py --reparse` заново розбирає назви в `ria/ria_modifications.csv` без запитів до API.
-- Дизель: «1.9D», «2.2d», CDTI, CDI, TDI, dCi, HDi, CRDi, DI-D, D-4D, TD4, SDV6, D250 тощо (але не «3d» — це двері, і не D-4S — бензин Toyota).
-- Плагін-гібрид: Plug-in, PHEV, DM-i/DM-p, REEV, P400e, 300e/300de, e-Hybrid від 180 к.с.; «Hybrid» на моторі до 2,1 л від 300 к.с. (Volvo T8).
-- М'який гібрид (Mild Hybrid, MHEV, 48V, e-Hybrid Stellantis до 180 к.с.) — звичайний бензин чи дизель.
-- Батарея від 45 кВт·год — електромобіль (Tesla 90D — не дизель).
-- `ria_regen.py` прибирає з ручних моторів id модифікацій з іншим пальним і заново рахує витрату для моторів RIA:
-  бензин і дизель — за об'ємом і потужністю, гібрид і PHEV — за об'ємом, EV — з батареї й офіційного запасу ходу (приведеного до WLTP), інакше за класом.
-- `price_checked` (без «≈») ставиться лише ціні RIA саме для цього пального; оцінки з іншого пального чи з моделі й року показуються з «≈».
+- `ria_catalog.py --reparse` parses the names in `ria/ria_modifications.csv` again without API requests.
+- Diesel: «1.9D», «2.2d», CDTI, CDI, TDI, dCi, HDi, CRDi, DI-D, D-4D, TD4, SDV6, D250 and so on (but not «3d», which is doors, and not D-4S, which is a Toyota petrol engine).
+- Plug-in hybrid: Plug-in, PHEV, DM-i/DM-p, REEV, P400e, 300e/300de, e-Hybrid from 180 hp; «Hybrid» on an engine up to 2.1 l from 300 hp (Volvo T8).
+- Mild hybrid (Mild Hybrid, MHEV, 48V, Stellantis e-Hybrid below 180 hp) is ordinary petrol or diesel.
+- A battery from 45 kWh means an EV (Tesla 90D is not a diesel).
+- `ria_regen.py` removes modification ids with a different fuel from the manual engines and recomputes consumption for RIA engines:
+  petrol and diesel by displacement and power, hybrid and PHEV by displacement, EV from the battery and the official range (converted to WLTP), otherwise by class.
+- `price_checked` (no «≈») is set only for a RIA price for exactly this fuel; estimates from another fuel or from the model and year are shown with «≈».
 
-## Чистка рядків RIA (`ria_new_years.py`, функція `cleanup`)
+## Cleaning up RIA rows (`ria_new_years.py`, the `cleanup` function)
 
-- Загальний рядок («GLC бензин») прибирається, якщо в поколінні того ж року є конкретні мотори того ж пального.
-- Рядок RIA без префікса підмоделі прибирається, якщо такий самий мотор (покоління, пальне, об'єм, рік) уже є серед ручних.
-- Той самий мотор і рік у двох поколіннях з однаковою ціною лишається в одному, де рік не крайній.
-- Останній рік покоління з ціною у ≥1,6 раза вищою за попередній, коли того ж року стартує наступне, прибирається.
-- Вживане авто не дорожче за нове (ціна обмежується новою, без «звірено»).
-- Якщо новіший рік дешевший на >7%, сусідні роки отримують середню ціну (рядки RIA — з «≈», ручні лишаються звіреними).
-- 0–100 і нова ціна для рядків RIA — з ручних моторів тієї ж моделі, того ж пального й потужності ±5% (±10% і ±1 рік для ціни).
+- A generic row («GLC бензин», GLC petrol) is removed if the generation has specific engines with the same fuel in the same year.
+- A RIA row without a sub-model prefix is removed if the same engine (generation, fuel, displacement, year) is already among the manual ones.
+- The same engine and year in two generations with the same price stays in one, where the year is not at the edge.
+- The last year of a generation with a price ≥1.6 times the previous one, when the next generation starts that year, is removed.
+- A used car is not more expensive than a new one (the price is capped at the new price, without "checked").
+- If a newer year is cheaper by >7%, the neighbouring years get the average price (RIA rows with «≈», manual ones stay checked).
+- 0–100 and the new price for RIA rows come from manual engines of the same model, the same fuel and power ±5% (±10% and ±1 year for the price).
 
-## Покоління (`generations_tidy.py`, запускає `ria_regen.py`)
+## Generations (`generations_tidy.py`, run by `ria_regen.py`)
 
-- Назва — «N-го покоління (код)»; якщо в моделі більшість поколінь названо кодом (E90, W205, XV40), то лише код.
-- Рестайлінг не є окремим поколінням: зливається з основним (спершу за однаковим кодом, потім за номером; лише сусідні за роками й без різних кодів).
-- Покоління RIA, що почалося раніше за наше й перетинається менш ніж наполовину, відв'язується і стає своїм поколінням (E46 не в E90).
-- Ручні правки: Outlander Sport — окрема модель, Outlander XL = 2-го покоління, Ypsilon Elettrica — лише 2024+.
-- `ria_regen.py` повторює цикл, доки довідник не перестане змінюватися (зазвичай 2–3 проходи).
-- Пропущений рік мотора RIA між двома наявними заповнюється середнім сусідніх (з «≈»).
+- The name is «N-го покоління (код)» (Nth generation (code)); if most generations of the model are named by code (E90, W205, XV40), the code alone.
+- A facelift is not a separate generation: it merges with the main one (first by the same code, then by number; only neighbours by years and without different codes).
+- A RIA generation that started earlier than ours and overlaps less than half is unlinked and becomes its own generation (E46 not in E90).
+- Manual edits: Outlander Sport is a separate model, Outlander XL = 2nd generation, Ypsilon Elettrica is 2024+ only.
+- `ria_regen.py` repeats the cycle until the catalog stops changing (usually 2–3 passes).
+- A missing year of a RIA engine between two existing ones is filled with the average of the neighbours (with «≈»).
 
-## 0–100 з autoevolution
+## 0–100 from autoevolution
 
-Порожні 0–100 моторів заповнено з відкритого вивантаження autoevolution.com
-(github.com/ilyasozkurt/automobile-models-and-specs, квітень 2026), скрипт `scripts/archive/accel_from_autoevolution.py`.
-Збіг: марка й модель, рік у межах покоління, потужність ±5%, те саме пальне; для мотора — медіана.
-На рядках, де 0–100 вже був, розбіжність у середньому 1.6%, понад 15% — у 5% випадків.
+Empty engine 0–100 values were filled from the open autoevolution.com export
+(github.com/ilyasozkurt/automobile-models-and-specs, April 2026), script `scripts/archive/accel_from_autoevolution.py`.
+Match: brand and model, year within the generation, power ±5%, the same fuel; for an engine, the median.
+On rows that already had a 0–100, the difference averages 1.6%, over 15% in 5% of cases.

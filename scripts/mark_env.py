@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Marks a built copy of the site (_site/) with its environment: develop or prod.
 
-The same code is published twice (see DEVELOPING.md, «Середовища й релізи»):
+The same code is published twice (see docs/development.md, "Environments and releases"):
   prod     tachkometr.com.ua          from main, GitHub Pages
   develop  dev.tachkometr.com.ua      from develop, Cloudflare Pages
 

@@ -1,32 +1,34 @@
-# Тести розрахунку вартості
+# Calculation tests
 
 ```
 node --test "tests/*.test.js"
 ```
 
-Потрібен лише Node 22+, без `npm install`. Тести беруть скрипт сторінки з `app.js` і запускають `calc()` без браузера (`tests/lib/model.js`), тож перевіряють саме той код, що працює на сайті. GitHub запускає їх на кожен push і PR (`.github/workflows/check.yml`).
+Needs only Node 22+, no `npm install`. The tests take the page script from `site/app.js` and run `calc()` without a browser (`tests/lib/model.js`), so they check exactly the code that runs on the site. GitHub runs them on every push and PR (`.github/workflows/check.yml`).
 
-## Що де
+## What is where
 
-| Файл | Що перевіряє | Дані | Коли падає |
+| File | What it checks | Data | When it fails |
 |---|---|---|---|
-| `formulas.test.js` | Кожну формулу окремо на вигаданому авто з простими числами: пальне (місто/траса, дизель +12%), електро (+18%, дім/станції, нічний тариф), плагін-гібрид, ГБО (стоїть / поставлю, TSI дорожче), ОСЦПВ за об'ємом, КАСКО, ТО, шини, ремонти й їхня стеля, знецінення (сповільнення, мінімум 5%, пробіг, нове −16%), дохід від грошей, разові витрати, пенсійний збір за порогами, податок на розкіш, графік і гроші за періодами, суми з законів на 1 січня. Очікування пораховані вручну й записані в тесті. | Заморожені: `fixtures/defaults-2026-12-16.json`, «сьогодні» = 16.12.2026 | Змінилася формула |
-| `reference.test.js` | 20 реальних авто (бензин, дизель, газ, гібрид, PHEV, електро; нові з салону й 1990 року; з податком на розкіш; оцінені за класом) × 4 профілі водіїв (за замовчуванням; таксі; дбайливий на 10 років; пів року без пробігу). Звіряє 14 частин розрахунку з `fixtures/reference-expected.json` з точністю $0,50. | Заморожені: `fixtures/reference-cars.csv` + той самий знімок defaults | Змінилася формула, навіть трохи |
-| `catalog.test.js` | Увесь `cars.csv` з 16 наборами налаштувань: без NaN і від'ємних сум, частини дають підсумок, гроші й графік сходяться; кожне налаштування рухає підсумок у правильний бік для кожного авто (пробіг, ціни пального, дім/станції, місто/траса, ГБО, КАСКО, СТО/дилер); вхідні дані розумні; Qashqai 2023 ≈ $6 265 ±1%. | Живі `cars.csv` і `defaults.json` | Помилка в даних авто або в формулі; оновлення цін зсунуло Qashqai більше ніж на 1% |
-| `rating.test.js` | Сторінка рейтингу (`scripts/build_rating.js`) збирається, має всі розділи, без NaN; рядки ведуть на сторінки моделей і rating/ додається в sitemap.xml, коли ті є. | Живі `cars.csv` і `defaults.json` | Скрипт рейтингу зламався або змінився `calc()` так, що він не працює |
-| `mark-env.test.js` | Тестова копія сайту (`scripts/mark_env.py`): головна, сторінки моделей і рейтинг не шлють відвідування в справжню статистику GoatCounter — або не рахують зовсім, або лише в окремий лічильник | збирає сторінки в тимчасову теку | змінився лічильник на сторінках або `mark_env.py` |
-| `defaults.test.js` | `defaults.json`: дата `updated`, рядок `law.byYear` для поточного року, пороги пенсійного збору, податок на розкіш і ціни пального в доларах = гривневі суми за курсом. | Живий `defaults.json` | Щось застаріло або не оновлено разом (див. UPDATING.md) |
+| `formulas.test.js` | Each formula on its own, on a made-up car with simple numbers: fuel (city/highway, diesel +12%), EV (+18%, home/stations, night tariff), plug-in hybrid, LPG kit (installed / will install, TSI costs more), compulsory insurance by engine size, comprehensive insurance, servicing, tyres, repairs and their cap, depreciation (slowing down, 5% minimum, mileage, new −16%), income from the money, one-off costs, pension levy by thresholds, luxury tax, the chart and money by period, amounts from laws on 1 January. The expectations are worked out by hand and written in the test. | Frozen: `fixtures/defaults-2026-12-16.json`, "today" = 16.12.2026 | A formula changed |
+| `reference.test.js` | 20 real cars (petrol, diesel, LPG, hybrid, PHEV, EV; new from the showroom and from 1990; with the luxury tax; estimated by class) × 4 driver profiles (default; taxi; careful for 10 years; half a year without mileage). Compares 14 parts of the calculation with `fixtures/reference-expected.json` to within $0.50. | Frozen: `fixtures/reference-cars.csv` + the same defaults snapshot | A formula changed, even slightly |
+| `catalog.test.js` | The whole `site/cars.csv` with 16 sets of settings: no NaN and no negative amounts, the parts add up to the total, money and the chart agree; every setting moves the total the right way for every car (mileage, fuel prices, home/stations, city/highway, LPG kit, comprehensive insurance, independent/dealer service); the input data is sensible; Qashqai 2023 ≈ $6,265 ±1%. | Live `site/cars.csv` and `site/defaults.json` | An error in the car data or in a formula; a price update moved the Qashqai by more than 1% |
+| `rating.test.js` | The ranking page (`scripts/build_rating.js`) builds, has all sections, no NaN; rows link to model pages and rating/ is added to sitemap.xml when those exist. | Live `site/cars.csv` and `site/defaults.json` | The ranking script broke, or `calc()` changed so that it no longer works |
+| `mark-env.test.js` | The test copy of the site (`scripts/mark_env.py`): the home page, model pages and the ranking do not send visits to the real GoatCounter stats: they either do not count at all or count only in a separate counter | builds the pages in a temporary folder | The counter on the pages or `mark_env.py` changed |
+| `defaults.test.js` | `site/defaults.json`: the `updated` date, the `law.byYear` row for the current year, pension levy thresholds, the luxury tax and fuel prices in dollars = hryvnia amounts at the rate. | Live `site/defaults.json` | Something is out of date or was not updated together (see [docs/updating-data.md](../docs/updating-data.md)) |
+| `model-pages.test.js`, `model-pages-share.test.js` | Model page addresses (`modelSlug()` in `site/app.js`): two models never share one, and an address does not change when a version is added; the "Share" script on the model pages is valid and the button is on every page. | Live `site/cars.csv` | `modelSlug()` or `scripts/build_model_pages.js` changed |
+| `app-structure.test.js`, `typography.test.js` | No top-level function or variable in `site/app.js` is declared twice (the later one would silently replace the earlier); every font size in `site/styles.css` is at least the minimum. | `site/app.js`, `site/styles.css` | A duplicate name, or a font size that is too small |
 
-## Змінили формулу навмисно
+## You changed a formula on purpose
 
-1. Виправте очікування у `formulas.test.js` (там, де тест упав, видно, яке число змінилося).
-2. Перерахуйте еталони: `node tests/update-reference.js`, потім `git diff tests/fixtures/reference-expected.json` — кожна зміна має пояснюватися вашою правкою. Закомітьте разом.
-3. Якщо зсунувся Qashqai у `catalog.test.js`, оновіть число в `REF`.
-4. Оновіть текст «Як ми рахуємо» на сайті.
+1. Fix the expectations in `formulas.test.js` (where the test failed, you can see which number changed).
+2. Recompute the references: `node tests/update-reference.js`, then `git diff tests/fixtures/reference-expected.json`: every change must be explained by your edit. Commit them together.
+3. If the Qashqai in `catalog.test.js` moved, update the number in `REF`.
+4. Update the "How we calculate" text on the site.
 
-Заморожені файли в `fixtures/` не оновлюють разом із цінами: їхня мета — рахувати з тих самих вхідних даних, щоб еталони змінювалися лише від зміни формул.
+The frozen files in `fixtures/` are not updated together with prices: their purpose is to calculate from the same inputs, so the references change only when the formulas change.
 
-## Додати тест
+## Adding a test
 
-- Нове правило в `calc()` → тест у `formulas.test.js`: `calc({поля авто}, {налаштування})` повертає все, що рахує сайт (`energy`, `maint`, `tires`, `rep`, `ins`, `kasko`, `tax`, `levy`, `depYr`, `opp`, `extra`, `total`…). Поля вигаданого авто — у `m.car()` в `lib/model.js`.
-- Новий тип авто для еталонів → додайте рядок з `cars.csv` у `fixtures/reference-cars.csv` і запустіть `node tests/update-reference.js`.
+- A new rule in `calc()` → a test in `formulas.test.js`: `calc({car fields}, {settings})` returns everything the site calculates (`energy`, `maint`, `tires`, `rep`, `ins`, `kasko`, `tax`, `levy`, `depYr`, `opp`, `extra`, `total`…). The made-up car's fields are in `m.car()` in `lib/model.js`.
+- A new kind of car for the references → add a row from `site/cars.csv` to `fixtures/reference-cars.csv` and run `node tests/update-reference.js`.

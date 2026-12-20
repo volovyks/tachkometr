@@ -1,76 +1,76 @@
-# Як оновлювати ТачкоМетр
+# Updating TachkoMetr data
 
-Після будь-якої зміни даних чи розрахунку:
-
-```
-python3 scripts/build_cars.py      # якщо мінялося щось у data/catalog/
-python3 scripts/validate_data.py   # формат, одиниці й зв’язки за data/schema.json (опис — data/SCHEMA.md)
-node --test "tests/*.test.js"       # тести розрахунку (див. tests/README.md)
-```
-
-Ті самі перевірки GitHub запускає сам на кожен push і PR (`.github/workflows/check.yml`).
-Тести пишуть попередження, якщо ціни пального старші за 45 днів або перелік податку на розкіш за минулий рік.
-
-## Щомісяця (або коли ціни помітно змінилися): пальне, електрика, курси
-
-Одна команда; ціни в гривнях, як на заправці:
+After any change to the data or the calculation:
 
 ```
-python3 scripts/set_prices.py --show                                   # що зараз
+python3 scripts/build_cars.py      # if anything changed in data/catalog/
+python3 scripts/validate_data.py   # format, units and links against data/schema.json (described in data/SCHEMA.md)
+node --test "tests/*.test.js"       # calculation tests (see tests/README.md)
+```
+
+GitHub runs the same checks itself on every push and PR (`.github/workflows/check.yml`).
+The tests print a warning if fuel prices are older than 45 days or the luxury tax list is from last year.
+
+## Monthly (or when prices moved noticeably): fuel, electricity, exchange rates
+
+One command; prices in hryvnias, as at the filling station:
+
+```
+python3 scripts/set_prices.py --show                                   # what is there now
 python3 scripts/set_prices.py --date 2027-01-15 --nbu --a95 79 --diesel 92 --lpg 57
 ```
 
-`--nbu` бере курси долара й євро з API НБУ на цю дату (потрібен доступ до bank.gov.ua; інакше `--usd 44.8 --eur 48.1`).
-Не вказані ціни лишаються тими самими в гривнях (`pricesUah` у defaults.json). Скрипт оновлює `updated`,
-курси, примітку про ціни; дата на сайті («станом на…», «Ціни в Україні на…») береться звідти ж.
+`--nbu` takes the dollar and euro rates from the NBU API for that date (needs access to bank.gov.ua; otherwise `--usd 44.8 --eur 48.1`).
+Prices not given stay the same in hryvnias (`pricesUah` in `site/defaults.json`). The script updates `updated`,
+the rates and the price note; the date on the site («станом на…», «Ціни в Україні на…») comes from there too.
 
-Звідки брати: середні ціни АЗС — minfin.com.ua/ua/markets/fuel; домашня електрика 4,32 грн/кВт·год
-зафіксована до 30 квітня 2027 (перевірити в травні); швидкі зарядки — середнє по мережах.
+Where to get them: average filling station prices at minfin.com.ua/ua/markets/fuel; home electricity at 4.32 UAH/kWh
+is fixed until 30 April 2027 (check in May); fast chargers, the average across networks.
 
-## 1 січня: суми з законів
+## 1 January: amounts from laws
 
-Нічого не ламається само: вік авто рахується від року в `updated`, а не від сьогоднішньої дати,
-тому ціни грудня і вік «станом на грудень» лишаються узгодженими.
+Nothing breaks by itself: car age is counted from the year in `updated`, not from today's date,
+so December prices and the age "as of December" stay consistent.
 
-Сайт сам перемикає на рядок `law.byYear` нового року (пороги пенсійного збору). Треба лише, щоб рядок був:
-- `livingWageUah` — прожитковий мінімум для працездатних осіб на 1 січня (Закон про Держбюджет);
-- `minWageUah` — мінімальна зарплата на 1 січня (поріг переліку податку на розкіш = 375 мінімалок).
+The site switches to the new year's `law.byYear` row by itself (the pension levy thresholds). The row only has to exist:
+- `livingWageUah`: the subsistence minimum for able-bodied persons on 1 January (State Budget Law);
+- `minWageUah`: the minimum wage on 1 January (the luxury tax list threshold = 375 minimum wages).
 
-Перевірити заодно:
-- ставку податку на розкіш (`law.luxTaxUah`, ст. 267 ПКУ, зараз 25 000 грн);
-- пільгу для електромобілів на пенсійний збір (зараз без строку);
-- тарифи ОСЦПВ у гривнях (`estimateRules.osagoUah`, київські ціни; ринок вільний, міняються без дати).
+Check at the same time:
+- the luxury tax rate (`law.luxTaxUah`, art. 267 of the Tax Code, now 25,000 UAH);
+- the EV exemption from the pension levy (currently without an end date);
+- the compulsory motor insurance (OSAGO) rates in hryvnias (`estimateRules.osagoUah`, Kyiv prices; the market is free, they change without a date).
 
-## До 1 лютого: перелік податку на розкіш
+## By 1 February: the luxury tax list
 
-Мінекономіки публікує новий перелік (me.gov.ua, «Перелік легкових автомобілів, які підлягають
+The Ministry of Economy publishes the new list (me.gov.ua, «Перелік легкових автомобілів, які підлягають
 оподаткуванню транспортним податком у РРРР році», xlsx).
-1. Зберегти таблицю як CSV з колонками `brand,model,max_age,volume,fuel` (значення як у переліку; «до N років» → `max_age` N) і перевести в наші коди: `python3 scripts/lux_tax_import.py перелік.csv РРРР` → `data/catalog/lux_tax_РРРР.csv`.
-2. У defaults.json: `law.luxListYear` = РРРР.
-3. Ручні авто: звірити `lux_tax_max_age` у `data/catalog/engines.csv` з новим переліком.
-   Оцінені («оцінено за класом») `build_cars.py` зіставляє з переліком сам.
+1. Save the table as CSV with the columns `brand,model,max_age,volume,fuel` (values as in the list; «до N років» → `max_age` N) and convert it to our codes: `python3 scripts/lux_tax_import.py list.csv YYYY` → `data/catalog/lux_tax_YYYY.csv`.
+2. In `site/defaults.json`: `law.luxListYear` = YYYY.
+3. Hand-entered cars: compare `lux_tax_max_age` in `data/catalog/engines.csv` with the new list.
+   `build_cars.py` matches the estimated ones («оцінено за класом», estimated by class) against the list by itself.
 4. `python3 scripts/build_cars.py && node --test "tests/*.test.js"`.
 
-## Ціни авто з AUTO.RIA
+## Car prices from AUTO.RIA
 
 ```
-python3 scripts/ria_prices.py --budget 1000      # дозавантажити застарілі (старші за 30 днів) і перебудувати все
-python3 scripts/ria_prices.py --offline          # без запитів: застосувати те, що вже в кеші
+python3 scripts/ria_prices.py --budget 1000      # fetch the stale ones (older than 30 days) and rebuild everything
+python3 scripts/ria_prices.py --offline          # no requests: apply what is already in the cache
 python3 scripts/ria_prices.py --budget 300 --dry-run
 ```
 
-Потрібен `RIA_API_KEY`; кеш — `/mnt/project-files/ria-cache` (змінна `RIA_CACHE`). Скрипт оновлює лише рядки,
-ціна яких і так з AUTO.RIA (≈11 тис., `price_source` у ownership.csv): медіана оголошень моделі за рік і пальним,
-від 5 оголошень. Зміни понад 40% не застосовує, а виписує для ручної перевірки. Далі сам запускає
-`ria_new_years.py` (нові роки, згладжування інверсій), `build_cars.py` і тести. Ручні рядки (≈6 тис., AMG, RS,
-Performance тощо) звіряють окремо: медіана моделі для них занизька.
+Needs `RIA_API_KEY`; the cache is `/mnt/project-files/ria-cache` (the `RIA_CACHE` variable). The script updates only rows
+whose price already comes from AUTO.RIA (≈11 thousand, `price_source` in ownership.csv): the median of the model's listings by year and fuel,
+from 5 listings. It does not apply changes over 40%, but lists them for a manual check. Then it runs
+`ria_new_years.py` (new years, smoothing inversions), `build_cars.py` and the tests by itself. Hand-entered rows (≈6 thousand, AMG, RS,
+Performance and so on) are checked separately: the model median is too low for them.
 
-Пакет RIA має ліміт запитів (у грудні 2026 вичерпався після ≈11 тис.). Повне оновлення — ≈4 100 запитів;
-перерваний запуск продовжується з кешу.
+The RIA plan has a request limit (in December 2026 it ran out after ≈11 thousand). A full update is ≈4,100 requests;
+an interrupted run continues from the cache.
 
-## Новий рік відліку
+## A new reference year
 
-Ціни авто і рік відліку йдуть разом:
-коли ціни перезбирають у новому році, поставте `updated` нового року (через `set_prices.py`).
-Тоді авто минулого року стають річними, а нові авто з салону (рядки з `new_price_usd` поточного року)
-треба додати для нового модельного року, інакше «нових» на сайті не буде.
+Car prices and the reference year go together:
+when prices are rebuilt in a new year, set `updated` to the new year (with `set_prices.py`).
+Then last year's cars become a year old, and new cars from the showroom (rows with `new_price_usd` of the current year)
+need to be added for the new model year, otherwise the site will have no "new" cars.

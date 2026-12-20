@@ -1,5 +1,5 @@
 // defaults.json: dates, amounts set by law and prices that everything on the site is computed from.
-// These are the 1 January reminders: they fail or warn when something is out of date (see UPDATING.md).
+// These are the 1 January reminders: they fail or warn when something is out of date (see docs/updating-data.md).
 "use strict";
 const {describe, it} = require("node:test");
 const assert = require("node:assert/strict");

@@ -1,91 +1,93 @@
-# Як ТачкоМетр поводиться: правила UX
+# How TachkoMetr behaves: UX rules
 
-Ці правила описують, як сайт відповідає на дії людини. Нова кнопка, вікно чи повідомлення мають поводитися так само, як наявні. Якщо правило заважає, змініть спершу його тут, а потім код.
+These rules describe how the site responds to what a person does. A new button, dialog or message must behave the same way as the existing ones. If a rule gets in the way, change it here first, then the code.
 
-## 1. Тексти кнопок і дій
+Interface texts are quoted in Ukrainian, exactly as the site shows them, with an English gloss where it helps.
 
-- Кнопка починається з дієслова: «Скинути», «Копіювати», «Показати ще 30», «Додати ще авто», «Перейти до Каталогу».
-- Кнопка скидання каже, що саме скидає: «Скинути фільтри», «Скинути пошук», «Скинути фільтри й пошук» (функція `resetLabel()`). Коротке «Скинути» лише там, де контекст очевидний (шторка фільтрів).
-- Назви вкладок у тексті пишемо з великої літери в лапках: «Каталог», «Порівняння», «Налаштування».
-- Стрілка → лише на діях, що ведуть в інше місце: «Детальніше про розрахунок →», «Далі →». Дія на місці стрілки не має.
-- Помилка каже, що сталося, і дає одну дію, щоб виправити: «Не вдалося завантажити таблицю авто… Спробувати ще раз».
+## 1. Button and action texts
 
-## 2. Відповідь на натискання
+- A button starts with a verb: «Скинути» (Reset), «Копіювати» (Copy), «Показати ще 30» (Show 30 more), «Додати ще авто» (Add another car), «Перейти до Каталогу» (Go to Catalog).
+- A reset button says what it resets: «Скинути фільтри», «Скинути пошук», «Скинути фільтри й пошук» (the `resetLabel()` function). A bare «Скинути» only where the context is obvious (the filter sheet).
+- Tab names in text are capitalised and in quotes: «Каталог», «Порівняння», «Налаштування».
+- The → arrow only on actions that lead somewhere else: «Детальніше про розрахунок →», «Далі →». An action that happens in place has no arrow.
+- An error says what happened and offers one action to fix it: «Не вдалося завантажити таблицю авто… Спробувати ще раз» (Could not load the car table… Try again).
 
-- Дія, що відбувається на місці (копіювання, «Поділитися», «Скинути все»), відповідає на самій кнопці: «✓ Скопійовано», «✓ Скинуто». Відповідь у минулому часі, з ✓, тримається `FEEDBACK_MS` (2,5 с), потім повертається звичайний підпис. Повторне натискання коротко блимає «…», щоб було видно, що спрацювало знову.
-- Використовуйте `confirmPress(кнопка, елемент_підпису, текст)`: вона ж передає ті самі слова читачу екрана через `say()`.
-- Дія, що змінює дані на екрані (фільтр, роки, пробіг, валюта), відповідає самою зміною: цифри перераховуються одразу, без «Застосувати» й без «Зберегти». Усе зберігається в браузері автоматично.
+## 2. Response to a press
 
-## 3. Дії, які важко скасувати
+- An action that happens in place (copying, «Поділитися» (Share), «Скинути все» (Reset all)) answers on the button itself: «✓ Скопійовано», «✓ Скинуто». The answer is in the past tense, with ✓, stays for `FEEDBACK_MS` (2.5 s), then the normal label returns. A repeated press briefly flashes «…», so it is visible that it worked again.
+- Use `confirmPress(button, labelElement, text)`: it also passes the same words to a screen reader through `say()`.
+- An action that changes data on screen (a filter, years, mileage, currency) answers with the change itself: the numbers are recalculated at once, with no "Apply" and no "Save". Everything is saved in the browser automatically.
 
-- Видалити багато одразу (наприклад, «Скинути все») можна лише двома натисканнями: перше перетворює кнопку на «Точно? Натисніть ще раз» на 4 с, друге виконує.
-- Дію з одним авто (прибрати з порівняння) не перепитуємо: її так само легко повернути зірочкою.
-- Спливаючих плашок унизу екрана немає: ні «Повернути», ні «Нова версія», ні пропозиції встановити застосунок.
-- `confirm()` і `alert()` не використовуємо: вони блокують сторінку й виглядають чужорідно.
+## 3. Actions that are hard to undo
 
-## 4. Вікна й шари
+- Removing a lot at once (for example «Скинути все») takes two presses: the first turns the button into «Точно? Натисніть ще раз» (Sure? Press again) for 4 s, the second does it.
+- An action on one car (removing it from the comparison) is not confirmed: it is just as easy to bring back with the star.
+- There are no pop-up bars at the bottom of the screen: no "Undo", no "New version", no offer to install the app.
+- `confirm()` and `alert()` are not used: they block the page and look foreign.
 
-| Шар | Закрити | Тап поза ним | «Назад» на телефоні |
+## 4. Dialogs and layers
+
+| Layer | Close | Tap outside | "Back" on a phone |
 |---|---|---|---|
-| Картка авто (`dialog`) | ✕, Esc | лише закриває | закриває |
-| Шторка фільтрів (екран без бічної панелі, вужчий за 900px) | «Показати N», Esc | лише закриває | закриває |
-| Підказка «?» | повторний тап, Esc, прокрутка | закриває й спрацьовує далі | — |
-| «Як ми рахуємо» на телефоні (окремий екран) | «‹ Налаштування» у заголовку (з картки — «‹ До авто»), тап на вкладку «Налаштування» | — | закриває; відкрите з картки — повертає картку |
-| Тур для новачка | «Пропустити», Esc | нічого | — |
+| Car card (`dialog`) | ✕, Esc | only closes | closes |
+| Filter sheet (screen without the side panel, narrower than 900px) | «Показати N», Esc | only closes | closes |
+| "?" hint | tap again, Esc, scroll | closes and passes through | — |
+| "How we calculate" on a phone (a separate screen) | «‹ Налаштування» in the header (from the card, «‹ До авто»), tap on the «Налаштування» tab | — | closes; opened from the card, returns to the card |
+| First-visit tour | «Пропустити» (Skip), Esc | nothing | — |
 
-- Модальний шар (картка, шторка) поглинає тап поза собою: він лише закриває шар і не відкриває того, що під ним. Підказка «?» не модальна, тож тап поза нею проходить далі.
-- Шар, що закриває весь екран на телефоні, додає крок в історію (`history.pushState`), щоб «Назад» закривав його, а не сайт. Закриття іншим способом прибирає цей крок.
-- Після закриття фокус повертається на кнопку чи рядок, що відкрили шар.
+- A modal layer (card, sheet) swallows a tap outside itself: the tap only closes the layer and does not open what is underneath. The "?" hint is not modal, so a tap outside it passes through.
+- A layer that covers the whole screen on a phone adds a history step (`history.pushState`), so "Back" closes it, not the site. Closing it another way removes that step.
+- After closing, focus returns to the button or row that opened the layer.
 
-## 5. Прокрутка й рух
+## 5. Scrolling and motion
 
-- Кожна вкладка пам’ятає, де ви були (`tabY` у `setTab`), і після «Назад» теж. Натискання на вкладку, де ви вже є, веде на її початок.
-- «Назад», що закриває шар, не рухає сторінку (`history.scrollRestoration = "manual"`).
-- Плавна прокрутка лише через `glide()`, анімації лише в `@media (prefers-reduced-motion:no-preference)`. Тривалість переходів 0,15–0,25 с.
-- Після вибору зі «Схожих авто» картка повертається нагору, щоб було видно нову назву й ціну.
+- Each tab remembers where you were (`tabY` in `setTab`), after "Back" too. Pressing the tab you are already on takes you to its top.
+- "Back" that closes a layer does not move the page (`history.scrollRestoration = "manual"`).
+- Smooth scrolling only through `glide()`, animations only inside `@media (prefers-reduced-motion:no-preference)`. Transitions last 0.15–0.25 s.
+- After picking from «Схожі авто» (Similar cars) the card goes back to the top, so the new name and price are visible.
 
-## 6. Завантаження й порожні стани
+## 6. Loading and empty states
 
-- Поки авто вантажаться, кожна вкладка, якій вони потрібні, показує сірі рядки-заглушки (`.skel`), а не порожні панелі й неактивні кнопки. Клас `booting` на `body` знімається, коли дані готові.
-- Якщо завантаження не вдалося, кожна така вкладка показує те саме повідомлення з кнопкою «Спробувати ще раз» (клас `loadfail`).
-- Порожній стан пояснює, чому порожньо, і дає одну дію: «Немає авто за запитом… [Скинути пошук]», «Тут порожньо… [Перейти до Каталогу]».
+- While the cars load, every tab that needs them shows grey placeholder rows (`.skel`), not empty panels and disabled buttons. The `booting` class on `body` is removed when the data is ready.
+- If loading failed, every such tab shows the same message with a «Спробувати ще раз» (Try again) button (the `loadfail` class).
+- An empty state explains why it is empty and offers one action: «Немає авто за запитом… [Скинути пошук]», «Тут порожньо… [Перейти до Каталогу]».
 
-## 7. Адреси й історія
+## 7. Addresses and history
 
-- Кожен вибір вкладки — крок історії (`#browse`, `#compare`, `#settings`), тож «Назад» на телефоні повертає на попередню вкладку, а з першої — виводить із сайту. Тур перемикає вкладки без нових кроків.
-- Картка авто й шторка фільтрів додають крок, щоб «Назад» їх закривав.
-- Посилання, якими діляться: `#car=<id>` відкриває версію, `#compare=<id>,<id>` показує підбірку, старе `#my=<id>~<тис. км>` (колишнє «Моє авто») відкриває картку цієї версії, `#how-<розділ>` відкриває пояснення в «Налаштуваннях». «Поділитися» в картці веде на сторінку моделі `auto/<модель>/?car=<id>`, а її кнопки — назад у застосунок на `#car=<id>`.
-- Мітка `?s=share` (підбірка), `?s=car` (авто), `?s=my` (старі посилання «Моє авто»), `?s=page` (сторінка моделі) лише рахує візит за посиланням і одразу зникає з адреси.
-- Хто прийшов за таким посиланням (зокрема `#how-…` зі сторінки моделі чи рейтингу), бачить спершу те, що йому надіслали: тур для новачка й повідомлення про переїзд тоді не показуються.
+- Every tab choice is a history step (`#browse`, `#compare`, `#settings`), so "Back" on a phone returns to the previous tab, and from the first one leaves the site. The tour switches tabs without new steps.
+- The car card and the filter sheet add a step, so "Back" closes them.
+- Shared links: `#car=<id>` opens a version, `#compare=<id>,<id>` shows a selection, the old `#my=<id>~<thousand km>` (the former "My car") opens the card of that version, `#how-<section>` opens the explanation in «Налаштування». «Поділитися» in the card leads to the model page `auto/<model>/?car=<id>`, and its buttons lead back into the app at `#car=<id>`.
+- The marks `?s=share` (selection), `?s=car` (car), `?s=my` (old "My car" links), `?s=page` (model page) only count the visit from the link and disappear from the address at once.
+- Someone who came from such a link (including `#how-…` from a model page or the ranking) first sees what they were sent: the first-visit tour and the "we moved" message are not shown then.
 
-## 8. Телефон
+## 8. Phone
 
-- Mobile First: стилі пишемо спершу для телефону (360 px), ширші екрани додаємо через `min-width`. Перше, що видно на кожному екрані, — ціна володіння й головна дія.
-- Картка авто на телефоні: спершу ціна на рік і «До порівняння», під ними вибір версії. «Покоління» й «Модифікація» — по рядку з поточним вибором і кількістю варіантів, тап розгортає список. Далі «Скільки коштує»: дві групи, «З кишені» (пальне, ТО й ремонти, страховка) і «Невидимі» (знецінення, втрачений дохід, купівля й продаж), кожна зі своєю сумою. Потім характеристики. Назва у верхній смузі з’являється лише після того, як великий заголовок прокрутили.
-- Каталог на телефоні: рядок моделі — два рядки (назва й ціна на рік; роки, кузов і пальне з ціною покупки). Слово розміру («Компактний»), кількість версій і потужність — у картці; кілька видів пального — лише кольоровими крапками, як у фільтрі «Пальне». Другий рядок не обрізається «…». Увесь рядок, разом із ціною, відкриває картку. На 360×780 видно 7 моделей.
-- Фільтр «Ціна» стоїть під пошуком, поза шторкою, одним рядком, що гортається вбік (на екранах ширших за 899 px, де фільтри стоять колонкою, — над блоком «Фільтри»). Окремої панелі «Що взяти за мої гроші» немає: бюджет — це цей фільтр, сортування за замовчуванням лишається «Популярність». Вибрані фільтри зі шторки видно під пошуком чипами з ✕: тап прибирає фільтр; ціни там немає, бо її чипи й так на виду, і значок на «Фільтри» її не рахує. У шторці підпис стоїть над рядом, чипи переносяться; вбік гортаються лише марки.
-- `:hover` пишемо всередині `@media (hover: hover)`, інакше на дотиковому екрані підсвічування залипає на останньому натиснутому елементі.
-- Порівняння на телефоні: «Володіння, років» і «Км на рік» — по рядку з підписом ліворуч. Пояснення, як читати графіки, — за «?», а не абзацом над графіком.
-- «Профіль характеристик», «Скільки грошей забере авто» й «Детально про кожне авто» згортаються: тап на весь рядок заголовка (крім «?») розгортає чи згортає розділ, шеврон праворуч показує стан. Спершу всі три згорнуті; що людина розгорнула чи згорнула, так і лишається (`localStorage`, ключ `…-fold`). Згорнутий розділ показує коротко по кожному авто: профіль — у чому краще й слабше за більшість, гроші — скільки авто коштуватиме після продажу; «Детально» згорнуте показує лише заголовок.
-- Жестів (свайп униз, щоб закрити картку) немає навмисно: усе закривається ✕, Esc або «Назад».
-- Цілі для пальця не менші за 36 px (чіпи) і 40 px (кнопки, зірочки, перемикачі); ✕ картки, меню сортування — 44 px. Поля вводу й меню — шрифт 16 px, інакше iOS збільшує сторінку.
-- Кнопки дій на телефоні (Показати ще, Поділитися, Скинути все) — 44 px. Посилання в тексті й кнопки-посилання лишаються дрібними на вигляд, але ловлять дотик на 10 px довкола (`::after`).
-- Клавіатура й адресний рядок, що ховається, не перемальовують сторінку: перерахунок лише при зміні ширини.
-- Числові поля — `type="text"` з `inputmode` (`numeric` для цілих, `decimal` для дробових) і `data-num`: кома й крапка однаково означають десяткову частину, число показуємо з комою. Тап виділяє все число, щоб нове його замінило. Порожнє поле не обнуляє значення, а після виходу з поля повертає останнє число. Число в 4+ рази більше за стандарт (пробіг понад 100 тис.) не блокуємо, а пишемо під полем «Перевірте кому».
-- Рідкісні дії («Показати підказки», «Скинути все») на телефоні — внизу Налаштувань. «Як ми рахуємо» — лише одна панель у самому низу, без окремої кнопки вгорі.
-- «Ціни на пальне та електрику» в Налаштуваннях згорнуті під заголовком, на будь-якій ширині: видно лише рядок-підсумок («Ціни в Україні на …» або «Змінено цін: N»), тап на заголовок розгортає поля.
-- Поділитися на телефоні відкриває системне меню; на комп’ютері копіює посилання.
-  Коли в порівнянні 2+ авто і телефон уміє ділитися файлами, разом із посиланням іде картинка 1080×1350 з вердиктом; посилання тоді і в тексті, і в буфері, бо Facebook та Instagram текст під картинкою відкидають.
-  Під вердиктом — «Картинка порівняння»: для допису (4:5) і для сторіз (9:16, верх і низ по 250 px вільні під кнопки сторіз). На комп’ютері вони завантажують PNG.
+- Mobile first: styles are written for the phone first (360 px), wider screens are added with `min-width`. The first thing visible on every screen is the cost of owning and the main action.
+- The car card on a phone: first the cost per year and «До порівняння» (Add to comparison), the version choice below them. «Покоління» (Generation) and «Модифікація» (Modification) are one row each with the current choice and the number of options; a tap expands the list. Then «Скільки коштує» (What it costs): two groups, «З кишені» (Out of pocket: fuel, servicing and repairs, insurance) and «Невидимі» (Hidden: depreciation, lost income, buying and selling), each with its own total. Then the specs. The name in the top bar appears only after the big title has scrolled away.
+- The catalog on a phone: a model row is two lines (name and cost per year; years, body and fuel with the purchase price). The size word («Компактний»), the number of versions and the power are in the card; several fuels are shown only as coloured dots, as in the «Пальне» filter. The second line is not cut with «…». The whole row, price included, opens the card. On 360×780, 7 models are visible.
+- The «Ціна» (Price) filter sits under the search, outside the sheet, as one row that scrolls sideways (on screens wider than 899 px, where the filters are a column, above the «Фільтри» block). There is no separate "What to buy for my money" panel: the budget is this filter, and the default sort stays «Популярність» (Popularity). Filters picked in the sheet show under the search as chips with ✕: a tap removes the filter; the price is not there, because its chips are already in view, and the badge on «Фільтри» does not count it. In the sheet the label sits above the row and the chips wrap; only the brands scroll sideways.
+- Write `:hover` inside `@media (hover: hover)`, otherwise on a touch screen the highlight sticks to the last pressed element.
+- The comparison on a phone: «Володіння, років» (Years of ownership) and «Км на рік» (Km per year) are one row each with the label on the left. How to read the charts is behind "?", not a paragraph above the chart.
+- «Профіль характеристик», «Скільки грошей забере авто» and «Детально про кожне авто» fold: a tap on the whole header row (except "?") expands or folds the section, a chevron on the right shows the state. At first all three are folded; whatever the person expanded or folded stays that way (`localStorage`, key `…-fold`). A folded section shows a short line per car: the profile, where it is better and weaker than most; the money, what the car will be worth after selling; «Детально» folded shows only the header.
+- There are deliberately no gestures (swipe down to close the card): everything closes with ✕, Esc or "Back".
+- Touch targets are at least 36 px (chips) and 40 px (buttons, stars, toggles); the card ✕ and the sort menu are 44 px. Inputs and menus use a 16 px font, otherwise iOS zooms the page.
+- Action buttons on a phone (Show more, Share, Reset all) are 44 px. Links in text and link buttons stay small to the eye but catch a touch 10 px around them (`::after`).
+- The keyboard and the hiding address bar do not redraw the page: recalculation only on a width change.
+- Number fields are `type="text"` with `inputmode` (`numeric` for whole numbers, `decimal` for fractions) and `data-num`: a comma and a dot both mean the decimal part, the number is shown with a comma. A tap selects the whole number, so a new one replaces it. An empty field does not zero the value, and after leaving the field the last number returns. A number 4+ times above the default (mileage over 100 thousand) is not blocked; «Перевірте кому» (Check the comma) is written under the field.
+- Rare actions («Показати підказки» (Show hints), «Скинути все») on a phone are at the bottom of Settings. «Як ми рахуємо» is only one panel at the very bottom, with no separate button at the top.
+- «Ціни на пальне та електрику» (Fuel and electricity prices) in Settings are folded under the header at any width: only a summary row is visible («Ціни в Україні на …» or «Змінено цін: N»), a tap on the header expands the fields.
+- Share on a phone opens the system menu; on a computer it copies the link.
+  When the comparison has 2+ cars and the phone can share files, a 1080×1350 picture with the verdict goes along with the link; the link is then both in the text and in the clipboard, because Facebook and Instagram drop the text under a picture.
+  Under the verdict, «Картинка порівняння» (Comparison picture): for a post (4:5) and for stories (9:16, top and bottom 250 px left free for the story buttons). On a computer they download a PNG.
 
-## Перевірка перед злиттям
+## Before merging
 
-1. Нова кнопка починається з дієслова і, якщо діє на місці, відповідає через `confirmPress`.
-2. Новий шар закривається Esc, а на телефоні ще й «Назад»; фокус повертається.
-3. Новий порожній стан має пояснення й одну дію.
-4. Нова анімація чи прокрутка вимикається для `prefers-reduced-motion`.
-5. Перевірено на телефоні (360–430 px, дотик) і на комп’ютері.
+1. A new button starts with a verb and, if it acts in place, answers through `confirmPress`.
+2. A new layer closes with Esc, and on a phone with "Back" too; focus returns.
+3. A new empty state has an explanation and one action.
+4. A new animation or scroll is turned off for `prefers-reduced-motion`.
+5. Checked on a phone (360–430 px, touch) and on a computer.
 
-## Пошук у Каталозі
+## Search in the Catalog
 
-- Рядок пошуку з кнопкою «Фільтри» (і фільтр ціни під ним) прикріплений угорі, поки гортаєш список, на будь-якій ширині. Від 900px це бічна панель, що теж лишається на місці.
+- The search row with the «Фільтри» button (and the price filter under it) stays pinned at the top while you scroll the list, at any width. From 900px it is a side panel that also stays in place.

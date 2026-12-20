@@ -3270,7 +3270,7 @@
   try {
     history.scrollRestoration = "manual";
   } catch (e) {}
-  // ---- shared feedback (see UX.md) ----
+  // ---- shared feedback (see docs/ux.md) ----
   // motion: every scripted scroll or animation asks calm() and jumps instead of gliding for people who turned motion off
   function calm() {
     return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -4449,7 +4449,7 @@
     var nIn = n - (f.price.length ? 1 : 0);
     $("fbtnN").textContent = nIn ? String(nIn) : "";
     $("fbtn").classList.toggle("on", nIn > 0);
-    // while searching, the phone hides what stands between the search box and the results (UX.md, «Телефон»)
+    // while searching, the phone hides what stands between the search box and the results (docs/ux.md, "Phone")
     document.body.classList.toggle("searching", !!f.q);
     document.body.classList.toggle("filtered", n > 0);
     renderApplied();
@@ -7601,7 +7601,7 @@
       if (!$("how").open) gcEvent("how/open", "Як ми рахуємо");
     });
   // «Як ми рахуємо» opens as its own screen on every width: the rest of «Налаштування» steps aside, the heading stays on top
-  // with «‹ Налаштування», and Back closes it (UX.md, section 4)
+  // with «‹ Налаштування», and Back closes it (docs/ux.md, section 4)
   function howScreen() {
     var on = $("how").open;
     if (document.body.classList.contains("howscreen") === on) return;

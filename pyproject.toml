@@ -1,5 +1,5 @@
 # Not a Python package: this file only holds the settings for ruff, the linter for scripts/.
-# Run: ruff check scripts && ruff format scripts   (CI checks both on every push and pull request, see DEVELOPING.md)
+# Run: ruff check scripts && ruff format scripts   (CI checks both on every push and pull request, see docs/development.md)
 
 [tool.ruff]
 target-version = "py310"

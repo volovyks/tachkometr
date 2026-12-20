@@ -53,7 +53,7 @@ test.describe("завантаження даних", () => {
   test("якщо таблиця авто не завантажилась, сайт пояснює, що сталося", async ({ page }) => {
     await page.route(/cars\.(min\.json|csv)/, (r) => r.fulfill({ status: 503, body: "" }));
     await openApp(page, { wait: "none" });
-    // catalog and comparison both say the same and offer one action (UX.md, section 6)
+    // catalog and comparison both say the same and offer one action (docs/ux.md, section 6)
     const err = page.locator("#restList .loaderr");
     await expect(err).toContainText("Не вдалося завантажити таблицю авто");
     await expect(err.getByRole("button", { name: "Спробувати ще раз" })).toBeVisible();
