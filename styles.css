@@ -4690,27 +4690,11 @@ body.howscreen #how > :not(summary) {
   -webkit-mask-image: linear-gradient(to left, transparent, #000 2.5rem);
   mask-image: linear-gradient(to left, transparent, #000 2.5rem);
 }
-/* the verdict: one headline, the reasons under «Чому так» (open on a computer) */
+/* the verdict: one headline, the reasons in a line under it */
 .verdict .vwhy {
   display: block;
   margin-top: 0.3rem;
-}
-.verdict .vwhy summary {
-  display: inline-block;
-  cursor: pointer;
-  color: var(--accent);
-  font-size: var(--fs-sm);
-  list-style: none;
-  padding: 0.5rem 0;
-}
-.verdict .vwhy summary::-webkit-details-marker {
-  display: none;
-}
-.verdict .vwhy summary::after {
-  content: " ›";
-}
-.verdict .vwhy[open] summary {
-  display: none;
+  line-height: 1.45;
 }
 .cmp .lnm {
   display: none;

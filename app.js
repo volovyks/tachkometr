@@ -5402,10 +5402,11 @@
       esc(hs[0].replace(/\.$/, "") + ".") +
       "</b>" +
       (rest || v.more
-        ? '<details class="vwhy"><summary>Чому так</summary>' +
+        ? // the reasons sit right under the headline: they are a line or two, not worth a button
+          '<span class="vwhy">' +
           (rest ? '<span class="vw">' + esc(rest) + "</span>" : "") +
           (v.more ? ' <span class="vm">' + esc(v.more) + "</span>" : "") +
-          "</details>"
+          "</span>"
         : "") +
       // one picture link: «Поділитися» on a phone already sends the 4:5 picture, so there only the stories one is added;
       // a computer has no share menu, so there it is the 4:5 picture to download
