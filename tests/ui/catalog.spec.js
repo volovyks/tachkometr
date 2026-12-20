@@ -25,7 +25,7 @@ test.describe("каталог", () => {
     const first = rows(page).first();
     await expect(first.locator(".nm")).not.toBeEmpty();
     await expect(first.locator(".yr")).toHaveText(/\d{4}/);
-    await expect(first.locator(".price")).toContainText("$");
+    await expect(first.locator(".price")).toContainText("грн");
     await expectNoSideScroll(page);
   });
 

@@ -11,7 +11,7 @@ test.describe("графіки порівняння", () => {
     await expect(page.locator("#cumChart .ln")).toHaveCount(3);
     const legend = page.locator("#cumLegend li");
     await expect(legend).toHaveCount(3);
-    await expect(legend.first()).toContainText("$");
+    await expect(legend.first()).toContainText("грн");
     const chart = page.locator("#cumChart");
     // прокрутка ховає підказку (app.js), тож спершу прокручуємо й чекаємо, доки подія scroll пройде
     await chart.scrollIntoViewIfNeeded();

@@ -21,7 +21,7 @@ test.describe("картка моделі", () => {
     await expect(title(page)).toContainText(name);
     await expect(dlg.locator(".cmpb")).toBeVisible();
     await expect(dlg.locator('[data-pick="year"]').first()).toBeVisible();
-    await expect(dlg).toContainText(/\$\s?\d/);
+    await expect(dlg).toContainText(/\d\sгрн/);
     await expectNoSideScroll(page);
   });
 

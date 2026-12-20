@@ -951,8 +951,8 @@
       bsort: "pop"
     },
     editing: "",
-    currency: "USD",
-    period: "year",
+    currency: "UAH",
+    period: "month",
     cars: []
   };
   var DEFAULT_BY = {},
@@ -3532,7 +3532,7 @@
         ("parkMonth" in s.shared && isFinite(+s.shared.parkMonth) ? +s.shared.parkMonth : fmt >= 11 ? 10 : 100 / 12) +
         ("misc" in s.shared && isFinite(+s.shared.misc) ? +s.shared.misc : fmt >= 11 ? 180 : 200) / 12;
     if (RATES[s.currency]) st.currency = s.currency;
-    if (s.period === "month") st.period = "month";
+    if (s.period === "month" || s.period === "year") st.period = s.period;
     // saved cars by id (a map, not a list: indexOf over 17 602 ids took seconds on phones)
     var byId = {};
     s.cars.forEach(function (o) {
@@ -3632,7 +3632,7 @@
       });
       var out = { fmt: 13, shared: sh, filter: state.filter, editing: state.editing };
       if (state.currency !== DEFAULTS.currency) out.currency = state.currency;
-      if (state.period === "month") out.period = "month";
+      if (state.period !== DEFAULTS.period) out.period = state.period;
       // from format 13 only cars you starred or tagged are saved (format 12 listed all 17 000+ ids, ≈ 650 KB, on every tap)
       out.cars = [];
       state.cars.forEach(function (c) {
