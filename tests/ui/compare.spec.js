@@ -38,7 +38,7 @@ test.describe("порівняння", () => {
     const costs = await yearlyCosts(page);
     expect(costs.every((v) => v > 0)).toBe(true);
     // the cheapest in a row is highlighted
-    await expect(cmpRow(page, /^Вартість на рік$/).locator("td.best")).toHaveCount(1);
+    await expect(cmpRow(page, /^Вартість на місяць$/).locator("td.best")).toHaveCount(1);
     await expect.poll(async () => (await starredIds(page)).sort()).toEqual(ids.sort());
     await expectNoSideScroll(page);
   });
@@ -68,19 +68,20 @@ test.describe("порівняння", () => {
     await expect(page.locator('#pane-settings button[data-years="10"]')).toHaveAttribute("aria-pressed", "true");
   });
 
-  test("«На місяць» і гривня з налаштувань діють і в порівнянні", async ({ page }) => {
+  test("за замовчуванням гривня на місяць; «На рік» і долар з налаштувань діють і в порівнянні", async ({ page }) => {
     await openApp(page, { unfold: true, storage: savedWith(pickCars(2)), hash: "#compare" });
-    const year = await yearlyCosts(page);
-    await goTab(page, "settings");
-    await page.locator('#perSeg [data-period="month"]').click();
-    await goTab(page, "compare");
-    await expect(cmpRow(page, /^Вартість на місяць$/)).toBeVisible();
+    await expect(cmpRow(page, /^Вартість на місяць$/).locator("td").nth(1)).toContainText("грн");
     const m = await yearlyCosts(page);
+    await goTab(page, "settings");
+    await page.locator('#perSeg [data-period="year"]').click();
+    await goTab(page, "compare");
+    await expect(cmpRow(page, /^Вартість на рік$/)).toBeVisible();
+    const year = await yearlyCosts(page);
     expect(Math.abs(m[0] * 12 - year[0])).toBeLessThanOrEqual(12);
     await goTab(page, "settings");
-    await page.locator('#curSeg [data-currency="UAH"]').click();
+    await page.locator('#curSeg [data-currency="USD"]').click();
     await goTab(page, "compare");
-    await expect(cmpRow(page, /^Вартість на/).locator("td").nth(1)).toContainText("грн");
+    await expect(cmpRow(page, /^Вартість на/).locator("td").nth(1)).toContainText("$");
   });
 
   test("натискання на назву в таблиці відкриває картку цього авто", async ({ page }) => {

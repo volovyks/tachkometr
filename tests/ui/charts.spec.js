@@ -11,7 +11,7 @@ test.describe("графіки порівняння", () => {
     await expect(page.locator("#cumChart .ln")).toHaveCount(3);
     const legend = page.locator("#cumLegend li");
     await expect(legend).toHaveCount(3);
-    await expect(legend.first()).toContainText("$");
+    await expect(legend.first()).toContainText("грн");
     const chart = page.locator("#cumChart");
     // прокрутка ховає підказку (app.js), тож спершу прокручуємо й чекаємо, доки подія scroll пройде
     await chart.scrollIntoViewIfNeeded();
@@ -41,7 +41,7 @@ test.describe("графіки порівняння", () => {
     await expect(page.locator("#radarSum .rsn")).toHaveCount(2);
     await expect(page.locator("#radarSum")).toBeVisible();
     await expect(page.locator("#cumSum li")).toHaveCount(2);
-    await expect(page.locator("#cumSum li").first()).toContainText("$");
+    await expect(page.locator("#cumSum li").first()).toContainText("грн");
     // «?» у заголовку відкриває пояснення, а не розгортає розділ
     await page.locator("#cumPanel .hq").click();
     await expect(tog("cum")).toHaveAttribute("aria-expanded", "false");
