@@ -86,7 +86,7 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 - **Хук для тестів.** Наприкінці `app.js` `window.__TM_TEST__({calc, applyBackendDefaults, initDefaults, …})`.
   `tests/lib/model.js` читає `app.js` і запускає його в Node з порожньою заглушкою замість сторінки.
   Якщо перейменовуєте ці функції чи ділите `app.js` на кілька файлів, оновіть і тест.
-- **Ключі `localStorage`:** `car-true-cost-v4` (обрані авто й налаштування), `car-true-cost-v4-tab`, `car-true-cost-v4-howdone`, `car-true-cost-v4-app` (сайт хоч раз відкривали як встановлений застосунок), `car-true-cost-v4-visits` і `car-true-cost-v4-instnudge` (скільки разів відкривали сайт і чи вже пропонували встановлення).
+- **Ключі `localStorage`:** `car-true-cost-v4` (обрані авто, налаштування й вибір панелі «Що взяти за мої гроші» в полі `pick`), `car-true-cost-v4-tab`, `car-true-cost-v4-howdone`, `car-true-cost-v4-app` (сайт хоч раз відкривали як встановлений застосунок), `car-true-cost-v4-visits` і `car-true-cost-v4-instnudge` (скільки разів відкривали сайт і чи вже пропонували встановлення).
   Зміна ключа скидає збереження всіх відвідувачів.
 - **Адреси розділів** `#browse`, `#compare`, `#settings`, `#how-…`: на них ведуть кнопки «?» і зовнішні посилання.
 - **Текст «Як ми рахуємо».** Числа з налаштувань підставляються самі (`data-dv`, `{…}` у підказках), правила словами — ні:
