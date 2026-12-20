@@ -7014,6 +7014,22 @@
   document.addEventListener("focusout", function (e) {
     if (e.target === numTapped) numTapped = null;
   });
+  // the first digit typed after the tap replaces the old number even where the browser kept the caret instead of
+  // the selection (Safari); starting with Backspace edits the number as usual
+  document.addEventListener("beforeinput", function (e) {
+    var t = e.target;
+    if (!t || !t.hasAttribute || !t.hasAttribute("data-num") || !t.hasAttribute("data-v0")) return;
+    var whole = t.selectionStart === 0 && t.selectionEnd === t.value.length;
+    var fresh = t.value === t.getAttribute("data-v0");
+    t.removeAttribute("data-v0");
+    if (e.inputType !== "insertText" || whole || !fresh || !e.data) return;
+    e.preventDefault();
+    t.value = e.data;
+    try {
+      t.setSelectionRange(t.value.length, t.value.length);
+    } catch (er) {}
+    t.dispatchEvent(new Event("input", { bubbles: true }));
+  });
   $("currency").addEventListener("change", function () {
     if (!RATES[$("currency").value]) return;
     state.currency = $("currency").value;
