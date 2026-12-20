@@ -7175,7 +7175,10 @@
     g.fillStyle = "#c9cfd5";
     // the yearly sum depends on how long the car is kept (depreciation, the purchase spread over the years), so the picture says it
     g.fillText(
-      "на місяць · " + grp(fmt(d.km)) + "\u00A0км на рік · володіння " + yearsUa(state.shared.years > 0 ? state.shared.years : 1),
+      "на місяць · " +
+        grp(fmt(d.km)) +
+        "\u00A0км на рік · володіння " +
+        yearsUa(state.shared.years > 0 ? state.shared.years : 1),
       x0,
       y
     );
