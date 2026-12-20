@@ -36,6 +36,15 @@ jobs:
         run: |
           mkdir _site
           git archive HEAD | tar -x -C _site
+      # Рейтинг вартості володіння (rating/): у репозиторії його немає, збирається тут з тих самих app.js, cars.csv і defaults.json,
+      # тож після оновлення цін оновлюється сам. Ставити після сторінок моделей: тоді рядки ведуть на них, а rating/ потрапляє в sitemap.xml.
+      # Якщо збірка впаде, сайт однаково публікується, лише без рейтингу.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Рейтинг вартості володіння
+        continue-on-error: true
+        run: node scripts/build_rating.js --out _site
       - name: Статистика з GoatCounter
         env:
           GOATCOUNTER_KEY: ${{ secrets.GOATCOUNTER_KEY }}

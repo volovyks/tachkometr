@@ -4,3 +4,5 @@ tests/ui/report/
 tests/ui/results/
 stats/
 _site/
+# built by scripts/build_rating.js in .github/workflows/pages.yml, not kept in git
+/rating/
