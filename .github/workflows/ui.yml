@@ -20,6 +20,8 @@ on:
       - ".github/workflows/pages.yml"
       - ".github/workflows/site-data.yml"
       - ".github/workflows/snapshots.yml"
+      - ".github/workflows/env-deploy.yml"
+      - ".github/workflows/release.yml"
   pull_request:
     paths-ignore: *skip
   workflow_dispatch: # повторна перевірка гілки вручну, напр. після коміту «Оновити знімки екрана»
