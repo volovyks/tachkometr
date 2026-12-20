@@ -6,7 +6,7 @@
 name: Build cars.min.json
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
     paths: [cars.csv, scripts/build_site_data.py, index.html, styles.css, app.js, scripts/stamp_assets.py]
   pull_request:
     paths: [cars.csv, cars.min.json, scripts/build_site_data.py]

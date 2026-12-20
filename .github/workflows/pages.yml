@@ -32,6 +32,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0 # теги релізів: версія в підвалі
       - name: Файли сайту (усе, що в репозиторії, як і раніше)
         run: |
           mkdir _site
@@ -80,6 +81,11 @@ jobs:
           if [ -n "$GOATCOUNTER_KEY" ] && python3 scripts/goatcounter_stats.py _site/stats/traffic.json; then exit 0; fi
           echo "::warning::Статистика не оновилась: лишаю ту, що вже на сайті"
           curl -fsSL -o _site/stats/traffic.json https://tachkometr.com.ua/stats/traffic.json || rm -f _site/stats/traffic.json
+      # Версія в підвалі: тег останнього релізу (release.yml), а якщо після нього вже були коміти — ще й коміт.
+      - name: Версія
+        run: |
+          v=$(git describe --tags --match 'v2*' 2>/dev/null || git rev-parse --short HEAD)
+          python3 scripts/mark_env.py _site --env prod --host "$(cat CNAME 2>/dev/null || echo volovyks.github.io)" --version "$v"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
