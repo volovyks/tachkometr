@@ -1,20 +1,20 @@
-# Публікує тестові копії сайту на Cloudflare Pages: гілку develop на dev.tachkometr.com.ua, гілку stage на stage.tachkometr.com.ua.
+# Публікує тестову копію сайту на Cloudflare Pages: гілку develop на dev.tachkometr.com.ua.
 # Прод (main) і далі публікує pages.yml на GitHub Pages. Схема гілок і релізів: DEVELOPING.md, «Середовища й релізи».
 #
 # Збирається так само, як прод (сторінки моделей, рейтинг), лише без картинок для прев'ю, а scripts/mark_env.py
-# додає мітку DEV/STAGE, закриває копію від Google і вимикає або перенаправляє лічильник відвідувань.
+# додає мітку DEV, закриває копію від Google і вимикає або перенаправляє лічильник відвідувань.
 #
 # Потрібно один раз (Settings → Secrets and variables → Actions):
 #   секрети   CLOUDFLARE_API_TOKEN  (токен з правом Account → Cloudflare Pages → Edit)
 #             CLOUDFLARE_ACCOUNT_ID
-#   змінні    GOATCOUNTER_DEV, GOATCOUNTER_STAGE — необов'язково: код окремого сайту в GoatCounter (напр. tachkometr-dev);
-#             без них заходи на тестових копіях не рахуються зовсім.
-# Проєкти tachkometr-dev і tachkometr-stage та їхні адреси на піддоменах workflow створює сам при першому запуску.
-# DNS на NIC.UA: CNAME dev → tachkometr-dev.pages.dev і CNAME stage → tachkometr-stage.pages.dev.
-name: Тестові середовища (dev, stage)
+#   змінна    GOATCOUNTER_DEV — необов'язково: код окремого сайту в GoatCounter (напр. tachkometr-dev);
+#             без неї заходи на тестовій копії не рахуються зовсім.
+# Проєкт tachkometr-dev і адресу dev.tachkometr.com.ua workflow створює сам при першому запуску.
+# DNS на NIC.UA: CNAME dev → tachkometr-dev.pages.dev.
+name: Тестове середовище (dev)
 on:
   push:
-    branches: [develop, stage]
+    branches: [develop]
   workflow_run: # коміти бота (cars.min.json) не запускають push-подій
     workflows: ["Build cars.min.json"]
     types: [completed]
@@ -30,18 +30,13 @@ jobs:
     timeout-minutes: 15
     env:
       BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
-    if: contains(fromJSON('["develop","stage"]'), github.event.workflow_run.head_branch || github.ref_name)
+    if: (github.event.workflow_run.head_branch || github.ref_name) == 'develop'
     steps:
       - name: Середовище
         id: env
         run: |
-          if [ "$BRANCH" = develop ]; then
-            echo "name=develop" >> "$GITHUB_OUTPUT"; echo "host=dev.tachkometr.com.ua" >> "$GITHUB_OUTPUT"
-            echo "project=tachkometr-dev" >> "$GITHUB_OUTPUT"; echo "counter=${{ vars.GOATCOUNTER_DEV }}" >> "$GITHUB_OUTPUT"
-          else
-            echo "name=stage" >> "$GITHUB_OUTPUT"; echo "host=stage.tachkometr.com.ua" >> "$GITHUB_OUTPUT"
-            echo "project=tachkometr-stage" >> "$GITHUB_OUTPUT"; echo "counter=${{ vars.GOATCOUNTER_STAGE }}" >> "$GITHUB_OUTPUT"
-          fi
+          echo "name=develop" >> "$GITHUB_OUTPUT"; echo "host=dev.tachkometr.com.ua" >> "$GITHUB_OUTPUT"
+          echo "project=tachkometr-dev" >> "$GITHUB_OUTPUT"; echo "counter=${{ vars.GOATCOUNTER_DEV }}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.BRANCH }}

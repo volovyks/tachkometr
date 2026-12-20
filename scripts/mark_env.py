@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Marks a built copy of the site (_site/) with its environment: develop, stage or prod.
+"""Marks a built copy of the site (_site/) with its environment: develop or prod.
 
-The same code is published three times (see DEVELOPING.md, «Середовища й релізи»):
+The same code is published twice (see DEVELOPING.md, «Середовища й релізи»):
   prod     tachkometr.com.ua          from main, GitHub Pages
-  stage    stage.tachkometr.com.ua    from stage, Cloudflare Pages
   develop  dev.tachkometr.com.ua      from develop, Cloudflare Pages
 
 For every environment the version goes into the footer of index.html (a release tag like v2026.12.20
-on prod, the branch and commit elsewhere). For develop and stage it also:
+on prod, the branch and commit elsewhere). For develop it also:
   - adds a coloured label in the corner of every page, so a test copy is never mistaken for the real site;
   - closes the copy to search engines: <meta name="robots" content="noindex"> on every page,
     robots.txt that disallows everything and an X-Robots-Tag header (_headers, read by Cloudflare Pages);
@@ -24,7 +23,7 @@ import re
 from pathlib import Path
 
 COUNTER = "tachkometr.goatcounter.com"
-LABEL = {"develop": ("DEV", "#d9480f"), "stage": ("STAGE", "#1864ab")}
+LABEL = {"develop": ("DEV", "#d9480f")}
 
 
 def label_html(env, version):
@@ -55,7 +54,7 @@ def mark_page(text, env, host, version, counter):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("site")
-    ap.add_argument("--env", choices=["develop", "stage", "prod"], required=True)
+    ap.add_argument("--env", choices=["develop", "prod"], required=True)
     ap.add_argument("--host", required=True)
     ap.add_argument("--version", required=True)
     ap.add_argument("--goatcounter", default="", help="GoatCounter code for this environment; empty turns counting off")

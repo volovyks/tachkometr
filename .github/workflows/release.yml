@@ -1,4 +1,4 @@
-# Реліз: коли в main зливається PR з гілки stage (або термінова правка з гілки hotfix/…), ставить тег за датою
+# Реліз: коли в main зливається PR з гілки develop (або термінова правка з гілки hotfix/…), ставить тег за датою
 # (v2026.12.20, а другий реліз того ж дня — v2026.12.20.2) і створює GitHub Release зі списком PR, що увійшли.
 # Інші коміти в main (бот cars.min.json, старі PR напряму в main) релізу не створюють.
 # Вручну: Actions → «Реліз» → Run workflow — тег на поточний main (напр. перший реліз).
@@ -31,7 +31,7 @@ jobs:
           head=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/pulls" --jq '[.[] | select(.merged_at != null) | .head.ref][0] // ""')
           echo "PR з гілки: ${head:-немає}"
           case "$head" in
-            stage|hotfix/*) echo "go=true" >> "$GITHUB_OUTPUT" ;;
+            develop|hotfix/*) echo "go=true" >> "$GITHUB_OUTPUT" ;;
             *) echo "go=false" >> "$GITHUB_OUTPUT" ;;
           esac
       - name: Тег і GitHub Release
