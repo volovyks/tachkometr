@@ -2933,6 +2933,9 @@
     var k = (n * rate()) / 1000;
     return k >= 100 ? String(Math.round(k)) : k.toFixed(1).replace(".", ",");
   }
+  function wideCard() {
+    return !!(window.matchMedia && window.matchMedia("(min-width: 700px)").matches);
+  }
   function pickerHtml(c) {
     var all = modelCars(c);
     if (pickModel !== modelKey(c)) {
@@ -3064,7 +3067,30 @@
             return first(v).fuel !== first(vals[0]).fuel;
           }),
         lastF = null;
+      // on a phone each choice is one line with the current pick; a tap opens the full list (Mobile First, Dec 2026)
+      var co = groups[cur] ? first(cur) : c,
+        curLbl = d.k === "gen" ? cur || otherGenLabel(groups[cur] || [c], pool) : modLabel(co, compat);
       html +=
+        '<details class="vsel"' +
+        (wideCard() ? " open" : "") +
+        '><summary><span class="vsl">' +
+        d.t +
+        '</span><span class="vsv">' +
+        esc(curLbl) +
+        (d.k === "gen"
+          ? "<small>" +
+            esc(
+              yearSpan(
+                modelCars(c).filter(function (x) {
+                  return genOf(x) === cur;
+                })
+              )
+            ) +
+            "</small>"
+          : "") +
+        '</span><span class="vsn">' +
+        vals.length +
+        '</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>' +
         '<div class="chips vpick' +
         (fuelHead ? " vgrouped" : "") +
         '"><span class="lbl">' +
@@ -3117,7 +3143,7 @@
             );
           })
           .join("") +
-        "</div>";
+        "</div></details>";
       prev.push(d);
     });
     var best = pool.slice().sort(function (a, b) {

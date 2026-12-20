@@ -1,6 +1,13 @@
 // Model card: opening, choosing generation, version and year, closing (✕, Esc, "Назад"), link to the car, similar cars.
 "use strict";
-const { test, expect, openApp, openCard, starredIds, expectNoSideScroll } = require("./helpers");
+const { test, expect, openApp, openCard, starredIds, expectNoSideScroll, isPhone } = require("./helpers");
+
+// Opens the line «Покоління»/«Модифікація» on a phone; on a computer the choices are always shown.
+async function openChoice(page, k) {
+  const box = page.locator(`#details details.vsel:has([data-pick="${k}"])`);
+  if (!(await box.count())) return;
+  if ((await box.getAttribute("open")) === null) await box.locator("summary").click();
+}
 
 const title = (page) => page.locator("#dtTitle");
 const closeBtn = (page) => page.locator("#details [data-dt-close]:visible").first();
@@ -30,11 +37,14 @@ test.describe("картка моделі", () => {
     await expect(title(page)).toContainText(y);
     expect(page.url()).not.toBe(url0);
 
+    // on a phone generation and modification are one line each; a tap opens the list
+    await openChoice(page, "gen");
     const gen = page.locator('#details [data-pick="gen"][aria-pressed="false"]').first();
     const g = await gen.getAttribute("data-v");
     await gen.click();
     await expect(title(page)).toContainText(g);
 
+    await openChoice(page, "ver");
     const ver = page.locator('#details [data-pick="ver"][aria-pressed="false"]').first();
     if (await ver.count()) {
       await ver.click();
@@ -127,5 +137,17 @@ test.describe("картка моделі", () => {
     await sim.click();
     await expect(page.locator("#details .cmpb")).toHaveAttribute("data-star", id);
     await expect(title(page)).not.toContainText("Octavia");
+  });
+
+  test("на телефоні ціна й «До порівняння» стоять над вибором версії, а вибір згорнутий", async ({ page }) => {
+    test.skip(!isPhone(page), "лише телефон");
+    await openApp(page);
+    const dlg = await openCard(page, "Octavia");
+    const price = await dlg.locator(".resrow").boundingBox();
+    const pick = await dlg.locator(".vpicker").boundingBox();
+    expect(price.y).toBeLessThan(pick.y);
+    await expect(dlg.locator(".cmpb")).toBeInViewport();
+    await expect(dlg.locator('details.vsel:has([data-pick="ver"])')).not.toHaveAttribute("open", "");
+    await expect(dlg.locator('details.vsel:has([data-pick="ver"]) summary')).toContainText("Модифікація");
   });
 });
