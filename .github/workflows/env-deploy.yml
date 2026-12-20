@@ -1,0 +1,77 @@
+# Публікує тестову копію сайту на Cloudflare Pages: гілку develop на dev.tachkometr.com.ua.
+# Прод (main) і далі публікує pages.yml на GitHub Pages. Схема гілок і релізів: DEVELOPING.md, «Середовища й релізи».
+#
+# Збирається так само, як прод (сторінки моделей, рейтинг), лише без картинок для прев'ю, а scripts/mark_env.py
+# додає мітку DEV, закриває копію від Google і вимикає або перенаправляє лічильник відвідувань.
+#
+# Потрібно один раз (Settings → Secrets and variables → Actions):
+#   секрети   CLOUDFLARE_API_TOKEN  (токен з правом Account → Cloudflare Pages → Edit)
+#             CLOUDFLARE_ACCOUNT_ID
+#   змінна    GOATCOUNTER_DEV — необов'язково: код окремого сайту в GoatCounter (напр. tachkometr-dev);
+#             без неї заходи на тестовій копії не рахуються зовсім.
+# Проєкт tachkometr-dev і адресу dev.tachkometr.com.ua workflow створює сам при першому запуску.
+# DNS на NIC.UA: CNAME dev → tachkometr-dev.pages.dev.
+name: Тестове середовище (dev)
+on:
+  push:
+    branches: [develop]
+  workflow_run: # коміти бота (cars.min.json) не запускають push-подій
+    workflows: ["Build cars.min.json"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: env-${{ github.event.workflow_run.head_branch || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+    if: (github.event.workflow_run.head_branch || github.ref_name) == 'develop'
+    steps:
+      - name: Середовище
+        id: env
+        run: |
+          echo "name=develop" >> "$GITHUB_OUTPUT"; echo "host=dev.tachkometr.com.ua" >> "$GITHUB_OUTPUT"
+          echo "project=tachkometr-dev" >> "$GITHUB_OUTPUT"; echo "counter=${{ vars.GOATCOUNTER_DEV }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BRANCH }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Файли сайту
+        run: |
+          mkdir _site
+          git archive HEAD | tar -x -C _site
+      - name: Сторінки моделей і рейтинг
+        continue-on-error: true
+        run: |
+          node scripts/build_model_pages.js --out _site --base "https://${{ steps.env.outputs.host }}/"
+          rm -f _site/auto/og-data.json
+          node scripts/build_rating.js --out _site --base "https://${{ steps.env.outputs.host }}/"
+      - name: Мітка середовища, noindex, лічильник
+        run: |
+          python3 scripts/mark_env.py _site --env "${{ steps.env.outputs.name }}" --host "${{ steps.env.outputs.host }}" \
+            --version "$BRANCH · $(git rev-parse --short HEAD)" --goatcounter "${{ steps.env.outputs.counter }}"
+      - name: Публікація на Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJECT: ${{ steps.env.outputs.project }}
+          HOST: ${{ steps.env.outputs.host }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Немає секретів CLOUDFLARE_API_TOKEN і CLOUDFLARE_ACCOUNT_ID: $BRANCH не опубліковано"; exit 0
+          fi
+          W="npx --yes wrangler@4"
+          $W pages project create "$PROJECT" --production-branch=main || true # уже є — нічого страшного
+          $W pages deploy _site --project-name="$PROJECT" --branch=main --commit-dirty=true
+          # свій піддомен (повторне додавання просто повертає помилку «вже є»)
+          curl -s -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT/domains" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+            --data "{\"name\":\"$HOST\"}" | grep -o '"success":[a-z]*' || true
+          echo "Опубліковано: https://$HOST/ (і https://$PROJECT.pages.dev/)"
