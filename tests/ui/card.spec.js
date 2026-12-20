@@ -163,8 +163,7 @@ test.describe("картка моделі", () => {
     await expect(title(page)).not.toContainText("Octavia");
   });
 
-  test("на телефоні ціна й «До порівняння» стоять над вибором версії, а вибір згорнутий", async ({ page }) => {
-    test.skip(!isPhone(page), "лише телефон");
+  test("ціна й «До порівняння» стоять над вибором версії, а вибір згорнутий", async ({ page }) => {
     await openApp(page);
     const dlg = await openCard(page, "Octavia");
     const price = await dlg.locator(".resrow").boundingBox();
