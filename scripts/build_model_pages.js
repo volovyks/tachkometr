@@ -325,9 +325,10 @@ function modelPage(x) {
 <div><span>На рік, типово</span><b>${usd10(x.tMed)}</b></div>
 <div><span>За ${S.years} роки</span><b>${usd10(x.tMed * S.years)}</b></div>
 <div><span>Ціна б/у</span><b>${range(x.pMin, x.pMax, usd10)}</b></div>
-<div><span>Пальне</span><b class="sm">${esc(fuelList(x.fuels))}</b></div>
+<div><span>Роки випуску</span><b>${years(x.y0, x.y1)}</b></div>
 </div>
-<p class="shr"><button type="button" class="btn" data-share="${esc(x.name)}: ${usd10(x.tMed)} на рік з усіма витратами, у ТачкоМетрі"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Поділитися</span></button> <span class="muted">Посилання відкриється з картинкою: модель і її вартість на рік.</span></p>
+<p class="fuels">${x.fuels.map(f => `<span>${esc(FUELS[f])}</span>`).join("")}</p>
+<p class="shr"><button type="button" class="btn" data-share="${esc(x.name)}: ${usd10(x.tMed)} на рік з усіма витратами, у ТачкоМетрі"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Поділитися</span></button></p>
 <section class="card">
 <h2>З чого складається ${usd10(x.rep.total)} на рік</h2>
 <p class="muted">На прикладі: ${esc(c.name)}, ${c.year} рік, ${usd(c.value)}.</p>
@@ -335,20 +336,21 @@ ${bar(r)}
 <p><a class="btn gold" data-app href="${appUrl(c.id)}">Порахувати під себе</a> <span class="muted">— свій пробіг, ціни пального, страховка, ГБО, кредит</span></p>
 </section>
 ${x.gens
-  .map(
-    (g, i) => `<section class="gen">
-<h2>${esc(g.name ? x.model + ", " + g.name : x.name)} <span class="muted">${years(g.y0, g.y1)}</span></h2>
-<div class="tw"><table>
-<thead><tr><th>Версія</th><th>Роки</th><th>Ціна б/у</th><th>На рік</th></tr></thead>
-<tbody>
+  .map(g => {
+    const open = x.gens.length === 1 || g.rows.indexOf(x.rep) >= 0;
+    const tMin = Math.min(...g.versions.map(v => v.t0));
+    const n = g.versions.length;
+    return `<details class="gen"${open ? " open" : ""}>
+<summary><h2>${esc(g.name ? x.model + ", " + g.name : x.name)} <span class="muted">${years(g.y0, g.y1)}</span></h2><span class="gsum">${n} ${plural(n, "версія", "версії", "версій")} · від ${usd10(tMin)} на рік</span></summary>
+<ul class="vers">
 ${g.versions
   .map(
-    v => `<tr><td><a href="${appUrl(v.id)}">${esc(verLabel(x, v))}</a></td><td>${years(v.y0, v.y1)}</td><td>${range(v.p0, v.p1, usd)}</td><td><b>${range(v.t0, v.t1, usd)}</b></td></tr>`
+    v => `<li><a href="${appUrl(v.id)}"><span class="vn">${esc(verLabel(x, v))}</span><b>${range(v.t0, v.t1, usd)}<small>/рік</small></b><span class="vm">${years(v.y0, v.y1)} · ${range(v.p0, v.p1, usd)} б/у</span></a></li>`
   )
   .join("\n")}
-</tbody></table></div>
-</section>`
-  )
+</ul>
+</details>`;
+  })
   .join("\n")}
 ${
   notes.length
@@ -365,7 +367,7 @@ ${
 ${
   sim.length
     ? `<section><h2>Схожі моделі</h2><ul class="sim">${sim
-        .map(o => `<li><a href="../${o.slug}/">${esc(o.name)}</a><span>${usd10(o.tMed)} на рік</span></li>`)
+        .map(o => `<li><a href="../${o.slug}/"><u>${esc(o.name)}</u><span>${usd10(o.tMed)} на рік</span></a></li>`)
         .join("")}</ul></section>`
     : ""
 }
