@@ -73,9 +73,9 @@ test.describe("підказки для першого візиту", () => {
     await expect(tour(page)).toHaveCount(0);
   });
 
-  // a link shows what was sent first: a friend's «Моє авто», a part of «Як ми рахуємо» from a model page or the ranking
+  // a link shows what was sent first: a car someone sent, a part of «Як ми рахуємо» from a model page or the ranking
   for (const [what, hash] of [
-    ["«Авто друга»", () => "?s=my#my=" + pickCars(1)[0] + "~15"],
+    ["старе «Моє авто» друга", () => "?s=my#my=" + pickCars(1)[0] + "~15"],
     ["«Як ми рахуємо» за посиланням", () => "#how-what"],
   ]) {
     test(`новачок за посиланням на ${what} бачить спершу його, а не тур`, async ({ page }) => {

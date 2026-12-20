@@ -75,6 +75,8 @@ test.describe("підрахунок поширень", () => {
     await page.locator("#details [data-share-car]").click();
     await expect.poll(() => page.evaluate(() => window.__copied.join(" "))).toMatch(/\/auto\/[a-z0-9-]+\/\?car=[^ ]+&s=car/);
     await expect.poll(() => events(page)).toContainEqual("shared/car-copy/" + id);
+    // the press carries the id in the path too, like the copy: one row per car in GoatCounter
+    expect(await events(page)).toContainEqual("share/car/" + id);
   });
 
   test("звичайний візит без мітки нічого не рахує", async ({ page }) => {
