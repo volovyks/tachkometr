@@ -7132,18 +7132,23 @@
   // the message carries the name and the yearly cost, so it reads as advice from a friend and the link has a reason to be opened;
   // the link itself is only #car=<id>: whoever opens it sees the cost with their own settings
   function shareCarText(c) {
-    var d = monthOf(c);
-    // the same words and rounding as the model page the link opens (sentSum in scripts/build_model_pages.js):
-    // dollars a year as everywhere on the site, hryvnias a month for the household budget
+    var d = monthOf(c),
+      // in dollars a year (the defaults) the same words and rounding as the model page the link opens
+      // (sentSum in scripts/build_model_pages.js): dollars a year, then hryvnias a month for the household budget;
+      // in any other currency or period, the sum as the sender sees it
+      sum =
+        cur() === "USD" && perN() === 1
+          ? "≈$" + grp(fmt(Math.round((d.month * 12) / 10) * 10)) + " на рік (≈" + uah(d.month, 100) + " на місяць)"
+          : "≈" + shareSum(d.month) + " " + perW();
     return (
       label(c) +
-      " коштує ≈$" +
-      grp(fmt(Math.round((d.month * 12) / 10) * 10)) +
-      " на рік (≈" +
-      uah(d.month, 100) +
-      " на місяць) з усім: пальне, ремонти, страховка й знецінення (при " +
+      " коштує " +
+      sum +
+      " з усім: пальне, ремонти, страховка й знецінення (при " +
       grp(fmt(d.km)) +
-      " км на рік). Порахуйте зі своїми цифрами в ТачкоМетрі:"
+      " км на рік, володіння " +
+      yearsUa(state.shared.years > 0 ? state.shared.years : 1) +
+      "). Порахуйте зі своїми цифрами в ТачкоМетрі:"
     );
   }
   function shareCarUrl(c) {
@@ -7164,7 +7169,7 @@
     return lines;
   }
   // a square picture: name, the yearly cost, what it is made of, and the site's address; built on the phone, nothing is uploaded
-  // one picture for any car (1080×1350, 4:5, shown whole by messengers): the monthly cost in hryvnias, what is paid
+  // one picture for any car (1080×1350, 4:5, shown whole by messengers): the cost in the chosen currency and period, what is paid
   // from the pocket and what is not seen, the mileage, the site; built synchronously, nothing is uploaded
   function shareCarImage(c) {
     var d = monthOf(c),
@@ -7209,23 +7214,25 @@
     y += 150;
     g.font = "800 150px " + F;
     g.fillStyle = acc;
-    var big = uah(d.month, 100).replace("\u00A0грн", "");
+    var isUah = cur() === "UAH",
+      big = (isUah ? "" : CUR_SYM[cur()]) + grp(fmt(shareNum(d.month)));
     g.fillText(big, x0, y);
     var bw = g.measureText(big).width;
     g.font = "700 56px " + F;
-    g.fillText("грн", x0 + bw + 22, y);
+    if (isUah) g.fillText("грн", x0 + bw + 22, y);
     y += 70;
-    g.font = "500 40px " + F;
     g.fillStyle = "#c9cfd5";
     // the yearly sum depends on how long the car is kept (depreciation, the purchase spread over the years), so the picture says it
-    g.fillText(
-      "на місяць · " +
+    var cond =
+        perW() +
+        " · пробіг " +
         grp(fmt(d.km)) +
-        "\u00A0км на рік · володіння " +
+        "\u00A0км/рік · володіння " +
         yearsUa(state.shared.years > 0 ? state.shared.years : 1),
-      x0,
-      y
-    );
+      cfs = 40;
+    g.font = "500 " + cfs + "px " + F;
+    while (cfs > 28 && g.measureText(cond).width > W - 2 * x0) g.font = "500 " + (cfs -= 2) + "px " + F;
+    g.fillText(cond, x0, y);
     y += 80;
     var rows = SEGS.map(function (sg) {
         return { k: sg.k, c: sg.c, v: d.mo(sg.k) };
@@ -7258,7 +7265,7 @@
       var yy = y;
       g.font = "700 34px " + F;
       g.fillStyle = "#fff";
-      g.fillText(title + " " + uah(sum, 100), cx, yy);
+      g.fillText(title + " " + shareSum(sum), cx, yy);
       yy += 58;
       list.forEach(function (r) {
         g.fillStyle = colOf(r);
@@ -7270,7 +7277,7 @@
         g.fillText(SHORT[r.k], cx + 36, yy);
         g.textAlign = "right";
         g.fillStyle = "#fff";
-        g.fillText(uah(r.v, 10), cx + colW, yy);
+        g.fillText(shareSum(r.v), cx + colW, yy);
         g.textAlign = "left";
         yy += 50;
       });
@@ -8504,8 +8511,20 @@
   $("tourAgain").addEventListener("click", function () {
     tourStart();
   });
-  // ---- one car per month, in hryvnias: the text and the picture «Поділитися» sends ----
-  // always hryvnias here: a monthly sum to send in a chat is a household-budget number, people think of it in UAH
+  // ---- one car: the text and the picture «Поділитися» sends, in the sender's currency and period ----
+  // a monthly sum in dollars → the chosen currency per the chosen period, rounded to 3–4 significant digits
+  function shareNum(usdMonth) {
+    var v = (usdMonth * 12 * RATES[cur()]) / perN(),
+      a = Math.abs(v),
+      step = a >= 10000 ? 100 : a >= 1000 ? 10 : 1;
+    return Math.round(v / step) * step;
+  }
+  function shareSum(usdMonth) {
+    var v = shareNum(usdMonth),
+      t = (v < 0 ? "−" : "") + grp(fmt(v));
+    return cur() === "UAH" ? t + "\u00A0грн" : CUR_SYM[cur()] + t;
+  }
+  // hryvnias, from dollars (the default message's monthly sum)
   function uah(usd, step) {
     var v = usd * RATES.UAH;
     if (step) v = Math.round(v / step) * step;
