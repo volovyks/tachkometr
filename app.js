@@ -8735,6 +8735,12 @@
     } catch (e) {}
     if ((ios || (ffAndroid && !hadApp)) && hint) {
       hint.classList.add(ios ? "for-ios" : "for-ff");
+      // Safari 26 and later hide «Поширити» in its compact layout (the default): 26 in «•••», 27 in the ≡ page menu.
+      // Chrome, Firefox and Edge on iPhone keep it in the address bar, so they get no extra line.
+      var sv = /CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(nav.userAgent || "")
+        ? null
+        : /Version\/(\d+)/.exec(nav.userAgent || "");
+      if (ios && sv && +sv[1] >= 26) $(+sv[1] >= 27 ? "instIos27" : "instIos26").hidden = false;
       installBtns(true);
     }
     function install(b) {
