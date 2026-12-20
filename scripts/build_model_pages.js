@@ -198,6 +198,10 @@ function similar(x) {
 const PAGE_JS = `var slug=location.pathname.replace(/^.*[/]auto[/]/,"").replace(/[/]$/,"")||"auto",name=document.title.replace(/[:|].*$/,"").trim();
 if(t&&t[1]==="car"&&m)ev("fromshare/car/"+decodeURIComponent(m[1]),"Відкрили авто за посиланням (сторінка моделі)");
 else if(t&&t[1]==="page")ev("fromshare/page/"+slug,name);
+// a link to one version (from «Поділитися» in the app): that version's own cost on top, the same numbers the message had
+var sd=document.getElementById("sent-data"),sp=document.querySelector("[data-sent]");
+if(m&&sd&&sp){try{var v=JSON.parse(sd.textContent)[decodeURIComponent(m[1])];if(v){
+sp.querySelector("b").textContent=v[0];sp.querySelector("[data-sent-sum]").textContent=v[1];sp.hidden=false;}}catch(e){}}
 var b=document.querySelector("[data-share]");if(!b)return;
 var l=b.querySelector("span"),t0=l.textContent,tm;
 function said(x){l.textContent=x;clearTimeout(tm);tm=setTimeout(function(){l.textContent=t0;},2500);}
@@ -296,6 +300,18 @@ function bar(r) {
 const fuelList = fs => fs.map(f => FUELS[f]).join(", ");
 const verLabel = (x, v) => [v.label, v.label.toLowerCase().indexOf(FUELS[v.fuel]) >= 0 ? "" : FUELS[v.fuel], GEARS[v.gear], v.hp ? v.hp + " к.с." : ""].filter(Boolean).join(" · ");
 
+// every version of the model by id: its name and its cost as «Поділитися» in the app words it (shareCarText in app.js):
+// ≈$ per year to $10 and ≈ hryvnias per month to 100, from the same parts as «Моє авто» (mineCalc, parts below zero count as zero)
+const PARTS = ["energy", "svc", "fees", "depYr", "opp", "extra"];
+function sentSum(r) {
+  const month = PARTS.reduce((a, k) => a + Math.max(r[k], 0), 0) / 12;
+  return "≈" + usd10(month * 12) + " на рік (≈" + grp(Math.round((month * RATE_UAH) / 100) * 100) + "\u00A0грн на місяць)";
+}
+function sentData(x) {
+  const o = {};
+  x.rows.forEach(y => (o[y.c.id] = [y.c.name + " " + y.c.year, sentSum(y.r)]));
+  return JSON.stringify(o).replace(/</g, "\\u003c");
+}
 function modelPage(x) {
   const url = BASE + "auto/" + x.slug + "/";
   const r = x.rep.r,
@@ -320,6 +336,8 @@ function modelPage(x) {
   const kmS = grp(S.km);
   const body = `
 <h1>${esc(x.name)}: скільки коштує на рік</h1>
+<p class="sent" data-sent hidden>Вам надіслали <b></b>: <strong data-sent-sum></strong> з усім, якщо проїжджати ${kmS}&nbsp;км на рік. <a data-app href="${appUrl(c.id)}">Порахувати під себе</a>. Нижче — уся модель.</p>
+<script type="application/json" id="sent-data">${sentData(x)}</script>
 <p class="lead">Типова ${esc(x.name)} ${years(x.y0, x.y1)} коштує власнику <strong>${usd10(x.tMed)} на рік</strong> (≈&nbsp;${uah(x.tMed)}), якщо проїжджати ${kmS}&nbsp;км і володіти ${S.years} роки: пальне чи зарядка, страховка, ТО й ремонти, знецінення і втрачений дохід від грошей. Залежно від року й версії — від ${usd10(x.tMin)} до ${usd10(x.tMax)} на рік.</p>
 <div class="kpis">
 <div><span>На рік, типово</span><b>${usd10(x.tMed)}</b></div>

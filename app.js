@@ -7046,11 +7046,15 @@
   function shareCarText(c) {
     var d = monthOf(c);
     if (isMine(c)) return mineText(d);
+    // the same words and rounding as the model page the link opens (sentSum in scripts/build_model_pages.js):
+    // dollars a year as everywhere on the site, hryvnias a month for the household budget
     return (
       label(c) +
-      " коштує ≈" +
+      " коштує ≈$" +
+      grp(fmt(Math.round((d.month * 12) / 10) * 10)) +
+      " на рік (≈" +
       uah(d.month, 100) +
-      " на місяць з усім: пальне, ремонти, страховка й знецінення (при " +
+      " на місяць) з усім: пальне, ремонти, страховка й знецінення (при " +
       grp(fmt(d.km)) +
       " км на рік). Порахуйте зі своїми цифрами в ТачкоМетрі:"
     );
@@ -9013,6 +9017,7 @@
       modelSlug: modelSlug,
       brandSlug: brandSlug,
       brandFull: brandFull,
-      modelPageUrl: modelPageUrl
+      modelPageUrl: modelPageUrl,
+      shareCarText: shareCarText
     });
 })();

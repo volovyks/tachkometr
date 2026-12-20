@@ -122,6 +122,18 @@ h3 {
   font-size: 1.05rem;
   margin: 18px 0 4px;
 }
+/* a link to one version: that version's cost on top, with the gold edge the app uses for notes */
+.sent {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.sent strong {
+  color: var(--accent);
+}
 .lead {
   font-size: 1.1rem;
 }
