@@ -5388,31 +5388,20 @@
     }
     return out;
   }
+  // above the ranking only the picture link: the sentence «X обійдеться на … дешевше» stays in the shared picture and message, not on the page
   function renderVerdict(results) {
     var el = $("cmpVerdict");
     if (!el) return;
     var v = verdictOf(selectedCars(), results);
     el.hidden = !v;
     if (!v) return (el.innerHTML = "");
-    el.className = "verdict" + (v.tie ? " tie" : "");
-    var hs = v.head.split(". "),
-      rest = (hs.slice(1).join(". ") + " " + (v.why || "")).trim();
+    el.className = "cmpimg";
     el.innerHTML =
-      '<b class="vh">' +
-      esc(hs[0].replace(/\.$/, "") + ".") +
-      "</b>" +
-      (rest || v.more
-        ? // the reasons sit right under the headline: they are a line or two, not worth a button
-          '<span class="vwhy">' +
-          (rest ? '<span class="vw">' + esc(rest) + "</span>" : "") +
-          (v.more ? ' <span class="vm">' + esc(v.more) + "</span>" : "") +
-          "</span>"
-        : "") +
       // one picture link: «Поділитися» on a phone already sends the 4:5 picture, so there only the stories one is added;
       // a computer has no share menu, so there it is the 4:5 picture to download
-      (matchMedia("(pointer:coarse)").matches
+      matchMedia("(pointer:coarse)").matches
         ? '<span class="vimg"><button type="button" class="linkb" data-cmpimg="story">Картинка для сторіз</button></span>'
-        : '<span class="vimg"><button type="button" class="linkb" data-cmpimg="post">Завантажити картинку порівняння</button></span>');
+        : '<span class="vimg"><button type="button" class="linkb" data-cmpimg="post">Завантажити картинку порівняння</button></span>';
   }
 
   // a picture of the comparison: the verdict, then a bar per car.

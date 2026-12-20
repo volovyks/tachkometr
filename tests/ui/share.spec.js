@@ -72,12 +72,13 @@ test.describe("поділитися підбіркою", () => {
 });
 
 test.describe("вердикт і картинка порівняння", () => {
-  test("над рейтингом одне речення: хто дешевший і на скільки", async ({ page }) => {
+  test("над рейтингом лише посилання на картинку, без текстового вердикту", async ({ page }) => {
     const ids = pickCars(2);
     await openApp(page, { storage: savedWith(ids), hash: "#compare" });
     const v = page.locator("#cmpVerdict");
     await expect(v).toBeVisible();
-    await expect(v.locator(".vh")).toHaveText(/(обійдеться на .+ дешевше, ніж|обійдуться майже однаково)/);
+    await expect(v.locator("[data-cmpimg]")).toBeVisible();
+    await expect(v).not.toContainText(/обійдеться|обійдуться/);
   });
 
   test("з одним авто вердикту немає", async ({ page }) => {
