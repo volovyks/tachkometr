@@ -64,13 +64,13 @@
         <div class="bside">
           <h2><svg class="i hi" aria-hidden="true"><use href="#i-search"/></svg>Пошук авто</h2>
           <div class="sbar"><div class="search"><div class="field"><svg class="i sfi" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Пошук за назвою…" aria-label="Пошук авто за назвою"><button type="button" class="qx" id="qx" aria-label="Очистити пошук" title="Очистити пошук" hidden><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div></div><button type="button" class="fbtn" id="fbtn" aria-controls="filters" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-filter"/></svg>Фільтри<span class="fn" id="fbtnN"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <div class="chips pricebar" id="priceFilter" role="group" aria-label="Ціна"></div>
           <div class="fapplied" id="fapplied" role="group" aria-label="Вибрані фільтри" hidden></div>
           <details class="filters" id="filters" open>
             <summary><span class="stl">Фільтри<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cnt" id="filterCount"></span></summary>
             <div class="ftop"><button type="button" class="btn fclear" data-freset hidden><svg class="xi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Скинути фільтри й пошук</span></button></div>
             <p class="fhint">У кожному рядку можна вибрати кілька варіантів. «Усі» скидає вибір.</p>
             <div class="chips" id="fuelFilter"></div>
-            <div class="chips" id="priceFilter"></div>
             <div class="chips" id="bodyFilter"></div>
             <div class="chips" id="sizeFilter"></div>
               <div class="chips" id="brandFilter"></div>
@@ -81,17 +81,6 @@
         </div>
         <div class="bmain">
           <div class="mycar" id="myCar" role="region" aria-label="Моє авто" hidden></div>
-          <details class="pick" id="pick" open>
-            <summary><span class="pkt"><svg class="i hi" aria-hidden="true"><use href="#i-wallet"/></svg>Що взяти за мої гроші</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-            <div class="pkform">
-              <div class="f"><label for="pkBudget">Маю на авто</label><div class="field"><input id="pkBudget" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" spellcheck="false" data-num><span class="unit" id="pkCur">$</span></div></div>
-              <div class="f"><label id="pkKmL">Проїжджаю, тис. км/рік</label><div class="segs" role="group" aria-labelledby="pkKmL" id="pkKm"><button type="button" data-pkkm="5000">5</button><button type="button" data-pkkm="10000">10</button><button type="button" data-pkkm="15000">15</button><button type="button" data-pkkm="20000">20</button><button type="button" data-pkkm="30000">30</button></div></div>
-              <div class="f"><label id="pkNeedL">Потрібне</label><div class="segs" role="group" aria-labelledby="pkNeedL" id="pkNeed"><button type="button" data-pkneed="any">Будь-яке</button><button type="button" data-pkneed="family">Для родини</button><button type="button" data-pkneed="suv">Кросовер</button></div></div>
-              <label class="chkrow" for="pkNoEv"><input id="pkNoEv" type="checkbox"><span>Нема де заряджати: без електро й плагін-гібридів</span></label>
-            </div>
-            <ol class="pklist" id="pkList" aria-live="polite"></ol>
-            <div class="pkfoot"><p class="sub" id="pkNote"></p><button type="button" class="btn primary" id="pkStar" hidden>Порівняти ці 5</button></div>
-          </details>
           <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount" role="status"></span><button type="button" class="freset" data-freset hidden>Скинути фільтри</button></h3>
             <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="pop">Популярність</option><option value="total" id="bsortTotal">Вартість/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
           <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель, у картці оберете покоління, модифікацію й рік. Версії, додані до порівняння, стоять угорі. ≈ — ціну ще не звіряли з оголошеннями.</p>

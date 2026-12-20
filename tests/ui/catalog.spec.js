@@ -71,10 +71,13 @@ test.describe("каталог", () => {
   test("кілька фільтрів звужують список, «Скинути» повертає все", async ({ page }) => {
     await openApp(page);
     const all = await counts(page);
+    // price chips stand under the search box, outside the filter sheet
+    await page.locator('#priceFilter button[data-f="price"]:not([data-v="all"])').first().click();
+    await expect.poll(async () => (await counts(page)).shown).toBeLessThan(all.shown);
     await showFilters(page);
     await page.locator('#bodyFilter button[data-f="body"]:not([data-v="all"])').first().click();
-    await page.locator('#priceFilter button[data-f="price"]:not([data-v="all"])').first().click();
-    if (isPhone(page)) await expect(page.locator("#fbtnN")).toHaveText("2");
+    // the badge on «Фільтри» counts only what is inside the sheet
+    if (isPhone(page)) await expect(page.locator("#fbtnN")).toHaveText("1");
     else await expect(page.locator("#filterCount")).toContainText(/\d/);
     await hideFilters(page);
     const narrowed = await counts(page);
