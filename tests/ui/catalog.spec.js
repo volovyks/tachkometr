@@ -130,3 +130,12 @@ test("рядок моделі — два рядки, і список почин�
   await expect(rows.first().locator(".meta .yrm")).toBeVisible();
   await expect(page.locator("#restCount")).toContainText("верс");
 });
+
+test("пошук лишається вгорі, коли гортаєш довгий список", async ({ page }) => {
+  await openApp(page);
+  await expect(page.locator("#carList li.mrow").first()).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 2500));
+  await expect(page.locator("#q")).toBeInViewport();
+  const top = await page.locator("#q").evaluate((e) => e.getBoundingClientRect().top);
+  expect(top, "поле пошуку біля верху екрана").toBeLessThan(140);
+});

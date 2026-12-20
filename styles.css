@@ -3355,6 +3355,25 @@ summary h2 > .i.hi {
 .dtbar {
   display: none;
 }
+/* compact search bar with the «Фільтри» button: wherever the filters are a sheet, not the sidebar */
+@media (max-width: 899px) {
+  .bside > h2 {
+    display: none;
+  }
+  .sbar {
+    display: flex;
+    gap: 0.45rem;
+    align-items: stretch;
+  }
+  .sbar .search {
+    flex: 1 1 auto;
+    margin: 0;
+    min-width: 0;
+  }
+  .sbar .field input {
+    padding: 0.45rem 0;
+  }
+}
 @media (max-width: 699px) {
   /* 1 slim header */
   .brand-in {
@@ -3385,23 +3404,6 @@ summary h2 > .i.hi {
     row-gap: 0;
   }
 
-  /* 2 compact search bar */
-  .bside > h2 {
-    display: none;
-  }
-  .sbar {
-    display: flex;
-    gap: 0.45rem;
-    align-items: stretch;
-  }
-  .sbar .search {
-    flex: 1 1 auto;
-    margin: 0;
-    min-width: 0;
-  }
-  .sbar .field input {
-    padding: 0.45rem 0;
-  }
   #pane-browse {
     padding-top: 0.2rem;
   }
@@ -3646,8 +3648,8 @@ summary h2 > .i.hi {
     margin-top: 0.28em;
   }
 }
-/* filter sheet and sideways chips: phones and tablets only (touch), so a narrow desktop window keeps the open filter panel */
-@media (max-width: 699px) and (pointer: coarse) {
+/* filter sheet and sideways chips: every screen without the filter sidebar; the search bar above them stays pinned while the list scrolls */
+@media (max-width: 899px) {
   .chips .lbl {
     flex-basis: auto;
     margin: 0 0.2rem 0 0;
@@ -3761,11 +3763,6 @@ summary h2 > .i.hi {
     min-width: 0;
     font-weight: 600;
     color: var(--ink);
-  }
-}
-@media (max-width: 699px) and (pointer: fine) {
-  .bside .filters {
-    margin-top: 0.6rem;
   }
 }
 @media (max-width: 699px) and (prefers-reduced-motion: no-preference) {
@@ -3931,6 +3928,12 @@ summary h2 > .i.hi {
   }
   .bside {
     top: 4.7rem;
+  }
+}
+@media (min-width: 700px) and (max-width: 899px) {
+  /* the pinned search bar tucks its top padding under the sticky header, so no list peeks through between them */
+  .bside {
+    top: 3.4rem;
   }
 }
 @media (min-width: 700px) and (max-width: 999px) {
@@ -4631,13 +4634,13 @@ body.howscreen #how > :not(summary) {
 .fapplied[hidden] {
   display: none;
 }
-@media (min-width: 700px) {
-  /* on wide screens the filters are always open beside the list */
+@media (min-width: 900px) {
+  /* beside the filter sidebar the chosen filters are already in view */
   .fapplied {
     display: none;
   }
 }
-@media (max-width: 699px) {
+@media (max-width: 899px) {
   /* chosen filters under the search box, a tap removes one */
   .fapplied {
     display: flex;
