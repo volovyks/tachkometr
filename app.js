@@ -6262,55 +6262,9 @@
       $("radarBig").setAttribute("viewBox", "0 0 10 1");
       $("radarLegend").innerHTML = "";
       $("radarGrid").innerHTML = '<div class="empty">Додайте авто до порівняння, щоб побачити їхні профілі.</div>';
-      $("radarSum").innerHTML = "";
       return;
     }
     var scores = radarScores(results);
-    // the short version, seen with the section folded too: each car's percentile on every axis as a number with a bar
-    var SHORT = {
-      hp: "Потуж.",
-      acc: "Розгін",
-      eco: "Екон.",
-      own: "Утрим.",
-      clr: "Клір.",
-      seat: "Місця",
-      len: "Розмір"
-    };
-    $("radarSum").style.setProperty("--n", RADAR_AXES.length);
-    $("radarSum").innerHTML =
-      '<span class="rsx" aria-hidden="true"></span>' +
-      RADAR_AXES.map(function (ax) {
-        return (
-          '<span class="rsh" title="' + esc(ax.name) + '" aria-hidden="true">' + esc(SHORT[ax.k] || ax.name) + "</span>"
-        );
-      }).join("") +
-      sel
-        .map(function (c) {
-          return (
-            '<span class="rsn"><span class="chip round" style="background:' +
-            colorFor(colorIdx[c.id]) +
-            '"></span>' +
-            esc(label(c)) +
-            "</span>" +
-            RADAR_AXES.map(function (ax) {
-              var v = scores[c.id][ax.k].s,
-                p = v === null ? null : Math.round(v * 100),
-                cls = p === null ? " na" : p >= 70 ? " hi" : p <= 30 ? " lo" : "";
-              return (
-                '<span class="rsc' +
-                cls +
-                '" aria-label="' +
-                esc(ax.name + ": " + (p === null ? "немає даних" : p + "%")) +
-                '"><b>' +
-                (p === null ? "—" : p) +
-                '</b><i style="--p:' +
-                (p || 0) +
-                '%"></i></span>'
-              );
-            }).join("")
-          );
-        })
-        .join("");
     var pick = (radarPick || []).filter(function (id) {
       var c = carById(id);
       return c && c.star;
