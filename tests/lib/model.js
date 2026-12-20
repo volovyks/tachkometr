@@ -38,14 +38,14 @@ function readPageScript(){
   const app = path.join(SITE_DIR, "app.js");
   if (fs.existsSync(app)){
     pageScript = fs.readFileSync(app, "utf8"); pageFile = "app.js";
-    if (!pageScript.includes("function calc(")) throw new Error("app.js: не знайдено calc()");
+    if (!pageScript.includes("function calc(")) throw new Error("app.js: calc() not found");
     return pageScript;
   }
   pageFile = "index.html";
   const html = fs.readFileSync(path.join(SITE_DIR, "index.html"), "utf8");
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
   pageScript = scripts.find(s => s.includes("function calc("));
-  if (!pageScript) throw new Error("index.html: не знайдено скрипт з calc()");
+  if (!pageScript) throw new Error("index.html: no script with calc() found");
   return pageScript;
 }
 
@@ -68,9 +68,9 @@ function loadModel(opts = {}){
     getComputedStyle: () => dom, ResizeObserver: function(){ return dom; }, IntersectionObserver: function(){ return dom; }, CSS: {supports: () => false}});
   winBase.document = dom;
   vm.runInContext(readPageScript(), ctx, {filename: pageFile});
-  if (!api) throw new Error(pageFile + ": скрипт не викликав window.__TM_TEST__ (хук для тестів прибрано?)");
+  if (!api) throw new Error(pageFile + ": the script did not call window.__TM_TEST__ (was the test hook removed?)");
   const defaults = opts.defaults || readJson("site/defaults.json");
-  if (!api.applyBackendDefaults(defaults)) throw new Error("defaults не застосувалися");
+  if (!api.applyBackendDefaults(defaults)) throw new Error("defaults were not applied");
   api.initDefaults(opts.csv || readText("site/cars.csv"));
   return wrap(api, defaults);
 }

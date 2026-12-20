@@ -59,5 +59,5 @@ h1{font-size:${big}px;line-height:1.05;margin-top:54px;font-weight:800}
     n++;
   }
   await browser.close();
-  console.log("og.png: " + n + " картинок");
+  console.log("og.png: " + n + " pictures");
 })();

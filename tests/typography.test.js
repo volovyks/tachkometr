@@ -11,17 +11,17 @@ const css = fs.readFileSync(path.join(__dirname, "..", "site", "styles.css"), "u
 const MIN_PX = 12;
 const px = (v, unit) => (unit === "rem" ? v * 16 : v);
 
-describe("типографіка styles.css", () => {
-  it(`кожен крок шкали --fs-* не менший за ${MIN_PX} px`, () => {
+describe("styles.css typography", () => {
+  it(`every step of the --fs-* scale is at least ${MIN_PX} px`, () => {
     const steps = [...css.matchAll(/--(fs-[\w-]+):\s*([\d.]+)(rem|px)/g)];
-    assert.ok(steps.length >= 8, "шкалу --fs-* не знайдено");
+    assert.ok(steps.length >= 8, "the --fs-* scale was not found");
     for (const [, name, v, unit] of steps) {
-      assert.ok(px(+v, unit) >= MIN_PX, `--${name} = ${v}${unit} (${px(+v, unit)} px) менше за ${MIN_PX} px`);
+      assert.ok(px(+v, unit) >= MIN_PX, `--${name} = ${v}${unit} (${px(+v, unit)} px) is less than ${MIN_PX} px`);
     }
   });
-  it(`жорсткий font-size у rem чи px не менший за ${MIN_PX} px`, () => {
+  it(`a fixed font-size in rem or px is at least ${MIN_PX} px`, () => {
     for (const [, v, unit] of css.matchAll(/font-size:\s*([\d.]+)(rem|px)/g)) {
-      assert.ok(px(+v, unit) >= MIN_PX, `font-size: ${v}${unit} менше за ${MIN_PX} px`);
+      assert.ok(px(+v, unit) >= MIN_PX, `font-size: ${v}${unit} is less than ${MIN_PX} px`);
     }
   });
 });

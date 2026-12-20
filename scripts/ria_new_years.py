@@ -117,7 +117,7 @@ def cleanup(years, engines, gens):
         e = eng[y["engine_id"]]
         # only engines without a sub-model prefix: "Alltrack 2.0 дизель" is a separate version, not a duplicate of "2.0 TDI"
         if is_ria(y) and e["engine_cc"] and re.match(r"\d", e["modification"]) and (gen_of(y), e["fuel"], e["engine_cc"], y["year"]) in cur:
-            fixes["дубль ручного рядка"] += 1
+            fixes["duplicate of a manual row"] += 1
             continue
         keep.append(y)
     years = keep
@@ -128,7 +128,7 @@ def cleanup(years, engines, gens):
     for y in years:
         e = eng[y["engine_id"]]
         if is_ria(y) and GENERIC.fullmatch(e["modification"]) and (gen_of(y), e["fuel"], y["year"]) in specific:
-            fixes["загальний рядок без мотора"] += 1
+            fixes["generic row without an engine"] += 1
             continue
         keep.append(y)
     years = keep
@@ -150,7 +150,7 @@ def cleanup(years, engines, gens):
 
         for y in sorted(ys, key=edge)[1:]:
             drop.add(y["id"])
-    fixes["однаковий рядок у двох поколіннях"] += len(drop)
+    fixes["same row in two generations"] += len(drop)
     years = [y for y in years if y["id"] not in drop]
 
     # 4. the last year of a generation priced like the next one (Range Rover Sport L494 2022 = L461 price)
@@ -181,7 +181,7 @@ def cleanup(years, engines, gens):
             )
         ):
             drop.add(last["id"])
-    fixes["рік з ціною наступного покоління"] += len(drop)
+    fixes["year with the next generation's price"] += len(drop)
     years = [y for y in years if y["id"] not in drop]
 
     # 5a. used (older than a year) is not dearer than new: listings mix versions (G 500 with G 63)
@@ -189,7 +189,7 @@ def cleanup(years, engines, gens):
         np_, p = num(y["new_price_usd"]), num(y["price_usd"])
         if np_ and p and p > np_ and int(y["year"]) < NOW:
             y["price_usd"], y["price_checked"] = str(int(round(np_ / 100) * 100)), ""
-            fixes["вживане дорожче за нове"] += 1
+            fixes["used more expensive than new"] += 1
 
     # 5. a newer year more than 7% cheaper: merge neighbouring years into an average price.
     # For RIA rows the price becomes "≈"; manual rows stay checked: it is the average of their own listing prices.
@@ -216,7 +216,7 @@ def cleanup(years, engines, gens):
                         y["price_usd"] = p
                         if is_ria(y):
                             y["price_checked"] = ""
-                        fixes["згладжено інверсію"] += 1
+                        fixes["inversion smoothed"] += 1
 
     # 5b. a missing year between two present ones (RIA gave no price, X5 F15 2015): average of the neighbours, with "≈"
     by_eng = defaultdict(dict)
@@ -231,7 +231,7 @@ def cleanup(years, engines, gens):
                     ys[yr - 1], id=f"{eid}-{yr}", year=str(yr), price_checked="", new_price_usd="", price_usd=str(int(round((a * b) ** 0.5 / 100) * 100))
                 )
                 years.append(row)
-                fixes["пропущений рік між сусідніми"] += 1
+                fixes["missing year between neighbours"] += 1
 
     # 6. 0-100 and new price from our engines of the same model with the same fuel and power +-5%
     by_model = defaultdict(list)
@@ -248,7 +248,7 @@ def cleanup(years, engines, gens):
         cands = same_gen or cands
         if cands:
             e["accel_0_100_s"] = fmt(statistics.median(num(x["accel_0_100_s"]) for x in cands))
-            fixes["0–100 з такого самого мотора"] += 1
+            fixes["0–100 from the same engine"] += 1
     # body and size still empty (a new generation from RIA): the most common in this model
     dims = ("body", "size", "seats", "length_m", "clearance_mm")
     by_m = defaultdict(list)
@@ -263,7 +263,7 @@ def cleanup(years, engines, gens):
                     vals = [x[k] for x in sib if x[k]]
                     if vals and not e[k]:
                         e[k] = Counter(vals).most_common(1)[0][0]
-                fixes["кузов і розміри з моделі"] += 1
+                fixes["body and dimensions from the model"] += 1
     newp = defaultdict(list)
     for y in years:
         e = eng[y["engine_id"]]
@@ -279,7 +279,7 @@ def cleanup(years, engines, gens):
         # the new price of an older year can be lower than the used one (BMW G60 2024): then it is not set
         if c and statistics.median(c) >= num(y["price_usd"]):
             y["new_price_usd"] = str(int(round(statistics.median(c) / 100) * 100))
-            fixes["нова ціна з такого самого мотора"] += 1
+            fixes["new price from the same engine"] += 1
     return years, dict(fixes)
 
 

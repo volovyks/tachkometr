@@ -179,7 +179,7 @@ function parseCsv(t) {
 
 const slugs = new Map();
 models.forEach(x => {
-  if (slugs.has(x.slug)) throw new Error("однаковий slug: " + x.slug + " (" + x.key + ", " + slugs.get(x.slug) + ")");
+  if (slugs.has(x.slug)) throw new Error("duplicate slug: " + x.slug + " (" + x.key + ", " + slugs.get(x.slug) + ")");
   slugs.set(x.slug, x.key);
 });
 models.sort((a, b) => b.pop - a.pop || a.name.localeCompare(b.name));
@@ -468,7 +468,7 @@ fs.rmSync(path.join(OUT, "auto"), { recursive: true, force: true });
 models.forEach(x => write("auto/" + x.slug + "/index.html", modelPage(x)));
 brands.forEach((xs, b) => {
   const bs = m.api.brandSlug(b);
-  if (slugs.has(bs)) throw new Error("марка й модель з одним slug: " + bs);
+  if (slugs.has(bs)) throw new Error("a brand and a model with one slug: " + bs);
   write("auto/" + bs + "/index.html", brandPage(b, xs));
 });
 write("auto/index.html", indexPage());
@@ -496,4 +496,4 @@ write(
     urls.map(u => `<url><loc>${u}</loc><lastmod>${UPDATED}</lastmod></url>`).join("\n") +
     `\n</urlset>\n`
 );
-console.log(`auto/: ${models.length} моделей, ${brands.size} марок; sitemap.xml: ${urls.length} адрес → ${OUT}`);
+console.log(`auto/: ${models.length} models, ${brands.size} brands; sitemap.xml: ${urls.length} addresses → ${OUT}`);

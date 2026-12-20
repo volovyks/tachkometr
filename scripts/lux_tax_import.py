@@ -61,7 +61,7 @@ def convert(rows):
             }
         )
     if unknown:
-        sys.exit(f"Невідоме пальне в переліку: {sorted(unknown)} — додайте до FUEL у scripts/lux_tax_import.py")
+        sys.exit(f"Unknown fuel in the list: {sorted(unknown)}; add it to FUEL in scripts/lux_tax_import.py")
     return out
 
 
@@ -76,7 +76,7 @@ def main():
     w.writerows(rows)
     dst = ROOT / "data" / "catalog" / f"lux_tax_{year}.csv"
     dst.write_text(buf.getvalue(), encoding="utf-8")
-    print(f"{dst.relative_to(ROOT)}: {len(rows)} рядків")
+    print(f"{dst.relative_to(ROOT)}: {len(rows)} rows")
 
 
 if __name__ == "__main__":

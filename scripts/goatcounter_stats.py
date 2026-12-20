@@ -1,10 +1,11 @@
-"""Зведення відвідувань сайту з GoatCounter для віджета на телефоні: stats/traffic.json.
+"""Site visit summary from GoatCounter for the phone widget: stats/traffic.json.
 
-Запускає GitHub Action .github/workflows/pages.yml щогодини, і файл іде лише на сайт, не в репозиторій. Ключ API береться зі змінної GOATCOUNTER_KEY
-(секрет репозиторію) і нікуди не записується. У файл потрапляють лише агреговані числа.
+The GitHub Action .github/workflows/pages.yml runs it hourly, and the file goes only to the site, not to the repository. The API key comes from
+the GOATCOUNTER_KEY variable (a repository secret) and is written nowhere. Only aggregated numbers go into the file.
 
-Періоди (за Києвом): d — сьогодні, w — останні 7 днів, m — останні 30 днів, усі разом із сьогодні.
-Запуск вручну: GOATCOUNTER_KEY=... python3 scripts/goatcounter_stats.py [шлях]
+Periods (Kyiv time): d is today, w the last 7 days, m the last 30 days, all including today.
+The labels in the file are Ukrainian: the widget shows them as they are.
+By hand: GOATCOUNTER_KEY=... python3 scripts/goatcounter_stats.py [path]
 """
 
 import collections

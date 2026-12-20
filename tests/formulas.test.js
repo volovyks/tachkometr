@@ -12,15 +12,15 @@ const NOW = m.nowYear();
 const UAH = 45.33;
 
 function close(got, want, msg, tol = 0.01){
-  assert.ok(Number.isFinite(got), `${msg}: отримано ${got}`);
-  assert.ok(Math.abs(got - want) <= tol, `${msg}: отримано ${got}, очікувалось ${want}`);
+  assert.ok(Number.isFinite(got), `${msg}: got ${got}`);
+  assert.ok(Math.abs(got - want) <= tol, `${msg}: got ${got}, expected ${want}`);
 }
 // the made-up car: petrol sedan, compact, 1.6 l, $10 000, 5 years old, 10%/yr, 7 l/100 km, $300 repairs
 const car = o => m.car(o);
 const calc = (o, set = {}, km) => m.calcWith(car(o), set, km);
 
-describe("знімок налаштувань, від якого рахуються очікування", () => {
-  it("налаштування за замовчуванням", () => {
+describe("settings snapshot the expectations are calculated from", () => {
+  it("default settings", () => {
     const s = m.sh;
     assert.equal(NOW, 2026);
     assert.deepEqual([s.km, s.years, s.refKm, s.cityShare, s.homeShare, s.night], [15000, 3, 15000, 50, 60, 1]);
@@ -29,79 +29,79 @@ describe("знімок налаштувань, від якого рахують�
   });
 });
 
-describe("пальне й зарядка", () => {
-  it("бензин: км × л/100 км × ціна", () => close(calc({}).energy, 15000 * 7 * 1.73 / 100, "енергія"));
-  it("пробіг з другого аргументу calc()", () => close(m.calc(car(), 10000).energy, 10000 * 7 * 1.73 / 100, "енергія при 10 000 км"));
-  it("від'ємний пробіг рахується як 0", () => {
+describe("fuel and charging", () => {
+  it("petrol: km × l/100 km × price", () => close(calc({}).energy, 15000 * 7 * 1.73 / 100, "energy"));
+  it("mileage from the second argument of calc()", () => close(m.calc(car(), 10000).energy, 10000 * 7 * 1.73 / 100, "energy at 10,000 km"));
+  it("negative mileage counts as 0", () => {
     const r = calc({}, {km: -5000});
     assert.equal(r.energy, 0); assert.equal(r.perKm, null);
   });
-  it("місто: бензин +20% у місті, −15% на трасі, лінійно між ними", () => {
+  it("city: petrol +20% in the city, −15% on the highway, linear in between", () => {
     const base = 15000 * 7 * 1.73 / 100;
-    close(calc({}, {cityShare: 100}).energy, base * 1.2, "100% місто");
-    close(calc({}, {cityShare: 0}).energy, base * 0.85, "100% траса");
-    close(calc({}, {cityShare: 75}).energy, base * 1.1, "75% місто");
-    close(calc({}, {cityShare: 150}).energy, base * 1.2, "більше 100% обрізається");
+    close(calc({}, {cityShare: 100}).energy, base * 1.2, "100% city");
+    close(calc({}, {cityShare: 0}).energy, base * 0.85, "100% highway");
+    close(calc({}, {cityShare: 75}).energy, base * 1.1, "75% city");
+    close(calc({}, {cityShare: 150}).energy, base * 1.2, "over 100% is clipped");
   });
-  it("дизель: паспортна витрата +12% (власники на AUTO.RIA)", () => {
-    close(calc({fuel: "diesel", cons: 6}).energy, 15000 * 6 * 1.12 * 2.01 / 100, "дизель з паспорта");
+  it("diesel: official consumption +12% (owners on AUTO.RIA)", () => {
+    close(calc({fuel: "diesel", cons: 6}).energy, 15000 * 6 * 1.12 * 2.01 / 100, "diesel from the official figure");
   });
-  it("дизель з оцінкою за класом: без +12%", () => {
-    close(calc({fuel: "diesel", cons: 6, est: true}).energy, 15000 * 6 * 2.01 / 100, "оцінений дизель");
+  it("diesel estimated by class: no +12%", () => {
+    close(calc({fuel: "diesel", cons: 6, est: true}).energy, 15000 * 6 * 2.01 / 100, "estimated diesel");
   });
-  it("газ із заводу (lpg): ціна газу", () => close(calc({fuel: "lpg", cons: 8}).energy, 15000 * 8 * 1.29 / 100, "lpg"));
-  it("гібрид: у місті −5%, на трасі +10%", () => {
+  it("factory LPG (lpg): the LPG price", () => close(calc({fuel: "lpg", cons: 8}).energy, 15000 * 8 * 1.29 / 100, "lpg"));
+  it("hybrid: −5% in the city, +10% on the highway", () => {
     const base = 15000 * 5 * 1.73 / 100;
     close(calc({fuel: "hybrid", cons: 5}).energy, base, "50/50");
-    close(calc({fuel: "hybrid", cons: 5}, {cityShare: 100}).energy, base * 0.95, "місто");
-    close(calc({fuel: "hybrid", cons: 5}, {cityShare: 0}).energy, base * 1.1, "траса");
+    close(calc({fuel: "hybrid", cons: 5}, {cityShare: 100}).energy, base * 0.95, "city");
+    close(calc({fuel: "hybrid", cons: 5}, {cityShare: 0}).energy, base * 1.1, "highway");
   });
-  it("електро: +18% до паспорта, середня ціна дому (нічний тариф) і швидких станцій", () => {
+  it("EV: +18% on the official figure, average price of home (night tariff) and fast stations", () => {
     const kwh = 0.6 * 0.095 * 0.5 + 0.4 * 0.53;
-    close(calc({fuel: "ev", cons: 16}).energy, 15000 * 16 * 1.18 * kwh / 100, "електро");
-    close(calc({fuel: "ev", cons: 16}, {homeShare: 100, night: 0}).energy, 15000 * 16 * 1.18 * 0.095 / 100, "лише вдома, денний тариф");
-    close(calc({fuel: "ev", cons: 16}, {homeShare: 0}).energy, 15000 * 16 * 1.18 * 0.53 / 100, "лише швидкі станції");
-    close(calc({fuel: "ev", cons: 16}, {cityShare: 100}).energy, 15000 * 16 * 1.18 * kwh / 100 * 0.9, "місто −10%");
-    close(calc({fuel: "ev", cons: 16}, {cityShare: 0}).energy, 15000 * 16 * 1.18 * kwh / 100 * 1.2, "траса +20%");
+    close(calc({fuel: "ev", cons: 16}).energy, 15000 * 16 * 1.18 * kwh / 100, "EV");
+    close(calc({fuel: "ev", cons: 16}, {homeShare: 100, night: 0}).energy, 15000 * 16 * 1.18 * 0.095 / 100, "home only, day tariff");
+    close(calc({fuel: "ev", cons: 16}, {homeShare: 0}).energy, 15000 * 16 * 1.18 * 0.53 / 100, "fast stations only");
+    close(calc({fuel: "ev", cons: 16}, {cityShare: 100}).energy, 15000 * 16 * 1.18 * kwh / 100 * 0.9, "city −10%");
+    close(calc({fuel: "ev", cons: 16}, {cityShare: 0}).energy, 15000 * 16 * 1.18 * kwh / 100 * 1.2, "highway +20%");
   });
-  it("електро не залежить від ціни бензину", () => {
+  it("EVs do not depend on the petrol price", () => {
     assert.equal(calc({fuel: "ev", cons: 16}, {fuelPrice: 5}).energy, calc({fuel: "ev", cons: 16}).energy);
   });
-  it("плагін-гібрид: частка електрики × 0,75, заряджається лише вдома", () => {
+  it("plug-in hybrid: electricity share × 0.75, charges at home only", () => {
     const sh = 0.6 * 0.75, home = 0.095 * 0.5;
     const want = 15000 * (sh * 18 * 1.18 * home + (1 - sh) * 6 * 1.73) / 100;
     close(calc({fuel: "phev", cons: 6, consE: 18, evShare: 60}).energy, want, "PHEV");
     // public charging price and home share do not matter for a plug-in hybrid
-    close(calc({fuel: "phev", cons: 6, consE: 18, evShare: 60}, {pubPrice: 9, homeShare: 0}).energy, want, "PHEV без швидких станцій");
+    close(calc({fuel: "phev", cons: 6, consE: 18, evShare: 60}, {pubPrice: 9, homeShare: 0}).energy, want, "PHEV without fast stations");
   });
-  it("плагін-гібрид: частка електрики понад 100% обрізається", () => {
+  it("plug-in hybrid: an electricity share over 100% is clipped", () => {
     const want = 15000 * (0.75 * 18 * 1.18 * 0.0475 + 0.25 * 6 * 1.73) / 100;
     close(calc({fuel: "phev", cons: 6, consE: 18, evShare: 150}).energy, want, "PHEV 150%");
   });
-  it("плагін-гібрид у місті: бензинова частина як у гібрида, електрична як в електро", () => {
+  it("plug-in hybrid in the city: the petrol part as a hybrid, the electric part as an EV", () => {
     const sh = 0.45, home = 0.0475;
-    close(calc({fuel: "phev", cons: 6, consE: 18, evShare: 60}, {cityShare: 100}).energy, 15000 * (sh * 18 * 0.9 * 1.18 * home + (1 - sh) * 6 * 0.95 * 1.73) / 100, "PHEV місто");
+    close(calc({fuel: "phev", cons: 6, consE: 18, evShare: 60}, {cityShare: 100}).energy, 15000 * (sh * 18 * 0.9 * 1.18 * home + (1 - sh) * 6 * 0.95 * 1.73) / 100, "PHEV city");
   });
 });
 
-describe("ГБО", () => {
-  it("вже стоїть: газ, витрата +20%, обслуговування ГБО $30 на 15 000 км", () => {
+describe("LPG kit", () => {
+  it("already installed: LPG, consumption +20%, kit servicing $30 per 15,000 km", () => {
     const r = calc({}, {gbo: 1});
-    close(r.energy, 15000 * 7 * 1.2 * 1.29 / 100, "енергія на газі");
-    close(r.gboSvc, 30, "обслуговування ГБО"); assert.equal(r.gboInst, 0); assert.equal(r.gbo, true);
+    close(r.energy, 15000 * 7 * 1.2 * 1.29 / 100, "energy on LPG");
+    close(r.gboSvc, 30, "LPG kit servicing"); assert.equal(r.gboInst, 0); assert.equal(r.gbo, true);
   });
-  it("обслуговування ГБО росте з пробігом", () => close(calc({}, {gbo: 1, km: 30000}).gboSvc, 60, "30 000 км"));
-  it("поставлю: установка $550 разово, в разових витратах", () => {
+  it("LPG kit servicing grows with mileage", () => close(calc({}, {gbo: 1, km: 30000}).gboSvc, 60, "30,000 km"));
+  it("will install: $550 once, in one-off costs", () => {
     const r = calc({}, {gbo: 2});
-    assert.equal(r.gboInst, 550); close(r.swap, 500 + 550, "разові при купівлі");
+    assert.equal(r.gboInst, 550); close(r.swap, 500 + 550, "one-off at purchase");
   });
-  it("поставлю на безпосереднє уприскування (TSI, TFSI, GDI…): $1 100", () => {
+  it("will install on direct injection (TSI, TFSI, GDI…): $1,100", () => {
     assert.equal(calc({name: "Skoda Octavia 1.4 TSI"}, {gbo: 2}).gboInst, 1100);
     assert.equal(calc({engine: "2.0 TFSI"}, {gbo: 2}).gboInst, 1100);
     assert.equal(calc({name: "Hyundai Tucson 1.6 T-GDI"}, {gbo: 2}).gboInst, 1100);
   });
   for (const fuel of ["diesel", "hybrid", "phev", "ev", "lpg"]){
-    it(`для ${fuel} ГБО нічого не змінює`, () => {
+    it(`for ${fuel} an LPG kit changes nothing`, () => {
       const o = {fuel, consE: 18, evShare: 50};
       const a = calc(o, {gbo: 2}), b = calc(o);
       assert.equal(a.gbo, false); assert.equal(a.total, b.total);
@@ -109,9 +109,9 @@ describe("ГБО", () => {
   }
 });
 
-describe("страховка (ОСЦПВ за об'ємом) і КАСКО", () => {
+describe("insurance (compulsory by displacement) and comprehensive", () => {
   const ins = (o) => calc(o).ins;
-  it("смуги об'єму: до 1,6 л, до 2 л, до 3 л, більше", () => {
+  it("displacement bands: up to 1.6 l, up to 2 l, up to 3 l, more", () => {
     assert.equal(ins({cc: 1600}), Math.round(3100 / UAH));
     assert.equal(ins({cc: 1601}), Math.round(3500 / UAH));
     assert.equal(ins({cc: 2000}), Math.round(3500 / UAH));
@@ -119,40 +119,40 @@ describe("страховка (ОСЦПВ за об'ємом) і КАСКО", () 
     assert.equal(ins({cc: 3000}), Math.round(3600 / UAH));
     assert.equal(ins({cc: 3001}), Math.round(5100 / UAH));
   });
-  it("електро: своя ціна, об'єм не важливий", () => assert.equal(ins({fuel: "ev", cc: 0}), Math.round(3100 / UAH)));
-  it("об'єм з назви чи двигуна, коли engine_cc порожній", () => {
+  it("EV: its own price, displacement does not matter", () => assert.equal(ins({fuel: "ev", cc: 0}), Math.round(3100 / UAH)));
+  it("displacement from the name or engine when engine_cc is empty", () => {
     assert.equal(ins({cc: 0, name: "Testmobile", engine: "2.5 бензин"}), Math.round(3600 / UAH));
     assert.equal(ins({cc: 0, name: "Testmobile 1.8 T"}), Math.round(3500 / UAH));
   });
-  it("об'єм невідомий: оцінка $50 + ціна/400", () => assert.equal(ins({cc: 0, name: "Testmobile"}), Math.round(50 + 10000 / 400)));
-  it("КАСКО міні: $200 на рік", () => close(calc({}, {kasko: 1}).kasko, 200, "міні"));
-  it("КАСКО повне: 3% середньої вартості авто за кожен рік", () => {
+  it("unknown displacement: estimate $50 + price/400", () => assert.equal(ins({cc: 0, name: "Testmobile"}), Math.round(50 + 10000 / 400)));
+  it("mini comprehensive: $200 per year", () => close(calc({}, {kasko: 1}).kasko, 200, "mini"));
+  it("full comprehensive: 3% of the car's average value for each year", () => {
     const v = [10000, 9000, 9000 * 0.903, 9000 * 0.903 * 0.906];
     const want = [0, 1, 2].map(t => (v[t] + v[t + 1]) / 2 * 0.03).reduce((a, b) => a + b) / 3;
-    close(calc({}, {kasko: 2}).kasko, want, "повне");
+    close(calc({}, {kasko: 2}).kasko, want, "full");
   });
-  it("платежі = ОСЦПВ + КАСКО + податок + паркування", () => {
+  it("fees = compulsory insurance + comprehensive + tax + parking", () => {
     const r = calc({}, {kasko: 1});
-    close(r.fees, 68 + 200 + 0 + 25 * 12, "платежі");
+    close(r.fees, 68 + 200 + 0 + 25 * 12, "fees");
   });
-  it("паркування: $ на місяць × 12", () => close(calc({}, {parkMonth: 0}).fees, 68, "без паркування"));
+  it("parking: $ per month × 12", () => close(calc({}, {parkMonth: 0}).fees, 68, "without parking"));
 });
 
-describe("ТО", () => {
+describe("servicing", () => {
   const maint = (o, s = {}, km) => calc(o, s, km).maint;
-  it("за класом при 15 000 км: компактний бензин $220", () => assert.equal(maint({}), 220));
-  it("половина від часу, половина від пробігу", () => {
-    close(maint({}, {km: 30000}), 330, "30 000 км");
-    close(maint({}, {km: 0}), 110, "0 км");
+  it("by class at 15,000 km: compact petrol $220", () => assert.equal(maint({}), 220));
+  it("half from time, half from mileage", () => {
+    close(maint({}, {km: 30000}), 330, "30,000 km");
+    close(maint({}, {km: 0}), 110, "0 km");
   });
-  it("класи: малий, середній, великий; кросовер на клас вище; пікап як позашляховик", () => {
+  it("classes: small, mid, large; a crossover one class up; a pickup as an off-roader", () => {
     assert.equal(maint({size: "small"}), 180);
     assert.equal(maint({size: "mid"}), 260);
     assert.equal(maint({size: "large"}), 320);
     assert.equal(maint({body: "suv", size: "compact"}), 260);
     assert.equal(maint({body: "pickup", size: "mid"}), 340);
   });
-  it("поправки: преміум ×1,7, дизель ×1,15, гібрид ×0,9, понад 3 л ×1,2", () => {
+  it("adjustments: premium ×1.7, diesel ×1.15, hybrid ×0.9, over 3 l ×1.2", () => {
     assert.equal(maint({name: "BMW 320i"}), Math.round(220 * 1.7));
     assert.equal(maint({name: "Land Rover Discovery Sport", body: "suv", size: "mid"}), Math.round(320 * 1.7));
     assert.equal(maint({fuel: "diesel"}), Math.round(220 * 1.15));
@@ -161,121 +161,121 @@ describe("ТО", () => {
     assert.equal(maint({cc: 3500}), Math.round(220 * 1.2));
     assert.equal(maint({fuel: "diesel", cc: 3500, name: "Mercedes GLE 350d", body: "suv", size: "mid"}), Math.round(320 * 1.7 * 1.15 * 1.2));
   });
-  it("марка рахується преміальною лише цілим словом", () => assert.equal(maint({name: "BMWish 1.6"}), 220));
-  it("електро: дешевше ТО, преміум ×1,4", () => {
+  it("a brand counts as premium only as a whole word", () => assert.equal(maint({name: "BMWish 1.6"}), 220));
+  it("EV: cheaper servicing, premium ×1.4", () => {
     assert.equal(maint({fuel: "ev"}), 120);
     assert.equal(maint({fuel: "ev", name: "BMW i3"}), Math.round(120 * 1.4));
     assert.equal(maint({fuel: "ev", cc: 5000}), 120);
   });
-  it("дилер ×1,6, своїми руками ×0,6", () => {
-    close(maint({}, {svcMode: 1}), 220 * 1.6, "дилер");
-    close(maint({}, {svcMode: 2}), 220 * 0.6, "самі");
+  it("dealer ×1.6, do-it-yourself ×0.6", () => {
+    close(maint({}, {svcMode: 1}), 220 * 1.6, "dealer");
+    close(maint({}, {svcMode: 2}), 220 * 0.6, "yourself");
   });
 });
 
-describe("шини", () => {
+describe("tyres", () => {
   const tires = (o, s = {}, km) => calc(o, s, km).tires;
-  it("комплект × км/45 000 + дві перевзувки", () => close(tires({}), 265 * 15000 / 45000 + 44, "компактне авто"));
-  it("навіть без пробігу шини старіють: комплект на 7 років (два комплекти)", () => close(tires({}, {km: 0}), 265 * 2 / 7 + 44, "0 км"));
-  it("електро: комплект +15%, ходить 35 000 км", () => close(tires({fuel: "ev"}), 265 * 1.15 * 15000 / 35000 + 44, "електро"));
-  it("за ціною салону від $60 000 колеса на розмір більші", () => {
-    close(tires({newPrice: 60000}), 355 * 15000 / 45000 + 50, "компактне за $60 000");
-    close(tires({newPrice: 59999}), 265 * 15000 / 45000 + 44, "компактне за $59 999");
+  it("a set × km/45,000 + two seasonal changes", () => close(tires({}), 265 * 15000 / 45000 + 44, "compact car"));
+  it("tyres age even without mileage: a set lasts 7 years (two sets)", () => close(tires({}, {km: 0}), 265 * 2 / 7 + 44, "0 km"));
+  it("EV: a set +15%, lasts 35,000 km", () => close(tires({fuel: "ev"}), 265 * 1.15 * 15000 / 35000 + 44, "EV"));
+  it("with a showroom price from $60,000 the wheels are a size bigger", () => {
+    close(tires({newPrice: 60000}), 355 * 15000 / 45000 + 50, "compact at $60,000");
+    close(tires({newPrice: 59999}), 265 * 15000 / 45000 + 44, "compact at $59,999");
   });
-  it("кросовери й пікапи: свої розміри", () => {
-    close(tires({body: "suv", size: "compact"}), 380 * 15000 / 45000 + 60, "компактний кросовер");
-    close(tires({body: "pickup", size: "compact"}), 470 * 15000 / 45000 + 60, "компактний пікап");
-    close(tires({body: "pickup", size: "large"}), 665 * 15000 / 45000 + 80, "великий пікап");
+  it("crossovers and pickups: their own sizes", () => {
+    close(tires({body: "suv", size: "compact"}), 380 * 15000 / 45000 + 60, "compact crossover");
+    close(tires({body: "pickup", size: "compact"}), 470 * 15000 / 45000 + 60, "compact pickup");
+    close(tires({body: "pickup", size: "large"}), 665 * 15000 / 45000 + 80, "large pickup");
   });
 });
 
-describe("позапланові ремонти", () => {
-  it("ростуть на $45 щороку, × 0,85", () => close(calc({}).rep, (300 + 345 + 390) * 0.85 / 3, "3 роки"));
-  it("за перший рік — без росту", () => close(calc({}, {years: 1}).rep, 300 * 0.85, "1 рік"));
-  it("пробіг: половина ремонтів від кілометрів", () => close(calc({}, {years: 1, km: 30000}).rep, 300 * 0.85 * 1.5, "30 000 км"));
-  it("дилер ×1,3, самі ×0,8", () => {
-    close(calc({}, {years: 1, svcMode: 1}).rep, 300 * 0.85 * 1.3, "дилер");
-    close(calc({}, {years: 1, svcMode: 2}).rep, 300 * 0.85 * 0.8, "самі");
+describe("unplanned repairs", () => {
+  it("grow by $45 every year, × 0.85", () => close(calc({}).rep, (300 + 345 + 390) * 0.85 / 3, "3 years"));
+  it("no growth in the first year", () => close(calc({}, {years: 1}).rep, 300 * 0.85, "1 year"));
+  it("mileage: half of repairs depends on kilometres", () => close(calc({}, {years: 1, km: 30000}).rep, 300 * 0.85 * 1.5, "30,000 km"));
+  it("dealer ×1.3, yourself ×0.8", () => {
+    close(calc({}, {years: 1, svcMode: 1}).rep, 300 * 0.85 * 1.3, "dealer");
+    close(calc({}, {years: 1, svcMode: 2}).rep, 300 * 0.85 * 0.8, "yourself");
   });
-  it("стеля: 35% вартості авто, але не менше $400", () => {
+  it("cap: 35% of the car's value, but no less than $400", () => {
     // $1 000 car, $600 repairs: 510 is over 35% of the average value (332.5), the $400 floor applies
-    close(calc({value: 1000, rep: 600}, {years: 1}).rep, 400, "дешеве авто");
+    close(calc({value: 1000, rep: 600}, {years: 1}).rep, 400, "cheap car");
     // $3 000 car: 35% of (3000+2700)/2 = 997.5
-    close(calc({value: 3000, rep: 2000}, {years: 1}).rep, 997.5, "стеля 35%");
+    close(calc({value: 3000, rep: 2000}, {years: 1}).rep, 997.5, "35% cap");
   });
-  it("стеля діє і після поправки на пробіг (аудит 18.12, п. 2.3)", () => close(calc({value: 1000, rep: 600}, {years: 1, km: 45000}).rep, 400, "45 000 км"));
-  it("обслуговування = ТО + шини + ремонти + ГБО", () => {
+  it("the cap applies after the mileage adjustment too (audit 18.12, item 2.3)", () => close(calc({value: 1000, rep: 600}, {years: 1, km: 45000}).rep, 400, "45,000 km"));
+  it("upkeep = servicing + tyres + repairs + LPG kit", () => {
     const r = calc({}, {gbo: 1});
-    close(r.svc, r.maint + r.tires + r.rep + r.gboSvc, "сума");
+    close(r.svc, r.maint + r.tires + r.rep + r.gboSvc, "sum");
   });
 });
 
-describe("знецінення", () => {
-  it("1 рік: 10% ціни", () => {
+describe("depreciation", () => {
+  it("1 year: 10% of the price", () => {
     const r = calc({}, {years: 1});
-    close(r.endValue, 9000, "кінцева ціна"); close(r.depYr, 1000, "на рік");
+    close(r.endValue, 9000, "final price"); close(r.depYr, 1000, "per year");
   });
-  it("сповільнюється на 0,3 п.п. щороку", () => {
+  it("slows down by 0.3 p.p. every year", () => {
     const r = calc({});
-    close(r.endValue, 10000 * 0.9 * 0.903 * 0.906, "через 3 роки");
-    close(r.depYr, (10000 - 10000 * 0.9 * 0.903 * 0.906) / 3, "на рік");
+    close(r.endValue, 10000 * 0.9 * 0.903 * 0.906, "after 3 years");
+    close(r.depYr, (10000 - 10000 * 0.9 * 0.903 * 0.906) / 3, "per year");
   });
-  it("не нижче 5% на рік", () => {
+  it("no less than 5% per year", () => {
     const rates = [0.06, 0.057, 0.054, 0.051, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05];
-    close(calc({dep: 6}, {years: 10}).endValue, rates.reduce((v, d) => v * (1 - d), 10000), "10 років, 6%");
+    close(calc({dep: 6}, {years: 10}).endValue, rates.reduce((v, d) => v * (1 - d), 10000), "10 years, 6%");
   });
-  it("авто, що дешевшає повільніше за 5%, дешевшає рівно", () => close(calc({dep: 4}, {years: 10}).endValue, 10000 * Math.pow(0.96, 10), "4% × 10 років"));
-  it("більший пробіг: +2 п.п. на кожні 10 000 км понад 15 000; менший: −1 п.п.", () => {
-    close(calc({}, {km: 25000}).d0, 12, "25 000 км");
-    close(calc({}, {km: 45000}).d0, 16, "45 000 км: +6 п.п.");
-    close(calc({}, {km: 5000}).d0, 9, "5 000 км");
+  it("a car that loses value slower than 5% loses it evenly", () => close(calc({dep: 4}, {years: 10}).endValue, 10000 * Math.pow(0.96, 10), "4% × 10 years"));
+  it("more mileage: +2 p.p. per every 10,000 km over 15,000; less: −1 p.p.", () => {
+    close(calc({}, {km: 25000}).d0, 12, "25,000 km");
+    close(calc({}, {km: 45000}).d0, 16, "45,000 km: +6 p.p.");
+    close(calc({}, {km: 5000}).d0, 9, "5,000 km");
   });
-  it("не більше 60% і не менше 0% на рік", () => {
+  it("no more than 60% and no less than 0% per year", () => {
     close(calc({dep: 70}).d0, 60, "70%");
-    close(calc({dep: 0.5}, {km: 0}).d0, 0, "0 км");
+    close(calc({dep: 0.5}, {km: 0}).d0, 0, "0 km");
   });
-  it("неповний рік: 0,5 року", () => {
+  it("part of a year: 0.5 years", () => {
     const r = calc({}, {years: 0.5}), end = 10000 * Math.sqrt(0.9);
-    close(r.endValue, end, "кінцева ціна"); close(r.depYr, (10000 - end) / 0.5, "на рік");
+    close(r.endValue, end, "final price"); close(r.depYr, (10000 - end) / 0.5, "per year");
   });
-  it("0 років рахується як 1 рік", () => {
+  it("0 years counts as 1 year", () => {
     const a = calc({}, {years: 0}), b = calc({}, {years: 1});
-    assert.equal(a.N, 1); close(a.total, b.total, "підсумок");
+    assert.equal(a.N, 1); close(a.total, b.total, "total");
   });
-  it("нове з салону: за перший рік щонайменше −16%", () => {
+  it("new from the showroom: at least −16% in the first year", () => {
     const o = {year: NOW, value: 30000, newPrice: 30000};
-    close(calc(o, {years: 1}).endValue, 30000 * 0.84, "перший рік");
-    close(calc(o, {years: 2}).endValue, 30000 * 0.84 * 0.903, "другий рік як звичайно");
-    close(calc(Object.assign({}, o, {dep: 20}), {years: 1}).endValue, 30000 * 0.8, "своє знецінення більше 16%");
+    close(calc(o, {years: 1}).endValue, 30000 * 0.84, "first year");
+    close(calc(o, {years: 2}).endValue, 30000 * 0.84 * 0.903, "second year as usual");
+    close(calc(Object.assign({}, o, {dep: 20}), {years: 1}).endValue, 30000 * 0.8, "its own depreciation is over 16%");
   });
-  it("авто поточного року з оголошення (без ціни салону) — вживане (аудит 18.12, п. 2.2)", () => {
-    close(calc({year: NOW, value: 30000, newPrice: 0}, {years: 1}).endValue, 27000, "без −16%");
+  it("a current-year car from a listing (no showroom price) is used (audit 18.12, item 2.2)", () => {
+    close(calc({year: NOW, value: 30000, newPrice: 0}, {years: 1}).endValue, 27000, "without −16%");
   });
-  it("рік не вказано: вік 0, але не нове без ціни салону", () => close(calc({year: 0}, {years: 1}).endValue, 9000, "без року"));
+  it("year not given: age 0, but not new without a showroom price", () => close(calc({year: 0}, {years: 1}).endValue, 9000, "without a year"));
 });
 
-describe("недоотриманий дохід від грошей", () => {
-  it("4,5% від середньої вартості авто за рік", () => close(calc({}, {years: 1}).opp, (10000 + 9000) / 2 * 0.045, "1 рік"));
-  it("за кілька років — середнє", () => {
+describe("lost income from the money", () => {
+  it("4.5% of the car's average value per year", () => close(calc({}, {years: 1}).opp, (10000 + 9000) / 2 * 0.045, "1 year"));
+  it("over several years, the average", () => {
     const v = [10000, 9000, 9000 * 0.903, 9000 * 0.903 * 0.906];
-    close(calc({}).opp, [0, 1, 2].map(t => (v[t] + v[t + 1]) / 2 * 0.045).reduce((a, b) => a + b) / 3, "3 роки");
+    close(calc({}).opp, [0, 1, 2].map(t => (v[t] + v[t + 1]) / 2 * 0.045).reduce((a, b) => a + b) / 3, "3 years");
   });
-  it("ставка 0% — нуль", () => assert.equal(calc({}, {rate: 0}).opp, 0));
+  it("a 0% rate gives zero", () => assert.equal(calc({}, {rate: 0}).opp, 0));
 });
 
-describe("разові витрати", () => {
-  it("вживане: $500 при купівлі + 3% при продажі, поділено на роки", () => {
+describe("one-off costs", () => {
+  it("used: $500 at purchase + 3% at sale, divided by the years", () => {
     const r = calc({});
-    close(r.swap, 500, "купівля"); close(r.sell, 0.03 * r.endValue, "продаж");
-    close(r.extra, (500 + 0.03 * r.endValue) / 3, "на рік");
+    close(r.swap, 500, "purchase"); close(r.sell, 0.03 * r.endValue, "sale");
+    close(r.extra, (500 + 0.03 * r.endValue) / 3, "per year");
   });
-  it("електро й плагін-гібрид: $1 000 (з домашньою зарядкою)", () => {
+  it("EV and plug-in hybrid: $1,000 (with home charging)", () => {
     assert.equal(calc({fuel: "ev"}).swap, 1000);
     assert.equal(calc({fuel: "phev", consE: 18, evShare: 50}).swap, 1000);
     assert.equal(calc({fuel: "hybrid"}).swap, 500);
   });
-  it("без витрат на продаж", () => assert.equal(calc({}, {sellPct: 0}).sell, 0));
-  it("пенсійний збір для нового: 3% / 4% / 5% від ціни без ПДВ за порогами 165 і 290 прожиткових мінімумів", () => {
+  it("without selling costs", () => assert.equal(calc({}, {sellPct: 0}).sell, 0));
+  it("pension levy for a new car: 3% / 4% / 5% of the price without VAT at thresholds of 165 and 290 subsistence minimums", () => {
     const levy = v => calc({year: NOW, value: v, newPrice: v}).levy;
     // $12 000 / 1.2 = $10 000 = 453 300 UAH ≤ 549 120 → 3%
     close(levy(12000), 300, "3%");
@@ -283,91 +283,91 @@ describe("разові витрати", () => {
     close(levy(18000), 600, "4%");
     // $30 000 / 1.2 = $25 000 = 1 133 250 UAH → 5%
     close(levy(30000), 1250, "5%");
-    close(calc({year: NOW, value: 30000, newPrice: 30000}).swap, 500 + 1250, "збір у разових витратах");
+    close(calc({year: NOW, value: 30000, newPrice: 30000}).swap, 500 + 1250, "the levy in one-off costs");
   });
-  it("пенсійний збір: межа порогу включно", () => {
+  it("pension levy: the threshold is inclusive", () => {
     const v = 549120 / UAH * 1.2;
-    close(calc({year: NOW, value: v, newPrice: v}).levy, v / 1.2 * 0.03, "рівно 165 ПМ");
+    close(calc({year: NOW, value: v, newPrice: v}).levy, v / 1.2 * 0.03, "exactly 165 SM");
   });
-  it("без пенсійного збору: електро, вживане, поточного року з оголошення", () => {
+  it("no pension levy: EV, used, current year from a listing", () => {
     assert.equal(calc({fuel: "ev", year: NOW, value: 30000, newPrice: 30000}).levy, 0);
     assert.equal(calc({value: 30000, newPrice: 30000}).levy, 0);
     assert.equal(calc({year: NOW, value: 30000}).levy, 0);
   });
-  it("плагін-гібрид платить пенсійний збір", () => assert.ok(calc({fuel: "phev", consE: 18, evShare: 50, year: NOW, value: 30000, newPrice: 30000}).levy > 0));
+  it("a plug-in hybrid pays the pension levy", () => assert.ok(calc({fuel: "phev", consE: 18, evShare: 50, year: NOW, value: 30000, newPrice: 30000}).levy > 0));
 });
 
-describe("податок на розкіш", () => {
-  it("поки авто не старше межі з переліку", () => {
+describe("luxury tax", () => {
+  it("while the car is not older than the list limit", () => {
     const r = calc({year: NOW - 3, luxAge: 5});
-    close(r.tax, 552, "щороку"); assert.equal(r.luxury, true);
+    close(r.tax, 552, "every year"); assert.equal(r.luxury, true);
   });
-  it("зникає, коли авто стає старшим за межу", () => close(calc({year: NOW - 3, luxAge: 5}, {years: 5}).tax, 552 * 3 / 5, "3 з 5 років"));
-  it("старше за межу — без податку", () => {
+  it("disappears when the car gets older than the limit", () => close(calc({year: NOW - 3, luxAge: 5}, {years: 5}).tax, 552 * 3 / 5, "3 of 5 years"));
+  it("older than the limit, no tax", () => {
     const r = calc({year: NOW - 6, luxAge: 5});
     assert.equal(r.tax, 0); assert.equal(r.luxury, false);
   });
-  it("не в переліку — без податку", () => assert.equal(calc({year: NOW, luxAge: 0, value: 200000}).tax, 0));
-  it("неповний рік", () => close(calc({year: NOW - 1, luxAge: 5}, {years: 0.5}).tax, 552, "півроку"));
-  it("входить у платежі", () => close(calc({year: NOW - 1, luxAge: 5}).fees, 68 + 552 + 300, "платежі"));
+  it("not on the list, no tax", () => assert.equal(calc({year: NOW, luxAge: 0, value: 200000}).tax, 0));
+  it("part of a year", () => close(calc({year: NOW - 1, luxAge: 5}, {years: 0.5}).tax, 552, "half a year"));
+  it("goes into fees", () => close(calc({year: NOW - 1, luxAge: 5}).fees, 68 + 552 + 300, "fees"));
 });
 
-describe("підсумок і як він складається", () => {
-  it("вигадане авто: $4 336 на рік", () => {
+describe("the total and what it is made of", () => {
+  it("made-up car: $4,336 per year", () => {
     const r = calc({});
     // energy 1816.50 + servicing 645.58 + fees 368 + depreciation 878.98 + money 387.13 + one-off 240.30
-    close(r.energy, 1816.5, "пальне"); close(r.svc, 220 + 132.3333 + 293.25, "ТО, шини, ремонти", 0.001); close(r.fees, 368, "платежі");
-    close(r.total, 4336.49, "підсумок");
+    close(r.energy, 1816.5, "fuel"); close(r.svc, 220 + 132.3333 + 293.25, "servicing, tyres, repairs", 0.001); close(r.fees, 368, "fees");
+    close(r.total, 4336.49, "total");
   });
-  it("підсумок = пальне + інше + знецінення + дохід + разові", () => {
+  it("total = fuel + other + depreciation + income + one-off", () => {
     for (const s of [{}, {years: 7, km: 30000, kasko: 2, gbo: 2}, {years: 0.5, km: 0}]){
       const r = calc({year: NOW - 1, luxAge: 5}, s);
       close(r.total, r.energy + r.other + r.depYr + r.opp + r.extra, JSON.stringify(s));
-      close(r.other, r.svc + r.fees, "інше = обслуговування + платежі");
-      close(r.running, r.energy + r.other, "утримання");
+      close(r.other, r.svc + r.fees, "other = upkeep + fees");
+      close(r.running, r.energy + r.other, "running costs");
     }
   });
-  it("ціна кілометра", () => {
+  it("cost per kilometre", () => {
     const r = calc({});
-    close(r.perKm, r.total / 15000, "$ за км", 1e-9);
+    close(r.perKm, r.total / 15000, "$ per km", 1e-9);
   });
 });
 
-describe("графік і гроші за періодами", () => {
-  it("графік на 10 років починається з разових витрат і лише росте", () => {
+describe("the chart and money by period", () => {
+  it("the 10-year chart starts with one-off costs and only grows", () => {
     const r = calc({});
     assert.equal(r.cum.length, 11); assert.equal(r.cum[0], r.swap);
-    for (let i = 1; i < r.cum.length; i++) assert.ok(r.cum[i] > r.cum[i - 1], `рік ${i}`);
+    for (let i = 1; i < r.cum.length; i++) assert.ok(r.cum[i] > r.cum[i - 1], `year ${i}`);
   });
-  it("графік у році N = підсумок на рік × N", () => {
+  it("the chart in year N = the total per year × N", () => {
     for (const years of [1, 3, 5, 10]){
       const r = calc({year: NOW - 2, luxAge: 4}, {years, kasko: 2});
-      close(r.cum[years], r.total * years, `${years} р.`, 0.5);
+      close(r.cum[years], r.total * years, `${years} y.`, 0.5);
     }
   });
-  it("гроші: старт = ціна + разові; кінець мінус повернуте при продажі = підсумок × роки", () => {
+  it("money: start = price + one-off; end minus what selling returns = total × years", () => {
     const r = calc({}, {years: 2.5});
     assert.deepEqual([...r.cashT], [0, 1, 2, 2.5]);
     assert.equal(r.cash[0], 10000 + 500);
-    close(r.cash[r.cash.length - 1] - r.back, r.total * 2.5, "сходиться", 0.5);
-    close(r.back, r.endValue - r.sell, "повернуто");
+    close(r.cash[r.cash.length - 1] - r.back, r.total * 2.5, "adds up", 0.5);
+    close(r.back, r.endValue - r.sell, "returned");
   });
 });
 
-describe("суми з законів (defaults.json → law)", () => {
-  it("пороги пенсійного збору = 165 і 290 прожиткових мінімумів 2026 року", () => assert.deepEqual([...m.sh.pensionUah], [165 * 3328, 290 * 3328]));
-  it("податок на розкіш у доларах за курсом", () => assert.equal(m.sh.luxTax, Math.round(25000 / UAH)));
-  it("поріг переліку: 375 мінімальних зарплат року переліку", () => assert.equal(m.sh.luxMin, Math.round(375 * 8647 / UAH / 100) * 100));
-  it("з 1 січня береться рядок нового року", () => {
+describe("amounts from laws (defaults.json → law)", () => {
+  it("pension levy thresholds = 165 and 290 subsistence minimums of 2026", () => assert.deepEqual([...m.sh.pensionUah], [165 * 3328, 290 * 3328]));
+  it("the luxury tax in dollars at the rate", () => assert.equal(m.sh.luxTax, Math.round(25000 / UAH)));
+  it("the list threshold: 375 minimum wages of the list year", () => assert.equal(m.sh.luxMin, Math.round(375 * 8647 / UAH / 100) * 100));
+  it("from 1 January the new year's row is used", () => {
     const m27 = loadModel({defaults: readJson("tests/fixtures/defaults-2026-12-16.json"), csv: readText("tests/fixtures/reference-cars.csv"), today: "2027-01-01"});
     assert.deepEqual([...m27.sh.pensionUah], [165 * 3691, 290 * 3691]);
-    assert.equal(m27.nowYear(), 2026, "вік авто рахується від року цін, а не від календаря");
+    assert.equal(m27.nowYear(), 2026, "car age is counted from the price year, not from the calendar");
   });
-  it("рік без свого рядка бере найближчий попередній", () => {
+  it("a year without its own row takes the nearest earlier one", () => {
     const m29 = loadModel({defaults: readJson("tests/fixtures/defaults-2026-12-16.json"), csv: readText("tests/fixtures/reference-cars.csv"), today: "2029-06-01"});
     assert.deepEqual([...m29.sh.pensionUah], [165 * 3691, 290 * 3691]);
   });
-  it("рік відліку віку — з поля updated", () => {
+  it("the reference year for age comes from the updated field", () => {
     const d = readJson("tests/fixtures/defaults-2026-12-16.json"); d.updated = "2027-01-15";
     const m2 = loadModel({defaults: d, csv: readText("tests/fixtures/reference-cars.csv"), today: "2027-01-15"});
     assert.equal(m2.nowYear(), 2027);

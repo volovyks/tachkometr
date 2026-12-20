@@ -324,10 +324,10 @@ def main():
     if "--check" in sys.argv:
         cur = list(csv.DictReader(open(target, encoding="utf-8")))
         same = [{c: r[c] for c in COLUMNS} for r in cur] == rows
-        print("cars.csv збігається зі збіркою" if same else "cars.csv ВІДРІЗНЯЄТЬСЯ від збірки")
+        print("cars.csv matches the build" if same else "cars.csv DIFFERS from the build")
         sys.exit(0 if same else 1)
     target.write_text(text, encoding="utf-8")
-    print(f"cars.csv: {len(rows)} рядків")
+    print(f"cars.csv: {len(rows)} rows")
     # the site loads the packed copy first, so it is rebuilt together with cars.csv
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_site_data.py")], check=True)
 
