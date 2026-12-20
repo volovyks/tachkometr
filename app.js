@@ -1636,6 +1636,84 @@
     );
   }
 
+  // ---- model pages: auto/<model>/, static pages for search engines and link previews ----
+  // Built by scripts/build_model_pages.js, which takes the addresses from here, so the app and the pages agree.
+  // Names people type into Google: the table keeps the short ones.
+  var BRAND_FULL = { VW: "Volkswagen", Mercedes: "Mercedes-Benz", ZAZ: "ЗАЗ" };
+  // Ukrainian letters in Latin (the national transliteration), for addresses
+  var UA_LAT = {
+    а: "a",
+    б: "b",
+    в: "v",
+    г: "h",
+    ґ: "g",
+    д: "d",
+    е: "e",
+    є: "ye",
+    ж: "zh",
+    з: "z",
+    и: "y",
+    і: "i",
+    ї: "yi",
+    й: "y",
+    к: "k",
+    л: "l",
+    м: "m",
+    н: "n",
+    о: "o",
+    п: "p",
+    р: "r",
+    с: "s",
+    т: "t",
+    у: "u",
+    ф: "f",
+    х: "kh",
+    ц: "ts",
+    ч: "ch",
+    ш: "sh",
+    щ: "shch",
+    ь: "",
+    ю: "yu",
+    я: "ya",
+    "’": "",
+    "'": ""
+  };
+  function brandFull(b) {
+    return BRAND_FULL[b] || b;
+  }
+  function slugOf(str) {
+    var s = String(str)
+      .toLowerCase()
+      .replace(/[а-яієїґ’']/g, function (ch) {
+        return UA_LAT[ch] !== undefined ? UA_LAT[ch] : ch;
+      });
+    if (s.normalize) s = s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+    return s
+      .replace(/&/g, " and ")
+      .replace(/\+/g, " plus ")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+  function modelSlug(c) {
+    return slugOf(brandFull(c.brand) + " " + c.model);
+  }
+  function brandSlug(brand) {
+    return slugOf(brandFull(brand));
+  }
+  // the model page with this version picked: its buttons open this version, and messengers show the model and its cost;
+  // tag "car" marks a link someone shared (the page counts the visit, like ?s=car on the site)
+  function modelPageUrl(c, tag) {
+    return (
+      location.origin +
+      location.pathname.replace(/[^/]*$/, "") +
+      "auto/" +
+      modelSlug(c) +
+      "/?car=" +
+      encodeURIComponent(c.id) +
+      (tag ? "&s=" + tag : "")
+    );
+  }
+
   // ---- AUTO.RIA links: brand and model pages checked on auto.ria.com (Dec 2026), with the car's year ----
   var RIA_BRAND = {
     Alfa: ["alfa-romeo", 2],
@@ -3191,8 +3269,10 @@
       "</ul>"
     );
   }
+  // a shared car goes to its model page: messengers show the model and its cost there, and the page opens this version
+  // ("?s=car" is counted on that page, as it is here for older "?s=car#car=…" links)
   function carUrl(c) {
-    return shareLink("car", "car=" + encodeURIComponent(c.id));
+    return modelPageUrl(c, "car");
   }
   function closeDetails() {
     var dlg = $("details");
@@ -8679,6 +8759,10 @@
       rates: function () {
         return RATES;
       },
-      osagoUsd: osagoUsd
+      osagoUsd: osagoUsd,
+      modelSlug: modelSlug,
+      brandSlug: brandSlug,
+      brandFull: brandFull,
+      modelPageUrl: modelPageUrl
     });
 })();

@@ -36,12 +36,8 @@ const uahMonth = n => fmt(Math.round(n * UAH / 12 / 100) * 100) + "\u00a0грн"
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[ch]));
 const FUEL = {petrol: "бензин", diesel: "дизель", hybrid: "гібрид", phev: "плагін-гібрид", ev: "електро", lpg: "газ"};
 const name = c => [c.brand, c.model, c.mod].filter(Boolean).join(" ") + (c.gen && !/покоління/.test(c.gen) ? " (" + c.gen + ")" : "");
-// the model's page when it was built (same slug as scripts/build_model_pages.js), otherwise the car's card in the app
-const BRAND_FULL = {VW: "Volkswagen", Mercedes: "Mercedes-Benz", ZAZ: "ЗАЗ"};
-const UA = {а: "a", б: "b", в: "v", г: "h", ґ: "g", д: "d", е: "e", є: "ye", ж: "zh", з: "z", и: "y", і: "i", ї: "yi", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "kh", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ь: "", ю: "yu", я: "ya", "’": "", "'": ""};
-const slug = s => s.toLowerCase().replace(/[а-яієїґ’']/g, ch => UA[ch] ?? ch).normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
-  .replace(/&/g, " and ").replace(/\+/g, " plus ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const modelSlug = c => slug((BRAND_FULL[c.brand] || c.brand) + " " + c.model);
+// the model's page when it was built (its address from modelSlug in app.js, as scripts/build_model_pages.js), otherwise the car's card in the app
+const modelSlug = c => m.api.modelSlug(c);
 const hasPage = c => fs.existsSync(path.join(OUT, "auto", modelSlug(c), "index.html"));
 const link = c => hasPage(c) ? "../auto/" + modelSlug(c) + "/?car=" + encodeURIComponent(c.id) : "../#car=" + encodeURIComponent(c.id);
 const med = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
