@@ -4528,14 +4528,22 @@
       : f.q
         ? vis + " з " + nOther + " " + plural(nOther, "модель", "моделі", "моделей")
         : "усі " + nOther + " " + plural(nOther, "модель", "моделі", "моделей");
-    var any = n > 0 || !!f.q;
+    $("fdone").textContent = "Показати " + vis + " " + plural(vis, "модель", "моделі", "моделей");
+    filtersStale = false;
+    renderFilterBar();
+  }
+  var filtersStale = false;
+  // what shows outside the filter sheet: the count on «Фільтри», the reset buttons and the search box
+  function renderFilterBar() {
+    var f = state.filter,
+      n = activeFilterCount(),
+      any = n > 0 || !!f.q;
     document.querySelectorAll("[data-freset]").forEach(function (b) {
       b.hidden = b.closest(".fdone") ? n === 0 : !any;
       if (!b.closest(".fdone")) setText(b.querySelector("span") || b, resetLabel());
     });
     $("fbtnN").textContent = n ? String(n) : "";
     $("fbtn").classList.toggle("on", n > 0);
-    $("fdone").textContent = "Показати " + vis + " " + plural(vis, "модель", "моделі", "моделей");
     if ($("q").value.trim() !== f.q && document.activeElement !== $("q")) $("q").value = f.q;
     $("qx").hidden = !$("q").value; // never rewrite the box while someone is typing in it
   }
@@ -6535,7 +6543,11 @@
     if ($("bsort").value !== (state.filter.bsort || "pop")) $("bsort").value = state.filter.bsort || "pop";
     // only the visible tab is drawn; switching tabs calls render() again
     if (!$("pane-browse").hidden) {
-      renderFilters();
+      // on a phone the filter chips sit in a closed sheet: count them when the sheet opens, not on every redraw (the slowest part of the first load)
+      if (isSheet() && !$("filters").open) {
+        filtersStale = true;
+        renderFilterBar();
+      } else renderFilters();
       renderList();
       renderMine();
       renderPick(results);
@@ -6657,7 +6669,10 @@
       : "Не вдалося завантажити типові налаштування, тому використано вбудовані значення.";
     $("dataStatus").hidden = ok;
   }
-  var defsP = fetch("defaults.json", { cache: "no-cache" })
+  // index.html starts both downloads in <head>, so they run while app.js is still loading; plain fetch if it couldn't
+  var early = window.__tmEarly || {};
+  window.__tmEarly = null;
+  var defsP = (early.defs || fetch("defaults.json", { cache: "no-cache" }))
     .then(function (r) {
       return r.ok ? r.json() : null;
     })
@@ -6671,7 +6686,7 @@
       return r.text();
     });
   };
-  fetch("cars.min.json", { cache: "no-cache" })
+  (early.cars || fetch("cars.min.json", { cache: "no-cache" }))
     .then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
@@ -7893,6 +7908,7 @@
     document.body.classList.toggle("fopen", $("filters").open);
   }
   $("fbtn").addEventListener("click", function () {
+    if (!$("filters").open && filtersStale && state) renderFilters();
     $("filters").open = !$("filters").open;
     syncFbtn();
   });
@@ -7909,6 +7925,7 @@
     return !!(SHEET_MQ && SHEET_MQ.matches);
   }
   $("filters").addEventListener("toggle", function () {
+    if ($("filters").open && filtersStale && state) renderFilters();
     syncFbtn();
     if (!isSheet()) return;
     var fs = history.state && history.state.fs;
