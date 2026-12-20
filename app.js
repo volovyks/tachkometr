@@ -4932,8 +4932,8 @@
       tip +
       '"';
     return tag === "button"
-      ? '<button type="button"' + a + ">" + (on ? "★" : "☆") + "</button>"
-      : '<span role="button" tabindex="0"' + a + ">" + (on ? "★" : "☆") + "</span>";
+      ? '<button type="button"' + a + ">" + ico("star") + "</button>"
+      : '<span role="button" tabindex="0"' + a + ">" + ico("star") + "</span>";
   }
   // ---- starred comparison ----
   function renderStarred(results) {
