@@ -1,6 +1,6 @@
 // Model card: opening, choosing generation, version and year, closing (✕, Esc, "Назад"), link to the car, similar cars.
 "use strict";
-const { test, expect, openApp, openCard, starredIds, expectNoSideScroll, isPhone } = require("./helpers");
+const { test, expect, openApp, openCard, starredIds, expectNoSideScroll, isPhone, pickCars } = require("./helpers");
 
 // Opens the line «Покоління»/«Модифікація» on a phone; on a computer the choices are always shown.
 async function openChoice(page, k) {
@@ -23,6 +23,30 @@ test.describe("картка моделі", () => {
     await expect(dlg.locator('[data-pick="year"]').first()).toBeVisible();
     await expect(dlg).toContainText(/\$\s?\d/);
     await expectNoSideScroll(page);
+  });
+
+  test("«Скільки коштує» ділить вартість на «З кишені» й «Невидимі», і суми груп складаються в загальну", async ({ page }) => {
+    await openApp(page);
+    const dlg = await openCard(page, "Octavia");
+    const groups = dlg.locator(".rgrp");
+    await expect(groups).toHaveCount(2);
+    await expect(groups.nth(0)).toContainText("З кишені");
+    await expect(groups.nth(1)).toContainText("Невидимі");
+    await expect(dlg.locator(".rgrp + .rows li")).toHaveCount(6);
+    const num = (t) => +t.replace(/[^\d]/g, "");
+    const sums = await groups.locator(".amt").allTextContents();
+    const parts = await dlg.locator(".rows li > .amt").evaluateAll((els) => els.map((e) => e.firstChild.textContent));
+    const total = parts.reduce((a, t) => a + num(t), 0);
+    // each sum is rounded on its own, so they may differ by a few units
+    expect(Math.abs(num(sums[0]) + num(sums[1]) - total)).toBeLessThanOrEqual(30);
+  });
+
+  test("старе посилання «Моє авто» (#my=<id>~<тис. км>) відкриває картку цієї версії", async ({ page }) => {
+    const id = pickCars(1)[0];
+    await openApp(page, { hash: "?s=my#my=" + encodeURIComponent(id) + "~25" });
+    await expect(page.locator("#details")).toBeVisible();
+    await expect(page).toHaveURL(/#car=/);
+    expect(decodeURIComponent(page.url().split("#car=")[1])).toBe(id);
   });
 
   test("вибір іншого року, покоління й модифікації змінює версію в картці й адресі", async ({ page }) => {
