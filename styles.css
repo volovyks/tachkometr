@@ -191,14 +191,6 @@ body::before {
   color: var(--muted);
   max-width: 66ch;
 }
-
-.layout {
-  display: grid;
-  gap: 2.5rem;
-  margin-top: 2.25rem;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "controls" "viz";
-}
 .controls {
   grid-area: controls;
 }
@@ -206,12 +198,6 @@ body::before {
   grid-area: viz;
 }
 @media (min-width: 1000px) {
-  .layout {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-areas: "controls viz";
-    gap: 2rem 3rem;
-    align-items: start;
-  }
   .viz {
     position: sticky;
     top: calc(1.25rem + env(safe-area-inset-top, 0px));
@@ -384,8 +370,11 @@ h2 {
   border-radius: var(--r-pill);
   cursor: pointer;
 }
-.chips button:hover {
-  border-color: var(--ink);
+/* only where there is a mouse: on a touch screen :hover sticks to the last tapped item */
+@media (hover: hover) {
+  .chips button:hover {
+    border-color: var(--ink);
+  }
 }
 .chips button[aria-pressed="true"] {
   background: var(--ink);
@@ -434,15 +423,6 @@ h2 {
 #restHead {
   scroll-margin-top: 90px;
 }
-
-/* car list */
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0 0 0.8rem;
-  align-items: center;
-}
 button {
   font: inherit;
 }
@@ -482,8 +462,6 @@ button {
   filter: brightness(1.06);
 }
 .linkb,
-.linkbtn,
-.hlink,
 .tocmp,
 .defb,
 .freset,
@@ -641,8 +619,11 @@ button {
   cursor: pointer;
   min-width: 0;
 }
-.row:hover {
-  background: var(--surface);
+/* only where there is a mouse: on a touch screen :hover sticks to the last tapped item */
+@media (hover: hover) {
+  .row:hover {
+    background: var(--surface);
+  }
 }
 .row.editing {
   background: var(--surface);
@@ -697,22 +678,6 @@ button {
   margin-left: 0.35rem;
   vertical-align: middle;
 }
-.tag.g-suggested {
-  border-style: dashed;
-}
-.tag.g-shortlist {
-  border-color: var(--accent);
-  border-width: 2px;
-  color: var(--ink);
-}
-.tag.g-evsuv {
-  border-color: var(--f-ev);
-  color: var(--ink);
-}
-.tag.g-lineup {
-  border-color: var(--muted);
-  color: var(--ink);
-}
 .chips .more {
   border-style: dashed;
   color: var(--muted);
@@ -721,23 +686,6 @@ button {
   margin: -0.2rem 0 0.7rem;
   font-size: var(--fs-xs);
   color: var(--muted);
-}
-.tag.g-fun {
-  border-style: dotted;
-  border-color: var(--ink);
-  color: var(--ink);
-}
-.tag.g-us {
-  border-color: var(--f-petrol);
-  color: var(--ink);
-}
-.tag.g-kr {
-  border-color: var(--f-hybrid);
-  color: var(--ink);
-}
-.tag.g-popular {
-  border-color: var(--f-phev);
-  color: var(--ink);
 }
 .tag.perf {
   font-variant-numeric: tabular-nums;
@@ -1475,9 +1423,6 @@ a.est:hover {
 .pane[hidden] {
   display: none;
 }
-.linkbtn {
-  color: var(--ink);
-}
 .cmpEmpty {
   padding: 2rem 0;
 }
@@ -1831,9 +1776,6 @@ a.est:hover {
   .pane {
     padding-top: 1rem;
   }
-  .intro .lede {
-    display: none;
-  }
 }
 
 #radarBig {
@@ -2020,24 +1962,6 @@ svg.hovering .ln.hi {
   border: 1px dashed var(--line);
   border-radius: var(--r-md);
 }
-
-/* editor */
-.ehead {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-}
-.ehead h2 {
-  margin: 0;
-}
-.ehead .acts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
 .how {
   margin-top: 1rem;
   border-top: 1px solid var(--line);
@@ -2150,11 +2074,6 @@ h2 .hq {
   color: var(--ink);
   font-weight: 600;
   margin-right: 0.3rem;
-}
-.gbonote {
-  margin: 0.35rem 0 0;
-  font-size: var(--fs-xs);
-  line-height: 1.35;
 }
 .how .howsum {
   margin: 1rem 0 0;
@@ -2563,9 +2482,6 @@ summary h2 > .i.hi {
     justify-self: start;
   }
 }
-.hlink {
-  color: var(--accent);
-}
 @media (max-width: 899px) {
   .bhead {
     margin-top: 0;
@@ -2963,25 +2879,6 @@ summary h2 > .i.hi {
 .fdone .btn[hidden] {
   display: none;
 }
-.yrsrow {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 2.6rem;
-}
-.yrsrow input[type="range"] {
-  flex: 1 1 auto;
-  min-width: 0;
-  accent-color: var(--ink);
-  height: 28px;
-}
-.yrsrow output {
-  flex: none;
-  min-width: 4.6rem;
-  text-align: right;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-}
 .ftop {
   display: flex;
   margin: -0.2rem 0 0.5rem;
@@ -3316,21 +3213,7 @@ summary h2 > .i.hi {
 .prefs .field select {
   text-align: left;
 }
-.curpick {
-  display: inline-flex;
-}
-.curpick .field {
-  padding: 0 0.5rem;
-}
-.curpick select {
-  padding: 0.4rem 1.2rem 0.4rem 0;
-  font-size: var(--fs-sm);
-  text-align: left;
-}
 @media (max-width: 699px) {
-  .setbar .curpick {
-    flex: none;
-  }
   .segs {
     flex-wrap: nowrap;
     width: 100%;
@@ -4787,12 +4670,6 @@ button.fbhead {
   padding: 0.45rem 0.7rem;
   min-width: 2.2rem;
 }
-.pkform .segu {
-  align-self: center;
-  padding: 0 0.5rem 0 0.2rem;
-  color: var(--muted);
-  font-size: var(--fs-xs);
-}
 .pklist {
   list-style: none;
   margin: 0;
@@ -4817,8 +4694,11 @@ button.fbhead {
   padding: 0.55rem 0;
   cursor: pointer;
 }
-.pkrow:hover .nm {
-  color: var(--accent);
+/* only where there is a mouse: on a touch screen :hover sticks to the last tapped item */
+@media (hover: hover) {
+  .pkrow:hover .nm {
+    color: var(--accent);
+  }
 }
 .pkn {
   flex: none;
@@ -5130,14 +5010,6 @@ button.fbhead {
     flex: 1 1 auto;
     min-width: 0;
   }
-  /* the two picture links on one line */
-  .verdict .vlong {
-    display: none;
-  }
-  .verdict .vimg {
-    gap: 0 1.1rem;
-    white-space: nowrap;
-  }
   .verdict .vimg .linkb {
     min-height: 36px;
   }
@@ -5327,6 +5199,220 @@ button.fbhead {
   }
   /* the unit is in the field below and in the group name, so the chips fit 320 px */
   #kmSeg .kmt {
+/* ---- Mobile First: catalogue audit, 20 Dec 2026 ---- */
+/* the whole row opens the card, the price on the right included */
+.list li.mrow {
+  position: relative;
+}
+.list li.mrow .row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.list li.mrow .price {
+  pointer-events: none;
+}
+.fapplied[hidden] {
+  display: none;
+}
+@media (min-width: 700px) {
+  /* on wide screens the filters are always open beside the list */
+  .fapplied {
+    display: none;
+  }
+}
+@media (max-width: 699px) {
+  /* chosen filters under the search box, a tap removes one */
+  .fapplied {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0.5rem -1rem 0 0;
+    padding: 0 1rem 0.1rem 0;
+  }
+  .fapplied::-webkit-scrollbar {
+    display: none;
+  }
+  .fapplied button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 36px;
+    padding: 0 0.55rem 0 0.75rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .fapplied button .i {
+    width: 1em;
+    height: 1em;
+    color: var(--muted);
+  }
+  /* while searching, results come straight under the search box, above the keyboard */
+  body.searching #myCar,
+  body.searching #pick {
+    display: none;
+  }
+  /* the ✕ in the search box already clears it; the link under the count stays only when filters are on too */
+  body.searching:not(.filtered) .lhead .freset {
+    display: none;
+  }
+  /* the invitation talks about the car card, so it waits until one was opened */
+  .mycar.invite.wait {
+    display: none;
+  }
+  /* second line of a model: years, body and fuels, without a cut-off word */
+  .list .row .meta .cla {
+    display: none;
+  }
+  .list .row .meta .fmany .fnm,
+  .list .row .meta .fmany .fsep {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .list .row .meta .fmany .fu {
+    margin-right: 0.15rem;
+  }
+  /* filter sheet: each label above its chips, and the chips wrap, so no choice hides past the edge; brands still scroll */
+  .bside .chips:not(#brandFilter) {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    margin-right: 0;
+    padding-right: 0;
+  }
+  .bside .chips:not(#brandFilter) > .lbl {
+    flex-basis: 100%;
+  }
+  .bside .fhint {
+    display: none;
+  }
+}
+@media (max-width: 699px) and (pointer: coarse) {
+  /* sort menu: 16px so iOS does not zoom in, and a full finger's height */
+  .bsort select {
+    min-height: 44px;
+    font-size: 16px;
+    padding-left: 0.6rem;
+    padding-right: 0.3rem;
+  }
+  .qhelp {
+    width: 40px;
+    height: 40px;
+  }
+  .mycar.invite [data-mine-hide] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: -0.6rem -0.75rem -0.6rem 0;
+  }
+}
+/* ---- card after the Mobile First audit (Dec 2026) ---- */
+/* the heading on two lines: model and year, then version and generation */
+#dtTitle .dtsub {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--muted);
+}
+/* «Схожі авто»: the purchase price under the cost per year, so the meta line no longer cuts it off */
+.dt .simlist .price small.buy {
+  display: block;
+  margin: 0.1rem 0 0;
+  text-align: right;
+}
+.ychart .lbl .lowk {
+  color: var(--f-hybrid);
+  font-weight: 600;
+}
+@media (max-width: 699px) {
+  /* the year chart: on a phone the cost under each year is shown only for the picked year and the cheapest one;
+     the others stay in place (and are read by a screen reader) but are not painted, nine near-equal numbers were noise */
+  .ybars button:not(.low):not([aria-pressed="true"]) em {
+    color: transparent;
+  }
+  /* a hint for a keyboard, and 16 px so that iOS Safari does not zoom the page when the field gets the cursor */
+  .dttags .thint {
+    display: none;
+  }
+  #dtTags {
+    font-size: 16px;
+  }
+}
+
+/* ---- «Порівняння» after the Mobile First audit (Dec 2026) ---- */
+/* group headings of the detailed table stay at the left edge while the table scrolls sideways */
+.cmp tr.sec td {
+  position: static;
+}
+.cmp tr.sec td > span {
+  position: sticky;
+  left: 0.9rem;
+}
+.cmp .snm {
+  display: none;
+}
+.cmpmore {
+  margin: -0.4rem 0 0.5rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.cmpwrap.more {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 2.5rem);
+  mask-image: linear-gradient(to left, transparent, #000 2.5rem);
+}
+/* the verdict: one headline, the reasons under «Чому так» (open on a computer) */
+.verdict .vwhy {
+  display: block;
+  margin-top: 0.3rem;
+}
+.verdict .vwhy summary {
+  display: inline-block;
+  cursor: pointer;
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  list-style: none;
+  padding: 0.5rem 0;
+}
+.verdict .vwhy summary::-webkit-details-marker {
+  display: none;
+}
+.verdict .vwhy summary::after {
+  content: " ›";
+}
+.verdict .vwhy[open] summary {
+  display: none;
+}
+.rshow {
+  display: none;
+}
+@media (max-width: 699px) {
+  .cmp .lnm {
+    display: none;
+  }
+  .cmp .snm {
+    display: inline;
+  }
+  .rshow {
+    display: inline-block;
+    min-height: 44px;
+    font-size: var(--fs-sm);
+  }
+  .rpanel:not(.open) .rbig,
+  .rpanel:not(.open) .radars {
     display: none;
   }
 }

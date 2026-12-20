@@ -1,7 +1,7 @@
 # Публікує тестову копію сайту на Cloudflare Pages: гілку develop на dev.tachkometr.com.ua.
 # Прод (main) і далі публікує pages.yml на GitHub Pages. Схема гілок і релізів: DEVELOPING.md, «Середовища й релізи».
 #
-# Збирається так само, як прод (сторінки моделей, рейтинг), лише без картинок для прев'ю, а scripts/mark_env.py
+# Збирається так само, як прод (сторінки моделей, рейтинг — обов'язкові), лише без картинок для прев'ю, а scripts/mark_env.py
 # додає мітку DEV, закриває копію від Google і вимикає або перенаправляє лічильник відвідувань.
 #
 # Потрібно один раз (Settings → Secrets and variables → Actions):
@@ -47,8 +47,8 @@ jobs:
         run: |
           mkdir _site
           git archive HEAD | tar -x -C _site
+      # обов'язкові, як і на проді (pages.yml): збій тут видно на dev ще до релізу
       - name: Сторінки моделей і рейтинг
-        continue-on-error: true
         run: |
           node scripts/build_model_pages.js --out _site --base "https://${{ steps.env.outputs.host }}/"
           rm -f _site/auto/og-data.json

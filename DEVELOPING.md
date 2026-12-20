@@ -29,6 +29,8 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 - **Випустити реліз:** перевірити dev.tachkometr.com.ua, потім PR `develop` → `main`. Після злиття `release.yml` ставить тег за датою (`v2026.12.20`, другий того ж дня — `v2026.12.20.2`), створює GitHub Release зі списком PR і перезапускає публікацію, щоб версія з'явилась у підвалі сайту.
 - **Термінова правка проду:** гілка `hotfix/…` від `main` → PR у `main` (теж стає релізом), потім той самий коміт — у `develop` (`git cherry-pick`), щоб правка не загубилась.
 - У `main` напряму нічого не зливаємо, лише за схемою вище.
+- Прод змінюється лише так. Гілка за замовчуванням у репозиторії — `develop`, а GitHub бере `schedule` і `workflow_run` саме з неї, тому щогодинна публікація винесена в `pages-trigger.yml`: він лише запускає `pages.yml --ref main`, тож прод збирається з коду й за версією `pages.yml` з `main`. Правка `pages.yml` на `develop` дійде до проду лише з релізом.
+- Сторінки моделей і рейтинг у збірці обов'язкові (на них ведуть «Поділитися» й підвал): якщо збірка впаде, публікація зупиниться й лишиться попередня версія сайту. Картинки для прев'ю — ні: без них сайт публікується з попередженням.
 
 Тестова копія позначена плашкою DEV вгорі сторінки, закрита від пошуковиків (`noindex`, `robots.txt`, `X-Robots-Tag`), а відвідування там або не рахуються, або йдуть в окремий сайт GoatCounter (змінна `GOATCOUNTER_DEV`). Усе це робить `scripts/mark_env.py` під час збірки, у репозиторії нічого не змінюється. Що налаштувати один раз (Cloudflare, DNS) — на початку `env-deploy.yml`.
 
@@ -50,7 +52,7 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 | Перевірка розрахунку | `tests/*.test.js`, `tests/lib/`, `tests/fixtures/` | руками; див. [tests/README.md](tests/README.md) |
 | Перевірки інтерфейсу в браузері (Playwright) | `tests/ui/`, `playwright.config.js`, `package.json` | руками; див. [tests/ui/README.md](tests/ui/README.md) |
 | Схема даних | `data/schema.json`, [data/SCHEMA.md](data/SCHEMA.md) | руками; перевіряє `scripts/validate_data.py` |
-| CI | `.github/workflows/check.yml` (дані й розрахунок), `ui.yml` (браузер), `site-data.yml` (перезбирає `cars.min.json`), `snapshots.yml` (оновлює знімки екрана, запуск вручну), `pages.yml` (публікує сайт на Pages після змін у `main` і щогодини, зі статистикою для віджета) | руками |
+| CI | `.github/workflows/check.yml` (дані й розрахунок), `ui.yml` (браузер), `site-data.yml` (перезбирає `cars.min.json`), `snapshots.yml` (оновлює знімки екрана, запуск вручну), `pages.yml` (публікує прод на Pages з `main`, зі статистикою для віджета), `pages-trigger.yml` (щогодини й після бота запускає `pages.yml` з `main`), `env-deploy.yml` (dev), `release.yml` (тег і реліз) | руками |
 | Сторінки моделей для Google і прев’ю в месенджерах (`auto/<модель>/`, картинка `og.png`, `sitemap.xml`) | у репозиторії немає, **збирає** `.github/workflows/pages.yml`: `scripts/build_model_pages.js` (суми з `calc()` з налаштуваннями за замовчуванням), `scripts/render_og_images.js` (Playwright), стиль `model-pages.css` | скриптами; локально: `node scripts/build_model_pages.js --out /tmp/site`. Адреси бере з `modelSlug()` в `app.js`, тож «Поділитися» в картці веде на ту саму сторінку (`auto/<модель>/?car=<id>&s=car`) |
 | Рейтинг вартості володіння (`rating/`) | лише на сайті, не в репозиторії | **збирається** `scripts/build_rating.js` у `pages.yml` на кожну публікацію, тож числа завжди за поточними цінами; локально `make rating` |
 | Статистика відвідувань для віджета на телефоні | `stats/traffic.json` лише на сайті, не в репозиторії | **збирається** `scripts/goatcounter_stats.py` у `pages.yml` щогодини (потрібен секрет `GOATCOUNTER_KEY`) |
@@ -77,7 +79,7 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
    ```
    Головні: довідники (`FUELS`, `TYPES` …) на початку, `DEFAULTS` (значення за замовчуванням), `calc()` у розділі «model» (розрахунок вартості), «car data» (читання `cars.min.json`/`cars.csv`),
    «persistence» (`localStorage`), «filtering»/«search», «ranking», «charts», «settings», «tabs», «first-visit tour».
-6. Останній `<script>`: лічильник відвідувань GoatCounter, лише на `tachkometr.com.ua` (і старій `volovyks.github.io`).
+6. Останній `<script>`: лічильник відвідувань GoatCounter, лише на `tachkometr.com.ua`.
 
 Дані сайт вантажить сам (`fetch`): спершу `defaults.json` і `cars.min.json`, якщо той недоступний — `cars.csv`.
 Тому сайт не відкривається через `file://`, лише через сервер (`make serve`).
