@@ -5199,6 +5199,9 @@ button.fbhead {
   }
   /* the unit is in the field below and in the group name, so the chips fit 320 px */
   #kmSeg .kmt {
+    display: none;
+  }
+}
 /* ---- Mobile First: catalogue audit, 20 Dec 2026 ---- */
 /* the whole row opens the card, the price on the right included */
 .list li.mrow {
