@@ -4749,6 +4749,17 @@ body.howscreen #how > :not(summary) {
 .fold.shut > .fbody {
   display: none;
 }
+.fold {
+  scroll-margin-top: 4.5rem;
+}
+.fclose {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  margin-top: 0.6rem;
+  font-size: var(--fs-sm);
+}
 /* folded profile: one row per car, six percentile numbers with a bar under each (100 = better than every car in the catalogue) */
 .rsum {
   display: grid;

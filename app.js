@@ -6218,12 +6218,23 @@
   document.querySelectorAll(".ftog").forEach(function (b) {
     applyFold(b, !!foldState()[b.dataset.fold]);
   });
+  // the whole heading row toggles (not only the words), and an opened section has «Згорнути» at its end too:
+  // a chart on a phone is taller than the screen, and its heading is out of sight by the time one has read it
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest(".ftog");
+    var t = e.target.closest ? e.target : e.target.parentNode;
+    if (!t || !t.closest || t.closest(".hq")) return;
+    var b = t.closest(".ftog"),
+      end = t.closest("[data-fold-close]");
+    if (!b) {
+      var h = t.closest(".fold > h2");
+      if (h) b = h.querySelector(".ftog");
+      else if (end) b = end.closest(".fold").querySelector(".ftog");
+    }
     if (!b) return;
-    var k = b.dataset.fold,
+    var pn = b.closest(".fold"),
+      k = b.dataset.fold,
       st = Object.assign({}, foldState()),
-      shut = !b.closest(".fold").classList.contains("shut");
+      shut = !pn.classList.contains("shut");
     applyFold(b, shut);
     if (shut) st[k] = 1;
     else delete st[k];
@@ -6235,6 +6246,9 @@
       if (k === "radar") renderRadar(lastResults);
       else if (k === "cum") renderCumulative(lastResults);
     }
+    // folded from its end: the heading may now be above the screen, so bring it back into view
+    if (shut && pn.getBoundingClientRect().top < 0) pn.scrollIntoView({ block: "start", behavior: glide() });
+    if (end) b.focus();
   });
   function renderRadar(results) {
     var sel = sortCars(selectedCars(), results),

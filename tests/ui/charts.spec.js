@@ -62,6 +62,13 @@ test.describe("графіки порівняння", () => {
     await expect(tog("star")).toHaveAttribute("aria-expanded", "false");
     await tog("star").click();
     await expect(page.locator("#starCmp table.cmp")).toBeVisible();
+    // згортається й шевроном праворуч у заголовку, і кнопкою «Згорнути» в кінці розділу
+    await page.locator("#starPanel > h2 > .chev").click();
+    await expect(tog("star")).toHaveAttribute("aria-expanded", "false");
+    await page.locator("#cumPanel [data-fold-close]").click();
+    await expect(tog("cum")).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator("#cumChart")).toBeHidden();
+    await expect(tog("cum")).toBeInViewport();
   });
 
   test("без авто графіки порожні", async ({ page }) => {
