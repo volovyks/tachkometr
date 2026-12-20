@@ -2932,7 +2932,13 @@ summary h2 > .i.hi,
 .how.panel > :not(summary) {
   max-width: 74ch;
 }
+/* the chevron sits at the right edge of the panel, as on the folding sections of the comparison, whether the title wraps or not */
+.adv > summary h2 {
+  flex: 1 1 100%;
+}
 .adv > summary h2::after {
+  margin-left: auto;
+  flex: none;
   content: "";
   width: 0.45em;
   height: 0.45em;
@@ -3245,7 +3251,7 @@ summary h2 > .i.hi,
   flex: 0 1 auto;
 }
 .settings .f.inl > .field {
-  flex: 0 0 7.5rem;
+  flex: 0 0 9rem; /* fits «11 330 грн/міс» */
   box-sizing: border-box;
 }
 .settings .f.inl > .defb {

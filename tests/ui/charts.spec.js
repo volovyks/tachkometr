@@ -23,6 +23,16 @@ test.describe("comparison charts", () => {
     await expect(tip.locator(".tr")).toHaveCount(3);
   });
 
+  test("«Скільки грошей забере авто»: axis labels in hryvnia fit inside the chart", async ({ page }) => {
+    await openApp(page, { unfold: true, storage: savedWith(["octavia", "tesla3", "logan"]), hash: "#compare" });
+    await expect(page.locator("#cumChart .grid text").first()).toContainText("грн");
+    const lefts = await page.locator("#cumChart").evaluate((svg) => {
+      const l = svg.getBoundingClientRect().left;
+      return [...svg.querySelectorAll(".grid text")].map((t) => t.getBoundingClientRect().left - l);
+    });
+    expect(Math.min(...lefts), "a label starts left of the chart").toBeGreaterThanOrEqual(0);
+  });
+
   test("spec profile: a large radar, labels and a small profile for every car", async ({ page }) => {
     await openApp(page, { storage: savedWith(["octavia", "tesla3"]), hash: "#compare" });
     await expect(page.locator("#radarBig")).not.toBeEmpty();
