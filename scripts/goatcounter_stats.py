@@ -1,6 +1,6 @@
 """Зведення відвідувань сайту з GoatCounter для віджета на телефоні: stats/traffic.json.
 
-Запускає GitHub Action .github/workflows/traffic.yml щогодини. Ключ API береться зі змінної GOATCOUNTER_KEY
+Запускає GitHub Action .github/workflows/pages.yml щогодини, і файл іде лише на сайт, не в репозиторій. Ключ API береться зі змінної GOATCOUNTER_KEY
 (секрет репозиторію) і нікуди не записується. У файл потрапляють лише агреговані числа.
 
 Періоди (за Києвом): d — сьогодні, w — останні 7 днів, m — останні 30 днів, усі разом із сьогодні.
@@ -77,8 +77,9 @@ CAR_PARTS = re.compile(r"\s*\([^)]*\)|\s*\b(4Motion|xDrive|quattro|AWD)\b")
 
 def get(path):
     headers = {"Content-Type": "application/json"}
-    if os.environ.get("GOATCOUNTER_KEY"):
-        headers["Authorization"] = "Bearer " + os.environ["GOATCOUNTER_KEY"]
+    key = re.sub(r"^\s*(Authorization:\s*)?(Bearer\s+)?", "", os.environ.get("GOATCOUNTER_KEY", ""), flags=re.I).strip()  # pasted with a prefix or a newline
+    if key:
+        headers["Authorization"] = "Bearer " + key
     for attempt in range(6):
         time.sleep(1)  # the API allows only a few requests a second
         try:
@@ -86,7 +87,8 @@ def get(path):
                 return json.load(reply)
         except urllib.error.HTTPError as error:
             if error.code != 429:
-                raise
+                # GoatCounter's own words help: 401 or 404 means that the key is wrong or lacks "read statistics"
+                raise SystemExit("GoatCounter %s on %s: %s" % (error.code, path.split("?")[0], error.read(300).decode("utf-8", "replace")))
             time.sleep(5 * (attempt + 1))
     raise SystemExit("GoatCounter: too many requests")
 

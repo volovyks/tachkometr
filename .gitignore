@@ -2,3 +2,5 @@ __pycache__/
 node_modules/
 tests/ui/report/
 tests/ui/results/
+stats/
+_site/

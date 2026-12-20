@@ -1,0 +1,52 @@
+# Публікує сайт на GitHub Pages: після кожної зміни в main і щогодини.
+# Щогодинна збірка додає до сайту свіже зведення відвідувань stats/traffic.json, яке читає віджет «Трафік ТачкоМетра»
+# на телефоні (https://volovyks.github.io/tachkometr/stats/traffic.json). У репозиторій статистика не потрапляє: її немає в коді й історії.
+# Ключ GoatCounter — секрет GOATCOUNTER_KEY (Settings → Secrets and variables → Actions). Без нього, або коли API не відповідає,
+# сайт однаково публікується, а файл статистики лишається той, що вже був на сайті.
+# Потрібно: Settings → Pages → Build and deployment → Source: GitHub Actions.
+name: Сайт на Pages
+on:
+  push:
+    branches: [main]
+  workflow_run: # коміти бота (cars.min.json) не запускають push-подій, тому ще й після його збірки
+    workflows: ["Build cars.min.json"]
+    types: [completed]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Файли сайту (усе, що в репозиторії, як і раніше)
+        run: |
+          mkdir _site
+          git archive HEAD | tar -x -C _site
+      - name: Статистика з GoatCounter
+        env:
+          GOATCOUNTER_KEY: ${{ secrets.GOATCOUNTER_KEY }}
+        run: |
+          mkdir -p _site/stats
+          if [ -n "$GOATCOUNTER_KEY" ] && python3 scripts/goatcounter_stats.py _site/stats/traffic.json; then exit 0; fi
+          echo "::warning::Статистика не оновилась: лишаю ту, що вже на сайті"
+          curl -fsSL -o _site/stats/traffic.json https://volovyks.github.io/tachkometr/stats/traffic.json || rm -f _site/stats/traffic.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
