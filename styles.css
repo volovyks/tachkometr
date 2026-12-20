@@ -2157,7 +2157,6 @@ summary h2 > .i.hi {
 .btn.ib,
 .linkb.ib,
 .fbtab,
-.fbhead,
 .copy.ib {
   display: inline-flex;
   align-items: center;
@@ -2551,28 +2550,33 @@ summary h2 > .i.hi {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
-.fbtab[hidden],
-.fbhead[hidden] {
+.fbtab[hidden] {
   display: none;
 }
-.fbhead {
-  display: none;
-}
+
+/* one «Встановити» and one «Відгук» for every screen: on a phone they are round icons in the top-right corner */
 @media (max-width: 699px) {
-  .fbtab,
   .brand-end {
-    display: none;
+    position: absolute;
+    top: calc(0.6rem + 18px);
+    right: 1rem;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 0.5rem;
   }
-  .fbhead {
-    display: inline-block;
-    margin-top: 0.45rem;
-    padding: 0.25rem 0.7rem;
-    border: 1px solid var(--brand-outline);
-    border-radius: var(--r-pill);
+  .brand .fbtab {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    margin: 0;
+    padding: 0.3rem 0.55rem;
+    border-color: var(--brand-outline);
     color: var(--brand-ink);
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    text-decoration: none;
+    font-size: var(--fs-lg);
+    line-height: 1;
+  }
+  .brand .fbtab .fbt {
+    display: none;
   }
 }
 .list li.starred {
@@ -2919,28 +2923,7 @@ summary h2 > .i.hi {
 .fdone .btn[hidden] {
   display: none;
 }
-.ftop {
-  display: flex;
-  margin: -0.2rem 0 0.5rem;
-}
-.ftop:has(.fclear[hidden]) {
-  display: none;
-}
-.fclear {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 0.5rem 0.8rem;
-  border-radius: var(--r-pill);
-  font-weight: 600;
-  background: var(--surface);
-}
-.fclear[hidden] {
-  display: none;
-}
+
 .field .sfi {
   color: var(--muted);
   margin-right: 0.4rem;
@@ -2949,11 +2932,7 @@ summary h2 > .i.hi {
   width: 1em;
   height: 1em;
 }
-.fclear .xi {
-  width: 1.05em;
-  height: 1.05em;
-  flex: none;
-}
+
 .setbar {
   display: flex;
   align-items: center;
@@ -2986,10 +2965,7 @@ summary h2 > .i.hi {
   height: 1.15em;
   flex: none;
 }
-#fbWrap:not([hidden]) {
-  display: block;
-  margin-top: 0.3rem;
-}
+
 /* choices share one look: a pill track with the chosen option filled (years, km, toggles); typed values stay in square fields */
 .segs {
   display: inline-flex;
@@ -3496,24 +3472,11 @@ summary h2 > .i.hi {
   .brand-txt {
     padding-right: 3.4rem;
   }
-  .fbhead .fbt {
-    display: none;
-  }
-  .fbhead {
-    padding: 0.3rem 0.55rem !important;
-    font-size: var(--fs-lg) !important;
-    line-height: 1;
-  }
+
   .brand-in {
     row-gap: 0;
   }
-  .fbhead {
-    position: absolute;
-    top: calc(0.6rem + 18px);
-    right: 1rem;
-    transform: translateY(-50%);
-    margin: 0 !important;
-  }
+
   /* 2 compact search bar */
   .bside > h2 {
     display: none;
@@ -3781,9 +3744,7 @@ summary h2 > .i.hi {
     flex-basis: auto;
     margin: 0 0.2rem 0 0;
   }
-  .ftop {
-    display: none !important;
-  }
+
   .bside {
     position: sticky;
     top: 0;
@@ -4314,8 +4275,7 @@ summary h2 > .i.hi {
   }
 }
 /* ---- installable app: «Встановити застосунок», the iPhone how-to, the new-version notice ---- */
-button.fbtab,
-button.fbhead {
+button.fbtab {
   font-family: inherit;
   background-color: transparent;
   cursor: pointer;
@@ -4323,23 +4283,18 @@ button.fbhead {
 button.fbtab {
   line-height: inherit;
 }
-button.fbhead {
-  line-height: 1;
-}
+
 .brand-end {
   gap: 0.5rem;
 }
-.insttab[hidden],
-.insthead[hidden] {
+.insttab[hidden] {
   display: none !important;
 }
 @media (max-width: 699px) {
   .brand {
     position: relative;
   }
-  .insthead {
-    right: 4.1rem !important;
-  }
+
   body.caninstall .brand-txt {
     padding-right: 6.6rem;
   }
@@ -4860,7 +4815,6 @@ button.fbhead {
     line-height: 2;
   }
   #showMore,
-  .fbhead,
   .dt .copy,
   #pkStar,
   #tourAgain,
