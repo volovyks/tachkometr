@@ -7924,7 +7924,8 @@
         install(b);
       });
     });
-    // A returning visitor on a phone is asked once, in a bar at the bottom: «Встановити ТачкоМетр на телефон?»
+    // A returning visitor on a phone is asked in a bar at the bottom: «Встановити ТачкоМетр на телефон?»
+    // First on the second visit, then again every tenth visit after the last ask (the mark keeps that visit's number)
     var NUDGE = "car-true-cost-v4-instnudge",
       visits = 0;
     try {
@@ -7940,7 +7941,8 @@
         if (!b.hidden && b.offsetParent) btn = b;
       });
       try {
-        if (!btn || visits < 2 || localStorage.getItem(NUDGE)) return;
+        var last = +localStorage.getItem(NUDGE) || 0;
+        if (!btn || visits < 2 || (last && visits - last < 10)) return;
       } catch (e) {
         return;
       }
@@ -7950,7 +7952,7 @@
         return;
       }
       try {
-        localStorage.setItem(NUDGE, "1");
+        localStorage.setItem(NUDGE, String(visits));
       } catch (e) {}
       var u = document.createElement("div");
       u.id = "instnote";
