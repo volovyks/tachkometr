@@ -8427,12 +8427,17 @@
       tourFocus(tip);
       return;
     }
+    // inside the card the tip stays within the card's edges: Safari clips what pokes out of a dialog, even a fixed element
+    var host = tour.el.parentNode,
+      hb = host && host.tagName === "DIALOG" ? host.getBoundingClientRect() : null,
+      L = hb ? Math.max(0, hb.left) : 0,
+      Rt = hb ? Math.min(W, hb.right) : W;
     var a = boxes[boxes.length - 1],
       cx = (a.l + a.r) / 2,
       gap = 16,
       below = a.b + gap + th <= H - 8,
       above = a.t - gap - th >= 8;
-    var x = Math.min(Math.max(12, cx - tw / 2), W - tw - 12),
+    var x = Math.min(Math.max(L + 12, cx - tw / 2), Rt - tw - 12),
       y,
       cls;
     if (below) {
@@ -8444,8 +8449,8 @@
     } else {
       cls = "float";
       y = Math.min(Math.max(8, a.t), H - th - 8); // a short screen: the tip goes beside the target, or over the bottom edge when there is no room at all
-      if (a.r + gap + tw <= W - 8) x = a.r + gap;
-      else if (a.l - gap - tw >= 8) x = a.l - gap - tw;
+      if (a.r + gap + tw <= Rt - 8) x = a.r + gap;
+      else if (a.l - gap - tw >= L + 8) x = a.l - gap - tw;
       else y = H - th - 12;
     }
     tip.className = "tour-tip " + cls;
