@@ -93,44 +93,6 @@ test.describe("застосунок", () => {
     await ctx.close();
   });
 
-  test("на телефоні пропонує встановити з другого відкриття, а далі кожне десяте", async ({ browser }, testInfo) => {
-    test.skip(testInfo.project.name !== "phone", "лише телефон");
-    const ctx = await browser.newContext({ ...testInfo.project.use, userAgent: "Mozilla/5.0 (Android 15; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0" });
-    const page = await ctx.newPage();
-    await openApp(page);
-    await page.evaluate(() => window.__TM_INSTALL_NUDGE__());
-    await expect(page.locator("#instnote")).toHaveCount(0); // the first visit: not yet
-    await page.evaluate(() => {
-      sessionStorage.removeItem("tm-visit"); // as if the site were opened again another day
-    });
-    await page.reload();
-    await expect(page.locator("#coverage")).toContainText("У каталозі", { timeout: 20_000 });
-    await page.evaluate(() => window.__TM_INSTALL_NUDGE__());
-    const note = page.locator("#instnote");
-    await expect(note).toBeVisible();
-    await expect(note).toContainText("Встановити ТачкоМетр на телефон?");
-    await note.getByRole("button", { name: "Встановити" }).click();
-    await expect(note).toBeHidden();
-    await expect(page.locator("#installHint")).toBeVisible();
-    // not on the next visit
-    await page.evaluate(() => sessionStorage.removeItem("tm-visit"));
-    await page.reload();
-    await expect(page.locator("#coverage")).toContainText("У каталозі", { timeout: 20_000 });
-    await page.evaluate(() => window.__TM_INSTALL_NUDGE__());
-    await expect(page.locator("#instnote")).toHaveCount(0);
-    // but again ten visits after the last ask (the 2nd → the 12th)
-    await page.evaluate(() => {
-      localStorage.setItem("car-true-cost-v4-visits", "11");
-      sessionStorage.removeItem("tm-visit");
-    });
-    await page.reload();
-    await expect(page.locator("#coverage")).toContainText("У каталозі", { timeout: 20_000 });
-    await page.evaluate(() => window.__TM_INSTALL_NUDGE__());
-    await expect(page.locator("#instnote")).toBeVisible();
-    expect(await page.evaluate(() => localStorage.getItem("car-true-cost-v4-instnudge"))).toBe("12");
-    await ctx.close();
-  });
-
   test("у Chrome кнопка з’являється, лише коли браузер пропонує встановлення, і відкриває його вікно", async ({ page }, testInfo) => {
     test.skip(isIphone(testInfo), "на iPhone немає пропозиції встановлення");
     await openApp(page);
@@ -144,23 +106,6 @@ test.describe("застосунок", () => {
     await expect(page.locator("#installHint")).toBeHidden();
   });
 
-  test("коли сайт оновився, відкрита сторінка пропонує оновитися", async ({ page }) => {
-    await openApp(page);
-    const html = await (await page.request.get("/")).text();
-    // nothing changed: no notice
-    await page.evaluate(() => window.__TM_CHECK_UPDATE__());
-    await page.waitForTimeout(500);
-    await expect(page.locator("#updnote")).toHaveCount(0);
-    // a new app.js on the server
-    await page.route(/\/$/, (r) => r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: html.replace(/app\.js\?v=[0-9a-f]+/, "app.js?v=0000beef") }));
-    await page.evaluate(() => window.__TM_CHECK_UPDATE__());
-    const note = page.locator("#updnote");
-    await expect(note).toBeVisible();
-    await expect(note).toContainText("Вийшла нова версія");
-    await expect(note.getByRole("button", { name: "Оновити" })).toBeVisible();
-    await note.getByRole("button", { name: "Закрити" }).click();
-    await expect(note).toBeHidden();
-  });
 });
 
 test.describe("без інтернету", () => {

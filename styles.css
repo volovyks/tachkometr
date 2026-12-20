@@ -534,49 +534,6 @@ button {
 .loaderr .btn {
   margin-top: 0.6rem;
 }
-.undo {
-  position: fixed;
-  left: 50%;
-  bottom: 1.25rem;
-  transform: translateX(-50%);
-  z-index: 70;
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  max-width: calc(100vw - 1.5rem);
-  box-sizing: border-box;
-  padding: 0.6rem 0.6rem 0.6rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: var(--shadow-pop);
-  font-size: var(--fs-md);
-}
-.undo[hidden] {
-  display: none;
-}
-.undo .ut {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.undo .linkb {
-  flex: none;
-  min-height: 36px;
-  padding: 0 0.5rem;
-  font-weight: 700;
-  color: var(--accent);
-}
-@media (max-width: 699px) {
-  .undo {
-    bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px));
-    left: 0.75rem;
-    right: 0.75rem;
-    transform: none;
-  }
-}
 .lempty {
   margin: 0.2rem 0 0.6rem;
 }
@@ -1448,17 +1405,6 @@ a.est:hover {
 }
 .cmpEmpty {
   padding: 2rem 0;
-}
-.sharednote {
-  grid-column: 1 / -1;
-  padding: 0.6rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  font-size: var(--fs-md);
-}
-.sharednote[hidden] {
-  display: none;
 }
 .cmpbar {
   grid-column: 1 / -1;
@@ -4274,15 +4220,6 @@ button.fbtab {
 }
 .insthx:hover {
   color: var(--ink);
-}
-.undo .updx {
-  min-width: 40px;
-  padding: 0;
-  color: var(--muted);
-}
-.instnote .ut,
-.movednote .ut {
-  white-space: normal;
 }
 .fdot {
   display: inline-block;
