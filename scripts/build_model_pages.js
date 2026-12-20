@@ -257,7 +257,7 @@ function page({ title, desc, url, img, imgAlt, crumbs, body, depth }) {
 <main>
 ${body}
 </main>
-<footer>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні, ціни пального й курси валют станом на ${asOf} року. Перед покупкою перевіряйте конкретне авто. <a href="${up}#how-what">Як ми рахуємо</a> · <a href="${BASE}auto/">Усі моделі</a></footer>
+<footer>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні, ціни пального й курси валют станом на ${asOf} року. Перед покупкою перевіряйте конкретне авто. <a href="${up}#how-what">Як ми рахуємо</a> · <a href="${BASE}auto/">Усі моделі</a> · <a href="${BASE}rating/">Рейтинг 2027</a></footer>
 <script>
 (function(){
 // a link to one version (…/?car=<id> or #car=<id>) opens that version in the calculator
@@ -338,7 +338,7 @@ function modelPage(x) {
 <h1>${esc(x.name)}: скільки коштує на рік</h1>
 <p class="sent" data-sent hidden>Вам надіслали <b></b>: <strong data-sent-sum></strong> з усім, якщо проїжджати ${kmS}&nbsp;км на рік. <a data-app href="${appUrl(c.id)}">Порахувати під себе</a>. Нижче — уся модель.</p>
 <script type="application/json" id="sent-data">${sentData(x)}</script>
-<p class="lead">Типова ${esc(x.name)} ${years(x.y0, x.y1)} коштує власнику <strong>${usd10(x.tMed)} на рік</strong> (≈&nbsp;${uah(x.tMed)}), якщо проїжджати ${kmS}&nbsp;км і володіти ${S.years} роки: пальне чи зарядка, страховка, ТО й ремонти, знецінення і втрачений дохід від грошей. Залежно від року й версії — від ${usd10(x.tMin)} до ${usd10(x.tMax)} на рік.</p>
+<p class="lead">Типова ${esc(x.name)} ${years(x.y0, x.y1)} коштує власнику <strong>${usd10(x.tMed)} на рік</strong> (≈&nbsp;${uah(x.tMed)}), якщо проїжджати ${kmS}&nbsp;км і володіти ${S.years} роки: пальне чи зарядка, страховка, ТО й ремонти, знецінення і недоотриманий дохід від грошей. Залежно від року й версії — від ${usd10(x.tMin)} до ${usd10(x.tMax)} на рік.</p>
 <div class="kpis">
 <div><span>На рік, типово</span><b>${usd10(x.tMed)}</b></div>
 <div><span>За ${S.years} роки</span><b>${usd10(x.tMed * S.years)}</b></div>
