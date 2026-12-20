@@ -1,35 +1,53 @@
 name: Перевірка інтерфейсу
 # Гілки з PR перевіряються один раз (подією pull_request), а не двічі (push + pull_request).
-# Коли змінено лише те, що не потрапляє в браузер (paths-ignore), перевірка не запускається; вручну її можна запустити завжди.
+# Коли змінено лише те, що не потрапляє в браузер (SKIP нижче), перевірка не запускається; вручну її можна запустити завжди.
 on:
   push:
     branches: [main, develop]
-    paths-ignore: &skip # зміни, що не впливають на сайт у браузері: скрипти даних, довідник, тести розрахунку, документація
-      - "scripts/**"
-      - "data/**"
-      - "tests/*.test.js"
-      - "tests/lib/**"
-      - "tests/fixtures/**"
-      - "**.md"
-      - "model-pages.css"
-      - "pyproject.toml"
-      - "Makefile"
-      - "CNAME"
-      - "robots.txt"
-      - ".github/workflows/check.yml"
-      - ".github/workflows/pages.yml"
-      - ".github/workflows/site-data.yml"
-      - ".github/workflows/env-deploy.yml"
-      - ".github/workflows/release.yml"
   pull_request:
-    paths-ignore: *skip
   workflow_dispatch: # повторна перевірка гілки вручну
 # Новий коміт у PR скасовує перевірку попереднього: результат старого коміту вже нікому не потрібен.
 concurrency:
   group: ui-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+# Зміни, після яких ui не потрібна (шаблони як у paths-ignore). Workflow запускається завжди, щоб
+# підсумкова перевірка ui-ok з'являлась на кожному PR (вона обов'язкова на develop для автозлиття),
+# а важка задача просто пропускається. Розбирає .github/scripts/needs_run.py.
+env:
+  SKIP: |
+    scripts/**
+    data/**
+    tests/*.test.js
+    tests/lib/**
+    tests/fixtures/**
+    **.md
+    model-pages.css
+    pyproject.toml
+    Makefile
+    CNAME
+    robots.txt
+    .github/workflows/check.yml
+    .github/workflows/pages.yml
+    .github/workflows/site-data.yml
+    .github/workflows/env-deploy.yml
+    .github/workflows/release.yml
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.diff.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Чи є зміни, що потребують перевірки
+        id: diff
+        run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 .github/scripts/needs_run.py "${{ github.event.pull_request.base.sha || github.event.before }}" "${{ github.event.pull_request.head.sha || github.sha }}"
   ui:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # перевірки діляться на 3 частини, що йдуть одночасно на окремих машинах: ≈ 2 хв замість ≈ 6
@@ -56,3 +74,13 @@ jobs:
             tests/ui/report
             tests/ui/results
           retention-days: 14
+  # Підсумок для правила на develop: зелений, коли ui пройшла або не була потрібна; червоний, коли впала.
+  ui-ok:
+    needs: [changes, ui]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "changes: ${{ needs.changes.result }}, ui: ${{ needs.ui.result }}"
+          [ "${{ needs.changes.result }}" = success ] || exit 1
+          case "${{ needs.ui.result }}" in success|skipped) ;; *) exit 1 ;; esac

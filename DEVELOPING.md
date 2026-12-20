@@ -26,6 +26,7 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 | `main` | tachkometr.com.ua | прод | `pages.yml`, GitHub Pages |
 
 - **Нова робота:** гілка від `develop` → PR у `develop`. Перевірки (`check.yml`, `ui.yml`) ідуть на кожен PR.
+- **Злиття в `develop`:** автозлиття (Enable auto-merge / «merge when ready»). PR зливається сам, щойно зелені `check-ok` і `ui-ok`: їх вимагає правило (ruleset) на `develop`. Гілку підтягувати до свіжого `develop` не треба, лише коли GitHub показує конфлікт. Бот `cars.min.json` (`site-data.yml`) комітить лише в `main`; для dev ці файли перезбирає `env-deploy.yml` під час публікації.
 - **Випустити реліз:** перевірити dev.tachkometr.com.ua, потім PR `develop` → `main`. Після злиття `release.yml` ставить тег за датою (`v2026.12.20`, другий того ж дня — `v2026.12.20.2`), створює GitHub Release зі списком PR і перезапускає публікацію, щоб версія з'явилась у підвалі сайту.
 - **Термінова правка проду:** гілка `hotfix/…` від `main` → PR у `main` (теж стає релізом), потім той самий коміт — у `develop` (`git cherry-pick`), щоб правка не загубилась.
 - У `main` напряму нічого не зливаємо, лише за схемою вище.
