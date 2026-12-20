@@ -105,3 +105,16 @@ test.describe("налаштування", () => {
     await expect(page.locator("#how-dep")).toBeInViewport();
   });
 });
+
+test("звідки ціни: на телефоні згорнуто в один рядок, на комп’ютері відкрито", async ({ page }) => {
+  await openApp(page, { hash: "#settings" });
+  const box = page.locator("#priceNotes");
+  if (page.viewportSize().width < 700) {
+    await expect(page.locator("#rateNote")).toBeHidden();
+    await box.locator("summary").click();
+    await expect(page.locator("#rateNote")).toBeVisible();
+  } else {
+    await expect(page.locator("#rateNote")).toBeVisible();
+    await expect(box.locator("summary")).toBeHidden();
+  }
+});

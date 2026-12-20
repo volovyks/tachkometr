@@ -2944,6 +2944,8 @@
     var k = (n * rate()) / 1000;
     return k >= 100 ? String(Math.round(k)) : k.toFixed(1).replace(".", ",");
   }
+  // price sources in «Налаштування»: open on a computer as before, folded under one line on a phone (Mobile First)
+  if ($("priceNotes") && !wideCard()) $("priceNotes").open = false;
   function wideCard() {
     return !!(window.matchMedia && window.matchMedia("(min-width: 700px)").matches);
   }

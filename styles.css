@@ -5178,3 +5178,44 @@ button.fbhead {
     min-width: 5.6rem;
   }
 }
+
+/* ---- Mobile First: finger-sized targets (Dec 2026) ---- */
+@media (max-width: 699px) and (pointer: coarse) {
+  /* text-like buttons keep their look, but a tap a few pixels off still lands */
+  .linkb,
+  .disclaimer a {
+    position: relative;
+  }
+  .linkb::after,
+  .disclaimer a::after {
+    content: "";
+    position: absolute;
+    inset: -10px -4px;
+  }
+  .disclaimer {
+    line-height: 2;
+  }
+  #showMore,
+  .fbhead,
+  .dt .copy,
+  .tomine,
+  #pkStar,
+  #tourAgain,
+  #reset,
+  .shareb {
+    min-height: 44px;
+  }
+}
+.pnotes > summary {
+  display: none;
+}
+@media (max-width: 699px) {
+  .pnotes > summary {
+    display: list-item;
+    min-height: 40px;
+    padding: 0.55rem 0 0;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    cursor: pointer;
+  }
+}
