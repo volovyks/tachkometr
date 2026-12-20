@@ -5384,8 +5384,11 @@
       "</b>" +
       (rest ? ' <span class="vw">' + esc(rest) + "</span>" : "") +
       (v.more ? ' <span class="vm">' + esc(v.more) + "</span>" : "") +
-      '<span class="vimg">Картинка порівняння: <button type="button" class="linkb" data-cmpimg="post">для допису<span class="vlong"> й месенджерів</span></button>' +
-      '<button type="button" class="linkb" data-cmpimg="story">для сторіз</button></span>';
+      // one picture link: «Поділитися» on a phone already sends the 4:5 picture, so there only the stories one is added;
+      // a computer has no share menu, so there it is the 4:5 picture to download
+      (matchMedia("(pointer:coarse)").matches
+        ? '<span class="vimg"><button type="button" class="linkb" data-cmpimg="story">Картинка для сторіз</button></span>'
+        : '<span class="vimg"><button type="button" class="linkb" data-cmpimg="post">Завантажити картинку порівняння</button></span>');
   }
 
   // a picture of the comparison: the verdict, then a bar per car.
@@ -5614,9 +5617,19 @@
   }
   // Facebook and Instagram drop the text that comes with a picture, so the link also goes to the clipboard, ready to paste
   function copyQuiet(t) {
+    copyText(
+      t,
+      function () {},
+      function () {}
+    );
+  }
+  // the one way the site copies: the clipboard when the browser allows it, otherwise `fail` (a prompt with the text, or a selection)
+  function copyText(t, ok, fail) {
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(function () {});
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        return void navigator.clipboard.writeText(t).then(ok, fail);
     } catch (e) {}
+    fail();
   }
   // the picture buttons under the verdict: the phone's share menu when it takes files, otherwise a download
   function shareCmpImage(btn) {
@@ -6734,17 +6747,16 @@
       confirmPress(b, b.querySelector(".sl"), t);
     };
     var copy = function () {
-      if (navigator.clipboard && navigator.clipboard.writeText)
-        navigator.clipboard.writeText(url).then(
-          function () {
-            gcEvent("shared/compare-copy", "Скопіювали посилання на підбірку");
-            done("Скопійовано, надішліть посилання");
-          },
-          function () {
-            prompt("Посилання на вашу підбірку:", url);
-          }
-        );
-      else prompt("Посилання на вашу підбірку:", url);
+      copyText(
+        url,
+        function () {
+          gcEvent("shared/compare-copy", "Скопіювали посилання на підбірку");
+          done("Скопійовано, надішліть посилання");
+        },
+        function () {
+          prompt("Посилання на вашу підбірку:", url);
+        }
+      );
     };
     gcEvent("share/compare", String(ids.length));
     if (navigator.share && matchMedia("(pointer:coarse)").matches) {
@@ -6916,32 +6928,23 @@
         if (cb.hasAttribute("data-share")) track("shared/car-copy", carById(state.editing) || { id: "?" });
         confirmPress(cb, cb.querySelector(".cl"), "Скопійовано");
       };
-      if (navigator.clipboard && navigator.clipboard.writeText)
-        navigator.clipboard.writeText(txt).then(done, function () {
-          var r = document.createRange();
-          r.selectNodeContents(cb.previousSibling);
-          var sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(r);
-        });
-      else {
-        var r2 = document.createRange();
-        r2.selectNodeContents(cb.previousSibling);
-        var sel2 = window.getSelection();
-        sel2.removeAllRanges();
-        sel2.addRange(r2);
+      // without the clipboard the name is selected, so a long press or Ctrl+C copies it
+      copyText(txt, done, function () {
+        var r = document.createRange();
+        r.selectNodeContents(cb.previousSibling);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(r);
         try {
-          document.execCommand("copy");
-          done();
+          if (document.execCommand("copy")) done();
         } catch (err) {}
-      }
+      });
       return;
     }
   });
   // ---- share one car ----
   // the message carries the name and the yearly cost, so it reads as advice from a friend and the link has a reason to be opened;
   // the link itself is only #car=<id>: whoever opens it sees the cost with their own settings
-  var SHARE_CARD_IMAGE = true; // experiment: on phones that can share files, attach a picture of the cost as well
   function shareCarText(c) {
     var d = monthOf(c);
     if (isMine(c)) return mineText(d);
@@ -6984,10 +6987,7 @@
     cv.height = H;
     var g = cv.getContext("2d");
     if (!g) return null;
-    var cs = getComputedStyle(document.documentElement),
-      v = function (n, f) {
-        return (cs.getPropertyValue(n) || "").trim() || f;
-      };
+    var v = cssVar;
     var F = '"Archivo", "Helvetica Neue", Arial, sans-serif',
       acc = v("--accent", "#e9b93a"),
       x0 = 84;
@@ -7100,17 +7100,16 @@
       kind = isMine(c) ? "my" : "car";
     var copy = function () {
       var all = text + " " + url;
-      if (navigator.clipboard && navigator.clipboard.writeText)
-        navigator.clipboard.writeText(all).then(
-          function () {
-            track("shared/" + kind + "-copy", c);
-            confirmPress(b, el, "Скопійовано, вставте в чат");
-          },
-          function () {
-            prompt("Скопіюйте й надішліть:", all);
-          }
-        );
-      else prompt("Скопіюйте й надішліть:", all);
+      copyText(
+        all,
+        function () {
+          track("shared/" + kind + "-copy", c);
+          confirmPress(b, el, "Скопійовано, вставте в чат");
+        },
+        function () {
+          prompt("Скопіюйте й надішліть:", all);
+        }
+      );
     };
     if (!(navigator.share && matchMedia("(pointer:coarse)").matches)) {
       gcEvent("share/" + kind, c.id);
@@ -7141,17 +7140,12 @@
         });
     };
     // the picture is built synchronously (toDataURL, not toBlob): Safari opens the share sheet only straight from the tap
-    var files = null;
+    var cv = null;
     try {
-      var cv = SHARE_CARD_IMAGE && window.File && navigator.canShare && shareCarImage(c);
-      if (cv) {
-        var bin = atob(cv.toDataURL("image/png").split(",")[1]),
-          arr = new Uint8Array(bin.length);
-        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-        files = [new File([arr], "tachkometr-" + c.id + ".png", { type: "image/png" })];
-      }
+      cv = window.File && navigator.canShare ? shareCarImage(c) : null;
     } catch (e) {}
-    send(files);
+    var f = cv && canvasFile(cv, "tachkometr-" + c.id + ".png");
+    send(f ? [f] : null);
   }
   // tag editor: Enter, comma or Tab adds, Backspace on an empty field removes the last, × removes one
   function setTags(c, tags) {

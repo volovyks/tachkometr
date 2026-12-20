@@ -5001,14 +5001,6 @@ button.fbhead {
     flex: 1 1 auto;
     min-width: 0;
   }
-  /* the two picture links on one line */
-  .verdict .vlong {
-    display: none;
-  }
-  .verdict .vimg {
-    gap: 0 1.1rem;
-    white-space: nowrap;
-  }
   .verdict .vimg .linkb {
     min-height: 36px;
   }
