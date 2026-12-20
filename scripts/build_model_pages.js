@@ -301,11 +301,12 @@ const fuelList = fs => fs.map(f => FUELS[f]).join(", ");
 const verLabel = (x, v) => [v.label, v.label.toLowerCase().indexOf(FUELS[v.fuel]) >= 0 ? "" : FUELS[v.fuel], GEARS[v.gear], v.hp ? v.hp + " к.с." : ""].filter(Boolean).join(" · ");
 
 // every version of the model by id: its name and its cost as «Поділитися» in the app words it (shareCarText in app.js):
-// ≈$ per year to $10 and ≈ hryvnias per month to 100, from the same parts as «Поділитися» in the app (monthOf, parts below zero count as zero)
+// ≈ hryvnias per month to 100 (the app's default currency and period), from the same parts as «Поділитися» in the app
+// (monthOf, parts below zero count as zero)
 const PARTS = ["energy", "svc", "fees", "depYr", "opp", "extra"];
 function sentSum(r) {
   const month = PARTS.reduce((a, k) => a + Math.max(r[k], 0), 0) / 12;
-  return "≈" + usd10(month * 12) + " на рік (≈" + grp(Math.round((month * RATE_UAH) / 100) * 100) + "\u00A0грн на місяць)";
+  return "≈" + grp(Math.round((month * RATE_UAH) / 100) * 100) + "\u00A0грн на місяць";
 }
 function sentData(x) {
   const o = {};

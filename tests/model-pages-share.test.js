@@ -39,7 +39,7 @@ describe("model pages: sharing and counting", () => {
       assert.ok(data[id], id + ": not on the model page");
       const text = m.api.shareCarText(c);
       assert.ok(text.includes(data[id][1]), id + ": on the page «" + data[id][1] + "», in the message «" + text + "»");
-      assert.match(data[id][1], /^≈\$[\d\u00A0]+ на рік \(≈[\d\u00A0]+\u00A0грн на місяць\)$/);
+      assert.match(data[id][1], /^≈[\d\u00A0]+\u00A0грн на місяць$/);
     }
   });
 

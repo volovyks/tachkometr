@@ -30,16 +30,14 @@ test.describe("comparison charts", () => {
     await expect(page.locator("#radarGrid svg")).toHaveCount(2);
   });
 
-  test("comparison sections are folded with a short summary, expand by the header, and the choice is remembered", async ({ page }) => {
+  test("comparison sections are folded, expand by the header, and the choice is remembered", async ({ page }) => {
     await openApp(page, { storage: savedWith(["octavia", "tesla3"]), hash: "#compare" });
     const tog = (k) => page.locator(`.ftog[data-fold="${k}"]`);
-    // at first all three are folded, but the profile and the money show a short line per car
+    // at first all three are folded; only the money shows a short line per car
     for (const k of ["radar", "cum", "star"]) await expect(tog(k)).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator("#radarBig")).toBeHidden();
     await expect(page.locator("#cumChart")).toBeHidden();
     await expect(page.locator("#starCmp")).toBeHidden();
-    await expect(page.locator("#radarSum .rsn")).toHaveCount(2);
-    await expect(page.locator("#radarSum")).toBeVisible();
     await expect(page.locator("#cumSum li")).toHaveCount(2);
     await expect(page.locator("#cumSum li").first()).toContainText("грн");
     // «?» in the header opens the explanation instead of expanding the section

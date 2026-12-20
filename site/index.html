@@ -111,18 +111,6 @@
         <button type="button" class="addslot" data-goto="browse"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Додати ще авто</button>
         <ul class="legend" id="segLegend"></ul>
       </div>
-      <div class="panel full rpanel fold" id="radarPanel">
-        <h2><button type="button" class="ftog" data-fold="radar" aria-expanded="true" aria-controls="radarBody"><svg class="i hi" aria-hidden="true"><use href="#i-radar"/></svg><span class="ftt">Профіль характеристик</span></button><button type="button" class="hq" data-help="radar" aria-label="Пояснення">?</button><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h2>
-        <p class="csy">Скільки відсотків авто каталогу гірші, від 0 до 100</p>
-        <div class="rsum" id="radarSum" role="group" aria-label="Коротко: скільки відсотків авто каталогу гірші за кожне з вибраних"></div>
-        <div class="fbody" id="radarBody">
-        <p class="sub">Кожен промінь порівнює авто з усіма авто каталогу: що далі від центру, то краще; 50% означає, що половина авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку або торкніться її, щоб побачити число.</p>
-        <div class="rbig"><svg class="chart" id="radarBig" role="img" aria-label="Радарний графік характеристик вибраних авто"></svg>
-        <ul class="legend" id="radarLegend"></ul></div>
-        <div class="radars" id="radarGrid"></div>
-        <button type="button" class="fclose linkb ib" data-fold-close><svg class="chev up" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Згорнути</button>
-        </div>
-      </div>
       <div class="panel full fold" id="cumPanel">
         <h2><button type="button" class="ftog" data-fold="cum" aria-expanded="true" aria-controls="cumBody"><svg class="i hi" aria-hidden="true"><use href="#i-trend"/></svg><span class="ftt">Скільки грошей забере авто</span></button><button type="button" class="hq" data-help="payback" aria-label="Пояснення">?</button><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h2>
         <p class="csy" id="cumSumYrs"></p>
@@ -132,6 +120,16 @@
         <p class="sub">Старт — ціна покупки й разові витрати, далі щороку додаються пальне, страховка, обслуговування, ремонти й недоотриманий дохід від грошей, вкладених в авто. Пунктир у кінці — продаж: точка показує, скільки авто коштувало вам насправді. Де лінії перетинаються, дорожче авто окупилося. Строк володіння — <span id="cumYrs">3 роки</span>, його можна змінити вгорі сторінки.</p>
         <svg class="chart" id="cumChart" role="img" aria-label="Гроші з кишені за роками володіння"></svg>
         <ul class="legend" id="cumLegend"></ul>
+        <button type="button" class="fclose linkb ib" data-fold-close><svg class="chev up" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Згорнути</button>
+        </div>
+      </div>
+      <div class="panel full rpanel fold" id="radarPanel">
+        <h2><button type="button" class="ftog" data-fold="radar" aria-expanded="true" aria-controls="radarBody"><svg class="i hi" aria-hidden="true"><use href="#i-radar"/></svg><span class="ftt">Профіль характеристик</span></button><button type="button" class="hq" data-help="radar" aria-label="Пояснення">?</button><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h2>
+        <div class="fbody" id="radarBody">
+        <p class="sub">Кожен промінь порівнює авто з усіма авто каталогу: що далі від центру, то краще; 50% означає, що половина авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку або торкніться її, щоб побачити число.</p>
+        <div class="rbig"><svg class="chart" id="radarBig" role="img" aria-label="Радарний графік характеристик вибраних авто"></svg>
+        <ul class="legend" id="radarLegend"></ul></div>
+        <div class="radars" id="radarGrid"></div>
         <button type="button" class="fclose linkb ib" data-fold-close><svg class="chev up" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Згорнути</button>
         </div>
       </div>
