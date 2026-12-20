@@ -36,6 +36,7 @@ make build    # після змін у data/catalog/: cars.csv, cars.min.json і
 | Схема даних | `data/schema.json`, [data/SCHEMA.md](data/SCHEMA.md) | руками; перевіряє `scripts/validate_data.py` |
 | CI | `.github/workflows/check.yml` (дані й розрахунок), `ui.yml` (браузер), `site-data.yml` (перезбирає `cars.min.json`), `snapshots.yml` (оновлює знімки екрана, запуск вручну), `pages.yml` (публікує сайт на Pages після змін у `main` і щогодини, зі статистикою для віджета) | руками |
 | Сторінки моделей для Google і прев’ю в месенджерах (`auto/<модель>/`, картинка `og.png`, `sitemap.xml`) | у репозиторії немає, **збирає** `.github/workflows/pages.yml`: `scripts/build_model_pages.js` (суми з `calc()` з налаштуваннями за замовчуванням), `scripts/render_og_images.js` (Playwright), стиль `model-pages.css` | скриптами; локально: `node scripts/build_model_pages.js --out /tmp/site`. Адреси бере з `modelSlug()` в `app.js`, тож «Поділитися» в картці веде на ту саму сторінку (`auto/<модель>/?car=<id>&s=car`) |
+| Рейтинг вартості володіння (`rating/`) | лише на сайті, не в репозиторії | **збирається** `scripts/build_rating.js` у `pages.yml` на кожну публікацію, тож числа завжди за поточними цінами; локально `make rating` |
 | Статистика відвідувань для віджета на телефоні | `stats/traffic.json` лише на сайті, не в репозиторії | **збирається** `scripts/goatcounter_stats.py` у `pages.yml` щогодини (потрібен секрет `GOATCOUNTER_KEY`) |
 
 Згенеровані файли (`cars.csv`, `cars.min.json`) руками не редагують. Мітки `?v=…` біля `styles.css` і `app.js`
