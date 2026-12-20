@@ -4936,3 +4936,109 @@ button.fbhead {
     display: none;
   }
 }
+
+/* ---- Mobile First: model card (Dec 2026). Phone first; wider screens below in min-width ---- */
+.dtl {
+  display: flex;
+  flex-direction: column;
+}
+.dtl > .resrow {
+  order: -1;
+}
+.vsel {
+  margin: 0 0 0.45rem;
+}
+.vsel > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.35rem 0.2rem;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  list-style: none;
+}
+.vsel > summary::-webkit-details-marker {
+  display: none;
+}
+.vsel .vsl {
+  flex: none;
+  min-width: 5.4rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.vsel .vsv {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.vsel .vsv small {
+  margin-left: 0.4rem;
+  white-space: nowrap;
+  font-weight: 400;
+  color: var(--muted);
+}
+.vsel .vsn {
+  flex: none;
+  min-width: 1.6rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--surface-2, rgba(255, 255, 255, 0.08));
+  font-size: var(--fs-xs);
+  text-align: center;
+  color: var(--muted);
+}
+.vsel .chev {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--muted);
+}
+.vsel[open] .chev {
+  transform: rotate(180deg);
+}
+.vsel[open] > summary {
+  border-bottom-color: transparent;
+}
+.vsel > .vpick {
+  padding-top: 0.4rem;
+}
+.vsel > .vpick > .lbl {
+  display: none;
+}
+@media (min-width: 700px) {
+  .dtl > .resrow {
+    order: 0;
+  }
+  .vsel > summary {
+    display: none;
+  }
+  .vsel > .vpick > .lbl {
+    display: inline-block;
+  }
+  .vsel > .vpick {
+    padding-top: 0;
+  }
+}
+@media (max-width: 699px) {
+  .dtbn {
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  dialog.details.scrolled .dtbn {
+    opacity: 1;
+  }
+  /* what it costs first, the car's data after it */
+  .dtr {
+    display: flex;
+    flex-direction: column;
+  }
+  .dtr > .dtcar {
+    order: 2;
+  }
+}
