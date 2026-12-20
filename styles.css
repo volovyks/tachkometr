@@ -5025,3 +5025,20 @@ button.fbhead {
     padding-top: 0;
   }
 }
+@media (max-width: 699px) {
+  .dtbn {
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  dialog.details.scrolled .dtbn {
+    opacity: 1;
+  }
+  /* what it costs first, the car's data after it */
+  .dtr {
+    display: flex;
+    flex-direction: column;
+  }
+  .dtr > .dtcar {
+    order: 2;
+  }
+}

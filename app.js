@@ -2723,7 +2723,7 @@
           " на місяць →</button>"
         : '<button type="button" class="tomine" data-mine="' + esc(c.id) + '">' + ico("car") + "Це моє авто</button>") +
       "</div>" +
-      '</div><div class="dtr"><h4>Авто</h4><ul class="specs">' +
+      '</div><div class="dtr"><h4 class="dtcar">Авто</h4><ul class="specs dtcar">' +
       carData
         .map(function (sp) {
           return (
@@ -2738,7 +2738,7 @@
         })
         .join("") +
       "</ul>" +
-      '<p class="links">' +
+      '<p class="links dtcar">' +
       ria
         .map(function (l) {
           return (
@@ -2792,7 +2792,15 @@
     } catch (e) {}
     if (dlg.showModal && !dlg.open) dlg.showModal();
     else dlg.setAttribute("open", "");
+    dtScrolled();
   }
+  // on a phone the name sits in the top strip only once the big title has scrolled away, so it is never shown twice
+  function dtScrolled() {
+    var dlg = $("details"),
+      h = dlg.querySelector(".head");
+    dlg.classList.toggle("scrolled", !!h && dlg.scrollTop > h.offsetTop + h.offsetHeight - 40);
+  }
+  $("details").addEventListener("scroll", dtScrolled, { passive: true });
 
   // ---- similar cars: same kind of car at a similar price and power ----
   var SIZE_ORDER = { small: 0, compact: 1, mid: 2, large: 3, offroad: 3 };
