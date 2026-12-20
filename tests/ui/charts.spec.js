@@ -1,39 +1,39 @@
-// Графіки порівняння й налаштування, яких не торкаються інші файли: ГБО, місто/траса, зарядка вдома, нічний тариф.
+// Comparison charts and the settings no other file touches: LPG kit, city/highway, home charging, night tariff.
 "use strict";
 const { test, expect, openApp, savedWith, goTab, money } = require("./helpers");
 
-// вартість першого авто в таблиці «Детально про кожне авто»
+// the cost of the first car in the «Детально про кожне авто» table
 const firstCost = async (page) => money(await page.locator("#starCmp table.cmp tbody tr:nth-child(2) td").nth(1).textContent());
 
-test.describe("графіки порівняння", () => {
-  test("«Скільки грошей забере авто»: лінія й підпис для кожного авто, підказка при наведенні", async ({ page }) => {
+test.describe("comparison charts", () => {
+  test("«Скільки грошей забере авто»: a line and a label for every car, a hint on hover", async ({ page }) => {
     await openApp(page, { unfold: true, storage: savedWith(["octavia", "tesla3", "logan"]), hash: "#compare" });
     await expect(page.locator("#cumChart .ln")).toHaveCount(3);
     const legend = page.locator("#cumLegend li");
     await expect(legend).toHaveCount(3);
     await expect(legend.first()).toContainText("$");
     const chart = page.locator("#cumChart");
-    // прокрутка ховає підказку (app.js), тож спершу прокручуємо й чекаємо, доки подія scroll пройде
+    // scrolling hides the hint (app.js), so scroll first and wait for the scroll event to pass
     await chart.scrollIntoViewIfNeeded();
     await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
     const b = await chart.boundingBox();
-    await chart.click({ position: { x: b.width * 0.6, y: b.height * 0.5 } }); // натискання: так само, як дотик на телефоні
+    await chart.click({ position: { x: b.width * 0.6, y: b.height * 0.5 } }); // a click: the same as a tap on a phone
     const tip = page.locator("#ctip");
     await expect(tip).toHaveClass(/show/);
     await expect(tip.locator(".tr")).toHaveCount(3);
   });
 
-  test("профіль характеристик: великий радар, підписи й малий профіль для кожного авто", async ({ page }) => {
+  test("spec profile: a large radar, labels and a small profile for every car", async ({ page }) => {
     await openApp(page, { storage: savedWith(["octavia", "tesla3"]), hash: "#compare" });
     await expect(page.locator("#radarBig")).not.toBeEmpty();
     await expect(page.locator("#radarLegend li")).not.toHaveCount(0);
     await expect(page.locator("#radarGrid svg")).toHaveCount(2);
   });
 
-  test("розділи порівняння згорнуті з коротким підсумком, розгортаються заголовком, вибір пам’ятається", async ({ page }) => {
+  test("comparison sections are folded with a short summary, expand by the header, and the choice is remembered", async ({ page }) => {
     await openApp(page, { storage: savedWith(["octavia", "tesla3"]), hash: "#compare" });
     const tog = (k) => page.locator(`.ftog[data-fold="${k}"]`);
-    // спершу всі три згорнуті, але профіль і гроші показують коротко по кожному авто
+    // at first all three are folded, but the profile and the money show a short line per car
     for (const k of ["radar", "cum", "star"]) await expect(tog(k)).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator("#radarBig")).toBeHidden();
     await expect(page.locator("#cumChart")).toBeHidden();
@@ -42,7 +42,7 @@ test.describe("графіки порівняння", () => {
     await expect(page.locator("#radarSum")).toBeVisible();
     await expect(page.locator("#cumLegend li")).toHaveCount(2);
     await expect(page.locator("#cumLegend")).toBeVisible();
-    // «?» у заголовку відкриває пояснення, а не розгортає розділ
+    // «?» in the header opens the explanation instead of expanding the section
     await page.locator("#cumPanel .hq").click();
     await expect(tog("cum")).toHaveAttribute("aria-expanded", "false");
     await page.keyboard.press("Escape");
@@ -63,15 +63,15 @@ test.describe("графіки порівняння", () => {
     await expect(page.locator("#starCmp table.cmp")).toBeVisible();
   });
 
-  test("без авто графіки порожні", async ({ page }) => {
+  test("with no cars the charts are empty", async ({ page }) => {
     await openApp(page, { hash: "#compare" });
     await expect(page.locator("#cumChart .ln")).toHaveCount(0);
     await expect(page.locator("#radarGrid svg")).toHaveCount(0);
   });
 });
 
-test.describe("налаштування пального й зарядки", () => {
-  test("ГБО «Поставлю» змінює вартість бензинового авто", async ({ page }) => {
+test.describe("fuel and charging settings", () => {
+  test("LPG kit «Поставлю» changes the cost of a petrol car", async ({ page }) => {
     await openApp(page, { storage: savedWith(["octavia"]), hash: "#compare" });
     const cost0 = await firstCost(page);
     await goTab(page, "settings");
@@ -82,7 +82,7 @@ test.describe("налаштування пального й зарядки", () 
     expect(await firstCost(page)).not.toBe(cost0);
   });
 
-  test("більше міста — дорожче пальне", async ({ page }) => {
+  test("more city driving makes fuel pricier", async ({ page }) => {
     await openApp(page, { storage: savedWith(["octavia"], { shared: { cityShare: 0 } }), hash: "#compare" });
     const highway = await firstCost(page);
     await goTab(page, "settings");
@@ -91,7 +91,7 @@ test.describe("налаштування пального й зарядки", () 
     expect(await firstCost(page)).toBeGreaterThan(highway);
   });
 
-  test("електро: зарядка вдома й нічний тариф здешевлюють поїздки", async ({ page }) => {
+  test("EV: home charging and the night tariff make trips cheaper", async ({ page }) => {
     await openApp(page, { storage: savedWith(["tesla3"], { shared: { homeShare: 0, night: 0 } }), hash: "#compare" });
     const pub = await firstCost(page);
     await goTab(page, "settings");

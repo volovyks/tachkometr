@@ -12,8 +12,8 @@ async function openChoice(page, k) {
 const title = (page) => page.locator("#dtTitle");
 const closeBtn = (page) => page.locator("#details [data-dt-close]:visible").first();
 
-test.describe("картка моделі", () => {
-  test("відкривається з рядка списку й показує назву, вартість і вибір версії", async ({ page }) => {
+test.describe("model card", () => {
+  test("opens from a list row and shows the name, the cost and the version choice", async ({ page }) => {
     await openApp(page);
     const name = (await page.locator("#carList li.mrow .row").first().locator(".nm").evaluate((e) => [...e.childNodes].find((n) => n.nodeType === 3).textContent)).trim();
     const dlg = await openCard(page);
@@ -25,7 +25,7 @@ test.describe("картка моделі", () => {
     await expectNoSideScroll(page);
   });
 
-  test("«Скільки коштує» ділить вартість на «З кишені» й «Невидимі», і суми груп складаються в загальну", async ({ page }) => {
+  test("«Скільки коштує» splits the cost into «З кишені» and «Невидимі», and the group totals add up to the whole", async ({ page }) => {
     await openApp(page);
     const dlg = await openCard(page, "Octavia");
     const groups = dlg.locator(".rgrp");
@@ -41,7 +41,7 @@ test.describe("картка моделі", () => {
     expect(Math.abs(num(sums[0]) + num(sums[1]) - total)).toBeLessThanOrEqual(30);
   });
 
-  test("старе посилання «Моє авто» (#my=<id>~<тис. км>) відкриває картку цієї версії", async ({ page }) => {
+  test("an old \"My car\" link (#my=<id>~<thousand km>) opens the card of that version", async ({ page }) => {
     const id = pickCars(1)[0];
     await openApp(page, { hash: "?s=my#my=" + encodeURIComponent(id) + "~25" });
     await expect(page.locator("#details")).toBeVisible();
@@ -49,7 +49,7 @@ test.describe("картка моделі", () => {
     expect(decodeURIComponent(page.url().split("#car=")[1])).toBe(id);
   });
 
-  test("вибір іншого року, покоління й модифікації змінює версію в картці й адресі", async ({ page }) => {
+  test("choosing another year, generation and modification changes the version in the card and the address", async ({ page }) => {
     await openApp(page);
     await openCard(page, "Octavia");
     const url0 = page.url(), t0 = await title(page).textContent();
@@ -78,7 +78,7 @@ test.describe("картка моделі", () => {
     await expect(page.locator("#details")).toBeVisible();
   });
 
-  test("закривається кнопкою ✕ і повертає адресу списку", async ({ page }) => {
+  test("closes with ✕ and restores the list address", async ({ page }) => {
     await openApp(page);
     await openCard(page);
     await closeBtn(page).click();
@@ -86,8 +86,8 @@ test.describe("картка моделі", () => {
     await expect(page).not.toHaveURL(/#car=/);
   });
 
-  test("закривається клавішею Esc і повертає фокус на рядок", async ({ page, isMobile }) => {
-    test.skip(isMobile, "клавіатура — лише на комп’ютері");
+  test("closes with Esc and returns focus to the row", async ({ page, isMobile }) => {
+    test.skip(isMobile, "keyboard is desktop only");
     await openApp(page);
     await openCard(page);
     await page.keyboard.press("Escape");
@@ -95,7 +95,7 @@ test.describe("картка моделі", () => {
     await expect(page.locator("#carList li.mrow .row").first()).toBeFocused();
   });
 
-  test("кнопка «Назад» браузера закриває картку, а не сайт", async ({ page }) => {
+  test("the browser's Back button closes the card, not the site", async ({ page }) => {
     await openApp(page);
     await openCard(page);
     await page.goBack();
@@ -104,7 +104,7 @@ test.describe("картка моделі", () => {
     await expect(page.locator("#carList li.mrow").first()).toBeVisible();
   });
 
-  test("посилання #car=… відкриває картку цієї версії", async ({ page }) => {
+  test("a #car=… link opens the card of that version", async ({ page }) => {
     await openApp(page);
     const id = await page.locator("#carList li.mrow .row").nth(1).getAttribute("data-edit");
     await page.goto("/#car=" + encodeURIComponent(id));
@@ -116,12 +116,12 @@ test.describe("картка моделі", () => {
     await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
   });
 
-  test("посилання на неіснуюче авто просто відкриває каталог", async ({ page }) => {
+  test("a link to a missing car just opens the catalog", async ({ page }) => {
     await openApp(page, { hash: "#car=nema-takoho-avto" });
     await expect(page.locator("#details")).toBeHidden();
   });
 
-  test("«До порівняння» додає версію, повторне натискання прибирає", async ({ page }) => {
+  test("«До порівняння» adds the version, a second press removes it", async ({ page }) => {
     await openApp(page);
     const dlg = await openCard(page);
     const btn = dlg.locator(".cmpb");
@@ -136,7 +136,7 @@ test.describe("картка моделі", () => {
     await expect.poll(() => starredIds(page)).toEqual([]);
   });
 
-  test("«До порівняння» лишається на тому ж місці й тієї ж ширини після додавання, і картка не зсувається", async ({ page }) => {
+  test("«До порівняння» keeps its place and width after adding, and the card does not shift", async ({ page }) => {
     await openApp(page);
     const dlg = await openCard(page);
     const btn = dlg.locator(".cmpb");
@@ -159,8 +159,8 @@ test.describe("картка моделі", () => {
     expect(Math.abs(after.next.y - before.next.y)).toBeLessThan(1);
   });
 
-  test("«Поділитися» на комп’ютері копіює текст із вартістю й адресу цієї версії", async ({ page, context, browserName }) => {
-    test.skip(browserName !== "chromium", "дозвіл на буфер обміну є лише в Chromium");
+  test("«Поділитися» on a computer copies the text with the cost and the address of this version", async ({ page, context, browserName }) => {
+    test.skip(browserName !== "chromium", "clipboard permission exists only in Chromium");
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await openApp(page);
     const dlg = await openCard(page);
@@ -175,7 +175,7 @@ test.describe("картка моделі", () => {
     expect(txt).toMatch(new RegExp("/auto/[a-z0-9-]+/\\?car=" + encodeURIComponent(id).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "&s=car$"));
   });
 
-  test("«Схожі авто» відкривають іншу модель у тій самій картці", async ({ page }) => {
+  test("«Схожі авто» open another model in the same card", async ({ page }) => {
     await openApp(page);
     await openCard(page, "Octavia");
     const sim = page.locator("#details .simlist .row").first();
@@ -186,7 +186,7 @@ test.describe("картка моделі", () => {
     await expect(title(page)).not.toContainText("Octavia");
   });
 
-  test("ціна й «До порівняння» стоять над вибором версії, а вибір згорнутий", async ({ page }) => {
+  test("the price and «До порівняння» sit above the version choice, and the choice is folded", async ({ page }) => {
     await openApp(page);
     const dlg = await openCard(page, "Octavia");
     const price = await dlg.locator(".resrow").boundingBox();

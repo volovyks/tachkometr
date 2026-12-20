@@ -12,7 +12,7 @@ const test = base.test.extend({
     page.on("pageerror", (e) => pageErrors.push(e.message));
     await page.route(/^https?:\/\/(?!localhost[:/]|127\.0\.0\.1[:/])/, (r) => r.abort());
     await use(page);
-    base.expect(pageErrors, "помилки JavaScript на сторінці").toEqual([]);
+    base.expect(pageErrors, "JavaScript errors on the page").toEqual([]);
   },
 });
 const { expect } = base;
@@ -28,7 +28,7 @@ function pickCars(n) {
     idSet = new Set(col.s || col.d);
   }
   const ids = PREFERRED_CARS.filter((id) => idSet.has(id)).slice(0, n);
-  if (ids.length < n) throw new Error("tests/ui/helpers.js: у cars.min.json забракло авто з PREFERRED_CARS, допишіть інші id");
+  if (ids.length < n) throw new Error("tests/ui/helpers.js: cars.min.json lacks cars from PREFERRED_CARS, add other ids");
   return ids;
 }
 
@@ -105,7 +105,7 @@ async function goTab(page, name) {
 /** The page is no wider than the window: no horizontal scrolling. */
 async function expectNoSideScroll(page) {
   const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(over, "сторінка ширша за екран на " + over + " px").toBeLessThanOrEqual(1);
+  expect(over, "the page is wider than the screen by " + over + " px").toBeLessThanOrEqual(1);
 }
 
 module.exports = { test, pickCars, expect, KEY, isPhone, openApp, savedWith, saved, starredIds, money, openCard, showFilters, hideFilters, goTab, expectNoSideScroll };

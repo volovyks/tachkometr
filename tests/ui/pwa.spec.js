@@ -16,8 +16,8 @@ function offerInstall() {
   window.dispatchEvent(e);
 }
 
-test.describe("застосунок", () => {
-  test("manifest описує застосунок, і всі його іконки на місці", async ({ page, request }) => {
+test.describe("installable app", () => {
+  test("the manifest describes the app, and all its icons are in place", async ({ page, request }) => {
     await openApp(page);
     const href = await page.locator('link[rel="manifest"]').getAttribute("href");
     const res = await request.get("/" + href);
@@ -31,8 +31,8 @@ test.describe("застосунок", () => {
     for (const i of m.icons) expect((await request.get("/" + i.src)).ok(), i.src).toBeTruthy();
   });
 
-  test("на iPhone кнопка показує, як додати сайт на початковий екран", async ({ page }, testInfo) => {
-    test.skip(!isIphone(testInfo), "лише iPhone: Chrome пропонує встановлення сам");
+  test("on iPhone the button shows how to add the site to the Home Screen", async ({ page }, testInfo) => {
+    test.skip(!isIphone(testInfo), "iPhone only: Chrome offers installation itself");
     await openApp(page);
     const btn = page.getByRole("button", { name: "Встановити застосунок" }).filter({ visible: true });
     await expect(btn).toHaveCount(1);
@@ -56,8 +56,8 @@ test.describe("застосунок", () => {
     await expect(hint).toBeHidden();
   });
 
-  test("у Safari 26 і 27 підказка каже, де сховано «Поширити», а в Chrome на iPhone — ні", async ({ browser }, testInfo) => {
-    test.skip(testInfo.project.name !== "phone", "досить одного браузера з підміненим iPhone");
+  test("in Safari 26 and 27 the hint says where «Поширити» is hidden, in Chrome on iPhone it does not", async ({ browser }, testInfo) => {
+    test.skip(testInfo.project.name !== "phone", "one browser with a faked iPhone is enough");
     const ios = (v, extra = "") =>
       `Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ${extra}Version/${v}.0 Mobile/15E148 Safari/604.1`;
     for (const [ua, line] of [
@@ -79,8 +79,8 @@ test.describe("застосунок", () => {
     }
   });
 
-  test("у Firefox на Android кнопка показує, як додати сайт на головний екран", async ({ browser }, testInfo) => {
-    test.skip(testInfo.project.name !== "phone", "досить одного браузера з підміненим Firefox");
+  test("in Firefox on Android the button shows how to add the site to the home screen", async ({ browser }, testInfo) => {
+    test.skip(testInfo.project.name !== "phone", "one browser with a faked Firefox is enough");
     const ctx = await browser.newContext({ ...testInfo.project.use, userAgent: "Mozilla/5.0 (Android 15; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0" });
     const page = await ctx.newPage();
     await openApp(page);
@@ -93,8 +93,8 @@ test.describe("застосунок", () => {
     await ctx.close();
   });
 
-  test("у Chrome кнопка з’являється, лише коли браузер пропонує встановлення, і відкриває його вікно", async ({ page }, testInfo) => {
-    test.skip(isIphone(testInfo), "на iPhone немає пропозиції встановлення");
+  test("in Chrome the button appears only when the browser offers installation, and opens its dialog", async ({ page }, testInfo) => {
+    test.skip(isIphone(testInfo), "iPhone has no install offer");
     await openApp(page);
     const btn = page.getByRole("button", { name: "Встановити застосунок" }).filter({ visible: true });
     await expect(btn).toHaveCount(0);
@@ -108,11 +108,11 @@ test.describe("застосунок", () => {
 
 });
 
-test.describe("без інтернету", () => {
+test.describe("offline", () => {
   test.use({ serviceWorkers: "allow" });
 
-  test("після першого відкриття сайт працює без інтернету", async ({ page, context }, testInfo) => {
-    test.skip(testInfo.project.name !== "desktop", "офлайн-копію досить перевірити в одному браузері");
+  test("after the first visit the site works offline", async ({ page, context }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "checking the offline copy in one browser is enough");
     await openApp(page);
     await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 20_000 });
     await context.setOffline(true);

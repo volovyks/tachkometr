@@ -3754,7 +3754,7 @@
       return isNew && t === 0 ? Math.max(rateAt(0), (s.newFirst || 0) / 100) : rateAt(t);
     }
     // the ownership period, year by year (the last year may be partial)
-    // voluntary КАСКО on top of ОСЦПВ: mini is a flat sum, full is a share of the car's value in that year
+    // voluntary comprehensive insurance (КАСКО) on top of the compulsory one (ОСЦПВ): mini is a flat sum, full is a share of the car's value in that year
     // unplanned repairs grow with each year of ownership, but nobody spends more than a share of the car's value on them
     function repAt(t, a, b) {
       return Math.min(
