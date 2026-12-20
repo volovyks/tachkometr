@@ -1287,12 +1287,40 @@
     openDetails(id);
   }
   // visit statistics: events such as "star/Tesla Cybertruck AWD 2024" (only where the counter is loaded)
+  // the counter script loads after the page, so an event from the first moments waits for it instead of being lost
   function gcEvent(path, title) {
-    if (window.goatcounter && window.goatcounter.count) {
+    if (!window.goatcounter) return;
+    var send = function () {
       try {
         window.goatcounter.count({ path: path, title: title || path, event: true });
       } catch (e) {}
-    }
+    };
+    if (window.goatcounter.count) return send();
+    var s = document.querySelector("script[data-goatcounter]");
+    if (s) s.addEventListener("load", send);
+  }
+  // ---- share tags: ?s=share on a shared comparison, ?s=car on a copied car link ----
+  // Read once on arrival and taken off the address, so a reload, a bookmark or a link copied
+  // from the address bar is not counted as a new visit from a shared link. The tag says only
+  // that the link was shared, not by whom: GoatCounter sees the same as for any visit.
+  var SHARE_TAGS = { share: "compare", car: "car", my: "my" };
+  var shareTag = (function () {
+    var m = /[?&]s=([a-z]+)/.exec(location.search);
+    if (!m) return "";
+    var rest = location.search
+      .slice(1)
+      .split("&")
+      .filter(function (x) {
+        return !/^s=/.test(x);
+      })
+      .join("&");
+    try {
+      history.replaceState(history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+    } catch (e) {}
+    return SHARE_TAGS[m[1]] || "";
+  })();
+  function shareLink(tag, hash) {
+    return location.origin + location.pathname + "?s=" + tag + "#" + hash;
   }
   // by id: a name and year can be shared by several versions (different engines or power), and their stats must not merge
   function track(kind, c) {
@@ -2574,11 +2602,11 @@
       esc(label(c)) +
       '">' +
       ico("copy") +
-      '<span class="cl">Копіювати назву</span></button><button type="button" class="copy ib" data-copy="' +
-      esc(carUrl(c)) +
-      '" title="Скопіювати посилання на цю версію">' +
-      ico("link") +
-      '<span class="cl">Копіювати посилання</span></button>' +
+      '<span class="cl">Копіювати назву</span></button><button type="button" class="copy ib shcar" data-share-car="' +
+      esc(c.id) +
+      '" title="Надіслати цю версію з її вартістю на рік">' +
+      ico("share") +
+      '<span class="cl">Поділитися</span></button>' +
       "</div>" +
       '</div></div><div class="dtcols"><div class="dtl">' +
       pickerHtml(c) +
@@ -2609,6 +2637,13 @@
       (c.star
         ? '<button type="button" class="tocmp" data-goto="compare" data-dt-close>Перейти до порівняння →</button>'
         : "") +
+      (mine && mine.id === c.id
+        ? '<button type="button" class="tomine" data-goto="browse" data-dt-close>' +
+          ico("check") +
+          "Моє авто: ≈" +
+          esc(uah(calc(c, mineKm(mine)).total / 12, 100)) +
+          " на місяць →</button>"
+        : '<button type="button" class="tomine" data-mine="' + esc(c.id) + '">' + ico("car") + "Це моє авто</button>") +
       "</div>" +
       '</div><div class="dtr"><h4>Авто</h4><ul class="specs">' +
       carData
@@ -3157,7 +3192,7 @@
     );
   }
   function carUrl(c) {
-    return location.origin + location.pathname + "#car=" + encodeURIComponent(c.id);
+    return shareLink("car", "car=" + encodeURIComponent(c.id));
   }
   function closeDetails() {
     var dlg = $("details");
@@ -5442,15 +5477,14 @@
     return cv ? canvasFile(cv, cmpImageName(story)) : null;
   }
   function cmpUrl(cars) {
-    return (
-      location.origin +
-      location.pathname +
-      "#compare=" +
-      cars
-        .map(function (c) {
-          return encodeURIComponent(c.id);
-        })
-        .join(",")
+    return shareLink(
+      "share",
+      "compare=" +
+        cars
+          .map(function (c) {
+            return encodeURIComponent(c.id);
+          })
+          .join(",")
     );
   }
   // Facebook and Instagram drop the text that comes with a picture, so the link also goes to the clipboard, ready to paste
@@ -6231,6 +6265,7 @@
     if (!$("pane-browse").hidden) {
       renderFilters();
       renderList();
+      renderMine();
     }
     if (!$("pane-compare").hidden) {
       syncSegs();
@@ -6575,6 +6610,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText)
         navigator.clipboard.writeText(url).then(
           function () {
+            gcEvent("shared/compare-copy", "Скопіювали посилання на підбірку");
             done("Скопійовано, надішліть посилання");
           },
           function () {
@@ -6599,6 +6635,10 @@
       }
       navigator
         .share(data)
+        .then(function () {
+          // the menu resolves only when a target was picked; closing it rejects with AbortError
+          gcEvent("shared/compare-app", "Надіслали підбірку через меню");
+        })
         .catch(function (e) {
           if (!e || e.name !== "AbortError") copy();
         })
@@ -6691,10 +6731,17 @@
       }
       return;
     }
+    var shb = t.closest("[data-share-car]");
+    if (shb) {
+      var shc = carById(shb.getAttribute("data-share-car"));
+      if (shc) shareCar(shc, shb);
+      return;
+    }
     var cb = t.closest("[data-copy]");
     if (cb) {
       var txt = cb.getAttribute("data-copy");
       var done = function () {
+        if (cb.hasAttribute("data-share")) track("shared/car-copy", carById(state.editing) || { id: "?" });
         confirmPress(cb, cb.querySelector(".cl"), "Скопійовано");
       };
       if (navigator.clipboard && navigator.clipboard.writeText)
@@ -6719,6 +6766,221 @@
       return;
     }
   });
+  // ---- share one car ----
+  // the message carries the name and the yearly cost, so it reads as advice from a friend and the link has a reason to be opened;
+  // the link itself is only #car=<id>: whoever opens it sees the cost with their own settings
+  var SHARE_CARD_IMAGE = true; // experiment: on phones that can share files, attach a picture of the cost as well
+  function shareCarText(c) {
+    var d = monthOf(c);
+    if (isMine(c)) return mineText(d);
+    return (
+      label(c) +
+      " коштує ≈" +
+      uah(d.month, 100) +
+      " на місяць з усім: пальне, ремонти, страховка й знецінення (при " +
+      grp(fmt(d.km)) +
+      " км на рік). Порахуйте зі своїми цифрами в ТачкоМетрі:"
+    );
+  }
+  function shareCarUrl(c) {
+    return isMine(c) ? mineLink(mine) : carUrl(c);
+  }
+  function wrapLines(g, text, maxW) {
+    var words = text.split(" "),
+      lines = [],
+      cur = "";
+    words.forEach(function (w) {
+      var t = cur ? cur + " " + w : w;
+      if (cur && g.measureText(t).width > maxW) {
+        lines.push(cur);
+        cur = w;
+      } else cur = t;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  // a square picture: name, the yearly cost, what it is made of, and the site's address; built on the phone, nothing is uploaded
+  // one picture for any car (1080×1350, 4:5, shown whole by messengers): the monthly cost in hryvnias, what is paid
+  // from the pocket and what is not seen, the mileage, the site; built synchronously, nothing is uploaded
+  function shareCarImage(c) {
+    var d = monthOf(c),
+      mineCar = isMine(c),
+      W = 1080,
+      H = 1350,
+      cv = document.createElement("canvas");
+    cv.width = W;
+    cv.height = H;
+    var g = cv.getContext("2d");
+    if (!g) return null;
+    var cs = getComputedStyle(document.documentElement),
+      v = function (n, f) {
+        return (cs.getPropertyValue(n) || "").trim() || f;
+      };
+    var F = '"Archivo", "Helvetica Neue", Arial, sans-serif',
+      acc = v("--accent", "#e9b93a"),
+      x0 = 84;
+    g.fillStyle = "#14191E";
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = acc;
+    g.fillRect(0, 0, W, 14);
+    g.textBaseline = "alphabetic";
+    g.font = "800 52px " + F;
+    g.fillStyle = "#fff";
+    g.fillText("Тачко", x0, 130);
+    var tw = g.measureText("Тачко").width;
+    g.fillStyle = acc;
+    g.fillText("Метр", x0 + tw, 130);
+    g.font = "500 30px " + F;
+    g.fillStyle = "#9aa3ab";
+    g.fillText(classLabel(c) + " · " + fuelLabel(c), x0, 178);
+    g.font = "700 54px " + F;
+    g.fillStyle = "#fff";
+    var y = 300;
+    wrapLines(g, label(c), W - 2 * x0)
+      .slice(0, 2)
+      .forEach(function (l) {
+        g.fillText(l, x0, y);
+        y += 66;
+      });
+    y += 30;
+    g.font = "500 40px " + F;
+    g.fillStyle = "#c9cfd5";
+    g.fillText(mineCar ? "коштує мені" : "коштує власнику", x0, y);
+    y += 150;
+    g.font = "800 150px " + F;
+    g.fillStyle = acc;
+    var big = uah(d.month, 100).replace("\u00A0грн", "");
+    g.fillText(big, x0, y);
+    var bw = g.measureText(big).width;
+    g.font = "700 56px " + F;
+    g.fillText("грн", x0 + bw + 22, y);
+    y += 70;
+    g.font = "500 40px " + F;
+    g.fillStyle = "#c9cfd5";
+    g.fillText("на місяць · " + mineKmLine(d.km).replace(", ≈", " · ≈"), x0, y);
+    y += 80;
+    var rows = mineRows(d),
+      pos =
+        rows.reduce(function (a, r) {
+          return a + r.v;
+        }, 0) || 1,
+      bx = x0,
+      colOf = function (r) {
+        return v(r.c.replace(/^var\((.*)\)$/, "$1"), "#888");
+      };
+    rows.forEach(function (r) {
+      var w = ((W - 2 * x0) * r.v) / pos;
+      g.fillStyle = colOf(r);
+      g.fillRect(bx, y, Math.max(w - 4, 0), 36);
+      bx += w;
+    });
+    y += 96;
+    var colW = (W - 2 * x0 - 60) / 2,
+      SHORT = {
+        energy: "Пальне",
+        svc: "ТО й ремонти",
+        fees: "Страховка й ін.",
+        depYr: "Знецінення",
+        opp: "Гроші в авто",
+        extra: "Купівля, продаж"
+      };
+    var col = function (title, sum, list, cx) {
+      var yy = y;
+      g.font = "700 34px " + F;
+      g.fillStyle = "#fff";
+      g.fillText(title + " " + uah(sum, 100), cx, yy);
+      yy += 58;
+      list.forEach(function (r) {
+        g.fillStyle = colOf(r);
+        g.beginPath();
+        g.arc(cx + 11, yy - 11, 11, 0, 7);
+        g.fill();
+        g.font = "500 30px " + F;
+        g.fillStyle = "#c9cfd5";
+        g.fillText(SHORT[r.k], cx + 36, yy);
+        g.textAlign = "right";
+        g.fillStyle = "#fff";
+        g.fillText(uah(r.v, 10), cx + colW, yy);
+        g.textAlign = "left";
+        yy += 50;
+      });
+    };
+    col("З кишені", d.pocket, rows.slice(0, 3), x0);
+    col("Невидимі", d.hidden, rows.slice(3), x0 + colW + 60);
+    y += 250;
+    g.font = "500 30px " + F;
+    g.fillStyle = "#9aa3ab";
+    g.fillText("Невидимі: авто дешевшає, а гроші в ньому не заробляють.", x0, y);
+    g.fillStyle = "#1f262d";
+    g.fillRect(0, H - 170, W, 170);
+    g.font = "700 44px " + F;
+    g.fillStyle = "#fff";
+    g.fillText("А скільки коштує ваше?", x0, H - 92);
+    g.font = "500 32px " + F;
+    g.fillStyle = acc;
+    g.fillText("volovyks.github.io/tachkometr", x0, H - 44);
+    return cv;
+  }
+  function shareCar(c, b) {
+    var url = shareCarUrl(c),
+      text = shareCarText(c),
+      el = b.querySelector(".cl"),
+      kind = isMine(c) ? "my" : "car";
+    var copy = function () {
+      var all = text + " " + url;
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(all).then(
+          function () {
+            track("shared/" + kind + "-copy", c);
+            confirmPress(b, el, "Скопійовано, вставте в чат");
+          },
+          function () {
+            prompt("Скопіюйте й надішліть:", all);
+          }
+        );
+      else prompt("Скопіюйте й надішліть:", all);
+    };
+    if (!(navigator.share && matchMedia("(pointer:coarse)").matches)) {
+      gcEvent("share/" + kind, c.id);
+      copy();
+      return;
+    }
+    if (b._sharing) return;
+    b._sharing = true;
+    var send = function (files) {
+      var data = { title: label(c), text: text, url: url };
+      if (files && navigator.canShare && navigator.canShare({ files: files, text: text, url: url })) {
+        // several apps drop the separate url when a file comes with it, so the link goes into the text instead
+        data.files = files;
+        data.text = text + " " + url;
+        delete data.url;
+      }
+      gcEvent("share/" + kind + (data.files ? "-img" : ""), c.id);
+      navigator
+        .share(data)
+        .then(function () {
+          track("shared/" + kind + "-app", c);
+        })
+        .catch(function (e) {
+          if (!e || e.name !== "AbortError") copy();
+        })
+        .then(function () {
+          b._sharing = false;
+        });
+    };
+    // the picture is built synchronously (toDataURL, not toBlob): Safari opens the share sheet only straight from the tap
+    var files = null;
+    try {
+      var cv = SHARE_CARD_IMAGE && window.File && navigator.canShare && shareCarImage(c);
+      if (cv) {
+        var bin = atob(cv.toDataURL("image/png").split(",")[1]),
+          arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        files = [new File([arr], "tachkometr-" + c.id + ".png", { type: "image/png" })];
+      }
+    } catch (e) {}
+    send(files);
+  }
   // tag editor: Enter, comma or Tab adds, Backspace on an empty field removes the last, × removes one
   function setTags(c, tags) {
     c.tags = parseTags(tags);
@@ -7022,6 +7284,22 @@
       } catch (e) {}
       setTab("browse", true);
       openDetails(id);
+      if (shareTag) track("fromshare/" + shareTag, carById(id));
+      shareTag = "";
+      return true;
+    }
+    if ((m = /^my=([^~]+)~(\d+)$/.exec(h))) {
+      var mid = decodeURIComponent(m[1]);
+      if (!carById(mid)) return false;
+      mineShared = { id: mid, km: +m[2] * 1000 };
+      if (shareTag) track("fromshare/" + shareTag, carById(mid));
+      shareTag = "";
+      try {
+        history.replaceState(null, "", "#browse");
+      } catch (e) {}
+      setTab("browse", true);
+      render();
+      window.scrollTo(0, 0);
       return true;
     }
     if ((m = /^compare=(.+)$/.exec(h))) {
@@ -7052,6 +7330,8 @@
       } catch (e) {}
       setTab("compare", true);
       render();
+      if (shareTag) gcEvent("fromshare/" + shareTag, "Відкрили підбірку за посиланням");
+      shareTag = "";
       return true;
     }
     return false;
@@ -7847,6 +8127,312 @@
   $("tourAgain").addEventListener("click", function () {
     tourStart();
   });
+  // ---- my car: «Моє авто» — your own car at your own mileage, per month, with a picture card to send in chats ----
+  // kept apart from the main save (its own key), so it never changes the saved format
+  var MINE_KEY = KEY + "-mine",
+    MINE_KM = [2000, 60000],
+    mine = null, // { id, km } of your own car
+    mineShared = null; // { id, km } from a link a friend sent; never saved
+  try {
+    var m0 = JSON.parse(localStorage.getItem(MINE_KEY) || "null");
+    if (m0 && m0.id) mine = { id: String(m0.id), km: +m0.km || 0 };
+  } catch (e) {}
+  function mineSave() {
+    try {
+      if (mine) localStorage.setItem(MINE_KEY, JSON.stringify(mine));
+      else localStorage.removeItem(MINE_KEY);
+    } catch (e) {}
+  }
+  function mineKm(m) {
+    var k = +m.km > 0 ? +m.km : +state.shared.km || 15000;
+    return Math.min(Math.max(Math.round(k / 1000) * 1000, MINE_KM[0]), MINE_KM[1]);
+  }
+  // always hryvnias here: «скільки коштує мені на місяць» is a household-budget number, people think of it in UAH
+  function uah(usd, step) {
+    var v = usd * RATES.UAH;
+    if (step) v = Math.round(v / step) * step;
+    return (v < 0 ? "−" : "") + grp(fmt(v)) + "\u00A0грн";
+  }
+  function isMine(c) {
+    return !!(mine && c && mine.id === c.id);
+  }
+  // any car, per month: your own car at your mileage, any other at the mileage in the settings
+  function monthOf(c) {
+    return mineCalc(isMine(c) ? mine : { id: c.id, km: +state.shared.km || 15000 });
+  }
+  function mineCalc(m) {
+    var c = carById(m.id);
+    if (!c) return null;
+    var km = mineKm(m),
+      x = calc(c, km),
+      mo = function (k) {
+        return Math.max(x[k], 0) / 12;
+      };
+    var pocket = mo("energy") + mo("svc") + mo("fees"),
+      hidden = mo("depYr") + mo("opp") + mo("extra");
+    return { c: c, km: km, x: x, month: x.total / 12, pocket: pocket, hidden: hidden, mo: mo };
+  }
+  // share of the catalogue that costs more under the same settings
+  function mineBeats(c) {
+    var r = lastResults && lastResults[c.id];
+    if (!r || !costSorted || !costSorted.length) return null;
+    var lo = 0,
+      hi = costSorted.length;
+    while (lo < hi) {
+      var md = (lo + hi) >> 1;
+      if (costSorted[md] < r.total) lo = md + 1;
+      else hi = md;
+    }
+    return Math.round((1 - lo / costSorted.length) * 100);
+  }
+  // a similar car (same body, price, power) that would cost noticeably less per month at your mileage
+  function mineCheaper(d) {
+    var best = null;
+    similarCars(d.c, 12).forEach(function (o) {
+      if (fuelGroup(o.fuel) !== fuelGroup(d.c.fuel)) return;
+      var t = calc(o, d.km).total / 12;
+      if (t < d.month * 0.9 && (!best || t < best.t)) best = { c: o, t: t };
+    });
+    return best;
+  }
+  function mineRows(d) {
+    return SEGS.map(function (sg) {
+      return { k: sg.k, name: sg.name, c: sg.c, v: d.mo(sg.k) };
+    });
+  }
+  function mineKmLine(km) {
+    return grp(fmt(km)) + "\u00A0км на рік, ≈\u00A0" + Math.round(km / 365) + "\u00A0км на день";
+  }
+  function mineLink(m) {
+    return shareLink("my", "my=" + encodeURIComponent(m.id) + "~" + Math.round(mineKm(m) / 1000));
+  }
+  function mineText(d) {
+    return (
+      "Моє авто, " +
+      label(d.c) +
+      ", коштує мені ≈" +
+      uah(d.month, 100) +
+      " на місяць, якщо чесно порахувати знецінення й ремонти (при " +
+      grp(fmt(d.km)) +
+      " км на рік). А скільки коштує ваше?"
+    );
+  }
+  // the breakdown is open on a computer; on a phone it starts folded, so the catalogue is still on the first screen
+  var mineDetUser = null;
+  function mineDetOpen() {
+    return mineDetUser !== null ? mineDetUser : matchMedia("(min-width:700px)").matches;
+  }
+  document.addEventListener(
+    "toggle",
+    function (e) {
+      if (e.target && e.target.classList && e.target.classList.contains("mydet")) mineDetUser = e.target.open;
+    },
+    true
+  );
+  function renderMine() {
+    var box = $("myCar");
+    if (!box || !state) return;
+    var src = mineShared || mine,
+      d = src ? mineCalc(src) : null;
+    if (!d) {
+      box.className = "mycar invite";
+      box.hidden = !!localStorage.getItem(MINE_KEY + "-hide");
+      box.innerHTML =
+        '<p><span class="mi">' +
+        ico("car") +
+        "</span><span><b>Скільки коштує ваше авто на місяць?</b> Знайдіть його в списку й натисніть у картці «Це моє авто».</span>" +
+        '</p><button type="button" class="linkb" data-mine-hide aria-label="Сховати">' +
+        ico("x") +
+        "</button>";
+      return;
+    }
+    box.hidden = false;
+    box.className = "mycar" + (mineShared ? " friend" : "");
+    var rows = mineRows(d),
+      pos =
+        rows.reduce(function (a, r) {
+          return a + r.v;
+        }, 0) || 1;
+    var bar = rows
+      .map(function (r) {
+        return '<i style="width:' + ((r.v / pos) * 100).toFixed(2) + "%;background:" + r.c + '"></i>';
+      })
+      .join("");
+    var li = function (r) {
+      return (
+        '<li><span class="chip" style="background:' +
+        r.c +
+        '"></span><span>' +
+        esc(r.name) +
+        '</span><span class="amt">' +
+        esc(uah(r.v, 10)) +
+        "</span></li>"
+      );
+    };
+    var beats = mineBeats(d.c),
+      cheaper = mineShared ? null : mineCheaper(d),
+      own = mineShared && mine ? mineCalc(mine) : null;
+    box.innerHTML =
+      '<div class="myhd"><span class="myk">' +
+      (mineShared ? "Авто друга" : "Моє авто") +
+      "</span>" +
+      (mineShared
+        ? '<button type="button" class="linkb" data-mine-close>Закрити</button>'
+        : '<button type="button" class="linkb" data-edit="' +
+          esc(d.c.id) +
+          '">Змінити</button> <button type="button" class="linkb" data-mine-clear>Прибрати</button>') +
+      "</div>" +
+      '<div class="mytop">' +
+      carIcon(d.c.body, iconColor(d.c), d.c.size, null, 1.5) +
+      '<div><button type="button" class="myname" data-edit="' +
+      esc(d.c.id) +
+      '">' +
+      esc(label(d.c)) +
+      "</button></div></div>" +
+      '<p class="mybig"><span class="myl myl1">' +
+      (mineShared ? "коштує власнику" : "коштує вам") +
+      '</span> <span class="myn">≈' +
+      esc(uah(d.month, 100)) +
+      '</span> <span class="myl">на місяць</span></p>' +
+      '<p class="sub">З кишені щомісяця ≈' +
+      esc(uah(d.pocket, 100)) +
+      ", ще ≈" +
+      esc(uah(d.hidden, 100)) +
+      " не видно: авто дешевшає, а гроші в ньому не заробляють." +
+      (beats !== null ? " Дешевше у володінні, ніж " + beats + "% авто в каталозі." : "") +
+      "</p>" +
+      (mineShared
+        ? '<p class="mykm">' + esc(mineKmLine(d.km)) + "</p>"
+        : '<label class="mykm" for="mineKm"><span>Ваш пробіг: <b id="mineKmOut">' +
+          esc(mineKmLine(d.km)) +
+          '</b></span><input id="mineKm" class="split" type="range" min="' +
+          MINE_KM[0] +
+          '" max="' +
+          MINE_KM[1] +
+          '" step="1000" value="' +
+          d.km +
+          '" style="--p:' +
+          (((d.km - MINE_KM[0]) / (MINE_KM[1] - MINE_KM[0])) * 100).toFixed(1) +
+          '%"></label>') +
+      '<details class="mydet"' +
+      (mineDetOpen() ? " open" : "") +
+      "><summary>З чого складається</summary>" +
+      '<div class="rbar mybar">' +
+      bar +
+      "</div>" +
+      '<div class="mycols"><div><h4>З кишені <b>' +
+      esc(uah(d.pocket, 10)) +
+      '</b></h4><ul class="rows">' +
+      rows.slice(0, 3).map(li).join("") +
+      "</ul></div><div><h4>Невидимі <b>" +
+      esc(uah(d.hidden, 10)) +
+      '</b></h4><ul class="rows">' +
+      rows.slice(3).map(li).join("") +
+      "</ul></div></div></details>" +
+      (cheaper
+        ? '<p class="mytip">Схоже авто за ваш пробіг: <button type="button" class="linkb" data-edit="' +
+          esc(cheaper.c.id) +
+          '">' +
+          esc(label(cheaper.c)) +
+          "</button> — на ≈" +
+          esc(uah(d.month - cheaper.t, 100)) +
+          " на місяць дешевше.</p>"
+        : "") +
+      (own
+        ? '<p class="mytip">Ваше ' +
+          esc(label(own.c)) +
+          ": ≈" +
+          esc(uah(own.month, 100)) +
+          " на місяць (" +
+          (own.month <= d.month
+            ? "на ≈" + uah(d.month - own.month, 100) + " дешевше"
+            : "на ≈" + uah(own.month - d.month, 100) + " дорожче") +
+          ").</p>"
+        : "") +
+      '<div class="myact">' +
+      (mineShared
+        ? (mine
+            ? ""
+            : '<button type="button" class="btn primary ib" data-mine-find>' +
+              ico("search") +
+              "Порахувати своє авто</button>") +
+          '<button type="button" class="btn ib" data-edit="' +
+          esc(d.c.id) +
+          '">' +
+          ico("car") +
+          "Відкрити це авто</button>"
+        : '<button type="button" class="btn primary ib" id="mineShare">' +
+          ico("share") +
+          '<span class="cl">Поділитися</span></button>') +
+      "</div>";
+  }
+  function mineSetCar(c) {
+    mine = { id: c.id, km: mine && mine.km ? mine.km : 0 };
+    mineShared = null;
+    mineSave();
+    track("mine", c);
+  }
+  document.addEventListener("click", function (e) {
+    var t =
+      e.target.closest &&
+      e.target.closest("[data-mine],[data-mine-clear],[data-mine-hide],[data-mine-close],[data-mine-find],#mineShare");
+    if (!t) return;
+    if (t.hasAttribute("data-mine")) {
+      var c = carById(t.getAttribute("data-mine"));
+      if (!c) return;
+      mineSetCar(c);
+      openDetails(c.id);
+      renderMine();
+      say("Збережено як ваше авто. Його вартість — нагорі «Каталогу».", t);
+      return;
+    }
+    if (t.hasAttribute("data-mine-clear")) {
+      mine = null;
+      mineSave();
+      renderMine();
+      return;
+    }
+    if (t.hasAttribute("data-mine-hide")) {
+      try {
+        localStorage.setItem(MINE_KEY + "-hide", "1");
+      } catch (e2) {}
+      renderMine();
+      return;
+    }
+    if (t.hasAttribute("data-mine-close")) {
+      mineShared = null;
+      renderMine();
+      return;
+    }
+    if (t.hasAttribute("data-mine-find")) {
+      mineShared = null;
+      renderMine();
+      try {
+        $("q").focus();
+      } catch (e3) {}
+      return;
+    }
+    // the same «Поділитися» as in any car's card: for your own car it says «коштує мені» and carries your mileage
+    var mc = mine && carById(mine.id);
+    if (mc) shareCar(mc, t);
+  });
+  document.addEventListener("input", function (e) {
+    if (!e.target || e.target.id !== "mineKm" || !mine) return;
+    mine.km = +e.target.value;
+    mineSave();
+    var d = mineCalc(mine);
+    // redraw the whole panel but keep the slider under the finger: only refresh numbers when dragging
+    var out = $("mineKmOut");
+    if (out) out.textContent = mineKmLine(d.km);
+    e.target.style.setProperty("--p", (((d.km - MINE_KM[0]) / (MINE_KM[1] - MINE_KM[0])) * 100).toFixed(1) + "%");
+    clearTimeout(e.target._t);
+    e.target._t = setTimeout(function () {
+      var f = document.activeElement === e.target;
+      renderMine();
+      if (f && $("mineKm")) $("mineKm").focus();
+    }, 120);
+  });
+
   // ---- installable app: offline copy (sw.js), «Встановити застосунок», notice of a new version ----
   (function () {
     var nav = window.navigator,
