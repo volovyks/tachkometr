@@ -1111,6 +1111,30 @@ a.est:hover {
   min-width: 2.4rem;
   text-align: right;
 }
+/* «З кишені» and «Невидимі»: the two halves of the cost in the car card, each with its sum */
+.dt .rgrp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  margin: 0.6rem 0 0.1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+.dt .rgrp .amt {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dt .rgrp .rsub {
+  flex-basis: 100%;
+  order: 3;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+}
 /* what a part of the cost is made of, under its row in the car card */
 .dt .rows .part {
   grid-column: 2 / -1;
@@ -4398,242 +4422,6 @@ button.fbhead {
   color: #c3cad1;
 }
 
-/* ---- my car: «Моє авто» at the top of the catalogue ---- */
-.mycar {
-  margin: 0 0 1rem;
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-}
-.mycar.friend {
-  border-left-color: var(--seg-opp);
-}
-.mycar.invite {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.6rem;
-  padding: 0.7rem 0.9rem;
-  font-size: var(--fs-md);
-  color: var(--muted);
-}
-.mycar[hidden] {
-  display: none;
-}
-.mycar.invite p {
-  display: flex;
-  gap: 0.6rem;
-  margin: 0;
-}
-.mycar.invite b {
-  color: var(--ink);
-}
-.mycar .mi .i {
-  width: 1.3em;
-  height: 1.3em;
-  color: var(--accent);
-}
-.myhd {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  margin-bottom: 0.4rem;
-  font-size: var(--fs-sm);
-}
-.myk {
-  flex: 1;
-  color: var(--accent);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: var(--fs-xs);
-}
-.mycar.friend .myk {
-  color: var(--seg-opp);
-}
-.mytop {
-  display: flex;
-  gap: 0.9rem;
-  align-items: flex-start;
-}
-.mytop > svg {
-  flex: none;
-  margin-top: 0.3rem;
-}
-.myname {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  font-weight: 700;
-  font-size: var(--fs-xl);
-  text-align: left;
-  cursor: pointer;
-}
-.myname:hover {
-  text-decoration: underline;
-}
-.mybig {
-  margin: 0.15rem 0 0.3rem;
-  font-size: 2.1rem;
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-.mybig .myl {
-  font-size: var(--fs-md);
-  font-weight: 500;
-  color: var(--muted);
-}
-.mycar .sub {
-  margin: 0;
-  font-size: var(--fs-sm);
-  color: var(--muted);
-}
-.mykm {
-  display: block;
-  margin: 0.8rem 0 0.3rem;
-  font-size: var(--fs-sm);
-  color: var(--muted);
-}
-.mykm b {
-  color: var(--ink);
-}
-.mykm input {
-  --home: var(--accent);
-  --pub: var(--track, var(--line));
-  display: block;
-  width: 100%;
-  margin-top: 0.5rem;
-}
-.mybar {
-  display: flex;
-  height: 14px;
-  border-radius: var(--r-sm);
-  overflow: hidden;
-  margin: 0.7rem 0 0.6rem;
-}
-.mybar i {
-  display: block;
-  height: 100%;
-}
-.mycols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 1.4rem;
-}
-.mycols h4 {
-  display: flex;
-  justify-content: space-between;
-  margin: 0.2rem 0 0.2rem;
-  font-size: var(--fs-sm);
-  color: var(--muted);
-}
-.mycols h4 b {
-  color: var(--ink);
-}
-.mycar .rows {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-size: var(--fs-sm);
-}
-.mycar .rows li {
-  display: grid;
-  grid-template-columns: 10px 1fr auto;
-  gap: 0.5rem;
-  align-items: baseline;
-  padding: 0.22rem 0;
-  border-top: 1px solid var(--line);
-}
-.mycar .rows .chip {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-.mycar .rows .amt {
-  font-weight: 600;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.mytip {
-  margin: 0.7rem 0 0;
-  font-size: var(--fs-sm);
-  color: var(--muted);
-}
-.myact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.9rem;
-}
-@media (max-width: 699px) {
-  .mycols {
-    grid-template-columns: 1fr;
-  }
-  .mycols > div + div {
-    margin-top: 0.5rem;
-  }
-  .mybig {
-    font-size: 1.8rem;
-  }
-  .myact .btn {
-    flex: 1 1 auto;
-    justify-content: center;
-  }
-}
-.tomine {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0;
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font: inherit;
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  cursor: pointer;
-}
-.tomine .i {
-  width: 1.1em;
-  height: 1.1em;
-}
-.tomine:hover {
-  text-decoration: underline;
-}
-.mybig .myn {
-  white-space: nowrap;
-}
-@media (max-width: 699px) {
-  .mytop {
-    align-items: center;
-  }
-  .mytop > svg {
-    margin-top: 0;
-    width: 52px;
-    height: auto;
-  }
-}
-@media (max-width: 699px) {
-  .mybig .myl1 {
-    display: block;
-  }
-}
-.mydet > summary {
-  margin-top: 0.6rem;
-  font-size: var(--fs-sm);
-  color: var(--muted);
-  cursor: pointer;
-}
-.mydet[open] > summary {
-  margin-bottom: 0;
-}
-
 /* ---- Mobile First: model card (Dec 2026). Phone first; wider screens below in min-width ---- */
 .dtl {
   display: flex;
@@ -4769,13 +4557,8 @@ button.fbhead {
   .bhead .cntv {
     display: none;
   }
-  .mycar.invite {
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
-  }
 }
-.row .meta .yrm,
-.mycar.invite .mis {
+.row .meta .yrm {
   display: none;
 }
 @media (max-width: 699px) {
@@ -4793,12 +4576,6 @@ button.fbhead {
   }
   .list .price {
     font-size: var(--fs-md);
-  }
-  .mycar.invite .mil {
-    display: none;
-  }
-  .mycar.invite .mis {
-    display: inline;
   }
 }
 
@@ -4887,7 +4664,6 @@ button.fbhead {
   #showMore,
   .fbhead,
   .dt .copy,
-  .tomine,
   #tourAgain,
   #reset,
   .shareb {
@@ -5074,16 +4850,8 @@ button.fbhead {
     height: 1em;
     color: var(--muted);
   }
-  /* while searching, results come straight under the search box, above the keyboard */
-  body.searching #myCar {
-    display: none;
-  }
   /* the ✕ in the search box already clears it; the link under the count stays only when filters are on too */
   body.searching:not(.filtered) .lhead .freset {
-    display: none;
-  }
-  /* the invitation talks about the car card, so it waits until one was opened */
-  .mycar.invite.wait {
     display: none;
   }
   /* second line of a model: years, body and fuels, without a cut-off word */
@@ -5127,14 +4895,6 @@ button.fbhead {
   .qhelp {
     width: 40px;
     height: 40px;
-  }
-  .mycar.invite [data-mine-hide] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    margin: -0.6rem -0.75rem -0.6rem 0;
   }
 }
 /* ---- card after the Mobile First audit (Dec 2026) ---- */
