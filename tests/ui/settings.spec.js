@@ -171,7 +171,7 @@ test("«Як ми рахуємо» з картки: «Назад» поверт�
 
 test("вкладка «Налаштування» закриває «Як ми рахуємо»", async ({ page }) => {
   await openApp(page, { hash: "#settings" });
-  await page.locator("#howJump").click();
+  await page.locator("#how > summary").click();
   await expect(page.locator("body")).toHaveClass(/howscreen/);
   await page.locator("#tab-settings").click();
   await expect(page.locator("body")).not.toHaveClass(/howscreen/);

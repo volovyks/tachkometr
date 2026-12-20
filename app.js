@@ -7648,10 +7648,6 @@
       openDetails(f.id);
     }
   });
-  // on a phone «Як ми рахуємо» is a button at the top of «Налаштування»: the panel itself sits at the bottom
-  $("howJump").addEventListener("click", function () {
-    $("how").open = true;
-  });
   // pressing «Налаштування» at the bottom while «Як ми рахуємо» fills the phone screen closes it, like a tab bar in an app
   function closeHowScreen() {
     if (howFrom) {
