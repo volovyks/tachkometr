@@ -6968,6 +6968,14 @@
   // tapping a number field selects the whole number, so what you type replaces it instead of landing in front of it.
   // Safari places the caret on mouseup, after focus, so the tap that focused the field selects once more there
   var numTapped = null;
+  // Safari on iPhone ignores select() on a field it is focusing; setSelectionRange works there and everywhere else
+  function numSelectAll(t) {
+    try {
+      t.setSelectionRange(0, t.value.length);
+    } catch (er) {
+      t.select();
+    }
+  }
   document.addEventListener("focusin", function (e) {
     var t = e.target;
     if (!t || !t.hasAttribute || !t.hasAttribute("data-num")) return;
@@ -6975,13 +6983,13 @@
     var v0 = t.value;
     t.setAttribute("data-v0", v0);
     try {
-      t.select();
+      numSelectAll(t);
     } catch (er) {}
     // again after the tap itself, which puts the caret where the finger was; not if typing has already begun
     setTimeout(function () {
       if (document.activeElement === t && t.value === v0) {
         try {
-          t.select();
+          numSelectAll(t);
         } catch (er) {}
       }
     }, 0);
@@ -6992,7 +7000,7 @@
     if (t.selectionStart === t.selectionEnd && t.value === t.getAttribute("data-v0")) {
       if (stop) e.preventDefault();
       try {
-        t.select();
+        numSelectAll(t);
       } catch (er) {}
     }
   }
