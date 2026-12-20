@@ -95,6 +95,12 @@
   function defaultSize(body) {
     return body === "sedan" || body === "liftback" ? "mid" : body === "pickup" || body === "mpv" ? "large" : "compact";
   }
+  // the size word in its own span: on a phone the catalogue row leaves it out, so the line fits (the size filter and the card still show it)
+  function classHtml(c) {
+    var cl = classLabel(c),
+      sp = cl.indexOf(" ");
+    return sp > 0 ? '<span class="cla">' + esc(cl.slice(0, sp + 1)) + "</span>" + esc(cl.slice(sp + 1)) : esc(cl);
+  }
   function classLabel(c) {
     var sz = SIZES[c.size] ? c.size : defaultSize(c.body);
     if (c.body === "suv" && sz === "offroad") return "Позашляховик";
@@ -1077,7 +1083,11 @@
   // a fuel name with its colour dot; the fuel filter shows the same dots, so it doubles as the legend
   function fuelHtml(f, text) {
     return FUEL_COLOR[f]
-      ? '<span class="fu"><i class="fdot" style="background:' + FUEL_COLOR[f] + '"></i>' + esc(text) + "</span>"
+      ? '<span class="fu"><i class="fdot" style="background:' +
+          FUEL_COLOR[f] +
+          '"></i><span class="fnm">' +
+          esc(text) +
+          "</span></span>"
       : esc(text);
   }
   // the silhouette shows body and size; fuel is shown by the coloured dots next to the fuel names, since a model has several
@@ -2387,6 +2397,13 @@
     if (!c) return;
     if (!$("details").open) dtOpener = document.activeElement; // taken before the list redraws under the card
     if (!$("details").open || state.editing !== id) track(how || "open", c);
+    if (!seenCard()) {
+      try {
+        localStorage.setItem(MINE_KEY + "-seen", "1");
+      } catch (e) {}
+      var inv = $("myCar");
+      if (inv) inv.classList.remove("wait");
+    }
     if (state.editing !== id) {
       state.editing = id;
       render();
@@ -4433,8 +4450,51 @@
     });
     $("fbtnN").textContent = n ? String(n) : "";
     $("fbtn").classList.toggle("on", n > 0);
+    // while searching, the phone hides what stands between the search box and the results (UX.md, «Телефон»)
+    document.body.classList.toggle("searching", !!f.q);
+    document.body.classList.toggle("filtered", n > 0);
+    renderApplied();
     if ($("q").value.trim() !== f.q && document.activeElement !== $("q")) $("q").value = f.q;
     $("qx").hidden = !$("q").value; // never rewrite the box while someone is typing in it
+  }
+
+  // the chosen filters under the search box, each removable with one tap (shown on phones, where the filter sheet is closed)
+  function renderApplied() {
+    var box = $("fapplied");
+    if (!box) return;
+    var pb = priceBands(),
+      names = {
+        fuel: FUELS,
+        body: BODY_F,
+        size: SIZE_F,
+        brand: BRANDS,
+        price: pb.map(function (b) {
+          return b[0];
+        }),
+        acc: ACC_BANDS.map(function (b) {
+          return b[0];
+        })
+      },
+      html = "";
+    ["fuel", "price", "body", "size", "brand", "acc", "tags"].forEach(function (k) {
+      (state.filter[k] || []).forEach(function (v) {
+        var t = (names[k] && names[k][v]) || v;
+        if (k === "brand" && v === "Other") t = "Інші марки";
+        html +=
+          '<button type="button" data-f="' +
+          k +
+          '" data-v="' +
+          esc(v) +
+          '" aria-label="' +
+          esc("Прибрати фільтр: " + t) +
+          '">' +
+          esc(t) +
+          ico("x") +
+          "</button>";
+      });
+    });
+    box.innerHTML = html;
+    box.hidden = !html;
   }
 
   // ---- controls ----
@@ -4680,14 +4740,15 @@
       var meta = (
         one
           ? [
-              ["", esc(classLabel(c))],
+              ["", classHtml(c)],
               ["", fuelHtml(c.fuel, fuelLabel(c))],
               ["mx", esc(perfText(c))]
             ]
           : [
               ["mx", esc(vs.length + " " + plural(vs.length, "версія", "версії", "версій"))],
-              ["", esc(classLabel(c))],
-              ["", fuels.join(" / ")],
+              ["", classHtml(c)],
+              // several fuels: on a phone only their dots, the names stay for screen readers
+              [fuels.length > 1 ? "fmany" : "", fuels.join('<i class="fsep"> / </i>')],
               ["mx", esc(hpT)]
             ]
       )
@@ -7400,11 +7461,18 @@
     }
     render();
   }
-  ["bodyFilter", "sizeFilter", "fuelFilter", "brandFilter", "priceFilter", "accFilter", "tagFilter"].forEach(
-    function (id) {
-      $(id).addEventListener("click", onFilterClick);
-    }
-  );
+  [
+    "bodyFilter",
+    "sizeFilter",
+    "fuelFilter",
+    "brandFilter",
+    "priceFilter",
+    "accFilter",
+    "tagFilter",
+    "fapplied"
+  ].forEach(function (id) {
+    $(id).addEventListener("click", onFilterClick);
+  });
   var RESET_HTML = $("reset").innerHTML,
     resetArm = null;
   $("reset").addEventListener("click", function () {
@@ -8519,13 +8587,21 @@
     },
     true
   );
+  // the invitation talks about the card, so on a phone it waits until the person has opened one
+  function seenCard() {
+    try {
+      return !!localStorage.getItem(MINE_KEY + "-seen");
+    } catch (e) {
+      return true;
+    }
+  }
   function renderMine() {
     var box = $("myCar");
     if (!box || !state) return;
     var src = mineShared || mine,
       d = src ? mineCalc(src) : null;
     if (!d) {
-      box.className = "mycar invite";
+      box.className = "mycar invite" + (seenCard() ? "" : " wait");
       box.hidden = !!localStorage.getItem(MINE_KEY + "-hide");
       box.innerHTML =
         '<p><span class="mi">' +
