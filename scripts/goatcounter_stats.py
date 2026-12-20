@@ -25,16 +25,17 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "stats/traffic.json"
 KEEP_HOURS = 6  # same numbers: rewrite the file only when it is this old, so the widget still sees that it is fresh
 
 TAB = {"browse": "Каталог", "compare": "Порівняння", "settings": "Налаштування"}
+# Events that the widget shows, by the part of the path before the first "/"; the rest are not counted.
+# A press of «Поділитися» (share) and a link that went out (shared) are one row: the person shared.
 EVENTS = {
     "open": "Відкрили авто",
     "star": "Додали в порівняння",
     "variant": "Обрали версію",
-    "tour": "Тур",
-    "how": "Як ми рахуємо",
     "share": "Поділилися",
-    "shared": "Надіслали посилання",
+    "shared": "Поділилися",
     "fromshare": "Прийшли за посиланням",
-    "feedback": "Відгук",
+    "app-installed": "Встановили застосунок",
+    "install": "Встановили застосунок",
 }
 DEVICES = {"phone": "Телефон", "tablet": "Планшет", "desktop": "Комп'ютер", "desktophd": "Комп'ютер", "unknown": "Інше"}
 COUNTRIES = {
@@ -128,7 +129,8 @@ def period(first, end, days):
         path, n = hit["path"], hit["count"]
         if hit["event"]:
             kind = path.split("/")[0]
-            events[EVENTS.get(kind, kind)] += n
+            if kind in EVENTS:
+                events[EVENTS[kind]] += n
             if kind in ("open", "star", "variant", "tour"):
                 cars[car(hit.get("title") or path.split("/", 1)[-1])] += n
         else:
@@ -152,14 +154,13 @@ def period(first, end, days):
         "n": sum(x["n"] for x in days if x["d"] >= first.isoformat()),
         "cars": rows(cars, 10),
         "pages": rows(pages, 5),
-        "events": rows(events, 7),
+        "events": rows(events, 6),
         "refs": stat("toprefs", {}, 5),
         "devices": stat("sizes", DEVICES, 3),
         "systems": stat("systems", {}, 6),
         "browsers": stat("browsers", {}, 6),
         "countries": stat("locations", COUNTRIES, 5),
         "regions": stat("locations/UA", {}, 27),
-        "campaigns": stat("campaigns", {}, 10),
     }
 
 
