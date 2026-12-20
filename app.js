@@ -6672,7 +6672,10 @@
   // index.html starts both downloads in <head>, so they run while app.js is still loading; plain fetch if it couldn't
   var early = window.__tmEarly || {};
   window.__tmEarly = null;
-  var defsP = (early.defs || fetch("defaults.json", { cache: "no-cache" }))
+  function earlyOr(p, url) {
+    return p && typeof p.then === "function" ? p : fetch(url, { cache: "no-cache" });
+  }
+  var defsP = earlyOr(early.defs, "defaults.json")
     .then(function (r) {
       return r.ok ? r.json() : null;
     })
@@ -6686,7 +6689,7 @@
       return r.text();
     });
   };
-  (early.cars || fetch("cars.min.json", { cache: "no-cache" }))
+  earlyOr(early.cars, "cars.min.json")
     .then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
