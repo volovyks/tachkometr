@@ -370,8 +370,11 @@ h2 {
   border-radius: var(--r-pill);
   cursor: pointer;
 }
-.chips button:hover {
-  border-color: var(--ink);
+/* only where there is a mouse: on a touch screen :hover sticks to the last tapped item */
+@media (hover: hover) {
+  .chips button:hover {
+    border-color: var(--ink);
+  }
 }
 .chips button[aria-pressed="true"] {
   background: var(--ink);
@@ -616,8 +619,11 @@ button {
   cursor: pointer;
   min-width: 0;
 }
-.row:hover {
-  background: var(--surface);
+/* only where there is a mouse: on a touch screen :hover sticks to the last tapped item */
+@media (hover: hover) {
+  .row:hover {
+    background: var(--surface);
+  }
 }
 .row.editing {
   background: var(--surface);
@@ -4688,8 +4694,11 @@ button.fbhead {
   padding: 0.55rem 0;
   cursor: pointer;
 }
-.pkrow:hover .nm {
-  color: var(--accent);
+/* only where there is a mouse: on a touch screen :hover sticks to the last tapped item */
+@media (hover: hover) {
+  .pkrow:hover .nm {
+    color: var(--accent);
+  }
 }
 .pkn {
   flex: none;
@@ -5133,6 +5142,126 @@ button.fbhead {
   }
 }
 
+/* ---- Mobile First: catalogue audit, 20 Dec 2026 ---- */
+/* the whole row opens the card, the price on the right included */
+.list li.mrow {
+  position: relative;
+}
+.list li.mrow .row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.list li.mrow .price {
+  pointer-events: none;
+}
+.fapplied[hidden] {
+  display: none;
+}
+@media (min-width: 700px) {
+  /* on wide screens the filters are always open beside the list */
+  .fapplied {
+    display: none;
+  }
+}
+@media (max-width: 699px) {
+  /* chosen filters under the search box, a tap removes one */
+  .fapplied {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0.5rem -1rem 0 0;
+    padding: 0 1rem 0.1rem 0;
+  }
+  .fapplied::-webkit-scrollbar {
+    display: none;
+  }
+  .fapplied button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 36px;
+    padding: 0 0.55rem 0 0.75rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .fapplied button .i {
+    width: 1em;
+    height: 1em;
+    color: var(--muted);
+  }
+  /* while searching, results come straight under the search box, above the keyboard */
+  body.searching #myCar,
+  body.searching #pick {
+    display: none;
+  }
+  /* the ✕ in the search box already clears it; the link under the count stays only when filters are on too */
+  body.searching:not(.filtered) .lhead .freset {
+    display: none;
+  }
+  /* the invitation talks about the car card, so it waits until one was opened */
+  .mycar.invite.wait {
+    display: none;
+  }
+  /* second line of a model: years, body and fuels, without a cut-off word */
+  .list .row .meta .cla {
+    display: none;
+  }
+  .list .row .meta .fmany .fnm,
+  .list .row .meta .fmany .fsep {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .list .row .meta .fmany .fu {
+    margin-right: 0.15rem;
+  }
+  /* filter sheet: each label above its chips, and the chips wrap, so no choice hides past the edge; brands still scroll */
+  .bside .chips:not(#brandFilter) {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    margin-right: 0;
+    padding-right: 0;
+  }
+  .bside .chips:not(#brandFilter) > .lbl {
+    flex-basis: 100%;
+  }
+  .bside .fhint {
+    display: none;
+  }
+}
+@media (max-width: 699px) and (pointer: coarse) {
+  /* sort menu: 16px so iOS does not zoom in, and a full finger's height */
+  .bsort select {
+    min-height: 44px;
+    font-size: 16px;
+    padding-left: 0.6rem;
+    padding-right: 0.3rem;
+  }
+  .qhelp {
+    width: 40px;
+    height: 40px;
+  }
+  .mycar.invite [data-mine-hide] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: -0.6rem -0.75rem -0.6rem 0;
+  }
+}
 /* ---- card after the Mobile First audit (Dec 2026) ---- */
 /* the heading on two lines: model and year, then version and generation */
 #dtTitle .dtsub {
