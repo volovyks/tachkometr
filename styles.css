@@ -695,18 +695,26 @@ button {
   height: 40px;
   flex: none;
   background: transparent;
-  border: 1.5px solid var(--field-border);
-  border-radius: var(--r-lg);
+  border: 0;
+  border-radius: var(--r-md);
   padding: 0;
-  font-size: var(--fs-3xl);
+  font-size: var(--fs-base);
   line-height: 1;
   color: var(--muted);
   cursor: pointer;
 }
+/* the same star as on «До порівняння» in the model card and its size: outline to add, filled gold once added.
+   The button keeps its size for the finger, without a frame, so the star is not bigger than the car icon */
+.star .i {
+  width: 1.25em;
+  height: 1.25em;
+}
 .star.on {
   background: transparent;
-  border-color: var(--accent);
   color: var(--accent);
+}
+.star.on .i {
+  fill: var(--accent);
 }
 @media (pointer: coarse) {
   .star {
@@ -730,8 +738,11 @@ button {
   background: var(--track);
 }
 .star:hover {
-  border-color: var(--accent);
+  background: var(--track);
   color: var(--ink);
+}
+.star.on:hover {
+  color: var(--accent);
 }
 .star:focus-visible {
   outline: var(--focus-ring);
@@ -741,8 +752,7 @@ button {
 .rrow .star {
   width: 32px;
   height: 32px;
-  font-size: var(--fs-xl);
-  margin-right: 0.45rem;
+  margin-right: 0.3rem;
   vertical-align: middle;
 }
 .cmpwrap {
@@ -3506,8 +3516,6 @@ summary h2 > .i.hi {
   .list .star {
     width: 34px;
     height: 34px;
-    font-size: var(--fs-xl);
-    border-radius: var(--r-md);
   }
   .row {
     padding: 0.25rem 0.2rem;
