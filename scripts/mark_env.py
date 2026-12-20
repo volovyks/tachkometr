@@ -43,11 +43,12 @@ def mark_page(text, env, host, version, counter):
         text = re.sub(r"(</body>)", label_html(env, version) + r"\n\1", text, count=1)
         if counter:
             text = text.replace(COUNTER, f"{counter}.goatcounter.com")
-            # index.html counts only on its own public address
-            text = re.sub(r'location\.hostname === "[^"]*"', f'location.hostname === "{host}"', text)
+            # index.html and the model pages count only on their own public address
+            # (index.html writes `location.hostname === "…"`, the minified model pages `location.hostname==="…"`)
+            text = re.sub(r'location\.hostname\s*===\s*"[^"]*"', f'location.hostname === "{host}"', text)
         else:
             text = re.sub(r"<script[^>]*data-goatcounter=[^>]*></script>\n?", "", text)
-            text = re.sub(r'location\.hostname === "[^"]*"', "false", text)
+            text = re.sub(r'location\.hostname\s*===\s*"[^"]*"', "false", text)
     return text
 
 
