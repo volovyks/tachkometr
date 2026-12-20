@@ -1111,6 +1111,14 @@ a.est:hover {
   min-width: 2.4rem;
   text-align: right;
 }
+/* what a part of the cost is made of, under its row in the car card */
+.dt .rows .part {
+  grid-column: 2 / -1;
+  margin-top: -0.15rem;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+}
 .dt .notes {
   font-size: var(--fs-md);
   color: var(--ink);
