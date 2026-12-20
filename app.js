@@ -6969,6 +6969,7 @@
     if (!t || !t.hasAttribute || !t.hasAttribute("data-num")) return;
     numTapped = t;
     var v0 = t.value;
+    t.setAttribute("data-v0", v0);
     try {
       t.select();
     } catch (er) {}
@@ -6981,16 +6982,22 @@
       }
     }, 0);
   });
-  document.addEventListener("mouseup", function (e) {
+  function numReselect(e, stop) {
     var t = numTapped;
-    numTapped = null;
     if (!t || e.target !== t || document.activeElement !== t) return;
-    if (t.selectionStart === t.selectionEnd) {
-      e.preventDefault();
+    if (t.selectionStart === t.selectionEnd && t.value === t.getAttribute("data-v0")) {
+      if (stop) e.preventDefault();
       try {
         t.select();
       } catch (er) {}
     }
+  }
+  document.addEventListener("mouseup", function (e) {
+    numReselect(e, true);
+  });
+  document.addEventListener("click", function (e) {
+    numReselect(e, false);
+    if (e.target === numTapped) numTapped = null;
   });
   document.addEventListener("focusout", function (e) {
     if (e.target === numTapped) numTapped = null;
