@@ -48,7 +48,7 @@ test.describe("share counting", () => {
     await openApp(page, { storage: savedWith(pickCars(2)), hash: "#compare" });
     await page.locator("#shareCmp").click();
     await expect.poll(() => events(page)).toEqual(["share/compare", "shared/compare-app"]);
-    expect((await page.evaluate(() => window.__shared[0])).url).toMatch(/\?s=share#compare=/);
+    expect((await page.evaluate(() => window.__shared[0])).text).toMatch(/\?s=share#compare=/);
   });
 
   test("a visit from a link is counted once, the mark leaves the address", async ({ page }) => {
