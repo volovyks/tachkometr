@@ -2536,8 +2536,31 @@ summary h2 > .i.hi,
   min-width: 12.5rem;
   justify-content: center;
 }
+/* «Поділитися» in the car card: the size of «До порівняння» next to it, in the gold outline of a pressed gold button,
+   so it is easy to find without competing with the comparison button */
+.dtacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.shareb.dtsh {
+  min-height: 42px;
+  min-width: 10rem;
+  padding: 0.5rem 1.1rem;
+  gap: 0.6rem;
+  font-size: var(--fs-lg);
+  background: transparent;
+  color: var(--ink);
+}
+.shareb.dtsh .i {
+  color: var(--accent);
+}
 @media (max-width: 699px) {
-  .cmpb {
+  .dtacts {
+    width: 100%;
+  }
+  /* one under the other: side by side on a phone, «У порівнянні ×» would wrap */
+  .dtacts > button {
     width: 100%;
   }
 }
