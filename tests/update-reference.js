@@ -8,4 +8,4 @@ const {frozenModel, compute, EXPECTED} = require("./lib/reference");
 const {ROOT} = require("./lib/model");
 const out = compute(frozenModel());
 fs.writeFileSync(path.join(ROOT, EXPECTED), JSON.stringify(out, null, 1) + "\n");
-console.log(`${EXPECTED}: ${Object.keys(out).length} авто оновлено`);
+console.log(`${EXPECTED}: ${Object.keys(out).length} cars updated`);

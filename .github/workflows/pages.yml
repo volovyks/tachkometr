@@ -1,22 +1,23 @@
-# Публікує прод (tachkometr.com.ua) на GitHub Pages з гілки main. Прод змінюється лише релізом develop → main
-# (або hotfix/… → main): тоді спрацьовує push у main, а release.yml ще раз запускає цей файл, щоб у підвалі з'явилась версія.
+# Deploys production (tachkometr.com.ua) to GitHub Pages from main. Production changes only through a release develop → main
+# (or hotfix/… → main): that pushes to main, and release.yml runs this file once more so the version shows in the footer.
 #
-# Щогодинна збірка додає до сайту свіже зведення відвідувань stats/traffic.json, яке читає віджет «Трафік ТачкоМетра»
-# на телефоні (https://tachkometr.com.ua/stats/traffic.json). У репозиторій статистика не потрапляє: її немає в коді й історії.
-# Розклад і запуск після бота cars.min.json живуть у pages-trigger.yml: GitHub бере schedule і workflow_run з гілки
-# за замовчуванням (develop), тож сам цей файл їх не має, а pages-trigger.yml лише запускає його з main (--ref main).
-# Так і щогодинна збірка, і збірка після бота йдуть за версією цього файлу з main, а не з develop.
+# The hourly build adds a fresh visit summary stats/traffic.json, which the "TachkoMetr traffic" phone widget reads
+# (https://tachkometr.com.ua/stats/traffic.json). The stats never reach the repository: not in the code, not in history.
+# The schedule and the run after the cars.min.json bot live in pages-trigger.yml: GitHub takes schedule and workflow_run from
+# the default branch (develop), so this file has neither, and pages-trigger.yml just runs it from main (--ref main).
+# That way both the hourly build and the build after the bot use this file's version from main, not from develop.
 #
-# Ключ GoatCounter — секрет GOATCOUNTER_KEY (Settings → Secrets and variables → Actions). Без нього, або коли API не відповідає,
-# сайт однаково публікується, а файл статистики лишається той, що вже був на сайті.
-# Потрібно: Settings → Pages → Build and deployment → Source: GitHub Actions.
-name: Сайт на Pages
+# The GoatCounter key is the GOATCOUNTER_KEY secret (Settings → Secrets and variables → Actions). Without it, or when the API
+# does not answer, the site is still deployed and the stats file stays the one already on the site.
+# Needed: Settings → Pages → Build and deployment → Source: GitHub Actions.
+name: Site on Pages
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read # the fuel-prices artifact
   pages: write
   id-token: write
 concurrency:
@@ -24,7 +25,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main' # запуск вручну з іншої гілки прод не чіпає
+    if: github.ref == 'refs/heads/main' # a manual run from another branch leaves production alone
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment:
@@ -34,30 +35,40 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0 # теги релізів: версія в підвалі
-      - name: Файли сайту (лише ті, що в scripts/site_files.txt)
+          fetch-depth: 0 # release tags: the version in the footer
+      # Everything in site/ is public; data/, scripts/, tests/ and docs stay in the repository only.
+      - name: Site files (site/)
         run: |
           mkdir _site
-          git archive HEAD $(grep -v '^#' scripts/site_files.txt) | tar -x -C _site
-      # Сторінки моделей для Google і месенджерів (auto/…, sitemap.xml): у репозиторії їх немає, збираються тут.
-      # Обов'язкові: на них ведуть «Поділитися» з картки й підвал. Якщо збірка впаде, публікація зупиняється
-      # й на сайті лишається попередня версія (з цими сторінками), а не сайт із 404 на кожному поширеному посиланні.
+          git archive HEAD:site | tar -x -C _site
+      # Model pages for Google and messengers (auto/…, sitemap.xml): not in the repository, built here.
+      # Required: "Share" in the card and the footer link to them. If the build fails, the deploy stops
+      # and the previous version of the site (with these pages) stays up, not a site with a 404 on every shared link.
+      # Average fuel prices of the day (fuel-prices.yml) over the ones in the repository; before the model pages and the ranking,
+      # which use them too. Without the artifact, or if it is older than defaults.json, the repository's prices stay.
+      - name: Fuel prices of the day
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sh .github/scripts/last_fuel_prices.sh fuel
+          python3 scripts/fuel_prices.py apply fuel/fuel-prices.json || echo "::warning::Fuel prices of the day were not applied"
+          cp site/defaults.json _site/defaults.json
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Сторінки моделей і sitemap.xml
+      - name: Model pages and sitemap.xml
         id: pages
         run: node scripts/build_model_pages.js --out _site
-      # Картинки для прев'ю (940 PNG, ≈ 30 с у Playwright) малюються лише коли змінились дані чи скрипти, інакше беруться з кешу.
-      - name: Картинки для прев'ю з кешу
+      # Preview pictures (940 PNGs, ≈ 30 s in Playwright) are drawn only when the data or the scripts changed, otherwise taken from the cache.
+      - name: Preview pictures from the cache
         id: og
         if: steps.pages.outcome == 'success'
         uses: actions/cache@v4
         with:
           path: og-cache
-          key: og-${{ hashFiles('cars.csv', 'defaults.json', 'scripts/build_model_pages.js', 'scripts/render_og_images.js') }}
-      # Картинки лише для прев'ю в месенджерах: якщо не вдались, сайт публікується без них, але з попередженням у звіті.
-      - name: Картинки для прев'ю
+          key: og-${{ hashFiles('site/cars.csv', 'site/defaults.json', 'scripts/build_model_pages.js', 'scripts/render_og_images.js') }}
+      # The pictures are only for messenger previews: if they fail, the site is deployed without them, with a warning in the summary.
+      - name: Preview pictures
         id: ogimg
         if: steps.pages.outcome == 'success'
         continue-on-error: true
@@ -69,29 +80,29 @@ jobs:
           else
             cp -r og-cache/. _site/auto/
           fi
-      - name: Попередження, якщо картинок для прев'ю немає
+      - name: Warn when there are no preview pictures
         if: steps.ogimg.outcome == 'failure'
-        run: echo "::warning::Картинки для прев'ю (auto/*/og.png) не намальовано, посилання в месенджерах будуть без картинки"
-      - name: Прибрати службові файли
+        run: echo "::warning::Preview pictures (auto/*/og.png) were not drawn, messenger links will have no picture"
+      - name: Remove service files
         run: rm -f _site/auto/og-data.json
-      # Рейтинг вартості володіння (rating/): у репозиторії його немає, збирається тут з тих самих app.js, cars.csv і defaults.json,
-      # тож після оновлення цін оновлюється сам. Іде після сторінок моделей: тому рядки ведуть на них, а rating/ потрапляє в sitemap.xml.
-      # Обов'язковий, як і сторінки моделей: на нього веде підвал сайту.
-      - name: Рейтинг вартості володіння
+      # The cost-of-owning ranking (rating/): not in the repository, built here from the same app.js, cars.csv and defaults.json,
+      # so it updates by itself after a price update. Runs after the model pages: so its rows link to them and rating/ goes into sitemap.xml.
+      # Required, like the model pages: the site footer links to it.
+      - name: Cost-of-owning ranking
         run: node scripts/build_rating.js --out _site
-      - name: Статистика з GoatCounter
+      - name: Stats from GoatCounter
         env:
           GOATCOUNTER_KEY: ${{ secrets.GOATCOUNTER_KEY }}
         run: |
           mkdir -p _site/stats
           if [ -n "$GOATCOUNTER_KEY" ] && python3 scripts/goatcounter_stats.py _site/stats/traffic.json; then exit 0; fi
-          echo "::warning::Статистика не оновилась: лишаю ту, що вже на сайті"
+          echo "::warning::Stats were not updated: keeping the ones already on the site"
           curl -fsSL -o _site/stats/traffic.json https://tachkometr.com.ua/stats/traffic.json || rm -f _site/stats/traffic.json
-      # Версія в підвалі: тег останнього релізу (release.yml), а якщо після нього вже були коміти — ще й коміт.
-      - name: Версія
+      # The version in the footer: the last release tag (release.yml), plus the commit if there were commits after it.
+      - name: Version
         run: |
           v=$(git describe --tags --match 'v2*' 2>/dev/null || git rev-parse --short HEAD)
-          python3 scripts/mark_env.py _site --env prod --host "$(cat CNAME 2>/dev/null || echo volovyks.github.io)" --version "$v"
+          python3 scripts/mark_env.py _site --env prod --host "$(cat site/CNAME 2>/dev/null || echo volovyks.github.io)" --version "$v"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

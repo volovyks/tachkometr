@@ -14,24 +14,24 @@
 "use strict";
 const fs = require("fs"),
   path = require("path");
-const { loadModel, readJson, ROOT } = require("../tests/lib/model.js");
+const { loadModel, readJson, SITE_DIR } = require("../tests/lib/model.js");
 
 const args = process.argv.slice(2);
 const arg = (k, d) => (args.indexOf(k) >= 0 ? args[args.indexOf(k) + 1] : d);
-const OUT = path.resolve(arg("--out", ROOT));
+const OUT = path.resolve(arg("--out", SITE_DIR));
 // the site's address: the custom domain from CNAME (GitHub Pages reads the same file), otherwise the github.io one
-const SITE = fs.existsSync(path.join(ROOT, "CNAME"))
-  ? "https://" + fs.readFileSync(path.join(ROOT, "CNAME"), "utf8").trim() + "/"
+const SITE = fs.existsSync(path.join(SITE_DIR, "CNAME"))
+  ? "https://" + fs.readFileSync(path.join(SITE_DIR, "CNAME"), "utf8").trim() + "/"
   : "https://volovyks.github.io/tachkometr/";
 const BASE = arg("--base", SITE).replace(/\/?$/, "/");
 
-const defaults = readJson("defaults.json");
+const defaults = readJson("site/defaults.json");
 const m = loadModel({ defaults });
 const RATE_UAH = defaults.currency.rates.UAH;
 const S = m.sh;
 const UPDATED = defaults.updated; // "2026-12-16"
 const MONTHS = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
-const asOf = (d => +d[2] + " " + MONTHS[+d[1] - 1] + " " + d[0])(UPDATED.split("-"));
+const asOf = (d => +d[2] + " " + MONTHS[+d[1] - 1] + " " + d[0])((defaults.pricesDate || UPDATED).split("-")); // date of fuel prices
 const POP = defaults.popularity || {};
 
 const FUELS = { petrol: "бензин", diesel: "дизель", lpg: "газ", hybrid: "гібрид", phev: "плагін-гібрид", ev: "електро" };
@@ -150,7 +150,7 @@ const models = [...byModel.entries()].map(([k, xs]) => {
 // notes live in cars.csv (the app shows them on the card)
 const NOTES = new Map();
 {
-  const lines = fs.readFileSync(path.join(ROOT, "cars.csv"), "utf8");
+  const lines = fs.readFileSync(path.join(SITE_DIR, "cars.csv"), "utf8");
   const csv = parseCsv(lines);
   const h = csv[0],
     iId = h.indexOf("id"),
@@ -179,7 +179,7 @@ function parseCsv(t) {
 
 const slugs = new Map();
 models.forEach(x => {
-  if (slugs.has(x.slug)) throw new Error("однаковий slug: " + x.slug + " (" + x.key + ", " + slugs.get(x.slug) + ")");
+  if (slugs.has(x.slug)) throw new Error("duplicate slug: " + x.slug + " (" + x.key + ", " + slugs.get(x.slug) + ")");
   slugs.set(x.slug, x.key);
 });
 models.sort((a, b) => b.pop - a.pop || a.name.localeCompare(b.name));
@@ -301,11 +301,12 @@ const fuelList = fs => fs.map(f => FUELS[f]).join(", ");
 const verLabel = (x, v) => [v.label, v.label.toLowerCase().indexOf(FUELS[v.fuel]) >= 0 ? "" : FUELS[v.fuel], GEARS[v.gear], v.hp ? v.hp + " к.с." : ""].filter(Boolean).join(" · ");
 
 // every version of the model by id: its name and its cost as «Поділитися» in the app words it (shareCarText in app.js):
-// ≈$ per year to $10 and ≈ hryvnias per month to 100, from the same parts as «Поділитися» in the app (monthOf, parts below zero count as zero)
+// ≈ hryvnias per month to 100 (the app's default currency and period), from the same parts as «Поділитися» in the app
+// (monthOf, parts below zero count as zero)
 const PARTS = ["energy", "svc", "fees", "depYr", "opp", "extra"];
 function sentSum(r) {
   const month = PARTS.reduce((a, k) => a + Math.max(r[k], 0), 0) / 12;
-  return "≈" + usd10(month * 12) + " на рік (≈" + grp(Math.round((month * RATE_UAH) / 100) * 100) + "\u00A0грн на місяць)";
+  return "≈" + grp(Math.round((month * RATE_UAH) / 100) * 100) + "\u00A0грн на місяць";
 }
 function sentData(x) {
   const o = {};
@@ -468,7 +469,7 @@ fs.rmSync(path.join(OUT, "auto"), { recursive: true, force: true });
 models.forEach(x => write("auto/" + x.slug + "/index.html", modelPage(x)));
 brands.forEach((xs, b) => {
   const bs = m.api.brandSlug(b);
-  if (slugs.has(bs)) throw new Error("марка й модель з одним slug: " + bs);
+  if (slugs.has(bs)) throw new Error("a brand and a model with one slug: " + bs);
   write("auto/" + bs + "/index.html", brandPage(b, xs));
 });
 write("auto/index.html", indexPage());
@@ -496,4 +497,4 @@ write(
     urls.map(u => `<url><loc>${u}</loc><lastmod>${UPDATED}</lastmod></url>`).join("\n") +
     `\n</urlset>\n`
 );
-console.log(`auto/: ${models.length} моделей, ${brands.size} марок; sitemap.xml: ${urls.length} адрес → ${OUT}`);
+console.log(`auto/: ${models.length} models, ${brands.size} brands; sitemap.xml: ${urls.length} addresses → ${OUT}`);

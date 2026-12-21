@@ -1,38 +1,59 @@
-name: Перевірка інтерфейсу
-# Гілки з PR перевіряються один раз (подією pull_request), а не двічі (push + pull_request).
-# Коли змінено лише те, що не потрапляє в браузер (paths-ignore), перевірка не запускається; вручну її можна запустити завжди.
+name: UI check
+# Branches with a PR are checked once (by the pull_request event), not twice (push + pull_request).
+# When only things that never reach the browser changed (SKIP below), the check does not run; by hand it can always be run.
 on:
   push:
     branches: [main, develop]
-    paths-ignore: &skip # зміни, що не впливають на сайт у браузері: скрипти даних, довідник, тести розрахунку, документація
-      - "scripts/**"
-      - "data/**"
-      - "tests/*.test.js"
-      - "tests/lib/**"
-      - "tests/fixtures/**"
-      - "**.md"
-      - "model-pages.css"
-      - "pyproject.toml"
-      - "Makefile"
-      - "CNAME"
-      - "robots.txt"
-      - ".github/workflows/check.yml"
-      - ".github/workflows/pages.yml"
-      - ".github/workflows/site-data.yml"
-      - ".github/workflows/env-deploy.yml"
-      - ".github/workflows/release.yml"
   pull_request:
-    paths-ignore: *skip
-  workflow_dispatch: # повторна перевірка гілки вручну
-# Новий коміт у PR скасовує перевірку попереднього: результат старого коміту вже нікому не потрібен.
+  workflow_dispatch: # re-check a branch by hand
+# A new commit in a PR cancels the check of the previous one: nobody needs the old commit's result.
 concurrency:
   group: ui-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+# Changes that need no UI check (patterns as in paths-ignore). The workflow always runs, so that
+# the summary check ui-ok appears on every PR (it is required on develop for auto-merge),
+# and the heavy job is simply skipped. Parsed by .github/scripts/needs_run.py.
+env:
+  SKIP: |
+    scripts/**
+    data/**
+    tests/*.test.js
+    tests/lib/**
+    tests/fixtures/**
+    **.md
+    docs/**
+    site/model-pages.css
+    scripts/ruff.toml
+    Makefile
+    site/CNAME
+    site/robots.txt
+    .github/workflows/check.yml
+    .github/workflows/pages.yml
+    .github/workflows/site-data.yml
+    .github/workflows/env-deploy.yml
+    .github/workflows/release.yml
+    .github/workflows/fuel-prices.yml
+    .github/scripts/last_fuel_prices.sh
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.diff.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Are there changes that need a check
+        id: diff
+        run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 .github/scripts/needs_run.py "${{ github.event.pull_request.base.sha || github.event.before }}" "${{ github.event.pull_request.head.sha || github.sha }}"
   ui:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # перевірки діляться на 3 частини, що йдуть одночасно на окремих машинах: ≈ 2 хв замість ≈ 6
+    # the checks are split into 3 parts that run at once on separate machines: ≈ 2 min instead of ≈ 6
     strategy:
       fail-fast: false
       matrix:
@@ -43,11 +64,11 @@ jobs:
       options: --ipc=host
     steps:
       - uses: actions/checkout@v4
-      - name: Залежності
+      - name: Dependencies
         run: npm ci
-      - name: Сценарії (комп’ютер, Android, iPhone)
-        run: npx playwright test --shard=${{ matrix.shard }}/3
-      - name: Звіт із записами невдалих перевірок
+      - name: Scenarios (desktop, Android, iPhone)
+        run: npx playwright test -c tests/ui --shard=${{ matrix.shard }}/3
+      - name: Report with recordings of failed checks
         if: failure()
         uses: actions/upload-artifact@v4
         with:
@@ -56,3 +77,13 @@ jobs:
             tests/ui/report
             tests/ui/results
           retention-days: 14
+  # Summary for the develop ruleset: green when ui passed or was not needed; red when it failed.
+  ui-ok:
+    needs: [changes, ui]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "changes: ${{ needs.changes.result }}, ui: ${{ needs.ui.result }}"
+          [ "${{ needs.changes.result }}" = success ] || exit 1
+          case "${{ needs.ui.result }}" in success|skipped) ;; *) exit 1 ;; esac

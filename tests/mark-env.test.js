@@ -6,12 +6,12 @@ const {describe, it} = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs"), os = require("os"), path = require("path");
 const {execFileSync} = require("child_process");
-const {ROOT} = require("./lib/model");
+const {ROOT, SITE_DIR} = require("./lib/model");
 
 const HOST = "dev.tachkometr.com.ua";
 function build(counter) {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), "env-"));
-  for (const f of ["index.html", "robots.txt"]) fs.copyFileSync(path.join(ROOT, f), path.join(out, f));
+  for (const f of ["index.html", "robots.txt"]) fs.copyFileSync(path.join(SITE_DIR, f), path.join(out, f));
   const base = ["--out", out, "--base", "https://" + HOST + "/"];
   execFileSync(process.execPath, [path.join(ROOT, "scripts", "build_model_pages.js"), ...base]);
   execFileSync(process.execPath, [path.join(ROOT, "scripts", "build_rating.js"), ...base]);
@@ -21,21 +21,21 @@ function build(counter) {
   return {read, pages: ["index.html", "auto/index.html", "auto/skoda/index.html", "auto/skoda-octavia/index.html", "rating/index.html"]};
 }
 
-describe("тестова копія сайту не рахує відвідування в справжню статистику", () => {
-  it("без окремого лічильника не рахує зовсім", () => {
+describe("the test copy of the site does not count visits in the real stats", () => {
+  it("without a separate counter it does not count at all", () => {
     const {read, pages} = build("");
     for (const p of pages) {
       const html = read(p);
-      assert.ok(!/location\.hostname\s*===/.test(html), p + ": перевірка адреси лишилась, лічильник увімкнеться");
-      assert.ok(!/<script[^>]*data-goatcounter=/.test(html), p + ": тег лічильника лишився");
+      assert.ok(!/location\.hostname\s*===/.test(html), p + ": the address check is still there, the counter will turn on");
+      assert.ok(!/<script[^>]*data-goatcounter=/.test(html), p + ": the counter tag is still there");
     }
   });
-  it("з окремим лічильником шле лише в нього", () => {
+  it("with a separate counter it sends only to it", () => {
     const {read, pages} = build("tachkometr-dev");
     for (const p of pages) {
       const html = read(p);
-      assert.ok(!html.includes("tachkometr.goatcounter.com"), p + ": шле в справжню статистику");
-      assert.ok(html.includes("tachkometr-dev.goatcounter.com"), p + ": немає окремого лічильника");
+      assert.ok(!html.includes("tachkometr.goatcounter.com"), p + ": sends to the real stats");
+      assert.ok(html.includes("tachkometr-dev.goatcounter.com"), p + ": no separate counter");
     }
   });
 });

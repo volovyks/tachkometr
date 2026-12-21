@@ -11,16 +11,16 @@ const {PROFILES, FIELDS, frozenModel, compute, EXPECTED} = require("./lib/refere
 const want = readJson(EXPECTED);
 const got = compute(frozenModel());
 
-describe("еталонні авто", () => {
-  it("набір авто той самий", () => assert.deepEqual(Object.keys(got).sort(), Object.keys(want).sort()));
+describe("reference cars", () => {
+  it("the set of cars is the same", () => assert.deepEqual(Object.keys(got).sort(), Object.keys(want).sort()));
   for (const id of Object.keys(want)){
     describe(want[id].name, () => {
       for (const p of Object.keys(PROFILES)){
         it(p, () => {
           const g = got[id] && got[id][p], w = want[id][p];
-          assert.ok(g, `${id}: немає розрахунку`);
+          assert.ok(g, `${id}: no calculation`);
           const diff = FIELDS.filter(k => Math.abs(g[k] - w[k]) > 0.5).map(k => `${k}: ${w[k]} → ${g[k]}`);
-          assert.equal(diff.length, 0, `${id} (${p}) змінилося: ${diff.join("; ")}. Якщо формулу змінено навмисно: node tests/update-reference.js`);
+          assert.equal(diff.length, 0, `${id} (${p}) changed: ${diff.join("; ")}. If the formula was changed on purpose: node tests/update-reference.js`);
         });
       }
     });

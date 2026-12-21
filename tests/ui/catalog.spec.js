@@ -8,12 +8,12 @@ const restCount = (page) => page.locator("#restCount");
 async function counts(page) {
   const t = (await restCount(page).textContent()).replace(/\s/g, " ").replace(/(\d) (?=\d)/g, "$1");
   const m = /^(\d+)(?: з (\d+))? \S+ · (\d+)/.exec(t);
-  expect(m, "незрозумілий лічильник: " + t).toBeTruthy();
+  expect(m, "unclear counter: " + t).toBeTruthy();
   return { shown: +m[1], all: +(m[2] || m[1]), versions: +m[3] };
 }
 
-test.describe("каталог", () => {
-  test("відкривається зі списком моделей і без помилок", async ({ page }) => {
+test.describe("catalog", () => {
+  test("opens with a list of models and no errors", async ({ page }) => {
     await openApp(page);
     await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("#dataStatus")).toBeHidden();
@@ -25,11 +25,11 @@ test.describe("каталог", () => {
     const first = rows(page).first();
     await expect(first.locator(".nm")).not.toBeEmpty();
     await expect(first.locator(".yr")).toHaveText(/\d{4}/);
-    await expect(first.locator(".price")).toContainText("$");
+    await expect(first.locator(".price")).toContainText("грн");
     await expectNoSideScroll(page);
   });
 
-  test("пошук за назвою знаходить модель і очищається хрестиком", async ({ page }) => {
+  test("search by name finds the model and clears with the cross", async ({ page }) => {
     await openApp(page);
     const before = await counts(page);
     await page.locator("#q").fill("octavia");
@@ -43,14 +43,14 @@ test.describe("каталог", () => {
     await expect.poll(async () => (await counts(page)).shown).toBe(before.shown);
   });
 
-  test("пошук без результатів пояснює, що нічого не знайдено", async ({ page }) => {
+  test("a search with no results explains that nothing was found", async ({ page }) => {
     await openApp(page);
     await page.locator("#q").fill("zzzqqq");
     await expect(page.locator("#restList")).toContainText("Немає авто за запитом «zzzqqq»");
     await expect(rows(page)).toHaveCount(0);
   });
 
-  test("фільтр за пальним: число на кнопці збігається зі списком", async ({ page }) => {
+  test("fuel filter: the number on the button matches the list", async ({ page }) => {
     await openApp(page);
     await showFilters(page);
     const ev = page.locator('#fuelFilter button[data-f="fuel"][data-v="ev"]');
@@ -68,7 +68,7 @@ test.describe("каталог", () => {
     expect((await counts(page)).shown).toBe(n);
   });
 
-  test("кілька фільтрів звужують список, «Скинути» повертає все", async ({ page }) => {
+  test("several filters narrow the list, «Скинути» brings everything back", async ({ page }) => {
     await openApp(page);
     const all = await counts(page);
     // price chips stand under the search box, outside the filter sheet
@@ -88,7 +88,7 @@ test.describe("каталог", () => {
     await expect.poll(async () => (await counts(page)).shown).toBe(all.shown);
   });
 
-  test("«Усі» у групі фільтрів знімає вибір у цій групі", async ({ page }) => {
+  test("«Усі» in a filter group clears the choice in that group", async ({ page }) => {
     await openApp(page);
     await showFilters(page);
     const chips = page.locator('#fuelFilter button[data-f="fuel"]:not([data-v="all"])');
@@ -99,7 +99,7 @@ test.describe("каталог", () => {
     await expect(page.locator('#fuelFilter button[aria-pressed="true"]:not([data-v="all"])')).toHaveCount(0);
   });
 
-  test("сортування за ціною ставить дешевші вгору", async ({ page }) => {
+  test("sorting by price puts cheaper ones on top", async ({ page }) => {
     await openApp(page);
     await page.locator("#bsort").selectOption("value");
     await expect.poll(async () => {
@@ -109,7 +109,7 @@ test.describe("каталог", () => {
     }).toBe(true);
   });
 
-  test("«Показати ще» додає моделі в список", async ({ page }) => {
+  test("«Показати ще» adds models to the list", async ({ page }) => {
     await openApp(page);
     const n0 = await rows(page).count();
     await page.locator("#showMore").click();
@@ -117,30 +117,30 @@ test.describe("каталог", () => {
   });
 });
 
-test("рядок моделі — два рядки, і список починається в першій половині екрана", async ({ page }) => {
+test("a model row is two lines, and the list starts in the top half of the screen", async ({ page }) => {
   await openApp(page);
   const rows = page.locator("#carList li.mrow");
   await expect(rows.first()).toBeVisible();
   const h = await rows.first().evaluate((e) => e.getBoundingClientRect().height);
-  expect(h, "висота рядка").toBeLessThan(70);
+  expect(h, "row height").toBeLessThan(70);
   // screens differ in height (iPhone 13 has 664 px, Pixel 7 839 px), so the check is where the list starts, not how many rows fit
   const top = await rows.first().evaluate((e) => e.getBoundingClientRect().top);
-  if (isPhone(page)) expect(top, "де починається список").toBeLessThan(420);
+  if (isPhone(page)) expect(top, "where the list starts").toBeLessThan(420);
   // years moved to the second line, and the count text still names the versions for screen readers
   await expect(rows.first().locator(".meta .yrm")).toBeVisible();
   await expect(page.locator("#restCount")).toContainText("верс");
 });
 
-test("пошук лишається вгорі, коли гортаєш довгий список", async ({ page }) => {
+test("search stays at the top while scrolling a long list", async ({ page }) => {
   await openApp(page);
   await expect(page.locator("#carList li.mrow").first()).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, 2500));
   await expect(page.locator("#q")).toBeInViewport();
   const top = await page.locator("#q").evaluate((e) => e.getBoundingClientRect().top);
-  expect(top, "поле пошуку біля верху екрана").toBeLessThan(140);
+  expect(top, "search field near the top of the screen").toBeLessThan(140);
 });
 
-test("«Скинути фільтри» видно поруч із пошуком і після прокрутки списку", async ({ page }) => {
+test("«Скинути фільтри» is visible next to the search, after scrolling the list too", async ({ page }) => {
   await openApp(page);
   const reset = page.locator(".bside .freset");
   await expect(reset).toBeHidden();

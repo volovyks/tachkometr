@@ -31,11 +31,11 @@
 <meta name="claude:search" content="ТачкоМетр: an interactive Ukrainian-language calculator of the true yearly cost of owning a car (fuel or charging, insurance, servicing, depreciation, one-off buying costs and investment returns forgone). Browse 17,000+ car versions (940 models) from model years 2004–2026, star the ones you like and compare their yearly and ten-year costs, performance and specs side by side.">
 <script>/* the car table and settings start downloading now, alongside app.js, instead of after it (app.js picks these up) */ try { window.__tmEarly = { defs: fetch("defaults.json", { cache: "no-cache" }), cars: fetch("cars.min.json", { cache: "no-cache" }) }; } catch (e) {}</script>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=e8555285">
+<link rel="stylesheet" href="styles.css?v=3affea29">
 </head>
 <body class="on-browse booting">
 <script>try { var t0 = location.hash.slice(1); if (!/^(browse|compare|settings|how-[a-z]+)$/.test(t0)) t0 = localStorage.getItem("car-true-cost-v4-tab") || "browse"; if (t0 !== "browse") document.body.classList.remove("on-browse"); if (localStorage.getItem("car-true-cost-v4-howdone")) document.body.classList.add("howdone"); } catch(e){}</script>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol><symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v3h-3a2 2 0 0 0 0 4h3v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/></symbol><symbol id="i-radar" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"/><path d="M12 8l3.5 2v4L12 16l-3.5-2v-4z"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17H3.5a1 1 0 0 1-1-1v-3.2a2 2 0 0 1 .4-1.2L5.2 8a2 2 0 0 1 1.6-.9h8.6a2 2 0 0 1 1.5.7L19.5 11l1.6.5a1.3 1.3 0 0 1 .9 1.2V16a1 1 0 0 1-1 1H19M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2.5v19l2-1.2 2 1.2 2-1.2 2 1.2 2-1.2 2 1.2 2-1.2v-19l-2 1.2-2-1.2-2 1.2-2-1.2-2 1.2-2-1.2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-fuel" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L18 5"/></symbol><symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol><symbol id="i-ios-share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h.01M12 18h.01"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol><symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v3h-3a2 2 0 0 0 0 4h3v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/></symbol><symbol id="i-radar" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"/><path d="M12 8l3.5 2v4L12 16l-3.5-2v-4z"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17H3.5a1 1 0 0 1-1-1v-3.2a2 2 0 0 1 .4-1.2L5.2 8a2 2 0 0 1 1.6-.9h8.6a2 2 0 0 1 1.5.7L19.5 11l1.6.5a1.3 1.3 0 0 1 .9 1.2V16a1 1 0 0 1-1 1H19M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2.5v19l2-1.2 2 1.2 2-1.2 2 1.2 2-1.2 2 1.2 2-1.2v-19l-2 1.2-2-1.2-2 1.2-2-1.2-2 1.2-2-1.2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-fuel" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L18 5"/></symbol><symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol><symbol id="i-ios-share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h.01M12 18h.01"/></symbol></svg>
 
 <header class="brand"><div class="brand-in">
   <a class="brand-home" href="#browse" title="На початок"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#2A3843"/><g transform="translate(-1.5 -2)"><path d="M12 44A20 20 0 0 1 25.2 25.2" fill="none" stroke="#5B6875" stroke-width="5.5" stroke-linecap="round"/><path d="M29 24.2A20 20 0 0 1 42 26.7" fill="none" stroke="#E6B422" stroke-width="5.5" stroke-linecap="round"/><circle cx="49.5" cy="34" r="9" fill="#E6B422"/><text x="49.5" y="38.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="700" fill="#1F2A33">₴</text><path id="needle" d="M32 44L41.5 38.5" stroke="#E6B422" stroke-width="3.6" stroke-linecap="round"/><circle cx="32" cy="44" r="4.6" fill="#E6B422"/><circle cx="32" cy="44" r="1.8" fill="#1F2A33"/></g></svg>
@@ -80,7 +80,7 @@
         <div class="bmain">
           <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount" role="status"></span></h3>
             <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="pop">Популярність</option><option value="total" id="bsortTotal">Вартість/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
-          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель, у картці оберете покоління, модифікацію й рік. Версії, додані до порівняння, стоять угорі. ≈ — ціну ще не звіряли з оголошеннями.</p>
+          <p class="sub lhint" id="listHint" style="margin:0 0 .6rem">Один рядок — одна модель, у картці оберете покоління, модифікацію й рік.</p>
           <div id="carList"><div id="restList"><div class="skel" aria-hidden="true"><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div></div></div></div>
         </div>
       </div>
@@ -97,7 +97,6 @@
       <div class="panel cmpskel" aria-hidden="true"><div class="skel"><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div></div></div>
       <div class="loaderr panel" hidden></div>
       <div class="viz" id="vizArea">
-      <div class="sharednote full" id="sharedNote" hidden><span id="sharedNoteText"></span> <button type="button" class="linkb" id="sharedUndo"></button> <button type="button" class="linkb" id="sharedOk" aria-label="Закрити"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
       <div class="cmpbar full" id="cmpBar">
         <div class="cbg"><span class="cbl">Володіння, років</span><div class="segs" role="group" aria-label="Скільки років володітимете"><button type="button" data-years="1">1</button><button type="button" data-years="2">2</button><button type="button" data-years="3">3</button><button type="button" data-years="4">4</button><button type="button" data-years="5">5</button><button type="button" data-years="7">7</button><button type="button" data-years="10">10</button></div></div>
         <div class="cbg"><span class="cbl">Км на рік, тис.</span><div class="segs" role="group" aria-label="Кілометрів на рік"><button type="button" data-km="5000">5</button><button type="button" data-km="10000">10</button><button type="button" data-km="15000">15</button><button type="button" data-km="20000">20</button><button type="button" data-km="30000">30</button></div></div>
@@ -105,39 +104,47 @@
       </div>
       <div class="panel full">
         <div class="phead"><h2><svg class="i hi" aria-hidden="true"><use href="#i-wallet"/></svg><span id="cmpHead">Вартість на рік</span><button type="button" class="hq" data-help="total" aria-label="Пояснення">?</button></h2>
-        <button type="button" class="shareb" id="shareCmp" aria-describedby="shareHint"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span class="sl">Поділитися<span class="sw"> підбіркою</span></span><span class="sn" id="shareN"></span></button></div>
-        <p class="sharehint" id="shareHint">За посиланням друзі побачать саме ці авто і скільки кожне коштує.</p>
-        <p class="verdict" id="cmpVerdict" hidden></p>
+        <button type="button" class="shareb" id="shareCmp"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span class="sl">Поділитися<span class="sw"> підбіркою</span></span><span class="sn" id="shareN"></span></button></div>
+        <p class="cmpimg" id="cmpVerdict" hidden></p>
         <div class="rank" id="rank"></div>
         <div class="more" id="rankMore"></div>
         <button type="button" class="addslot" data-goto="browse"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Додати ще авто</button>
         <ul class="legend" id="segLegend"></ul>
       </div>
-      <div class="panel full rpanel">
-        <h2><svg class="i hi" aria-hidden="true"><use href="#i-radar"/></svg>Профіль характеристик<button type="button" class="hq" data-help="radar" aria-label="Пояснення">?</button></h2>
-        <button type="button" class="rshow linkb" aria-expanded="false" aria-controls="radarBig radarGrid">Показати профіль</button>
-        <p class="sub">Кожен промінь порівнює авто з усіма авто каталогу: що далі від центру, то краще; 50% означає, що половина авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку або торкніться її, щоб побачити число.</p>
-        <div class="rbig"><svg class="chart" id="radarBig" role="img" aria-label="Радарний графік характеристик вибраних авто"></svg>
-        <ul class="legend" id="radarLegend"></ul></div>
-        <div class="radars" id="radarGrid"></div>
-      </div>
-      <div class="panel full" id="cumPanel">
-        <h2><svg class="i hi" aria-hidden="true"><use href="#i-trend"/></svg>Скільки грошей забере авто<button type="button" class="hq" data-help="payback" aria-label="Пояснення">?</button></h2>
+      <div class="panel full fold" id="cumPanel">
+        <h2><button type="button" class="ftog" data-fold="cum" aria-expanded="true" aria-controls="cumBody"><svg class="i hi" aria-hidden="true"><use href="#i-trend"/></svg><span class="ftt">Скільки грошей забере авто</span></button><button type="button" class="hq" data-help="payback" aria-label="Пояснення">?</button><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h2>
+        <p class="csy" id="cumSumYrs"></p>
+        <ul class="csum" id="cumSum"></ul>
+        <div class="fbody" id="cumBody">
         <ul class="payback" id="payback" hidden></ul>
         <p class="sub">Старт — ціна покупки й разові витрати, далі щороку додаються пальне, страховка, обслуговування, ремонти й недоотриманий дохід від грошей, вкладених в авто. Пунктир у кінці — продаж: точка показує, скільки авто коштувало вам насправді. Де лінії перетинаються, дорожче авто окупилося. Строк володіння — <span id="cumYrs">3 роки</span>, його можна змінити вгорі сторінки.</p>
         <svg class="chart" id="cumChart" role="img" aria-label="Гроші з кишені за роками володіння"></svg>
         <ul class="legend" id="cumLegend"></ul>
+        <button type="button" class="fclose linkb ib" data-fold-close><svg class="chev up" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Згорнути</button>
+        </div>
       </div>
-      <div class="panel full" id="starPanel">
-        <h2><svg class="i hi" aria-hidden="true"><use href="#i-table"/></svg>Детально про кожне авто</h2>
+      <div class="panel full rpanel fold" id="radarPanel">
+        <h2><button type="button" class="ftog" data-fold="radar" aria-expanded="true" aria-controls="radarBody"><svg class="i hi" aria-hidden="true"><use href="#i-radar"/></svg><span class="ftt">Профіль характеристик</span></button><button type="button" class="hq" data-help="radar" aria-label="Пояснення">?</button><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h2>
+        <div class="fbody" id="radarBody">
+        <p class="sub">Кожен промінь порівнює авто з усіма авто каталогу: що далі від центру, то краще; 50% означає, що половина авто гірші. Натисніть на малий профіль, щоб додати його на великий графік (до 3 одночасно); наведіть на точку або торкніться її, щоб побачити число.</p>
+        <div class="rbig"><svg class="chart" id="radarBig" role="img" aria-label="Радарний графік характеристик вибраних авто"></svg>
+        <ul class="legend" id="radarLegend"></ul></div>
+        <div class="radars" id="radarGrid"></div>
+        <button type="button" class="fclose linkb ib" data-fold-close><svg class="chev up" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Згорнути</button>
+        </div>
+      </div>
+      <div class="panel full fold" id="starPanel">
+        <h2><button type="button" class="ftog" data-fold="star" aria-expanded="true" aria-controls="starBody"><svg class="i hi" aria-hidden="true"><use href="#i-table"/></svg><span class="ftt">Детально про кожне авто</span></button><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h2>
+        <div class="fbody" id="starBody">
         <p class="sub" id="starSub"></p>
         <div id="starCmp"></div>
+        <button type="button" class="fclose linkb ib" data-fold-close><svg class="chev up" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Згорнути</button>
+        </div>
       </div>
       </div>
     </section>
     <section class="pane" id="pane-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
       <div class="settings">
-        <button type="button" class="howjump" id="howJump"><svg class="i" aria-hidden="true"><use href="#i-calc"/></svg>Як ми рахуємо<span aria-hidden="true">→</span></button>
         <div class="setbar"><span class="saved">Налаштування зберігаються лише в цьому браузері.</span><button type="button" class="btn" id="tourAgain">Показати підказки</button><button type="button" class="btn" id="reset"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 3.5v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Скинути все</span></button></div>
         <div class="panel">
           <h2><svg class="i hi" aria-hidden="true"><use href="#i-car"/></svg>Як ви їздите</h2>
@@ -174,9 +181,8 @@
             <div class="f"><label id="perL">Показувати витрати</label><div class="tgl" role="group" aria-labelledby="perL" id="perSeg"><button type="button" data-period="month">На місяць</button><button type="button" data-period="year">На рік</button></div></div>
           </div>
         </div>
-        <div class="panel" id="pricePanel">
-          <h2><svg class="i hi" aria-hidden="true"><use href="#i-fuel"/></svg>Ціни на пальне та електрику</h2>
-          <p class="saved psum" id="priceSum">Ціни в Україні на <span data-dv="asOfMonth">грудень 2026</span>. Змініть, якщо платите інакше.</p>
+        <details class="panel adv" id="pricePanel">
+          <summary><h2><svg class="i hi" aria-hidden="true"><use href="#i-fuel"/></svg>Ціни на пальне та електрику</h2><span class="saved psum" id="priceSum">Ціни в Україні на <span data-dv="asOfMonth">грудень 2026</span>. Змініть, якщо платите інакше.</span></summary>
           <h3 class="subh">Пальне</h3>
           <div class="grid">
             <div class="f"><label for="fuelPrice">Бензин</label><div class="field"><input id="fuelPrice" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" data-num><span class="unit" data-unit="л">$/л</span></div></div>
@@ -191,7 +197,7 @@
           <details class="pnotes" id="priceNotes"><summary>Звідки ці ціни й курс</summary>
           <p class="saved pnote" id="pricesNote"></p>
           <p class="saved pnote" id="rateNote"></p></details>
-        </div>
+        </details>
         <details class="how panel adv" id="how">
           <summary><span class="howback" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Налаштування</span><h2><svg class="i hi" aria-hidden="true"><use href="#i-calc"/></svg>Як ми рахуємо</h2><span class="saved">Що входить у вартість і звідки цифри.</span></summary>
           <nav class="howtoc" id="howToc" aria-label="Розділи пояснення"></nav>
@@ -230,7 +236,7 @@
 
   <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на <span data-dv="asOfDay">16 грудня 2026</span> року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a> · <a href="#how-privacy" data-howlink="privacy">Приватність</a> · <a href="auto/">Усі моделі</a> · <a href="rating/" data-goatcounter-click="rating">Рейтинг 2027</a></footer>
 </main>
-<script src="app.js?v=d83b7316"></script>
+<script src="app.js?v=22c8fced"></script>
 <script>
 // visit statistics with GoatCounter, only on the public site (not in previews or local copies)
 if (location.hostname === "tachkometr.com.ua"){

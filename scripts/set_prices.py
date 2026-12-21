@@ -8,21 +8,22 @@ Whatever is not given stays the same in hryvnias (only converted at the new rate
   python3 scripts/set_prices.py --date 2027-01-15 --nbu          # rates from the NBU API for that date
   python3 scripts/set_prices.py --show                            # only show the current values in hryvnias
 
-After running: check `git diff defaults.json`, run `node --test "tests/*.test.js"`, commit.
+After running: check `git diff site/defaults.json`, run `node --test "tests/*.test.js"`, commit.
 """
 
 import argparse, datetime, json, sys, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULTS = ROOT / "defaults.json"
+SITE = ROOT / "site"  # the files the site serves
+DEFAULTS = SITE / "defaults.json"
 # key in defaults.json -> (argument, name in the note, unit)
 PRICES = {
-    "fuelPrice": ("a95", "А-95", "л"),
-    "dieselPrice": ("diesel", "дизель", "л"),
-    "lpgPrice": ("lpg", "газ", "л"),
-    "elecPrice": ("home_kwh", "домашня електрика", "кВт·год"),
-    "pubPrice": ("public_kwh", "публічні швидкі зарядки", "кВт·год"),
+    "fuelPrice": ("a95", "A-95", "l"),
+    "dieselPrice": ("diesel", "diesel", "l"),
+    "lpgPrice": ("lpg", "LPG", "l"),
+    "elecPrice": ("home_kwh", "home electricity", "kWh"),
+    "pubPrice": ("public_kwh", "public fast chargers", "kWh"),
 }
 MONTHS = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"]
 
@@ -32,7 +33,7 @@ def nbu(date, code):
     with urllib.request.urlopen(url, timeout=20) as r:
         data = json.load(r)
     if not data:
-        sys.exit(f"НБУ не дав курсу {code} на {date}")
+        sys.exit(f"The NBU returned no {code} rate for {date}")
     return float(data[0]["rate"])
 
 
@@ -43,13 +44,13 @@ def fmt_uah(x):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--date", help="дата цін, РРРР-ММ-ДД (за замовчуванням сьогодні)")
-    ap.add_argument("--usd", type=float, help="гривень за 1 долар")
-    ap.add_argument("--eur", type=float, help="гривень за 1 євро")
-    ap.add_argument("--nbu", action="store_true", help="взяти курси долара й євро з API НБУ на --date")
+    ap.add_argument("--date", help="date of the prices, YYYY-MM-DD (default: today)")
+    ap.add_argument("--usd", type=float, help="hryvnias per 1 dollar")
+    ap.add_argument("--eur", type=float, help="hryvnias per 1 euro")
+    ap.add_argument("--nbu", action="store_true", help="take the dollar and euro rates from the NBU API for --date")
     for key, (arg, label, unit) in PRICES.items():
-        ap.add_argument("--" + arg.replace("_", "-"), dest=arg, type=float, help=f"{label}, грн/{unit}")
-    ap.add_argument("--show", action="store_true", help="лише показати поточні ціни в гривнях")
+        ap.add_argument("--" + arg.replace("_", "-"), dest=arg, type=float, help=f"{label}, UAH/{unit}")
+    ap.add_argument("--show", action="store_true", help="only show the current prices in hryvnias")
     a = ap.parse_args()
 
     d = json.loads(DEFAULTS.read_text(encoding="utf-8"))
@@ -59,9 +60,9 @@ def main():
     src = d.get("pricesUah") or {}
     uah_now = {k: float(src[k]) if k in src else st[k] * old_uah for k in PRICES}
     if a.show:
-        print(f"Дата: {d.get('updated')}, 1 $ = {old_uah} грн, 1 € = {old_uah / rates['EUR']:.2f} грн")
+        print(f"Date: {d.get('updated')}, 1 $ = {old_uah} UAH, 1 € = {old_uah / rates['EUR']:.2f} UAH")
         for k, (arg, label, unit) in PRICES.items():
-            print(f"  {label}: {uah_now[k]:.2f} грн/{unit}  (--{arg.replace('_', '-')})")
+            print(f"  {label}: {uah_now[k]:.2f} UAH/{unit}  (--{arg.replace('_', '-')})")
         return
 
     date = datetime.date.fromisoformat(a.date) if a.date else datetime.date.today()
@@ -80,6 +81,7 @@ def main():
     day = f"{date.day} {MONTHS[date.month - 1]} {date.year}"
     d["currency"]["note"] = f"Офіційний курс НБУ на {day} року"
     d["updated"] = date.isoformat()
+    d["pricesDate"] = date.isoformat()  # the daily prices of the site build (fuel_prices.py) do not override these until they are newer
     d["pricesNote"] = (
         f"Ціни станом на {day} року в Україні: А-95 близько {fmt_uah(new_uah['fuelPrice'])} грн за літр, "
         f"дизель {fmt_uah(new_uah['dieselPrice'])}, газ {fmt_uah(new_uah['lpgPrice'])}, "
@@ -89,7 +91,7 @@ def main():
     )
     DEFAULTS.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(d["pricesNote"])
-    print("Збережено в defaults.json. Перевірте: git diff defaults.json && node --test 'tests/*.test.js'")
+    print("Saved to site/defaults.json. Check: git diff site/defaults.json && node --test 'tests/*.test.js'")
 
 
 if __name__ == "__main__":

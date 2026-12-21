@@ -9,14 +9,14 @@
 // --csv also writes every version with its yearly cost.
 "use strict";
 const fs = require("fs"), path = require("path");
-const {loadModel, ROOT} = require("../tests/lib/model");
+const {loadModel, SITE_DIR} = require("../tests/lib/model");
 
 const args = process.argv.slice(2);
 const arg = (k, d) => (args.indexOf(k) >= 0 ? args[args.indexOf(k) + 1] : d);
-const OUT = path.resolve(arg("--out", ROOT));
+const OUT = path.resolve(arg("--out", SITE_DIR));
 // the site's address: the custom domain from CNAME (GitHub Pages reads the same file), otherwise the github.io one
-const SITE = fs.existsSync(path.join(ROOT, "CNAME"))
-  ? "https://" + fs.readFileSync(path.join(ROOT, "CNAME"), "utf8").trim() + "/"
+const SITE = fs.existsSync(path.join(SITE_DIR, "CNAME"))
+  ? "https://" + fs.readFileSync(path.join(SITE_DIR, "CNAME"), "utf8").trim() + "/"
   : "https://volovyks.github.io/tachkometr/";
 const BASE = arg("--base", SITE).replace(/\/?$/, "/");
 const CSV = arg("--csv", "");
@@ -216,7 +216,7 @@ ${byFuel.map(f => `<tr><td><span class="f f-${f.f}">${FUEL[f.f]}</span></td><td 
 </div>
 
 <h2 id="how">Як ми рахуємо</h2>
-<p>${fmt(s.km)} км на рік, володіння ${s.years} роки, ${s.cityShare}% у місті, електро заряджають удома на ${s.homeShare}% (нічний тариф), обслуговування на звичайному СТО, без КАСКО. Ціни пального й електрики, курс і суми з законів станом на ${D.updated.split("-").reverse().join(".")}. У рейтингах за бюджетом і пастках «найдешевших» — лише моделі, яких в оголошеннях щонайменше ${MIN_POP}, і лише версії, для яких ТО й ремонти зібрані вручну, а не оцінені за класом авто. Ціни авто орієнтовні. Усі формули — у розділі <a href="../#how-what">«Як ми рахуємо»</a>.</p>
+<p>${fmt(s.km)} км на рік, володіння ${s.years} роки, ${s.cityShare}% у місті, електро заряджають удома на ${s.homeShare}% (нічний тариф), обслуговування на звичайному СТО, без КАСКО. Ціни пального й електрики, курс і суми з законів станом на ${(D.pricesDate || D.updated).split("-").reverse().join(".")}. У рейтингах за бюджетом і пастках «найдешевших» — лише моделі, яких в оголошеннях щонайменше ${MIN_POP}, і лише версії, для яких ТО й ремонти зібрані вручну, а не оцінені за класом авто. Ціни авто орієнтовні. Усі формули — у розділі <a href="../#how-what">«Як ми рахуємо»</a>.</p>
 <p class="note">Розрахунки приблизні й не є фінансовою порадою. Перед покупкою перевіряйте конкретне авто.</p>
 </main>
 <!-- visits: the same pinned GoatCounter script as index.html -->

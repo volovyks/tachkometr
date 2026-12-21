@@ -1,0 +1,58 @@
+# Average fuel prices across Ukraine (A-95, diesel, LPG), once a day, from several sources: scripts/fuel_prices.py
+# (which sources, and how a price is chosen when they disagree or one is down, is described at the top of that file).
+#
+# The result is not committed: it is kept as the fuel-prices artifact (90 days), and the site builds put it over
+# site/defaults.json (pages.yml for production, env-deploy.yml for dev). So the prices change without a PR and a release,
+# and develop and main never conflict over defaults.json. When the prices changed, both sites are rebuilt right away.
+#
+# A source that is down gives only a warning; the run is red (and GitHub emails) only when no source gave anything,
+# and then the sites keep the last good prices. On a PR that changes the script, the sources are asked without saving anything.
+name: Fuel prices
+on:
+  schedule:
+    - cron: "15 13 * * *" # 15:15 Kyiv in winter (16:15 in summer): Minfin and A-95 update around 13:00–13:30 on working days
+  workflow_dispatch:
+  pull_request:
+    paths: [scripts/fuel_prices.py, .github/workflows/fuel-prices.yml, .github/scripts/last_fuel_prices.sh]
+permissions:
+  contents: read
+  actions: write # read the previous artifact, start the site builds
+concurrency:
+  group: fuel-prices-${{ github.event_name }}
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Last good prices (the previous artifact)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: sh .github/scripts/last_fuel_prices.sh prev
+      - name: Ask the sources
+        run: python3 scripts/fuel_prices.py fetch --prev prev/fuel-prices.json --out fuel-prices.json
+      - name: Did anything change
+        id: diff
+        if: github.event_name != 'pull_request'
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, pathlib
+          new = json.loads(pathlib.Path("fuel-prices.json").read_text())
+          p = pathlib.Path("prev/fuel-prices.json")
+          old = json.loads(p.read_text()) if p.is_file() else {}
+          print("changed=" + str(new.get("prices") != old.get("prices") or new.get("date") != old.get("date")).lower())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: fuel-prices
+          path: fuel-prices.json
+          retention-days: 90
+      - name: Rebuild production and dev with the new prices
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run pages.yml --ref main --repo "${{ github.repository }}" || echo "::warning::Could not start pages.yml; the hourly build will pick the prices up"
+          gh workflow run env-deploy.yml --ref develop --repo "${{ github.repository }}" || echo "::warning::Could not start env-deploy.yml"

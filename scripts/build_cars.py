@@ -10,6 +10,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"  # the files the site serves
 CAT = ROOT / "data" / "catalog"
 COLUMNS = [
     "id",
@@ -90,8 +91,8 @@ def estimate_costs(out):
     at least 3 prices over a span of 3+ years). If there are too few prices or they contradict each other, the median of
     manual rows with the same fuel and age, adjusted for the brand.
     """
-    year_now = int(str(json.load(open(ROOT / "defaults.json", encoding="utf-8")).get("updated", "2026"))[:4])
-    prem = json.load(open(ROOT / "defaults.json", encoding="utf-8"))["estimateRules"]["servicing"]["premiumBrands"]
+    year_now = int(str(json.load(open(SITE / "defaults.json", encoding="utf-8")).get("updated", "2026"))[:4])
+    prem = json.load(open(SITE / "defaults.json", encoding="utf-8"))["estimateRules"]["servicing"]["premiumBrands"]
     est = [r for r in out if is_est(r)]
     cur = [r for r in out if not is_est(r)]
     age = lambda r: max(year_now - int(r["year"]), 0)
@@ -208,7 +209,7 @@ def words(t):
 
 def lux_min_usd():
     """List threshold: 375 minimum wages on 1 January of the list year, in dollars at the rate in defaults.json."""
-    d = json.load(open(ROOT / "defaults.json", encoding="utf-8"))
+    d = json.load(open(SITE / "defaults.json", encoding="utf-8"))
     law = d.get("law") or {}
     mw = num(((law.get("byYear") or {}).get(str(law.get("luxListYear"))) or {}).get("minWageUah"))
     uah = num((d.get("currency") or {}).get("rates", {}).get("UAH"))
@@ -222,11 +223,11 @@ def fill_lux_tax(out):
     displacement +-150 cc (EVs have none). The largest age among the matches is taken.
     Manual rows are left alone: they are checked separately.
     """
-    path = CAT / f"lux_tax_{json.load(open(ROOT / 'defaults.json', encoding='utf-8')).get('law', {}).get('luxListYear', 2026)}.csv"
+    path = CAT / f"lux_tax_{json.load(open(SITE / 'defaults.json', encoding='utf-8')).get('law', {}).get('luxListYear', 2026)}.csv"
     if not path.exists():
         return 0
     lst = list(csv.DictReader(open(path, encoding="utf-8")))
-    year_now = int(str(json.load(open(ROOT / "defaults.json", encoding="utf-8")).get("updated", "2026"))[:4])
+    year_now = int(str(json.load(open(SITE / "defaults.json", encoding="utf-8")).get("updated", "2026"))[:4])
     lux_min = lux_min_usd()
     n = 0
     for r in out:
@@ -319,14 +320,14 @@ def build():
 
 def main():
     text, rows = build()
-    target = ROOT / "cars.csv"
+    target = SITE / "cars.csv"
     if "--check" in sys.argv:
         cur = list(csv.DictReader(open(target, encoding="utf-8")))
         same = [{c: r[c] for c in COLUMNS} for r in cur] == rows
-        print("cars.csv збігається зі збіркою" if same else "cars.csv ВІДРІЗНЯЄТЬСЯ від збірки")
+        print("cars.csv matches the build" if same else "cars.csv DIFFERS from the build")
         sys.exit(0 if same else 1)
     target.write_text(text, encoding="utf-8")
-    print(f"cars.csv: {len(rows)} рядків")
+    print(f"cars.csv: {len(rows)} rows")
     # the site loads the packed copy first, so it is rebuilt together with cars.csv
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_site_data.py")], check=True)
 

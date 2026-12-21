@@ -9,8 +9,8 @@ async function yearlyCosts(page) {
   return (await cmpRow(page, /^Вартість на (рік|місяць)$/).locator("td:not(:first-child)").allTextContents()).map(money);
 }
 
-test.describe("порівняння", () => {
-  test("порожнє порівняння підказує, що робити, і веде до каталогу", async ({ page }) => {
+test.describe("comparison", () => {
+  test("an empty comparison says what to do and leads to the catalog", async ({ page }) => {
     await openApp(page);
     await goTab(page, "compare");
     await expect(page.locator("#cmpEmpty")).toBeVisible();
@@ -19,7 +19,7 @@ test.describe("порівняння", () => {
     await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
   });
 
-  test("авто, додані з каталогу, стоять поруч у таблиці", async ({ page }) => {
+  test("cars added from the catalog stand side by side in the table", async ({ page }) => {
     await openApp(page);
     const ids = [];
     for (const nth of [0, 1]) {
@@ -38,12 +38,12 @@ test.describe("порівняння", () => {
     const costs = await yearlyCosts(page);
     expect(costs.every((v) => v > 0)).toBe(true);
     // the cheapest in a row is highlighted
-    await expect(cmpRow(page, /^Вартість на рік$/).locator("td.best")).toHaveCount(1);
+    await expect(cmpRow(page, /^Вартість на місяць$/).locator("td.best")).toHaveCount(1);
     await expect.poll(async () => (await starredIds(page)).sort()).toEqual(ids.sort());
     await expectNoSideScroll(page);
   });
 
-  test("рейтинг показує всі обрані авто від найдешевшого", async ({ page }) => {
+  test("the ranking shows all picked cars from the cheapest", async ({ page }) => {
     await openApp(page, { storage: savedWith(pickCars(3)), hash: "#compare" });
     await expect(page.locator("#tab-compare")).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("#tabCount")).toHaveText("3");
@@ -53,7 +53,7 @@ test.describe("порівняння", () => {
     expect(costs).toEqual([...costs].sort((a, b) => a - b));
   });
 
-  test("роки володіння й пробіг перераховують вартість", async ({ page }) => {
+  test("years of ownership and mileage recalculate the cost", async ({ page }) => {
     await openApp(page, { storage: savedWith(pickCars(2)), hash: "#compare" });
     const c0 = await yearlyCosts(page);
     await page.locator('#cmpBar button[data-km="30000"]').click();
@@ -68,32 +68,33 @@ test.describe("порівняння", () => {
     await expect(page.locator('#pane-settings button[data-years="10"]')).toHaveAttribute("aria-pressed", "true");
   });
 
-  test("«На місяць» і гривня з налаштувань діють і в порівнянні", async ({ page }) => {
-    await openApp(page, { storage: savedWith(pickCars(2)), hash: "#compare" });
-    const year = await yearlyCosts(page);
-    await goTab(page, "settings");
-    await page.locator('#perSeg [data-period="month"]').click();
-    await goTab(page, "compare");
-    await expect(cmpRow(page, /^Вартість на місяць$/)).toBeVisible();
+  test("by default hryvnia per month; «На рік» and dollar from settings apply in the comparison too", async ({ page }) => {
+    await openApp(page, { unfold: true, storage: savedWith(pickCars(2)), hash: "#compare" });
+    await expect(cmpRow(page, /^Вартість на місяць$/).locator("td").nth(1)).toContainText("грн");
     const m = await yearlyCosts(page);
+    await goTab(page, "settings");
+    await page.locator('#perSeg [data-period="year"]').click();
+    await goTab(page, "compare");
+    await expect(cmpRow(page, /^Вартість на рік$/)).toBeVisible();
+    const year = await yearlyCosts(page);
     expect(Math.abs(m[0] * 12 - year[0])).toBeLessThanOrEqual(12);
     await goTab(page, "settings");
-    await page.locator('#curSeg [data-currency="UAH"]').click();
+    await page.locator('#curSeg [data-currency="USD"]').click();
     await goTab(page, "compare");
-    await expect(cmpRow(page, /^Вартість на/).locator("td").nth(1)).toContainText("грн");
+    await expect(cmpRow(page, /^Вартість на/).locator("td").nth(1)).toContainText("$");
   });
 
-  test("натискання на назву в таблиці відкриває картку цього авто", async ({ page }) => {
+  test("pressing a name in the table opens that car's card", async ({ page }) => {
     const [a] = pickCars(2);
-    await openApp(page, { storage: savedWith(pickCars(2)), hash: "#compare" });
+    await openApp(page, { unfold: true, storage: savedWith(pickCars(2)), hash: "#compare" });
     await page.locator(`#starCmp [data-select="${a}"]`).click();
     await expect(page.locator("#details")).toBeVisible();
     await expect(page.locator("#details .cmpb")).toHaveAttribute("data-star", a);
   });
 
-  test("прибране з картки авто зникає з порівняння", async ({ page }) => {
+  test("a car removed from its card disappears from the comparison", async ({ page }) => {
     const [a, b] = pickCars(2);
-    await openApp(page, { storage: savedWith([a, b]), hash: "#compare" });
+    await openApp(page, { unfold: true, storage: savedWith([a, b]), hash: "#compare" });
     await page.locator(`#starCmp [data-select="${a}"]`).click();
     await page.locator("#details .cmpb").click();
     await expect(page.locator("#details .cmpb")).toHaveAttribute("aria-pressed", "false");
@@ -103,20 +104,7 @@ test.describe("порівняння", () => {
     await expect.poll(() => starredIds(page)).toEqual([b]);
   });
 
-  test("прибране авто можна повернути з плашки «Повернути»", async ({ page }) => {
-    const [a, b] = pickCars(2);
-    await openApp(page, { storage: savedWith([a, b]), hash: "#compare" });
-    await page.locator(`#rank [data-star="${a}"]`).click();
-    await expect(cmpCols(page)).toHaveCount(1);
-    const undo = page.locator("#undo");
-    await expect(undo).toBeVisible();
-    await undo.getByRole("button", { name: "Повернути" }).click();
-    await expect(undo).toBeHidden();
-    await expect(cmpCols(page)).toHaveCount(2);
-    await expect.poll(() => starredIds(page).then((x) => x.sort())).toEqual([a, b].sort());
-  });
-
-  test("«Назад» повертає на попередню вкладку", async ({ page }) => {
+  test("Back returns to the previous tab", async ({ page }) => {
     await openApp(page, { hash: "#browse" });
     await page.locator("#tab-compare").click();
     await page.locator("#tab-settings").click();
@@ -126,7 +114,7 @@ test.describe("порівняння", () => {
     await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
   });
 
-  test("обране й вкладка зберігаються після перезавантаження", async ({ page }) => {
+  test("picked cars and the tab survive a reload", async ({ page }) => {
     await openApp(page, { storage: savedWith(pickCars(2)) });
     await goTab(page, "compare");
     await page.reload();
@@ -135,16 +123,16 @@ test.describe("порівняння", () => {
   });
 });
 
-test("роки й пробіг — по рядку, усі кнопки влазять в екран", async ({ page }) => {
+test("years and mileage are one row each, all buttons fit the screen", async ({ page }) => {
   await openApp(page, { hash: "#compare", storage: savedWith(pickCars(3)) });
   const w = page.viewportSize().width;
   for (const sel of ['[data-years="10"]', '[data-km="30000"]']) {
     const b = await page.locator("#cmpBar " + sel).boundingBox();
-    expect(b.x + b.width, sel + " у межах екрана").toBeLessThanOrEqual(w);
+    expect(b.x + b.width, sel + " within the screen").toBeLessThanOrEqual(w);
   }
   const lbl = await page.locator("#cmpBar .cbg").first().locator(".cbl").boundingBox();
   const seg = await page.locator("#cmpBar .cbg").first().locator(".segs").boundingBox();
-  expect(Math.abs(lbl.y + lbl.height / 2 - (seg.y + seg.height / 2)), "підпис поруч із кнопками").toBeLessThan(12);
+  expect(Math.abs(lbl.y + lbl.height / 2 - (seg.y + seg.height / 2)), "label next to the buttons").toBeLessThan(12);
   // the story picture goes to the share menu, which only phones have
   if (isPhone(page)) await expect(page.locator('#cmpVerdict [data-cmpimg="story"]')).toBeVisible();
 });

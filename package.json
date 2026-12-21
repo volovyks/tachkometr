@@ -1,14 +1,14 @@
 {
   "name": "tachkometr-tests",
   "private": true,
-  "description": "Перевірки ТачкоМетра. Сайту ці залежності не потрібні: він статичний.",
+  "description": "TachkoMetr checks. The site itself needs none of these dependencies: it is static.",
   "scripts": {
-    "test": "node --test \"tests/*.test.js\" && playwright test",
+    "test": "node --test \"tests/*.test.js\" && playwright test -c tests/ui",
     "test:calc": "node --test \"tests/*.test.js\"",
-    "test:ui": "playwright test --project=desktop --project=phone --project=iphone",
+    "test:ui": "playwright test -c tests/ui --project=desktop --project=phone --project=iphone",
     "report": "playwright show-report tests/ui/report",
-    "format": "prettier --write app.js styles.css",
-    "format:check": "prettier --check app.js styles.css"
+    "format": "prettier --write site/app.js site/styles.css",
+    "format:check": "prettier --check site/app.js site/styles.css"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

@@ -17,13 +17,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HTML = ROOT / "index.html"
+SITE = ROOT / "site"  # the files the site serves
+HTML = SITE / "index.html"
 ASSETS = ["styles.css", "app.js"]
 
 
 def stamped(html):
     for name in ASSETS:
-        path = ROOT / name
+        path = SITE / name
         if not path.exists():
             continue
         v = hashlib.sha256(path.read_bytes()).hexdigest()[:8]

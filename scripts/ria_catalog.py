@@ -57,13 +57,13 @@ class Client:
         if self.offline:
             return None
         if self.used >= self.budget:
-            raise Stop("бюджет запуску вичерпано")
+            raise Stop("the run budget is used up")
         if time.time() > self.deadline:
-            raise Stop("час запуску вичерпано")
+            raise Stop("the run time is used up")
         now = time.time()
         self.stamps = [t for t in self.stamps if now - t < 3600]
         if len(self.stamps) >= self.per_hour:
-            raise Stop("годинний ліміт цього запуску")
+            raise Stop("this run's hourly limit")
         # even pace: no faster than per_hour per hour
         if self.stamps:
             gap = 3600 / self.per_hour - (now - self.stamps[-1])
@@ -81,7 +81,7 @@ class Client:
                 code = e.code
                 self._log(name, code)
                 if e.code == 429:
-                    raise Stop("429: ліміт RIA")
+                    raise Stop("429: RIA limit")
                 if e.code == 404:
                     data = []
                     break
@@ -198,12 +198,12 @@ def write(path, rows, fields):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", type=int, default=2004)
-    ap.add_argument("--budget", type=int, default=1000, help="макс. нових запитів за запуск")
+    ap.add_argument("--budget", type=int, default=1000, help="max new requests per run")
     ap.add_argument("--per-hour", type=int, default=1500)
     ap.add_argument("--max-minutes", type=float, default=9)
-    ap.add_argument("--brands", default="", help="лише ці наші марки, через кому")
+    ap.add_argument("--brands", default="", help="only these brands of ours, comma-separated")
     ap.add_argument("--offline", action="store_true")
-    ap.add_argument("--reparse", action="store_true", help="лише заново розібрати назви в ria_modifications.csv")
+    ap.add_argument("--reparse", action="store_true", help="only parse the names in ria_modifications.csv again")
     a = ap.parse_args()
     if a.reparse:
         path = OUT / "ria_modifications.csv"
@@ -219,7 +219,7 @@ def main():
         return
     key = os.environ.get("RIA_API_KEY", "")
     if not key and not a.offline:
-        sys.exit("Немає RIA_API_KEY")
+        sys.exit("No RIA_API_KEY")
     c = Client(key, a.budget, a.per_hour, time.time() + a.max_minutes * 60, a.offline)
 
     brands_path = CAT / "brands.csv"

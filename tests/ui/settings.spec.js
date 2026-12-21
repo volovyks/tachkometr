@@ -4,10 +4,12 @@ const { test, expect, openApp, goTab, savedWith, saved, money, pickCars, expectN
 
 const num = (v) => Number(String(v).replace(",", "."));
 const shown = (n) => String(n).replace(".", ",");
+// fuel and electricity prices sit folded under their heading: a tap on it opens them
+const openPrices = (page) => page.locator("#pricePanel > summary").click();
 const firstCost = async (page) => money(await page.locator("#starCmp table.cmp tbody tr:nth-child(2) td").nth(1).textContent());
 
-test.describe("налаштування", () => {
-  test("відкриваються без горизонтальної прокрутки й зі стандартними значеннями", async ({ page }) => {
+test.describe("settings", () => {
+  test("open without horizontal scrolling and with default values", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
     await expect(page.locator("#tab-settings")).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("#pane-settings .chg")).toHaveCount(0);
@@ -16,7 +18,7 @@ test.describe("налаштування", () => {
     await expectNoSideScroll(page);
   });
 
-  test("свій пробіг змінює вартість, позначається як змінений і повертається до стандарту", async ({ page, hasTouch }) => {
+  test("own mileage changes the cost, is marked as changed and returns to the default", async ({ page, hasTouch }) => {
     await openApp(page, { storage: savedWith(pickCars(1)), hash: "#compare" });
     const cost0 = await firstCost(page);
     await goTab(page, "settings");
@@ -38,9 +40,10 @@ test.describe("налаштування", () => {
     expect(await firstCost(page)).toBe(cost0);
   });
 
-  test("зміна ціни пального підсумовується над цінами й зберігається після перезавантаження", async ({ page }) => {
+  test("a fuel price change is summarised above the prices and survives a reload", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
     const p0 = num(await page.locator("#fuelPrice").inputValue());
+    await openPrices(page);
     await page.locator("#fuelPrice").fill(shown(+(p0 * 2).toFixed(2)));
     await expect(page.locator("#priceSum")).toContainText("Змінено цін: 1");
     await page.reload();
@@ -48,8 +51,10 @@ test.describe("налаштування", () => {
     await expect(page.locator("#fuelPrice")).toHaveValue(shown(+(p0 * 2).toFixed(2)));
   });
 
-  test("кома в ціні — десяткова частина, а не зайва цифра; надто велике число підсвічується", async ({ page }) => {
+  test("a comma in a price is the decimal part, not an extra digit; a too-large number is highlighted", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
+    await page.locator('#curSeg [data-currency="USD"]').click(); // saved prices are in dollars: type them in dollars
+    await openPrices(page);
     const f = page.locator("#fuelPrice");
     await f.fill("1,8");
     await expect.poll(async () => (await saved(page))?.shared?.fuelPrice).toBeCloseTo(1.8, 5);
@@ -64,14 +69,14 @@ test.describe("налаштування", () => {
     await expect(f).toHaveValue("18");
   });
 
-  test("тап у числове поле виділяє число, тож нове замінює старе", async ({ page }) => {
+  test("a tap in a number field selects the number, so a new one replaces it", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
     await page.locator("#km").click({ position: { x: 4, y: 8 } });
     await page.keyboard.type("12000");
     await expect(page.locator("#km")).toHaveValue("12000");
   });
 
-  test("перемикачі КАСКО й обслуговування змінюють вартість", async ({ page }) => {
+  test("the comprehensive insurance and servicing toggles change the cost", async ({ page }) => {
     await openApp(page, { storage: savedWith(pickCars(1)), hash: "#compare" });
     const cost0 = await firstCost(page);
     await goTab(page, "settings");
@@ -83,18 +88,20 @@ test.describe("налаштування", () => {
     expect(await firstCost(page)).not.toBe(cost0);
   });
 
-  test("валюта: гривня перераховує ціни в полях і на сайті", async ({ page }) => {
+  test("currency: hryvnia by default, dollar recalculates prices in the fields and on the site", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
-    const usd = num(await page.locator("#fuelPrice").inputValue());
-    await page.locator('#curSeg [data-currency="UAH"]').click();
     await expect(page.locator('#curSeg [data-currency="UAH"]')).toHaveAttribute("aria-pressed", "true");
-    await expect.poll(async () => num(await page.locator("#fuelPrice").inputValue())).toBeGreaterThan(usd * 20);
-    await expect(page.locator('#pricePanel .unit[data-unit="л"]').first()).toContainText("грн");
+    await expect(page.locator('#perSeg [data-period="month"]')).toHaveAttribute("aria-pressed", "true");
+    const uah = num(await page.locator("#fuelPrice").inputValue());
+    await page.locator('#curSeg [data-currency="USD"]').click();
+    await expect(page.locator('#curSeg [data-currency="USD"]')).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(async () => num(await page.locator("#fuelPrice").inputValue())).toBeLessThan(uah / 20);
+    await expect(page.locator('#pricePanel .unit[data-unit="л"]').first()).toContainText("$");
     await goTab(page, "browse");
-    await expect(page.locator("#carList li.mrow .price").first()).toContainText("грн");
+    await expect(page.locator("#carList li.mrow .price").first()).toContainText("$");
   });
 
-  test("«Скинути все» з підтвердженням прибирає порівняння й зміни", async ({ page }) => {
+  test("«Скинути все» with confirmation clears the comparison and the changes", async ({ page }) => {
     await openApp(page, { storage: savedWith(pickCars(2), { shared: { km: 25000 } }), hash: "#settings" });
     await expect(page.locator("#km")).toHaveValue("25000");
     const reset = page.locator("#reset");
@@ -107,7 +114,7 @@ test.describe("налаштування", () => {
     await expect(page.locator("#pane-settings .chg")).toHaveCount(0);
   });
 
-  test("кнопка «?» показує пояснення з посиланням на розрахунок", async ({ page }) => {
+  test("the «?» button shows an explanation with a link to the calculation", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
     await page.locator('#pane-settings .hq[data-help="km"]').click();
     const pop = page.locator("#hpop");
@@ -123,7 +130,7 @@ test.describe("налаштування", () => {
     }
   });
 
-  test("посилання #how-dep відкриває розділ «Як ми рахуємо» про знецінення", async ({ page }) => {
+  test("a #how-dep link opens the «Як ми рахуємо» section on depreciation", async ({ page }) => {
     await openApp(page, { hash: "#how-dep" });
     await expect(page.locator("#tab-settings")).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("#how")).toHaveAttribute("open", "");
@@ -131,15 +138,28 @@ test.describe("налаштування", () => {
   });
 });
 
-test("звідки ціни: згорнуто в один рядок, тап розгортає", async ({ page }) => {
+test("fuel and electricity prices are folded under the header; a tap expands them, a change shows in the summary", async ({ page }) => {
   await openApp(page, { hash: "#settings" });
+  await expect(page.locator("#pricePanel")).not.toHaveAttribute("open", "");
+  await expect(page.locator("#fuelPrice")).toBeHidden();
+  await expect(page.locator("#priceSum")).toBeVisible();
+  await openPrices(page);
+  await expect(page.locator("#fuelPrice")).toBeVisible();
+  await expect(page.locator("#elecPrice")).toBeVisible();
+  await page.locator("#pricePanel > summary").click();
+  await expect(page.locator("#fuelPrice")).toBeHidden();
+});
+
+test("where prices come from: folded into one row, a tap expands it", async ({ page }) => {
+  await openApp(page, { hash: "#settings" });
+  await openPrices(page);
   const box = page.locator("#priceNotes");
   await expect(page.locator("#rateNote")).toBeHidden();
   await box.locator("summary").click();
   await expect(page.locator("#rateNote")).toBeVisible();
 });
 
-test("«Як ми рахуємо» — окремий екран, «Назад» повертає в налаштування", async ({ page }) => {
+test("«Як ми рахуємо» is a separate screen, Back returns to settings", async ({ page }) => {
   await openApp(page, { hash: "#settings" });
   await page.locator("#how > summary").click();
   await expect(page.locator("body")).toHaveClass(/howscreen/);
@@ -152,7 +172,7 @@ test("«Як ми рахуємо» — окремий екран, «Назад»
   await expect(page.locator("#pane-settings")).toBeVisible();
 });
 
-test("«Як ми рахуємо» з картки: «Назад» повертає картку, а не налаштування", async ({ page }) => {
+test("«Як ми рахуємо» from the card: Back returns to the card, not settings", async ({ page }) => {
   await openApp(page);
   await openCard(page);
   const hq = page.locator('#details .hq[data-help="total"]').first();
@@ -169,9 +189,9 @@ test("«Як ми рахуємо» з картки: «Назад» поверт�
   await expect(page.locator("#details")).not.toHaveAttribute("open", "");
 });
 
-test("вкладка «Налаштування» закриває «Як ми рахуємо»", async ({ page }) => {
+test("the «Налаштування» tab closes «Як ми рахуємо»", async ({ page }) => {
   await openApp(page, { hash: "#settings" });
-  await page.locator("#howJump").click();
+  await page.locator("#how > summary").click();
   await expect(page.locator("body")).toHaveClass(/howscreen/);
   await page.locator("#tab-settings").click();
   await expect(page.locator("body")).not.toHaveClass(/howscreen/);
