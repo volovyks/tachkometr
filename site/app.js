@@ -6542,9 +6542,63 @@
     $("shareN").textContent = nSt ? nSt + " авто" : "";
     $("cmpEmpty").hidden = nSt > 0;
     $("vizArea").hidden = nSt === 0;
+    ownListShow();
     var e = carById(state.editing);
     if (e && $("details").open) openDetails(e.id);
   }
+
+  // ---- the own comparison list, kept aside while a shared selection is shown ----
+  function starIds() {
+    return state.cars
+      .filter(function (c) {
+        return c.star;
+      })
+      .map(function (c) {
+        return c.id;
+      })
+      .sort();
+  }
+  function ownListKeep(v) {
+    try {
+      if (v) localStorage.setItem(KEY + "-own", JSON.stringify(v));
+      else localStorage.removeItem(KEY + "-own");
+    } catch (e) {}
+  }
+  function ownListGet() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY + "-own") || "null");
+      return v && v.own && v.sent ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function ownListShow() {
+    var v = ownListGet(),
+      b = $("ownBack");
+    if (v && starIds().join() !== v.sent.join()) {
+      ownListKeep(null); // the shown list was changed: it is the person's own list now
+      v = null;
+    }
+    var n = v
+      ? v.own.filter(function (id) {
+          return carById(id);
+        }).length
+      : 0;
+    b.hidden = !n;
+    if (n) $("ownBackBtn").textContent = "Повернути мій список (" + n + "\u00A0авто)";
+  }
+  $("ownBackBtn").addEventListener("click", function () {
+    var v = ownListGet();
+    ownListKeep(null);
+    if (!v) return render();
+    state.cars.forEach(function (c) {
+      c.star = v.own.indexOf(c.id) >= 0;
+    });
+    save();
+    render();
+    say("Ваш список повернуто", $("tab-compare"));
+    $("tab-compare").focus({ preventScroll: true });
+  });
 
   function toggleStar(c) {
     c.star = !c.star;
@@ -6571,7 +6625,13 @@
     fillShared();
     document.body.classList.remove("booting");
     render();
-    openFromHash();
+    // a link to a car or a selection that is no longer in the catalog (or any unknown address) lands in «Каталог»
+    // and the address says so, so a reload or a bookmark does not keep trying it
+    if (!openFromHash() && !/^#(browse|compare|settings|how-[a-z]+)?$/.test(location.hash)) {
+      try {
+        history.replaceState(history.state, "", "#" + curTab);
+      } catch (e) {}
+    }
     setTimeout(tourMaybe, 350);
     // a quiet note on what the catalogue covers, e.g. «У каталозі 5 200+ авто 2004–2026 років.»
     (function () {
@@ -7571,6 +7631,8 @@
     if (!state) return false;
     var h = location.hash.slice(1),
       m;
+    // a link that arrives while the first-visit hints are open (the app already open in this tab) wins over them
+    if (tour && /^(car|my|compare)=/.test(h)) tourEnd();
     // «Моє авто» is gone: a link to someone's own car (#my=<id>~<thousand km>) sent earlier opens that car's card
     if ((m = /^my=([^~]+)~\d+$/.exec(h))) h = "car=" + m[1];
     if ((m = /^car=(.+)$/.exec(h))) {
@@ -7594,7 +7656,10 @@
           return carById(x);
         });
       if (!ids.length) return false;
-      // a shared link shows exactly the shared cars
+      // a shared link shows exactly the shared cars; a different list of one's own is kept aside, and
+      // «Повернути мій список» above the comparison brings it back until the shown list is changed
+      var own = starIds();
+      if (own.length && own.join() !== ids.slice().sort().join()) ownListKeep({ own: own, sent: ids.slice().sort() });
       state.cars.forEach(function (c) {
         c.star = ids.indexOf(c.id) >= 0;
       });
@@ -7633,6 +7698,12 @@
   });
   window.addEventListener("popstate", function () {
     if ($("how").open && !(history.state && history.state.how)) $("how").open = false;
+    // a visit that began at #how-<section> keeps that address under the closed explanation; a reload would open it again
+    if (!$("how").open && /^#how-/.test(location.hash) && !howFrom) {
+      try {
+        history.replaceState(history.state, "", "#settings");
+      } catch (e) {}
+    }
     // Back from «Як ми рахуємо» opened from a card lands on the card's step: the card opens again over its tab
     if (!howFrom || (history.state && history.state.how)) return;
     var f = howFrom;

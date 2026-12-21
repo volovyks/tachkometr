@@ -60,6 +60,27 @@ Interface texts are quoted in Ukrainian, exactly as the site shows them, with an
 - The marks `?s=share` (selection), `?s=car` (car), `?s=my` (old "My car" links), `?s=page` (model page) only count the visit from the link and disappear from the address at once.
 - Someone who came from such a link (including `#how-…` from a model page or the ranking) first sees what they were sent: the first-visit tour and the "we moved" message are not shown then.
 
+## 7a. Entry flows: what a person sees first
+
+Each way into the site has one expected first screen. `tests/ui/onboarding.spec.js` checks every row (numbers match the tests); run it alone with `npm run test:entry`.
+
+| # | How they arrive | First screen | First-visit hints («Вітаємо…») |
+|---|---|---|---|
+| 1 | Plain address, first visit | «Каталог» | yes, 350 ms after the cars load |
+| 2 | Plain address, returning | the tab they left last | no |
+| 3 | Any address, the comparison already has cars | as the address says | never: marked as seen |
+| 4 | `#compare` or `#settings`, first visit (manifest shortcuts, the ranking's «Порівняння») | that tab | yes, on that tab |
+| 5 | A car: `?s=car#car=<id>` (sent from the app), `#car=<id>` (model page, ranking), old `?s=my#my=<id>~<km>` | the car card over «Каталог»; the `?s=` mark leaves the address | not now; on the next visit if the comparison is still empty. Closing the card leaves `#browse` |
+| 6 | A selection: `?s=share#compare=<id>,<id>` | «Порівняння» with exactly those cars, address `#compare` | never (the comparison now has cars, rule 3) |
+| 7 | A selection while the visitor has a different list of their own | the sent cars are shown; above them «Це надіслана вам підбірка. Повернути мій список (N авто)» brings the own list back. The offer stays (after a reload too) until the shown list is changed: then it is their own list | — |
+| 8 | `#how-<section>` (model pages, the ranking) | «Як ми рахуємо» at that section, in «Налаштування» | not now. Back closes it and leaves `#settings` |
+| 9 | A link to a car or selection no longer in the catalog, or an unknown address | «Каталог», address `#browse` | as on a plain visit |
+| 10 | A link opened in a tab where the hints are showing | the link wins: the hints close, the car opens | closed, marked as seen |
+| 11 | The installed app (`start_url` `./`) | as a plain visit; storage is the browser's, so on iPhone the app starts fresh | as a plain visit; no install button |
+| 12 | Installing | only the «Встановити застосунок» button next to the logo: on Android/desktop Chrome and Edge when the browser offers it, on iPhone/iPad and Firefox on Android always (it opens a how-to). Nothing pops up on its own, not after the hints either (section 3) | — |
+
+The hints can always be started again from «Показати підказки» at the bottom of «Налаштування».
+
 ## 8. Phone
 
 - Mobile first: styles are written for the phone first (360 px), wider screens are added with `min-width`. The first thing visible on every screen is the cost of owning and the main action.
