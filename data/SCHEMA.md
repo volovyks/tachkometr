@@ -271,6 +271,7 @@ site/defaults.json: default settings, fuel prices, exchange rates, amounts from 
 | Key | Type | Unit | Allowed | What it is |
 |---|---|---|---|---|
 | `updated` | date |  |  | Date of fuel prices and exchange rates; its year is the reference year for car age (set_prices.py) |
+| `pricesDate` | date |  |  | Date of the fuel prices (not older than updated (set_prices.py by hand, or fuel_prices.py in the site build every day) |
 | `settings` | object |  |  | Visitor's default settings (they can change them) |
 | `settings.km` | number | km per year | 0…200000 |  |
 | `settings.years` | number | years | 0.5…30 | Years of ownership |

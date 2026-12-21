@@ -59,7 +59,7 @@ The test copy has a DEV label at the top of the page, is closed to search engine
 | All site code and the calculation | `site/app.js` | by hand |
 | Car database for the site | `site/cars.csv` | **built** by `scripts/build_cars.py` from `data/catalog/` |
 | Packed copy of the database that the site loads first | `site/cars.min.json` | **built** by `scripts/build_site_data.py` (or a GitHub Action on `main`) |
-| Settings, fuel prices, exchange rates, laws | `site/defaults.json` | by hand or with `scripts/set_prices.py`, `scripts/popularity.py` |
+| Settings, fuel prices, exchange rates, laws | `site/defaults.json` | by hand or with `scripts/set_prices.py`, `scripts/popularity.py`; fuel prices are put over it in the site build every day (`scripts/fuel_prices.py`) |
 | Car catalog (source of truth) | `data/catalog/*.csv` | by hand and with the `scripts/ria_*.py` scripts; see [its README](../data/catalog/README.md) |
 | Archivo font | `site/fonts/` | by hand (licence `site/fonts/OFL.txt`) |
 | Icons, social preview picture | `site/favicon*`, `site/apple-touch-icon.png`, `site/og-image.png` | by hand |
