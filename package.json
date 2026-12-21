@@ -6,6 +6,7 @@
     "test": "node --test \"tests/*.test.js\" && playwright test -c tests/ui",
     "test:calc": "node --test \"tests/*.test.js\"",
     "test:ui": "playwright test -c tests/ui --project=desktop --project=phone --project=iphone",
+    "test:entry": "playwright test -c tests/ui onboarding.spec.js --project=desktop --project=phone",
     "report": "playwright show-report tests/ui/report",
     "format": "prettier --write site/app.js site/styles.css",
     "format:check": "prettier --check site/app.js site/styles.css"
