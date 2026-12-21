@@ -31,6 +31,8 @@ const RATE_UAH = defaults.currency.rates.UAH;
 const S = m.sh;
 const UPDATED = defaults.updated; // "2026-12-16"
 const MONTHS = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
+const MONTHS_NOM = ["січень", "лютий", "березень", "квітень", "травень", "червень", "липень", "серпень", "вересень", "жовтень", "листопад", "грудень"];
+const monthOf = (d => MONTHS_NOM[+d[1] - 1] + " " + d[0])(UPDATED.split("-")); // «грудень 2026» in titles: the month the numbers are from
 const asOf = (d => +d[2] + " " + MONTHS[+d[1] - 1] + " " + d[0])((defaults.pricesDate || UPDATED).split("-")); // date of fuel prices
 const POP = defaults.popularity || {};
 
@@ -49,10 +51,19 @@ const SEGS = [
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const grp = n => Math.round(n).toLocaleString("en-US").replace(/,/g, "\u00A0");
 const usd = n => "$" + grp(n);
-const usd10 = n => "$" + grp(Math.round(n / 10) * 10);
 const uah = n => grp(Math.round((n * RATE_UAH) / 100) * 100) + "\u00A0грн";
+// sums as the app shows them by default: hryvnias per month to 100 (as «Поділитися» and the rating), car prices in thousands of hryvnias
+const mo = n => grp(Math.round((n * RATE_UAH) / 12 / 100) * 100) + "\u00A0грн";
+const moRange = (a, b) => (Math.round((a * RATE_UAH) / 1200) === Math.round((b * RATE_UAH) / 1200) ? mo(a) : mo(a).replace("\u00A0грн", "") + "–" + mo(b));
+const kU = n => (n * RATE_UAH < 999500 ? [grp(Math.round((n * RATE_UAH) / 1000)), "тис."] : [((n * RATE_UAH) / 1e6).toFixed(1).replace(".", ","), "млн"]);
+const kuah = n => kU(n).join("\u00A0") + "\u00A0грн";
+const kuahRange = (a, b) => {
+  const x = kU(a),
+    y = kU(b);
+  if (x[0] === y[0] && x[1] === y[1]) return kuah(a);
+  return (x[1] === y[1] ? x[0] : x.join("\u00A0")) + "–" + y.join("\u00A0") + "\u00A0грн";
+};
 const years = (a, b) => (a === b ? String(a) : a + "–" + b);
-const range = (a, b, f) => (Math.round(a) === Math.round(b) ? f(a) : f(a) + "–" + f(b).replace(/^\$/, ""));
 const median = xs => {
   const s = xs.slice().sort((a, b) => a - b);
   return s[Math.floor((s.length - 1) / 2)];
@@ -293,7 +304,7 @@ function bar(r) {
     `<div class="bar">` +
     parts.map(p => `<i style="width:${((p[2] / sum) * 100).toFixed(1)}%;background:${p[1]}"></i>`).join("") +
     `</div><ul class="legend">` +
-    parts.map(p => `<li><i style="background:${p[1]}"></i>${esc(p[0])}<b>${usd(p[2])}</b></li>`).join("") +
+    parts.map(p => `<li><i style="background:${p[1]}"></i>${esc(p[0])}<b>${mo(p[2])}</b></li>`).join("") +
     `</ul>`
   );
 }
@@ -319,10 +330,10 @@ function modelPage(x) {
     c = x.rep.c;
   const gn = x.gens.filter(g => g.name).length;
   const nVer = x.gens.reduce((a, g) => a + g.versions.length, 0);
-  const title = `${x.name}: скільки коштує на рік утримання (${years(x.y0, x.y1)}) | ТачкоМетр`;
+  const title = `${x.name}: ${mo(x.tMed)} на місяць утримання · ${monthOf} | ТачкоМетр`;
   const desc =
-    `${x.name} ${years(x.y0, x.y1)}: типово ${usd10(x.tMed)} (≈ ${uah(x.tMed)}) на рік разом з пальним, страховкою, ` +
-    `ремонтами й знеціненням, від ${usd10(x.tMin)} у найдешевшої версії. Ціни б/у від ${usd10(x.pMin)}. ` +
+    `${x.name} ${years(x.y0, x.y1)}: типово ${mo(x.tMed)} на місяць разом з пальним, страховкою, ` +
+    `ремонтами й знеціненням, від ${mo(x.tMin)} у найдешевшої версії. Ціни б/у від ${kuah(x.pMin)}. ` +
     (gn > 1 ? gn + " покоління, " : "") +
     nVer +
     " " +
@@ -336,21 +347,21 @@ function modelPage(x) {
   const sim = similar(x);
   const kmS = grp(S.km);
   const body = `
-<h1>${esc(x.name)}: скільки коштує на рік</h1>
+<h1>${esc(x.name)}: ${mo(x.tMed)} на місяць</h1>
 <p class="sent" data-sent hidden>Вам надіслали <b></b>: <strong data-sent-sum></strong> з усім, якщо проїжджати ${kmS}&nbsp;км на рік. <a data-app href="${appUrl(c.id)}">Порахувати під себе</a>. Нижче — уся модель.</p>
 <script type="application/json" id="sent-data">${sentData(x)}</script>
-<p class="lead">Типова ${esc(x.name)} ${years(x.y0, x.y1)} коштує власнику <strong>${usd10(x.tMed)} на рік</strong> (≈&nbsp;${uah(x.tMed)}), якщо проїжджати ${kmS}&nbsp;км і володіти ${S.years} роки: пальне чи зарядка, страховка, ТО й ремонти, знецінення і недоотриманий дохід від грошей. Залежно від року й версії — від ${usd10(x.tMin)} до ${usd10(x.tMax)} на рік.</p>
+<p class="lead">Типова ${esc(x.name)} ${years(x.y0, x.y1)} коштує власнику <strong>${mo(x.tMed)} на місяць</strong> (≈&nbsp;${uah(x.tMed)} на рік), якщо проїжджати ${kmS}&nbsp;км і володіти ${S.years} роки: пальне чи зарядка, страховка, ТО й ремонти, знецінення і недоотриманий дохід від грошей. Залежно від року й версії — від ${mo(x.tMin)} до ${mo(x.tMax)} на місяць.</p>
 <div class="kpis">
-<div><span>На рік, типово</span><b>${usd10(x.tMed)}</b></div>
-<div><span>За ${S.years} роки</span><b>${usd10(x.tMed * S.years)}</b></div>
-<div><span>Ціна б/у</span><b>${range(x.pMin, x.pMax, usd10)}</b></div>
+<div><span>На місяць, типово</span><b>${mo(x.tMed)}</b></div>
+<div><span>За ${S.years} роки</span><b>${kuah(x.tMed * S.years)}</b></div>
+<div><span>Ціна б/у</span><b>${kuahRange(x.pMin, x.pMax)}</b></div>
 <div><span>Роки випуску</span><b>${years(x.y0, x.y1)}</b></div>
 </div>
 <p class="fuels">${x.fuels.map(f => `<span>${esc(FUELS[f])}</span>`).join("")}</p>
-<p class="shr"><button type="button" class="btn" data-share="${esc(x.name)}: ${usd10(x.tMed)} на рік з усіма витратами, у ТачкоМетрі"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Поділитися</span></button></p>
+<p class="shr"><button type="button" class="btn" data-share="${esc(x.name)}: ${mo(x.tMed)} на місяць з усіма витратами, у ТачкоМетрі"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Поділитися</span></button></p>
 <section class="card">
-<h2>З чого складається ${usd10(x.rep.total)} на рік</h2>
-<p class="muted">На прикладі: ${esc(c.name)}, ${c.year} рік, ${usd(c.value)}.</p>
+<h2>З чого складається ${mo(x.rep.total)} на місяць</h2>
+<p class="muted">На прикладі: ${esc(c.name)}, ${c.year} рік, ${kuah(c.value)}.</p>
 ${bar(r)}
 <p><a class="btn gold" data-app href="${appUrl(c.id)}">Порахувати під себе</a> <span class="muted">— свій пробіг, ціни пального, страховка, ГБО, кредит</span></p>
 </section>
@@ -360,11 +371,11 @@ ${x.gens
     const tMin = Math.min(...g.versions.map(v => v.t0));
     const n = g.versions.length;
     return `<details class="gen"${open ? " open" : ""}>
-<summary><h2>${esc(g.name ? x.model + ", " + g.name : x.name)} <span class="muted">${years(g.y0, g.y1)}</span></h2><span class="gsum">${n} ${plural(n, "версія", "версії", "версій")} · від ${usd10(tMin)} на рік</span></summary>
+<summary><h2>${esc(g.name ? x.model + ", " + g.name : x.name)} <span class="muted">${years(g.y0, g.y1)}</span></h2><span class="gsum">${n} ${plural(n, "версія", "версії", "версій")} · від ${mo(tMin)} на місяць</span></summary>
 <ul class="vers">
 ${g.versions
   .map(
-    v => `<li><a href="${appUrl(v.id)}"><span class="vn">${esc(verLabel(x, v))}</span><b>${range(v.t0, v.t1, usd)}<small>/рік</small></b><span class="vm">${years(v.y0, v.y1)} · ${range(v.p0, v.p1, usd)} б/у</span></a></li>`
+    v => `<li><a href="${appUrl(v.id)}"><span class="vn">${esc(verLabel(x, v))}</span><b>${moRange(v.t0, v.t1)}<small>/міс</small></b><span class="vm">${years(v.y0, v.y1)} · ${kuahRange(v.p0, v.p1)} б/у</span></a></li>`
   )
   .join("\n")}
 </ul>
@@ -378,15 +389,15 @@ ${
 }
 <section>
 <h2>Питання</h2>
-<h3>Скільки коштує утримання ${esc(x.name)} на рік?</h3>
-<p>Типово ${usd10(x.tMed)} (≈ ${uah(x.tMed)}) на рік, або ${usd10(x.tMed / 12)} на місяць, за ${kmS} км на рік. Сюди входить не лише пальне (${usd10(r.energy)} у прикладі вище), а й страховка, податки, ТО, шини, ремонти і те, на скільки авто дешевшає за рік (${usd10(r.depYr)}).</p>
+<h3>Скільки коштує утримання ${esc(x.name)} на місяць?</h3>
+<p>Типово ${mo(x.tMed)} на місяць, або ≈ ${uah(x.tMed)} на рік, за ${kmS} км на рік. Сюди входить не лише пальне (${mo(r.energy)} на місяць у прикладі вище), а й страховка, податки, ТО, шини, ремонти і те, на скільки авто дешевшає (${mo(r.depYr)} на місяць).</p>
 <h3>Яка ${esc(x.name)} найдешевша в утриманні?</h3>
-<p>${esc(x.cheapest.c.name)} ${x.cheapest.c.year} року: ${usd(x.cheapest.total)} на рік за ціни ${usd(x.cheapest.c.value)}.</p>
+<p>${esc(x.cheapest.c.name)} ${x.cheapest.c.year} року: ${mo(x.cheapest.total)} на місяць за ціни ${kuah(x.cheapest.c.value)}.</p>
 </section>
 ${
   sim.length
     ? `<section><h2>Схожі моделі</h2><ul class="sim">${sim
-        .map(o => `<li><a href="../${o.slug}/"><u>${esc(o.name)}</u><span>${usd10(o.tMed)} на рік</span></a></li>`)
+        .map(o => `<li><a href="../${o.slug}/"><u>${esc(o.name)}</u><span>${mo(o.tMed)} на місяць</span></a></li>`)
         .join("")}</ul></section>`
     : ""
 }
@@ -397,7 +408,7 @@ ${
     desc,
     url,
     img: url + "og.png",
-    imgAlt: `${x.name}: ${usd10(x.tMed)} на рік`,
+    imgAlt: `${x.name}: ${mo(x.tMed)} на місяць`,
     crumbs: [
       ["ТачкоМетр", BASE],
       ["Усі моделі", BASE + "auto/"],
@@ -415,7 +426,7 @@ models.forEach(x => {
   brands.get(x.brand).push(x);
 });
 function modelList(xs) {
-  return `<ul class="sim">${xs.map(o => `<li><a href="${BASE}auto/${o.slug}/">${esc(o.name)}</a><span>${years(o.y0, o.y1)} · ${usd10(o.tMed)} на рік</span></li>`).join("")}</ul>`;
+  return `<ul class="sim">${xs.map(o => `<li><a href="${BASE}auto/${o.slug}/">${esc(o.name)}</a><span>${years(o.y0, o.y1)} · ${mo(o.tMed)} на місяць</span></li>`).join("")}</ul>`;
 }
 function brandPage(b, xs) {
   const bs = m.api.brandSlug(b),
@@ -423,7 +434,7 @@ function brandPage(b, xs) {
   const med = median(xs.map(x => x.tMed));
   return page({
     title: `${brandName(b)}: скільки коштує на рік кожна модель | ТачкоМетр`,
-    desc: `${xs.length} ${plural(xs.length, "модель", "моделі", "моделей")} ${brandName(b)} з українського ринку: реальна вартість на рік з пальним, страховкою, ремонтами й знеціненням. Типово ${usd10(med)} на рік.`,
+    desc: `${xs.length} ${plural(xs.length, "модель", "моделі", "моделей")} ${brandName(b)} з українського ринку: реальна вартість на рік з пальним, страховкою, ремонтами й знеціненням. Типово ${mo(med)} на місяць.`,
     url,
     img: BASE + "og-image.png",
     imgAlt: "ТачкоМетр: скільки авто коштує насправді",
@@ -480,9 +491,9 @@ write(
       slug: x.slug,
       name: x.name,
       years: years(x.y0, x.y1),
-      perYear: usd10(x.tMed),
+      perMonth: mo(x.tMed),
       perYearUah: uah(x.tMed),
-      range: usd10(x.tMin) + "–" + usd10(x.tMax).slice(1),
+      range: moRange(x.tMin, x.tMax),
       fuels: fuelList(x.fuels),
       parts: SEGS.map(([k, n, col]) => [n, col, Math.max(x.rep.r[k], 0)])
     }))

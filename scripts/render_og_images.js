@@ -41,8 +41,8 @@ h1{font-size:${big}px;line-height:1.05;margin-top:54px;font-weight:800}
 </style></head><body><div class="edge"></div>
 <div class="logo">Тачко<b>Метр</b></div><div class="k">скільки авто коштує насправді</div>
 <h1>${esc(x.name)}</h1><div class="y">${esc(x.years)} · ${esc(x.fuels)}</div>
-<div class="cost"><b>${esc(x.perYear)}</b><span>на рік, типово</span></div>
-<div class="uah">≈ ${esc(x.perYearUah)} · залежно від версії ${esc(x.range)}</div>
+<div class="cost"><b>${esc(x.perMonth)}</b><span>на місяць, типово</span></div>
+<div class="uah">≈ ${esc(x.perYearUah)} на рік · залежно від версії ${esc(x.range)}</div>
 <div class="bar">${x.parts.map(p => `<i style="width:${((p[2] / sum) * 100).toFixed(2)}%;background:${p[1]}"></i>`).join("")}</div>
 <div class="lg">${top.map(p => `<span><i style="background:${p[1]}"></i>${esc(p[0].replace(/,.*| чи .*/, ""))}</span>`).join("")}</div>
 </body></html>`;
