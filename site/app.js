@@ -7145,7 +7145,8 @@
         data =
           img && navigator.canShare({ files: [img] })
             ? { files: [img], title: "Моя підбірка авто в ТачкоМетрі", text: imgText(text) + " " + url }
-            : { title: "Моя підбірка авто в ТачкоМетрі", text: text, url: url };
+            : // the link goes into the text, never as a separate url: Firefox on Android sends only the url when both are given
+              { title: "Моя підбірка авто в ТачкоМетрі", text: imgText(text) + " " + url };
       if (data.files) {
         gcEvent("share/compare-image", String(ids.length));
         copyQuiet(url);
@@ -7453,13 +7454,10 @@
     if (b._sharing) return;
     b._sharing = true;
     var send = function (files) {
-      var data = { title: label(c), text: text, url: url };
-      if (files && navigator.canShare && navigator.canShare({ files: files, text: text, url: url })) {
-        // several apps drop the separate url when a file comes with it, so the link goes into the text instead
-        data.files = files;
-        data.text = text + " " + url;
-        delete data.url;
-      }
+      // the link goes into the text, never as a separate url: several apps drop the url when a file comes with it,
+      // and Firefox on Android sends only the url when both are given
+      var data = { title: label(c), text: text + " " + url };
+      if (files && navigator.canShare && navigator.canShare({ files: files, text: data.text })) data.files = files;
       track("share/" + kind + (data.files ? "-img" : ""), c);
       navigator
         .share(data)

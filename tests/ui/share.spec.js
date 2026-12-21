@@ -32,7 +32,7 @@ test.describe("sharing a selection", () => {
     await expect(b.locator(".sl")).toHaveText("Поділитися підбіркою", { timeout: 5000 });
   });
 
-  test("on a phone opens the system menu with the car names", async ({ page, isMobile }) => {
+  test("on a phone without picture sharing the system menu gets the verdict and the link in one text", async ({ page, isMobile }) => {
     test.skip(!isMobile, "touch screens only");
     const ids = pickCars(2);
     await stubShare(page, { share: true });
@@ -40,9 +40,10 @@ test.describe("sharing a selection", () => {
     await page.locator("#shareCmp").click();
     await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(1);
     const d = await page.evaluate(() => window.__shared[0]);
-    expect(d.url).toMatch(/#compare=/);
-    expect(d.text).toMatch(/^Моя підбірка авто: /);
-    expect(decodeURIComponent(d.url.split("#compare=")[1]).split(",").sort()).toEqual([...ids].sort());
+    // the link is in the text, not a separate url: Firefox on Android would send only the url
+    expect(d.url).toBeUndefined();
+    expect(d.text).toMatch(/#compare=/);
+    expect(decodeURIComponent(d.text.split("#compare=")[1]).split(",").sort()).toEqual([...ids].sort());
   });
 
   test("a selection link opens exactly these cars in the comparison", async ({ page }) => {

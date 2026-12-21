@@ -223,7 +223,7 @@ var copy=function(){if(navigator.clipboard&&navigator.clipboard.writeText)naviga
 ev("share/page/"+slug,name);
 var coarse=matchMedia("(pointer:coarse)").matches;
 if(navigator.share&&coarse){if(b._on)return;b._on=1;
-navigator.share({title:document.title,text:b.getAttribute("data-share"),url:url}).then(function(){ev("shared/page-app/"+slug,name);},function(e){if(e&&e.name==="AbortError")return;ev("share-error/page/"+slug,(e&&e.name)+": "+(e&&e.message));copy();}).then(function(){b._on=0;});return;}
+navigator.share({title:document.title,text:all}).then(function(){ev("shared/page-app/"+slug,name);},function(e){if(e&&e.name==="AbortError")return;ev("share-error/page/"+slug,(e&&e.name)+": "+(e&&e.message));copy();}).then(function(){b._on=0;});return;}
 if(coarse)ev("share-nomenu/page/"+slug,navigator.userAgent);
 copy();});`;
 const appUrl = id => BASE + (id ? "#car=" + encodeURIComponent(id) : "");
