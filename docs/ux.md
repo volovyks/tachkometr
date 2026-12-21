@@ -79,7 +79,7 @@ Interface texts are quoted in Ukrainian, exactly as the site shows them, with an
 - «Ціни на пальне та електрику» (Fuel and electricity prices) in Settings are folded under the header at any width: only a summary row is visible («Ціни в Україні на …» or «Змінено цін: N»), a tap on the header expands the fields.
 - Share on a phone opens the system menu; on a computer it copies the link.
   When the comparison has 2+ cars and the phone can share files, a 1080×1350 picture with the verdict goes along with the link; the link is then both in the text and in the clipboard, because Facebook and Instagram drop the text under a picture.
-  There is no text verdict on the page (only on the picture and in the message); above the ranking, «Картинка порівняння» (Comparison picture): for a post (4:5) and for stories (9:16, top and bottom 250 px left free for the story buttons). On a computer they download a PNG.
+  There is no text verdict on the page (only on the picture and in the message); on a computer, above the ranking, «Завантажити картинку порівняння» (Download the comparison picture) saves the same 4:5 PNG and copies the link. A phone has no picture link: «Поділитися» already sends the picture, and 4:5 fits stories too.
 
 ## Before merging
 

@@ -5398,30 +5398,28 @@
     var el = $("cmpVerdict");
     if (!el) return;
     var v = verdictOf(selectedCars(), results);
-    el.hidden = !v;
-    if (!v) return (el.innerHTML = "");
+    // a computer has no share menu, so it gets a link to download the picture;
+    // on a phone «Поділитися» already sends it, so there is no link (the 4:5 picture also fits stories)
+    var coarse = matchMedia("(pointer:coarse)").matches;
+    el.hidden = !v || coarse;
+    if (!v || coarse) return (el.innerHTML = "");
     el.className = "cmpimg";
     el.innerHTML =
-      // one picture link: «Поділитися» on a phone already sends the 4:5 picture, so there only the stories one is added;
-      // a computer has no share menu, so there it is the 4:5 picture to download
-      matchMedia("(pointer:coarse)").matches
-        ? '<span class="vimg"><button type="button" class="linkb" data-cmpimg="story">Картинка для сторіз</button></span>'
-        : '<span class="vimg"><button type="button" class="linkb" data-cmpimg="post">Завантажити картинку порівняння</button></span>';
+      '<span class="vimg"><button type="button" class="linkb" data-cmpimg="post">Завантажити картинку порівняння</button></span>';
   }
 
   // a picture of the comparison: the verdict, then a bar per car.
-  // "post": 1080×1350 (4:5), shown whole in messengers and in Facebook and Instagram feeds;
-  // "story": 1080×1920 (9:16) for Instagram, Facebook and Telegram stories, with the top and bottom 250 px kept clear for their buttons
+  // 1080×1350 (4:5), shown whole in messengers and in Facebook and Instagram feeds, and it fits a story too
   function cssVar(n, fb) {
     var v = getComputedStyle(document.documentElement).getPropertyValue(n).trim();
     return v || fb;
   }
-  function cmpCanvas(sel, results, story) {
+  function cmpCanvas(sel, results) {
     var W = 1080,
-      H = story ? 1920 : 1350,
+      H = 1350,
       P = 72,
-      T = story ? 250 : P, // top of the content
-      B = story ? H - 250 : H - P, // bottom of the content
+      T = P, // top of the content
+      B = H - P, // bottom of the content
       cv = document.createElement("canvas");
     cv.width = W;
     cv.height = H;
@@ -5490,7 +5488,7 @@
         }),
       v = verdictOf(cars, results),
       nm = shortNames(cars),
-      y = T + (story ? 170 : 130);
+      y = T + 130;
     font("800", 52);
     g.fillStyle = ink;
     y = para(v ? v.head.split(". ")[0].replace(/\.$/, "") + "." : "Вартість " + perW(), P, y, W - 2 * P, 64, 3);
@@ -5502,7 +5500,7 @@
     }
     y += 28;
     // the rows: name, total, a stacked bar of what the money goes on, the purchase price
-    var shown = cars.slice(0, story ? 5 : 4),
+    var shown = cars.slice(0, 4),
       maxT = Math.max.apply(
         null,
         shown
@@ -5637,12 +5635,10 @@
     var v = verdictOf(selectedCars(), lastResults || {});
     return v ? v.head.split(". ")[0].replace(/\.$/, "") + ". Порахуйте свої авто в ТачкоМетрі:" : fallback;
   }
-  function cmpImageName(story) {
-    return "tachkometr-porivnyannya" + (story ? "-storis" : "") + ".png";
-  }
-  function cmpImageFile(story) {
-    var cv = cmpCanvas(selectedCars(), lastResults || {}, story);
-    return cv ? canvasFile(cv, cmpImageName(story)) : null;
+  var CMP_IMAGE_NAME = "tachkometr-porivnyannya.png";
+  function cmpImageFile() {
+    var cv = cmpCanvas(selectedCars(), lastResults || {});
+    return cv ? canvasFile(cv, CMP_IMAGE_NAME) : null;
   }
   function cmpUrl(cars) {
     return shareLink(
@@ -5672,42 +5668,22 @@
     fail();
   }
   // the picture buttons under the verdict: the phone's share menu when it takes files, otherwise a download
+  // the picture link under the comparison, on a computer only: downloads the picture and copies the link
   function shareCmpImage(btn) {
-    var story = btn.getAttribute("data-cmpimg") === "story",
-      cars = selectedCars();
-    if (cars.length < 2 || btn._sharing) return;
+    var cars = selectedCars();
+    if (cars.length < 2) return;
     var url = cmpUrl(cars);
     copyQuiet(url);
-    gcEvent("share/compare-image-" + (story ? "story" : "post"), String(cars.length));
-    var done = function (t) {
-      confirmPress(btn, null, t);
-    };
-    var f =
-      navigator.share && navigator.canShare && matchMedia("(pointer:coarse)").matches ? cmpImageFile(story) : null;
-    if (f && navigator.canShare({ files: [f] })) {
-      btn._sharing = true;
-      navigator
-        .share({ files: [f], title: "Моя підбірка авто в ТачкоМетрі", text: imgText("") + " " + url })
-        .then(
-          function () {
-            done("Посилання теж скопійовано");
-          },
-          function () {}
-        )
-        .then(function () {
-          btn._sharing = false;
-        });
-      return;
-    }
-    var cv = cmpCanvas(cars, lastResults || {}, story);
+    gcEvent("share/compare-image-post", String(cars.length));
+    var cv = cmpCanvas(cars, lastResults || {});
     if (!cv) return;
     var l = document.createElement("a");
-    l.download = cmpImageName(story);
+    l.download = CMP_IMAGE_NAME;
     l.href = cv.toDataURL("image/png");
     document.body.appendChild(l);
     l.click();
     l.remove();
-    done("Збережено, посилання скопійовано");
+    confirmPress(btn, null, "Збережено, посилання скопійовано");
   }
 
   // ---- charts ----
@@ -6974,7 +6950,7 @@
       if (b._sharing) return;
       b._sharing = true;
       // with a picture of the comparison when the phone can send files; some apps then drop `url`, so the link goes in the text too
-      var img = ids.length > 1 && navigator.canShare ? cmpImageFile(false) : null,
+      var img = ids.length > 1 && navigator.canShare ? cmpImageFile() : null,
         data =
           img && navigator.canShare({ files: [img] })
             ? { files: [img], title: "Моя підбірка авто в ТачкоМетрі", text: imgText(text) + " " + url }

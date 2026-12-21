@@ -72,7 +72,8 @@ test.describe("sharing a selection", () => {
 });
 
 test.describe("verdict and comparison picture", () => {
-  test("above the ranking only the picture link, no text verdict", async ({ page }) => {
+  test("above the ranking only the picture link, no text verdict", async ({ page, isMobile }) => {
+    test.skip(isMobile, "a phone has no picture link: «Поділитися» sends the picture");
     const ids = pickCars(2);
     await openApp(page, { storage: savedWith(ids), hash: "#compare" });
     const v = page.locator("#cmpVerdict");
@@ -100,20 +101,6 @@ test.describe("verdict and comparison picture", () => {
     expect(d.size).toBeGreaterThan(10000);
     expect(d.text).toMatch(/#compare=/);
     expect(await page.evaluate(() => window.__copied.at(-1))).toMatch(/#compare=/);
-  });
-
-  test("a stories picture: on a phone in the «Поділитися» menu, 1080×1920", async ({ page, isMobile }) => {
-    test.skip(!isMobile, "touch screens only");
-    await stubShare(page, { share: true, files: true });
-    await openApp(page, { storage: savedWith(pickCars(3)), hash: "#compare" });
-    await page.locator('#cmpVerdict [data-cmpimg="story"]').click();
-    await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(1);
-    const size = await page.evaluate(async () => {
-      const f = window.__shared[0].files[0];
-      const img = await createImageBitmap(f);
-      return [img.width, img.height];
-    });
-    expect(size).toEqual([1080, 1920]);
   });
 
   test("on a computer the picture downloads and the link is copied", async ({ page, isMobile }) => {

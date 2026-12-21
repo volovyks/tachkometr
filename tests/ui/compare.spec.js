@@ -133,6 +133,6 @@ test("years and mileage are one row each, all buttons fit the screen", async ({ 
   const lbl = await page.locator("#cmpBar .cbg").first().locator(".cbl").boundingBox();
   const seg = await page.locator("#cmpBar .cbg").first().locator(".segs").boundingBox();
   expect(Math.abs(lbl.y + lbl.height / 2 - (seg.y + seg.height / 2)), "label next to the buttons").toBeLessThan(12);
-  // the story picture goes to the share menu, which only phones have
-  if (isPhone(page)) await expect(page.locator('#cmpVerdict [data-cmpimg="story"]')).toBeVisible();
+  // no picture link on a phone: «Поділитися» already sends the picture
+  if (isPhone(page)) await expect(page.locator("#cmpVerdict [data-cmpimg]")).toHaveCount(0);
 });
