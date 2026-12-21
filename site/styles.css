@@ -2523,13 +2523,6 @@ summary h2 > .i.hi,
   fill: var(--accent);
   stroke: var(--accent);
 }
-.cmpb.on .x {
-  color: var(--muted);
-  font-size: var(--fs-sm);
-}
-.cmpb.on:hover .x {
-  color: var(--ink);
-}
 /* both labels fit the same width, so a click changes the button's look, not its place.
    No «Перейти до порівняння» link next to it: the «Порівняння» tab with its counter is the way there */
 .cmpb {
@@ -2559,7 +2552,7 @@ summary h2 > .i.hi,
   .dtacts {
     width: 100%;
   }
-  /* one under the other: side by side on a phone, «У порівнянні ×» would wrap */
+  /* one under the other: side by side on a phone, «У порівнянні» would wrap */
   .dtacts > button {
     width: 100%;
   }

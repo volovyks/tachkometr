@@ -2594,9 +2594,7 @@
       '" title="' +
       (c.star ? "Натисніть, щоб прибрати з порівняння" : "Додати цю версію до порівняння") +
       '">' +
-      (c.star
-        ? ico("star") + '<span>У порівнянні</span><span class="x" aria-hidden="true">' + ico("x") + "</span>"
-        : ico("star") + "<span>До порівняння</span>") +
+      (c.star ? ico("star") + "<span>У порівнянні</span>" : ico("star") + "<span>До порівняння</span>") +
       "</button>" +
       '<button type="button" class="shareb dtsh" data-share-car="' +
       esc(c.id) +
