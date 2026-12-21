@@ -2569,11 +2569,7 @@
       esc(classLabel(c)) +
       '</span><span class="tag">' +
       fuelHtml(c.fuel, fuelLabel(c)) +
-      '</span><button type="button" class="copy ib shcar" data-share-car="' +
-      esc(c.id) +
-      '" title="Надіслати цю версію з її вартістю на рік">' +
-      ico("share") +
-      '<span class="cl">Поділитися</span></button>' +
+      "</span>" +
       "</div>" +
       '</div></div><div class="dtcols"><div class="dtl">' +
       pickerHtml(c) +
@@ -2588,7 +2584,8 @@
       ". " +
       diff +
       "</p></div>" +
-      '<button type="button" class="cmpb' +
+      // the card's two actions side by side and the same size: add to the comparison, send this version
+      '<div class="dtacts"><button type="button" class="cmpb' +
       (c.star ? " on" : "") +
       '" data-star="' +
       esc(c.id) +
@@ -2601,6 +2598,11 @@
         ? ico("star") + '<span>У порівнянні</span><span class="x" aria-hidden="true">' + ico("x") + "</span>"
         : ico("star") + "<span>До порівняння</span>") +
       "</button>" +
+      '<button type="button" class="shareb dtsh" data-share-car="' +
+      esc(c.id) +
+      '" title="Надіслати цю версію з її вартістю">' +
+      ico("share") +
+      '<span class="cl">Поділитися</span></button></div>' +
       "</div>" +
       '</div><div class="dtr"><h4 class="dtcar">Авто</h4><ul class="specs dtcar">' +
       carData
@@ -5396,30 +5398,28 @@
     var el = $("cmpVerdict");
     if (!el) return;
     var v = verdictOf(selectedCars(), results);
-    el.hidden = !v;
-    if (!v) return (el.innerHTML = "");
+    // a computer has no share menu, so it gets a link to download the picture;
+    // on a phone «Поділитися» already sends it, so there is no link (the 4:5 picture also fits stories)
+    var coarse = matchMedia("(pointer:coarse)").matches;
+    el.hidden = !v || coarse;
+    if (!v || coarse) return (el.innerHTML = "");
     el.className = "cmpimg";
     el.innerHTML =
-      // one picture link: «Поділитися» on a phone already sends the 4:5 picture, so there only the stories one is added;
-      // a computer has no share menu, so there it is the 4:5 picture to download
-      matchMedia("(pointer:coarse)").matches
-        ? '<span class="vimg"><button type="button" class="linkb" data-cmpimg="story">Картинка для сторіз</button></span>'
-        : '<span class="vimg"><button type="button" class="linkb" data-cmpimg="post">Завантажити картинку порівняння</button></span>';
+      '<span class="vimg"><button type="button" class="linkb" data-cmpimg="post">Завантажити картинку порівняння</button></span>';
   }
 
   // a picture of the comparison: the verdict, then a bar per car.
-  // "post": 1080×1350 (4:5), shown whole in messengers and in Facebook and Instagram feeds;
-  // "story": 1080×1920 (9:16) for Instagram, Facebook and Telegram stories, with the top and bottom 250 px kept clear for their buttons
+  // 1080×1350 (4:5), shown whole in messengers and in Facebook and Instagram feeds, and it fits a story too
   function cssVar(n, fb) {
     var v = getComputedStyle(document.documentElement).getPropertyValue(n).trim();
     return v || fb;
   }
-  function cmpCanvas(sel, results, story) {
+  function cmpCanvas(sel, results) {
     var W = 1080,
-      H = story ? 1920 : 1350,
+      H = 1350,
       P = 72,
-      T = story ? 250 : P, // top of the content
-      B = story ? H - 250 : H - P, // bottom of the content
+      T = P, // top of the content
+      B = H - P, // bottom of the content
       cv = document.createElement("canvas");
     cv.width = W;
     cv.height = H;
@@ -5488,7 +5488,7 @@
         }),
       v = verdictOf(cars, results),
       nm = shortNames(cars),
-      y = T + (story ? 170 : 130);
+      y = T + 130;
     font("800", 52);
     g.fillStyle = ink;
     y = para(v ? v.head.split(". ")[0].replace(/\.$/, "") + "." : "Вартість " + perW(), P, y, W - 2 * P, 64, 3);
@@ -5500,7 +5500,7 @@
     }
     y += 28;
     // the rows: name, total, a stacked bar of what the money goes on, the purchase price
-    var shown = cars.slice(0, story ? 5 : 4),
+    var shown = cars.slice(0, 4),
       maxT = Math.max.apply(
         null,
         shown
@@ -5510,15 +5510,17 @@
           .concat([1])
       ),
       footTop = B - 150,
-      NAME_LH = 44;
+      // fewer cars, bigger rows: two or three cars fill the picture instead of leaving a gap
+      K = shown.length <= 2 ? 1.3 : shown.length === 3 ? 1.15 : 1,
+      NAME_LH = Math.round(44 * K);
     // the generation in brackets is left out: the year already tells it, and the name then fits more often
     function imgName(c) {
       return label(c).replace(/\s*\([^()]*поколін[^()]*\)/, "");
     }
     var rowsAt = shown.map(function (c) {
-        font("800", 38);
+        font("800", Math.round(38 * K));
         var aw = g.measureText(pm(results[c.id].total) + perU()).width;
-        font("700", 34);
+        font("700", Math.round(34 * K));
         var ls = wrapLines(g, imgName(c), W - 2 * P - aw - 30);
         if (ls.length > 2) ls = [ls[0], fit(ls.slice(1).join(" "), W - 2 * P - aw - 30)];
         return ls;
@@ -5528,10 +5530,10 @@
       }, 0),
       more = cars.length > shown.length ? 50 : 0,
       rowH = Math.min(
-        shown.length < 4 ? 190 : 150,
+        Math.round((shown.length < 4 ? 190 : 150) * K),
         Math.floor((footTop - y - more - extra) / Math.max(shown.length, 1))
       ),
-      ROW_INK = 130, // a row's visible height: name, bar and the line under it
+      ROW_INK = Math.round(130 * K), // a row's visible height: name, bar and the line under it
       block = rowH * Math.max(shown.length - 1, 0) + ROW_INK + extra;
     // what is left above the legend is split evenly above and below the rows
     y += Math.max(0, Math.floor((footTop - 20 - more - y - block) / 2));
@@ -5541,19 +5543,19 @@
         best = i === 0 && !(v && v.tie),
         ls = rowsAt[i];
       var amt = pm(x.total) + perU();
-      font("700", 34);
+      font("700", Math.round(34 * K));
       g.fillStyle = ink;
       ls.forEach(function (l, k) {
-        g.fillText(l, P, top + 38 + k * NAME_LH);
+        g.fillText(l, P, top + Math.round(38 * K) + k * NAME_LH);
       });
-      font("800", 38);
+      font("800", Math.round(38 * K));
       g.fillStyle = best ? good : ink;
       g.textAlign = "right";
-      g.fillText(amt, W - P, top + 40);
+      g.fillText(amt, W - P, top + Math.round(40 * K));
       g.textAlign = "left";
       var bw = W - 2 * P,
-        bh = 26,
-        by = top + 62 + (ls.length - 1) * NAME_LH,
+        bh = Math.round(26 * K),
+        by = top + Math.round(62 * K) + (ls.length - 1) * NAME_LH,
         full = (Math.max(x.total, 0) / maxT) * bw,
         pos =
           SEGS.reduce(function (a, sg) {
@@ -5568,13 +5570,13 @@
         g.fillRect(bx, by, w, bh);
         bx += w;
       });
-      font("400", 26);
+      font("400", Math.round(26 * Math.min(K, 1.15)));
       g.fillStyle = muted;
       var dlt = x.total - results[shown[0].id].total;
       g.fillText(
         priceOf(c) + " покупка" + (i > 0 && dlt >= 0.5 ? "   ·   +" + pm(dlt) + perU() + " до найдешевшого" : ""),
         P,
-        by + bh + 36
+        by + bh + Math.round(36 * K)
       );
       top += rowH + (ls.length - 1) * NAME_LH;
     });
@@ -5635,12 +5637,10 @@
     var v = verdictOf(selectedCars(), lastResults || {});
     return v ? v.head.split(". ")[0].replace(/\.$/, "") + ". Порахуйте свої авто в ТачкоМетрі:" : fallback;
   }
-  function cmpImageName(story) {
-    return "tachkometr-porivnyannya" + (story ? "-storis" : "") + ".png";
-  }
-  function cmpImageFile(story) {
-    var cv = cmpCanvas(selectedCars(), lastResults || {}, story);
-    return cv ? canvasFile(cv, cmpImageName(story)) : null;
+  var CMP_IMAGE_NAME = "tachkometr-porivnyannya.png";
+  function cmpImageFile() {
+    var cv = cmpCanvas(selectedCars(), lastResults || {});
+    return cv ? canvasFile(cv, CMP_IMAGE_NAME) : null;
   }
   function cmpUrl(cars) {
     return shareLink(
@@ -5670,42 +5670,22 @@
     fail();
   }
   // the picture buttons under the verdict: the phone's share menu when it takes files, otherwise a download
+  // the picture link under the comparison, on a computer only: downloads the picture and copies the link
   function shareCmpImage(btn) {
-    var story = btn.getAttribute("data-cmpimg") === "story",
-      cars = selectedCars();
-    if (cars.length < 2 || btn._sharing) return;
+    var cars = selectedCars();
+    if (cars.length < 2) return;
     var url = cmpUrl(cars);
     copyQuiet(url);
-    gcEvent("share/compare-image-" + (story ? "story" : "post"), String(cars.length));
-    var done = function (t) {
-      confirmPress(btn, null, t);
-    };
-    var f =
-      navigator.share && navigator.canShare && matchMedia("(pointer:coarse)").matches ? cmpImageFile(story) : null;
-    if (f && navigator.canShare({ files: [f] })) {
-      btn._sharing = true;
-      navigator
-        .share({ files: [f], title: "Моя підбірка авто в ТачкоМетрі", text: imgText("") + " " + url })
-        .then(
-          function () {
-            done("Посилання теж скопійовано");
-          },
-          function () {}
-        )
-        .then(function () {
-          btn._sharing = false;
-        });
-      return;
-    }
-    var cv = cmpCanvas(cars, lastResults || {}, story);
+    gcEvent("share/compare-image-post", String(cars.length));
+    var cv = cmpCanvas(cars, lastResults || {});
     if (!cv) return;
     var l = document.createElement("a");
-    l.download = cmpImageName(story);
+    l.download = CMP_IMAGE_NAME;
     l.href = cv.toDataURL("image/png");
     document.body.appendChild(l);
     l.click();
     l.remove();
-    done("Збережено, посилання скопійовано");
+    confirmPress(btn, null, "Збережено, посилання скопійовано");
   }
 
   // ---- charts ----
@@ -6972,7 +6952,7 @@
       if (b._sharing) return;
       b._sharing = true;
       // with a picture of the comparison when the phone can send files; some apps then drop `url`, so the link goes in the text too
-      var img = ids.length > 1 && navigator.canShare ? cmpImageFile(false) : null,
+      var img = ids.length > 1 && navigator.canShare ? cmpImageFile() : null,
         data =
           img && navigator.canShare({ files: [img] })
             ? { files: [img], title: "Моя підбірка авто в ТачкоМетрі", text: imgText(text) + " " + url }
@@ -7154,13 +7134,15 @@
     g.fillText(classLabel(c) + " · " + fuelLabel(c), x0, 178);
     g.font = "700 54px " + F;
     g.fillStyle = "#fff";
-    var y = 300;
-    wrapLines(g, label(c), W - 2 * x0)
-      .slice(0, 2)
-      .forEach(function (l) {
-        g.fillText(l, x0, y);
-        y += 66;
-      });
+    var nameLines = wrapLines(g, label(c), W - 2 * x0).slice(0, 2),
+      // a one-line name leaves room: it is spread over three gaps (above the name, above the bar, above the note),
+      // so the content fills the space down to the footer instead of leaving a band above it
+      spare = Math.max(0, H - 170 - 60 - (976 + 66 * nameLines.length)),
+      y = 300 + Math.round(spare * 0.4);
+    nameLines.forEach(function (l) {
+      g.fillText(l, x0, y);
+      y += 66;
+    });
     y += 30;
     g.font = "500 40px " + F;
     g.fillStyle = "#c9cfd5";
@@ -7187,7 +7169,7 @@
     g.font = "500 " + cfs + "px " + F;
     while (cfs > 28 && g.measureText(cond).width > W - 2 * x0) g.font = "500 " + (cfs -= 2) + "px " + F;
     g.fillText(cond, x0, y);
-    y += 80;
+    y += 80 + Math.round(spare * 0.3);
     var rows = SEGS.map(function (sg) {
         return { k: sg.k, c: sg.c, v: d.mo(sg.k) };
       }),
@@ -7238,7 +7220,7 @@
     };
     col("З кишені", d.pocket, rows.slice(0, 3), x0);
     col("Невидимі", d.hidden, rows.slice(3), x0 + colW + 60);
-    y += 250;
+    y += 250 + Math.round(spare * 0.3);
     g.font = "500 30px " + F;
     g.fillStyle = "#9aa3ab";
     g.fillText("Невидимі: авто дешевшає, а гроші в ньому не заробляють.", x0, y);
