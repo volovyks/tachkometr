@@ -4076,37 +4076,163 @@
     c._sn = c.name;
     return c._s;
   }
+  // word forms of types and fuels («кросовери», «седанів», «дизельні», «електромобілі») find what the singular finds
+  var SEARCH_STEMS = [
+    ["кросовер", "кросовер"],
+    ["кроссовер", "кросовер"],
+    ["паркетник", "кросовер"],
+    ["позашлях", "позашляховик"],
+    ["внедорожн", "позашляховик"],
+    ["седан", "седан"],
+    ["хетчбек", "хетчбек"],
+    ["хечбек", "хетчбек"],
+    ["хэтчбек", "хетчбек"],
+    ["універсал", "універсал"],
+    ["ліфтбек", "ліфтбек"],
+    ["лифтбек", "ліфтбек"],
+    ["мінівен", "мінівен"],
+    ["минивэн", "мінівен"],
+    ["пікап", "пікап"],
+    ["пикап", "пікап"],
+    ["родстер", "родстер"],
+    ["дизел", "дизель"],
+    ["бензин", "бензин"],
+    ["гібрид", "гібрид"],
+    ["гибрид", "гібрид"],
+    ["електр", "електро"],
+    ["электр", "електро"]
+  ];
+  // linking words that mean nothing on their own once «до 6 с» or «до $20 тис.» is taken out of the search
+  var SEARCH_STOP = {
+    до: 1,
+    від: 1,
+    з: 1,
+    із: 1,
+    зі: 1,
+    та: 1,
+    і: 1,
+    и: 1,
+    на: 1,
+    за: 1,
+    або: 1,
+    чи: 1,
+    для: 1,
+    по: 1
+  };
+  // numbers in the search: «до 6 с», «6–8 с», «до 20 тис. $», «від 300 к.с.», «4x4»; a search reads like the filters do
+  var NUM = "(\\d+(?:[.,]\\d+)?)";
+  var END = "(?=\\s|$)";
+  function sNum(t) {
+    return parseFloat(String(t).replace(",", "."));
+  }
+  function searchLimits(n, lim) {
+    function take(re, fn) {
+      n = n.replace(re, function () {
+        fn.apply(null, [].slice.call(arguments, 1));
+        return " ";
+      });
+    }
+    var SEC = "\\s*(?:с|сек\\S*|s|sec)\\.?" + END,
+      LESS = "(?:до|<|менше|менш|швидше(?:\\s+(?:ніж|за))?|under)\\s*",
+      MORE = "(?:від|>|більше|понад|повільніше(?:\\s+(?:ніж|за))?|over)\\s*";
+    // «0–100» names the measure and is not a range of seconds
+    take(/(?:^|\s)0\s*[-–—]\s*100(?:\s*км\/?год)?(?=\s|$)/g, function () {});
+    take(new RegExp("(?:^|\\s)" + NUM + "\\s*[-–—]\\s*" + NUM + SEC, "g"), function (a, b) {
+      lim.acc = [Math.min(sNum(a), sNum(b)), Math.max(sNum(a), sNum(b))];
+    });
+    take(new RegExp("(?:^|\\s)" + LESS + NUM + SEC, "g"), function (a) {
+      lim.acc = [0, sNum(a)];
+    });
+    take(new RegExp("(?:^|\\s)" + MORE + NUM + SEC, "g"), function (a) {
+      lim.acc = [sNum(a), 1e9];
+    });
+    var HP = "\\s*(?:к\\.?\\s?с|л\\.?\\s?с|hp|кс|лс)\\.?" + END;
+    take(new RegExp("(?:^|\\s)" + MORE + NUM + HP, "g"), function (a) {
+      lim.hp = [sNum(a), 1e9];
+    });
+    take(new RegExp("(?:^|\\s)" + LESS + NUM + HP, "g"), function (a) {
+      lim.hp = [0, sNum(a)];
+    });
+    // a price needs a currency or «тис.»/«k», so «до 2020» stays a year
+    var CUR = "(\\$|usd|дол\\S*|€|eur|євро|евро|грн|uah|гривень)",
+      K = "(к|k|тис\\S*|тыс\\S*)";
+    function money(num, k, cu) {
+      var v = sNum(String(num).replace(/\s/g, "")) * (k ? 1000 : 1),
+        c = !cu ? cur() : /^(€|eur|євро|евро)/.test(cu) ? "EUR" : /^(грн|uah|гривень)/.test(cu) ? "UAH" : "USD";
+      return v / RATES[c];
+    }
+    var PRICE = "(\\$|€)?\\s*(\\d[\\d\\s]*(?:[.,]\\d+)?)\\s*" + K + "?\\.?\\s*" + CUR + "?" + END;
+    function price(i) {
+      return function (pre, num, k, cu) {
+        cu = cu || pre;
+        if (!k && !cu) return false;
+        if (!lim.price) lim.price = [0, 1e12];
+        lim.price[i] = money(num, k, cu);
+      };
+    }
+    [
+      [LESS, 1],
+      [MORE, 0]
+    ].forEach(function (d) {
+      var fn = price(d[1]);
+      n = n.replace(new RegExp("(?:^|\\s)" + d[0] + PRICE, "g"), function (m, pre, num, k, cu) {
+        // «до 2020» or «до 6» without a currency or «тис.» is not a price: leave it in the search
+        return fn(pre, num, k, cu) === false ? m : " ";
+      });
+    });
+    take(
+      /(?:^|\s)(?:4x4|4х4|awd|4wd|повнопривідн\S*|повн\S*\s+прив[іо]д\S*|quattro|xdrive|4matic|4motion)(?=\s|$)/g,
+      function () {
+        lim.awd = 1;
+      }
+    );
+    return n;
+  }
   var searchCache = { q: null, words: null, yr: null };
   function parseSearch(q) {
     if (searchCache.q === q) return searchCache;
     var n = normS(q),
-      yr = null;
+      yr = null,
+      lim = {};
     n = n.replace(/\b((?:19|20)\d\d)\s*[-–—]\s*((?:19|20)\d\d)\b/, function (m, a, b) {
       yr = [Math.min(+a, +b), Math.max(+a, +b)];
       return " ";
     });
-    var words = n
-      .split(" ")
-      .filter(Boolean)
-      .map(function (w) {
-        var alts = [w];
-        if (SEARCH_ALIAS[w]) alts.push(SEARCH_ALIAS[w]);
-        if (/[а-яіїєґ]/.test(w)) {
-          var t = w.replace(/[а-яіїєґыэъё]/g, function (ch) {
-            return TRANSLIT[ch] != null ? TRANSLIT[ch] : ch;
-          });
-          if (t !== w) alts.push(t);
-        }
-        return { w: w, alts: alts, year: /^(19|20)\d\d$/.test(w) ? +w : 0 };
+    n = searchLimits(n, lim);
+    var parts = n.split(" ").filter(Boolean);
+    if (parts.length > 1 || Object.keys(lim).length)
+      parts = parts.filter(function (w) {
+        return !SEARCH_STOP[w];
       });
-    searchCache = { q: q, words: words, yr: yr };
+    var words = parts.map(function (w) {
+      var alts = [w];
+      if (SEARCH_ALIAS[w]) alts.push(SEARCH_ALIAS[w]);
+      SEARCH_STEMS.forEach(function (st) {
+        if (w.indexOf(st[0]) === 0 && alts.indexOf(st[1]) < 0) alts.push(st[1]);
+      });
+      if (/[а-яіїєґ]/.test(w)) {
+        var t = w.replace(/[а-яіїєґыэъё]/g, function (ch) {
+          return TRANSLIT[ch] != null ? TRANSLIT[ch] : ch;
+        });
+        if (t !== w) alts.push(t);
+      }
+      return { w: w, alts: alts, year: /^(19|20)\d\d$/.test(w) ? +w : 0 };
+    });
+    searchCache = { q: q, words: words, yr: yr, lim: lim };
     return searchCache;
+  }
+  // seconds to 100 km/h count like the «0–100» chips: «до 6 с» is under 6, and 6.0 is in «6–8 с»
+  function inLim(r, v, open) {
+    return !r || (v > 0 && v >= r[0] && (open ? v < r[1] : v <= r[1]));
   }
   function matchesSearch(c) {
     var q = state.filter.q || "";
     if (!q.trim()) return true;
-    var ps = parseSearch(q);
+    var ps = parseSearch(q),
+      lim = ps.lim;
     if (ps.yr && !(c.year >= ps.yr[0] && c.year <= ps.yr[1])) return false;
+    if (!inLim(lim.acc, c.acc, true) || !inLim(lim.hp, c.hp) || !inLim(lim.price, c.value)) return false;
+    if (lim.awd && !/^(AWD|4WD)$/i.test(c.drive || "")) return false;
     if (!ps.words.length) return true;
     var hay = searchHay(c),
       tags = c.tags && c.tags.length ? normS(c.tags.join(" ")) : "";
