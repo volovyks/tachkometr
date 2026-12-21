@@ -2569,11 +2569,7 @@
       esc(classLabel(c)) +
       '</span><span class="tag">' +
       fuelHtml(c.fuel, fuelLabel(c)) +
-      '</span><button type="button" class="copy ib shcar" data-share-car="' +
-      esc(c.id) +
-      '" title="Надіслати цю версію з її вартістю на рік">' +
-      ico("share") +
-      '<span class="cl">Поділитися</span></button>' +
+      "</span>" +
       "</div>" +
       '</div></div><div class="dtcols"><div class="dtl">' +
       pickerHtml(c) +
@@ -2588,7 +2584,8 @@
       ". " +
       diff +
       "</p></div>" +
-      '<button type="button" class="cmpb' +
+      // the card's two actions side by side and the same size: add to the comparison, send this version
+      '<div class="dtacts"><button type="button" class="cmpb' +
       (c.star ? " on" : "") +
       '" data-star="' +
       esc(c.id) +
@@ -2601,6 +2598,11 @@
         ? ico("star") + '<span>У порівнянні</span><span class="x" aria-hidden="true">' + ico("x") + "</span>"
         : ico("star") + "<span>До порівняння</span>") +
       "</button>" +
+      '<button type="button" class="shareb dtsh" data-share-car="' +
+      esc(c.id) +
+      '" title="Надіслати цю версію з її вартістю">' +
+      ico("share") +
+      '<span class="cl">Поділитися</span></button></div>' +
       "</div>" +
       '</div><div class="dtr"><h4 class="dtcar">Авто</h4><ul class="specs dtcar">' +
       carData
