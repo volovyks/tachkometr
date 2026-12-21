@@ -5510,15 +5510,17 @@
           .concat([1])
       ),
       footTop = B - 150,
-      NAME_LH = 44;
+      // fewer cars, bigger rows: two or three cars fill the picture instead of leaving a gap
+      K = shown.length <= 2 ? 1.3 : shown.length === 3 ? 1.15 : 1,
+      NAME_LH = Math.round(44 * K);
     // the generation in brackets is left out: the year already tells it, and the name then fits more often
     function imgName(c) {
       return label(c).replace(/\s*\([^()]*поколін[^()]*\)/, "");
     }
     var rowsAt = shown.map(function (c) {
-        font("800", 38);
+        font("800", Math.round(38 * K));
         var aw = g.measureText(pm(results[c.id].total) + perU()).width;
-        font("700", 34);
+        font("700", Math.round(34 * K));
         var ls = wrapLines(g, imgName(c), W - 2 * P - aw - 30);
         if (ls.length > 2) ls = [ls[0], fit(ls.slice(1).join(" "), W - 2 * P - aw - 30)];
         return ls;
@@ -5528,10 +5530,10 @@
       }, 0),
       more = cars.length > shown.length ? 50 : 0,
       rowH = Math.min(
-        shown.length < 4 ? 190 : 150,
+        Math.round((shown.length < 4 ? 190 : 150) * K),
         Math.floor((footTop - y - more - extra) / Math.max(shown.length, 1))
       ),
-      ROW_INK = 130, // a row's visible height: name, bar and the line under it
+      ROW_INK = Math.round(130 * K), // a row's visible height: name, bar and the line under it
       block = rowH * Math.max(shown.length - 1, 0) + ROW_INK + extra;
     // what is left above the legend is split evenly above and below the rows
     y += Math.max(0, Math.floor((footTop - 20 - more - y - block) / 2));
@@ -5541,19 +5543,19 @@
         best = i === 0 && !(v && v.tie),
         ls = rowsAt[i];
       var amt = pm(x.total) + perU();
-      font("700", 34);
+      font("700", Math.round(34 * K));
       g.fillStyle = ink;
       ls.forEach(function (l, k) {
-        g.fillText(l, P, top + 38 + k * NAME_LH);
+        g.fillText(l, P, top + Math.round(38 * K) + k * NAME_LH);
       });
-      font("800", 38);
+      font("800", Math.round(38 * K));
       g.fillStyle = best ? good : ink;
       g.textAlign = "right";
-      g.fillText(amt, W - P, top + 40);
+      g.fillText(amt, W - P, top + Math.round(40 * K));
       g.textAlign = "left";
       var bw = W - 2 * P,
-        bh = 26,
-        by = top + 62 + (ls.length - 1) * NAME_LH,
+        bh = Math.round(26 * K),
+        by = top + Math.round(62 * K) + (ls.length - 1) * NAME_LH,
         full = (Math.max(x.total, 0) / maxT) * bw,
         pos =
           SEGS.reduce(function (a, sg) {
@@ -5568,13 +5570,13 @@
         g.fillRect(bx, by, w, bh);
         bx += w;
       });
-      font("400", 26);
+      font("400", Math.round(26 * Math.min(K, 1.15)));
       g.fillStyle = muted;
       var dlt = x.total - results[shown[0].id].total;
       g.fillText(
         priceOf(c) + " покупка" + (i > 0 && dlt >= 0.5 ? "   ·   +" + pm(dlt) + perU() + " до найдешевшого" : ""),
         P,
-        by + bh + 36
+        by + bh + Math.round(36 * K)
       );
       top += rowH + (ls.length - 1) * NAME_LH;
     });
@@ -7132,13 +7134,15 @@
     g.fillText(classLabel(c) + " · " + fuelLabel(c), x0, 178);
     g.font = "700 54px " + F;
     g.fillStyle = "#fff";
-    var y = 300;
-    wrapLines(g, label(c), W - 2 * x0)
-      .slice(0, 2)
-      .forEach(function (l) {
-        g.fillText(l, x0, y);
-        y += 66;
-      });
+    var nameLines = wrapLines(g, label(c), W - 2 * x0).slice(0, 2),
+      // a one-line name leaves room: it is spread over three gaps (above the name, above the bar, above the note),
+      // so the content fills the space down to the footer instead of leaving a band above it
+      spare = Math.max(0, H - 170 - 60 - (976 + 66 * nameLines.length)),
+      y = 300 + Math.round(spare * 0.4);
+    nameLines.forEach(function (l) {
+      g.fillText(l, x0, y);
+      y += 66;
+    });
     y += 30;
     g.font = "500 40px " + F;
     g.fillStyle = "#c9cfd5";
@@ -7165,7 +7169,7 @@
     g.font = "500 " + cfs + "px " + F;
     while (cfs > 28 && g.measureText(cond).width > W - 2 * x0) g.font = "500 " + (cfs -= 2) + "px " + F;
     g.fillText(cond, x0, y);
-    y += 80;
+    y += 80 + Math.round(spare * 0.3);
     var rows = SEGS.map(function (sg) {
         return { k: sg.k, c: sg.c, v: d.mo(sg.k) };
       }),
@@ -7216,7 +7220,7 @@
     };
     col("З кишені", d.pocket, rows.slice(0, 3), x0);
     col("Невидимі", d.hidden, rows.slice(3), x0 + colW + 60);
-    y += 250;
+    y += 250 + Math.round(spare * 0.3);
     g.font = "500 30px " + F;
     g.fillStyle = "#9aa3ab";
     g.fillText("Невидимі: авто дешевшає, а гроші в ньому не заробляють.", x0, y);
