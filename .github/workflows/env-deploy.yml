@@ -18,6 +18,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read # the fuel-prices artifact
 concurrency:
   group: env-${{ github.ref_name }}
   cancel-in-progress: true
@@ -46,6 +47,13 @@ jobs:
         run: |
           python3 scripts/build_site_data.py
           python3 scripts/stamp_assets.py
+      # Average fuel prices of the day (fuel-prices.yml), as on production (pages.yml).
+      - name: Fuel prices of the day
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sh .github/scripts/last_fuel_prices.sh fuel
+          python3 scripts/fuel_prices.py apply fuel/fuel-prices.json || echo "::warning::Fuel prices of the day were not applied"
       # Everything in site/ is public; data/, scripts/, tests/ and docs stay in the repository only.
       - name: Site files (site/)
         run: cp -r site _site

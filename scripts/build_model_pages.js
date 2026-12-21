@@ -31,7 +31,7 @@ const RATE_UAH = defaults.currency.rates.UAH;
 const S = m.sh;
 const UPDATED = defaults.updated; // "2026-12-16"
 const MONTHS = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
-const asOf = (d => +d[2] + " " + MONTHS[+d[1] - 1] + " " + d[0])(UPDATED.split("-"));
+const asOf = (d => +d[2] + " " + MONTHS[+d[1] - 1] + " " + d[0])((defaults.pricesDate || UPDATED).split("-")); // date of fuel prices
 const POP = defaults.popularity || {};
 
 const FUELS = { petrol: "бензин", diesel: "дизель", lpg: "газ", hybrid: "гібрид", phev: "плагін-гібрид", ev: "електро" };

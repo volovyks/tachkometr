@@ -181,6 +181,7 @@
     "desc": "site/defaults.json: default settings, fuel prices, exchange rates, amounts from laws and estimate rules. Money is in US dollars unless the key ends in Uah. A key with * is any name.",
     "keys": {
       "updated": {"type": "date", "desc": "Date of fuel prices and exchange rates; its year is the reference year for car age (set_prices.py)"},
+      "pricesDate": {"type": "date", "desc": "Date of the fuel prices (not older than updated (set_prices.py by hand, or fuel_prices.py in the site build every day)"},
       "settings": {"type": "object", "desc": "Visitor's default settings (they can change them)"},
       "settings.km": {"type": "number", "unit": "km per year", "min": 0, "max": 200000},
       "settings.years": {"type": "number", "unit": "years", "min": 0.5, "max": 30, "desc": "Years of ownership"},

@@ -81,6 +81,7 @@ def main():
     day = f"{date.day} {MONTHS[date.month - 1]} {date.year}"
     d["currency"]["note"] = f"Офіційний курс НБУ на {day} року"
     d["updated"] = date.isoformat()
+    d["pricesDate"] = date.isoformat()  # the daily prices of the site build (fuel_prices.py) do not override these until they are newer
     d["pricesNote"] = (
         f"Ціни станом на {day} року в Україні: А-95 близько {fmt_uah(new_uah['fuelPrice'])} грн за літр, "
         f"дизель {fmt_uah(new_uah['dieselPrice'])}, газ {fmt_uah(new_uah['lpgPrice'])}, "

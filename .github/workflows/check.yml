@@ -29,6 +29,8 @@ env:
     .github/workflows/site-data.yml
     .github/workflows/env-deploy.yml
     .github/workflows/release.yml
+    .github/workflows/fuel-prices.yml
+    .github/scripts/last_fuel_prices.sh
 jobs:
   changes:
     runs-on: ubuntu-latest

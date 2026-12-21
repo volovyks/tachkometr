@@ -493,6 +493,7 @@
     }
     applyLaw(d.law);
     if (typeof d.updated === "string") PRICES_ASOF = d.updated;
+    if (typeof d.pricesDate === "string") PRICES_ASOF = d.pricesDate; // fuel prices of the day (the build puts them in)
     return true;
   }
   // amounts set by law in hryvnias: they change on 1 January, so each year has its own line and the site takes the line for today's year

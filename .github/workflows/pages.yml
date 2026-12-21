@@ -17,6 +17,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read # the fuel-prices artifact
   pages: write
   id-token: write
 concurrency:
@@ -43,6 +44,15 @@ jobs:
       # Model pages for Google and messengers (auto/…, sitemap.xml): not in the repository, built here.
       # Required: "Share" in the card and the footer link to them. If the build fails, the deploy stops
       # and the previous version of the site (with these pages) stays up, not a site with a 404 on every shared link.
+      # Average fuel prices of the day (fuel-prices.yml) over the ones in the repository; before the model pages and the ranking,
+      # which use them too. Without the artifact, or if it is older than defaults.json, the repository's prices stay.
+      - name: Fuel prices of the day
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sh .github/scripts/last_fuel_prices.sh fuel
+          python3 scripts/fuel_prices.py apply fuel/fuel-prices.json || echo "::warning::Fuel prices of the day were not applied"
+          cp site/defaults.json _site/defaults.json
       - uses: actions/setup-node@v4
         with:
           node-version: 22
