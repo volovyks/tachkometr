@@ -1406,6 +1406,10 @@ a.est:hover {
 .cmpEmpty {
   padding: 2rem 0;
 }
+.ownback {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
 .cmpbar {
   grid-column: 1 / -1;
   display: flex;

@@ -14,6 +14,7 @@ Every check also fails if a JavaScript error happened on the page. Outside addre
 | `settings.spec.js` | own mileage and «↺ Стандарт» (Default), fuel prices, comprehensive insurance, currency, «Скинути все» (Reset all), "?" hints, `#how-…` links |
 | `share.spec.js` | sharing a selection (clipboard on a computer, system menu on a phone), opening `#compare=…`, getting your own list back |
 | `share-count.spec.js` | visits that come from shared links are counted and the mark leaves the address |
+| `onboarding.spec.js` | how a visit starts: plain visit, returning visitor, every kind of link, dead links, the installed app, the install offer (the table in docs/ux.md, «Entry flows»); `npm run test:entry` runs only these |
 | `tour.spec.js` | the first-visit hints: all steps, «Пропустити» (Skip), keys, shown only once, «Показати підказки» (Show hints) |
 | `app.spec.js` | tabs and addresses, the logo, screen width, fallback loading paths (`cars.csv`, built-in settings, the failure message) |
 | `charts.spec.js` | comparison charts (lines, labels, the hint on tap, the radar) and fuel and charging settings: LPG kit, city/highway, home charging, night tariff |

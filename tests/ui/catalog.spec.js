@@ -50,6 +50,27 @@ test.describe("catalog", () => {
     await expect(rows(page)).toHaveCount(0);
   });
 
+  test("a search written like the filters finds what the filters find: «кросовери до 6 с»", async ({ page }) => {
+    await openApp(page);
+    await showFilters(page);
+    await page.locator('#bodyFilter button[data-f="body"][data-v="suv"]').click();
+    await page.locator('#accFilter button[data-f="acc"][data-v="0"]').click();
+    await hideFilters(page);
+    const byChips = await counts(page);
+    expect(byChips.shown).toBeGreaterThan(20);
+    await page.locator("[data-freset]:visible").first().click();
+    await expect.poll(async () => (await counts(page)).shown).toBeGreaterThan(byChips.shown);
+    for (const q of ["кросовери до 6 с", "кросовер до 6с", "кросовери 0-100 до 6 сек"]) {
+      await page.locator("#q").fill(q);
+      await expect.poll(async () => counts(page), q).toEqual(byChips);
+    }
+    await page.locator("#q").fill("stelvio до 6 с");
+    await expect(rows(page).first()).toContainText("Stelvio");
+    // a bare year or a number without a currency is not a price
+    await page.locator("#q").fill("octavia до 2020");
+    await expect(rows(page).first()).toContainText("Octavia");
+  });
+
   test("fuel filter: the number on the button matches the list", async ({ page }) => {
     await openApp(page);
     await showFilters(page);
