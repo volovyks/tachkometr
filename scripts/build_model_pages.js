@@ -218,10 +218,13 @@ var l=b.querySelector("span"),t0=l.textContent,tm;
 function said(x){l.textContent=x;clearTimeout(tm);tm=setTimeout(function(){l.textContent=t0;},2500);}
 b.addEventListener("click",function(){
 var url=location.origin+location.pathname+"?s=page";
-var copy=function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(function(){ev("shared/page-copy/"+slug,name);said("✓ Скопійовано");},function(){prompt("Посилання:",url);});else prompt("Посилання:",url);};
+var all=b.getAttribute("data-share")+" "+url;
+var copy=function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(all).then(function(){ev("shared/page-copy/"+slug,name);said("✓ Скопійовано");},function(){prompt("Скопіюйте й надішліть:",all);});else prompt("Скопіюйте й надішліть:",all);};
 ev("share/page/"+slug,name);
-if(navigator.share&&matchMedia("(pointer:coarse)").matches){if(b._on)return;b._on=1;
-navigator.share({title:document.title,text:b.getAttribute("data-share"),url:url}).then(function(){ev("shared/page-app/"+slug,name);},function(e){if(!e||e.name!=="AbortError")copy();}).then(function(){b._on=0;});return;}
+var coarse=matchMedia("(pointer:coarse)").matches;
+if(navigator.share&&coarse){if(b._on)return;b._on=1;
+navigator.share({title:document.title,text:b.getAttribute("data-share"),url:url}).then(function(){ev("shared/page-app/"+slug,name);},function(e){if(e&&e.name==="AbortError")return;ev("share-error/page/"+slug,(e&&e.name)+": "+(e&&e.message));copy();}).then(function(){b._on=0;});return;}
+if(coarse)ev("share-nomenu/page/"+slug,navigator.userAgent);
 copy();});`;
 const appUrl = id => BASE + (id ? "#car=" + encodeURIComponent(id) : "");
 function page({ title, desc, url, img, imgAlt, crumbs, body, depth }) {

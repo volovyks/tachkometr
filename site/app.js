@@ -7119,19 +7119,24 @@
     var done = function (t) {
       confirmPress(b, b.querySelector(".sl"), t);
     };
+    // the copy carries the verdict too, not a bare link: pasted into a chat it reads as a message, and the link is last
     var copy = function () {
+      var all = imgText(text) + " " + url;
       copyText(
-        url,
+        all,
         function () {
-          gcEvent("shared/compare-copy", "Скопіювали посилання на підбірку");
-          done("Скопійовано, надішліть посилання");
+          gcEvent("shared/compare-copy", "Скопіювали підбірку");
+          done("Скопійовано, вставте в чат");
         },
         function () {
-          prompt("Посилання на вашу підбірку:", url);
+          prompt("Скопіюйте й надішліть:", all);
         }
       );
     };
     gcEvent("share/compare", String(ids.length));
+    // a phone browser without a share menu (the browser inside Telegram, Viber, Facebook…) gets the copy; counted to see how often
+    if (!navigator.share && matchMedia("(pointer:coarse)").matches)
+      gcEvent("share-nomenu/compare", navigator.userAgent);
     if (navigator.share && matchMedia("(pointer:coarse)").matches) {
       if (b._sharing) return;
       b._sharing = true;
@@ -7152,7 +7157,10 @@
           gcEvent("shared/compare-app", "Надіслали підбірку через меню");
         })
         .catch(function (e) {
-          if (!e || e.name !== "AbortError") copy();
+          if (e && e.name === "AbortError") return;
+          // the menu refused (the name says why, so it is counted); the text and link are copied instead
+          gcEvent("share-error/compare", (e && e.name) + ": " + (e && e.message));
+          copy();
         })
         .then(function () {
           b._sharing = false;
@@ -7438,6 +7446,7 @@
     };
     if (!(navigator.share && matchMedia("(pointer:coarse)").matches)) {
       track("share/" + kind, c);
+      if (!navigator.share && matchMedia("(pointer:coarse)").matches) gcEvent("share-nomenu/car", navigator.userAgent);
       copy();
       return;
     }
@@ -7458,7 +7467,9 @@
           track("shared/" + kind + "-app", c);
         })
         .catch(function (e) {
-          if (!e || e.name !== "AbortError") copy();
+          if (e && e.name === "AbortError") return;
+          gcEvent("share-error/car", (e && e.name) + ": " + (e && e.message));
+          copy();
         })
         .then(function () {
           b._sharing = false;
