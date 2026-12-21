@@ -72,10 +72,35 @@ test.describe("entry flows", () => {
     await expect(tour(page)).toHaveCount(0);
   });
 
-  test("7. a selection link replaces the visitor's own list", async ({ page }) => {
+  test("7. a selection link replaces the own list, and «Повернути мій список» brings it back", async ({ page }) => {
     const [a, b, c] = pickCars(3);
     await openApp(page, { storage: savedWith([a, b]), hash: "#compare=" + c });
     await expect.poll(() => starredIds(page)).toEqual([c]);
+    const back = page.locator("#ownBackBtn");
+    await expect(back).toHaveText("Повернути мій список (2\u00A0авто)");
+    await page.reload(); // stays offered until the shown list is changed
+    await expect(back).toBeVisible();
+    await back.click();
+    await expect.poll(async () => (await starredIds(page)).sort()).toEqual([a, b].sort());
+    await expect(page.locator("#ownBack")).toBeHidden();
+  });
+
+  test("7b. once the sent list is changed it is the visitor's own, and the offer goes", async ({ page }) => {
+    const [a, b, c] = pickCars(3);
+    await openApp(page, { unfold: true, storage: savedWith([a]), hash: "#compare=" + [b, c].join(",") });
+    await expect(page.locator("#ownBack")).toBeVisible();
+    await page.locator(`#starCmp [data-select="${b}"]`).first().click();
+    await page.locator("#details .cmpb").click(); // «У порівнянні» → removed
+    await page.keyboard.press("Escape");
+    await expect.poll(() => starredIds(page)).toEqual([c]);
+    await expect(page.locator("#ownBack")).toBeHidden();
+  });
+
+  test("7c. a selection equal to the own list offers nothing", async ({ page }) => {
+    const [a, b] = pickCars(2);
+    await openApp(page, { unfold: true, storage: savedWith([a, b]), hash: "#compare=" + [b, a].join(",") });
+    await expect(page.locator("#starCmp table.cmp")).toBeVisible();
+    await expect(page.locator("#ownBack")).toBeHidden();
   });
 
   test("8. a link to «Як ми рахуємо»: that section first, no hints; Back leaves «Налаштування» at its own address", async ({ page }) => {

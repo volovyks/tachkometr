@@ -6542,9 +6542,63 @@
     $("shareN").textContent = nSt ? nSt + " авто" : "";
     $("cmpEmpty").hidden = nSt > 0;
     $("vizArea").hidden = nSt === 0;
+    ownListShow();
     var e = carById(state.editing);
     if (e && $("details").open) openDetails(e.id);
   }
+
+  // ---- the own comparison list, kept aside while a shared selection is shown ----
+  function starIds() {
+    return state.cars
+      .filter(function (c) {
+        return c.star;
+      })
+      .map(function (c) {
+        return c.id;
+      })
+      .sort();
+  }
+  function ownListKeep(v) {
+    try {
+      if (v) localStorage.setItem(KEY + "-own", JSON.stringify(v));
+      else localStorage.removeItem(KEY + "-own");
+    } catch (e) {}
+  }
+  function ownListGet() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY + "-own") || "null");
+      return v && v.own && v.sent ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function ownListShow() {
+    var v = ownListGet(),
+      b = $("ownBack");
+    if (v && starIds().join() !== v.sent.join()) {
+      ownListKeep(null); // the shown list was changed: it is the person's own list now
+      v = null;
+    }
+    var n = v
+      ? v.own.filter(function (id) {
+          return carById(id);
+        }).length
+      : 0;
+    b.hidden = !n;
+    if (n) $("ownBackBtn").textContent = "Повернути мій список (" + n + "\u00A0авто)";
+  }
+  $("ownBackBtn").addEventListener("click", function () {
+    var v = ownListGet();
+    ownListKeep(null);
+    if (!v) return render();
+    state.cars.forEach(function (c) {
+      c.star = v.own.indexOf(c.id) >= 0;
+    });
+    save();
+    render();
+    say("Ваш список повернуто", $("tab-compare"));
+    $("tab-compare").focus({ preventScroll: true });
+  });
 
   function toggleStar(c) {
     c.star = !c.star;
@@ -7602,7 +7656,10 @@
           return carById(x);
         });
       if (!ids.length) return false;
-      // a shared link shows exactly the shared cars
+      // a shared link shows exactly the shared cars; a different list of one's own is kept aside, and
+      // «Повернути мій список» above the comparison brings it back until the shown list is changed
+      var own = starIds();
+      if (own.length && own.join() !== ids.slice().sort().join()) ownListKeep({ own: own, sent: ids.slice().sort() });
       state.cars.forEach(function (c) {
         c.star = ids.indexOf(c.id) >= 0;
       });

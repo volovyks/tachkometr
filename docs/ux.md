@@ -72,7 +72,7 @@ Each way into the site has one expected first screen. `tests/ui/onboarding.spec.
 | 4 | `#compare` or `#settings`, first visit (manifest shortcuts, the ranking's «Порівняння») | that tab | yes, on that tab |
 | 5 | A car: `?s=car#car=<id>` (sent from the app), `#car=<id>` (model page, ranking), old `?s=my#my=<id>~<km>` | the car card over «Каталог»; the `?s=` mark leaves the address | not now; on the next visit if the comparison is still empty. Closing the card leaves `#browse` |
 | 6 | A selection: `?s=share#compare=<id>,<id>` | «Порівняння» with exactly those cars, address `#compare` | never (the comparison now has cars, rule 3) |
-| 7 | A selection while the visitor has their own list | the sent cars replace the own list | — |
+| 7 | A selection while the visitor has a different list of their own | the sent cars are shown; above them «Це надіслана вам підбірка. Повернути мій список (N авто)» brings the own list back. The offer stays (after a reload too) until the shown list is changed: then it is their own list | — |
 | 8 | `#how-<section>` (model pages, the ranking) | «Як ми рахуємо» at that section, in «Налаштування» | not now. Back closes it and leaves `#settings` |
 | 9 | A link to a car or selection no longer in the catalog, or an unknown address | «Каталог», address `#browse` | as on a plain visit |
 | 10 | A link opened in a tab where the hints are showing | the link wins: the hints close, the car opens | closed, marked as seen |
