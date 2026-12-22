@@ -2467,7 +2467,8 @@ summary h2 > .i.hi,
   color: var(--accent);
 }
 .lgo .btn .i:first-child {
-  fill: var(--accent);
+  width: 1.3em;
+  height: 1.3em;
 }
 @media (min-width: 900px) {
   .lgo .btn {
@@ -2524,13 +2525,18 @@ summary h2 > .i.hi,
 .list li.mrow .row {
   grid-template-columns: minmax(0, 1fr);
 }
+/* at the start of the second line: after a long name it would be cut off together with the name */
 .mst {
   display: inline-block;
-  margin-left: 0.4rem;
+  margin-right: 0.35rem;
   font-size: var(--fs-xs);
   font-weight: 650;
   color: var(--accent);
   vertical-align: middle;
+}
+.mst .i {
+  width: 1.4em;
+  height: 1.4em;
 }
 .resrow {
   display: flex;
@@ -2556,10 +2562,10 @@ summary h2 > .i.hi,
   background: transparent;
   color: var(--ink);
 }
-/* the star fills with gold the moment the car is added; a car already in the comparison shows ✕ here, as in the lists */
+/* a gold ✓ the moment the car is added; a car already in the comparison shows ✕ here, as in the lists */
 .cmpb.added > .i:first-child {
-  fill: var(--accent);
   stroke: var(--accent);
+  stroke-width: 3;
 }
 /* a car was added in its card: the counter on the «Порівняння» tab jumps once */
 @media (prefers-reduced-motion: no-preference) {
@@ -2572,15 +2578,15 @@ summary h2 > .i.hi,
     }
   }
 }
-/* «Додати до порівняння» → «Додано до порівняння»: the gold drains from the button into the star, which jumps, and the new
-   words rise into place. Done in half of the 0.8 s the card stays open (ADDED_MS in app.js), the rest is for reading.
+/* «Додати до порівняння» → «Додано до порівняння»: the gold drains from the button into the ✓, which jumps, and the
+   new words rise into place. Done in half of the 0.8 s the card stays open (ADDED_MS in app.js), the rest is for reading.
    The card is redrawn on the press, so these are animations from the old look, not transitions */
 @media (prefers-reduced-motion: no-preference) {
   .cmpb.added {
     animation: addFill 0.4s ease-out;
   }
   .cmpb.added > .i:first-child {
-    animation: addStar 0.5s ease-out;
+    animation: addCheck 0.5s ease-out;
   }
   .cmpb.added > span {
     animation: addText 0.35s ease-out;
@@ -2590,10 +2596,9 @@ summary h2 > .i.hi,
       background: var(--accent);
     }
   }
-  @keyframes addStar {
+  @keyframes addCheck {
     from {
-      transform: scale(0.4) rotate(-72deg);
-      fill: var(--on-accent);
+      transform: scale(0.4) rotate(-30deg);
       stroke: var(--on-accent);
     }
     50% {

@@ -2607,7 +2607,7 @@
       '" title="' +
       (c.star ? "Прибрати цю версію з порівняння" : "Додати цю версію до порівняння") +
       '">' +
-      ico(c.star ? "x" : "star") +
+      ico(c.star ? "x" : "scales") +
       (c.star ? "<span>Прибрати з порівняння</span>" : "<span>Додати до порівняння</span>") +
       "</button>" +
       '<button type="button" class="shareb dtsh" data-share-car="' +
@@ -4942,7 +4942,8 @@
       var badge = nSt
         ? '<span class="mst" title="' +
           esc("У порівнянні: " + nSt + " " + plural(nSt, "версія", "версії", "версій")) +
-          '">★' +
+          '">' +
+          ico("scales") +
           (nSt > 1 ? "\u00A0" + nSt : "") +
           "</span>"
         : "";
@@ -4959,9 +4960,10 @@
         '<span class="yr">' +
         esc(yearSpan(vs)) +
         "</span>" +
-        badge +
         modelTags(vs) +
-        '<span class="meta"><span class="yrm">' +
+        '<span class="meta">' +
+        badge +
+        '<span class="yrm">' +
         esc(yearSpan(vs)) +
         " · </span>" +
         meta +
@@ -5038,7 +5040,7 @@
         starred.map(item).join("") +
         (nS > 1
           ? '<li class="lgo"><button type="button" class="btn" data-goto="compare">' +
-            ico("star") +
+            ico("scales") +
             '<span>До порівняння</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>'
           : "") +
         '<li class="lsep" aria-hidden="true"><span>' +
@@ -5069,7 +5071,7 @@
 
   // ---- editor ----
 
-  // ✕ at the right end of a car already in the comparison. The star is only a sign («in the comparison»), never the way out
+  // ✕ at the right end of a car already in the comparison. The scales are only a sign («in the comparison»), never the way out
   function rmBtn(c, tag) {
     var a =
       ' class="rmx" data-star="' +
@@ -6792,7 +6794,7 @@
     var btn = document.querySelector("#details .cmpb"); // render() has just redrawn the card with the car added
     btn.classList.add("added");
     btn.removeAttribute("title");
-    btn.innerHTML = ico("star") + "<span>Додано до порівняння</span>";
+    btn.innerHTML = ico("check") + "<span>Додано до порівняння</span>";
     say("Додано до порівняння: " + label(c), btn);
     setTimeout(function () {
       // meanwhile the person may have picked another version or car in the card: then it stays open
