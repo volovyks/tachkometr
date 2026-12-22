@@ -3342,7 +3342,7 @@
     if (!r) {
       r = document.createElement("p");
       r.id = "say";
-      r.className = "vh";
+      r.className = "sr";
       r.setAttribute("role", "status");
       r.setAttribute("aria-live", "polite");
     }
@@ -5037,23 +5037,29 @@
     }
     var page = models.slice(0, restShown),
       nS = starred.length;
-    // under the starred cars: the way to «Порівняння», once there are two to compare
+    // the chosen cars and the way to «Порівняння» are one block: title, cars, and at the bottom the button, once there are two to compare
     var pinned = nS
-      ? '<li class="lsep" aria-hidden="true"><span>У порівнянні · ' +
+      ? '<section class="picked" aria-label="У порівнянні"><h3>' +
+        ico("scales") +
+        "<span>У порівнянні</span><b>" +
         nS +
-        "</span></li>" +
+        '</b></h3><ul class="list">' +
         starred.map(item).join("") +
+        "</ul>" +
         (nS > 1
-          ? '<li class="lgo"><button type="button" class="btn" data-goto="compare">' +
-            ico("scales") +
-            '<span>До порівняння</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>'
+          ? '<button type="button" class="lgo" data-goto="compare"><span>До порівняння</span>' +
+            '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'
           : "") +
-        '<li class="lsep" aria-hidden="true"><span>' +
+        "</section>"
+      : "";
+    var sep = nS
+      ? '<li class="lsep" aria-hidden="true"><span>' +
         (searching || filtering ? "Знайдені моделі" : "Усі моделі") +
         "</span></li>"
       : "";
     $("restList").innerHTML =
-      (nS || page.length ? '<ul class="list">' + pinned + page.map(mitem).join("") + "</ul>" : "") +
+      pinned +
+      (nS || page.length ? '<ul class="list">' + sep + page.map(mitem).join("") + "</ul>" : "") +
       (models.length > page.length
         ? '<p class="more"><button type="button" class="btn" id="showMore">Показати ще ' +
           Math.min(REST_PAGE, models.length - page.length) +
@@ -8343,10 +8349,10 @@
         if (b && b.getBoundingClientRect().bottom > window.innerHeight / 2) b.scrollIntoView({ block: "center" });
       },
       els: function () {
-        return [document.querySelector("#restList .lgo button")];
+        return [document.querySelector("#restList .lgo")];
       },
       go: function () {
-        document.querySelector("#restList .lgo button").click();
+        document.querySelector("#restList .lgo").click();
       },
       done: function () {
         return curTab === "compare" ? 5 : -1;

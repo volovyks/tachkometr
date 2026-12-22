@@ -46,15 +46,15 @@ test.describe("catalog", () => {
   test("«До порівняння» under the starred cars opens «Порівняння»; with fewer than two there is no button", async ({ page }) => {
     const ids = pickCars(2);
     await openApp(page, { storage: savedWith(ids) });
-    const go = page.locator("#carList li.lgo button");
+    const go = page.locator("#carList .picked .lgo");
     await expect(go).toHaveText("До порівняння");
     // right after the starred versions, before «Усі моделі»
-    const kinds = await page.locator("#carList li").evaluateAll((l) => l.slice(0, 5).map((x) => (x.matches(".lgo") ? "go" : x.matches(".lsep") ? "sep" : "car")));
+    const kinds = await page.locator("#restList").evaluate((r) => [...r.querySelectorAll(".picked h3, .picked li, .picked .lgo, li.lsep")].map((x) => (x.matches(".lgo") ? "go" : x.matches("h3") ? "title" : x.matches(".lsep") ? "sep" : "car")));
     await expect(page.locator("#carList li.mrow .mst use").first()).toHaveAttribute("href", "#i-scales");
     // and it is not cut off by the end of its line
     const [mark, line] = await page.locator("#carList li.mrow .mst").first().evaluate((e) => [e.getBoundingClientRect().right, e.closest(".meta").getBoundingClientRect().right]);
     expect(mark).toBeLessThanOrEqual(line);
-    expect(kinds).toEqual(["sep", "car", "car", "go", "sep"]);
+    expect(kinds).toEqual(["title", "car", "car", "go", "sep"]);
     await expectNoSideScroll(page);
     await go.click();
     await expect(page.locator("#tab-compare")).toHaveAttribute("aria-selected", "true");
@@ -69,8 +69,8 @@ test.describe("catalog", () => {
     // one car left: nothing to compare, the list itself stays in order
     await page.locator(`#carList .rmx[data-star="${ids[0]}"]`).first().click();
     await expect(go).toHaveCount(0);
-    const left = await page.locator("#carList li").evaluateAll((l) => l.slice(0, 3).map((x) => (x.matches(".lsep") ? "sep" : "car")));
-    expect(left).toEqual(["sep", "car", "sep"]);
+    await expect(page.locator("#carList .picked li")).toHaveCount(1);
+    await expect(page.locator("#carList .picked h3")).toHaveText("У порівнянні1");
     await page.locator(`#carList .rmx[data-star="${ids[1]}"]`).first().click();
     await expect(go).toHaveCount(0);
   });
@@ -84,7 +84,7 @@ test.describe("catalog", () => {
     await page.locator("#q").fill("bmw x5");
     await expect(rows(page).first()).toContainText("X5");
     await expect(top).toHaveCount(2);
-    await expect(page.locator("#carList li.lgo button")).toBeVisible();
+    await expect(page.locator("#carList .picked .lgo")).toBeVisible();
     await expect(seps.last()).toHaveText("Знайдені моделі");
     // nothing found: the starred cars stay, the explanation comes below them
     await page.locator("#q").fill("zzzqqq");
