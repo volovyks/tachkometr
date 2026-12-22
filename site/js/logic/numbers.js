@@ -1,5 +1,7 @@
 // Small helpers over lists of numbers and cars.
 
+export const THOUSAND = 1000;
+
 export const sum = (values) => values.reduce((total, value) => total + value, 0);
 
 export const average = (a, b) => (a + b) / 2;

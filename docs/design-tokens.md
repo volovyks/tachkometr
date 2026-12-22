@@ -19,4 +19,4 @@ Colours, sizes, layers and times are variables in `site/css/tokens.css`. New CSS
 
 **Screen widths** in `@media` cannot be variables. The two that matter are 699px (phone) and 899px (the filters are a sheet); the full list is at the top of `tokens.css`.
 
-`tests/typography.test.js` keeps every font size a token of at least 12px.
+`tests/styles.test.js` keeps every font size a token of at least 12px.

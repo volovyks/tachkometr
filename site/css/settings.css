@@ -414,7 +414,12 @@
   appearance: none;
   background: transparent;
 }
-.split::-webkit-slider-runnable-track,
+/* two rules: a browser drops a whole list of selectors when it does not know one of them */
+.split::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: var(--r-sm);
+  background: linear-gradient(90deg, var(--home) 0 var(--p, 60%), var(--pub) var(--p, 60%) 100%);
+}
 .split::-moz-range-track {
   height: 12px;
   border-radius: var(--r-sm);

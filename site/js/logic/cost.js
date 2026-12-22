@@ -410,6 +410,7 @@ export function exampleCosts(terms) {
   return {
     price,
     lossPct: depreciation,
+    fuelUse: use,
     endValue,
     lost: price - endValue,
     lostPerYear: (price - endValue) / years,

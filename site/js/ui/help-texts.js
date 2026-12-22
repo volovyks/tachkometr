@@ -16,7 +16,7 @@ export const HELP = {
     section: "what"
   },
   energy: {
-    text: "Ваш пробіг × витрата × ціна. Наприклад, {km} км × 7 л на 100 км × {fuelPrice} ≈ {fuelCost} на рік.",
+    text: "Ваш пробіг × витрата × ціна. Наприклад, {km} км × {fuelUse} л на 100 км × {fuelPrice} ≈ {fuelCost} на рік.",
     section: "fuel"
   },
   energyEv: {

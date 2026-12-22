@@ -6,6 +6,7 @@
 //   pressTarget(tour, element) a press on a lit-up place
 //   reached(tour)             the key of another screen when the visitor got there on their own
 //   back                      the key of the screen before; dropsFrom, dropsChange: what «Назад» takes back on the way
+import { THOUSAND } from "../../logic/numbers.js";
 import { carById, changeSettings, costOf, state } from "../../store.js";
 import { closeCard, isCardOpen } from "../card/card.js";
 import { setSearch } from "../catalog/search-box.js";
@@ -14,7 +15,7 @@ import { isCalm } from "../feedback.js";
 import { periodMoney, perPeriodText } from "../money.js";
 import { modelName } from "../names.js";
 import { isTabOpen, openTab } from "../tabs.js";
-import { escapeHtml, plainNumber, yearsText } from "../text.js";
+import { escapeHtml, plainNumber, roundTo, yearsText } from "../text.js";
 import { render } from "../view.js";
 import { tourMode } from "./mode.js";
 
@@ -155,7 +156,7 @@ function cheaperText(totals, lead) {
 
 const yearsAndMileage = () => [...$("cmpBar").querySelectorAll(".cbg")];
 const hasChanged = ({ start }) => state.settings.km !== start.km || state.settings.years !== start.years;
-const thousands = (km) => plainNumber(Number((km / 1000).toFixed(1)));
+const thousands = (km) => plainNumber(roundTo(km / THOUSAND, 0.1));
 
 function pressSetting(tour, element) {
   const button = element.closest("[data-setting]");

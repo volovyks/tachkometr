@@ -36,11 +36,14 @@ function safariVersion() {
   return Number(userAgent.match(/Version\/(\d+)/)?.[1]);
 }
 
-/** Safari hides «Поширити» in its compact layout, the usual one: version 26 in «•••», 27 in the ≡ menu of the page. */
+/** The compact layout of Safari, the usual one, hides «Поширити»: at first in «•••», later in the ≡ menu of the page. */
+const SHARE_IN_DOTS_FROM = 26;
+const SHARE_IN_MENU_FROM = 27;
+
 function showWhereShareIs() {
   const version = safariVersion();
-  if (version >= 27) $("instIos27").hidden = false;
-  else if (version >= 26) $("instIos26").hidden = false;
+  if (version >= SHARE_IN_MENU_FROM) $("instIos27").hidden = false;
+  else if (version >= SHARE_IN_DOTS_FROM) $("instIos26").hidden = false;
 }
 
 function pressInstall(button) {

@@ -1,11 +1,11 @@
 // How the values of the filters are written on the chips.
+import { THOUSAND } from "../../logic/numbers.js";
 import { BRAND_COUNTRY } from "../../data/brands.js";
 import { BODIES, FUELS, SIZES } from "../../data/labels.js";
 import { ACCELERATION_EDGES, PRICE_EDGES } from "../../logic/filters.js";
 import { allTags, state } from "../../store.js";
 import { NBSP, plainNumber, withCurrency } from "../text.js";
 
-const THOUSAND = 1000;
 const MILLION = 1e6;
 
 const amount = (number) =>
