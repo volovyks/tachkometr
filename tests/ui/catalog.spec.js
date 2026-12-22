@@ -57,12 +57,17 @@ test.describe("catalog", () => {
     await expect(page.locator("#pane-compare")).toBeVisible();
     await page.goBack();
     await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
+    // ✕ is at the right end of the row, after the price, and there is no star to press
+    const row = page.locator("#carList li.starred").first();
+    const [px, xx] = [await row.locator(".price").boundingBox(), await row.locator(".rmx").boundingBox()];
+    expect(xx.x).toBeGreaterThanOrEqual(px.x + px.width - 1);
+    expect(Math.min(xx.width, xx.height)).toBeGreaterThanOrEqual(32);
     // one car left: nothing to compare, the list itself stays in order
-    await page.locator(`#carList .star[data-star="${ids[0]}"]`).first().click();
+    await page.locator(`#carList .rmx[data-star="${ids[0]}"]`).first().click();
     await expect(go).toHaveCount(0);
     const left = await page.locator("#carList li").evaluateAll((l) => l.slice(0, 3).map((x) => (x.matches(".lsep") ? "sep" : "car")));
     expect(left).toEqual(["sep", "car", "sep"]);
-    await page.locator(`#carList .star[data-star="${ids[1]}"]`).first().click();
+    await page.locator(`#carList .rmx[data-star="${ids[1]}"]`).first().click();
     await expect(go).toHaveCount(0);
   });
 

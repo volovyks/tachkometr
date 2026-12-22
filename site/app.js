@@ -2607,7 +2607,7 @@
       '" title="' +
       (c.star ? "Прибрати цю версію з порівняння" : "Додати цю версію до порівняння") +
       '">' +
-      ico("star") +
+      ico(c.star ? "x" : "star") +
       (c.star ? "<span>Прибрати з порівняння</span>" : "<span>Додати до порівняння</span>") +
       "</button>" +
       '<button type="button" class="shareb dtsh" data-share-car="' +
@@ -4823,19 +4823,14 @@
       colorIdx[c.id] = i;
     });
     function item(c) {
-      var dot = c.star ? colorFor(colorIdx[c.id]) : "var(--track)";
       var meta = [esc(classLabel(c)), fuelHtml(c.fuel, fuelLabel(c)), esc(perfText(c))].filter(Boolean).join(", ");
       return (
-        "<li" +
-        (c.star ? ' class="starred"' : "") +
-        ">" +
-        starBtn(c) +
-        '<button type="button" class="row' +
+        '<li class="starred"><button type="button" class="row' +
         (c.id === state.editing ? " editing" : "") +
         '" data-edit="' +
         esc(c.id) +
         '"><span class="dot" style="background:' +
-        dot +
+        colorFor(colorIdx[c.id]) +
         '"></span>' +
         '<span class="nm">' +
         iconFor(c) +
@@ -4850,6 +4845,7 @@
         meta +
         "</span></span></button>" +
         priceCell(priceOf(c), lastResults[c.id] ? pm(lastResults[c.id].total) + perU() : "") +
+        rmBtn(c) +
         "</li>"
       );
     }
@@ -5073,26 +5069,17 @@
 
   // ---- editor ----
 
-  function starBtn(c, tag) {
-    tag = tag || "button";
-    var on = !!c.star,
-      lbl = (on ? "Прибрати " : "Додати ") + label(c) + (on ? " з порівняння" : " до порівняння"),
-      tip = on ? "У порівнянні. Натисніть, щоб прибрати" : "Додати до порівняння";
+  // ✕ at the right end of a car already in the comparison. The star is only a sign («in the comparison»), never the way out
+  function rmBtn(c, tag) {
     var a =
-      ' class="star' +
-      (on ? " on" : "") +
-      '" data-star="' +
+      ' class="rmx" data-star="' +
       esc(c.id) +
-      '" aria-pressed="' +
-      on +
       '" aria-label="' +
-      esc(lbl) +
-      '" title="' +
-      tip +
-      '"';
-    return tag === "button"
-      ? '<button type="button"' + a + ">" + ico("star") + "</button>"
-      : '<span role="button" tabindex="0"' + a + ">" + ico("star") + "</span>";
+      esc("Прибрати " + label(c) + " з порівняння") +
+      '" title="Прибрати з порівняння"';
+    return tag === "span"
+      ? '<span role="button" tabindex="0"' + a + ">" + ico("x") + "</span>"
+      : '<button type="button"' + a + ">" + ico("x") + "</button>";
   }
   // ---- starred comparison ----
   function renderStarred(results) {
@@ -5411,7 +5398,6 @@
           esc(c.id) +
           '">' +
           '<span class="nm">' +
-          starBtn(c, "span") +
           iconFor(c) +
           esc(c.name) +
           '<span class="yr">' +
@@ -5428,6 +5414,7 @@
           esc(pm(x.total)) +
           (x.perKm !== null ? "<small>" + esc(money(x.perKm, 2)) + "/км</small>" : "") +
           "</span>" +
+          rmBtn(c, "span") +
           '<span class="rbar" style="width:' +
           ((Math.max(x.total, 0) / maxT) * 100).toFixed(2) +
           '%">' +
@@ -6805,7 +6792,7 @@
     var btn = document.querySelector("#details .cmpb"); // render() has just redrawn the card with the car added
     btn.classList.add("added");
     btn.removeAttribute("title");
-    btn.querySelector("span").textContent = "Додано до порівняння";
+    btn.innerHTML = ico("star") + "<span>Додано до порівняння</span>";
     say("Додано до порівняння: " + label(c), btn);
     setTimeout(function () {
       // meanwhile the person may have picked another version or car in the card: then it stays open
