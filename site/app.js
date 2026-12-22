@@ -2303,6 +2303,9 @@
       fuelL: money(sh.fuelPrice, 2),
       fuelEx: money(((km * 7) / 100) * sh.fuelPrice),
       maintX: (Math.round((0.5 + 0.5 * k) * 100) / 100).toLocaleString("uk-UA"),
+      repX: (Math.round(repKm(k) * 100) / 100).toLocaleString("uk-UA"),
+      repTime: String(Math.round(REP_TIME * 100)),
+      repDist: String(Math.round((1 - REP_TIME) * 100)),
       ref: Math.round(sh.refKm).toLocaleString("uk-UA"),
       depBuy: money(v0),
       depSell: money(vN),
@@ -2820,6 +2823,14 @@
     var k = (n * rate()) / 1000;
     return k >= 100 ? String(Math.round(k)) : k.toFixed(1).replace(".", ",");
   }
+  // the cost under a year's bar, for the chosen period: in thousands, but a month in dollars or euros in full
+  // (thousands would round every year to the same «0,2»)
+  function costFull() {
+    return perN() === 12 && cur() !== "UAH";
+  }
+  function costNum(n) {
+    return costFull() ? fmt((n / 12) * rate()) : kNum(n / perN());
+  }
   function pickerHtml(c) {
     var all = modelCars(c);
     if (pickModel !== modelKey(c)) {
@@ -2837,7 +2848,8 @@
     var hiddenN = all.length - pool.length;
     var html = "",
       prev = [],
-      kUnit = cur() === "UAH" ? "тис. грн" : "тис. " + CUR_SYM[cur()];
+      kUnit = cur() === "UAH" ? "тис. грн" : "тис. " + CUR_SYM[cur()],
+      costUnit = costFull() ? CUR_SYM[cur()] : kUnit;
     PICK_DIMS.forEach(function (d) {
       var allVals = {};
       pool.forEach(function (o) {
@@ -2929,9 +2941,9 @@
                 '%"></i></b><span>' +
                 (vals.length > 8 ? "’" + String(v).slice(2) : esc(v)) +
                 "</span><em>" +
-                esc(kNum(tot[i])) +
+                esc(costNum(tot[i])) +
                 '<span class="sr"> ' +
-                esc(kUnit) +
+                esc(costUnit) +
                 " " +
                 perW() +
                 (tot[i] === lo ? ", найдешевший у володінні" : "") +
@@ -3675,6 +3687,11 @@
   function iceUse(c, s) {
     return c.fuel === "diesel" && !c.est ? c.cons * (1 + (+s.dieselReal || 0) / 100) : c.cons;
   }
+  // how repairs scale with mileage: k = km a year / refKm, so 1 at the usual mileage
+  var REP_TIME = 0.2; // the share of repairs that comes with time, whatever the mileage
+  function repKm(k) {
+    return REP_TIME + (1 - REP_TIME) * k;
+  }
   function calc(c, kmOverride) {
     var s = state.shared;
     var N = s.years > 0 ? s.years : 1,
@@ -3704,7 +3721,8 @@
     else if (gbo) energyPerKm = (c.cons * fComb * (1 + s.gboUse / 100) * s.lpgPrice) / 100;
     else energyPerKm = (iceUse(c, s) * fComb * price) / 100;
     var energy = km * energyPerKm;
-    // tyres wear with distance; servicing and repairs are half time-based, half distance-based
+    // tyres wear with distance; servicing is half time-based (oil, fluids), half distance-based;
+    // repairs are mostly distance-based: a car that stands still ages, but little of it breaks (the split is our estimate)
     var k = s.refKm > 0 ? km / s.refKm : 1;
     // LPG kit: servicing scales with distance; installing it now is a one-off cost like the buying cost
     var gboSvc = gbo ? s.gboService * (s.refKm > 0 ? km / s.refKm : 1) : 0;
@@ -3761,7 +3779,7 @@
     // unplanned repairs grow with each year of ownership, but nobody spends more than a share of the car's value on them
     function repAt(t, a, b) {
       return Math.min(
-        (c.rep + s.repGrow * t) * Math.max(s.repMult, 0) * svcM[1] * (0.5 + 0.5 * k),
+        (c.rep + s.repGrow * t) * Math.max(s.repMult, 0) * svcM[1] * repKm(k),
         Math.max(((s.repCapPct / 100) * (a + b)) / 2, s.repCapMin)
       );
     }
@@ -3829,6 +3847,7 @@
       back: back,
       N: N,
       energy: energy,
+      energyPerKm: energyPerKm,
       other: other,
       svc: svc,
       fees: fees,
@@ -5356,7 +5375,7 @@
             "%;background:" +
             sg.c +
             '" data-tip="' +
-            esc(label(c) + "\n" + sg.name + ": " + money(x[sg.k])) +
+            esc(label(c) + "\n" + sg.name + ": " + pm(x[sg.k]) + " " + perW()) +
             '"></i>'
           );
         }).join("");
@@ -6171,12 +6190,13 @@
     {
       k: "eco",
       name: "Економність",
+      // per 100 km, not per year: at 0 km a year every car would score the same
       val: function (c, r) {
-        return r[c.id].energy;
+        return r[c.id].energyPerKm * 100;
       },
       hi: false,
       fmt: function (v) {
-        return pm(v) + " на пальне/зарядку " + perW();
+        return money(v, cur() === "UAH" ? 0 : 2) + " на пальне/зарядку на 100 км";
       }
     },
     {
@@ -8678,7 +8698,7 @@
   }
   // at the mileage in the settings, as the card; parts below zero count as zero (as on the model pages)
   function monthOf(c) {
-    var km = +state.shared.km || 15000,
+    var km = Math.max(+state.shared.km || 0, 0),
       x = calc(c, km),
       mo = function (k) {
         return Math.max(x[k], 0) / 12;

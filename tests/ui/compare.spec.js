@@ -136,3 +136,13 @@ test("years and mileage are one row each, all buttons fit the screen", async ({ 
   // no picture link on a phone: «Поділитися» already sends the picture
   if (isPhone(page)) await expect(page.locator("#cmpVerdict [data-cmpimg]")).toHaveCount(0);
 });
+
+test("0 km a year: the profile still tells cars apart by economy, and the hints use the chosen period", async ({ page }) => {
+  await openApp(page, { unfold: true, storage: savedWith(["octavia", "tesla3"], { shared: { km: 0 } }), hash: "#compare" });
+  await expect(page.locator("#radarBig .radar-pt")).not.toHaveCount(0);
+  const eco = await page.locator("#radarBig").evaluate((svg) => svg._hover.pts.map((p) => p.lines).filter((l) => l[0].startsWith("Економність")));
+  expect(eco).toHaveLength(2);
+  expect(eco[0][1]).not.toBe(eco[1][1]);
+  for (const l of eco) expect(l[0]).toMatch(/: [1-9]\d*\u00A0грн .* на 100 км$/);
+  await expect(page.locator("#rank .rbar i").first()).toHaveAttribute("data-tip", /на місяць$/);
+});
