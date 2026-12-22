@@ -81,6 +81,22 @@ Each way into the site has one expected first screen. `tests/ui/onboarding.spec.
 
 The hints can always be started again from «Показати підказки» at the bottom of «Налаштування».
 
+### What the hints do
+
+Five steps along the real path, on the site's own controls; nothing in them is a mock-up:
+
+| Step | What happens |
+|---|---|
+| 1, 2 | the car is typed into the real search (example: Octavia, then Model 3), its card opens from the list, «Додати до порівняння» adds it and closes the card |
+| 3 | «До порівняння» under the pinned cars opens the comparison |
+| 4 | the two sums side by side and which car is cheaper |
+| 5 | years or km per year are changed, and the tip shows both sums before and after («Ось різниця») |
+
+- Each step is done either by pressing the lit-up control or with «Далі» (then the hints press it). In the search one can type a car of one's own instead of the example.
+- The two examples cost about the same at 15 thousand km a year and clearly differ at 30, so the change is visible. The texts are computed, not written in advance.
+- What the hints did themselves is taken back: the changed mileage and the search always, the example cars on «Пропустити», «Прибрати приклади» or a reload. What the person chose stays. When replayed, own cars, filters and settings come back as they were.
+- The code (`TOUR` in `app.js`) only presses controls and watches the page; the controls know nothing about it. A renamed or moved control is caught by `tests/ui/tour.spec.js`.
+
 ## 8. Phone
 
 - Mobile first: styles are written for the phone first (360 px), wider screens are added with `min-width`. The first thing visible on every screen is the cost of owning and the main action.

@@ -3999,7 +3999,7 @@ summary h2 > .i.hi,
     padding-right: 0.5rem;
   }
 }
-/* ---- first-visit tour: a welcome card, then four steps that light up the real controls ---- */
+/* ---- first-visit tour: a welcome card, then five steps on the real controls ---- */
 .tour {
   position: fixed;
   inset: 0;
@@ -4113,15 +4113,20 @@ summary h2 > .i.hi,
 .tour p b {
   color: var(--tip-ink);
 }
-.tour-add {
-  display: inline-block;
-  background: var(--accent);
-  color: var(--on-accent);
-  border-radius: var(--r-sm);
-  font-weight: 650;
-  font-size: var(--fs-xs);
-  padding: 0.02rem 0.4rem;
-  white-space: nowrap;
+/* the sums before and after a changed setting, one car per line */
+.tour-diff {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 0.7rem;
+  margin: 0.4rem 0;
+  padding: 0.4rem 0;
+  border-block: 1px solid var(--tip-line);
+  font-variant-numeric: tabular-nums;
+}
+/* the tour waits for the page (a car being added, a search): its buttons rest */
+.tour.wait .tour-nav {
+  opacity: 0.45;
+  pointer-events: none;
 }
 .tour-nav {
   display: flex;
