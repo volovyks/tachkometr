@@ -155,6 +155,20 @@ test("years and mileage are one row each, all buttons fit the screen", async ({ 
   if (isPhone(page)) await expect(page.locator("#cmpVerdict [data-cmpimg]")).toHaveCount(0);
 });
 
+test("the number stands in the middle of its button, the pressed one stays inside the track", async ({ page }) => {
+  await openApp(page, { hash: "#compare", storage: savedWith(pickCars(2)) });
+  await page.locator('#cmpBar [data-years="10"]').click();
+  await expect(page.locator('#cmpBar [data-years="10"]')).toHaveAttribute("aria-pressed", "true");
+  const bad = await page.locator("#cmpBar .segs button:visible").evaluateAll((bs) =>
+    bs.filter((b) => {
+      const r = document.createRange();
+      r.selectNodeContents(b);
+      const t = r.getBoundingClientRect(), k = b.getBoundingClientRect(), s = b.parentElement.getBoundingClientRect();
+      return Math.abs((t.left + t.right) / 2 - (k.left + k.right) / 2) > 0.6 || k.left < s.left + 2 || k.right > s.right - 2;
+    }).map((b) => b.textContent));
+  expect(bad).toEqual([]);
+});
+
 test("0 km a year: the profile still tells cars apart by economy, and the hints use the chosen period", async ({ page }) => {
   await openApp(page, { unfold: true, storage: savedWith(["octavia", "tesla3"], { shared: { km: 0 } }), hash: "#compare" });
   await expect(page.locator("#radarBig .radar-pt")).not.toHaveCount(0);
