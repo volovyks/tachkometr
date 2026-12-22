@@ -276,6 +276,68 @@ def fill_lux_tax(out):
     return n
 
 
+POWER_EXP = 0.45  # price ~ power^0.45: the median over 637 pairs of hand-priced versions of one model, year and fuel
+
+
+def split_by_power(out):
+    """AUTO.RIA gives one median price for a model, year and fuel, whatever the engine: spread it by power.
+
+    The median belongs to the version of median power (of all versions of that model, year and fuel; the lower of the middle two,
+    as listings are mostly weaker versions); a version k times more powerful costs k^POWER_EXP times as much, within -60…+60%.
+    One factor for all years of an engine, so that prices keep falling with age as in the listings. Rows priced by hand are
+    left alone. Runs after estimate_costs(), so that depreciation is still worked out from listing prices.
+    """
+    groups = defaultdict(list)
+    for r in out:
+        if num(r["price_usd"]) and num(r["hp"]):
+            groups[(r["brand"], r["model"], r["year"], r["fuel"])].append(r)
+    factors, ria = defaultdict(list), defaultdict(list)
+    for rows in groups.values():
+        mid = statistics.median_low([num(r["hp"]) for r in rows])
+        for r in rows:
+            if r["price_source"].startswith("ria"):
+                factors[r["_engine"]].append(min(max((num(r["hp"]) / mid) ** POWER_EXP, 0.4), 1.6))
+                ria[r["_engine"]].append(r)
+    n = 0
+    for engine, rows in ria.items():
+        k = statistics.median(factors[engine])
+        for r in rows:
+            price0, new = num(r["price_usd"]), num(r["new_price_usd"])
+            price = price0 * k
+            if new and price0 <= new:
+                price = min(price, new)  # a used car does not cost more than a new one
+            price = int(round(price / 100) * 100)
+            n += price != price0
+            r["price_usd"] = str(price)
+    return n
+
+
+DEP_SPREAD = 1.0  # versions of one model, year and fuel differ in depreciation by no more than this many points from the middle
+
+
+def even_depreciation(out):
+    """One depreciation rate for a model, year and fuel, +-DEP_SPREAD for the version.
+
+    Bigger differences come from too few listings, not from the engine. The middle is the median of the rows worked out by hand,
+    if there are any, otherwise of all.
+    """
+    groups = defaultdict(list)
+    for r in out:
+        if num(r["depreciation_pct_per_year"]):
+            groups[(r["brand"], r["model"], r["year"], r["fuel"])].append(r)
+    n = 0
+    for rows in groups.values():
+        hand = [r for r in rows if not is_est(r)]
+        mid = statistics.median(num(r["depreciation_pct_per_year"]) for r in hand or rows)
+        for r in rows:
+            d = num(r["depreciation_pct_per_year"])
+            even = min(max(d, mid - DEP_SPREAD), mid + DEP_SPREAD)
+            if even != d:
+                r["depreciation_pct_per_year"] = f"{even:.1f}"
+                n += 1
+    return n
+
+
 def ria_ids(brand_id, m, g):
     """AUTO.RIA ids for the search link: "brand.model.generation;generation" (empty if the brand or model is missing)."""
     if not brand_id or not m["ria_model_id"]:
@@ -308,6 +370,8 @@ def build():
             row.update(json.loads(y["overrides"]))
         out.append({**{c: row[c] for c in COLUMNS}, "_engine": y["engine_id"]})
     estimate_costs(out)
+    even_depreciation(out)
+    split_by_power(out)
     fill_cc(out, engines)
     fill_lux_tax(out)
     out = [{c: r[c] for c in COLUMNS} for r in out]
