@@ -84,7 +84,7 @@ test.describe("first-visit hints", () => {
       await expect(page.locator("#details")).toBeHidden();
     }
     await step(page, 3, "Перейдіть до порівняння");
-    await pressAt(page, page.locator("#restList .lgo button"));
+    await pressAt(page, page.locator("#restList .lgo"));
     await step(page, 4, "Порівняйте");
     await next(page).click();
     await step(page, 5, "Підлаштуйте під себе");
