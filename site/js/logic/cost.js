@@ -37,7 +37,7 @@ export function costTerms(settings, tariffs) {
     ...tariffs,
     ...settings,
     km,
-    mileage: km / tariffs.refKm, // 1 at the usual mileage
+    mileage: km / tariffs.usualKm, // 1 at the usual mileage
     years: settings.years > 0 ? settings.years : SHORTEST_OWNERSHIP,
     cityShare: asPercent(settings.cityShare),
     homeShare: asPercent(settings.homeShare)
@@ -61,8 +61,8 @@ function roadFactor(engine, { cityShare }) {
   return 1 + (offBalance >= 0 ? city * offBalance : highway * -offBalance);
 }
 
-export function homeElectricityPrice({ elecPrice, night, nightFactor }) {
-  return night === NIGHT_TARIFF ? elecPrice * nightFactor : elecPrice;
+export function homeElectricityPrice({ elecPrice, night, nightPriceFactor }) {
+  return night === NIGHT_TARIFF ? elecPrice * nightPriceFactor : elecPrice;
 }
 
 /** Average price of a kWh. homeLimit: the largest share the car can take at home. */
@@ -79,21 +79,21 @@ function nightChargeShare({ range }, { km }) {
 /** The share of a plug-in hybrid's distance driven on electricity: set by the visitor, or what owners really get. */
 export function electricShare(car, terms) {
   if (terms.phevEl >= 0) return fraction(asPercent(terms.phevEl));
-  const real = fraction(asPercent(car.electricShare)) * terms.phevReal;
+  const real = fraction(asPercent(car.electricShare)) * terms.phevRealFactor;
   return Math.min(real, nightChargeShare(car, terms));
 }
 
 /** Litres per 100 km. Rated diesel figures are optimistic; estimated ones are already near what owners report. */
-export function realFuelUse(car, { dieselReal }) {
-  return car.fuel === "diesel" && !car.estimated ? car.use * (1 + fraction(dieselReal)) : car.use;
+export function realFuelUse(car, { dieselExtraUsePct }) {
+  return car.fuel === "diesel" && !car.estimated ? car.use * (1 + fraction(dieselExtraUsePct)) : car.use;
 }
 
-export function lpgUse(car, { gboUse }) {
-  return car.use * (1 + fraction(gboUse));
+export function lpgUse(car, { lpgExtraUsePct }) {
+  return car.use * (1 + fraction(lpgExtraUsePct));
 }
 
 function electricCostPerKm(kwhPer100, price, terms) {
-  return (kwhPer100 * roadFactor("electric", terms) * (1 + fraction(terms.evExtra)) * price) / RATED_KM;
+  return (kwhPer100 * roadFactor("electric", terms) * (1 + fraction(terms.evExtraUsePct)) * price) / RATED_KM;
 }
 
 function fuelCostPerKm(car, terms) {
@@ -123,12 +123,12 @@ export function hasLpgKit(car, { gbo }) {
 }
 
 function lpgServiceCost(car, terms) {
-  return hasLpgKit(car, terms) ? terms.gboService * terms.mileage : 0;
+  return hasLpgKit(car, terms) ? terms.lpgKitService * terms.mileage : 0;
 }
 
 function lpgInstallCost(car, terms) {
   if (terms.gbo !== LPG.toInstall || !hasLpgKit(car, terms)) return 0;
-  return DIRECT_INJECTION.test(`${car.engine} ${car.name}`) ? terms.gboCostDI : terms.gboCost;
+  return DIRECT_INJECTION.test(`${car.engine} ${car.name}`) ? terms.lpgKitCostDI : terms.lpgKitCost;
 }
 
 /** What the kit gives a petrol car: per year, and over the whole ownership when it is still to be installed. */
@@ -156,9 +156,9 @@ export function insuranceCost({ fuel, engineCc }, { osagoUah, uahRate }) {
 }
 
 /** Voluntary insurance (КАСКО): mini is a flat sum, full is a share of the car's value. */
-export function cascoCost(value, { kasko, kaskoMini, kaskoPct }) {
-  if (kasko === CASCO.mini) return kaskoMini;
-  return kasko === CASCO.full ? percentOf(kaskoPct, value) : 0;
+export function cascoCost(value, { kasko, cascoMini, cascoFullPct }) {
+  if (kasko === CASCO.mini) return cascoMini;
+  return kasko === CASCO.full ? percentOf(cascoFullPct, value) : 0;
 }
 
 /** Only models on the ministry's list pay, while they are no older than the list says. */
@@ -208,9 +208,11 @@ export function servicingCost(car, terms) {
 
 /** Unplanned repairs in the given year of ownership: they grow with age, and distance adds to the wear. */
 export function repairsCost(car, year, terms) {
-  const growth = (car.fuel === "ev" ? terms.repGrowEv : terms.repGrow) * (isPremium(car, terms) ? terms.repPremium : 1);
+  const growth =
+    (car.fuel === "ev" ? terms.repairsGrowthEv : terms.repairsGrowth) *
+    (isPremium(car, terms) ? terms.repairsPremiumFactor : 1);
   const wear = repairsByMileage(terms);
-  return (car.repairs + growth * year * wear) * terms.repMult * SERVICE_PRICE[terms.svcMode].repairs * wear;
+  return (car.repairs + growth * year * wear) * terms.repairsFactor * SERVICE_PRICE[terms.svcMode].repairs * wear;
 }
 
 // a set of four of a mid-range brand and one seasonal change, by wheel size, Ukraine late 2026
@@ -256,7 +258,7 @@ export function tyresCost(car, { km }) {
 
 const MAX_DEPRECIATION = 0.6;
 const VAT = 1.2;
-const MILEAGE_STEP = 10000; // km; mileSens percent is added per step over the usual mileage
+const MILEAGE_STEP = 10000; // km; mileageLossPct percent is added per step over the usual mileage
 const UNDER_USUAL_KM = 0.5; // a smaller mileage saves half of what the same extra mileage takes
 
 const ageOf = (car, { year }) => Math.max(year - car.year, 0);
@@ -265,9 +267,9 @@ const ageOf = (car, { year }) => Math.max(year - car.year, 0);
 const isNew = (car, terms) => ageOf(car, terms) === 0 && car.newPrice > 0;
 
 /** The share of its value the car loses per year at the visitor's mileage. */
-export function depreciationRate(car, { km, refKm, mileSens }) {
-  const extraSteps = (km - refKm) / MILEAGE_STEP;
-  const byMileage = fraction(mileSens) * extraSteps * (extraSteps < 0 ? UNDER_USUAL_KM : 1);
+export function depreciationRate(car, { km, usualKm, mileageLossPct }) {
+  const extraSteps = (km - usualKm) / MILEAGE_STEP;
+  const byMileage = fraction(mileageLossPct) * extraSteps * (extraSteps < 0 ? UNDER_USUAL_KM : 1);
   return limit(fraction(car.depreciation) + byMileage, 0, MAX_DEPRECIATION);
 }
 
@@ -281,12 +283,12 @@ export function pensionLevy(car, terms) {
   if (car.fuel === "ev" || !isNew(car, terms)) return 0;
   const price = car.price / VAT;
   const band = terms.pensionUah.filter((threshold) => price * terms.uahRate > threshold).length;
-  return percentOf(terms.pensionPct[band], price);
+  return percentOf(terms.pensionLevyPct[band], price);
 }
 
 function buyingCost(car, terms) {
   const chargesAtHome = car.fuel === "ev" || car.fuel === "phev"; // needs a home charger
-  return (chargesAtHome ? terms.swapEv : terms.swapIce) + pensionLevy(car, terms) + lpgInstallCost(car, terms);
+  return (chargesAtHome ? terms.buyingCostEv : terms.buyingCost) + pensionLevy(car, terms) + lpgInstallCost(car, terms);
 }
 
 // ---- the whole sum ----
@@ -294,8 +296,8 @@ function buyingCost(car, terms) {
 /** What differs from year to year, as yearly sums. The last period may be a part of a year (length below 1). */
 function ownershipPeriods(car, terms) {
   const usualRate = depreciationRate(car, terms);
-  const firstRate = isNew(car, terms) ? Math.max(usualRate, fraction(terms.newFirst)) : usualRate;
-  const scrap = Math.min(car.price, terms.minValue);
+  const firstRate = isNew(car, terms) ? Math.max(usualRate, fraction(terms.newCarLossPct)) : usualRate;
+  const scrap = Math.min(car.price, terms.scrapValue);
   const age = ageOf(car, terms);
   const periods = [];
   let start = car.price;
@@ -309,7 +311,7 @@ function ownershipPeriods(car, terms) {
       repairs: repairsCost(car, year, terms),
       casco: cascoCost(value, terms),
       luxuryTax: luxuryTax(car, age + year, terms),
-      lostIncome: percentOf(terms.rate, value) // what the money in the car could have earned
+      lostIncome: percentOf(terms.depositPct, value) // what the money in the car could have earned
     });
     start = end;
   }
@@ -344,7 +346,7 @@ export function ownershipCost(car, terms) {
   const tax = perYear("luxuryTax");
   const endValue = periods.at(-1).end;
   const buying = buyingCost(car, terms);
-  const selling = percentOf(terms.sellPct, endValue); // haggling or a dealer's margin
+  const selling = percentOf(terms.sellingPct, endValue); // haggling or a dealer's margin
 
   const parts = {
     energy: steady.energy,
@@ -397,7 +399,7 @@ const EXAMPLE_CAR = { price: 10000, depreciation: 8, use: 7, size: "compact", ye
 export function exampleCosts(terms) {
   const { km, years, servicing, fuelPrice, lpgPrice } = terms;
   const { price, depreciation, use, size } = EXAMPLE_CAR;
-  const periods = ownershipPeriods(EXAMPLE_CAR, { ...terms, km: terms.refKm });
+  const periods = ownershipPeriods(EXAMPLE_CAR, { ...terms, km: terms.usualKm });
   const endValue = periods.at(-1).end;
   const priceNextYear = price - percentOf(depreciation, price);
   const servicingPrice = servicing[size] * servicingByMileage(terms);
@@ -408,14 +410,14 @@ export function exampleCosts(terms) {
     lost: price - endValue,
     lostPerYear: (price - endValue) / years,
     lostIncome: averageOf(periods, "lostIncome", years),
-    fullLostIncome: percentOf(terms.rate, price),
+    fullLostIncome: percentOf(terms.depositPct, price),
     fuel: ((km * use) / RATED_KM) * fuelPrice,
-    casco: percentOf(terms.kaskoPct, average(price, priceNextYear)),
+    casco: percentOf(terms.cascoFullPct, average(price, priceNextYear)),
     servicing: servicingPrice,
     servicingPremium: servicingPrice * servicing.premium,
     tyreSet: set,
     tyreWear: tyreWearCost(set, TYRE_LIFE_KM.usual, km),
     tyreChanges: TYRE_CHANGES * change,
-    lpgSaving: 1 - ((1 + fraction(terms.gboUse)) * lpgPrice) / fuelPrice
+    lpgSaving: 1 - ((1 + fraction(terms.lpgExtraUsePct)) * lpgPrice) / fuelPrice
   };
 }

@@ -46,13 +46,22 @@ describe("settings snapshot the expectations are calculated from", () => {
   it("default settings", () => {
     const s = terms();
     assert.equal(NOW, 2026);
-    assert.deepEqual([s.km, s.years, s.refKm, s.cityShare, s.homeShare, s.night], [15000, 3, 15000, 50, 60, 1]);
+    assert.deepEqual([s.km, s.years, s.usualKm, s.cityShare, s.homeShare, s.night], [15000, 3, 15000, 50, 60, 1]);
     assert.deepEqual(
-      [s.fuelPrice, s.dieselPrice, s.lpgPrice, s.elecPrice, s.pubPrice, s.nightFactor],
+      [s.fuelPrice, s.dieselPrice, s.lpgPrice, s.elecPrice, s.pubPrice, s.nightPriceFactor],
       [1.73, 2.01, 1.29, 0.095, 0.53, 0.5]
     );
     assert.deepEqual(
-      [s.rate, s.swapIce, s.swapEv, s.sellPct, s.parkMonth, s.evExtra, s.dieselReal, s.phevReal],
+      [
+        s.depositPct,
+        s.buyingCost,
+        s.buyingCostEv,
+        s.sellingPct,
+        s.parkMonth,
+        s.evExtraUsePct,
+        s.dieselExtraUsePct,
+        s.phevRealFactor
+      ],
       [4.5, 500, 1000, 3, 25, 18, 12, 0.75]
     );
   });
@@ -377,7 +386,7 @@ describe("lost income from the money", () => {
       "3 years"
     );
   });
-  it("a 0% rate gives zero", () => assert.equal(calc({}, { rate: 0 }).lostIncome, 0));
+  it("a 0% rate gives zero", () => assert.equal(calc({}, { depositPct: 0 }).lostIncome, 0));
 });
 
 describe("one-off costs", () => {
@@ -392,7 +401,7 @@ describe("one-off costs", () => {
     assert.equal(calc({ fuel: "phev", electricUse: 18, electricShare: 50 }).buying, 1000);
     assert.equal(calc({ fuel: "hybrid" }).buying, 500);
   });
-  it("without selling costs", () => assert.equal(calc({}, { sellPct: 0 }).selling, 0));
+  it("without selling costs", () => assert.equal(calc({}, { sellingPct: 0 }).selling, 0));
   it("pension levy for a new car: 3% / 4% / 5% of the price without VAT at thresholds of 165 and 290 subsistence minimums", () => {
     const levy = (v) => calc({ year: NOW, price: v, newPrice: v }).pensionLevy;
     // $12 000 / 1.2 = $10 000 = 453 300 UAH ≤ 549 120 → 3%

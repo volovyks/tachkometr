@@ -9,17 +9,15 @@ function lawOfYear(byYear, year) {
 
 /** Everything is in dollars, except osagoUah and pensionUah, which are compared with sums in hryvnias. */
 export function readDefaults(json, today = new Date()) {
-  const { law, estimateRules, currency } = json;
+  const { law, currency } = json;
   const uahRate = currency.rates.UAH;
   const { livingWageUah } = lawOfYear(law.byYear, today.getFullYear());
   return {
-    // what a visitor can change; a plug-in hybrid's electric share is worked out for each car until it is set
+    // what a visitor can change, by the names saved in browsers and shared links; a plug-in hybrid's electric share is worked out for each car until it is set
     settings: { ...json.settings, phevEl: -1 },
     // what is the same for everyone
     tariffs: {
-      ...json.builtIn,
-      servicing: estimateRules.servicing,
-      osagoUah: estimateRules.osagoUah,
+      ...json.tariffs,
       luxTax: Math.round(law.luxTaxUah / uahRate),
       pensionUah: law.pensionLivingWages.map((wages) => wages * livingWageUah),
       uahRate,

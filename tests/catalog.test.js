@@ -79,8 +79,8 @@ describe("every car with different settings", () => {
     { cityShare: 100 },
     { cityShare: 0 },
     { night: 0 },
-    { rate: 0 },
-    { sellPct: 0 }
+    { depositPct: 0 },
+    { sellingPct: 0 }
   ];
   for (const changes of SETTINGS) {
     const terms = termsWith(changes);
@@ -122,7 +122,8 @@ describe("direction of each setting's effect (for every car)", () => {
 
   it("more mileage costs more", () => compare({ km: 10000 }, { km: 20000 }, "total", grows));
   it("longer ownership means fewer one-off costs per year", () => compare({ years: 6 }, { years: 2 }, "oneOff", grows));
-  it("a higher deposit rate means more lost income", () => compare({ rate: 3 }, { rate: 8 }, "lostIncome", grows));
+  it("a higher deposit rate means more lost income", () =>
+    compare({ depositPct: 3 }, { depositPct: 8 }, "lostIncome", grows));
   it("comprehensive insurance adds costs", () => {
     compare({ kasko: CASCO.none }, { kasko: CASCO.mini }, "total", grows);
     compare({ kasko: CASCO.none }, { kasko: CASCO.full }, "total", grows);
