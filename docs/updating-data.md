@@ -1,98 +1,66 @@
-# Updating TachkoMetr data
+# Updating the data
 
-After any change to the data or the calculation:
+After any change: `make build && make check`. The checks warn when prices or the luxury tax list are old.
 
-```
-python3 scripts/build_cars.py      # if anything changed in data/catalog/
-python3 scripts/validate_data.py   # format, units and links against data/schema.json (described in data/SCHEMA.md)
-node --test "tests/*.test.js"       # calculation tests (see tests/README.md)
-```
+| When | What | How |
+|---|---|---|
+| daily | fuel prices, exchange rates | by itself |
+| monthly | electricity | `set_prices.py` |
+| 1 January | amounts from laws | `law.byYear` in `defaults.json` |
+| by 1 February | the luxury tax list | `lux_tax_import.py` |
+| when prices age | car prices | `ria_prices.py` |
 
-GitHub runs the same checks itself on every push and PR (`.github/workflows/check.yml`).
-The tests print a warning if fuel prices are older than 45 days or the luxury tax list is from last year.
+## How money is kept
 
-## Every day, by itself: fuel prices and exchange rates
+The site counts in dollars. What is paid in hryvnias (fuel, electricity, compulsory insurance, the luxury tax, the pension levy bands) keeps its hryvnia amount in `site/defaults.json` and is converted at the rate of the day. Car prices, servicing and repairs are in dollars.
 
-A-95, diesel and LPG come from several sources once a day (`.github/workflows/fuel-prices.yml`, `scripts/fuel_prices.py`):
-the average across Ukraine from Minfin's index, from Consulting Group A-95 (published by 24 Канал) and, as a spare, from AUTO.RIA.
-Per fuel the price is the median of the sane readings; a reading that moved more than 15% from the last known price is dropped
-unless two sources show the same move. A source that is down gives a warning in the run, and the others are enough; if none gives anything,
-the run is red and the site keeps the last good prices. The result is the `fuel-prices` artifact, not a commit: the site builds
-(production and dev) put it over `site/defaults.json`, together with `pricesDate` and the numbers in `pricesNote`.
+What every key means: [data/SCHEMA.md](../data/SCHEMA.md).
 
-The official NBU dollar and euro rates come in the same run: from the NBU API and, as a spare, from PrivatBank's API, which repeats the NBU rate.
-A rate that moved more than 5% from the last known one is dropped unless both sources show the same move; if none is left, the last known rate stays.
-The rates have their own date (`currency.date`). If only fuel or only the rates have no source, the other is still updated, and the run is red.
+## Daily, by itself
 
-The site calculates in dollars. Car prices, repairs and servicing are dollar amounts. What is paid in hryvnias (fuel, electricity, compulsory
-insurance, the luxury tax, the pension levy bands) keeps its hryvnia amount in `defaults.json` and is converted at the rate of the day.
+`fuel-prices.yml` runs `scripts/fuel_prices.py`. Fuel is the median of Minfin, Consulting Group A-95 and AUTO.RIA; the rates are from the NBU, with PrivatBank as a spare. A jump over 15% for fuel or 5% for a rate counts only when two sources show it. When no source answers, the run is red and the last good numbers stay.
 
-`updated` (the reference year for car age) and the hryvnia prices of electricity are not touched: they stay manual, below.
-If you set newer prices or rates by hand with `set_prices.py`, they win until the daily ones are newer.
+The result is an artifact, not a commit: the deploys put it over `defaults.json`. Numbers set by hand win until the daily ones are newer.
 
-## By hand: electricity (check monthly), or fuel and exchange rates if the daily run is broken
-
-One command; prices in hryvnias, as at the filling station:
+## Electricity, or everything if the daily run is broken
 
 ```
-python3 scripts/set_prices.py --show                                   # what is there now
+python3 scripts/set_prices.py --show
 python3 scripts/set_prices.py --date 2027-01-15 --nbu --a95 79 --diesel 92 --lpg 57
 ```
 
-`--nbu` takes the dollar and euro rates from the NBU API for that date (needs access to bank.gov.ua; otherwise `--usd 44.8 --eur 48.1`).
-Prices not given stay the same in hryvnias (`pricesUah` in `site/defaults.json`). The script updates `updated`,
-the rates and the price note; the date on the site («станом на…», «Ціни в Україні на…») comes from there too.
+Prices are in hryvnias; what is not given stays. `--nbu` takes the rates from the NBU, or give them: `--usd 44.8 --eur 48.1`.
+The home tariff of 4.32 UAH is fixed until 30 April 2027: check it in May. Fast stations: the average of the networks.
 
-Where to get them: average filling station prices at minfin.com.ua/ua/markets/fuel; home electricity at 4.32 UAH/kWh
-is fixed until 30 April 2027 (check in May); fast chargers, the average across networks.
+## 1 January
 
-## 1 January: amounts from laws
+The site takes the row of `law.byYear` for the current year by itself; the row has to exist:
 
-Nothing breaks by itself: car age is counted from the year in `updated`, not from today's date,
-so December prices and the age "as of December" stay consistent.
+- `livingWageUah`: the subsistence minimum for able-bodied persons (State Budget Law);
+- `minWageUah`: the minimum wage.
 
-The site switches to the new year's `law.byYear` row by itself (the pension levy thresholds). The row only has to exist:
-- `livingWageUah`: the subsistence minimum for able-bodied persons on 1 January (State Budget Law);
-- `minWageUah`: the minimum wage on 1 January (the luxury tax list threshold = 375 minimum wages).
+Check too: the luxury tax rate (`law.luxTaxUah`), the pension levy exemption of electric cars, the average prices of compulsory insurance (`tariffs.osagoUah`).
 
-Check at the same time:
-- the luxury tax rate (`law.luxTaxUah`, art. 267 of the Tax Code, now 25,000 UAH);
-- the EV exemption from the pension levy (currently without an end date);
-- the compulsory motor insurance (OSAGO) rates in hryvnias (`tariffs.osagoUah`, average prices in Ukraine; the market is free, they change without a date).
+The age of a car is counted from the year of `updated`, not from today, so December prices and ages stay together. `set_prices.py` changes `updated`: do it in a new year together with new car prices, and add new cars (rows with `new_price_usd`) of that model year.
 
 ## By 1 February: the luxury tax list
 
-The Ministry of Economy publishes the new list (me.gov.ua, «Перелік легкових автомобілів, які підлягають
-оподаткуванню транспортним податком у РРРР році», xlsx).
-1. Save the table as CSV with the columns `brand,model,max_age,volume,fuel` (values as in the list; «до N років» → `max_age` N) and convert it to our codes: `python3 scripts/lux_tax_import.py list.csv YYYY` → `data/catalog/lux_tax_YYYY.csv`.
-2. In `site/defaults.json`: `law.luxListYear` = YYYY.
-3. Hand-entered cars: compare `lux_tax_max_age` in `data/catalog/engines.csv` with the new list.
-   `build_cars.py` matches the estimated ones («оцінено за класом», estimated by class) against the list by itself.
-4. `python3 scripts/build_cars.py && node --test "tests/*.test.js"`.
+The Ministry of Economy publishes it on me.gov.ua: «Перелік легкових автомобілів, які підлягають оподаткуванню транспортним податком».
+
+1. Save it as CSV with the columns `brand,model,max_age,volume,fuel` («до N років» is `max_age` N).
+2. `python3 scripts/lux_tax_import.py list.csv YYYY`
+3. Set `law.luxListYear` in `defaults.json`.
+4. Compare `lux_tax_max_age` in `data/catalog/engines.csv` with the list for the cars entered by hand; the estimated ones are matched by the build.
 
 ## Car prices from AUTO.RIA
 
 ```
-python3 scripts/ria_prices.py --budget 1000      # fetch the stale ones (older than 30 days) and rebuild everything
-python3 scripts/ria_prices.py --offline          # no requests: apply what is already in the cache
-python3 scripts/ria_prices.py --budget 300 --dry-run
+python3 scripts/ria_prices.py --budget 1000              # fetch prices older than 30 days, rebuild, test
+python3 scripts/ria_prices.py --budget 300 --dry-run     # only show
+python3 scripts/ria_prices.py --offline                  # apply what is in the cache
 ```
 
-`build_cars.py` then spreads the AUTO.RIA median by engine power (price ~ power^0.45, `split_by_power`) and keeps depreciation within
-±1 point for one model, year and fuel (`even_depreciation`): the catalog layers keep the original numbers, `site/cars.csv` gets the results.
-
-Needs `RIA_API_KEY`; the cache is `/mnt/project-files/ria-cache` (the `RIA_CACHE` variable). The script updates only rows
-whose price already comes from AUTO.RIA (≈11 thousand, `price_source` in ownership.csv): the median of the model's listings by year and fuel,
-from 5 listings. It does not apply changes over 40%, but lists them for a manual check. Then it runs
-`ria_new_years.py` (new years, smoothing inversions), `build_cars.py` and the tests by itself. Hand-entered rows (≈6 thousand, AMG, RS,
-Performance and so on) are checked separately: the model median is too low for them.
-
-The RIA plan has a request limit (in December 2026 it ran out after ≈11 thousand). A full update is ≈4,100 requests;
-an interrupted run continues from the cache.
-
-## A new reference year
-
-Car prices and the reference year go together:
-when prices are rebuilt in a new year, set `updated` to the new year (with `set_prices.py`).
-Then last year's cars become a year old, and new cars from the showroom (rows with `new_price_usd` of the current year)
-need to be added for the new model year, otherwise the site will have no "new" cars.
+- It needs `RIA_API_KEY`. The cache (`RIA_CACHE`) and the logs (`RIA_PRICE_CHECK`) are in `/mnt/project-files` unless you set other folders.
+- A full update is about 4,100 requests; an interrupted run continues from the cache.
+- It touches only rows whose price came from AUTO.RIA. Changes over 40% are listed for a check by hand, not applied.
+- `build_cars.py` then spreads a model's median price by engine power and evens out depreciation: `split_by_power` and `even_depreciation`.

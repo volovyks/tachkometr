@@ -4,7 +4,7 @@
 node --test "tests/*.test.js"
 ```
 
-They need only Node 22+, no `npm install`. The calculation of the site (`site/js/logic/`) does not know about the page, so the tests import the same modules that run on the site. GitHub runs them on every push and PR (`.github/workflows/check.yml`). The browser checks are separate: [ui/README.md](ui/README.md).
+Node 22+ is enough, nothing to install. The tests import the modules that run on the site. The browser is tested separately: [ui/README.md](ui/README.md).
 
 ## What is where
 

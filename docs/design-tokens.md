@@ -1,19 +1,22 @@
 # Design tokens
 
-All colours, radii, font sizes and the control height are variables in `site/css/tokens.css`. In new CSS use the variable, not a number:
+Colours, sizes, layers and times are variables in `site/css/tokens.css`. New CSS uses a variable, not a number.
 
 | What | Variables |
 |---|---|
-| Background, text, lines | `--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--field`, `--field-border`, `--track` |
-| Accent (gold) | `--accent`, `--accent-soft`, text on gold: `--on-accent` |
-| Header | `--brand-bg`, `--brand-ink`, `--brand-strong`, `--brand-muted`, `--brand-gold` (= `--accent`), `--brand-outline`, `--brand-hover` |
-| Best value in a comparison row | `--good` |
-| Cost parts, fuels, cars on charts | `--seg-*`, `--f-*`, `--c1`…`--c12` |
-| Radii | `--r-xs` 4px (small marks), `--r-sm` 6px, `--r-md` 8px (buttons and fields), `--r-lg` 10px (panels), `--r-xl` 14px (large cards), `--r-pill` |
-| Font sizes | `--fs-3xs` .66 · `--fs-2xs` .72 · `--fs-xs` .78 · `--fs-sm` .85 · `--fs-md` .9 · `--fs-lg` .95 · `--fs-base` 1 · `--fs-xl` 1.1 · `--fs-2xl` 1.2 · `--fs-3xl` 1.35 · `--fs-4xl` 1.55 · `--fs-5xl` 2 (rem). There are no other rem sizes in the CSS |
-| Shadows | `--shadow-pop` (hints, the filter sheet), `--shadow-modal` (car card, tour) |
-| Height of fields and toggles | `--control-h` |
-| Buttons | four looks: outlined `.btn`, light `.btn.primary`, gold (the main action of a screen: `.shareb`, `.cmpb`, `.tour-go`) and a text link (`.linkb` and relatives). A new button joins one of the lists at the top of the CSS instead of getting its own colours |
-| Focus ring | `--focus-ring` (one for the whole site, set in `:focus-visible`) |
+| Background and text | `--bg`, `--surface`, `--raised`, `--backdrop`, `--ink`, `--ink-soft`, `--muted` |
+| Lines and fields | `--line`, `--grid`, `--field`, `--field-border`, `--track`, `--control-h` |
+| Gold | `--accent`, `--accent-soft`, `--accent-faint`; text on it `--on-accent` |
+| Header | `--brand-*` |
+| Data | cost parts `--seg-*`, fuels `--f-*`, cars on charts `--c1`…`--c12`, the best value `--good` |
+| Radii | `--r-xs` marks, `--r-sm`, `--r-md` buttons and fields, `--r-lg` panels, `--r-xl` cards, `--r-pill` |
+| Font sizes | `--fs-2xs` (12px, the smallest) … `--fs-base` (16px) … `--fs-5xl` |
+| Touch targets | `--tap-lg` main controls, `--tap-md` ordinary, `--tap-sm` small ones that stand apart |
+| Layers | `--z-*`, listed from the bottom up |
+| Shadows, focus, motion | `--shadow-pop`, `--shadow-modal`, `--focus-ring`, `--time-fast` |
 
-`tests/typography.test.js` checks that the CSS uses only these font sizes.
+**Buttons** come in four looks: outlined `.btn`, light `.btn.primary`, gold for the one main action of a screen, a text link `.linkb`. A new button takes one of them.
+
+**Screen widths** in `@media` cannot be variables. The two that matter are 699px (phone) and 899px (the filters are a sheet); the full list is at the top of `tokens.css`.
+
+`tests/typography.test.js` keeps every font size a token of at least 12px.
