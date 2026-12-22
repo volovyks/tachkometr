@@ -2414,12 +2414,71 @@ summary h2 > .i.hi,
     display: none;
   }
 }
-.list li.starred {
+/* the cars chosen for the comparison: a panel like the others on the site, told apart by a gold edge. Its last row is the
+   button to «Порівняння»: the same width and the same lines as the cars above it */
+.picked {
+  margin: 0.4rem 0 1rem;
+  border: 1px solid var(--accent-soft);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+.picked h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  font-size: var(--fs-md);
+  font-weight: 650;
+}
+.picked h3 .i {
+  color: var(--accent);
+}
+.picked h3 b {
+  color: var(--muted);
+  font-weight: 400;
+}
+.picked .list {
+  margin: 0;
+}
+.picked .list li {
   grid-template-columns: minmax(0, 1fr) auto auto;
-  background: rgba(233, 185, 58, 0.07);
-  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  padding: 0.3rem 0.4rem;
+}
+.lgo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  border-top: 1px solid var(--accent-soft);
+  background: rgba(233, 185, 58, 0.12);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-size: var(--fs-base);
+  font-weight: 650;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .lgo:hover {
+    background: rgba(233, 185, 58, 0.2);
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+}
+.lgo:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -3px;
+  border-radius: var(--r-lg);
 }
 @media (max-width: 899px) {
+  /* a little wider than the list, so its rows line up with the models below and the names keep their room */
+  .picked {
+    margin-inline: -0.45rem;
+  }
   /* room for the name: ✕ stands close to the edge, and the chart colour of the car stays on «Порівняння» */
   .list li.starred .rmx {
     margin-left: -0.3rem;
@@ -2446,38 +2505,6 @@ summary h2 > .i.hi,
 .list li.lsep:first-child {
   padding-top: 0.2rem;
 }
-/* «До порівняння» under the starred cars: opens the «Порівняння» tab. Gold outline, not gold fill: on the card the
-   filled button with the same words adds a car, this one only leads to the ones already added */
-.list li.lgo {
-  display: block;
-  padding: 0.6rem 0 0.4rem;
-}
-.lgo .btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  width: 100%;
-  min-height: 44px;
-  border-color: var(--accent);
-  font-size: var(--fs-base);
-  font-weight: 600;
-}
-.lgo .btn .i {
-  color: var(--accent);
-}
-.lgo .btn .i:first-child {
-  width: 1.3em;
-  height: 1.3em;
-}
-@media (min-width: 900px) {
-  .lgo .btn {
-    width: auto;
-    min-height: 40px;
-    padding: 0.4rem 1.1rem;
-  }
-}
-
 .vpicker {
   margin: 0.2rem 0 0.8rem;
   padding: 0.6rem 0.7rem 0.2rem;
