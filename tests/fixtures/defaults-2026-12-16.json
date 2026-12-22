@@ -33,6 +33,7 @@
   "repMult": 0.85,
   "depStep": 0.3,
   "depFloor": 5,
+  "minValue": 400,
   "gboCost": 550,
   "gboUse": 20,
   "newFirst": 16,

@@ -312,6 +312,7 @@ site/defaults.json: default settings, fuel prices, exchange rates, amounts from 
 | `builtIn.phevReal` | number | multiplier | 0…1 | Real share of PHEV driving on electricity relative to the official figure |
 | `builtIn.kaskoMini` | number | $ per year | 0…5000 |  |
 | `builtIn.kaskoPct` | number | % of price per year | 0…20 |  |
+| `builtIn.minValue` | number | $ | 0…5000 | The lowest value of an old car (scrap and parts, our estimate) |
 | `builtIn.repGrow` | number | $ per year per year of age | 0…500 | Growth of repairs with age |
 | `builtIn.repGrowEv` | number | $ per year per year of age | 0…500 | The same for electric cars |
 | `builtIn.repPremium` | number | multiplier | 1…5 | Growth of repairs for premium brands (estimateRules.servicing.premiumBrands) |

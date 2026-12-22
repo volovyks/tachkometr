@@ -248,6 +248,12 @@ describe("depreciation", () => {
     const rates = [0.06, 0.057, 0.054, 0.051, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05];
     close(calc({dep: 6}, {years: 10}).endValue, rates.reduce((v, d) => v * (1 - d), 10000), "10 years, 6%");
   });
+  it("never below $400; a car cheaper than that keeps its price", () => {
+    const old = calc({value: 1000, dep: 15}, {years: 10, km: 100000});
+    assert.equal(old.endValue, 400);
+    assert.equal(calc({value: 300}, {years: 10}).endValue, 300);
+    close(old.cash.at(-1) - old.back, old.total * old.N, "money and total agree");
+  });
   it("a car that loses value slower than 5% loses it evenly", () => close(calc({dep: 4}, {years: 10}).endValue, 10000 * Math.pow(0.96, 10), "4% × 10 years"));
   it("more mileage: +2 p.p. per every 10,000 km over 15,000; less: −1 p.p.", () => {
     close(calc({}, {km: 25000}).d0, 12, "25,000 km");

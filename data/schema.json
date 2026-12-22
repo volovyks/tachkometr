@@ -222,6 +222,7 @@
       "builtIn.phevReal": {"type": "number", "unit": "multiplier", "min": 0, "max": 1, "desc": "Real share of PHEV driving on electricity relative to the official figure"},
       "builtIn.kaskoMini": {"type": "number", "unit": "$ per year", "min": 0, "max": 5000},
       "builtIn.kaskoPct": {"type": "number", "unit": "% of price per year", "min": 0, "max": 20},
+      "builtIn.minValue": {"type": "number", "unit": "$", "min": 0, "max": 5000, "desc": "The lowest value of an old car (scrap and parts, our estimate)"},
       "builtIn.repGrow": {"type": "number", "unit": "$ per year per year of age", "min": 0, "max": 500, "desc": "Growth of repairs with age"},
       "builtIn.repGrowEv": {"type": "number", "unit": "$ per year per year of age", "min": 0, "max": 500, "desc": "The same for electric cars"},
       "builtIn.repPremium": {"type": "number", "unit": "multiplier", "min": 1, "max": 5, "desc": "Growth of repairs for premium brands (estimateRules.servicing.premiumBrands)"},

@@ -933,6 +933,7 @@
       luxMin: 71500,
       depStep: 0.3,
       depFloor: 5,
+      minValue: 400, // what a car is worth at the very least: metal and parts
       gboCost: 550,
       gboCostDI: 1100,
       gboService: 30,
@@ -2344,6 +2345,7 @@
       tyreUp: money(60000),
       kaskoMini: money(sh.kaskoMini),
       repGrow: money(sh.repGrow),
+      minValue: money(sh.minValue),
       repGrowEv: money(sh.repGrowEv),
       repGrowPrem: money(sh.repGrow * sh.repPremium),
       repPct: String(Math.round(sh.repMult * 100)),
@@ -3799,6 +3801,11 @@
     function repAt(t) {
       return (c.rep + repGrow * t) * Math.max(s.repMult, 0) * svcM[1] * repKm(k);
     }
+    // the value after a year (or its part f), never below the scrap price; a car already cheaper than that keeps its price
+    var scrap = Math.min(c.value, s.minValue);
+    function aged(v0, t, f) {
+      return Math.max(v0 * Math.pow(1 - rateY(t), f), scrap);
+    }
     function kaskoAt(a, b) {
       return +s.kasko === 1 ? s.kaskoMini : +s.kasko === 2 ? (((a + b) / 2) * s.kaskoPct) / 100 : 0;
     }
@@ -3809,7 +3816,7 @@
       repSum = 0;
     for (var t = 0; t < N; t++) {
       var fr = Math.min(1, N - t),
-        nv = v * Math.pow(1 - rateY(t), fr);
+        nv = aged(v, t, fr);
       oppSum += ((v + nv) / 2) * r * fr;
       taxSum += taxAt(t) * fr;
       kaskoSum += kaskoAt(v, nv) * fr;
@@ -3835,7 +3842,7 @@
       w = c.value,
       acc = swap;
     for (var y = 0; y < HORIZON; y++) {
-      var nw = w * (1 - rateY(y));
+      var nw = aged(w, y, 1);
       acc += energy + fixed + taxAt(y) + kaskoAt(w, nw) + repAt(y) + (w - nw) + ((w + nw) / 2) * r;
       cum.push(acc + ((s.sellPct || 0) / 100) * nw);
       w = nw;
@@ -3848,7 +3855,7 @@
       cw = c.value;
     for (var y2 = 0; y2 < N; y2++) {
       var f2 = Math.min(1, N - y2),
-        cn = cw * Math.pow(1 - rateY(y2), f2);
+        cn = aged(cw, y2, f2);
       cash.push(
         cash[cash.length - 1] + (energy + fixed + taxAt(y2) + kaskoAt(cw, cn) + repAt(y2) + ((cw + cn) / 2) * r) * f2
       );
