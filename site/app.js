@@ -2820,6 +2820,14 @@
     var k = (n * rate()) / 1000;
     return k >= 100 ? String(Math.round(k)) : k.toFixed(1).replace(".", ",");
   }
+  // the cost under a year's bar, for the chosen period: in thousands, but a month in dollars or euros in full
+  // (thousands would round every year to the same «0,2»)
+  function costFull() {
+    return perN() === 12 && cur() !== "UAH";
+  }
+  function costNum(n) {
+    return costFull() ? fmt((n / 12) * rate()) : kNum(n / perN());
+  }
   function pickerHtml(c) {
     var all = modelCars(c);
     if (pickModel !== modelKey(c)) {
@@ -2837,7 +2845,8 @@
     var hiddenN = all.length - pool.length;
     var html = "",
       prev = [],
-      kUnit = cur() === "UAH" ? "тис. грн" : "тис. " + CUR_SYM[cur()];
+      kUnit = cur() === "UAH" ? "тис. грн" : "тис. " + CUR_SYM[cur()],
+      costUnit = costFull() ? CUR_SYM[cur()] : kUnit;
     PICK_DIMS.forEach(function (d) {
       var allVals = {};
       pool.forEach(function (o) {
@@ -2929,9 +2938,9 @@
                 '%"></i></b><span>' +
                 (vals.length > 8 ? "’" + String(v).slice(2) : esc(v)) +
                 "</span><em>" +
-                esc(kNum(tot[i])) +
+                esc(costNum(tot[i])) +
                 '<span class="sr"> ' +
-                esc(kUnit) +
+                esc(costUnit) +
                 " " +
                 perW() +
                 (tot[i] === lo ? ", найдешевший у володінні" : "") +
@@ -3829,6 +3838,7 @@
       back: back,
       N: N,
       energy: energy,
+      energyPerKm: energyPerKm,
       other: other,
       svc: svc,
       fees: fees,
@@ -5356,7 +5366,7 @@
             "%;background:" +
             sg.c +
             '" data-tip="' +
-            esc(label(c) + "\n" + sg.name + ": " + money(x[sg.k])) +
+            esc(label(c) + "\n" + sg.name + ": " + pm(x[sg.k]) + " " + perW()) +
             '"></i>'
           );
         }).join("");
@@ -6171,12 +6181,13 @@
     {
       k: "eco",
       name: "Економність",
+      // per 100 km, not per year: at 0 km a year every car would score the same
       val: function (c, r) {
-        return r[c.id].energy;
+        return r[c.id].energyPerKm * 100;
       },
       hi: false,
       fmt: function (v) {
-        return pm(v) + " на пальне/зарядку " + perW();
+        return money(v, cur() === "UAH" ? 0 : 2) + " на пальне/зарядку на 100 км";
       }
     },
     {
@@ -8678,7 +8689,7 @@
   }
   // at the mileage in the settings, as the card; parts below zero count as zero (as on the model pages)
   function monthOf(c) {
-    var km = +state.shared.km || 15000,
+    var km = Math.max(+state.shared.km || 0, 0),
       x = calc(c, km),
       mo = function (k) {
         return Math.max(x[k], 0) / 12;

@@ -36,6 +36,16 @@ describe("fuel and charging", () => {
     const r = calc({}, {km: -5000});
     assert.equal(r.energy, 0); assert.equal(r.perKm, null);
   });
+  it("0 km: no fuel cost, but the cost per km of fuel stays known", () => {
+    const r = calc({}, {km: 0});
+    assert.equal(r.energy, 0); close(r.energyPerKm * 100, 7 * 1.73, "per 100 km");
+  });
+  it("0 km: the shared message counts 0 km, not the default mileage", () => {
+    const c = m.byId("octavia") || m.cars[0];
+    const msg = km => m.with({km}, () => m.api.shareCarText(c));
+    assert.match(msg(0), /при 0 км на рік/);
+    assert.notEqual(msg(0).match(/≈[^≈]*?(?:місяць|рік)/)[0], msg(15000).match(/≈[^≈]*?(?:місяць|рік)/)[0]);
+  });
   it("city: petrol +20% in the city, −15% on the highway, linear in between", () => {
     const base = 15000 * 7 * 1.73 / 100;
     close(calc({}, {cityShare: 100}).energy, base * 1.2, "100% city");
