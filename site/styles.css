@@ -4505,6 +4505,14 @@ dialog.details.scrolled .dtbn {
 .cmpbar .cbg:nth-child(2) .segs button {
   flex: 1 1 0;
   min-width: 0;
+  /* equal shares, the number centred: with side padding «10» did not fit its share and slid to the right */
+  padding-inline: 0;
+}
+@media (min-width: 700px) {
+  .cmpbar .cbg:nth-child(1) .segs button,
+  .cmpbar .cbg:nth-child(2) .segs button {
+    min-width: 2.4rem;
+  }
 }
 .cmpbar .cbg:nth-child(1) .segs,
 .cmpbar .cbg:nth-child(2) .segs {
