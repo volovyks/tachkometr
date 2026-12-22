@@ -18,7 +18,7 @@ Node 22+ is enough, nothing to install. The tests import the modules that run on
 | `model-pages.test.js`, `rating.test.js` | The static pages build, their addresses do not change, the sums are the same as in the site's messages. | Live | `scripts/build_*.js` or `site/js/data/links.js` changed |
 | `mark-env.test.js` | The test copy of the site (`scripts/mark_env.py`) does not send visits to the real statistics. | Live | The counter or `mark_env.py` changed |
 | `fuel-prices.test.js` | `scripts/fuel_prices.py`: daily prices over `defaults.json`, the choice of an exchange rate. | Live | The script changed |
-| `typography.test.js` | Every font size is at least 12 px. | CSS | A size that is too small |
+| `styles.test.js` | Every font size is at least 12 px; no rule mixes `::-webkit-` and `::-moz-`. | CSS | A style that is too small or that browsers would drop |
 
 `lib/` is shared code: `frozen.js` (data that never changes), `reference.js` (the drivers and what is compared), `build.js` (builds pages into a temporary folder).
 

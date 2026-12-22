@@ -1,5 +1,6 @@
 // The «Налаштування» tab. A setting stands in a box with data-field="<key>"; a button with data-setting and data-value sets it,
 // also on the comparison, which has the same buttons for the years and the mileage.
+import { THOUSAND } from "../../logic/numbers.js";
 import { changeSettings, currencyRate, defaults, KM_MAX, MONEY_SETTINGS, resetState, state } from "../../store.js";
 import { closeCard, isCardOpen } from "../card/card.js";
 import { showFirstPage } from "../catalog/page.js";
@@ -88,8 +89,6 @@ function drawChoices() {
     );
   }
 }
-
-const THOUSAND = 1000;
 
 /** A mileage of one's own is one more button on the comparison; a press opens the settings, where it is typed. */
 function drawOwnMileage() {

@@ -1,4 +1,5 @@
 // Sums in the chosen currency and period. Inside the site every sum is in US dollars per year.
+import { THOUSAND } from "../logic/numbers.js";
 import { MONTHS_IN_YEAR } from "../logic/cost.js";
 import { currencyRate, state } from "../store.js";
 import { currencySign, formatNumber, NBSP, roundTo, withCurrency } from "./text.js";
@@ -38,7 +39,6 @@ export const readableMoney = (usdPerYear) => roundedMoney(usdPerYear, readableSt
 export const headlineMoney = (usdPerYear) =>
   roundedMoney(usdPerYear, (number) => (isHryvnia() ? HEADLINE_STEP_UAH : readableStep(number)));
 
-const THOUSAND = 1e3;
 const MILLION = 1e6;
 
 /**

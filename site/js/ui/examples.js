@@ -42,6 +42,7 @@ function drivingTexts({ km, usualKm, years, mileage, mileageLossPct }) {
 function energyTexts(current, example) {
   return {
     fuelPrice: money(current.fuelPrice, 2),
+    fuelUse: plainNumber(example.fuelUse),
     fuelCost: money(example.fuel),
     cityPct: percent(ROAD_USE.combustion.city),
     highwayPct: percent(-ROAD_USE.combustion.highway),

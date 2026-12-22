@@ -1,5 +1,6 @@
 // Search in the catalog. Every word must be found somewhere in the car's text; numbers with a unit are limits:
 // «до 6 с», «6–8 с», «від 300 к.с.», «до $20 тис.», «2015–2018», «4x4». A limit reads like the filter it stands for.
+import { THOUSAND } from "./numbers.js";
 import { ALIASES, LINKING_WORDS, STEMS, TRANSLITERATION } from "./search-words.js";
 
 const NUMBER = "(\\d+(?:[.,]\\d+)?)";
@@ -16,7 +17,6 @@ const CURRENCY = "(\\$|usd|дол\\S*|€|eur|євро|евро|грн|uah|гр�
 const THOUSANDS = "(к|k|тис\\S*|тыс\\S*)";
 const PRICE = `(\\$|€)?\\s*(\\d[\\d\\s]*(?:[.,]\\d+)?)\\s*${THOUSANDS}?\\.?\\s*${CURRENCY}?${END}`;
 
-const THOUSAND = 1000;
 const SHORT_WORD = 2; // letters
 
 const YEARS = /\b((?:19|20)\d\d)\s*[-–—]\s*((?:19|20)\d\d)\b/;

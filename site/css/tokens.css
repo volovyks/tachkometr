@@ -91,7 +91,7 @@
   --r-pill: 999px;
   /* type scale: every font-size in the CSS is one of these. Mobile first: nothing under 12px
      (Material 3 body small, Apple caption), labels 13–14, body text 16 (Apple body 17, Material 16).
-     tests/typography.test.js keeps every step at 12px or more. */
+     tests/styles.test.js keeps every step at 12px or more. */
   --fs-2xs: 0.75rem;
   --fs-xs: 0.8125rem;
   --fs-sm: 0.875rem;
