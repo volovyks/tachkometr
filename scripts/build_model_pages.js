@@ -173,7 +173,7 @@ function modelPage(model, models) {
 <h1>${name}: ${typical} на місяць</h1>
 <p class="sent" data-sent hidden>Вам надіслали <b data-sent-name></b>: <strong data-sent-sum></strong> з усім, якщо проїжджати ${km} на рік. <a data-app href="${cardAddress(example)}">Порахувати під себе</a>. Нижче — уся модель.</p>
 <script type="application/json" id="sent-data">${sentVersions(cars)}</script>
-<p class="lead">Типова ${name} ${yearSpan(cars)} коштує власнику <strong>${typical} на місяць</strong> (≈${NBSP}${perYear(typicalCost)} на рік), якщо проїжджати ${km} і володіти ${years}: пальне чи зарядка, страховка, ТО й ремонти, знецінення і недоотриманий дохід від грошей. Залежно від року й версії — від ${perMonth(model.cost.from)} до ${perMonth(model.cost.to)} на місяць.</p>
+<p class="lead">Типова ${name} ${yearSpan(cars)} коштує власнику <strong>${typical} на місяць</strong> (≈${NBSP}${perYear(typicalCost)} на рік), якщо проїжджати ${km} і володіти ${years}, з усіма витратами й втратою ціни. Залежно від року й версії — від ${perMonth(model.cost.from)} до ${perMonth(model.cost.to)} на місяць.</p>
 <div class="kpis">
 <div><span>На місяць, типово</span><b>${typical}</b></div>
 <div><span>За ${years}</span><b>${price(typicalCost * settings.years)}</b></div>
@@ -193,7 +193,7 @@ ${notesBlock(generations)}
 <section>
 <h2>Питання</h2>
 <h3>Скільки коштує утримання ${name} на місяць?</h3>
-<p>Типово ${typical} на місяць, або ≈ ${perYear(typicalCost)} на рік, за ${km} на рік. Сюди входить не лише пальне (${perMonth(cost.energy)} на місяць у прикладі вище), а й страховка, податки, ТО, шини, ремонти і те, на скільки авто дешевшає (${perMonth(cost.depreciation)} на місяць).</p>
+<p>Типово ${typical} на місяць за ${km} на рік. У прикладі вище пальне чи зарядка коштує ${perMonth(cost.energy)} на місяць, знецінення ${perMonth(cost.depreciation)}, решта — страховка, податки, ТО, шини, ремонти й разові витрати.</p>
 <h3>Яка ${name} найдешевша в утриманні?</h3>
 <p>${escapeHtml(cheapest.name)} ${cheapest.year} року: ${perMonth(totalOf(cheapest))} на місяць за ціни ${price(cheapest.price)}.</p>
 </section>

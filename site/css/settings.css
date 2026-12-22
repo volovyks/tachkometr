@@ -257,24 +257,12 @@
   font-size: var(--fs-base);
   margin: 1rem 0 0;
 }
-.how .howsum {
-  margin: 1rem 0 0;
+/* the answer to «what is this number» stands out */
+#how-what {
+  color: var(--ink);
   padding: 0.8rem 1rem;
   border-radius: var(--r-lg);
   background: var(--accent-faint);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  font-size: var(--fs-base);
-  scroll-margin: 5rem;
-}
-.how .howsum ul {
-  margin: 0.4rem 0 0;
-  padding-left: 1.1rem;
-}
-.how .howsum li {
-  margin: 0.15rem 0;
-}
-.how .howsum.flash {
-  animation: howflash 2s ease;
 }
 .how[open] > summary .chev {
   transform: rotate(180deg);
@@ -286,13 +274,13 @@
   color: var(--ink);
   font-weight: 600;
 }
-.how ol.howparts {
+.how ol {
   color: var(--muted);
   font-size: var(--fs-base);
   margin: 0.4rem 0 0;
   padding-left: 1.4rem;
 }
-.how ol.howparts li {
+.how ol li {
   margin: 0.35rem 0;
 }
 .how.panel {
@@ -321,8 +309,7 @@
   font-size: var(--fs-sm);
   text-decoration: none;
 }
-#how > p,
-#how > .howsum {
+#how > p {
   max-width: 82ch;
 }
 .setbar {

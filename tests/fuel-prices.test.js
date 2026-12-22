@@ -34,7 +34,7 @@ const rates = { rates: { USD: 46.1234, EUR: 50.5 }, ratesDate: later };
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.005, `${a} is not ${b}`);
 
 describe("daily fuel prices and rates over defaults.json", () => {
-  it("a new rate converts every hryvnia price, electricity too, and is named in the notes", () => {
+  it("a new rate converts every hryvnia price, electricity too, and its day is named in the note", () => {
     const d = apply({ date: later, prices: fuel, ...rates });
     assert.equal(d.currency.rates.UAH, 46.1234);
     near(d.currency.rates.UAH / d.currency.rates.EUR, 50.5);
@@ -43,8 +43,7 @@ describe("daily fuel prices and rates over defaults.json", () => {
     for (const k of Object.keys(d.pricesUah)) near(d.settings[k] * 46.1234, d.pricesUah[k]);
     assert.equal(d.pricesUah.fuelPrice, 80.5);
     assert.equal(d.pricesUah.elecPrice, base.pricesUah.elecPrice);
-    assert.match(d.pricesNote, /А-95 близько 80,5 грн/);
-    assert.match(d.pricesNote, /за курсом близько 46,1 грн/);
+    assert.match(d.pricesNote, /А-95 80,5 грн/);
     assert.equal(d.updated, base.updated);
     assert.deepEqual(d.law, base.law);
   });

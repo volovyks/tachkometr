@@ -32,7 +32,7 @@ const ICON_SCALE = 1.9;
 
 const estimated = (isEstimated) =>
   isEstimated
-    ? ' <a class="est" href="#how-data" data-howlink="data" title="Ця цифра оцінена за загальним правилом (пальне, вік, марка, двигун), а не розібрана вручну для цієї моделі. Натисніть, щоб дізнатися більше">оцінка</a>'
+    ? ' <a class="est" href="#how-data" data-howlink="data" title="Пораховано за загальним правилом, а не за даними цієї моделі. Натисніть, щоб дізнатися більше">оцінка</a>'
     : "";
 
 // ---- what the cost is made of ----
