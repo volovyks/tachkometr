@@ -14,14 +14,14 @@ async function stubCounter(page, { late = false, share = false } = {}) {
     window.__gc = [];
     window.goatcounter = late ? {} : { count: (v) => window.__gc.push(v) };
     if (late)
-      // as index.html does on the public site: the script tag is added right after js/main.js
-      document.addEventListener("DOMContentLoaded", () => {
+      // as index.html does on the public site: the script tag is on the page before js/main.js, a module, starts
+      document.addEventListener("readystatechange", () => {
         const s = document.createElement("script");
         s.async = true;
         s.src = "/gc-stub.js";
         s.setAttribute("data-goatcounter", "stub");
         document.body.appendChild(s);
-      });
+      }, { once: true });
     window.__copied = [];
     window.__shared = [];
     Object.defineProperty(navigator, "clipboard", { value: { writeText: (t) => (window.__copied.push(t), Promise.resolve()) }, configurable: true });
