@@ -297,7 +297,7 @@ site/defaults.json: default settings, fuel prices, exchange rates, amounts from 
 | `pricesRemarks` | object |  |  | Remarks shown after electricity prices in pricesNote; set_prices.py drops a remark when its price changes |
 | `pricesRemarks.*` | text |  |  |  |
 | `tariffs` | object |  |  | Calculation constants the visitor does not change |
-| `tariffs.depositPct` | number | % per year | 0…50 | Deposit yield for lost income |
+| `tariffs.depositPct` | number | % per year | 0…50 | Deposit yield for lost income, compounded yearly on the price of the car |
 | `tariffs.buyingCost` | number | $ once | 0…10000 | One-off buying costs (re-registration, inspection, minor repairs) |
 | `tariffs.buyingCostEv` | number | $ once | 0…10000 | The same for EVs and PHEVs, with home charging |
 | `tariffs.usualKm` | number | km per year | 1000…100000 | Mileage that servicing and repairs are set for |

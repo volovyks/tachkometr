@@ -40,7 +40,7 @@ export const HELP = {
     section: "dep"
   },
   opp: {
-    text: "Дохід, який гроші принесли б на депозиті під {depositPct}%, якби ви не купили авто. Для авто за {price} це ≈{lostIncome} на рік.",
+    text: "Дохід, який гроші принесли б на депозиті під {depositPct}% зі складним відсотком, якби ви не купили авто. За {price} через {years} це ≈{lostIncomeInAll}, або ≈{lostIncome} на рік.",
     section: "opp"
   },
   extra: {

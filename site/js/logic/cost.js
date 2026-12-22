@@ -10,7 +10,7 @@ import { average, sum } from "./numbers.js";
 
 /** Paid from the pocket during the year. */
 export const POCKET_PARTS = ["energy", "upkeep", "fees"];
-/** Not seen: the car gets cheaper, the money in it earns nothing, buying and selling cost once. */
+/** Not seen: the car gets cheaper, the money paid for it earns nothing, buying and selling cost once. */
 export const HIDDEN_PARTS = ["depreciation", "lostIncome", "oneOff"];
 export const COST_PARTS = [...POCKET_PARTS, ...HIDDEN_PARTS];
 
@@ -282,6 +282,15 @@ function valueAfter(value, rate, length, scrap) {
   return Math.max(value * (1 - rate) ** length, scrap);
 }
 
+/**
+ * What the price of the car would have earned on a deposit in a part of the ownership, as a yearly sum. Without the car the
+ * whole price stays on the deposit and the interest is added to it, so every year earns more than the one before.
+ */
+function depositIncome(price, start, length, { depositPct }) {
+  const growth = 1 + fraction(depositPct);
+  return (price * (growth ** (start + length) - growth ** start)) / length;
+}
+
 /** Pension levy on the first registration of a new car: a share of the price without VAT, by price bands in hryvnias. */
 export function pensionLevy(car, terms) {
   if (car.fuel === "ev" || !isNew(car, terms)) return 0;
@@ -315,7 +324,7 @@ function ownershipPeriods(car, terms) {
       repairs: repairsCost(car, year, terms),
       casco: cascoCost(value, terms),
       luxuryTax: luxuryTax(car, age + year, terms),
-      lostIncome: percentOf(terms.depositPct, value) // what the money in the car could have earned
+      lostIncome: depositIncome(car.price, year, length, terms)
     });
     start = end;
   }
@@ -415,6 +424,7 @@ export function exampleCosts(terms) {
     lost: price - endValue,
     lostPerYear: (price - endValue) / years,
     lostIncome: averageOf(periods, "lostIncome", years),
+    lostIncomeInAll: averageOf(periods, "lostIncome", years) * years,
     fuel: ((km * use) / RATED_KM) * fuelPrice,
     servicing: servicingPrice,
     servicingPremium: servicingPrice * servicing.premium,
