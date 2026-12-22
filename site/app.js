@@ -3697,8 +3697,10 @@
     var sh = (Math.min(Math.max(c.evShare, 0), 100) / 100) * s.phevReal;
     return c.range > 0 && km > 0 ? Math.min(sh, (c.range * 0.85 * 365) / km) : sh;
   }
-  function elecBlend(s) {
+  // homeMax: the largest share the car can take at home, when it is driven more than one charge a night allows
+  function elecBlend(s, homeMax) {
     var h = Math.min(Math.max(+s.homeShare, 0), 100) / 100;
+    if (homeMax >= 0) h = Math.min(h, homeMax);
     return h * homePrice(s) + (1 - h) * s.pubPrice;
   }
   // ages are counted from this year: the year of the price data, replaced by defaults.json "updated" when it loads
@@ -3717,7 +3719,8 @@
     var N = s.years > 0 ? s.years : 1,
       r = s.rate / 100,
       km = Math.max(kmOverride === undefined ? s.km : kmOverride, 0);
-    var kwh = elecBlend(s);
+    // an electric car charges at home once a night: what it drives beyond that comes from fast stations
+    var kwh = elecBlend(s, c.fuel === "ev" && c.range > 0 && km > 0 ? (c.range * 0.85 * 365) / km : undefined);
     var price =
       c.fuel === "ev" ? kwh : c.fuel === "diesel" ? s.dieselPrice : c.fuel === "lpg" ? s.lpgPrice : s.fuelPrice;
     var energyPerKm;

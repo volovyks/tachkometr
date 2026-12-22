@@ -67,10 +67,13 @@ describe("direction of each setting's effect (for every car)", () => {
     cmp({kasko: 0}, {kasko: 1}, total, (x, y) => y > x, "mini comprehensive adds nothing");
     cmp({kasko: 0}, {kasko: 2}, total, (x, y) => y > x, "full comprehensive adds nothing");
   });
-  it("more mileage never makes repairs cheaper", () => {
-    cmp({}, {km: 40000}, r => r.rep, (x, y) => y >= x, "repairs fell at 40,000 km");
-    cmp({km: 40000}, {km: 200000}, r => r.rep, (x, y) => y >= x, "repairs fell at 200,000 km");
-  });
+  // a car that stands still, is driven as usual, or a huge distance: no part of the cost may get cheaper with more kilometres
+  // (income lost and the selling loss do: they are a share of the car's value, which falls)
+  const KMS = [0, 5000, 15000, 40000, 100000, 250000];
+  KMS.slice(1).forEach((km, i) => it(`${km} km a year costs no less than ${KMS[i]}, part by part`, () => {
+    for (const part of ["energy", "maint", "tires", "rep", "depYr", "total"])
+      cmp({km: KMS[i]}, {km}, r => r[part], (x, y) => y >= x - 0.01, part + " fell");
+  }));
   it("servicing: yourself < independent shop < dealer", () => {
     cmp({svcMode: 2}, {svcMode: 0}, r => r.maint, (x, y) => y > x, "the shop is not more expensive than doing it yourself");
     cmp({svcMode: 0}, {svcMode: 1}, r => r.maint, (x, y) => y > x, "the dealer is not more expensive than the shop");

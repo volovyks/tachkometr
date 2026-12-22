@@ -74,6 +74,12 @@ describe("fuel and charging", () => {
     close(calc({fuel: "ev", cons: 16}, {cityShare: 100}).energy, 15000 * 16 * 1.18 * kwh / 100 * 0.9, "city −10%");
     close(calc({fuel: "ev", cons: 16}, {cityShare: 0}).energy, 15000 * 16 * 1.18 * kwh / 100 * 1.2, "highway +20%");
   });
+  it("EV: no more than one full charge a night at home, the rest at fast stations", () => {
+    const e = {fuel: "ev", cons: 16, range: 220};
+    close(calc(e).energy, calc({fuel: "ev", cons: 16}).energy, "usual mileage: no change");
+    const h = 220 * 0.85 * 365 / 200000;
+    close(calc(e, {km: 200000}).energy, 200000 * 16 * 1.18 * (h * 0.0475 + (1 - h) * 0.53) / 100, "200,000 km");
+  });
   it("EVs do not depend on the petrol price", () => {
     assert.equal(calc({fuel: "ev", cons: 16}, {fuelPrice: 5}).energy, calc({fuel: "ev", cons: 16}).energy);
   });
