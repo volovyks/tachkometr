@@ -1,5 +1,7 @@
 # Only the site's own code is formatted by prettier; data and generated files are written by scripts.
 *
 !site/
-!site/app.js
+!site/js/
+!site/js/**
+!site/sw.js
 !site/styles.css

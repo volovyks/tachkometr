@@ -95,7 +95,7 @@ Five steps along the real path, on the site's own controls; nothing in them is a
 - Each step is done either by pressing the lit-up control or with «Далі» (then the hints press it). In the search one can type a car of one's own instead of the example.
 - The two examples are popular cars that swap places: at 15 thousand km a year the Passat is clearly cheaper, at 50 the Tesla is. A test checks that they still do, because prices change. The texts are computed, not written in advance.
 - What the hints did themselves is taken back: the changed mileage and the search always, the example cars on «Пропустити», «Прибрати приклади» or a reload. What the person chose stays. When replayed, own cars, filters and settings come back as they were.
-- The code (`TOUR` in `app.js`) only presses controls and watches the page; the controls know nothing about it. A renamed or moved control is caught by `tests/ui/tour.spec.js`.
+- The code (`TOUR` in `js/main.js`) only presses controls and watches the page; the controls know nothing about it. A renamed or moved control is caught by `tests/ui/tour.spec.js`.
 
 ## 8. Phone
 

@@ -1,10 +1,10 @@
-// Loads the calculation from the page script (app.js, or the inline script of index.html) into Node, without a browser.
+// Loads the calculation from the page script (site/js/main.js) into Node, without a browser.
 // The page script runs inside a vm with a do-nothing DOM; at the end it hands its model to window.__TM_TEST__.
 // Each loadModel() call is a separate copy of the page, so tests with frozen data do not affect tests with live data.
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.join(__dirname, "..", "..");
-// the files the site serves (index.html, app.js, cars.csv, defaults.json …)
+// the files the site serves (index.html, js/, cars.csv, defaults.json …)
 const SITE_DIR = path.join(ROOT, "site");
 
 // any property of any DOM object is another stub, every call returns a stub
@@ -30,24 +30,8 @@ function fixedDate(iso){
   return D;
 }
 
-let pageScript = null;
-// the page script: app.js once it is split out of index.html, otherwise the inline <script> in index.html
-let pageFile = null;
-function readPageScript(){
-  if (pageScript) return pageScript;
-  const app = path.join(SITE_DIR, "app.js");
-  if (fs.existsSync(app)){
-    pageScript = fs.readFileSync(app, "utf8"); pageFile = "app.js";
-    if (!pageScript.includes("function calc(")) throw new Error("app.js: calc() not found");
-    return pageScript;
-  }
-  pageFile = "index.html";
-  const html = fs.readFileSync(path.join(SITE_DIR, "index.html"), "utf8");
-  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
-  pageScript = scripts.find(s => s.includes("function calc("));
-  if (!pageScript) throw new Error("index.html: no script with calc() found");
-  return pageScript;
-}
+const PAGE_SCRIPT = path.join(SITE_DIR, "js", "main.js");
+const pageScript = "(function () {" + fs.readFileSync(PAGE_SCRIPT, "utf8") + "})();";
 
 const readText = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const readJson = f => JSON.parse(readText(f));
@@ -67,8 +51,8 @@ function loadModel(opts = {}){
     console, Math, JSON, Date: opts.today ? fixedDate(opts.today + "T12:00:00Z") : Date, Object, Array, String, Number, RegExp, Error, isFinite, parseFloat, parseInt, Intl, Promise, Symbol, Map, Set,
     getComputedStyle: () => dom, ResizeObserver: function(){ return dom; }, IntersectionObserver: function(){ return dom; }, CSS: {supports: () => false}});
   winBase.document = dom;
-  vm.runInContext(readPageScript(), ctx, {filename: pageFile});
-  if (!api) throw new Error(pageFile + ": the script did not call window.__TM_TEST__ (was the test hook removed?)");
+  vm.runInContext(pageScript, ctx, {filename: PAGE_SCRIPT});
+  if (!api) throw new Error("main.js: the script did not call window.__TM_TEST__ (was the test hook removed?)");
   const defaults = opts.defaults || readJson("site/defaults.json");
   if (!api.applyBackendDefaults(defaults)) throw new Error("defaults were not applied");
   api.initDefaults(opts.csv || readText("site/cars.csv"));

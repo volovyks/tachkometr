@@ -13,7 +13,7 @@ test.describe("comparison charts", () => {
     await expect(legend).toHaveCount(3);
     await expect(legend.first()).toContainText("грн");
     const chart = page.locator("#cumChart");
-    // scrolling hides the hint (app.js), so scroll first and wait for the scroll event to pass
+    // scrolling hides the hint (js/main.js), so scroll first and wait for the scroll event to pass
     await chart.scrollIntoViewIfNeeded();
     await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
     const b = await chart.boundingBox();

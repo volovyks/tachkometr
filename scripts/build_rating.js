@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds rating/index.html: the yearly ranking of cars by the real cost of owning them.
-// Every number comes from the site's own calc() (loaded from app.js the same way the tests do),
+// Every number comes from the site's own calc() (loaded from js/main.js the same way the tests do),
 // with the default settings from defaults.json: 15 000 km a year, 3 years of ownership, today's fuel prices.
 // Not kept in git: .github/workflows/pages.yml builds it on every publish, so it always matches today's prices.
 //   node scripts/build_rating.js [--out DIR] [--base URL] [--csv FILE]
@@ -40,7 +40,7 @@ const uahMonth = n => fmt(Math.round(n * UAH / 12 / 100) * 100) + "\u00a0грн"
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[ch]));
 const FUEL = {petrol: "бензин", diesel: "дизель", hybrid: "гібрид", phev: "плагін-гібрид", ev: "електро", lpg: "газ"};
 const name = c => [c.brand, c.model, c.mod].filter(Boolean).join(" ") + (c.gen && !/покоління/.test(c.gen) ? " (" + c.gen + ")" : "");
-// the model's page when it was built (its address from modelSlug in app.js, as scripts/build_model_pages.js), otherwise the car's card in the app
+// the model's page when it was built (its address from modelSlug in js/main.js, as scripts/build_model_pages.js), otherwise the car's card in the app
 const modelSlug = c => m.api.modelSlug(c);
 const hasPage = c => fs.existsSync(path.join(OUT, "auto", modelSlug(c), "index.html"));
 const link = c => hasPage(c) ? "../auto/" + modelSlug(c) + "/?car=" + encodeURIComponent(c.id) : "../#car=" + encodeURIComponent(c.id);
