@@ -2568,6 +2568,41 @@ summary h2 > .i.hi,
     }
   }
 }
+/* «Додати до порівняння» → «Додано до порівняння»: the gold drains from the button into the star, which jumps, and the new
+   words rise into place. Done in half of the 0.8 s the card stays open (ADDED_MS in app.js), the rest is for reading.
+   The card is redrawn on the press, so these are animations from the old look, not transitions */
+@media (prefers-reduced-motion: no-preference) {
+  .cmpb.added {
+    animation: addFill 0.4s ease-out;
+  }
+  .cmpb.added > .i:first-child {
+    animation: addStar 0.5s ease-out;
+  }
+  .cmpb.added > span {
+    animation: addText 0.35s ease-out;
+  }
+  @keyframes addFill {
+    from {
+      background: var(--accent);
+    }
+  }
+  @keyframes addStar {
+    from {
+      transform: scale(0.4) rotate(-72deg);
+      fill: var(--on-accent);
+      stroke: var(--on-accent);
+    }
+    50% {
+      transform: scale(1.55) rotate(0deg);
+    }
+  }
+  @keyframes addText {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em);
+    }
+  }
+}
 /* both labels fit the same width, so a click changes the button's look, not its place. The card only adds and removes:
    the way to the comparison is «До порівняння» under the starred cars in the catalogue and the tab with its counter */
 .cmpb {

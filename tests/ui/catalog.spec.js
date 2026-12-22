@@ -66,6 +66,31 @@ test.describe("catalog", () => {
     await expect(go).toHaveCount(0);
   });
 
+  test("starred cars and «До порівняння» stay at the top whatever the search and the filters", async ({ page }) => {
+    const ids = pickCars(2);
+    await openApp(page, { storage: savedWith(ids) });
+    const top = page.locator("#carList li.starred");
+    const seps = page.locator("#carList li.lsep");
+    await expect(seps.last()).toHaveText("Усі моделі");
+    await page.locator("#q").fill("bmw x5");
+    await expect(rows(page).first()).toContainText("X5");
+    await expect(top).toHaveCount(2);
+    await expect(page.locator("#carList li.lgo button")).toBeVisible();
+    await expect(seps.last()).toHaveText("Знайдені моделі");
+    // nothing found: the starred cars stay, the explanation comes below them
+    await page.locator("#q").fill("zzzqqq");
+    await expect(page.locator("#restList .lempty")).toContainText("Немає авто за запитом «zzzqqq»");
+    await expect(rows(page)).toHaveCount(0);
+    await expect(top).toHaveCount(2);
+    await page.locator("#qx").click();
+    // a filter none of them fits: Octavia and Corolla are not SUVs
+    await showFilters(page);
+    await page.locator('#bodyFilter button[data-f="body"][data-v="suv"]').click();
+    await hideFilters(page);
+    await expect(seps.last()).toHaveText("Знайдені моделі");
+    await expect(top).toHaveCount(2);
+  });
+
   test("a search with no results explains that nothing was found", async ({ page }) => {
     await openApp(page);
     await page.locator("#q").fill("zzzqqq");

@@ -131,6 +131,7 @@ test.describe("model card", () => {
     await btn.click();
     // the new state is shown first, a second tap does not undo it, then the card closes
     await expect(btn).toHaveText("Додано до порівняння", { timeout: 700 });
+    expect(await btn.evaluate((b) => getComputedStyle(b).animationName)).toBe("addFill");
     expect(Math.abs((await btn.boundingBox()).width - width)).toBeLessThan(1);
     await btn.click({ timeout: 500 });
     await expect(dlg).toBeHidden();

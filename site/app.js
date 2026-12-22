@@ -4978,19 +4978,16 @@
       );
     }
     var cmp = BSORTS[state.filter.bsort] || BSORTS.total;
-    // starred cars are pinned to the top as single versions, except in search results, which follow the chosen sort only
-    var pin = !state.filter.q,
-      searching = !!state.filter.q;
+    var searching = !!state.filter.q;
     var match = state.cars.filter(function (c) {
       return visible(c) && matchesSearch(c);
     });
-    var starred = pin
-      ? match
-          .filter(function (c) {
-            return c.star;
-          })
-          .sort(cmp)
-      : [];
+    // starred cars are always pinned to the top as single versions: neither the search nor the filters hide them
+    var starred = state.cars
+      .filter(function (c) {
+        return c.star;
+      })
+      .sort(cmp);
     var groups = {},
       order = [];
     match.forEach(function (c) {
@@ -5010,15 +5007,6 @@
       .sort(function (a, b) {
         return (searching ? searchRank(a.rep) - searchRank(b.rep) : 0) || cmp(a.rep, b.rep);
       });
-    var entries = starred
-      .map(function (c) {
-        return { star: true, c: c };
-      })
-      .concat(
-        models.map(function (g) {
-          return { g: g };
-        })
-      );
     var nModels = Object.keys(modelsIndex()).length;
     var filtering = activeFilterCount() > 0;
     function empty(t) {
@@ -5044,51 +5032,43 @@
       $("restCount").setAttribute("data-h", cntHtml);
       $("restCount").innerHTML = cntHtml;
     }
-    var shown = restShown,
-      page = entries.slice(0, shown),
-      nS = 0;
-    while (nS < page.length && page[nS].star) nS++;
-    var body = page.map(function (e) {
-      return e.star ? item(e.c) : mitem(e.g);
-    });
-    // under the starred cars: the way to «Порівняння» (also when they fill the whole shown part of the list), once there
-    // are two to compare. Cars hidden by the filters count too: they are in the comparison all the same
-    var nStarAll = state.cars.filter(function (c) {
-      return c.star;
-    }).length;
-    var go = nS > 0 && nStarAll > 1;
-    if (go)
-      body.splice(
-        nS,
-        0,
-        '<li class="lgo"><button type="button" class="btn" data-goto="compare">' +
-          ico("star") +
-          '<span>До порівняння</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>'
-      );
-    if (nS && nS < page.length) {
-      body.splice(nS + (go ? 1 : 0), 0, '<li class="lsep" aria-hidden="true"><span>Усі моделі</span></li>');
-      body.unshift('<li class="lsep" aria-hidden="true"><span>У порівнянні · ' + nS + "</span></li>");
-    }
-    $("restList").innerHTML = entries.length
-      ? '<ul class="list">' +
-        body.join("") +
-        "</ul>" +
-        (entries.length > shown
-          ? '<p class="more"><button type="button" class="btn" id="showMore">Показати ще ' +
-            Math.min(REST_PAGE, entries.length - shown) +
-            '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button> <span class="saved">показано ' +
-            (page.length - nS) +
-            " з " +
-            models.length +
-            " " +
-            plural(models.length, "моделі", "моделей", "моделей") +
-            "</span></p>"
-          : "")
-      : empty(
-          searching
-            ? "Немає авто за запитом «" + esc(state.filter.q) + "»" + (filtering ? " з цими фільтрами" : "") + "."
-            : "Немає авто з цими фільтрами."
-        );
+    var page = models.slice(0, restShown),
+      nS = starred.length;
+    // under the starred cars: the way to «Порівняння», once there are two to compare
+    var pinned = nS
+      ? '<li class="lsep" aria-hidden="true"><span>У порівнянні · ' +
+        nS +
+        "</span></li>" +
+        starred.map(item).join("") +
+        (nS > 1
+          ? '<li class="lgo"><button type="button" class="btn" data-goto="compare">' +
+            ico("star") +
+            '<span>До порівняння</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>'
+          : "") +
+        '<li class="lsep" aria-hidden="true"><span>' +
+        (searching || filtering ? "Знайдені моделі" : "Усі моделі") +
+        "</span></li>"
+      : "";
+    $("restList").innerHTML =
+      (nS || page.length ? '<ul class="list">' + pinned + page.map(mitem).join("") + "</ul>" : "") +
+      (models.length > page.length
+        ? '<p class="more"><button type="button" class="btn" id="showMore">Показати ще ' +
+          Math.min(REST_PAGE, models.length - page.length) +
+          '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button> <span class="saved">показано ' +
+          page.length +
+          " з " +
+          models.length +
+          " " +
+          plural(models.length, "моделі", "моделей", "моделей") +
+          "</span></p>"
+        : "") +
+      (models.length
+        ? ""
+        : empty(
+            searching
+              ? "Немає авто за запитом «" + esc(state.filter.q) + "»" + (filtering ? " з цими фільтрами" : "") + "."
+              : "Немає авто з цими фільтрами."
+          ));
   }
 
   // ---- editor ----
