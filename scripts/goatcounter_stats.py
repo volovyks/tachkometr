@@ -76,6 +76,38 @@ COUNTRIES = {
     "CU": "Куба",
     "AE": "ОАЕ",
 }
+# GoatCounter returns the regions of Ukraine by English name with no code ("Vinnytsya Oblast"); the widget's map wants ISO 3166-2 codes.
+# Matched by the start of the name, because the spelling varies (Odesa/Odessa, Zaporizhzhia/Zaporizhzhya). Kyiv is in region_code().
+REGIONS = {
+    "vinn": "UA-05",
+    "volyn": "UA-07",
+    "luhans": "UA-09",
+    "dnipro": "UA-12",
+    "donets": "UA-14",
+    "zhytom": "UA-18",
+    "zakarp": "UA-21",
+    "transcarp": "UA-21",
+    "zapor": "UA-23",
+    "ivano": "UA-26",
+    "kirovo": "UA-35",
+    "sevastopol": "UA-40",
+    "crimea": "UA-43",
+    "autonomous republic of crimea": "UA-43",
+    "lviv": "UA-46",
+    "mykola": "UA-48",
+    "odes": "UA-51",
+    "poltav": "UA-53",
+    "rivn": "UA-56",
+    "sumy": "UA-59",
+    "sums": "UA-59",
+    "ternop": "UA-61",
+    "khark": "UA-63",
+    "kherson": "UA-65",
+    "khmeln": "UA-68",
+    "cherkas": "UA-71",
+    "chernih": "UA-74",
+    "cherniv": "UA-77",
+}
 CAR_PARTS = re.compile(r"\s*\([^)]*\)|\s*\b(4Motion|xDrive|quattro|AWD)\b")
 
 
@@ -112,6 +144,19 @@ def car(title):
     return name
 
 
+def region_code(key, name):
+    """ISO code of a region of Ukraine, or "" when GoatCounter does not know the region."""
+    if key:
+        return key if key.startswith("UA-") else "UA-" + key
+    name = name.strip().lower()
+    if name.startswith(("kyiv", "kiev")):
+        return "UA-32" if "oblast" in name else "UA-30"
+    code = next((code for start, code in REGIONS.items() if name.startswith(start)), "")
+    if name and not code:
+        print("::warning::Unknown region of Ukraine: " + name)
+    return code
+
+
 def rows(counter, limit):
     return [{"name": name, "n": n} for name, n in counter.most_common(limit) if n > 0]
 
@@ -143,8 +188,9 @@ def period(first, end, days):
         for row in get(name + "?" + query).get("stats", []):
             key, label = row.get("id") or "", row.get("name") or ""
             if name == "locations/UA":
-                if key:
-                    counter[key] += row["count"]
+                code = region_code(key, label)
+                if code:
+                    counter[code] += row["count"]
             elif name == "toprefs":
                 counter[(key or label).split("/")[0][:20] or "Прямі заходи"] += row["count"]
             else:
