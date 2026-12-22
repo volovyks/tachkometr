@@ -100,6 +100,16 @@ test.describe("comparison", () => {
     await expect(page.locator("#details .cmpb")).toHaveAttribute("data-star", a);
   });
 
+  test("✕ in the ranking removes the car and does not open its card", async ({ page }) => {
+    const [a, b] = pickCars(2);
+    await openApp(page, { storage: savedWith([a, b]), hash: "#compare" });
+    await page.locator(`#rank .rmx[data-star="${a}"]`).click();
+    await expect(page.locator("#rank .rrow")).toHaveCount(1);
+    await expect(page.locator("#details")).toBeHidden();
+    await expect.poll(() => starredIds(page)).toEqual([b]);
+    await expectNoSideScroll(page);
+  });
+
   test("a car removed from its card disappears from the comparison", async ({ page }) => {
     const [a, b] = pickCars(2);
     await openApp(page, { unfold: true, storage: savedWith([a, b]), hash: "#compare" });

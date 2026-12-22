@@ -643,7 +643,9 @@ button {
 .tag.perf {
   font-variant-numeric: tabular-nums;
 }
-.star {
+/* ✕ that takes a car out of the comparison: at the right end of its row, in the catalogue and in the ranking.
+   Small to the eye, the button around it is the size of a finger */
+.rmx {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -654,26 +656,15 @@ button {
   border: 0;
   border-radius: var(--r-md);
   padding: 0;
-  font-size: var(--fs-base);
-  line-height: 1;
   color: var(--muted);
   cursor: pointer;
 }
-/* the same star as on «Додати до порівняння» in the model card and its size: outline to add, filled gold once added.
-   The button keeps its size for the finger, without a frame, so the star is not bigger than the car icon */
-.star .i {
-  width: 1.25em;
-  height: 1.25em;
-}
-.star.on {
-  background: transparent;
-  color: var(--accent);
-}
-.star.on .i {
-  fill: var(--accent);
+.rmx .i {
+  width: 1.1em;
+  height: 1.1em;
 }
 @media (pointer: coarse) {
-  .star {
+  .rmx {
     width: 44px;
     height: 44px;
   }
@@ -693,23 +684,22 @@ button {
   color: var(--ink);
   background: var(--track);
 }
-.star:hover {
-  background: var(--track);
-  color: var(--ink);
+@media (hover: hover) {
+  .rmx:hover {
+    background: var(--track);
+    color: var(--ink);
+  }
 }
-.star.on:hover {
-  color: var(--accent);
-}
-.star:focus-visible {
+.rmx:focus-visible {
   outline: var(--focus-ring);
   outline-offset: 2px;
   border-radius: var(--r-xs);
 }
-.rrow .star {
+.rrow .rmx {
   width: 32px;
   height: 32px;
-  margin-right: 0.3rem;
-  vertical-align: middle;
+  grid-area: rm;
+  align-self: start;
 }
 .cmpwrap {
   overflow-x: auto;
@@ -1220,8 +1210,8 @@ a.est:hover {
 }
 .rrow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "name amt" "bar bar" "diff diff";
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "name amt rm" "bar bar bar" "diff diff diff";
   gap: 0.1rem 0.75rem;
   align-items: baseline;
   width: 100%;
@@ -2358,8 +2348,8 @@ summary h2 > .i.hi,
 }
 @media (max-width: 560px) {
   .rrow {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "name" "amt" "bar" "diff";
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name rm" "amt amt" "bar bar" "diff diff";
   }
   .rrow .amt {
     text-align: left;
@@ -2425,8 +2415,22 @@ summary h2 > .i.hi,
   }
 }
 .list li.starred {
+  grid-template-columns: minmax(0, 1fr) auto auto;
   background: rgba(233, 185, 58, 0.07);
   background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+@media (max-width: 899px) {
+  /* room for the name: ✕ stands close to the edge, and the chart colour of the car stays on «Порівняння» */
+  .list li.starred .rmx {
+    margin-left: -0.3rem;
+    margin-right: -0.3rem;
+  }
+  .list li.starred .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list li.starred .row .dot {
+    display: none;
+  }
 }
 .list li.lsep {
   display: block;
@@ -2552,8 +2556,8 @@ summary h2 > .i.hi,
   background: transparent;
   color: var(--ink);
 }
-/* the same star in both states, as ☆/★ in the list: outline to add, filled gold once added */
-.cmpb.on > .i:first-child {
+/* the star fills with gold the moment the car is added; a car already in the comparison shows ✕ here, as in the lists */
+.cmpb.added > .i:first-child {
   fill: var(--accent);
   stroke: var(--accent);
 }
@@ -3505,7 +3509,7 @@ summary h2 > .i.hi,
   .list li {
     gap: 0.45rem;
   }
-  .list .star {
+  .list .rmx {
     width: 34px;
     height: 34px;
   }
@@ -3841,11 +3845,11 @@ summary h2 > .i.hi,
   .chips button {
     min-height: 36px;
   }
-  .list .star {
+  .list .rmx {
     width: 40px;
     height: 40px;
   }
-  .rrow .star {
+  .rrow .rmx {
     width: 40px;
     height: 40px;
   }
@@ -4475,8 +4479,8 @@ dialog.details.scrolled .dtbn {
 }
 /* a car in the ranking: name and cost on top, year and fuel under the name, then the bar and the price */
 .rrow {
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "name amt" "bar bar" "diff diff";
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "name amt rm" "bar bar bar" "diff diff diff";
   padding: 0.45rem 0.4rem;
 }
 .rrow .amt {
