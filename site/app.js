@@ -5050,8 +5050,13 @@
     var body = page.map(function (e) {
       return e.star ? item(e.c) : mitem(e.g);
     });
-    // under the starred cars: the way to «Порівняння» (also when they fill the whole shown part of the list)
-    if (nS)
+    // under the starred cars: the way to «Порівняння» (also when they fill the whole shown part of the list), once there
+    // are two to compare. Cars hidden by the filters count too: they are in the comparison all the same
+    var nStarAll = state.cars.filter(function (c) {
+      return c.star;
+    }).length;
+    var go = nS > 0 && nStarAll > 1;
+    if (go)
       body.splice(
         nS,
         0,
@@ -5060,7 +5065,7 @@
           '<span>До порівняння</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>'
       );
     if (nS && nS < page.length) {
-      body.splice(nS + 1, 0, '<li class="lsep" aria-hidden="true"><span>Усі моделі</span></li>');
+      body.splice(nS + (go ? 1 : 0), 0, '<li class="lsep" aria-hidden="true"><span>Усі моделі</span></li>');
       body.unshift('<li class="lsep" aria-hidden="true"><span>У порівнянні · ' + nS + "</span></li>");
     }
     $("restList").innerHTML = entries.length

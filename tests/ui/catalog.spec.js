@@ -43,7 +43,7 @@ test.describe("catalog", () => {
     await expect.poll(async () => (await counts(page)).shown).toBe(before.shown);
   });
 
-  test("«До порівняння» under the starred cars opens «Порівняння»; without stars there is no button", async ({ page }) => {
+  test("«До порівняння» under the starred cars opens «Порівняння»; with fewer than two there is no button", async ({ page }) => {
     const ids = pickCars(2);
     await openApp(page, { storage: savedWith(ids) });
     const go = page.locator("#carList li.lgo button");
@@ -57,7 +57,12 @@ test.describe("catalog", () => {
     await expect(page.locator("#pane-compare")).toBeVisible();
     await page.goBack();
     await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
-    for (const id of ids) await page.locator(`#carList .star[data-star="${id}"]`).first().click();
+    // one car left: nothing to compare, the list itself stays in order
+    await page.locator(`#carList .star[data-star="${ids[0]}"]`).first().click();
+    await expect(go).toHaveCount(0);
+    const left = await page.locator("#carList li").evaluateAll((l) => l.slice(0, 3).map((x) => (x.matches(".lsep") ? "sep" : "car")));
+    expect(left).toEqual(["sep", "car", "sep"]);
+    await page.locator(`#carList .star[data-star="${ids[1]}"]`).first().click();
     await expect(go).toHaveCount(0);
   });
 
