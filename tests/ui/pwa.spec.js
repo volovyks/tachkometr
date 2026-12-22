@@ -128,7 +128,7 @@ test.describe("offline", () => {
     await page.reload();
     await expect(page.locator("#coverage")).toContainText("У каталозі", { timeout: 20_000 });
     await expect(page.locator("#carList li.mrow").first()).toBeVisible();
-    await expect(page.locator("#dataStatus")).toBeHidden();
+    await expect(page.locator("#restList .loaderr")).toHaveCount(0);
     await context.setOffline(false);
   });
 });

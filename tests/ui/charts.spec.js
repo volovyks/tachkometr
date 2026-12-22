@@ -13,7 +13,7 @@ test.describe("comparison charts", () => {
     await expect(legend).toHaveCount(3);
     await expect(legend.first()).toContainText("грн");
     const chart = page.locator("#cumChart");
-    // scrolling hides the hint (js/main.js), so scroll first and wait for the scroll event to pass
+    // scrolling hides the hint (js/ui/chart-tooltip.js), so scroll first and wait for the scroll event to pass
     await chart.scrollIntoViewIfNeeded();
     await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
     const b = await chart.boundingBox();
@@ -91,7 +91,7 @@ test.describe("fuel and charging settings", () => {
     await openApp(page, { storage: savedWith(["octavia"]), hash: "#compare" });
     const cost0 = await firstCost(page);
     await goTab(page, "settings");
-    const put = page.locator('.tgl[data-for="gbo"] > [data-v="2"]');
+    const put = page.locator('[data-setting="gbo"][data-value="2"]');
     await put.click();
     await expect(put).toHaveAttribute("aria-pressed", "true");
     await goTab(page, "compare");

@@ -303,8 +303,6 @@ site/defaults.json: default settings, fuel prices, exchange rates, amounts from 
 | `builtIn.refKm` | number | km per year | 1000…100000 | Mileage that servicing and repairs are set for |
 | `builtIn.mileSens` | number | p.p. per 10,000 km | 0…20 | Depreciation: + this many percentage points for every 10,000 km above refKm |
 | `builtIn.repMult` | number | multiplier | 0…5 | Adjustment of table repairs for shop prices |
-| `builtIn.depStep` | number | p.p. per year | 0…5 | How much depreciation drops with each year of age |
-| `builtIn.depFloor` | number | % per year | 0…30 | Lower limit of depreciation |
 | `builtIn.gboCost` | number | $ once | 0…10000 | LPG kit installation |
 | `builtIn.gboCostDI` | number | $ once | 0…10000 | LPG kit installation on direct injection |
 | `builtIn.gboUse` | number | % | 0…100 | How much more LPG is used than petrol |
@@ -332,10 +330,6 @@ site/defaults.json: default settings, fuel prices, exchange rates, amounts from 
 | `law.byYear.*.livingWageUah` | number | UAH | 1000…100000 | Subsistence minimum for able-bodied persons |
 | `law.byYear.*.minWageUah` | number | UAH | 1000…200000 | Minimum wage |
 | `estimateRules` | object |  |  | Cost estimate rules the site applies itself |
-| `estimateRules.insurance` | object |  |  | Old insurance rule ($): base + price / pricePer |
-| `estimateRules.insurance.base` | number | $ per year | 0… |  |
-| `estimateRules.insurance.baseEv` | number | $ per year | 0… |  |
-| `estimateRules.insurance.pricePer` | number | $ of price per $1 | 1… |  |
 | `estimateRules.servicing` | object |  |  | Scheduled servicing ($ per year at refKm) by class, and multipliers |
 | `estimateRules.servicing.small` | number | $ per year | 0… |  |
 | `estimateRules.servicing.compact` | number | $ per year | 0… |  |
@@ -353,19 +347,12 @@ site/defaults.json: default settings, fuel prices, exchange rates, amounts from 
 | `estimateRules.servicing.bigEngine` | number | multiplier | 0…5 |  |
 | `estimateRules.servicing.bigEngineCc` | number | cc | 500…9000 | Displacement from which the bigEngine multiplier applies |
 | `estimateRules.servicing.premiumBrands` | list «;» (text) |  |  | Brands with pricier servicing and repairs |
-| `estimateRules.tyres` | object |  |  | Tyres ($ per year): base + price / pricePer (+ suvExtra for crossovers and pickups) |
-| `estimateRules.tyres.base` | number | $ per year | 0… |  |
-| `estimateRules.tyres.baseEv` | number | $ per year | 0… |  |
-| `estimateRules.tyres.pricePer` | number | $ of price per $1 | 1… |  |
-| `estimateRules.tyres.suvExtra` | number | $ per year | 0… |  |
 | `estimateRules.osagoUah` | object |  |  | Compulsory insurance (OSAGO) by engine displacement, UAH per year (Kyiv prices) |
 | `estimateRules.osagoUah.uptoCc1600` | number | UAH per year | 100…100000 |  |
 | `estimateRules.osagoUah.uptoCc2000` | number | UAH per year | 100…100000 |  |
 | `estimateRules.osagoUah.uptoCc3000` | number | UAH per year | 100…100000 |  |
 | `estimateRules.osagoUah.overCc3000` | number | UAH per year | 100…100000 |  |
 | `estimateRules.osagoUah.ev` | number | UAH per year | 100…100000 |  |
-| `previousStarred` | list «;» (text) |  |  | Ids of cars that were in the initial comparison before 16.12.2026 (for old saves) |
-| `previousStarredNote` | text |  |  |  |
 | `currency` | object |  |  |  |
 | `currency.default` | code |  | `USD`, `EUR`, `UAH` | Default site currency |
 | `currency.rates` | object |  |  | Units of currency per $1 (NBU rate) |

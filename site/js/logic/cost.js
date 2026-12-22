@@ -8,8 +8,11 @@
 
 import { average, sum } from "./numbers.js";
 
-/** The six parts of the yearly cost. The first three are paid from the pocket, the rest is not seen. */
-export const COST_PARTS = ["energy", "upkeep", "fees", "depreciation", "lostIncome", "oneOff"];
+/** Paid from the pocket during the year. */
+export const POCKET_PARTS = ["energy", "upkeep", "fees"];
+/** Not seen: the car gets cheaper, the money in it earns nothing, buying and selling cost once. */
+export const HIDDEN_PARTS = ["depreciation", "lostIncome", "oneOff"];
+export const COST_PARTS = [...POCKET_PARTS, ...HIDDEN_PARTS];
 
 // what the choices in the settings are saved as
 export const LPG = { none: 0, installed: 1, toInstall: 2 };

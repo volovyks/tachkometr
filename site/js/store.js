@@ -2,7 +2,7 @@
 // calculation, knows nothing about the page, and is used by ui/ and by the page builders in scripts/.
 import { BRAND_COUNTRY, COUNTRIES } from "./data/brands.js";
 import { BODIES, classLabel, FUELS, SIZES } from "./data/labels.js";
-import { readStoredJson, removeStored, STORED, writeStoredJson } from "./data/storage.js";
+import { readStoredJson, STORED, writeStoredJson } from "./data/storage.js";
 import { costTerms, ownershipCost } from "./logic/cost.js";
 import { BAND_COUNT, carFilter, FILTER_KEYS, NO_FILTERS } from "./logic/filters.js";
 import { groupByModel, modelKey } from "./logic/versions.js";
@@ -10,7 +10,7 @@ import { parseSearch, searchText } from "./logic/search.js";
 import { sortedNumbers } from "./logic/numbers.js";
 
 export const KM_MAX = 250000; // a year, about 685 a day
-export const SORTS = ["pop", "total", "value", "acc", "year", "name"];
+const SORTS = ["pop", "total", "value", "acc", "year", "name"];
 /** Settings that are sums: kept in dollars, shown and typed in the chosen currency. */
 export const MONEY_SETTINGS = ["fuelPrice", "dieselPrice", "lpgPrice", "elecPrice", "pubPrice", "parkMonth"];
 
@@ -19,7 +19,7 @@ const NO_CHOICE = { ...NO_FILTERS, q: "", bsort: "pop" };
 export const state = {
   cars: [],
   settings: {}, // see defaults.json → settings
-  filter: NO_CHOICE, // FILTER_KEYS, q: the search, bsort: the order of the catalog
+  filter: { ...NO_CHOICE }, // FILTER_KEYS, q: the search, bsort: the order of the catalog
   currency: "",
   period: "month", // sums per "month" or "year"
   carId: null // the car whose card was opened last
@@ -156,8 +156,6 @@ export function saveState() {
       .map(({ id, starred, tags }) => ({ id, ...(starred && { star: true }), ...(tags.length && { tags }) }))
   });
 }
-
-export const forgetState = () => removeStored(STORED.state);
 
 function savedSettings({ shared = {}, currency, fxRate }) {
   // sums keep their value in the currency they were typed in: «80 грн» stays 80 when the rate changes

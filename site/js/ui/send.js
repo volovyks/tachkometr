@@ -12,6 +12,12 @@ export async function copyText(text) {
   }
 }
 
+/** The address of the site's root, also when the page is opened as /index.html. */
+export const siteUrl = () => location.origin + location.pathname.replace(/[^/]*$/, "");
+
+const hasShareMenu = () => isTouchScreen() && Boolean(navigator.share);
+export const canSendPictures = () => hasShareMenu() && Boolean(navigator.canShare);
+
 const busyButtons = new WeakSet(); // their share menu is open
 
 /**
@@ -27,7 +33,7 @@ const busyButtons = new WeakSet(); // their share menu is open
 export async function sendMessage(button, message) {
   const { title, text, picture, eventPath, eventTitle, countPress } = message;
   if (busyButtons.has(button)) return;
-  if (!isTouchScreen() || !navigator.share) {
+  if (!hasShareMenu()) {
     countPress(false);
     // the browser inside Telegram, Viber or Facebook has no share menu
     if (isTouchScreen()) countEvent(eventPath("share-nomenu"), navigator.userAgent);

@@ -60,7 +60,7 @@ test.describe("first-visit hints", () => {
     await openApp(page, { tour: true });
     await walk(page);
     await expect.poll(() => km(page)).toBe(50000);
-    // the examples are chosen so that the mileage changes which car is cheaper; if prices moved, pick another pair (TOUR_CARS in js/main.js)
+    // the examples are chosen so that the mileage changes which car is cheaper; if prices moved, pick another pair (EXAMPLE_CARS in js/ui/tour/screens.js)
     await expect(page.locator(".tour #tourD")).toContainText("Тепер дешевше");
     await expect(page.locator(".tour .tour-diff b")).toHaveCount(2);
     await next(page).click();
@@ -98,7 +98,7 @@ test.describe("first-visit hints", () => {
     await step(page, 4, "Порівняйте");
     await next(page).click();
     await step(page, 5, "Підлаштуйте під себе");
-    await pressAt(page, page.locator('#cmpBar [data-km="20000"]'));
+    await pressAt(page, page.locator('#cmpBar [data-setting="km"][data-value="20000"]'));
     await step(page, 5, "Ось різниця");
     await expect(page.locator(".tour #tourD")).toContainText("20 тис. км");
     await expect(page.locator('.tour [data-tour="skip"]')).toHaveCount(0); // no examples to remove

@@ -73,25 +73,34 @@ test.describe("comparison", () => {
   test("years of ownership and mileage recalculate the cost", async ({ page }) => {
     await openApp(page, { storage: savedWith(pickCars(2)), hash: "#compare" });
     const c0 = await yearlyCosts(page);
-    await page.locator('#cmpBar button[data-km="30000"]').click();
-    await expect(page.locator('#cmpBar button[data-km="30000"]')).toHaveAttribute("aria-pressed", "true");
+    await page.locator('#cmpBar button[data-setting="km"][data-value="30000"]').click();
+    await expect(page.locator('#cmpBar button[data-setting="km"][data-value="30000"]')).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
     await expect.poll(async () => (await yearlyCosts(page))[0]).toBeGreaterThan(c0[0]);
     const c1 = await yearlyCosts(page);
-    await page.locator('#cmpBar button[data-years="10"]').click();
+    await page.locator('#cmpBar button[data-setting="years"][data-value="10"]').click();
     await expect.poll(async () => (await yearlyCosts(page)).join()).not.toBe(c1.join());
     // the same buttons in settings show the same choice
     await goTab(page, "settings");
-    await expect(page.locator('#pane-settings button[data-km="30000"]')).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator('#pane-settings button[data-years="10"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator('#pane-settings button[data-setting="km"][data-value="30000"]')).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+    await expect(page.locator('#pane-settings button[data-setting="years"][data-value="10"]')).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
   });
 
   test("own mileage shows as one more pressed button, gone for the usual ones", async ({ page }) => {
     await openApp(page, { storage: savedWith(pickCars(1), { shared: { km: 12500 } }), hash: "#compare" });
     const own = page.locator("#kmOwn");
     await expect(own).toHaveText("12,5");
-    await expect(page.locator('#cmpBar button[data-km][aria-pressed="true"]')).toHaveCount(0);
+    await expect(page.locator('#cmpBar button[data-setting="km"][aria-pressed="true"]')).toHaveCount(0);
     await expectNoSideScroll(page);
-    await page.locator('#cmpBar button[data-km="50000"]').click();
+    await page.locator('#cmpBar button[data-setting="km"][data-value="50000"]').click();
     await expect(own).toBeHidden();
   });
 
@@ -173,7 +182,7 @@ test.describe("comparison", () => {
 test("years and mileage are one row each, all buttons fit the screen", async ({ page }) => {
   await openApp(page, { hash: "#compare", storage: savedWith(pickCars(3)) });
   const w = page.viewportSize().width;
-  for (const sel of ['[data-years="10"]', '[data-km="30000"]']) {
+  for (const sel of ['[data-setting="years"][data-value="10"]', '[data-setting="km"][data-value="30000"]']) {
     const b = await page.locator("#cmpBar " + sel).boundingBox();
     expect(b.x + b.width, sel + " within the screen").toBeLessThanOrEqual(w);
   }
@@ -181,13 +190,13 @@ test("years and mileage are one row each, all buttons fit the screen", async ({ 
   const seg = await page.locator("#cmpBar .cbg").first().locator(".segs").boundingBox();
   expect(Math.abs(lbl.y + lbl.height / 2 - (seg.y + seg.height / 2)), "label next to the buttons").toBeLessThan(12);
   // no picture link on a phone: «Поділитися» already sends the picture
-  if (isPhone(page)) await expect(page.locator("#cmpVerdict [data-cmpimg]")).toHaveCount(0);
+  if (isPhone(page)) await expect(page.locator("#cmpVerdict")).toBeHidden();
 });
 
 test("the number stands in the middle of its button, the pressed one stays inside the track", async ({ page }) => {
   await openApp(page, { hash: "#compare", storage: savedWith(pickCars(2)) });
-  await page.locator('#cmpBar [data-years="10"]').click();
-  await expect(page.locator('#cmpBar [data-years="10"]')).toHaveAttribute("aria-pressed", "true");
+  await page.locator('#cmpBar [data-setting="years"][data-value="10"]').click();
+  await expect(page.locator('#cmpBar [data-setting="years"][data-value="10"]')).toHaveAttribute("aria-pressed", "true");
   const bad = await page.locator("#cmpBar .segs button:visible").evaluateAll((bs) =>
     bs
       .filter((b) => {
@@ -216,11 +225,25 @@ test("0 km a year: the profile still tells cars apart by economy, and the hints 
     hash: "#compare"
   });
   await expect(page.locator("#radarBig .radar-pt")).not.toHaveCount(0);
-  const eco = await page
-    .locator("#radarBig")
-    .evaluate((svg) => svg._hover.pts.map((p) => p.lines).filter((l) => l[0].startsWith("Економність")));
-  expect(eco).toHaveLength(2);
-  expect(eco[0][1]).not.toBe(eco[1][1]);
-  for (const l of eco) expect(l[0]).toMatch(/: [1-9]\d*\u00A0грн .* на 100 км$/);
+  const hints = [];
+  for (const dot of await page.locator("#radarBig .radar-pt").all()) {
+    await dot.hover({ force: true });
+    hints.push((await page.locator("#ctip .tl").allTextContents()).join(", "));
+  }
+  const economy = hints.filter((hint) => hint.startsWith("Економність"));
+  expect(economy).toHaveLength(2);
+  expect(economy[0]).not.toBe(economy[1]);
+  for (const hint of economy) expect(hint).toMatch(/: [1-9]\d*\u00A0грн .* на 100 км, краще за \d+% авто$/);
   await expect(page.locator("#rank .rbar i").first()).toHaveAttribute("data-tip", /на місяць$/);
+});
+
+test("the table marks every car with the best value, not only one of the equal ones", async ({ page }) => {
+  await openApp(page, { unfold: true, storage: savedWith(["octavia", "logan", "outlander-phev"]), hash: "#compare" });
+  const insurance = page.locator("#starCmp tr", { hasText: "Страховка" }).locator("td:not(:first-child)");
+  const cells = await insurance.evaluateAll((all) =>
+    all.map((td) => ({ sum: td.textContent, isBest: td.className === "best" }))
+  );
+  const best = cells.find(({ isBest }) => isBest).sum;
+  expect(cells.filter(({ isBest }) => isBest)).toHaveLength(2);
+  expect(cells.map(({ sum }) => sum === best)).toEqual(cells.map(({ isBest }) => isBest));
 });
