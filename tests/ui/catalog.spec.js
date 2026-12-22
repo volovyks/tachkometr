@@ -23,10 +23,25 @@ async function counts(page) {
 }
 
 test.describe("catalog", () => {
+  test("a search typed while the cars are still loading is applied", async ({ page }) => {
+    let answer;
+    const typed = new Promise((resolve) => {
+      answer = resolve;
+    });
+    await page.route("**/cars.min.json", async (route) => {
+      await typed;
+      await route.continue();
+    });
+    await openApp(page, { wait: "none" });
+    await page.locator("#q").fill("Octavia");
+    answer();
+    await expect(rows(page).first()).toContainText("Octavia");
+  });
+
   test("opens with a list of models and no errors", async ({ page }) => {
     await openApp(page);
     await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("#dataStatus")).toBeHidden();
+    await expect(page.locator("#restList .loaderr")).toHaveCount(0);
     const c = await counts(page);
     expect(c.all).toBeGreaterThan(500);
     expect(c.versions).toBeGreaterThan(c.all);

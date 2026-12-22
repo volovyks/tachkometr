@@ -23,7 +23,7 @@ import re
 from pathlib import Path
 
 COUNTER = "tachkometr.goatcounter.com"
-COUNTER_MODULE = "js/ui/analytics.js"  # the model pages and the rating count with it; index.html has its own script
+COUNTER_MODULE = "js/ui/analytics.js"
 LABEL = {"develop": ("DEV", "#d9480f")}
 
 
@@ -37,16 +37,11 @@ def label_html(env, version):
     )
 
 
-def mark_page(text, env, host, version, counter):
+def mark_page(text, env, version):
     if env != "prod":
         if 'name="robots"' not in text:
             text = re.sub(r"(<head[^>]*>)", r'\1\n<meta name="robots" content="noindex, nofollow">', text, count=1)
         text = re.sub(r"(</body>)", label_html(env, version) + r"\n\1", text, count=1)
-        if counter:
-            text = text.replace(COUNTER, f"{counter}.goatcounter.com")
-            text = re.sub(r'location\.hostname === "[^"]*"', f'location.hostname === "{host}"', text)
-        else:
-            text = re.sub(r'location\.hostname === "[^"]*"', "false", text)
     return text
 
 
@@ -69,7 +64,7 @@ def main():
     pages = 0
     for page in site.rglob("*.html"):
         old = page.read_text(encoding="utf-8")
-        new = mark_page(old, a.env, a.host, a.version, a.goatcounter if a.env != "prod" else "")
+        new = mark_page(old, a.env, a.version)
         if page == site / "index.html":
             ver = f'<span class="site-ver"> · Версія {html_lib.escape(a.version)}</span>'
             new = re.sub(r"(</footer>)", ver + r"\1", new, count=1)

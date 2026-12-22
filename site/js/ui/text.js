@@ -11,8 +11,6 @@ export const roundTo = (value, step) => Math.round(value / step) * step;
 
 export const shorten = (text, length) => (text.length > length ? `${text.slice(0, length - 1)}…` : text);
 
-export const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
-
 // ---- numbers: «12 345,6» ----
 
 /** Always with this many digits after the comma. */

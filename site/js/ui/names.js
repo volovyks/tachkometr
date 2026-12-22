@@ -1,8 +1,55 @@
-// How a car is named: in full, by the model, by the version.
+// How a car is named: in full, by the model, by the version; and the words for its engine.
+import { BODIES, FUELS, GEARBOXES } from "../data/labels.js";
+import { LPG } from "../logic/cost.js";
+import { groupBy } from "../logic/numbers.js";
+import { state } from "../store.js";
+import { plainNumber } from "./text.js";
 
-/** «Skoda Octavia 1.4 TSI (A7) 2017» */
-export const fullName = ({ name, year }) => `${name} ${year}`;
+/** «Skoda Octavia» */
+export const modelName = ({ brand, model }) => `${brand} ${model}`;
 /** «Skoda Octavia 2017»; versionText() goes under it. */
-export const modelName = ({ brand, model, year }) => `${brand} ${model} ${year}`;
+export const modelYearName = (car) => `${modelName(car)} ${car.year}`;
 /** «1.4 TSI · 3-тє покоління (A7)» */
 export const versionText = ({ modification, generation }) => [modification, generation].filter(Boolean).join(" · ");
+/** «Skoda Octavia 1.4 TSI (A7) 2017» */
+export const fullName = ({ name, year }) => `${name} ${year}`;
+
+/** Names for one sentence: the shortest that no other of these cars has. Returns a Map: car → name. */
+export function shortestNames(cars) {
+  const variants = [modelName, modelYearName, ({ name }) => name, fullName];
+  const isOnly = (nameOf, car) => cars.filter((other) => nameOf(other) === nameOf(car)).length === 1;
+  return new Map(cars.map((car) => [car, (variants.find((nameOf) => isOnly(nameOf, car)) ?? fullName)(car)]));
+}
+
+/** «Бензин», «Бензин + ГБО» */
+export const fuelName = ({ fuel }) =>
+  fuel === "petrol" && state.settings.gbo !== LPG.none ? "Бензин + ГБО" : FUELS[fuel];
+
+/** «150 к.с., 8,4 с» */
+export const performanceText = ({ hp, acceleration }) =>
+  [hp > 0 && `${hp} к.с.`, acceleration > 0 && `${plainNumber(acceleration)} с`].filter(Boolean).join(", ");
+
+const isCommonest = (value, values) => {
+  const counts = [...groupBy(values, (item) => item).entries()].sort((a, b) => b[1].length - a[1].length);
+  return counts[0][0] === value;
+};
+
+/**
+ * «1.4 TSI · автомат · 150 к.с. · повний привід». What all the siblings share is not repeated: the gearbox is named when it
+ * differs, the body when it is not the usual one. A car on its own (no siblings) gets the gearbox too.
+ */
+export function modificationText(car, siblings = [car]) {
+  const { modification, engine, fuel, gearbox, hp, drive, body } = car;
+  const gearboxes = new Set(siblings.map((other) => other.gearbox));
+  const hasGearbox = gearbox && gearbox !== "none";
+  const bodies = siblings.map((other) => other.body);
+  return [
+    modification || engine.split(",")[0] || FUELS[fuel],
+    hasGearbox && (siblings.length === 1 || gearboxes.size > 1) && GEARBOXES[gearbox].toLowerCase(),
+    hp > 0 && `${hp} к.с.`,
+    drive === "AWD" && "повний привід",
+    !isCommonest(body, bodies) && BODIES[body].toLowerCase()
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}

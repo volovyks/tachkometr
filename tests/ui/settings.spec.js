@@ -66,7 +66,7 @@ test.describe("settings", () => {
   test("a mileage below 0 or above 250 000 is red, explained and replaced with the standard one", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
     const km = page.locator("#km");
-    const box = page.locator('.f[data-f="km"]');
+    const box = page.locator('.f[data-field="km"]');
     const note = box.locator(".numwarn");
     await km.fill("120000"); // a lot, but allowed: no hint
     await expect(note).toHaveCount(0);
@@ -85,14 +85,14 @@ test.describe("settings", () => {
     await expect(note).toHaveCount(0);
     await expect.poll(async () => (await saved(page))?.shared?.km).toBe(250000);
     await km.fill("-5");
-    await page.locator('#kmSeg [data-km="10000"]').click();
+    await page.locator('#kmSeg [data-setting="km"][data-value="10000"]').click();
     await expect(box).not.toHaveClass(/numbad/);
     await expect(km).toHaveValue("10000");
   });
 
   test("own electricity share of plug-in hybrids is saved and returns to the automatic one", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
-    const box = page.locator('.f[data-f="phevEl"]');
+    const box = page.locator('.f[data-field="phevEl"]');
     await expect(page.locator("#phevElLbl")).toHaveText("На електриці ≈45%");
     await expect(box).not.toHaveClass(/\bchg\b/);
     await page.locator("#phevEl").fill("0");
@@ -151,11 +151,8 @@ test.describe("settings", () => {
     await openApp(page, { storage: savedWith(pickCars(1)), hash: "#compare" });
     const cost0 = await firstCost(page);
     await goTab(page, "settings");
-    const v = await page
-      .locator('.tgl[data-for="kasko"] > [data-v]:not([aria-pressed="true"])')
-      .last()
-      .getAttribute("data-v");
-    const kasko = page.locator(`.tgl[data-for="kasko"] > [data-v="${v}"]`);
+    const v = await page.locator('[data-setting="kasko"]:not([aria-pressed="true"])').last().getAttribute("data-value");
+    const kasko = page.locator(`[data-setting="kasko"][data-value="${v}"]`);
     await kasko.click();
     await expect(kasko).toHaveAttribute("aria-pressed", "true");
     await goTab(page, "compare");

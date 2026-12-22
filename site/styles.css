@@ -680,6 +680,12 @@ button {
   vertical-align: -1px;
   margin-right: 0.25rem;
 }
+#listHint {
+  margin: 0 0 0.6rem;
+}
+.simsub {
+  margin: -0.2rem 0 0.5rem;
+}
 .list .row .nm > .cicon,
 .simlist .cicon {
   width: 44px !important;
@@ -1185,6 +1191,12 @@ a.est:hover {
   align-items: center;
   gap: 0.4rem;
 }
+#cumLegend span {
+  font-variant-numeric: tabular-nums;
+}
+.legend .muted {
+  color: var(--muted);
+}
 .legend svg {
   display: block;
   flex: none;
@@ -1371,19 +1383,11 @@ a.est:hover {
 }
 /* the picture link above the ranking */
 .cmpimg {
-  margin: 0.2rem 0 0.4rem;
-}
-.cmpimg .vimg {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.2rem 0.9rem;
-  margin-top: 0.45rem;
+  margin: 0.55rem 0 0.4rem;
   font-size: var(--fs-sm);
-  color: var(--muted);
 }
-.cmpimg .vimg .linkb {
-  min-height: 40px;
+.cmpimg .linkb {
+  min-height: 36px;
   text-align: left;
   font-size: inherit;
   color: var(--accent);
@@ -1723,6 +1727,9 @@ svg.hovering .ln.hi {
   fill: var(--muted);
   font-size: 13px;
 }
+.radar-lbl.ring {
+  font-size: 12px;
+}
 /* the narrow radar is drawn in a 520-wide box and shown about 290px wide, so 22 here is about 12px on screen */
 #radarBig.narrow .radar-lbl {
   font-size: 22px;
@@ -1730,26 +1737,6 @@ svg.hovering .ln.hi {
 .radar-pt {
   stroke: var(--bg);
   stroke-width: 2;
-}
-.payback {
-  list-style: none;
-  margin: 0.5rem 0 0.9rem;
-  padding: 0;
-  display: grid;
-  gap: 0.45rem;
-}
-.payback li {
-  padding: 0.55rem 0.75rem;
-  border-left: 3px solid var(--accent);
-  background: var(--bg);
-  border-radius: 0 var(--r-md) var(--r-md) 0;
-  font-size: var(--fs-md);
-  line-height: 1.45;
-}
-.payback li.more {
-  border-left-color: var(--line);
-  color: var(--muted);
-  font-size: var(--fs-sm);
 }
 .chart text {
   font-family: inherit;
@@ -2060,22 +2047,9 @@ summary h2 > .i.hi,
 .brand-txt {
   flex: none;
 }
-.brand-desc {
-  margin-left: auto;
-  max-width: 60ch;
-  padding-left: 1.5rem;
-  border-left: 1px solid var(--brand-line);
-}
 @media (max-width: 899px) {
   .brand-in {
     flex-wrap: wrap;
-  }
-  .brand-desc {
-    margin-left: 0;
-    padding-left: 0;
-    border-left: 0;
-    flex-basis: 100%;
-    max-width: none;
   }
 }
 .brand .logo {
@@ -3085,7 +3059,7 @@ summary h2 > .i.hi,
   margin-top: 0.1rem;
 }
 @media (max-width: 420px) {
-  .tgl[data-for="svcMode"] button {
+  [data-field="svcMode"] .tgl button {
     padding-left: 0.2rem;
     padding-right: 0.2rem;
     font-size: 0.84em;
@@ -3807,13 +3781,6 @@ summary h2 > .i.hi,
   flex-wrap: wrap;
   row-gap: 0;
 }
-.brand-desc {
-  flex-basis: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
 .brand .saved {
   margin: 0 0 0.5rem;
 }
@@ -4416,9 +4383,6 @@ dialog.details.scrolled .dtbn {
   flex: 1 1 auto;
   min-width: 0;
 }
-.cmpimg .vimg .linkb {
-  min-height: 36px;
-}
 /* a car in the ranking: name and cost on top, year and fuel under the name, then the bar and the price */
 .rrow {
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -4784,8 +4748,9 @@ body.howscreen #how > :not(summary) {
 .fold.shut > .fbody {
   display: none;
 }
+.panel,
 .fold {
-  scroll-margin-top: 4.5rem;
+  scroll-margin-top: 4.5rem; /* the tabs stay on top of the page */
 }
 .fclose {
   display: inline-flex;

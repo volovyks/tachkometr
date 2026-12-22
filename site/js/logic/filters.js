@@ -14,9 +14,9 @@ const sizeOf = ({ body, size }) => SIZE_BY_BODY[body] ?? (size === "offroad" ? "
 // ---- bands: a band goes from one edge up to the next one, not including it ----
 
 /** Seconds from 0 to 100 km/h. */
-const ACCELERATION_EDGES = [6, 8, 10];
+export const ACCELERATION_EDGES = [6, 8, 10];
 /** Round sums in each currency, so the bands differ a little between currencies. */
-const PRICE_EDGES = {
+export const PRICE_EDGES = {
   USD: [10000, 15000, 20000, 30000],
   EUR: [10000, 15000, 20000, 30000],
   UAH: [500000, 700000, 1000000, 1500000]

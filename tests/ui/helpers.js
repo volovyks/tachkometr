@@ -57,11 +57,11 @@ export async function openApp(page, { hash = "", tour = false, storage = null, w
     { STORED, tour, storage, unfold }
   );
   await page.goto("/" + hash);
-  // car table loaded: boot() in js/main.js writes the catalog summary into #coverage
+  // car table loaded: showLoaded() in js/ui/load-state.js writes the catalog summary into #coverage
   if (wait === "list") await expect(page.locator("#coverage")).toContainText("У каталозі", { timeout: 20_000 });
 }
 
-/** Saved state with chosen cars (format 13, as save() in js/main.js writes it). */
+/** Saved state with chosen cars (format 13, as saveState() in js/store.js writes it). */
 export function savedWith(ids, extra = {}) {
   return { fmt: 13, shared: {}, filter: {}, cars: ids.map((id) => ({ id, star: true })), ...extra };
 }

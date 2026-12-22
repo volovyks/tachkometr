@@ -82,14 +82,14 @@ test.describe("model card", () => {
     expect(page.url()).not.toBe(url0);
 
     // on a phone generation and modification are one line each; a tap opens the list
-    await openChoice(page, "gen");
-    const gen = page.locator('#details [data-pick="gen"][aria-pressed="false"]').first();
+    await openChoice(page, "generation");
+    const gen = page.locator('#details [data-pick="generation"][aria-pressed="false"]').first();
     const g = await gen.getAttribute("data-v");
     await gen.click();
     await expect(title(page)).toContainText(g);
 
-    await openChoice(page, "ver");
-    const ver = page.locator('#details [data-pick="ver"][aria-pressed="false"]').first();
+    await openChoice(page, "modification");
+    const ver = page.locator('#details [data-pick="modification"][aria-pressed="false"]').first();
     if (await ver.count()) {
       await ver.click();
       await expect(title(page)).not.toHaveText(t0);
@@ -267,8 +267,8 @@ test.describe("model card", () => {
     const pick = await dlg.locator(".vpicker").boundingBox();
     expect(price.y).toBeLessThan(pick.y);
     await expect(dlg.locator(".cmpb")).toBeInViewport();
-    await expect(dlg.locator('details.vsel:has([data-pick="ver"])')).not.toHaveAttribute("open", "");
-    await expect(dlg.locator('details.vsel:has([data-pick="ver"]) summary')).toContainText("Модифікація");
+    await expect(dlg.locator('details.vsel:has([data-pick="modification"])')).not.toHaveAttribute("open", "");
+    await expect(dlg.locator('details.vsel:has([data-pick="modification"]) summary')).toContainText("Модифікація");
   });
 
   test("the cost under the chosen year is the headline cost, per month and per year", async ({ page }) => {
