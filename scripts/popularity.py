@@ -1,63 +1,58 @@
 #!/usr/bin/env python3
-"""Writes the "popularity" field to defaults.json: {"Brand|Model": number of AUTO.RIA listings}.
+"""Writes the "popularity" field to site/defaults.json: {"Brand|Model": number of AUTO.RIA listings}.
 
 The site sorts the catalog by this number when "Популярність" is chosen. No new AUTO.RIA requests are needed:
-the numbers come from the price checks already collected.
-1. price-check/log.csv: listings per (id, year, fuel); summed per model, each year+fuel pair once.
-2. price-check/new_models_prices.csv: listings of a model per year (rows without fuel) for models added from RIA.
+the numbers come from the price checks already collected (catalog.PRICE_CHECK).
+1. log.csv: listings per (id, year, fuel); summed per model, each year+fuel pair once.
+2. new_models_prices.csv: listings of a model per year (rows without fuel) for models added from RIA.
 A model without data is left out of the field and sorts after all the others.
 
-    python3 scripts/popularity.py [price-check folder]
+  python3 scripts/popularity.py
 """
 
-import collections
-import csv
-import json
-import sys
-from pathlib import Path
+from collections import Counter
 
-ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"  # the files the site serves
-SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "/mnt/project-files/price-check")
+import site_defaults
+from catalog import PRICE_CHECK, SITE, read_csv, to_int
 
 
-def read(p):
-    with open(p, encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+def model_key(car):
+    return car["brand"] + "|" + car["model"]
+
+
+def count_by_fuel(cars):
+    """Listings per model, summed over years and fuels."""
+    car_by_id = {car["id"]: car for car in cars}
+    listings = {}
+    for row in read_csv(PRICE_CHECK / "log.csv"):
+        car = car_by_id.get(row["id"])
+        if car and row["listings"]:
+            key = model_key(car), row["year"], row["fuel"]
+            listings[key] = max(listings.get(key, 0), to_int(row["listings"]))
+    total = Counter()
+    for (model, _, _), n in listings.items():
+        total[model] += n
+    return total
+
+
+def count_by_year(cars):
+    """Listings per model from the checks without fuel."""
+    model_by_ria = {car["ria"].split(".")[1]: model_key(car) for car in cars if car["ria"]}
+    total = Counter()
+    for row in read_csv(PRICE_CHECK / "new_models_prices.csv"):
+        model = model_by_ria.get(row["ria_model_id"])
+        if model and not row["fuel_id"]:
+            total[model] += to_int(row["listings"])
+    return total
 
 
 def main():
-    cars = read(SITE / "cars.csv")
-    key = lambda c: c["brand"] + "|" + c["model"]
-    by_id = {c["id"]: c for c in cars}
-    by_ria = {}
-    for c in cars:
-        p = c["ria"].split(".")
-        if len(p) > 1:
-            by_ria[p[1]] = key(c)
-    cell = {}
-    for l in read(SRC / "log.csv"):
-        c = by_id.get(l["id"])
-        if c and l["listings"]:
-            k = (key(c), l["year"], l["fuel"])
-            cell[k] = max(cell.get(k, 0), int(float(l["listings"])))
-    pop = collections.Counter()
-    for (m, _, _), n in cell.items():
-        pop[m] += n
-    extra = collections.Counter()
-    for p in read(SRC / "new_models_prices.csv"):
-        m = by_ria.get(p["ria_model_id"])
-        if m and not p["fuel_id"] and p["listings"]:
-            extra[m] += int(float(p["listings"]))
-    for m, n in extra.items():
-        pop[m] = max(pop[m], n)
-    path = SITE / "defaults.json"
-    d = json.load(open(path, encoding="utf-8"))
-    d["popularity"] = {m: n for m, n in sorted(pop.items(), key=lambda x: (-x[1], x[0])) if n > 0}
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(d, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    print(len(d["popularity"]), "models of", len({key(c) for c in cars}))
+    cars = read_csv(SITE / "cars.csv")
+    listings = count_by_fuel(cars) | count_by_year(cars)  # the larger of the two
+    defaults = site_defaults.load()
+    defaults["popularity"] = dict(sorted(((m, n) for m, n in listings.items() if n > 0), key=lambda x: (-x[1], x[0])))
+    site_defaults.save(defaults)
+    print(len(defaults["popularity"]), "models of", len({model_key(car) for car in cars}))
 
 
 if __name__ == "__main__":

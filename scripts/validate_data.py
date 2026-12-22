@@ -15,11 +15,16 @@ What is checked:
   * data/SCHEMA.md matches the schema.
 """
 
-import csv, datetime, glob, json, re, sys
+import csv
+import datetime
+import json
+import re
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from catalog import GEARBOXES, ROOT
+
 SCHEMA_PATH = ROOT / "data" / "schema.json"
 DOC_PATH = ROOT / "data" / "SCHEMA.md"
 INT = re.compile(r"-?\d+")
@@ -27,7 +32,6 @@ NUM = re.compile(r"-?\d+(\.\d+)?")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]*")
 BAD_APOSTROPHE = re.compile(r"(?<=[а-яіїєґА-ЯІЇЄҐ])['ʼ`](?=[а-яіїєґ])")  # Ukrainian words use ’
-GEAR_ORDER = ["manual", "auto", "robot", "cvt", "none"]
 NEXT_YEAR = datetime.date.today().year + 1
 
 
@@ -118,8 +122,8 @@ def check_value(rep, where, col, v, row_id):
         order = col.get("order")
         if order == "numeric" and all(INT.fullmatch(i) for i in items) and items != sorted(items, key=int):
             rep.err(where, f"{name}: ids must be in ascending order", ex)
-        elif order == "gearbox" and items != sorted(items, key=lambda x: GEAR_ORDER.index(x) if x in GEAR_ORDER else 99):
-            rep.err(where, f"{name}: the order must be {', '.join(GEAR_ORDER)}", ex)
+        elif order == "gearbox" and items != sorted(items, key=lambda x: GEARBOXES.index(x) if x in GEARBOXES else 99):
+            rep.err(where, f"{name}: the order must be {', '.join(GEARBOXES)}", ex)
         elif order == "alpha" and items != sorted(items):
             rep.err(where, f"{name}: items must be in alphabetical order", ex)
         val = items
@@ -418,9 +422,9 @@ def main():
         return
     rep, tables = Report(), {}
     for rel, spec in schema["files"].items():
-        paths = sorted(glob.glob(str(ROOT / spec["glob"]))) if "glob" in spec else [ROOT / rel]
+        paths = sorted(ROOT.glob(spec["glob"])) if "glob" in spec else [ROOT / rel]
         for p in paths:
-            check_file(rep, schema, str(Path(p).relative_to(ROOT)), spec, tables)
+            check_file(rep, schema, str(p.relative_to(ROOT)), spec, tables)
     check_refs(rep, schema, tables)
     check_catalog(rep, schema, tables)
     check_defaults(rep, schema)

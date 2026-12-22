@@ -14,21 +14,17 @@ On main a GitHub Action (.github/workflows/site-data.yml) sets the marks, so run
 import hashlib
 import re
 import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"  # the files the site serves
+from catalog import SITE
+
 HTML = SITE / "index.html"
 ASSETS = ["styles.css", "app.js"]
 
 
 def stamped(html):
     for name in ASSETS:
-        path = SITE / name
-        if not path.exists():
-            continue
-        v = hashlib.sha256(path.read_bytes()).hexdigest()[:8]
-        html = re.sub(r'(["\'])' + re.escape(name) + r"(\?v=[0-9a-f]*)?\1", lambda m: f"{m.group(1)}{name}?v={v}{m.group(1)}", html)
+        v = hashlib.sha256((SITE / name).read_bytes()).hexdigest()[:8]
+        html = re.sub(rf'"{re.escape(name)}(\?v=[0-9a-f]*)?"', f'"{name}?v={v}"', html)
     return html
 
 

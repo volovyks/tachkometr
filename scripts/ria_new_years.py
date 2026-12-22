@@ -1,508 +1,512 @@
 #!/usr/bin/env python3
-"""Makes years.csv rows for engines added from AUTO.RIA (engines.csv source=ria) from the RIA prices already collected.
+"""Adds model years (years.csv rows) for engines added from AUTO.RIA (engines.csv source=ria) from the prices already collected.
 
-Price sources (only years with at least 5 listings):
-1. Cache /mnt/project-files/ria-cache/average_price_mark{M}_model{N}_year{Y}_fuel{F}.json:
-   model price by year and fuel. Every engine of that fuel gets it (RIA does not filter by displacement).
-2. /mnt/project-files/price-check/new_models_prices.csv: model price by year without fuel
-   (new models and sub-models such as Golf GTI). One engine gets it: the most common fuel,
-   the most modifications.
-A price from 1 counts as checked (price_checked); estimates from 1b and 2 do not, so the site shows "≈".
-Empty engine specs are filled with an estimate by class (fuel, displacement, size; for EVs
-battery and official range); repairs are the median
-of our cars with the same fuel; the site works out insurance, servicing and tyres itself. The rows get the "мало даних" tag.
+Price sources, only years with at least 5 listings, best first:
+1. "ria-fuel": the model's median price for that year and fuel, from the cache of ria_prices.py. Every engine of that fuel gets it
+   (AUTO.RIA does not filter by displacement). Only this one counts as checked (price_checked); the site shows the others with "≈".
+2. "ria-other-fuel": the price of another fuel, times the typical ratio between the two fuels.
+3. "ria-model-year": the model's price for that year without fuel, from the cache or new_models_prices.csv.
+   Only one engine gets it: of the most common fuel, with the most modifications.
+Empty engine specs are estimated from our engines of the same model, otherwise of the same fuel.
+Then tidy() removes repeated rows and evens out prices.
 
-Idempotent: existing ids are left alone. Run: python3 scripts/ria_new_years.py [--dry-run]
+Idempotent: existing rows are left alone. Run: python3 scripts/ria_new_years.py [--dry-run]
 """
 
 import argparse
-import csv
 import datetime
 import json
 import os
 import re
 import statistics
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-CAT = ROOT / "data" / "catalog"
-RIA = CAT / "ria"
-CACHE = Path("/mnt/project-files/ria-cache")
-PRICES = Path("/mnt/project-files/price-check/new_models_prices.csv")
-TAG = "мало даних"
-MIN_LISTINGS = 5
-NOW = 2026
-FUEL_ID = {"petrol": 1, "diesel": 2, "hybrid": 5, "phev": 10, "ev": 6}
+import pricing
+import site_defaults
+from catalog import CATALOG, MIN_LISTINGS, PRICE_CHECK, RIA, RIA_CACHE, RIA_FUEL_ID, RIA_SOURCE, SINCE, read_csv, read_index, split_ids, to_float, to_int
+from catalog import write_csv
+
+REFERENCE_YEAR = site_defaults.reference_year()
+CLASS_FIELDS = ("body", "size", "seats", "length_m", "clearance_mm")  # the same for every engine of a generation
+TYPICAL_USE = {"petrol": 8.5, "diesel": 6.5, "hybrid": 5.5, "phev": 6.5, "ev": 18.0}
+FUEL_ONLY = re.compile(r"(бензин|дизель|гібрид|електро|плагін-гібрид)")  # a modification that names no engine
+DIP_TOLERANCE = 0.07  # a newer year may be this much cheaper before the two are averaged
 
 
-def read(path):
-    with open(path, encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+def is_ria(engine):
+    return engine["source"] == RIA_SOURCE
 
 
-def write(path, rows, fields):
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
+def text(x, digits=1):
+    return f"{x:.{digits}f}".rstrip("0").rstrip(".") if digits else str(round(x))
 
 
-def num(v, default=None):
-    try:
-        return float(v)
-    except (TypeError, ValueError):
-        return default
+def most_common(values):
+    return Counter(values).most_common(1)[0][0]
 
 
-def fmt(x, nd=1):
-    return str(int(round(x))) if nd == 0 else f"{x:.{nd}f}".rstrip("0").rstrip(".")
+def copy_class_fields(engine, siblings):
+    """Body and size of a new engine: the most common among its siblings."""
+    for field in CLASS_FIELDS:
+        values = [e[field] for e in siblings if e[field]]
+        if values and not engine[field]:
+            engine[field] = most_common(values)
 
 
-EV_BY_SIZE = {"small": 15.0, "compact": 16.5, "mid": 18.0, "large": 21.0, "offroad": 23.0}
+class Catalog:
+    """The catalog tables this script reads and changes."""
+
+    def __init__(self):
+        self.models = read_index(CATALOG / "models.csv", "model_key")
+        self.generations = read_index(CATALOG / "generations.csv", "generation_id")
+        self.engines = read_index(CATALOG / "engines.csv", "engine_id")
+        self.ownership = read_csv(CATALOG / "ownership.csv")
+        self.years = read_csv(CATALOG / "years.csv")
+
+    def engine(self, year):
+        return self.engines[year["engine_id"]]
+
+    def model_key(self, engine):
+        return self.generations[engine["generation_id"]]["model_key"]
+
+    def years_by_engine(self):
+        groups = defaultdict(list)
+        for year in self.years:
+            groups[year["engine_id"]].append(year)
+        for same in groups.values():
+            same.sort(key=lambda year: int(year["year"]))
+        return groups
+
+    def save(self):
+        write_csv(CATALOG / "engines.csv", list(self.engines.values()))
+        write_csv(CATALOG / "ownership.csv", self.ownership)
+        write_csv(CATALOG / "years.csv", self.years)
 
 
-RANGE_FACTOR = {"WLTP": 1.0, "EPA": 0.9 / 0.82, "CLTC": 0.72 / 0.82, "NEDC": 0.65 / 0.82}  # to WLTP, as in the README
+# ---- AUTO.RIA prices ----
 
 
-def fuel_use(fuel, cc, typical, e=None):
-    """Rated consumption (l/100 km) by fuel, displacement and power; for EVs kWh/100 km
-    from the battery and official range (brought to WLTP), otherwise by car class."""
-    e = e or {}
-    litres = (num(cc) or 0) / 1000
-    hp = num(e.get("hp")) or 0
-    if fuel == "petrol":
-        if litres:
-            return 5.0 + 2.2 * litres + (max(hp - 150 * litres, 0) * 0.01 if hp else 0)
-        return 4.5 + 0.02 * hp if hp else typical["petrol"]
-    if fuel == "diesel":
-        if litres:
-            return 3.6 + 1.5 * litres
-        return 3.5 + 0.013 * hp if hp else typical["diesel"]
-    if fuel == "hybrid":
-        if litres:
-            return 2.0 + 1.0 * litres + 0.006 * hp if hp else 2.6 + 1.3 * litres
-        return 3.0 + 0.01 * hp if hp else typical["hybrid"]
-    if fuel == "phev":  # petrol in hybrid mode when the battery is flat
-        return 3.5 + 1.6 * litres if litres else typical["phev"]
-    if fuel == "ev":
-        bat, off = num(e.get("battery_kwh")), num(e.get("range_official_km"))
-        if bat and off:
-            wltp = off * RANGE_FACTOR.get(e.get("range_standard"), 1.0)
-            return min(max(bat / wltp * 100 * 1.1, 13.0), 30.0)  # +10%: WLTP counts from the socket
-        return EV_BY_SIZE.get(e.get("size"), typical["ev"])
-    return typical.get(fuel)
+def price_index():
+    """{cache file: {total, p50}}. ria_prices.py passes one ready (RIA_PRICE_INDEX), so that 11k small files are not read twice."""
+    ready = os.environ.get("RIA_PRICE_INDEX")
+    if ready:
+        return json.loads(Path(ready).read_text())
+
+    def read(name):
+        try:
+            return name, median_of(json.loads((RIA_CACHE / name).read_text()))
+        except (OSError, ValueError):
+            return name, None
+
+    with ThreadPoolExecutor(16) as pool:
+        return dict(pool.map(read, [f.name for f in RIA_CACHE.glob("average_price*")]))
 
 
-GENERIC = re.compile(r"(бензин|дизель|гібрид|електро|плагін-гібрид)")
+def median_of(answer):
+    """The two numbers we use from an average_price answer."""
+    return {"total": answer.get("total"), "p50": (answer.get("percentiles") or {}).get("50.0")}
 
 
-def cleanup(years, engines, gens):
-    """Removes duplicates among RIA rows, smooths price inversions (in manual rows too), caps the used price
-    by the new price and fills in 0-100 and the new price of RIA rows from our engines of the same model."""
-    eng = {e["engine_id"]: e for e in engines}
-    fixes = Counter()
-    is_ria = lambda y: eng[y["engine_id"]].get("source") == "ria"
-    gen_of = lambda y: eng[y["engine_id"]]["generation_id"]
-    model_of = lambda y: gens[gen_of(y)]["model_key"]
-
-    # 1. a RIA row repeats a manual one: same generation, fuel, displacement and year
-    cur = {
-        (gen_of(y), eng[y["engine_id"]]["fuel"], eng[y["engine_id"]]["engine_cc"], y["year"])
-        for y in years
-        if not is_ria(y) and eng[y["engine_id"]]["engine_cc"]
-    }
-    keep = []
-    for y in years:
-        e = eng[y["engine_id"]]
-        # only engines without a sub-model prefix: "Alltrack 2.0 дизель" is a separate version, not a duplicate of "2.0 TDI"
-        if is_ria(y) and e["engine_cc"] and re.match(r"\d", e["modification"]) and (gen_of(y), e["fuel"], e["engine_cc"], y["year"]) in cur:
-            fixes["duplicate of a manual row"] += 1
+def listing_prices():
+    """({(RIA model, year, fuel id): $}, {(RIA model, year): $})"""
+    by_fuel, by_year = {}, {}
+    for name, price in price_index().items():
+        match = re.match(r"average_price_mark\d+_model(\d+)_year(\d+)(?:_fuel(\d+))?\.json$", name)
+        if not match or not price:
             continue
-        keep.append(y)
-    years = keep
-
-    # 2. a generic row ("Mercedes GLC бензин") next to specific engines of the same fuel
-    specific = {(gen_of(y), eng[y["engine_id"]]["fuel"], y["year"]) for y in years if not GENERIC.fullmatch(eng[y["engine_id"]]["modification"])}
-    keep = []
-    for y in years:
-        e = eng[y["engine_id"]]
-        if is_ria(y) and GENERIC.fullmatch(e["modification"]) and (gen_of(y), e["fuel"], y["year"]) in specific:
-            fixes["generic row without an engine"] += 1
+        median = to_float(price["p50"])
+        if (price["total"] or 0) < MIN_LISTINGS or not median:
             continue
-        keep.append(y)
-    years = keep
+        model, year, fuel = match.groups()
+        if fuel:
+            by_fuel[model, int(year), int(fuel)] = median
+        else:
+            by_year[model, int(year)] = median
+    collected = PRICE_CHECK / "new_models_prices.csv"
+    for row in read_csv(collected) if collected.exists() else []:
+        if to_float(row["listings"], 0) >= MIN_LISTINGS and to_float(row["median_usd"]):
+            by_year[row["ria_model_id"], int(row["year"])] = to_float(row["median_usd"])
+    return by_fuel, by_year
 
-    # 3. the same engine and year in two generations of a model at the same price: keep the generation where the year is not at the edge
+
+# ---- new rows ----
+
+
+class Estimates:
+    """Specs of an engine that AUTO.RIA does not give, from our engines entered by hand."""
+
+    def __init__(self, catalog):
+        self.catalog = catalog
+        by_hand = [e for e in catalog.engines.values() if not is_ria(e)]
+        self.by_generation, self.by_model, self.values = defaultdict(list), defaultdict(list), defaultdict(list)
+        for engine in by_hand:
+            self.by_generation[engine["generation_id"]].append(engine)
+            self.by_model[catalog.model_key(engine)].append(engine)
+            for field in ("fuel_use_per_100km", "depreciation_pct_per_year", "phev_kwh_per_100km", "phev_electric_share_pct"):
+                self.add(engine["fuel"], field, engine[field])
+        for year in catalog.years:
+            engine = catalog.engine(year)
+            if not is_ria(engine):
+                self.add(engine["fuel"], "repairs_usd", year["repairs_usd"])
+        self.typical_use = {fuel: self.median(fuel, "fuel_use_per_100km", use) for fuel, use in TYPICAL_USE.items()}
+
+    def add(self, fuel, field, value):
+        if to_float(value):
+            self.values[fuel, field].append(to_float(value))
+
+    def median(self, fuel, field, default):
+        values = self.values[fuel, field]
+        return statistics.median(values) if values else default
+
+    def rated_use(self, engine):
+        fuel = engine["fuel"]
+        if fuel == "ev":
+            battery, official = to_float(engine["battery_kwh"]), to_float(engine["range_official_km"])
+            return pricing.rated_ev_use(battery, official, engine["range_standard"], engine["size"], self.typical_use["ev"])
+        litres = to_float(engine["engine_cc"], 0) / 1000
+        return pricing.rated_use(fuel, litres, to_float(engine["hp"], 0), self.typical_use)
+
+    def fuel_use(self, engine):
+        """The formula does not know the model (Camry 2.0 came out at 9.4 l while our 2.5 has 7.5 l), so it is scaled by our engines
+        of the same model and fuel. Not for diesel: the site adds its own correction."""
+        use = self.rated_use(engine)
+        if engine["fuel"] not in ("petrol", "hybrid"):
+            return use
+        ratios = [
+            to_float(ours["fuel_use_per_100km"]) / self.rated_use(ours)
+            for ours in self.by_model[self.catalog.model_key(engine)]
+            if ours["fuel"] == engine["fuel"] and to_float(ours["fuel_use_per_100km"]) and to_float(ours["engine_cc"])
+        ]
+        return use * pricing.clamp(statistics.median(ratios), 0.6, 1.3) if ratios else use
+
+    def fill(self, engine):
+        fuel = engine["fuel"]
+        if not engine["body"]:
+            copy_class_fields(engine, self.by_generation[engine["generation_id"]] or self.by_model[self.catalog.model_key(engine)])
+        if not engine["fuel_use_per_100km"]:
+            engine["fuel_use_per_100km"] = text(self.fuel_use(engine))
+        if fuel == "phev":
+            engine["phev_kwh_per_100km"] = engine["phev_kwh_per_100km"] or text(self.median(fuel, "phev_kwh_per_100km", 18))
+            engine["phev_electric_share_pct"] = engine["phev_electric_share_pct"] or text(self.median(fuel, "phev_electric_share_pct", 50), 0)
+        if not engine["depreciation_pct_per_year"]:
+            engine["depreciation_pct_per_year"] = text(self.median(fuel, "depreciation_pct_per_year", 8))
+
+
+class NewYears:
+    """Adds the missing model years of AUTO.RIA engines."""
+
+    def __init__(self, catalog):
+        self.catalog = catalog
+        self.estimates = Estimates(catalog)
+        self.ids = {year["id"] for year in catalog.years}
+        self.owned = {row["engine_id"] for row in catalog.ownership}
+        self.generation_names = Counter((g["model_key"], g["generation"]) for g in catalog.generations.values())
+        self.modification_generation = {m["ria_modification_id"]: m["ria_generation_id"] for m in read_csv(RIA / "ria_modifications.csv")}
+        self.ria_generations = read_index(RIA / "ria_generations.csv", "ria_generation_id")
+        self.added = 0
+
+    def engine_name(self, engine):
+        """ "VW Golf 1.4 бензин (5-го покоління)", with years when the model has two generations of that name"""
+        generation = self.catalog.generations[engine["generation_id"]]
+        model = self.catalog.models[generation["model_key"]]
+        name = f"{model['brand']} {model['model']} {engine['modification']}".strip()
+        label = generation["generation"]
+        if self.generation_names[generation["model_key"], label] > 1:
+            label += f", {generation['year_from']}–{generation['year_to'] or 'н.ч.'}"
+        return f"{name} ({label})" if generation["generation"] else name
+
+    def made_in(self, engine):
+        """(RIA model, model years) from the engine's AUTO.RIA modifications, within our generation."""
+        ria_models, years = Counter(), set()
+        for modification in split_ids(engine["ria_modification_ids"]):
+            made = self.ria_generations.get(self.modification_generation.get(modification))
+            if made:
+                ria_models[made["ria_model_id"]] += 1
+                years.update(range(to_int(made["year_from"]), (to_int(made["year_to"]) or REFERENCE_YEAR) + 1))
+        generation = self.catalog.generations[engine["generation_id"]]
+        first = max(to_int(generation["year_from"], SINCE), SINCE)
+        last = min(to_int(generation["year_to"], REFERENCE_YEAR), REFERENCE_YEAR)
+        return (ria_models.most_common(1)[0][0] if ria_models else ""), sorted(year for year in years if first <= year <= last)
+
+    def has(self, engine, year):
+        return f"{engine['engine_id']}-{year}" in self.ids
+
+    def add(self, engine, year, price, source):
+        if self.has(engine, year):
+            return
+        self.estimates.fill(engine)
+        if engine["engine_id"] not in self.owned:
+            row = dict.fromkeys(self.catalog.ownership[0], "")
+            row.update(engine_id=engine["engine_id"], price_source=source, costs_estimated="yes")
+            self.catalog.ownership.append(row)
+            self.owned.add(engine["engine_id"])
+        row = dict.fromkeys(self.catalog.years[0], "")
+        row.update(
+            engine_id=engine["engine_id"],
+            id=f"{engine['engine_id']}-{year}",
+            name=self.engine_name(engine),
+            year=str(year),
+            price_usd=str(pricing.round_price(price)),
+            price_checked=datetime.date.today().isoformat() if source == "ria-fuel" else "",
+            repairs_usd=text(self.estimates.median(engine["fuel"], "repairs_usd", 500), 0),
+        )
+        self.catalog.years.append(row)
+        self.ids.add(row["id"])
+        self.added += 1
+
+    def add_all(self, price_by_fuel, price_by_year):
+        lines = defaultdict(list)  # (generation, RIA model) -> [(engine, its model years)]
+        for engine in self.catalog.engines.values():
+            if is_ria(engine) and engine["fuel"]:
+                ria_model, years = self.made_in(engine)
+                lines[engine["generation_id"], ria_model].append((engine, years))
+
+        # prices by fuel are only for our model's own RIA model, not for sub-models such as Golf GTI
+        own = [(ria_model, line) for (generation, ria_model), line in lines.items() if ria_model and ria_model == self.ria_model(generation)]
+        for ria_model, line in own:
+            for engine, years in line:
+                for year in years:
+                    price = price_by_fuel.get((ria_model, year, RIA_FUEL_ID.get(engine["fuel"])))
+                    if price:
+                        self.add(engine, year, price, "ria-fuel")
+
+        fuel_ids = sorted(RIA_FUEL_ID.values())
+        ratios = pricing.fuel_price_ratios(price_by_fuel, fuel_ids)
+        for ria_model, line in own:
+            for engine, years in line:
+                fuel = RIA_FUEL_ID.get(engine["fuel"])
+                for year in years:
+                    other = next((f for f in fuel_ids if (fuel, f) in ratios and (ria_model, year, f) in price_by_fuel), None)
+                    if other:
+                        self.add(engine, year, price_by_fuel[ria_model, year, other] * ratios[fuel, other], "ria-other-fuel")
+
+        for (_, ria_model), line in lines.items():
+            weight = Counter()
+            for engine, _ in line:
+                weight[engine["fuel"]] += len(split_ids(engine["ria_modification_ids"]))
+            top_fuel = weight.most_common(1)[0][0]
+
+            def importance(engine, top_fuel=top_fuel):
+                return engine["fuel"] == top_fuel, len(split_ids(engine["ria_modification_ids"])), to_float(engine["hp"], 0)
+
+            for year in sorted({year for _, years in line for year in years}):
+                price = price_by_year.get((ria_model, year))
+                if price and not any(self.has(engine, year) for engine, _ in line):
+                    self.add(max((engine for engine, years in line if year in years), key=importance), year, price, "ria-model-year")
+
+    def ria_model(self, generation_id):
+        return self.catalog.models[self.catalog.generations[generation_id]["model_key"]]["ria_model_id"]
+
+
+# ---- tidying up; each step returns how many rows it changed ----
+
+
+def keep_years(catalog, keep):
+    before = len(catalog.years)
+    catalog.years = [year for year in catalog.years if keep(year)]
+    return before - len(catalog.years)
+
+
+def drop_repeats_of_manual(catalog):
+    """A RIA row for an engine we already have: the same generation, fuel, displacement and year.
+    Not for sub-models: "Alltrack 2.0 дизель" is a separate version, not a repeat of "2.0 TDI"."""
+
+    def key(year):
+        engine = catalog.engine(year)
+        return engine["generation_id"], engine["fuel"], engine["engine_cc"], year["year"]
+
+    by_hand = {key(year) for year in catalog.years if not is_ria(catalog.engine(year))}
+
+    def is_repeat(year):
+        engine = catalog.engine(year)
+        return is_ria(engine) and engine["engine_cc"] and re.match(r"\d", engine["modification"]) and key(year) in by_hand
+
+    return keep_years(catalog, lambda year: not is_repeat(year))
+
+
+def drop_rows_without_engine(catalog):
+    """A generic row ("Mercedes GLC бензин") next to specific engines of the same fuel and year."""
+
+    def key(year):
+        engine = catalog.engine(year)
+        return engine["generation_id"], engine["fuel"], year["year"]
+
+    def is_generic(year):
+        return FUEL_ONLY.fullmatch(catalog.engine(year)["modification"])
+
+    specific = {key(year) for year in catalog.years if not is_generic(year)}
+    return keep_years(catalog, lambda year: not (is_ria(catalog.engine(year)) and is_generic(year) and key(year) in specific))
+
+
+def drop_second_generation(catalog):
+    """The same engine and year in two generations of a model at the same price: stays where the year is not the first or the last."""
     groups = defaultdict(list)
-    for y in years:
-        if is_ria(y):
-            e = eng[y["engine_id"]]
-            groups[(model_of(y), e["modification"], e["fuel"], y["year"], y["price_usd"])].append(y)
-    drop = set()
-    for ys in groups.values():
-        if len(ys) < 2:
+    for year in catalog.years:
+        engine = catalog.engine(year)
+        if is_ria(engine):
+            groups[catalog.model_key(engine), engine["modification"], engine["fuel"], year["year"], year["price_usd"]].append(year)
+
+    def at_the_edge(year):
+        generation = catalog.generations[catalog.engine(year)["generation_id"]]
+        return year["year"] in (generation["year_from"], generation["year_to"]), -to_int(generation["year_from"])
+
+    extra = {year["id"] for same in groups.values() for year in sorted(same, key=at_the_edge)[1:]}
+    return keep_years(catalog, lambda year: year["id"] not in extra)
+
+
+def drop_price_of_next_generation(catalog):
+    """The last year of a generation priced like the next one, which starts that year (Range Rover Sport L494 2022 = L461 price)."""
+    starts = defaultdict(set)
+    for generation in catalog.generations.values():
+        starts[generation["model_key"]].add((generation["generation_id"], to_int(generation["year_from"])))
+    wrong = set()
+    for engine_id, years in catalog.years_by_engine().items():
+        engine = catalog.engines[engine_id]
+        if not is_ria(engine) or len(years) < 2:
             continue
+        previous, last = years[-2:]
+        generation = catalog.generations[engine["generation_id"]]
+        last_year = int(last["year"])
+        next_starts = any(other != generation["generation_id"] and start in (last_year, last_year + 1) for other, start in starts[generation["model_key"]])
+        jump = to_float(last["price_usd"]) > 1.6 * to_float(previous["price_usd"])
+        if last["year"] == generation["year_to"] and last_year - int(previous["year"]) == 1 and jump and next_starts:
+            wrong.add(last["id"])
+    return keep_years(catalog, lambda year: year["id"] not in wrong)
 
-        def edge(y):
-            g = gens[gen_of(y)]
-            return (y["year"] in (g["year_from"], g["year_to"]), -int(num(g["year_from"], 0)))
 
-        for y in sorted(ys, key=edge)[1:]:
-            drop.add(y["id"])
-    fixes["same row in two generations"] += len(drop)
-    years = [y for y in years if y["id"] not in drop]
+def cap_by_new_price(catalog):
+    """A used car is not dearer than a new one: listings mix versions (G 500 with G 63)."""
+    n = 0
+    for year in catalog.years:
+        new, price = to_float(year["new_price_usd"]), to_float(year["price_usd"])
+        if new and price and price > new and int(year["year"]) < REFERENCE_YEAR:
+            year["price_usd"], year["price_checked"] = str(pricing.round_price(new)), ""
+            n += 1
+    return n
 
-    # 4. the last year of a generation priced like the next one (Range Rover Sport L494 2022 = L461 price)
-    by_eng = defaultdict(list)
-    for y in years:
-        by_eng[y["engine_id"]].append(y)
-    model_years = defaultdict(lambda: defaultdict(set))
-    for g in gens.values():
-        a, b = int(num(g["year_from"], 0)), int(num(g["year_to"], 0) or NOW)
-        for yr in range(a, b + 1):
-            model_years[g["model_key"]][yr].add(g["generation_id"])
-    drop = set()
-    for eid, ys in by_eng.items():
-        if eng[eid].get("source") != "ria" or len(ys) < 2:
+
+def smooth_dips(catalog):
+    """Neighbouring years get an average price when the newer one is cheaper. In RIA rows it becomes "≈";
+    rows entered by hand stay checked: it is the average of their own listing prices."""
+    n = 0
+    for engine_id, years in catalog.years_by_engine().items():
+        for year, price in zip(years, pricing.smooth_dips([to_float(year["price_usd"]) for year in years], DIP_TOLERANCE)):
+            if price is not None and year["price_usd"] != str(price):
+                year["price_usd"] = str(price)
+                if is_ria(catalog.engines[engine_id]):
+                    year["price_checked"] = ""
+                n += 1
+    return n
+
+
+def fill_gap_years(catalog):
+    """A missing year between two present ones (X5 F15 2015): a price between theirs, with "≈"."""
+    rows = []
+    for engine_id, years in catalog.years_by_engine().items():
+        if not is_ria(catalog.engines[engine_id]):
             continue
-        ys.sort(key=lambda y: int(y["year"]))
-        last, prev = ys[-1], ys[-2]
-        g = gens[eng[eid]["generation_id"]]
-        if (
-            last["year"] == g["year_to"]
-            and int(last["year"]) - int(prev["year"]) == 1
-            and num(last["price_usd"]) > 1.6 * num(prev["price_usd"])
-            and any(
-                x["model_key"] == g["model_key"]
-                and x["generation_id"] != g["generation_id"]
-                and int(num(x["year_from"], 0)) in (int(last["year"]), int(last["year"]) + 1)
-                for x in gens.values()
-            )
-        ):
-            drop.add(last["id"])
-    fixes["year with the next generation's price"] += len(drop)
-    years = [y for y in years if y["id"] not in drop]
+        for older, newer in zip(years, years[1:]):
+            if int(newer["year"]) - int(older["year"]) == 2:
+                year = str(int(older["year"]) + 1)
+                price = pricing.price_between(to_float(older["price_usd"]), to_float(newer["price_usd"]))
+                rows.append({**older, "id": f"{engine_id}-{year}", "year": year, "price_checked": "", "new_price_usd": "", "price_usd": str(price)})
+    catalog.years += rows
+    return len(rows)
 
-    # 5a. used (older than a year) is not dearer than new: listings mix versions (G 500 with G 63)
-    for y in years:
-        np_, p = num(y["new_price_usd"]), num(y["price_usd"])
-        if np_ and p and p > np_ and int(y["year"]) < NOW:
-            y["price_usd"], y["price_checked"] = str(int(round(np_ / 100) * 100)), ""
-            fixes["used more expensive than new"] += 1
 
-    # 5. a newer year more than 7% cheaper: merge neighbouring years into an average price.
-    # For RIA rows the price becomes "≈"; manual rows stay checked: it is the average of their own listing prices.
-    by_eng = defaultdict(list)
-    for y in years:
-        by_eng[y["engine_id"]].append(y)
-    for ys in by_eng.values():
-        ys.sort(key=lambda y: int(y["year"]))
-        blocks = [[y] for y in ys]
-        avg = lambda b: sum(num(y["price_usd"]) for y in b) / len(b)
-        changed = True
-        while changed:
-            changed = False
-            for i in range(1, len(blocks)):
-                if avg(blocks[i]) < avg(blocks[i - 1]) * 0.93:
-                    blocks[i - 1 : i + 1] = [blocks[i - 1] + blocks[i]]
-                    changed = True
-                    break
-        for b in blocks:
-            if len(b) > 1:
-                p = str(int(round(avg(b) / 100) * 100))
-                for y in b:
-                    if y["price_usd"] != p:
-                        y["price_usd"] = p
-                        if is_ria(y):
-                            y["price_checked"] = ""
-                        fixes["inversion smoothed"] += 1
-
-    # 5b. a missing year between two present ones (RIA gave no price, X5 F15 2015): average of the neighbours, with "≈"
-    by_eng = defaultdict(dict)
-    for y in years:
-        if is_ria(y):
-            by_eng[y["engine_id"]][int(y["year"])] = y
-    for eid, ys in by_eng.items():
-        for yr in range(min(ys) + 1, max(ys)):
-            if yr not in ys and yr - 1 in ys and yr + 1 in ys:
-                a, b = num(ys[yr - 1]["price_usd"]), num(ys[yr + 1]["price_usd"])
-                row = dict(
-                    ys[yr - 1], id=f"{eid}-{yr}", year=str(yr), price_checked="", new_price_usd="", price_usd=str(int(round((a * b) ** 0.5 / 100) * 100))
-                )
-                years.append(row)
-                fixes["missing year between neighbours"] += 1
-
-    # 6. 0-100 and new price from our engines of the same model with the same fuel and power +-5%
-    by_model = defaultdict(list)
-    for e in engines:
-        if e.get("source") != "ria" and e["accel_0_100_s"] and num(e["hp"]):
-            by_model[gens[e["generation_id"]]["model_key"]].append(e)
-    for e in engines:
-        hp = num(e["hp"])
-        if e.get("source") != "ria" or e["accel_0_100_s"] or not hp:
+def fill_acceleration(catalog):
+    """0-100 from our engine of the same model and fuel with nearly the same power, better of the same generation."""
+    known = defaultdict(list)
+    for engine in catalog.engines.values():
+        if not is_ria(engine) and engine["accel_0_100_s"] and to_float(engine["hp"]):
+            known[catalog.model_key(engine), engine["fuel"]].append(engine)
+    n = 0
+    for engine in catalog.engines.values():
+        hp = to_float(engine["hp"])
+        if not is_ria(engine) or engine["accel_0_100_s"] or not hp:
             continue
-        g = gens[e["generation_id"]]
-        cands = [x for x in by_model[g["model_key"]] if x["fuel"] == e["fuel"] and abs(num(x["hp"]) - hp) <= hp * 0.05]
-        same_gen = [x for x in cands if x["generation_id"] == e["generation_id"]]
-        cands = same_gen or cands
-        if cands:
-            e["accel_0_100_s"] = fmt(statistics.median(num(x["accel_0_100_s"]) for x in cands))
-            fixes["0–100 from the same engine"] += 1
-    # body and size still empty (a new generation from RIA): the most common in this model
-    dims = ("body", "size", "seats", "length_m", "clearance_mm")
-    by_m = defaultdict(list)
-    for e in engines:
-        if e["body"]:
-            by_m[gens[e["generation_id"]]["model_key"]].append(e)
-    for e in engines:
-        if not e["body"]:
-            sib = by_m.get(gens[e["generation_id"]]["model_key"])
-            if sib:
-                for k in dims:
-                    vals = [x[k] for x in sib if x[k]]
-                    if vals and not e[k]:
-                        e[k] = Counter(vals).most_common(1)[0][0]
-                fixes["body and dimensions from the model"] += 1
-    newp = defaultdict(list)
-    for y in years:
-        e = eng[y["engine_id"]]
-        if not is_ria(y) and num(y["new_price_usd"]) and num(e["hp"]):
-            newp[(model_of(y), e["fuel"])].append((int(y["year"]), num(e["hp"]), num(y["new_price_usd"])))
-    for y in years:
-        e = eng[y["engine_id"]]
-        hp = num(e["hp"])
-        if not is_ria(y) or y["new_price_usd"] or not hp:
+        similar = [e for e in known[catalog.model_key(engine), engine["fuel"]] if abs(to_float(e["hp"]) - hp) <= hp * 0.05]
+        similar = [e for e in similar if e["generation_id"] == engine["generation_id"]] or similar
+        if similar:
+            engine["accel_0_100_s"] = text(statistics.median(to_float(e["accel_0_100_s"]) for e in similar))
+            n += 1
+    return n
+
+
+def fill_body(catalog):
+    """Body and size still empty (a new generation from AUTO.RIA): the most common in this model."""
+    known = defaultdict(list)
+    for engine in catalog.engines.values():
+        if engine["body"]:
+            known[catalog.model_key(engine)].append(engine)
+    empty = [engine for engine in catalog.engines.values() if not engine["body"] and known[catalog.model_key(engine)]]
+    for engine in empty:
+        copy_class_fields(engine, known[catalog.model_key(engine)])
+    return len(empty)
+
+
+def fill_new_price(catalog):
+    """The showroom price from our engine of the same model, year and fuel with nearly the same power."""
+    known = defaultdict(list)
+    for year in catalog.years:
+        engine = catalog.engine(year)
+        if not is_ria(engine) and to_float(year["new_price_usd"]) and to_float(engine["hp"]):
+            known[catalog.model_key(engine), engine["fuel"]].append((int(year["year"]), to_float(engine["hp"]), to_float(year["new_price_usd"])))
+    n = 0
+    for year in catalog.years:
+        engine = catalog.engine(year)
+        hp = to_float(engine["hp"])
+        if not is_ria(engine) or year["new_price_usd"] or not hp:
             continue
-        yr = int(y["year"])
-        c = [p for (py, ph, p) in newp[(model_of(y), e["fuel"])] if abs(py - yr) <= 1 and abs(ph - hp) <= hp * 0.1]
+        same = known[catalog.model_key(engine), engine["fuel"]]
+        prices = [price for made, power, price in same if abs(made - int(year["year"])) <= 1 and abs(power - hp) <= hp * 0.1]
         # the new price of an older year can be lower than the used one (BMW G60 2024): then it is not set
-        if c and statistics.median(c) >= num(y["price_usd"]):
-            y["new_price_usd"] = str(int(round(statistics.median(c) / 100) * 100))
-            fixes["new price from the same engine"] += 1
-    return years, dict(fixes)
+        if prices and statistics.median(prices) >= to_float(year["price_usd"]):
+            year["new_price_usd"] = str(pricing.round_price(statistics.median(prices)))
+            n += 1
+    return n
+
+
+TIDY_STEPS = (
+    drop_repeats_of_manual,
+    drop_rows_without_engine,
+    drop_second_generation,
+    drop_price_of_next_generation,
+    cap_by_new_price,
+    smooth_dips,
+    fill_gap_years,
+    fill_acceleration,
+    fill_body,
+    fill_new_price,
+)
+
+
+def tidy(catalog, passes=4):
+    """One step can make work for another (Matiz 2006-2007 become neighbours), so the steps repeat until nothing changes."""
+    changed = Counter()
+    for _ in range(passes):
+        done = {step.__name__: step(catalog) for step in TIDY_STEPS}
+        changed.update(done)
+        if not any(done.values()):
+            break
+    return {step: n for step, n in changed.items() if n}
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true")
-    a = ap.parse_args()
+    args = ap.parse_args()
 
-    brands = {b["brand"]: b["ria_brand_id"] for b in read(CAT / "brands.csv")}
-    models = {m["model_key"]: m for m in read(CAT / "models.csv")}
-    gens = {g["generation_id"]: g for g in read(CAT / "generations.csv")}
-    engines = read(CAT / "engines.csv")
-    own = read(CAT / "ownership.csv")
-    years = read(CAT / "years.csv")
-    e_fields, o_fields, y_fields = list(engines[0]), list(own[0]), list(years[0])
-    r_gens = {g["ria_generation_id"]: g for g in read(RIA / "ria_generations.csv")}
-    r_models = {m["ria_model_id"]: m for m in read(RIA / "ria_models.csv")}
-    mod_gen = {m["ria_modification_id"]: m["ria_generation_id"] for m in read(RIA / "ria_modifications.csv")}
-
-    # prices
-    fuel_price, year_price = {}, {}
-    # cache index (scripts outside the repo can build it in parallel: {file: {total, p50}}), otherwise read the files
-    index_path = Path(os.environ.get("RIA_PRICE_INDEX", "/home/user/tools/price_index.json"))
-    if index_path.exists():
-        index = json.loads(index_path.read_text())
-    else:
-        index = {}
-        for f in os.listdir(CACHE):
-            if f.startswith("average_price"):
-                try:
-                    d = json.loads((CACHE / f).read_text())
-                    index[f] = {"total": d.get("total"), "p50": (d.get("percentiles") or {}).get("50.0")}
-                except (OSError, ValueError):
-                    pass
-    for f, d in index.items():
-        m = re.match(r"average_price_mark(\d+)_model(\d+)_year(\d+)(?:_fuel(\d+))?\.json$", f)
-        if not m or not d:
-            continue
-        med = num(d.get("p50"))
-        if (d.get("total") or 0) >= MIN_LISTINGS and med and med == med:
-            if m.group(4):
-                fuel_price[(m.group(2), int(m.group(3)), int(m.group(4)))] = med
-            else:
-                year_price[(m.group(2), int(m.group(3)))] = med
-    model_price = dict(year_price)  # model prices per year from the cache; the CSV below takes priority
-    if PRICES.exists():
-        for p in read(PRICES):
-            if (num(p["listings"]) or 0) >= MIN_LISTINGS and num(p["median_usd"]):
-                model_price[(p["ria_model_id"], int(p["year"]))] = num(p["median_usd"])
-
-    # estimates by class from our full data
-    by_fuel = defaultdict(lambda: defaultdict(list))
-    eng_by_id = {e["engine_id"]: e for e in engines}
-    for e in engines:
-        if e.get("source") == "ria":
-            continue
-        for k in ("fuel_use_per_100km", "depreciation_pct_per_year", "phev_kwh_per_100km", "phev_electric_share_pct"):
-            v = num(e[k])
-            if v:
-                by_fuel[e["fuel"]][k].append(v)
-    for y in years:
-        e = eng_by_id.get(y["engine_id"])
-        v = num(y["repairs_usd"])
-        if e and v and e.get("source") != "ria":
-            by_fuel[e["fuel"]]["repairs_usd"].append(v)
-    med = lambda f, k, d: statistics.median(by_fuel[f][k]) if by_fuel[f][k] else d
-    typical = {f: med(f, "fuel_use_per_100km", d) for f, d in (("petrol", 8.5), ("diesel", 6.5), ("hybrid", 5.5), ("phev", 6.5), ("ev", 18.0))}
-
-    curated_by_gen, curated_by_model = defaultdict(list), defaultdict(list)
-    for e in engines:
-        if e.get("source") != "ria":
-            curated_by_gen[e["generation_id"]].append(e)
-            curated_by_model[gens[e["generation_id"]]["model_key"]].append(e)
-    label_count = Counter((g["model_key"], g["generation"]) for g in gens.values())
-
-    def gen_name(g):
-        if label_count[(g["model_key"], g["generation"])] > 1:
-            return f"{g['generation']}, {g['year_from']}–{g['year_to'] or 'н.ч.'}"
-        return g["generation"]
-
-    own_ids = {o["engine_id"] for o in own}
-    year_ids = {y["id"] for y in years}
-    today = datetime.date.today().isoformat()
-    added = Counter()
-
-    def ria_info(e):
-        """RIA model and years of the engine's modifications."""
-        rms, yrs = Counter(), set()
-        for x in [x for x in e["ria_modification_ids"].split(";") if x]:
-            rg = r_gens.get(mod_gen.get(x, ""))
-            if not rg:
-                continue
-            rms[rg["ria_model_id"]] += 1
-            yrs.update(range(int(num(rg["year_from"], 0)), int(num(rg["year_to"], 0) or NOW) + 1))
-        return (rms.most_common(1)[0][0] if rms else ""), yrs
-
-    def add_row(e, yr, price, price_source="", checked=False):
-        yid = f"{e['engine_id']}-{yr}"
-        if yid in year_ids:
-            return
-        f = e["fuel"]
-        # body and size from our engine of the same generation, otherwise of the same model
-        if not e["body"]:
-            g0 = gens[e["generation_id"]]
-            sib = [x for x in curated_by_gen.get(e["generation_id"], [])] or curated_by_model.get(g0["model_key"], [])
-            if sib:
-                for k in ("body", "size", "seats", "length_m", "clearance_mm"):
-                    vals = [x[k] for x in sib if x[k]]
-                    if vals and not e[k]:
-                        e[k] = Counter(vals).most_common(1)[0][0]
-        if not e["fuel_use_per_100km"]:
-            u = fuel_use(f, e["engine_cc"], typical, e)
-            # the formula does not know the model: Camry 2.0 came out at 9.4 l while our 2.5 has 7.5 l. Scale it
-            # by our engines of the same model and fuel (diesel is left alone: the calculation adds its own correction)
-            if u and f in ("petrol", "hybrid"):
-                k = [
-                    num(x["fuel_use_per_100km"]) / fuel_use(f, x["engine_cc"], typical, x)
-                    for x in curated_by_model.get(gens[e["generation_id"]]["model_key"], [])
-                    if x["fuel"] == f and num(x["fuel_use_per_100km"]) and num(x["engine_cc"])
-                ]
-                if k:
-                    u *= min(max(statistics.median(k), 0.6), 1.3)
-            if u:
-                e["fuel_use_per_100km"] = fmt(u)
-        if f == "phev":
-            e["phev_kwh_per_100km"] = e["phev_kwh_per_100km"] or fmt(med("phev", "phev_kwh_per_100km", 18))
-            e["phev_electric_share_pct"] = e["phev_electric_share_pct"] or fmt(med("phev", "phev_electric_share_pct", 50), 0)
-        if not e["depreciation_pct_per_year"]:
-            e["depreciation_pct_per_year"] = fmt(med(f, "depreciation_pct_per_year", 8))
-        if e["engine_id"] not in own_ids:
-            g1 = gens[e["generation_id"]]
-            own.append({k: "" for k in o_fields} | {"engine_id": e["engine_id"], "price_source": price_source or "ria-model-year", "costs_estimated": "yes"})
-            own_ids.add(e["engine_id"])
-        g = gens[e["generation_id"]]
-        m = models[g["model_key"]]
-        row = {k: "" for k in y_fields}
-        row.update(
-            engine_id=e["engine_id"],
-            id=yid,
-            name=(f"{m['brand']} {m['model']} {e['modification']}".strip() + (f" ({gen_name(g)})" if g["generation"] else "")),
-            year=str(yr),
-            price_usd=str(int(round(price / 100) * 100)),
-            price_checked=(today if checked else ""),
-            repairs_usd=fmt(med(f, "repairs_usd", 500), 0),
-            overrides="",
-        )
-        years.append(row)
-        year_ids.add(yid)
-        added["years"] += 1
-
-    by_gen_model = defaultdict(list)  # (gen, RIA model) -> engines
-    for e in engines:
-        if e.get("source") != "ria" or not e["fuel"]:
-            continue
-        g = gens[e["generation_id"]]
-        m = models[g["model_key"]]
-        rid, ryrs = ria_info(e)
-        gf, gt = int(num(g["year_from"], 2004)), int(num(g["year_to"], NOW) or NOW)
-        yrs = sorted(y for y in ryrs if gf <= y <= gt and 2004 <= y <= NOW)
-        e["_yrs"], e["_rid"] = yrs, rid
-        by_gen_model[(g["generation_id"], rid)].append(e)
-        # 1. price by fuel (only for our model's own RIA model)
-        if rid and rid == m["ria_model_id"] and e["fuel"] in FUEL_ID:
-            for y in yrs:
-                p = fuel_price.get((rid, y, FUEL_ID[e["fuel"]]))
-                if p:
-                    add_row(e, y, p, "ria-fuel", checked=True)
-                    e["_priced"] = True
-
-    # 1b. no price for this fuel but there is one for another: estimate via the typical price ratio between fuels
-    ratio = {}
-    for f1 in FUEL_ID.values():
-        for f2 in FUEL_ID.values():
-            rs = [fuel_price[(r, y, f1)] / fuel_price[(r, y, f2)] for (r, y, f) in fuel_price if f == f2 and (r, y, f1) in fuel_price and f1 != f2]
-            if len(rs) >= 20:
-                ratio[(f1, f2)] = statistics.median(rs)
-    for (gid, rid), es in by_gen_model.items():
-        for e in es:
-            m = models[gens[gid]["model_key"]]
-            f1 = FUEL_ID.get(e["fuel"])
-            if not f1 or rid != m["ria_model_id"]:
-                continue
-            for y in e["_yrs"]:
-                if f"{e['engine_id']}-{y}" in year_ids:
-                    continue
-                for f2 in (1, 2, 5, 6, 10):
-                    if (f1, f2) in ratio and (rid, y, f2) in fuel_price:
-                        add_row(e, y, fuel_price[(rid, y, f2)] * ratio[(f1, f2)], "ria-other-fuel")
-                        break
-
-    # 2. model price per year without fuel: one engine per generation and year
-    for (gid, rid), es in by_gen_model.items():
-        weight = Counter()
-        nm = lambda e: len([x for x in e["ria_modification_ids"].split(";") if x])
-        for e in es:
-            weight[e["fuel"]] += nm(e)
-        top = weight.most_common(1)[0][0]
-        for y in sorted({y for e in es for y in e["_yrs"]}):
-            if any(f"{x['engine_id']}-{y}" in year_ids for x in es):
-                continue
-            # the engine made that year: the most common fuel, the most modifications
-            cand = [e for e in es if y in e["_yrs"]]
-            e = max(cand, key=lambda e: (e["fuel"] == top, nm(e), num(e["hp"], 0)))
-            p = model_price.get((rid, y))
-            if p:
-                add_row(e, y, p)
-
-    for e in engines:
-        for k in ("_yrs", "_rid", "_priced"):
-            e.pop(k, None)
-    years, fixes = cleanup(years, engines, gens)
-    # smoothing and filling in years can create a new pair of neighbouring years (Matiz 2006-2007): one more pass
-    for _ in range(3):
-        years, more = cleanup(years, engines, gens)
-        if not any(more.values()):
-            break
-        for k, v in more.items():
-            fixes[k] = fixes.get(k, 0) + v
-    print(json.dumps({"added": dict(added), "fuel_prices": len(fuel_price), "model_prices": len(model_price), "cleanup": fixes}, ensure_ascii=False))
-    if not a.dry_run:
-        write(CAT / "engines.csv", engines, e_fields)
-        write(CAT / "ownership.csv", own, o_fields)
-        write(CAT / "years.csv", years, y_fields)
+    catalog = Catalog()
+    price_by_fuel, price_by_year = listing_prices()
+    new_years = NewYears(catalog)
+    new_years.add_all(price_by_fuel, price_by_year)
+    changed = tidy(catalog)
+    print(json.dumps({"added": new_years.added, "fuel_prices": len(price_by_fuel), "model_prices": len(price_by_year), "tidied": changed}))
+    if not args.dry_run:
+        catalog.save()
 
 
 if __name__ == "__main__":

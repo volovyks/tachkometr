@@ -13,50 +13,16 @@ Run: python3 scripts/ria_map.py [--dry-run]
 """
 
 import argparse
-import csv
 import json
 import re
 import unicodedata
-from collections import defaultdict
-from pathlib import Path
+from collections import Counter, defaultdict
 
-GEAR_ORDER = ["manual", "auto", "robot", "cvt", "none"]
+import site_defaults
+from catalog import CATALOG, RIA, RIA_FUEL, SINCE, generation_number, join_ids, read_csv, read_index, sort_gearboxes, split_ids, to_int, write_csv
 
-ROOT = Path(__file__).resolve().parent.parent
-CAT = ROOT / "data" / "catalog"
-RIA = CAT / "ria"
-SINCE = 2004
-NOW = 2026
-
-FUEL = {"petrol": "petrol", "diesel": "diesel", "electric": "ev", "phev": "phev", "hybrid": "hybrid"}
-
-
-def norm(s):
-    s = unicodedata.normalize("NFKD", s.lower())
-    s = "".join(ch for ch in s if not unicodedata.combining(ch))
-    return re.sub(r"[^a-z0-9а-яіїєґ]", "", s)
-
-
-def read(name, base=CAT):
-    with open(base / name, encoding="utf-8") as f:
-        return list(csv.DictReader(f))
-
-
-def write(name, rows):
-    with open(CAT / name, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
-
-
-def year(v, default):
-    try:
-        return int(float(v))
-    except (TypeError, ValueError):
-        return default
-
-
-MODEL_ALIASES = {"ml": "m", "gl": "gl", "johncooperworks": "cooper", "sealion": "sealion07", "emgrand7": "emgrand7ec7"}
+REFERENCE_YEAR = site_defaults.reference_year()
+MODEL_ALIASES = {"ml": "m", "johncooperworks": "cooper", "sealion": "sealion07", "emgrand7": "emgrand7ec7"}
 # our model -> exact RIA name, where the automatic match is ambiguous
 MANUAL = {
     ("Chevrolet", "Bolt"): "Bolt EV",
@@ -65,234 +31,202 @@ MANUAL = {
     ("VW", "Passat CC"): "CC / Passat CC",
     ("Dodge", "Ram"): "RAM 1500",
 }
-# RIA has no counterpart or the name match is wrong: leave without an id
-NO_MATCH = {"rs"}
+NO_MATCH = {"rs"}  # RIA has no counterpart or the name match is wrong
 
 
-def mnorm(s):
-    n = norm(s)
-    return re.sub(r"class$", "", n) if n.endswith("class") and len(n) > 5 else n
+def simplify(name):
+    """ "Citroën C4 Picasso" -> "citroenc4picasso" """
+    letters = (ch for ch in unicodedata.normalize("NFKD", name.lower()) if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9а-яіїєґ]", "", "".join(letters))
 
 
-def match_model(our, ria_models):
-    """our: our model name; ria_models: the RIA rows of this brand."""
-    by = {}
-    for m in ria_models:
-        by.setdefault(mnorm(m["model"]), m)
-    n = norm(our)
-    n = MODEL_ALIASES.get(n, n)
-    if n in NO_MATCH:
+def simplify_model(name):
+    return re.sub(r"(?<=...)class$", "", simplify(name))
+
+
+def match_model(name, ria_models):
+    """The RIA model (of the same brand) for our model name, or None."""
+    by_name = {}
+    for model in ria_models:
+        by_name.setdefault(simplify_model(model["model"]), model)
+    ours = simplify(name)
+    ours = MODEL_ALIASES.get(ours, ours)
+    if ours in NO_MATCH:
         return None
-    if n in by:
-        return by[n]
-    # "Junior Elettrica" -> "Junior", "DS 7 E-Tense" -> "7": the longest RIA name ours starts with
-    cands = [(k, m) for k, m in by.items() if k and n.startswith(k)]
-    if cands:
-        return max(cands, key=lambda x: len(x[0]))[1]
-    # "GR Yaris" -> "Yaris"
-    cands = [(k, m) for k, m in by.items() if len(k) >= 3 and n.endswith(k)]
-    if cands:
-        return max(cands, key=lambda x: len(x[0]))[1]
-    # our name is shorter: "Hummer" -> "Hummer EV", "595" -> "Fiat 595": the shortest
-    cands = [(k, m) for k, m in by.items() if len(n) >= 2 and (k.startswith(n) or k.endswith(n))]
-    if len(cands) > 1 and len({re.sub(r"(ev|plus|pro)$", "", k) for k, _ in cands}) > 1:
-        return None  # several different models ("Arrizo 3/5/7"): decided by hand
-    if cands:
-        return min(cands, key=lambda x: len(x[0]))[1]
+    if ours in by_name:
+        return by_name[ours]
+    # "Junior Elettrica" -> "Junior", "DS 7 E-Tense" -> "7": the longest RIA name ours starts with; then "GR Yaris" -> "Yaris"
+    longer = [n for n in by_name if n and ours.startswith(n)] or [n for n in by_name if len(n) >= 3 and ours.endswith(n)]
+    if longer:
+        return by_name[max(longer, key=len)]
+    # our name is shorter: "Hummer" -> "Hummer EV", "595" -> "Fiat 595": the shortest, unless they are
+    # several different models ("Arrizo 3/5/7"), which are decided by hand
+    shorter = [n for n in by_name if len(ours) >= 2 and (n.startswith(ours) or n.endswith(ours))]
+    if shorter and len({re.sub(r"(ev|plus|pro)$", "", n) for n in shorter}) == 1:
+        return by_name[min(shorter, key=len)]
     return None
 
 
-ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10, "XI": 11, "XII": 12}
-
-
-def our_num(label):
-    m = re.search(r"(\d+)-(?:го|е|й)\s+покол", label or "")
-    return int(m.group(1)) if m else None
-
-
-def ria_num(name):
-    m = re.match(r"\s*([IVX]+)\s+покол", name or "")
-    return ROMAN.get(m.group(1)) if m else None
-
-
-def match_generations(g, ria_gens):
-    yf, yt = year(g["year_from"], 0), year(g["year_to"], NOW)
-    num = our_num(g["generation"])
-    out = []
-    for r in ria_gens:
-        rn = ria_num(r["name"])
-        if num and rn and num != rn:
-            continue  # the generation number is known on both sides and differs
-        rf, rt = year(r["year_from"], 0), year(r["year_to"], 0) or NOW
-        if rt < SINCE and yf >= SINCE:
+def match_generations(generation, ria_generations):
+    first, last = to_int(generation["year_from"]), to_int(generation["year_to"], REFERENCE_YEAR)
+    number = generation_number(generation["generation"])
+    found = []
+    for ria in ria_generations:
+        ria_number = generation_number(ria["name"])
+        ria_first, ria_last = to_int(ria["year_from"]), to_int(ria["year_to"]) or REFERENCE_YEAR
+        if (number and ria_number and number != ria_number) or ria_last < SINCE <= first:
             continue
-        inter = min(yt, rt) - max(yf, rf)  # 0 = one shared year
-        if yt - yf <= 1:
-            ok = inter >= 0  # we have only a year or two: take all RIA generations that contain them
+        shared = min(last, ria_last) - max(first, ria_first)  # 0 = one shared year
+        if last - first <= 1:
+            fits = shared >= 0  # we have only a year or two: take all RIA generations that contain them
         else:
-            ok = inter >= 1 or (yf - 1 <= rf <= yt - 1)
-        if ok:
-            out.append(r)
-    return out
+            fits = shared >= 1 or first - 1 <= ria_first <= last - 1
+        if fits:
+            found.append(ria)
+    return found
 
 
-def gear_ok(ours, ria):
-    if not ria or not ours:
+def same_gearbox(ours, ria):
+    """ "none" is an EV with a single-speed reduction gear; RIA writes AT. Automatics and robots are often mixed up."""
+    return not ria or not ours or ours == "none" or ours == ria or {ours, ria} == {"auto", "robot"}
+
+
+def same_fuel(ours, ria, strict):
+    if not ria or not ours or ours == ria or {ours, ria} == {"hybrid", "phev"}:
         return True
-    if ours == "none":
-        return True  # an EV with a single-speed reduction gear; RIA writes AT
-    return ours == ria or {ours, ria} <= {"auto", "robot"}
+    return not strict and "hybrid" in (ours, ria) and {ours, ria} <= {"hybrid", "petrol", "diesel"}
+
+
+def match_engine(engine, modifications):
+    """RIA modifications of nearly the same power, fuel and gearbox; if there are none, fuel and gearbox may differ a little."""
+    hp = to_int(engine["hp"])
+    near = [m for m in modifications if abs(to_int(m["power_hp"], -99) - hp) <= max(3, hp * 0.02)]
+    for strict in (True, False):
+        found = [
+            m
+            for m in near
+            if same_fuel(engine["fuel"], RIA_FUEL.get(m["fuel_guess"], ""), strict) and (not strict or same_gearbox(engine["gearbox"], m["gearbox"]))
+        ]
+        if found:
+            return found
+    return []
+
+
+def link_engine(engine, modifications):
+    engine["ria_modification_ids"] = join_ids(m["ria_modification_id"] for m in modifications)
+    gearboxes = {m["gearbox"] for m in modifications} | {engine["gearbox"]}
+    drives = {"AWD" for m in modifications if m["drive"] == "AWD"} | {engine["drive"]}
+    engine["gearboxes"] = engine["gearboxes"] or ";".join(sort_gearboxes(gearboxes - {""}))
+    engine["drives"] = engine["drives"] or ";".join(sorted(drives - {""}))
+
+
+def group_by(rows, field):
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row[field]].append(row)
+    return groups
+
+
+class Mapper:
+    def __init__(self):
+        self.brand_ids = {row["brand"]: row["ria_brand_id"] for row in read_csv(CATALOG / "brands.csv")}
+        self.models = read_index(CATALOG / "models.csv", "model_key")
+        self.generations = read_index(CATALOG / "generations.csv", "generation_id")
+        self.engines = read_csv(CATALOG / "engines.csv")
+        self.ria_models = read_csv(RIA / "ria_models.csv")
+        self.models_of_brand = group_by(self.ria_models, "ria_brand_id")
+        self.generations_of_model = group_by(read_csv(RIA / "ria_generations.csv"), "ria_model_id")
+        self.modifications_of_generation = group_by(read_csv(RIA / "ria_modifications.csv"), "ria_generation_id")
+        self.counts, self.unmatched = Counter(), defaultdict(list)
+
+    def map_models(self):
+        for model in self.models.values():
+            candidates = self.models_of_brand.get(self.brand_ids.get(model["brand"]))
+            if model["ria_model_id"]:
+                self.counts["models_kept"] += 1
+            elif candidates:
+                exact = MANUAL.get((model["brand"], model["model"]))
+                found = next((m for m in candidates if m["model"] == exact), None) if exact else match_model(model["model"], candidates)
+                if found:
+                    model["ria_model_id"] = found["ria_model_id"]
+                    self.counts["models_mapped"] += 1
+                else:
+                    self.unmatched["models"].append(f"{model['brand']} {model['model']}")
+
+    def map_generations(self):
+        for generation in self.generations.values():
+            candidates = self.generations_of_model.get(self.models[generation["model_key"]]["ria_model_id"])
+            if generation["ria_generation_ids"]:
+                self.counts["generations_kept"] += 1
+            elif candidates:
+                found = match_generations(generation, candidates)
+                if found:
+                    generation["ria_generation_ids"] = ";".join(ria["ria_generation_id"] for ria in found)
+                    self.counts["generations_mapped"] += 1
+                else:
+                    self.unmatched["generations"].append(f"{generation['generation_id']} {generation['year_from']}-{generation['year_to']}")
+
+    def map_engines(self):
+        for engine in self.engines:
+            ria_generations = split_ids(self.generations[engine["generation_id"]]["ria_generation_ids"])
+            if not ria_generations or not engine["hp"]:
+                continue
+            candidates = [m for gid in ria_generations for m in self.modifications_of_generation.get(gid, [])]
+            if engine["ria_modification_ids"]:
+                self.counts["engines_kept"] += 1
+            elif candidates:
+                found = match_engine(engine, candidates)
+                if found:
+                    link_engine(engine, found)
+                    self.counts["engines_mapped"] += 1
+                else:
+                    self.unmatched["engines"].append(f"{engine['engine_id']} ({engine['hp']} hp)")
+
+    def missing_models(self):
+        """RIA models made since 2004 that we do not have."""
+        ours = {model["ria_model_id"] for model in self.models.values()}
+        missing = []
+        for model in self.ria_models:
+            generations = [g for g in self.generations_of_model.get(model["ria_model_id"], []) if (to_int(g["year_to"]) or REFERENCE_YEAR) >= SINCE]
+            if model["ria_model_id"] in ours or not generations:
+                continue
+            missing.append(
+                {
+                    "ria_model_id": model["ria_model_id"],
+                    "brand": model["brand"],
+                    "model": model["model"],
+                    "generations": len(generations),
+                    "modifications": sum(len(self.modifications_of_generation.get(g["ria_generation_id"], [])) for g in generations),
+                    "year_from": min(to_int(g["year_from"]) for g in generations),
+                    "year_to": max(to_int(g["year_to"]) or REFERENCE_YEAR for g in generations),
+                }
+            )
+        return sorted(missing, key=lambda row: (row["brand"], row["model"]))
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--dry-run", action="store_true")
-    a = ap.parse_args()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dry-run", action="store_true", help="only print the counts")
+    args = ap.parse_args()
 
-    brands = read("brands.csv")
-    models = read("models.csv")
-    gens = read("generations.csv")
-    engines = read("engines.csv")
-    r_models = read("ria_models.csv", RIA)
-    r_gens = read("ria_generations.csv", RIA)
-    r_mods = read("ria_modifications.csv", RIA)
-
-    brand_id = {b["brand"]: b["ria_brand_id"] for b in brands}
-    rm_by_brand = defaultdict(list)
-    for m in r_models:
-        rm_by_brand[m["ria_brand_id"]].append(m)
-    rg_by_model = defaultdict(list)
-    for g in r_gens:
-        rg_by_model[g["ria_model_id"]].append(g)
-    rmod_by_gen = defaultdict(list)
-    for m in r_mods:
-        rmod_by_gen[m["ria_generation_id"]].append(m)
-    crawled_brands = {m["ria_brand_id"] for m in r_models}
-    crawled_models = {g["ria_model_id"] for g in r_gens}
-
-    rep = defaultdict(int)
-    unmatched = defaultdict(list)
-
-    # models
-    for m in models:
-        bid = brand_id.get(m["brand"], "")
-        if m["ria_model_id"] or bid not in crawled_brands:
-            if m["ria_model_id"]:
-                rep["models_kept"] += 1
-            continue
-        want = MANUAL.get((m["brand"], m["model"]))
-        hit = next((r for r in rm_by_brand[bid] if r["model"] == want), None) if want else match_model(m["model"], rm_by_brand[bid])
-        if hit:
-            m["ria_model_id"] = hit["ria_model_id"]
-            rep["models_mapped"] += 1
-        else:
-            unmatched["models"].append(f"{m['brand']} {m['model']}")
-    model_ria = {m["model_key"]: m["ria_model_id"] for m in models}
-
-    # generations
-    for g in gens:
-        mid = model_ria.get(g["model_key"], "")
-        if g["ria_generation_ids"]:
-            rep["generations_kept"] += 1
-            continue
-        if not mid or mid not in crawled_models:
-            continue
-        hits = match_generations(g, rg_by_model[mid])
-        if hits:
-            g["ria_generation_ids"] = ";".join(h["ria_generation_id"] for h in hits)
-            rep["generations_mapped"] += 1
-        else:
-            unmatched["generations"].append(f"{g['generation_id']} {g['year_from']}-{g['year_to']}")
-    gen_ria = {g["generation_id"]: [x for x in g["ria_generation_ids"].split(";") if x] for g in gens}
-
-    # engines
-    for e in engines:
-        gids = gen_ria.get(e["generation_id"], [])
-        if not gids or not e["hp"]:
-            continue
-        if e["ria_modification_ids"]:
-            rep["engines_kept"] += 1
-            continue
-        if not any(rmod_by_gen.get(x) for x in gids):
-            continue  # modifications of these generations are not collected yet
-        hp = year(e["hp"], 0)
-
-        def find(strict):
-            out = []
-            for gid in gids:
-                for r in rmod_by_gen.get(gid, []):
-                    rhp = year(r["power_hp"], -99)
-                    if abs(rhp - hp) > max(3, hp * 0.02):
-                        continue
-                    rf = FUEL.get(r["fuel_guess"], "")
-                    pair = {rf, e["fuel"]}
-                    if rf and e["fuel"] and rf != e["fuel"] and not pair <= {"hybrid", "phev"}:
-                        if strict or not pair <= {"hybrid", "petrol", "diesel"}:
-                            continue
-                    if strict and not gear_ok(e["gearbox"], r["gearbox"]):
-                        continue
-                    out.append(r)
-            return out
-
-        hits = find(True) or find(False)
-        if hits:
-            e["ria_modification_ids"] = ";".join(sorted({h["ria_modification_id"] for h in hits}, key=int))
-            gb = sorted(
-                {h["gearbox"] for h in hits if h["gearbox"]} | ({e["gearbox"]} if e["gearbox"] else set()),
-                key=lambda x: GEAR_ORDER.index(x) if x in GEAR_ORDER else 9,
-            )  # order as in data/schema.json
-            dr = {"AWD"} if any(h["drive"] == "AWD" for h in hits) else set()
-            if e["drive"]:
-                dr.add(e["drive"])
-            if not e["gearboxes"]:
-                e["gearboxes"] = ";".join(gb)
-            if not e["drives"]:
-                e["drives"] = ";".join(sorted(dr))
-            rep["engines_mapped"] += 1
-        else:
-            unmatched["engines"].append(f"{e['engine_id']} ({e['hp']} hp)")
-
-    # RIA models from 2004 on that we do not have
-    ours = {m["ria_model_id"] for m in models if m["ria_model_id"]}
-    missing = []
-    for m in r_models:
-        if m["ria_model_id"] in ours or m["ria_model_id"] not in crawled_models:
-            continue
-        gs = [g for g in rg_by_model[m["ria_model_id"]] if (year(g["year_to"], 0) or NOW) >= SINCE]
-        if not gs:
-            continue
-        nmods = sum(len(rmod_by_gen.get(g["ria_generation_id"], [])) for g in gs)
-        missing.append(
-            {
-                "ria_model_id": m["ria_model_id"],
-                "brand": m["brand"],
-                "model": m["model"],
-                "generations": len(gs),
-                "modifications": nmods,
-                "year_from": min(year(g["year_from"], 0) for g in gs),
-                "year_to": max(year(g["year_to"], 0) or NOW for g in gs),
-            }
-        )
-    missing.sort(key=lambda r: (r["brand"], r["model"]))
-
-    report = {
-        "counts": dict(rep),
-        "unmatched_counts": {k: len(v) for k, v in unmatched.items()},
+    mapper = Mapper()
+    mapper.map_models()
+    mapper.map_generations()
+    mapper.map_engines()
+    missing = mapper.missing_models()
+    summary = {
+        "counts": mapper.counts,
+        "unmatched_counts": {table: len(names) for table, names in mapper.unmatched.items()},
         "missing_models_since_2004": len(missing),
-        "unmatched": unmatched,
     }
-    if a.dry_run:
-        Path("/tmp/mapping_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
-    else:
-        write("models.csv", models)
-        write("generations.csv", gens)
-        write("engines.csv", engines)
-        with open(RIA / "ria_missing_models.csv", "w", encoding="utf-8", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=["ria_model_id", "brand", "model", "generations", "modifications", "year_from", "year_to"], lineterminator="\n")
-            w.writeheader()
-            w.writerows(missing)
-        (RIA / "mapping_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
-    print(json.dumps({k: report[k] for k in ("counts", "unmatched_counts", "missing_models_since_2004")}, ensure_ascii=False))
+    print(json.dumps(summary, ensure_ascii=False))
+    if args.dry_run:
+        return
+    write_csv(CATALOG / "models.csv", list(mapper.models.values()))
+    write_csv(CATALOG / "generations.csv", list(mapper.generations.values()))
+    write_csv(CATALOG / "engines.csv", mapper.engines)
+    write_csv(RIA / "ria_missing_models.csv", missing)
+    (RIA / "mapping_report.json").write_text(json.dumps({**summary, "unmatched": mapper.unmatched}, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

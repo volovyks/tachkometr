@@ -17,7 +17,7 @@ How to work:
 - changed files here → `python3 scripts/build_cars.py` → commit `site/cars.csv` together with them;
 - `python3 scripts/build_cars.py --check` checks that `site/cars.csv` matches the catalog;
 - `python3 scripts/validate_data.py` checks the format and links against the schema;
-- AUTO.RIA requests: `scripts/ria_catalog.py` (cache in `data/catalog/cache/`, not committed).
+- AUTO.RIA requests: `scripts/ria_catalog.py` (answers are cached in the `RIA_CACHE` folder, outside the repository).
 
 Structure decisions and the plan: the document «Довідник авто ТачкоМетра: план на основі AUTO.RIA» (TachkoMetr car catalog: a plan based on AUTO.RIA).
 
@@ -57,7 +57,7 @@ Structure decisions and the plan: the document «Довідник авто Та�
   petrol and diesel by displacement and power, hybrid and PHEV by displacement, EV from the battery and the official range (converted to WLTP), otherwise by class.
 - `price_checked` (no «≈») is set only for a RIA price for exactly this fuel; estimates from another fuel or from the model and year are shown with «≈».
 
-## Cleaning up RIA rows (`ria_new_years.py`, the `cleanup` function)
+## Cleaning up RIA rows (`ria_new_years.py`, `tidy()`)
 
 - A generic row («GLC бензин», GLC petrol) is removed if the generation has specific engines with the same fuel in the same year.
 - A RIA row without a sub-model prefix is removed if the same engine (generation, fuel, displacement, year) is already among the manual ones.
@@ -79,6 +79,6 @@ Structure decisions and the plan: the document «Довідник авто Та�
 ## 0–100 from autoevolution
 
 Empty engine 0–100 values were filled from the open autoevolution.com export
-(github.com/ilyasozkurt/automobile-models-and-specs, April 2026), script `scripts/archive/accel_from_autoevolution.py`.
+(github.com/ilyasozkurt/automobile-models-and-specs, April 2026) by a one-off script, removed since (kept in the git history).
 Match: brand and model, year within the generation, power ±5%, the same fuel; for an engine, the median.
 On rows that already had a 0–100, the difference averages 1.6%, over 15% in 5% of cases.

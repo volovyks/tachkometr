@@ -294,6 +294,8 @@ site/defaults.json: default settings, fuel prices, exchange rates, amounts from 
 | `pricesUah.lpgPrice` | number | UAH / l | 1…500 |  |
 | `pricesUah.elecPrice` | number | UAH / kWh | 0.1…100 |  |
 | `pricesUah.pubPrice` | number | UAH / kWh | 0.1…100 |  |
+| `pricesRemarks` | object |  |  | Remarks shown after electricity prices in pricesNote; set_prices.py drops a remark when its price changes |
+| `pricesRemarks.*` | text |  |  |  |
 | `builtIn` | object |  |  | Calculation constants the visitor does not change |
 | `builtIn.rate` | number | % per year | 0…50 | Deposit yield for lost income |
 | `builtIn.swapIce` | number | $ once | 0…10000 | One-off buying costs (re-registration, inspection, minor repairs) |

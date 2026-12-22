@@ -39,14 +39,14 @@ import sys
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-DEFAULTS = ROOT / "site" / "defaults.json"
+import site_defaults
+from site_defaults import DEFAULTS
+
 FUELS = ("fuelPrice", "dieselPrice", "lpgPrice")  # keys in defaults.json: A-95, diesel, LPG
 LABELS = {"fuelPrice": "А-95", "dieselPrice": "дизель", "lpgPrice": "газ"}
 SANE = (20.0, 200.0)  # UAH per litre
 MAX_JUMP = 0.15  # a day-to-day move larger than this is a parse error, not the market
 DISAGREE = 0.04  # sources further apart than this get a warning in the run summary (the median is still used)
-MONTHS = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"]
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 RATE_CODES = ("USD", "EUR")
@@ -123,16 +123,19 @@ def page_text(raw):
     return re.sub(r"\s+", " ", t)
 
 
+def iso_date(match):
+    """A date from a DATE or ISO match, None when there is no such day."""
+    try:
+        return datetime.date(int(match["y"]), int(match["m"]), int(match["d"])).isoformat()
+    except ValueError:
+        return None
+
+
 def parse(key, text):
     """Readings of one source from its page text: ({fuel: UAH}, data date or None)."""
     src = SOURCES[key]
     m = re.search(src["date"], text)
-    date = None
-    if m:
-        try:
-            date = datetime.date(int(m["y"]), int(m["m"]), int(m["d"])).isoformat()
-        except ValueError:
-            pass
+    date = iso_date(m) if m else None
     if src.get("after"):
         i = text.find(src["after"])
         if i < 0:
@@ -146,10 +149,10 @@ def parse(key, text):
     return out, date
 
 
-def fetch_text(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "uk,en;q=0.5"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return page_text(r.read().decode(r.headers.get_content_charset() or "utf-8", "replace"))
+def fetch(url):
+    request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "uk,en;q=0.5"})
+    with urllib.request.urlopen(request, timeout=30) as reply:
+        return reply.read().decode(reply.headers.get_content_charset() or "utf-8", "replace")
 
 
 def parse_nbu(data):
@@ -168,7 +171,7 @@ def parse_privat(data):
 def iso_day(text):
     """22.12.2026 -> 2026-12-22"""
     m = re.fullmatch(DATE, text or "")
-    return f"{m['y']}-{m['m']}-{m['d']}" if m else None
+    return iso_date(m) if m else None
 
 
 # the first source that gives a sane rate wins: both publish the same official number
@@ -186,12 +189,6 @@ RATE_SOURCES = {
 }
 
 
-def fetch_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8"))
-
-
 def last_rates(prev_path):
     """The last good rates in UAH per unit and their date: the previous artifact, otherwise defaults.json."""
     if prev_path and Path(prev_path).is_file():
@@ -201,7 +198,7 @@ def last_rates(prev_path):
                 return p["rates"], p.get("ratesDate")
         except (ValueError, KeyError, TypeError, AttributeError):
             pass
-    d = json.loads(DEFAULTS.read_text(encoding="utf-8"))
+    d = site_defaults.load()
     r = d["currency"]["rates"]
     return {"USD": r["UAH"], "EUR": round(r["UAH"] / r["EUR"], 4)}, d["currency"].get("date") or d.get("updated")
 
@@ -233,7 +230,7 @@ def fetch_rates(prev_path, today):
     readings, failed = {}, []
     for key, src in RATE_SOURCES.items():
         try:
-            readings[key] = src["parse"](fetch_json(src["url"].format(d=datetime.date.fromisoformat(today))))
+            readings[key] = src["parse"](json.loads(fetch(src["url"].format(d=datetime.date.fromisoformat(today)))))
         except Exception as e:  # as with fuel: one source down must not stop the others
             failed.append(f"джерело курсу {key}: {type(e).__name__}: {e}")
     prev, prev_date = last_rates(prev_path)
@@ -250,7 +247,7 @@ def last_known(prev_path):
                 return p["prices"], p.get("date"), "попередній запуск"
         except (ValueError, KeyError, TypeError):
             pass
-    d = json.loads(DEFAULTS.read_text(encoding="utf-8"))
+    d = site_defaults.load()
     return {f: float(d["pricesUah"][f]) for f in FUELS}, d.get("pricesDate") or d.get("updated"), "defaults.json"
 
 
@@ -259,7 +256,7 @@ def combine(readings, prev, today):
     prices, notes, warns, dates = {}, {}, [], []
     for fuel in FUELS:
         ok, jumped, dropped = {}, {}, []
-        for key, (vals, date) in readings.items():
+        for key, (vals, _) in readings.items():
             v = vals.get(fuel)
             if v is None:
                 dropped.append(f"{key}: немає на сторінці")
@@ -297,7 +294,7 @@ def cmd_fetch(a):
     readings, failed = {}, []
     for key, src in SOURCES.items():
         try:
-            vals, date = parse(key, fetch_text(src["url"]))
+            vals, date = parse(key, page_text(fetch(src["url"])))
         except Exception as e:  # any failure of one source must not stop the others
             failed.append(f"{key}: {type(e).__name__}: {e}")
             continue
@@ -355,15 +352,6 @@ def report(out, prev, prev_from, rate_readings):
             fh.write(text)
 
 
-def fmt_uah(x):
-    return f"{x:.2f}".rstrip("0").rstrip(".").replace(".", ",")
-
-
-def day_text(iso):
-    d = datetime.date.fromisoformat(iso)
-    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
-
-
 def new_fuel(day, d):
     """The day's fuel prices if they are sane and not older than those in defaults.json, otherwise None."""
     have = d.get("pricesDate") or d.get("updated")
@@ -400,41 +388,18 @@ def cmd_apply(a):
         return 0
     day = json.loads(p.read_text(encoding="utf-8"))
     path = Path(a.defaults)
-    d = json.loads(path.read_text(encoding="utf-8"))
+    d = site_defaults.load(path)
     fuel, rates = new_fuel(day, d), new_rates(day, d)
     if not fuel and not rates:
         return 0
-    u, cur = d["pricesUah"], d["currency"]
     if fuel:
-        u.update(fuel)
-        d["pricesDate"] = day["date"]
+        site_defaults.set_prices(d, fuel, day["date"])
     if rates:
-        cur["rates"]["UAH"] = round(rates["USD"], 4)
-        cur["rates"]["EUR"] = round(rates["USD"] / rates["EUR"], 4)
-        cur["date"] = day["ratesDate"]
-        cur["note"] = f"Офіційний курс НБУ на {day_text(day['ratesDate'])} року"
-    # everything given in hryvnias goes to dollars at the current rate, electricity too; 4 digits, so 78 UAH is shown as 78 again
-    rate = cur["rates"]["UAH"]
-    for k, v in u.items():
-        d["settings"][k] = round(v / rate, 4)
-    note = d.get("pricesNote", "")
-    note, n1 = re.subn(r"^Ціни станом на .*? року", f"Ціни станом на {day_text(d['pricesDate'])} року", note)
-    note, n2 = re.subn(
-        r"А-95 близько \d+(?:,\d+)? грн за літр, дизель \d+(?:,\d+)?, газ \d+(?:,\d+)?",
-        f"А-95 близько {fmt_uah(u['fuelPrice'])} грн за літр, дизель {fmt_uah(u['dieselPrice'])}, газ {fmt_uah(u['lpgPrice'])}",
-        note,
-    )
-    note, n3 = re.subn(r"за курсом близько \d+(?:,\d+)? грн за долар", f"за курсом близько {fmt_uah(round(rate, 1))} грн за долар", note)
-    if not (n1 and n2 and n3):  # the note was reworded by hand: write a plain one rather than show old numbers
-        note = (
-            f"Ціни станом на {day_text(d['pricesDate'])} року в Україні: А-95 близько {fmt_uah(u['fuelPrice'])} грн за літр, "
-            f"дизель {fmt_uah(u['dieselPrice'])}, газ {fmt_uah(u['lpgPrice'])}, домашня електрика {fmt_uah(u['elecPrice'])} грн/кВт·год, "
-            f"публічні швидкі зарядки близько {fmt_uah(u['pubPrice'])} грн/кВт·год, за курсом близько {fmt_uah(round(rate, 1))} грн за долар."
-        )
-    d["pricesNote"] = note
-    path.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(note)
-    print(f"{cur['note']}: 1 $ = {rate} UAH" if cur.get("note") else f"1 $ = {rate} UAH")
+        site_defaults.set_rates(d, rates["USD"], rates["EUR"], day["ratesDate"])
+    site_defaults.convert_prices(d)
+    site_defaults.save(d, path)
+    print(d["pricesNote"])
+    print(f"{d['currency']['note']}: 1 $ = {d['currency']['rates']['UAH']} UAH")
     return 0
 
 

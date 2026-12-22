@@ -4,19 +4,20 @@ keeping values filled in by hand (body, dimensions, battery, range and so on).
 
 An old value moves to the new engine that shares the most RIA modification ids with it,
 into empty fields only. Use this instead of deleting by hand when the grouping of engines changes.
+Merging generations and engines can reveal new matches, so it repeats until the catalog stops changing.
 
 Run: python3 scripts/ria_regen.py   (then runs ria_add_missing, ria_new_years and build_cars itself)
 """
 
-import csv
 import subprocess
 import sys
 from collections import Counter
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-CAT = ROOT / "data" / "catalog"
-SKIP = {
+from catalog import CATALOG, RIA, RIA_FUEL, RIA_SOURCE, ROOT, read_csv, split_ids, write_csv
+
+# generated again: ids and names, lists from AUTO.RIA, and estimates by class that ria_new_years.py works out.
+# Power and displacement are kept: where RIA modifications have none (xDrive335i, M550i), they were added by hand.
+GENERATED = {
     "engine_id",
     "generation_id",
     "modification",
@@ -26,90 +27,81 @@ SKIP = {
     "ria_modification_ids",
     "source",
     "fuel",
-    "hp",
     "gearbox",
-    "engine_cc",
-    # estimates by class (not manual data): ria_new_years.py computes them again
     "fuel_use_per_100km",
     "phev_kwh_per_100km",
     "phev_electric_share_pct",
-}  # these fields are generated again
-FUEL = {"petrol": "petrol", "diesel": "diesel", "electric": "ev", "phev": "phev", "hybrid": "hybrid"}
+}
+ENGINES, YEARS, OWNERSHIP = CATALOG / "engines.csv", CATALOG / "years.csv", CATALOG / "ownership.csv"
+MAX_PASSES = 5
 
 
-def read(n):
-    with open(CAT / n, encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+def run(script, *args):
+    subprocess.run([sys.executable, f"scripts/{script}", *args], cwd=ROOT, check=True)
 
 
-def write(n, rows, fields):
-    with open(CAT / n, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
+def unlink_other_fuels(engines):
+    """Takes RIA modifications of a different fuel off the engines entered by hand: they got there when RIA names
+    were parsed with mistakes ("1.9D" as petrol), and now go to the right engine."""
+    fuel = {row["ria_modification_id"]: RIA_FUEL.get(row["fuel_guess"]) for row in read_csv(RIA / "ria_modifications.csv")}
+    unlinked = 0
+    for engine in engines:
+        ids = split_ids(engine["ria_modification_ids"])
+        keep = [x for x in ids if fuel.get(x) in (None, engine["fuel"]) or engine["fuel"] == "lpg"]
+        unlinked += len(ids) - len(keep)
+        engine["ria_modification_ids"] = ";".join(keep)
+    print(f"RIA ids with a different fuel removed from manual engines: {unlinked}")
 
 
-def run(*args):
-    subprocess.run([sys.executable, *args], cwd=ROOT, check=True)
+def remove_ria_engines():
+    """Returns the removed engines."""
+    engines = read_csv(ENGINES)
+    by_hand = [engine for engine in engines if engine["source"] != RIA_SOURCE]
+    removed = {engine["engine_id"]: engine for engine in engines if engine["source"] == RIA_SOURCE}
+    unlink_other_fuels(by_hand)
+    write_csv(ENGINES, by_hand)
+    for table in (YEARS, OWNERSHIP):
+        write_csv(table, [row for row in read_csv(table) if row["engine_id"] not in removed])
+    return removed
+
+
+def restore_values(old_engines):
+    """Carries the values filled in by hand over to the new engines."""
+    old_by_modification = {x: engine for engine in old_engines.values() for x in split_ids(engine["ria_modification_ids"])}
+    engines, restored = read_csv(ENGINES), 0
+    for engine in engines:
+        if engine["source"] != RIA_SOURCE:
+            continue
+        shared = [old_by_modification[x]["engine_id"] for x in split_ids(engine["ria_modification_ids"]) if x in old_by_modification]
+        sources = [old_id for old_id, _ in Counter(shared).most_common()]
+        if engine["engine_id"] in old_engines:
+            sources.insert(0, engine["engine_id"])
+        for old in (old_engines[old_id] for old_id in sources):
+            for field, value in old.items():
+                if value and not engine[field] and field not in GENERATED:
+                    engine[field] = value
+                    restored += 1
+    write_csv(ENGINES, engines)
+    print(f"RIA engines: was {len(old_engines)}, values carried over {restored}")
+
+
+def regenerate():
+    old_engines = remove_ria_engines()
+    run("generations_tidy.py", "--prune")
+    run("ria_add_missing.py")
+    run("generations_tidy.py")
+    restore_values(old_engines)
+    run("ria_new_years.py")
 
 
 def main():
-    es, os_, ys = read("engines.csv"), read("ownership.csv"), read("years.csv")
-    ef, of, yf = list(es[0]), list(os_[0]), list(ys[0])
-    # remove RIA modification ids with a different fuel from our (manual) engines: they got there
-    # when RIA names were parsed with mistakes ("1.9D" as petrol and so on), and now go to the right engine
-    mod_fuel = {m["ria_modification_id"]: FUEL.get(m["fuel_guess"], "") for m in csv.DictReader(open(CAT / "ria" / "ria_modifications.csv", encoding="utf-8"))}
-    unlinked = 0
-    for e in es:
-        if e.get("source") == "ria" or not e["ria_modification_ids"]:
-            continue
-        ids = [x for x in e["ria_modification_ids"].split(";") if x]
-        keep = [x for x in ids if not mod_fuel.get(x) or mod_fuel[x] == e["fuel"] or e["fuel"] == "lpg"]
-        unlinked += len(ids) - len(keep)
-        e["ria_modification_ids"] = ";".join(keep)
-    print(f"RIA ids with a different fuel removed from manual engines: {unlinked}")
-    old = [e for e in es if e.get("source") == "ria"]
-    ids = {e["engine_id"] for e in old}
-    write("engines.csv", [e for e in es if e["engine_id"] not in ids], ef)
-    write("ownership.csv", [o for o in os_ if o["engine_id"] not in ids], of)
-    write("years.csv", [y for y in ys if y["engine_id"] not in ids], yf)
-
-    run("scripts/generations_tidy.py", "--prune")
-    run("scripts/ria_add_missing.py")
-    run("scripts/generations_tidy.py")
-
-    by_mod = {}
-    for e in old:
-        for x in e["ria_modification_ids"].split(";"):
-            if x:
-                by_mod[x] = e
-    es = read("engines.csv")
-    restored = 0
-    for e in es:
-        if e.get("source") != "ria":
-            continue
-        votes = Counter(by_mod[x]["engine_id"] for x in e["ria_modification_ids"].split(";") if x in by_mod)
-        cands = [next(o for o in old if o["engine_id"] == eid) for eid, _ in votes.most_common()]
-        if e["engine_id"] in ids:
-            cands.insert(0, next(o for o in old if o["engine_id"] == e["engine_id"]))
-        for o in cands:
-            for k in ef:
-                # power and displacement missing from RIA modifications (xDrive335i, M550i) were added by hand: keep them
-                if (k not in SKIP or k in ("hp", "engine_cc")) and not e.get(k) and o.get(k):
-                    e[k] = o[k]
-                    restored += 1
-    write("engines.csv", es, list(es[0]))
-    print(f"RIA engines: was {len(old)}, values carried over {restored}")
-
-    run("scripts/ria_new_years.py")
-    run("scripts/build_cars.py")
-    run("scripts/build_cars.py", "--check")
+    for _ in range(MAX_PASSES):
+        before = ENGINES.read_bytes(), YEARS.read_bytes()
+        regenerate()
+        if (ENGINES.read_bytes(), YEARS.read_bytes()) == before:
+            break
+    run("build_cars.py")
 
 
 if __name__ == "__main__":
-    # merging generations and engines can reveal new matches: repeat until the catalog stops changing
-    for _ in range(5):
-        before = (CAT / "engines.csv").read_bytes() + (CAT / "years.csv").read_bytes()
-        main()
-        if (CAT / "engines.csv").read_bytes() + (CAT / "years.csv").read_bytes() == before:
-            break
+    main()
