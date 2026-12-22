@@ -58,7 +58,7 @@ The site switches to the new year's `law.byYear` row by itself (the pension levy
 Check at the same time:
 - the luxury tax rate (`law.luxTaxUah`, art. 267 of the Tax Code, now 25,000 UAH);
 - the EV exemption from the pension levy (currently without an end date);
-- the compulsory motor insurance (OSAGO) rates in hryvnias (`estimateRules.osagoUah`, Kyiv prices; the market is free, they change without a date).
+- the compulsory motor insurance (OSAGO) rates in hryvnias (`tariffs.osagoUah`, average prices in Ukraine; the market is free, they change without a date).
 
 ## By 1 February: the luxury tax list
 

@@ -15,7 +15,7 @@ BRAND_FACTOR_LIMITS = (0.85, 1.2)
 POWER_EXPONENT = 0.45  # price ~ power^0.45: the median over 637 pairs of hand-priced versions of one model, year and fuel
 POWER_FACTOR_LIMITS = (0.4, 1.6)
 
-NEW_CAR_REPAIRS = 250  # $ per year for a car of age 0; the growth per year of age is in site/defaults.json (repGrow, repGrowEv)
+NEW_CAR_REPAIRS = 250  # $ per year for a car of age 0; the growth per year of age is in site/defaults.json (repairsGrowth, repairsGrowthEv)
 NEW_EV_REPAIRS = 220
 
 LUXURY_MIN_WAGES = 375  # the luxury tax list starts at this many minimum wages
@@ -84,10 +84,10 @@ def limit_depreciation(rate, middle):
 
 
 def estimate_repairs(age, is_ev, is_premium, rules):
-    """$ per year at the usual mileage; rules is builtIn of site/defaults.json, which the site uses to grow repairs with age."""
-    cost = NEW_EV_REPAIRS + rules["repGrowEv"] * age if is_ev else NEW_CAR_REPAIRS + rules["repGrow"] * age
+    """$ per year at the usual mileage; rules is tariffs of site/defaults.json, which the site uses to grow repairs with age."""
+    cost = NEW_EV_REPAIRS + rules["repairsGrowthEv"] * age if is_ev else NEW_CAR_REPAIRS + rules["repairsGrowth"] * age
     if is_premium:
-        cost *= rules["repPremium"]
+        cost *= rules["repairsPremiumFactor"]
     return int(round(cost / 5) * 5)
 
 

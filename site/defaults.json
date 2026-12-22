@@ -29,55 +29,34 @@
     "elecPrice": "зафіксовано до 30 квітня 2027",
     "pubPrice": "середня ціна мереж за листопад 2026"
   },
-  "builtIn": {
-    "rate": 4.5,
-    "swapIce": 500,
-    "swapEv": 1000,
-    "refKm": 15000,
-    "mileSens": 2,
-    "repMult": 0.85,
-    "minValue": 400,
-    "gboCost": 550,
-    "gboUse": 20,
-    "newFirst": 16,
-    "nightFactor": 0.5,
-    "phevReal": 0.75,
-    "kaskoMini": 200,
-    "kaskoPct": 4.2,
-    "gboCostDI": 1100,
-    "gboService": 30,
-    "repGrow": 45,
-    "repGrowEv": 39,
-    "repPremium": 1.6,
-    "sellPct": 3,
-    "pensionPct": [
+  "tariffs": {
+    "depositPct": 4.5,
+    "buyingCost": 500,
+    "buyingCostEv": 1000,
+    "usualKm": 15000,
+    "mileageLossPct": 2,
+    "repairsFactor": 0.85,
+    "scrapValue": 400,
+    "lpgKitCost": 550,
+    "lpgExtraUsePct": 20,
+    "newCarLossPct": 16,
+    "nightPriceFactor": 0.5,
+    "phevRealFactor": 0.75,
+    "cascoMini": 200,
+    "cascoFullPct": 4.2,
+    "lpgKitCostDI": 1100,
+    "lpgKitService": 30,
+    "repairsGrowth": 45,
+    "repairsGrowthEv": 39,
+    "repairsPremiumFactor": 1.6,
+    "sellingPct": 3,
+    "pensionLevyPct": [
       3,
       4,
       5
     ],
-    "evExtra": 18,
-    "dieselReal": 12
-  },
-  "law": {
-    "note": "Суми з законів у гривнях. Сайт бере рядок byYear для поточного року (або найближчий попередній), тож нові суми вмикаються самі 1 січня. livingWageUah — прожитковий мінімум для працездатних осіб на 1 січня (пенсійний збір: 3% до 165 ПМ, 4% до 290 ПМ, 5% понад); minWageUah — мінімальна зарплата на 1 січня (поріг переліку податку на розкіш: 375 мінімалок). luxListYear — рік переліку Мінекономіки, з якого заповнено lux_tax_max_age (data/catalog/lux_tax_YYYY.csv).",
-    "luxListYear": 2026,
-    "luxTaxUah": 25000,
-    "pensionLivingWages": [
-      165,
-      290
-    ],
-    "byYear": {
-      "2026": {
-        "livingWageUah": 3328,
-        "minWageUah": 8647
-      },
-      "2027": {
-        "livingWageUah": 3691,
-        "minWageUah": 9546
-      }
-    }
-  },
-  "estimateRules": {
+    "evExtraUsePct": 18,
+    "dieselExtraUsePct": 12,
     "servicing": {
       "small": 180,
       "compact": 220,
@@ -120,6 +99,25 @@
       "uptoCc3000": 3600,
       "overCc3000": 5100,
       "ev": 3100
+    }
+  },
+  "law": {
+    "note": "Суми з законів у гривнях. Сайт бере рядок byYear для поточного року (або найближчий попередній), тож нові суми вмикаються самі 1 січня. livingWageUah — прожитковий мінімум для працездатних осіб на 1 січня (пенсійний збір: 3% до 165 ПМ, 4% до 290 ПМ, 5% понад); minWageUah — мінімальна зарплата на 1 січня (поріг переліку податку на розкіш: 375 мінімалок). luxListYear — рік переліку Мінекономіки, з якого заповнено lux_tax_max_age (data/catalog/lux_tax_YYYY.csv).",
+    "luxListYear": 2026,
+    "luxTaxUah": 25000,
+    "pensionLivingWages": [
+      165,
+      290
+    ],
+    "byYear": {
+      "2026": {
+        "livingWageUah": 3328,
+        "minWageUah": 8647
+      },
+      "2027": {
+        "livingWageUah": 3691,
+        "minWageUah": 9546
+      }
     }
   },
   "currency": {

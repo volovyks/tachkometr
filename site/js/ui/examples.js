@@ -19,16 +19,16 @@ const PARKED = { mileage: 0 };
 
 const percent = (share) => String(Math.round(share * 100));
 
-function mileageTexts({ km, refKm, mileage, mileSens }) {
+function mileageTexts({ km, usualKm, mileage, mileageLossPct }) {
   return {
     km: formatNumber(km),
-    ref: formatNumber(refKm),
+    ref: formatNumber(usualKm),
     maintX: plainNumber(servicingByMileage({ mileage })),
     repX: plainNumber(repairsByMileage({ mileage })),
     repTime: percent(repairsByMileage(PARKED)),
     repDist: percent(1 - repairsByMileage(PARKED)),
-    mileSens: plainNumber(mileSens),
-    mileHalf: plainNumber(mileSens / 2)
+    mileSens: plainNumber(mileageLossPct),
+    mileHalf: plainNumber(mileageLossPct / 2)
   };
 }
 
@@ -36,15 +36,15 @@ function fuelTexts(current, example) {
   return {
     fuelL: money(current.fuelPrice, 2),
     fuelEx: money(example.fuel),
-    evAdd: plainNumber(current.evExtra),
-    dieselAdd: plainNumber(current.dieselReal),
+    evAdd: plainNumber(current.evExtraUsePct),
+    dieselAdd: plainNumber(current.dieselExtraUsePct),
     home: String(Math.round(current.homeShare)),
-    phevPct: percent(current.phevReal),
-    phevEx: String(Math.round(EXAMPLE_ELECTRIC_SHARE * current.phevReal)),
+    phevPct: percent(current.phevRealFactor),
+    phevEx: String(Math.round(EXAMPLE_ELECTRIC_SHARE * current.phevRealFactor)),
     gboSave: percent(example.lpgSaving),
-    gboService: money(current.gboService),
-    gboCost: money(current.gboCost),
-    gboCostDI: money(current.gboCostDI)
+    gboService: money(current.lpgKitService),
+    gboCost: money(current.lpgKitCost),
+    gboCostDI: money(current.lpgKitCostDI)
   };
 }
 
@@ -52,10 +52,10 @@ function upkeepTexts(current, example) {
   return {
     maintEx: money(example.servicing),
     maintExP: money(example.servicingPremium),
-    repPct: percent(current.repMult),
-    repGrow: money(current.repGrow),
-    repGrowEv: money(current.repGrowEv),
-    repGrowPrem: money(current.repGrow * current.repPremium),
+    repPct: percent(current.repairsFactor),
+    repGrow: money(current.repairsGrowth),
+    repGrowEv: money(current.repairsGrowthEv),
+    repGrowPrem: money(current.repairsGrowth * current.repairsPremiumFactor),
     tyreMin: money(TYRES.small.set),
     tyreMax: money(TYRES.big.set),
     tyreUp: money(BIGGER_WHEELS_FROM),
@@ -68,15 +68,15 @@ function upkeepTexts(current, example) {
   };
 }
 
-function feesTexts({ osagoUah, kaskoMini, kaskoPct, parkMonth, luxTax }, example) {
+function feesTexts({ osagoUah, cascoMini, cascoFullPct, parkMonth, luxTax }, example) {
   return {
     os1: formatNumber(osagoUah.uptoCc1600),
     os2: formatNumber(osagoUah.uptoCc2000),
     os3: formatNumber(osagoUah.uptoCc3000),
     os4: formatNumber(osagoUah.overCc3000),
     osEv: formatNumber(osagoUah.ev),
-    kaskoMini: money(kaskoMini),
-    kaskoPct: plainNumber(kaskoPct),
+    kaskoMini: money(cascoMini),
+    kaskoPct: plainNumber(cascoFullPct),
     kaskoEx: money(example.casco),
     park: money(parkMonth * MONTHS_IN_YEAR),
     lux: money(luxTax),
@@ -88,18 +88,18 @@ function feesTexts({ osagoUah, kaskoMini, kaskoPct, parkMonth, luxTax }, example
 function valueTexts(current, example) {
   return {
     years: yearsText(current.years),
-    newFirst: plainNumber(current.newFirst),
-    minValue: money(current.minValue),
+    newFirst: plainNumber(current.newCarLossPct),
+    minValue: money(current.scrapValue),
     depBuy: money(example.price),
     depSell: money(example.endValue),
     depLoss: money(example.lost),
     depYr: money(example.lostPerYear),
-    rate: plainNumber(current.rate),
+    rate: plainNumber(current.depositPct),
     oppEx: money(example.lostIncome),
     oppFull: money(example.fullLostIncome),
-    swapIce: money(current.swapIce),
-    swapEv: money(current.swapEv),
-    sellPct: plainNumber(current.sellPct)
+    swapIce: money(current.buyingCost),
+    swapEv: money(current.buyingCostEv),
+    sellPct: plainNumber(current.sellingPct)
   };
 }
 

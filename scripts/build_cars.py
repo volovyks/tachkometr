@@ -103,11 +103,11 @@ def estimate_depreciation(cars, reference_year):
 
 
 def estimate_repairs(cars, defaults, reference_year):
-    premium = defaults["estimateRules"]["servicing"]["premiumBrands"]
+    premium = defaults["tariffs"]["servicing"]["premiumBrands"]
     for car in cars:
         if car.is_estimated:
             age = pricing.car_age(int(car["year"]), reference_year)
-            cost = pricing.estimate_repairs(age, car["fuel"] == "ev", is_premium(car["name"], premium), defaults["builtIn"])
+            cost = pricing.estimate_repairs(age, car["fuel"] == "ev", is_premium(car["name"], premium), defaults["tariffs"])
             car["repairs_usd"] = str(cost)
 
 
