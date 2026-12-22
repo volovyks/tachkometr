@@ -1,6 +1,10 @@
-/* Design tokens: the colours, sizes and fonts of the whole site. Every page loads this file: the site itself (styles.css),
+/* Design tokens: the colours, sizes and fonts of the whole site. Every page loads this file: the site itself (css/*.css),
    the model pages and the rating (pages.css). Use a token instead of a raw value, so that one change restyles everything.
-   What each group is for: docs/design-tokens.md. */
+   What each group is for: docs/design-tokens.md.
+   A width in @media cannot be a variable, so the widths are agreed here:
+     699px  a phone: tabs at the bottom, the card full screen
+     899px  no sidebar: the filters are a sheet (the same width is in js/ui/dom.js)
+     others  only where one row of a section stops fitting: 374, 420, 520, 799, 999px */
 /* Archivo (SIL OFL 1.1, fonts/OFL.txt) served from this site, not from Google Fonts: visitors' addresses are not sent to Google */
 @font-face {
   font-family: "Archivo";
@@ -8,7 +12,7 @@
   font-weight: 300 800;
   font-stretch: 62% 125%;
   font-display: swap;
-  src: url(fonts/archivo-latin-ext.woff2) format("woff2");
+  src: url(../fonts/archivo-latin-ext.woff2) format("woff2");
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
     U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
@@ -19,7 +23,7 @@
   font-weight: 300 800;
   font-stretch: 62% 125%;
   font-display: swap;
-  src: url(fonts/archivo-latin.woff2) format("woff2");
+  src: url(../fonts/archivo-latin.woff2) format("woff2");
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
     U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -29,11 +33,15 @@
   --bg: #1b1d20;
   --surface: #232629;
   --ink: #eceeef;
+  --ink-soft: #c3cad1;
   --muted: #a2abb3;
+  --raised: rgba(255, 255, 255, 0.08); /* a round button over any surface */
+  --backdrop: rgba(20, 24, 28, 0.45); /* the page behind a dialog */
   --line: #353a3f;
   --grid: #2e3236;
   --accent: #e9b93a;
   --accent-soft: rgba(233, 185, 58, 0.3);
+  --accent-faint: rgba(233, 185, 58, 0.13);
   --seg-fuel: #e59a4c;
   --seg-svc: #4f86d6;
   --seg-run: #b4bac1;
@@ -68,7 +76,6 @@
   --brand-strong: #fff;
   --brand-muted: #b7c0c8;
   --brand-gold: var(--accent);
-  --brand-line: rgba(255, 255, 255, 0.14);
   --brand-outline: rgba(255, 255, 255, 0.28);
   --brand-hover: rgba(255, 255, 255, 0.06);
   --split-home: var(--brand-gold);
@@ -84,14 +91,11 @@
   --r-pill: 999px;
   /* type scale: every font-size in the CSS is one of these. Mobile first: nothing under 12px
      (Material 3 body small, Apple caption), labels 13–14, body text 16 (Apple body 17, Material 16).
-     The two smallest steps are kept as names so short labels (a year, a unit) stay marked as such.
      tests/typography.test.js keeps every step at 12px or more. */
-  --fs-3xs: 0.75rem;
   --fs-2xs: 0.75rem;
   --fs-xs: 0.8125rem;
   --fs-sm: 0.875rem;
   --fs-md: 0.9375rem;
-  --fs-lg: 1rem;
   --fs-base: 1rem;
   --fs-xl: 1.1rem;
   --fs-2xl: 1.2rem;
@@ -101,6 +105,19 @@
   /* shadows: floating notes and the filter sheet; dialogs and the tour */
   --shadow-pop: 0 8px 28px rgba(0, 0, 0, 0.18);
   --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.5);
+  /* the least size of what a finger presses: main controls, ordinary ones, small ones that stand apart */
+  --tap-lg: 44px;
+  --tap-md: 40px;
+  --tap-sm: 36px;
+  /* what lies over what */
+  --z-search: 9;
+  --z-header: 10;
+  --z-sheet: 11;
+  --z-tab-bar: 20;
+  --z-chart-note: 30;
+  --z-note: 60;
+  --z-tour: 200;
+  --time-fast: 0.18s; /* hover, press, turning chevrons */
   --control-h: 2.75rem;
   --focus-ring: 2px solid var(--accent);
 }

@@ -49,8 +49,8 @@ export function htmlPage({
 <link rel="icon" type="image/svg+xml" href="${up}favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="${up}favicon-32.png">
 <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
-<link rel="stylesheet" href="${up}${versioned("tokens.css")}">
-<link rel="stylesheet" href="${up}${versioned("pages.css")}">
+<link rel="stylesheet" href="${up}${versioned("css/tokens.css")}">
+<link rel="stylesheet" href="${up}${versioned("css/pages.css")}">
 <script type="module" src="${up}${versioned("js/model-page.js")}"></script>
 ${head}</head>
 <body${bodyClass && ` class="${bodyClass}"`}>

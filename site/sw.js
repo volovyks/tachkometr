@@ -21,11 +21,11 @@ const CORE = [
   "fonts/archivo-latin.woff2",
   "fonts/archivo-latin-ext.woff2"
 ];
-const VERSIONED = /\/(\w+\.css|js\/[\w/-]+\.js)$/;
+const VERSIONED = /\/(css|js)\/[\w/-]+\.(css|js)$/;
 
-// addresses of "styles.css?v=1a2b3c4d" and "js/…/….js?v=…" as the page names them
+// addresses of "css/card.css?v=1a2b3c4d" and "js/…/….js?v=…" as the page names them
 function versionedFiles(html) {
-  const names = html.matchAll(/"((?:\.\/)?(?:\w+\.css|js\/[\w/-]+\.js)\?v=[0-9a-f]+)"/g);
+  const names = html.matchAll(/"((?:\.\/)?(?:css|js)\/[\w/-]+\.(?:css|js)\?v=[0-9a-f]+)"/g);
   return [...new Set(Array.from(names, ([, name]) => new URL(name, SCOPE).href))];
 }
 
