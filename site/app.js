@@ -8316,8 +8316,10 @@
   // changes how the controls work. What it did itself (example cars, the mileage, the search) is taken back;
   // what the visitor picked stays. «Показати підказки» in settings replays it.
   var tour = null;
-  // searched for when the visitor lets the tour do it: at 15 thousand km a year they cost about the same, at 30 they do not
-  var TOUR_CARS = ["Octavia", "Model 3"];
+  // searched for when the visitor lets the tour do it: both are popular, and the mileage turns them
+  // around: at 15 thousand km a year the Passat is clearly cheaper, at TOUR_KM the Tesla is
+  var TOUR_CARS = ["Passat", "Model Y"];
+  var TOUR_KM = 50000;
   var TOUR_STEPS_N = 5;
   // One entry per screen of the tour; `n` is the step it belongs to, `k` which of the two cars it is about.
   // text() is asked again on every frame, so it follows what happens on the page. go() is «Далі», done() says
@@ -8393,7 +8395,7 @@
       els: tourBars,
       press: true,
       go: function () {
-        var b = document.querySelector('#cmpBar [data-km="' + (+state.shared.km >= 30000 ? 10000 : 30000) + '"]');
+        var b = document.querySelector('#cmpBar [data-km="' + (+state.shared.km >= TOUR_KM ? 10000 : TOUR_KM) + '"]');
         tour.exSet = true;
         b.click();
       },

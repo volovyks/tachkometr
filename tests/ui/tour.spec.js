@@ -52,7 +52,9 @@ test.describe("first-visit hints", () => {
   test("«Далі» all the way: two examples found, added and compared, the changed mileage is taken back", async ({ page }) => {
     await openApp(page, { tour: true });
     await walk(page);
-    await expect.poll(() => km(page)).toBe(30000);
+    await expect.poll(() => km(page)).toBe(50000);
+    // the examples are chosen so that the mileage changes which car is cheaper; if prices moved, pick another pair (TOUR_CARS in app.js)
+    await expect(page.locator(".tour #tourD")).toContainText("Тепер дешевше");
     await expect(page.locator(".tour .tour-diff b")).toHaveCount(2);
     await next(page).click();
     await expect(tour(page)).toHaveCount(0);
@@ -102,7 +104,7 @@ test.describe("first-visit hints", () => {
     await step(page, 1, "Додайте до порівняння");
     await page.goBack(); // the phone's Back closes the card
     await step(page, 1, "Знайдіть перше авто");
-    await expect(page.locator("#q")).toHaveValue("Octavia");
+    await expect(page.locator("#q")).toHaveValue("Passat");
     await next(page).click();
     await step(page, 1, "Додайте до порівняння");
     await next(page).click();
@@ -121,8 +123,8 @@ test.describe("first-visit hints", () => {
     await next(page).click();
     await step(page, 2, "Знайдіть друге авто");
     await pressAt(page, page.locator("#q"));
-    await page.keyboard.type("Octavia");
-    await expect(page.locator("#restList li.mrow")).toHaveCount(1);
+    await page.keyboard.type("Passat");
+    await expect(page.locator("#restList li.mrow").first()).toContainText("Passat");
     await page.keyboard.press("Enter");
     await step(page, 2, "Додайте й друге");
     await expect(page.locator(".tour #tourD")).toContainText("щойно додали");
