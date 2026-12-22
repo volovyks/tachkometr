@@ -1,5 +1,5 @@
 // How a visit starts: every way in (plain visit, each kind of link, the installed app) and what the person sees first.
-// The expected behaviour is written down in docs/ux.md, section «Entry flows»; this file is its checklist.
+// The expected behaviour is written down in docs/ux.md, «Entry flows»; this file is its checklist.
 // Fast: each scenario is one page load, no clicks beyond what the flow needs.
 import { test, expect, openApp, starredIds, savedWith, pickCars, KEY } from "./helpers.js";
 

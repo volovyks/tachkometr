@@ -19,8 +19,6 @@ How to work:
 - `python3 scripts/validate_data.py` checks the format and links against the schema;
 - AUTO.RIA requests: `scripts/ria_catalog.py` (answers are cached in the `RIA_CACHE` folder, outside the repository).
 
-Structure decisions and the plan: the document «Довідник авто ТачкоМетра: план на основі AUTO.RIA» (TachkoMetr car catalog: a plan based on AUTO.RIA).
-
 ## Completeness against AUTO.RIA
 
 - `scripts/ria_catalog.py` collects the RIA catalog (models, generations, modifications since 2004) into `data/catalog/ria/`.
@@ -36,10 +34,10 @@ Structure decisions and the plan: the document «Довідник авто Та�
 - The site works out the winter range itself: `range_km` × 0.7.
 - Sources: manufacturer data and open references. EV Database is not used: its terms forbid automated collection.
 
-## Filling in specs (December 2026)
+## Where the specs come from
 
-- 0–100, length, ground clearance, displacement and drive from the open autoevolution database (github.com/ilyasozkurt/automobile-models-and-specs, 2024-10 snapshot):
-  matched by brand, model, generation year, fuel and power (±4%), median of the matches. Only empty cells were filled.
+- 0–100, length, ground clearance, displacement and drive: the open autoevolution database (github.com/ilyasozkurt/automobile-models-and-specs), matched by brand,
+  model, generation, fuel and power (±5%), the median of the matches. Only empty cells were filled. Where we had our own 0–100, the difference averages 1.6%.
 - Body, class, seats, typical length and clearance for models without data: by hand per model (one value per model).
 - Drive without data: from the other engines of the generation, the model or the brand (if ≥80% of the brand's engines have the same drive).
 - If the RIA engine grouping changes, regenerate only through `scripts/ria_regen.py`:
@@ -75,10 +73,3 @@ Structure decisions and the plan: the document «Довідник авто Та�
 - Manual edits: Outlander Sport is a separate model, Outlander XL = 2nd generation, Ypsilon Elettrica is 2024+ only.
 - `ria_regen.py` repeats the cycle until the catalog stops changing (usually 2–3 passes).
 - A missing year of a RIA engine between two existing ones is filled with the average of the neighbours (with «≈»).
-
-## 0–100 from autoevolution
-
-Empty engine 0–100 values were filled from the open autoevolution.com export
-(github.com/ilyasozkurt/automobile-models-and-specs, April 2026) by a one-off script, removed since (kept in the git history).
-Match: brand and model, year within the generation, power ±5%, the same fuel; for an engine, the median.
-On rows that already had a 0–100, the difference averages 1.6%, over 15% in 5% of cases.

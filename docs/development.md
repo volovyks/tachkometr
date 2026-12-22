@@ -1,189 +1,125 @@
 # Development
 
-How the TachkoMetr code is laid out and how to change it without breaking anything.
-What the site does for visitors is in the [README](../README.md) (Ukrainian). Updating prices and laws: [updating-data.md](updating-data.md).
-Colours, fonts, radii and buttons: [design-tokens.md](design-tokens.md). How the interface behaves: [ux.md](ux.md).
+| Read | When |
+|---|---|
+| this file | you change the code |
+| [ux.md](ux.md) | you add a button, a dialog, a message |
+| [design-tokens.md](design-tokens.md) | you write CSS |
+| [updating-data.md](updating-data.md) | prices, tariffs and laws change |
+| [data/catalog/README.md](../data/catalog/README.md) | you edit cars |
+| [tests/README.md](../tests/README.md), [tests/ui/README.md](../tests/ui/README.md) | a test fails, or you add one |
 
-## In short
-
-```
-make serve    # the site on http://localhost:8000
-make check    # everything GitHub checks on every PR: catalog, cars.min.json, calculation, script lint
-make build    # after changes in data/catalog/: site/cars.csv, site/cars.min.json and the version marks of the styles and code
-```
-
-Without `make`: the commands are in the [Makefile](../Makefile), each one a single `python3 …` or `node …` line.
-The site, the data and the calculation need only Python 3 and Node 22+ (`node --test` with a file pattern; CI uses Python 3.12 and Node 22), no `pip`/`npm install`.
-The linter (`ruff`) is optional, see below. Only the browser checks need `npm ci` (Playwright), `make ui`.
-
-The site does not open from `file://`: it loads its data with `fetch`, so serve it (`make serve`, which is `python3 -m http.server 8000 --directory site`) and open http://localhost:8000.
-
-## Repository layout
+## Start
 
 ```
-site/        everything the site serves, published as is (index.html, js/, css/, cars.csv, defaults.json, fonts, icons …)
-data/        the car catalog (source of truth) and the data schema
-scripts/     build, data and deploy scripts
-tests/       calculation tests (node --test) and browser tests (tests/ui/, Playwright)
-docs/        developer documentation
-.github/     CI workflows
+make serve    # the site on http://localhost:8000 (it does not open from file://)
+make check    # everything CI checks except the browser
+make ui       # browser tests; npm ci first
+make build    # after a change in data/catalog/ or site/css, site/js
+make format   # Prettier and ruff
 ```
 
-Only `site/` reaches the public site. `data/`, `scripts/`, `tests/` and `docs/` stay in the repository.
+Python 3.12 and Node 22, no packages to install. `ruff` and Playwright are only for `make lint` and `make ui`. Without `make`, take the commands from the [Makefile](../Makefile).
 
-## Environments and releases
+## Layout
 
-Two copies of the site from two branches:
+```
+site/        the whole public site, served as is: nothing private goes here
+  css/       tokens.css, then a file per section of the site; pages.css is for the static pages
+  js/        native modules, no bundler; the layers are below
+data/        the car catalog (source of truth) and the schema of all data
+scripts/     Python: data and deploy; Node: static pages
+tests/       calculation and data; tests/ui/ is the browser
+docs/        documentation
+```
 
-| Branch | Address | What is there | Deployed by |
-|---|---|---|---|
-| `develop` | dev.tachkometr.com.ua | everything new, experiments | `env-deploy.yml`, Cloudflare Pages |
-| `main` | tachkometr.com.ua | production | `pages.yml`, GitHub Pages |
+These files are built, never edited by hand. CI fails when they are stale:
 
-- **New work:** a branch from `develop` → PR into `develop`. The checks (`check.yml`, `ui.yml`) run on every PR.
-- **Merging into `develop`:** auto-merge (Enable auto-merge / "merge when ready"). The PR merges by itself once `check-ok` and `ui-ok` are green: the ruleset on `develop` requires them. There is no need to bring the branch up to date with `develop`, only when GitHub shows a conflict. The `cars.min.json` bot (`site-data.yml`) commits only to `main`; for dev, `env-deploy.yml` rebuilds these files during the deploy.
-- **Shipping a release:** check dev.tachkometr.com.ua, then a PR `develop` → `main`. After the merge `release.yml` tags it by date (`v2026.12.20`, a second one on the same day `v2026.12.20.2`), creates a GitHub Release listing the PRs and re-runs the deploy, so the version shows in the site footer.
-- **Urgent production fix:** a `hotfix/…` branch from `main` → PR into `main` (it becomes a release too), then the same commit into `develop` (`git cherry-pick`), so the fix is not lost.
-- Nothing is merged into `main` directly, only as above.
-- Production changes only this way. The repository's default branch is `develop`, and GitHub takes `schedule` and `workflow_run` from it, so the hourly deploy lives in `pages-trigger.yml`: it only runs `pages.yml --ref main`, so production is built from the code and the `pages.yml` version on `main`. A change to `pages.yml` on `develop` reaches production only with a release.
-- The model pages and the ranking are required in the build (the "Share" button and the footer link to them): if their build fails, the deploy stops and the previous version of the site stays up. The preview pictures are not: without them the site is deployed with a warning.
+| File | Built by |
+|---|---|
+| `site/cars.csv` | `build_cars.py` from `data/catalog/` |
+| `site/cars.min.json` | `build_site_data.py` from `cars.csv`; the site loads it first, `cars.csv` is the spare |
+| `?v=…` marks, the import map and preloads in `site/index.html` | `stamp_assets.py` |
+| `data/SCHEMA.md` | `validate_data.py --doc` from `data/schema.json` |
+| `auto/`, `rating/`, `sitemap.xml`, `stats/` | the deploy; not in the repository |
 
-The test copy has a DEV label at the top of the page, is closed to search engines (`noindex`, `robots.txt`, `X-Robots-Tag`), and its visits are either not counted or go to a separate GoatCounter site (the `GOATCOUNTER_DEV` variable). `scripts/mark_env.py` does all of this during the build; nothing changes in the repository. One-time setup (Cloudflare, DNS) is described at the top of `env-deploy.yml`.
+## Layers
 
-## Files
+```
+data/  →  logic/  →  store.js  →  ui/
+```
 
-| What | Where | How it changes |
+| Layer | What it does | What it must not do |
 |---|---|---|
-| Site markup | `site/index.html` | by hand |
-| Styles | `site/css/tokens.css` (colours, sizes, fonts), a file for every section of the site, `site/css/pages.css` (model pages and the rating) | by hand |
-| All site code and the calculation | `site/js` | by hand |
-| Car database for the site | `site/cars.csv` | **built** by `scripts/build_cars.py` from `data/catalog/` |
-| Packed copy of the database that the site loads first | `site/cars.min.json` | **built** by `scripts/build_site_data.py` (or a GitHub Action on `main`) |
-| Settings, fuel prices, exchange rates, laws | `site/defaults.json` | by hand or with `scripts/set_prices.py`, `scripts/popularity.py`; fuel prices and exchange rates are put over it in the site build every day (`scripts/fuel_prices.py`) |
-| Car catalog (source of truth) | `data/catalog/*.csv` | by hand and with the `scripts/ria_*.py` scripts; see [its README](../data/catalog/README.md) |
-| Archivo font | `site/fonts/` | by hand (licence `site/fonts/OFL.txt`) |
-| Icons, social preview picture | `site/favicon*`, `site/apple-touch-icon.png`, `site/og-image.png` | by hand |
-| Installable app: manifest and icons | `site/manifest.webmanifest`, `site/icons/` | by hand |
-| Offline copy of the site (service worker) | `site/sw.js` | by hand; see "Installable app" below |
-| Calculation tests | `tests/*.test.js`, `tests/lib/`, `tests/fixtures/` | by hand; see [tests/README.md](../tests/README.md) |
-| Browser checks (Playwright) | `tests/ui/` (with its `playwright.config.js`), `package.json` | by hand; see [tests/ui/README.md](../tests/ui/README.md) |
-| Data schema | `data/schema.json`, [data/SCHEMA.md](../data/SCHEMA.md) | by hand; checked by `scripts/validate_data.py` |
-| CI | `.github/workflows/check.yml` (data and calculation), `ui.yml` (browser), `site-data.yml` (rebuilds `cars.min.json`), `pages.yml` (deploys production to Pages from `main`, with stats for the widget), `pages-trigger.yml` (runs `pages.yml` from `main` hourly and after the bot), `env-deploy.yml` (dev), `release.yml` (tag and release) | by hand |
-| Model pages for Google and messenger previews (`auto/<model>/`, picture `og.png`, `sitemap.xml`) | not in the repository, **built** by `.github/workflows/pages.yml`: `scripts/build_model_pages.js` (the cost with default settings), `scripts/render_og_images.js` (Playwright), style `site/pages.css`, script `site/js/model-page.js` | by scripts; locally: `node scripts/build_model_pages.js --out /tmp/site`. Addresses come from `modelSlug()` in `site/js/data/links.js`, so "Share" in the card leads to the same page (`auto/<model>/?car=<id>&s=car`) |
-| Cost-of-owning ranking (`rating/`) | on the site only, not in the repository | **built** by `scripts/build_rating.js` in `pages.yml` on every deploy, so the numbers always use current prices; locally `make rating` |
-| Visit stats for the phone widget | `stats/traffic.json` on the site only, not in the repository | **built** by `scripts/goatcounter_stats.py` in `pages.yml` hourly (needs the `GOATCOUNTER_KEY` secret) |
+| `js/data/` | downloads and reads files, codes and their names, saved state | know the page |
+| `js/logic/` | counts, filters, searches: pure functions of what they are given | load, save or draw anything |
+| `js/store.js` | keeps the catalog, settings, filters and the comparison; caches the cost of every car | draw |
+| `js/ui/` | shows the state and changes it through the store | do price arithmetic |
 
-Generated files (`site/cars.csv`, `site/cars.min.json`) are not edited by hand. The `?v=…` marks next to `css/*.css` and `js/main.js`
-in `index.html` are set by `scripts/stamp_assets.py` (on `main`, by a GitHub Action); do not change them by hand either: the next build overwrites the edit,
-and CI fails on `--check`.
+A layer imports only from the left; `tests/layers.test.js` checks it. `js/main.js` only starts the parts.
 
-## Data
+**All price arithmetic is in two files**, because the site is in JavaScript and the catalog is built in Python:
 
-Car data is edited in the catalog `data/catalog/` (see its README), and `site/cars.csv` is built from it by `scripts/build_cars.py`. The site first loads `site/cars.min.json`, a packed copy of `cars.csv` (≈ 40% less to download). `scripts/build_site_data.py` builds it: it is rebuilt together with `cars.csv`, and a GitHub Action rebuilds the file if `cars.csv` changed on `main` without it. Default settings, fuel prices, exchange rates and tariffs are in `site/defaults.json`; its `updated` field sets the year from which car age is counted.
+- `site/js/logic/cost.js`: the yearly cost. `ownershipCost(car, terms)` adds up six parts, each a function of its own. `costTerms(settings, tariffs)` makes `terms`.
+- `scripts/pricing.py`: what goes into the catalog, that is depreciation and repairs of estimated cars and prices by engine power.
 
-All data files (`site/cars.csv`, the catalog `data/catalog/`, `site/defaults.json`) are described in one schema, [`data/schema.json`](../data/schema.json): columns, types, units, allowed values, sources. The readable version is [`data/SCHEMA.md`](../data/SCHEMA.md) (built from the schema). `python3 scripts/validate_data.py` checks the data against the schema; GitHub runs it on every push and PR. When adding a column or a key in `defaults.json`, describe it in the schema first, then run `python3 scripts/validate_data.py --doc`.
+**A change on the page** goes one way: a press → a function of the store → `render()` in `ui/view.js`, which runs the renderers registered by the parts of the page.
 
-In short about `cars.csv`: one row is one version of a car of one model year; the site groups rows into cards by `brand`, `model`, `generation`, `modification`. Money is in dollars, the unit is in the column name (`_usd`, `_km`, `_mm`, `_m`, `_pct`…), fuel, body and class codes are Latin from a fixed list.
+Sums inside the code are US dollars per year. Currency and period are applied only on the way to the screen (`ui/money.js`).
 
-## How the site is built
+## How to
 
-No build step: the host serves them as is. `site/index.html` in order:
-
-1. `<head>`: meta tags, icons, font preload. The Archivo font itself lives in `site/fonts/` (OFL licence) and is loaded with `@font-face` at the top of `tokens.css`, without Google Fonts.
-2. `tokens.css` and `styles.css`: all styles. Sections in `styles.css` are marked with
-   `/* ---- name ---- */` comments (base, brand, phone, post-audit fixes, tour).
-3. A small `<script>` right after `<body>`: picks the tab from the address or `localStorage` before the page is shown, so nothing flickers.
-4. Markup: the header with tabs, `<main>` with three panes `#pane-browse` (catalog), `#pane-compare` (comparison),
-   `#pane-settings` (settings and "How we calculate").
-5. `<script type="module" src="js/main.js?v=…">` at the end of `<body>`: all code, native ES modules without a bundler.
-   The import map and the `modulepreload` links in `<head>` are written by `scripts/stamp_assets.py`.
-6. The last `<script>`: the GoatCounter visit counter, only on `tachkometr.com.ua`.
-
-The site loads its data itself (`fetch`): first `defaults.json` and `cars.min.json`, and if that is unavailable, `cars.csv`.
-
-### Installable app (PWA)
-
-The site can be installed as an app: on Android and in Chrome/Edge on a computer with the "Встановити застосунок" button in the header
-(it appears only when the browser itself offers installation, the `beforeinstallprompt` event), in Firefox on Android via the ⋮ menu → "More" → "Add to Home screen", on iPhone and iPad via
-"Share → Add to Home Screen" (in Safari 26 "Share" hides in the "•••" menu, in Safari 27 in the ≡ menu; the hint says so) (in both cases the same button shows the `#installHint` hint). Code: the "installable app" section in `js/main.js`.
-
-- `site/manifest.webmanifest`: name, colours, icons (`site/icons/`, one of them `maskable` with padding for round Android icons) and shortcuts to "Comparison" and "Settings".
-- `site/sw.js`: the offline copy. Every request goes to the network first, as without it; the saved copy answers only when offline.
-  So after a merge into `main` the new version appears in the app the next time it is opened online, and nothing in `sw.js`
-  needs changing. It saves the page, the styles and code of the version the page names (`?v=…`), `defaults.json`,
-  `cars.min.json`, fonts and icons. Change `CACHE` only if the way of saving changed: the old copy is then wiped.
-- The browser checks (`tests/ui/playwright.config.js`) block the service worker, because it would answer instead of the `page.route()` stubs;
-  `tests/ui/pwa.spec.js` turns it on for its offline check.
-
-### Do not break
-
-- **Layers.** `site/js/data/` reads the data, `site/js/logic/` counts (all price arithmetic is in `logic/cost.js`), `site/js/store.js` joins them,
-  `site/js/ui/` shows. A layer imports only what stands before it; `tests/layers.test.js` checks this.
-- **`localStorage` keys:** `car-true-cost-v4` (picked cars and settings; the old `pick` field from the removed "What to buy for my money" panel is ignored), `car-true-cost-v4-tab`, `car-true-cost-v4-howdone` and `car-true-cost-v4-app` (the site was opened as an installed app at least once).
-  Changing a key resets what every visitor saved.
-- **Section addresses** `#browse`, `#compare`, `#settings`, `#how-…`: the "?" buttons and outside links point to them.
-- **The "How we calculate" text.** All formulas and their explanations are on the site, "Налаштування" → "Як ми рахуємо". Each section has its own address, e.g. https://tachkometr.com.ua/#how-dep (depreciation), `#how-rep` (repairs), `#how-data` (data sources); the "?" buttons lead there too. Numbers from the settings are filled in by themselves (`data-dv`, `{…}` in hints), rules in words are not:
-  if you change a formula in `js/logic/cost.js`, update the matching `#how-…` section.
-- **`cars.csv` columns.** The list and what the site reads from it is in [data/SCHEMA.md](../data/SCHEMA.md). A new column is added in `scripts/build_cars.py`,
-  and `build_site_data.py` packs all columns by itself.
-- **What is published.** Everything in `site/` is public. Do not put anything there that should not be on the site; a new file the page loads goes there.
-
-## Scripts
-
-All scripts are `python3 scripts/<name>.py`, standard library only. Each one finds the repository path by itself,
-so they can be run from any folder.
-
-The pages are built in Node: `build_model_pages.js`, `build_rating.js`, `render_og_images.js`. They import the calculation of the site itself (`site/js/`) and share `scripts/lib/`.
-
-What the Python scripts share lives in modules that are imported, not run:
-
-| Module | What is there |
+| To change | Do |
 |---|---|
-| `catalog.py` | paths, reading and writing CSV tables, AUTO.RIA fuel codes and names |
-| `site_defaults.py` | reading and writing `site/defaults.json`, converting hryvnia prices to dollars, the note under the prices |
-| `pricing.py` | all price arithmetic of the catalog as pure functions: depreciation, repairs, prices by engine power, smoothing |
-| `lux_tax.py` | which cars are on the luxury tax list |
+| a formula | `logic/cost.js`, its test in `tests/formulas.test.js`, the matching `#how-…` paragraph in `index.html`; then [update the references](../tests/README.md) |
+| a number of the calculation | `tariffs` in `site/defaults.json` if it is a price or a rate; a named constant in `cost.js` if it is a rule |
+| an explanation | `#how` in `index.html`, the «?» notes in `ui/help-texts.js`. Numbers come from `ui/examples.js`: `<span data-number="name">` or `{name}` |
+| a setting | the field in `index.html` (`data-field`, `data-setting`), the default in `defaults.json`, its use in `cost.js` |
+| a filter | `logic/filters.js`, names in `ui/catalog/filter-names.js` |
+| a column of the catalog | `data/schema.json`, `scripts/build_cars.py`, `js/data/cars.js` |
+| a key of `defaults.json` | `data/schema.json`, then `validate_data.py --doc` |
 
-| Script | When |
-|---|---|
-| `build_cars.py` | after any change in `data/catalog/`; `--check` in CI |
-| `build_site_data.py` | after a change to `cars.csv` (runs by itself from `build_cars.py`); `--check` in CI |
-| `set_prices.py` | by hand: electricity, or fuel and exchange rates (see [updating-data.md](updating-data.md)) |
-| `ria_prices.py` | updating car prices from AUTO.RIA; needs `RIA_API_KEY`. Afterwards runs `ria_new_years.py`, `build_cars.py` and the test |
-| `ria_catalog.py` → `ria_map.py` → `ria_add_missing.py` | adding to the catalog from AUTO.RIA |
-| `ria_regen.py` (with `generations_tidy.py`), `ria_new_years.py` | regrouping RIA engines; new model years |
-| `popularity.py` | the "Popularity" sort in `defaults.json` |
-| `lux_tax_import.py` | once a year: the list of cars subject to the luxury tax → `data/catalog/lux_tax_YYYY.csv` (see [updating-data.md](updating-data.md)) |
-| `validate_data.py` | checks the data against `data/schema.json`; `--doc` rebuilds `data/SCHEMA.md` |
-| `stamp_assets.py` | the `?v=…` version marks for the styles and code, the import map, so the browser does not mix a new `index.html` with old cached code |
-| `mark_env.py` | marks a built copy of the site with its environment (DEV label, noindex, counter, version in the footer); run by the deploy workflows |
-| `goatcounter_stats.py` | visit summary for the phone widget; run by `pages.yml` |
+## Do not break
 
-The AUTO.RIA cache defaults to `/mnt/project-files/ria-cache` (the `RIA_CACHE` variable), the price logs to `/mnt/project-files/price-check` (`RIA_PRICE_CHECK`); on another machine set your own folders.
+- **Saved state**: the `localStorage` keys in `js/data/storage.js` and the names of settings inside them (`gbo`, `kasko`, `svcMode` …). A renamed key loses what every visitor saved.
+- **Addresses**: `#browse`, `#compare`, `#settings`, `#how-…`, `#car=`, `#compare=`, the old `#my=`, the marks `?s=…`, model pages `auto/<model>/` (`modelSlug()` in `js/data/links.js`). They are in shared links and in Google.
+- **Names of visit events** in `ui/analytics.js`: the statistics continue under them.
+- **Offline copy** (`site/sw.js`): the network always goes first, so a deploy needs no change there. Change `CACHE` only when the way of saving changes.
 
 ## Code style
 
-Recorded in [.editorconfig](../.editorconfig), most editors pick it up by themselves:
-UTF-8, `\n`, 2-space indent in HTML/CSS/JS, 4 in Python, tabs only in the `Makefile`.
+- A name says what it is; a comment says why. No bare numbers: a named constant, a token in CSS, a tariff in `defaults.json`.
+- JavaScript for browsers since 2020, no dependencies. Python with the standard library only.
+- Prettier and ruff format everything; CI checks it.
+- English everywhere except what visitors read and the data.
+- Titles of commits and PRs: `Area: what changed for the person`. One PR, one change.
 
-- **Language.** The site's interface and the [README](../README.md) are Ukrainian. Everything technical is English: documentation in `docs/`, `tests/` and `data/`,
-  code comments and docstrings, script messages, test names, CI step names, commit messages and PR titles.
-  Ukrainian stays in the code only where visitors see it (site texts, generated pages) and in the data (generation names, tags and so on).
-- **Commits and PRs.** Title as `Area: what changed for the person` (`Compare: …`, `Settings: …`, `Data: …`). One PR, one change.
-- **JS** in `site/js/`: modern JavaScript in native modules (every browser since 2020), no dependencies and no build step.
-- **Formatting of JavaScript and CSS**, scripts and tests too: Prettier (`.prettierrc.json`, lines up to 120 characters): `make format`
-  or `npm run format`. CI checks it on every PR, so run the formatter after an edit.
-- **Python**: standard library only. Formatting: `ruff format scripts` (`make format`), CI checks it on every PR.
-  `ruff check scripts` (settings in `scripts/ruff.toml`) catches syntax errors, undefined names and unused imports.
+## Environments and releases
 
-## Checks
+| Branch | Address | Deployed by |
+|---|---|---|
+| `develop` | dev.tachkometr.com.ua | `env-deploy.yml`, Cloudflare Pages |
+| `main` | tachkometr.com.ua | `pages.yml`, GitHub Pages |
 
-`make check` runs the same as CI ([check.yml](../.github/workflows/check.yml)):
+- **Work**: a branch from `develop`, a PR into `develop` with auto-merge. It merges when `check-ok` and `ui-ok` are green. Bring `develop` into the branch only on a conflict.
+- **Release**: check dev, then a PR `develop` → `main`. `release.yml` tags it by date and deploys.
+- **Urgent fix**: `hotfix/…` from `main`, a PR into `main`, then the same commit into `develop`.
+- Dev is marked and closed to search engines, and its visits do not reach the real statistics (`mark_env.py`).
+- `pages-trigger.yml` runs the production deploy hourly, always with the workflow of `main`: a change to `pages.yml` works only after a release.
+- If the model pages or the rating fail to build, the deploy stops and the previous site stays. Without preview pictures it goes on.
 
-1. `python3 scripts/validate_data.py`: the catalog matches the schema `data/schema.json`;
-1. `python3 scripts/build_cars.py --check`: `site/cars.csv` matches `data/catalog/`;
-1. `python3 scripts/build_site_data.py --check`: `site/cars.min.json` matches `site/cars.csv`;
-1. `node --test "tests/*.test.js"`: formulas, reference cars, the whole catalog, dates and laws in `defaults.json`;
-1. `ruff check scripts` and `ruff format --check scripts`, if `ruff` is installed (`pipx install ruff` or `pip install ruff`).
+One-time setup of a deploy is described at the top of its workflow.
 
-Separately, CI runs the browser checks (`ui.yml`, Playwright): scenarios on desktop, Android and iPhone; locally `make ui`.
+## Scripts
+
+Every script says what it does and how to run it at its top. They can be run from any folder.
+
+| Script | When |
+|---|---|
+| `validate_data.py`, `build_cars.py`, `build_site_data.py`, `stamp_assets.py` | after a change, through `make`; `--check` in CI |
+| `set_prices.py`, `fuel_prices.py`, `popularity.py`, `lux_tax_import.py` | prices and laws: [updating-data.md](updating-data.md) |
+| `ria_prices.py`, `ria_catalog.py`, `ria_map.py`, `ria_add_missing.py`, `ria_new_years.py`, `ria_regen.py` | cars from AUTO.RIA: [the catalog](../data/catalog/README.md) |
+| `build_model_pages.js`, `build_rating.js`, `render_og_images.js` | static pages, with the site's own calculation |
+| `mark_env.py`, `goatcounter_stats.py` | deploys |
+
+Shared modules: `catalog.py` (tables and AUTO.RIA codes), `site_defaults.py` (`defaults.json`), `pricing.py` (price arithmetic), `lux_tax.py`, `lib/` for Node.

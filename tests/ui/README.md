@@ -1,8 +1,6 @@
 # UI checks
 
-Scenarios in a real browser ([Playwright](https://playwright.dev)): the site opens from a local server, and the check presses buttons the way a person does. The calculation is checked separately by `tests/*.test.js` (see [tests/README.md](../README.md)).
-
-Every check also fails if a JavaScript error happened on the page. Outside addresses (fonts, the visit counter) are blocked: the checks do not depend on the network and do not spoil the stats.
+[Playwright](https://playwright.dev) opens the site from a local server and presses buttons the way a person does. A JavaScript error on the page fails the test too. Outside addresses are blocked, so no network is needed and the statistics are not spoiled.
 
 ## What is checked
 
@@ -16,7 +14,7 @@ Every check also fails if a JavaScript error happened on the page. Outside addre
 | `share-count.spec.js` | visits that come from shared links are counted and the mark leaves the address |
 | `onboarding.spec.js` | how a visit starts: plain visit, returning visitor, every kind of link, dead links, the installed app, the install offer (the table in docs/ux.md, «Entry flows»); `npm run test:entry` runs only these |
 | `tour.spec.js` | the first-visit hints: all steps with «Далі» (Next) and by hand, nothing left behind, «Пропустити» (Skip), keys, shown only once, «Показати підказки» (Show hints) |
-| `app.spec.js` | tabs and addresses, the logo, screen width, fallback loading paths (`cars.csv`, built-in settings, the failure message) |
+| `app.spec.js` | tabs and addresses, the logo, screen width, loading: `cars.csv` when the packed file is missing, the failure message |
 | `charts.spec.js` | comparison charts (lines, labels, the hint on tap, the radar) and fuel and charging settings: LPG kit, city/highway, home charging, night tariff |
 | `pwa.spec.js` | the installable app: manifest and icons, «Встановити застосунок» (Chrome's offer, the hint on iPhone), working offline |
 
@@ -45,7 +43,7 @@ Playwright starts the server (`python3 -m http.server 8765 --directory site`) it
 
 ## If a check failed in CI
 
-The report (the `ui-report-1…3` artifacts on the run page, one per part of the check) has a recording of every failed check: the steps, a screenshot of the page at the moment of the error, and a trace.
+The report (the `ui-report-1…3` artifacts on the run page, one per part of the check) has the steps, a screenshot and a trace of every failed check.
 
 ## When you change the site
 
