@@ -50,6 +50,10 @@ test.describe("catalog", () => {
     await expect(go).toHaveText("До порівняння");
     // right after the starred versions, before «Усі моделі»
     const kinds = await page.locator("#carList li").evaluateAll((l) => l.slice(0, 5).map((x) => (x.matches(".lgo") ? "go" : x.matches(".lsep") ? "sep" : "car")));
+    await expect(page.locator("#carList li.mrow .mst use").first()).toHaveAttribute("href", "#i-scales");
+    // and it is not cut off by the end of its line
+    const [mark, line] = await page.locator("#carList li.mrow .mst").first().evaluate((e) => [e.getBoundingClientRect().right, e.closest(".meta").getBoundingClientRect().right]);
+    expect(mark).toBeLessThanOrEqual(line);
     expect(kinds).toEqual(["sep", "car", "car", "go", "sep"]);
     await expectNoSideScroll(page);
     await go.click();
