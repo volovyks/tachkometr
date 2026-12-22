@@ -6814,11 +6814,34 @@
     void b.offsetWidth; // restarts the animation
     b.classList.add("pop");
   }
-  function toggleStar(c) {
+  // adding is the end of choosing: the button shows «Додано» long enough to be read, then the card closes, and the needle
+  // in the logo swings where it can be seen. The car is added at once, so closing the card earlier loses nothing.
+  // Removing keeps the card open, so a slip is one press to fix
+  var ADDED_MS = 800;
+  function addFromCard(c) {
+    keepListPlace(function () {
+      toggleStar(c, true);
+    });
+    var btn = document.querySelector("#details .cmpb"); // render() has just redrawn the card with the car added
+    btn.classList.add("added");
+    btn.removeAttribute("title");
+    btn.querySelector("span").textContent = "Додано до порівняння";
+    say("Додано до порівняння: " + label(c), btn);
+    setTimeout(function () {
+      // meanwhile the person may have picked another version or car in the card: then it stays open
+      if ($("details").open) {
+        if (!document.contains(btn)) return;
+        closeDetails();
+      }
+      swingNeedle();
+      popCount();
+    }, ADDED_MS);
+  }
+  function toggleStar(c, still) {
     c.star = !c.star;
     render();
     if (c.star) {
-      swingNeedle();
+      if (!still) swingNeedle();
       track("star", c);
     }
     if (c.star && !document.body.classList.contains("howdone")) {
@@ -7328,15 +7351,9 @@
         var c = carById(st.getAttribute("data-star"));
         if (c) {
           var inCard = $("details").open && st.closest("#details");
-          // adding is the end of choosing: the card closes, and the needle in the logo swings where it can be seen.
-          // Removing keeps the card open, so a slip is one press to fix
+          if (st.classList.contains("added")) return; // the card is about to close, a second tap must not undo the first
           if (inCard && !c.star) {
-            closeDetails();
-            keepListPlace(function () {
-              toggleStar(c);
-            });
-            popCount();
-            say("Додано до порівняння: " + label(c));
+            addFromCard(c);
           } else {
             if (inCard)
               keepListPlace(function () {
