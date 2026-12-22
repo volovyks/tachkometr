@@ -202,7 +202,10 @@ describe("tyres", () => {
 describe("unplanned repairs", () => {
   it("grow by $45 every year, × 0.85", () => close(calc({}).rep, (300 + 345 + 390) * 0.85 / 3, "3 years"));
   it("no growth in the first year", () => close(calc({}, {years: 1}).rep, 300 * 0.85, "1 year"));
-  it("mileage: half of repairs depends on kilometres", () => close(calc({}, {years: 1, km: 30000}).rep, 300 * 0.85 * 1.5, "30,000 km"));
+  it("mileage: 80% of repairs depends on kilometres, 20% on time", () => {
+    close(calc({}, {years: 1, km: 30000}).rep, 300 * 0.85 * 1.8, "30,000 km");
+    close(calc({}, {years: 1, km: 0}).rep, 300 * 0.85 * 0.2, "0 km");
+  });
   it("dealer ×1.3, yourself ×0.8", () => {
     close(calc({}, {years: 1, svcMode: 1}).rep, 300 * 0.85 * 1.3, "dealer");
     close(calc({}, {years: 1, svcMode: 2}).rep, 300 * 0.85 * 0.8, "yourself");

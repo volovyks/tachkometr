@@ -2303,6 +2303,9 @@
       fuelL: money(sh.fuelPrice, 2),
       fuelEx: money(((km * 7) / 100) * sh.fuelPrice),
       maintX: (Math.round((0.5 + 0.5 * k) * 100) / 100).toLocaleString("uk-UA"),
+      repX: (Math.round(repKm(k) * 100) / 100).toLocaleString("uk-UA"),
+      repTime: String(Math.round(REP_TIME * 100)),
+      repDist: String(Math.round((1 - REP_TIME) * 100)),
       ref: Math.round(sh.refKm).toLocaleString("uk-UA"),
       depBuy: money(v0),
       depSell: money(vN),
@@ -3684,6 +3687,11 @@
   function iceUse(c, s) {
     return c.fuel === "diesel" && !c.est ? c.cons * (1 + (+s.dieselReal || 0) / 100) : c.cons;
   }
+  // how repairs scale with mileage: k = km a year / refKm, so 1 at the usual mileage
+  var REP_TIME = 0.2; // the share of repairs that comes with time, whatever the mileage
+  function repKm(k) {
+    return REP_TIME + (1 - REP_TIME) * k;
+  }
   function calc(c, kmOverride) {
     var s = state.shared;
     var N = s.years > 0 ? s.years : 1,
@@ -3713,7 +3721,8 @@
     else if (gbo) energyPerKm = (c.cons * fComb * (1 + s.gboUse / 100) * s.lpgPrice) / 100;
     else energyPerKm = (iceUse(c, s) * fComb * price) / 100;
     var energy = km * energyPerKm;
-    // tyres wear with distance; servicing and repairs are half time-based, half distance-based
+    // tyres wear with distance; servicing is half time-based (oil, fluids), half distance-based;
+    // repairs are mostly distance-based: a car that stands still ages, but little of it breaks (the split is our estimate)
     var k = s.refKm > 0 ? km / s.refKm : 1;
     // LPG kit: servicing scales with distance; installing it now is a one-off cost like the buying cost
     var gboSvc = gbo ? s.gboService * (s.refKm > 0 ? km / s.refKm : 1) : 0;
@@ -3770,7 +3779,7 @@
     // unplanned repairs grow with each year of ownership, but nobody spends more than a share of the car's value on them
     function repAt(t, a, b) {
       return Math.min(
-        (c.rep + s.repGrow * t) * Math.max(s.repMult, 0) * svcM[1] * (0.5 + 0.5 * k),
+        (c.rep + s.repGrow * t) * Math.max(s.repMult, 0) * svcM[1] * repKm(k),
         Math.max(((s.repCapPct / 100) * (a + b)) / 2, s.repCapMin)
       );
     }
