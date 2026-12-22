@@ -85,7 +85,7 @@ jobs:
         run: echo "::warning::Preview pictures (auto/*/og.png) were not drawn, messenger links will have no picture"
       - name: Remove service files
         run: rm -f _site/auto/og-data.json
-      # The cost-of-owning ranking (rating/): not in the repository, built here from the same app.js, cars.csv and defaults.json,
+      # The cost-of-owning ranking (rating/): not in the repository, built here from the same calculation, cars.csv and defaults.json,
       # so it updates by itself after a price update. Runs after the model pages: so its rows link to them and rating/ goes into sitemap.xml.
       # Required, like the model pages: the site footer links to it.
       - name: Cost-of-owning ranking

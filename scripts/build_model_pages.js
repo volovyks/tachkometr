@@ -4,7 +4,7 @@
 //
 // The site itself is one page whose cards open from "#car=<id>": search engines and messengers never see
 // what is after "#", so a car can neither be found on Google nor shared with its own preview. These pages
-// are plain HTML with the yearly cost already in the text, computed by the site's own calc() (app.js run in
+// are plain HTML with the yearly cost already in the text, computed by the site's own calc() (js/main.js run in
 // Node, as the tests do) with the default settings from defaults.json. Every page links into the app.
 //
 //   node scripts/build_model_pages.js [--out DIR] [--base URL]
@@ -47,7 +47,7 @@ const SEGS = [
   ["opp", "Недоотриманий дохід від грошей", "#7ccb96"],
   ["extra", "Разові витрати: купівля й продаж", "#a58ad6"]
 ];
-// addresses and full brand names come from app.js (modelSlug, brandSlug, brandFull), so the app links to the same pages
+// addresses and full brand names come from js/main.js (modelSlug, brandSlug, brandFull), so the app links to the same pages
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const grp = n => Math.round(n).toLocaleString("en-US").replace(/,/g, "\u00A0");
 const usd = n => "$" + grp(n);
@@ -314,7 +314,7 @@ function bar(r) {
 const fuelList = fs => fs.map(f => FUELS[f]).join(", ");
 const verLabel = (x, v) => [v.label, v.label.toLowerCase().indexOf(FUELS[v.fuel]) >= 0 ? "" : FUELS[v.fuel], GEARS[v.gear], v.hp ? v.hp + " к.с." : ""].filter(Boolean).join(" · ");
 
-// every version of the model by id: its name and its cost as «Поділитися» in the app words it (shareCarText in app.js):
+// every version of the model by id: its name and its cost as «Поділитися» in the app words it (shareCarText in js/main.js):
 // ≈ hryvnias per month to 100 (the app's default currency and period), from the same parts as «Поділитися» in the app
 // (monthOf, parts below zero count as zero)
 const PARTS = ["energy", "svc", "fees", "depYr", "opp", "extra"];

@@ -1,4 +1,4 @@
-// Addresses of the model pages (auto/<model>/, built by scripts/build_model_pages.js with modelSlug from app.js).
+// Addresses of the model pages (auto/<model>/, built by scripts/build_model_pages.js with modelSlug from js/main.js).
 // A shared car link points at its model page, so two models must never get one address, and an address
 // must not change when a version is added: it depends only on the brand and the model.
 "use strict";

@@ -2606,7 +2606,7 @@ summary h2 > .i.hi,
   }
 }
 /* «Додати до порівняння» → «Додано до порівняння»: the gold drains from the button into the ✓, which jumps, and the
-   new words rise into place. Done in half of the 0.8 s the card stays open (ADDED_MS in app.js), the rest is for reading.
+   new words rise into place. Done in half of the 0.8 s the card stays open (ADDED_MS in js/main.js), the rest is for reading.
    The card is redrawn on the press, so these are animations from the old look, not transitions */
 @media (prefers-reduced-motion: no-preference) {
   .cmpb.added {
@@ -4953,7 +4953,7 @@ body.howscreen #how > :not(summary) {
   color: var(--ink);
 }
 @media (max-width: 899px) {
-  /* one row that scrolls sideways, always in view, wherever the filters are a sheet (SHEET_MQ in app.js); counts are left to the sheet */
+  /* one row that scrolls sideways, always in view, wherever the filters are a sheet (SHEET_MQ in js/main.js); counts are left to the sheet */
   .bside .chips#priceFilter {
     flex-wrap: nowrap;
     overflow-x: auto;

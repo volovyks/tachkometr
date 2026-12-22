@@ -9,7 +9,7 @@ Colours, fonts, radii and buttons: [design-tokens.md](design-tokens.md). How the
 ```
 make serve    # the site on http://localhost:8000
 make check    # everything GitHub checks on every PR: catalog, cars.min.json, calculation, script lint
-make build    # after changes in data/catalog/: site/cars.csv, site/cars.min.json and the version marks of styles.css/app.js
+make build    # after changes in data/catalog/: site/cars.csv, site/cars.min.json and the version marks of the styles and code
 ```
 
 Without `make`: the commands are in the [Makefile](../Makefile), each one a single `python3 …` or `node …` line.
@@ -21,7 +21,7 @@ The site does not open from `file://`: it loads its data with `fetch`, so serve 
 ## Repository layout
 
 ```
-site/        everything the site serves, published as is (index.html, app.js, styles.css, cars.csv, defaults.json, fonts, icons …)
+site/        everything the site serves, published as is (index.html, js/, styles.css, cars.csv, defaults.json, fonts, icons …)
 data/        the car catalog (source of truth) and the data schema
 scripts/     build, data and deploy scripts
 tests/       calculation tests (node --test) and browser tests (tests/ui/, Playwright)
@@ -56,7 +56,7 @@ The test copy has a DEV label at the top of the page, is closed to search engine
 |---|---|---|
 | Site markup | `site/index.html` | by hand |
 | Styles | `site/styles.css` | by hand |
-| All site code and the calculation | `site/app.js` | by hand |
+| All site code and the calculation | `site/js` | by hand |
 | Car database for the site | `site/cars.csv` | **built** by `scripts/build_cars.py` from `data/catalog/` |
 | Packed copy of the database that the site loads first | `site/cars.min.json` | **built** by `scripts/build_site_data.py` (or a GitHub Action on `main`) |
 | Settings, fuel prices, exchange rates, laws | `site/defaults.json` | by hand or with `scripts/set_prices.py`, `scripts/popularity.py`; fuel prices and exchange rates are put over it in the site build every day (`scripts/fuel_prices.py`) |
@@ -69,11 +69,11 @@ The test copy has a DEV label at the top of the page, is closed to search engine
 | Browser checks (Playwright) | `tests/ui/` (with its `playwright.config.js`), `package.json` | by hand; see [tests/ui/README.md](../tests/ui/README.md) |
 | Data schema | `data/schema.json`, [data/SCHEMA.md](../data/SCHEMA.md) | by hand; checked by `scripts/validate_data.py` |
 | CI | `.github/workflows/check.yml` (data and calculation), `ui.yml` (browser), `site-data.yml` (rebuilds `cars.min.json`), `pages.yml` (deploys production to Pages from `main`, with stats for the widget), `pages-trigger.yml` (runs `pages.yml` from `main` hourly and after the bot), `env-deploy.yml` (dev), `release.yml` (tag and release) | by hand |
-| Model pages for Google and messenger previews (`auto/<model>/`, picture `og.png`, `sitemap.xml`) | not in the repository, **built** by `.github/workflows/pages.yml`: `scripts/build_model_pages.js` (amounts from `calc()` with default settings), `scripts/render_og_images.js` (Playwright), style `site/model-pages.css` | by scripts; locally: `node scripts/build_model_pages.js --out /tmp/site`. Addresses come from `modelSlug()` in `app.js`, so "Share" in the card leads to the same page (`auto/<model>/?car=<id>&s=car`) |
+| Model pages for Google and messenger previews (`auto/<model>/`, picture `og.png`, `sitemap.xml`) | not in the repository, **built** by `.github/workflows/pages.yml`: `scripts/build_model_pages.js` (amounts from `calc()` with default settings), `scripts/render_og_images.js` (Playwright), style `site/model-pages.css` | by scripts; locally: `node scripts/build_model_pages.js --out /tmp/site`. Addresses come from `modelSlug()` in `js/main.js`, so "Share" in the card leads to the same page (`auto/<model>/?car=<id>&s=car`) |
 | Cost-of-owning ranking (`rating/`) | on the site only, not in the repository | **built** by `scripts/build_rating.js` in `pages.yml` on every deploy, so the numbers always use current prices; locally `make rating` |
 | Visit stats for the phone widget | `stats/traffic.json` on the site only, not in the repository | **built** by `scripts/goatcounter_stats.py` in `pages.yml` hourly (needs the `GOATCOUNTER_KEY` secret) |
 
-Generated files (`site/cars.csv`, `site/cars.min.json`) are not edited by hand. The `?v=…` marks next to `styles.css` and `app.js`
+Generated files (`site/cars.csv`, `site/cars.min.json`) are not edited by hand. The `?v=…` marks next to `styles.css` and `js/main.js`
 in `index.html` are set by `scripts/stamp_assets.py` (on `main`, by a GitHub Action); do not change them by hand either: the next build overwrites the edit,
 and CI fails on `--check`.
 
@@ -87,7 +87,7 @@ In short about `cars.csv`: one row is one version of a car of one model year; th
 
 ## How the site is built
 
-Three files with no build step: the host serves them as is. `site/index.html` in order:
+No build step: the host serves them as is. `site/index.html` in order:
 
 1. `<head>`: meta tags, icons, font preload. The Archivo font itself lives in `site/fonts/` (OFL licence) and is loaded with `@font-face` at the top of `styles.css`, without Google Fonts.
 2. `<link rel="stylesheet" href="styles.css?v=…">`: all styles. Sections in `styles.css` are marked with
@@ -95,14 +95,8 @@ Three files with no build step: the host serves them as is. `site/index.html` in
 3. A small `<script>` right after `<body>`: picks the tab from the address or `localStorage` before the page is shown, so nothing flickers.
 4. Markup: the header with tabs, `<main>` with three panes `#pane-browse` (catalog), `#pane-compare` (comparison),
    `#pane-settings` (settings and "How we calculate").
-5. `<script src="app.js?v=…">` at the end of `<body>`, a plain script (not `defer` and not a module), so it runs at the same time
-   it did when it was inline. `app.js` is one function `(function(){ … })()`, ES5 (`var`, no modules), so it works on old phones too.
-   Sections are marked with `// ---- name ----` comments. Table of contents:
-   ```
-   grep -n '^  // ---- ' site/app.js
-   ```
-   The main ones: lookup tables (`FUELS`, `TYPES` …) at the top, `DEFAULTS` (default values), `calc()` in the "model" section (the cost calculation), "car data" (reading `cars.min.json`/`cars.csv`),
-   "persistence" (`localStorage`), "filtering"/"search", "ranking", "charts", "settings", "tabs", "first-visit tour".
+5. `<script type="module" src="js/main.js?v=…">` at the end of `<body>`: all code, native ES modules without a bundler.
+   The import map and the `modulepreload` links in `<head>` are written by `scripts/stamp_assets.py`.
 6. The last `<script>`: the GoatCounter visit counter, only on `tachkometr.com.ua`.
 
 The site loads its data itself (`fetch`): first `defaults.json` and `cars.min.json`, and if that is unavailable, `cars.csv`.
@@ -111,26 +105,26 @@ The site loads its data itself (`fetch`): first `defaults.json` and `cars.min.js
 
 The site can be installed as an app: on Android and in Chrome/Edge on a computer with the "Встановити застосунок" button in the header
 (it appears only when the browser itself offers installation, the `beforeinstallprompt` event), in Firefox on Android via the ⋮ menu → "More" → "Add to Home screen", on iPhone and iPad via
-"Share → Add to Home Screen" (in Safari 26 "Share" hides in the "•••" menu, in Safari 27 in the ≡ menu; the hint says so) (in both cases the same button shows the `#installHint` hint). Code: the "installable app" section in `app.js`.
+"Share → Add to Home Screen" (in Safari 26 "Share" hides in the "•••" menu, in Safari 27 in the ≡ menu; the hint says so) (in both cases the same button shows the `#installHint` hint). Code: the "installable app" section in `js/main.js`.
 
 - `site/manifest.webmanifest`: name, colours, icons (`site/icons/`, one of them `maskable` with padding for round Android icons) and shortcuts to "Comparison" and "Settings".
 - `site/sw.js`: the offline copy. Every request goes to the network first, as without it; the saved copy answers only when offline.
   So after a merge into `main` the new version appears in the app the next time it is opened online, and nothing in `sw.js`
-  needs changing. It saves the page, the `styles.css`/`app.js` of the version the page names (`?v=…`), `defaults.json`,
+  needs changing. It saves the page, the styles and code of the version the page names (`?v=…`), `defaults.json`,
   `cars.min.json`, fonts and icons. Change `CACHE` only if the way of saving changed: the old copy is then wiped.
 - The browser checks (`tests/ui/playwright.config.js`) block the service worker, because it would answer instead of the `page.route()` stubs;
   `tests/ui/pwa.spec.js` turns it on for its offline check.
 
 ### Do not break
 
-- **The test hook.** At the end of `app.js`: `window.__TM_TEST__({calc, applyBackendDefaults, initDefaults, …})`.
-  `tests/lib/model.js` reads `site/app.js` and runs it in Node with an empty stub instead of the page.
-  If you rename these functions or split `app.js` into several files, update the test too.
+- **The test hook.** At the end of `js/main.js`: `window.__TM_TEST__({calc, applyBackendDefaults, initDefaults, …})`.
+  `tests/lib/model.js` reads `site/js` and runs it in Node with an empty stub instead of the page.
+  If you rename these functions, update the test too.
 - **`localStorage` keys:** `car-true-cost-v4` (picked cars and settings; the old `pick` field from the removed "What to buy for my money" panel is ignored), `car-true-cost-v4-tab`, `car-true-cost-v4-howdone` and `car-true-cost-v4-app` (the site was opened as an installed app at least once).
   Changing a key resets what every visitor saved.
 - **Section addresses** `#browse`, `#compare`, `#settings`, `#how-…`: the "?" buttons and outside links point to them.
 - **The "How we calculate" text.** All formulas and their explanations are on the site, "Налаштування" → "Як ми рахуємо". Each section has its own address, e.g. https://tachkometr.com.ua/#how-dep (depreciation), `#how-rep` (repairs), `#how-data` (data sources); the "?" buttons lead there too. Numbers from the settings are filled in by themselves (`data-dv`, `{…}` in hints), rules in words are not:
-  if you change a formula in `calc()` (`app.js`), update the matching `#how-…` section.
+  if you change a formula in `calc()` (`js/main.js`), update the matching `#how-…` section.
 - **`cars.csv` columns.** The list and what the site reads from it is in [data/SCHEMA.md](../data/SCHEMA.md). A new column is added in `scripts/build_cars.py`,
   and `build_site_data.py` packs all columns by itself.
 - **What is published.** Everything in `site/` is public. Do not put anything there that should not be on the site; a new file the page loads goes there.
@@ -160,7 +154,7 @@ What they share lives in modules that are imported, not run:
 | `popularity.py` | the "Popularity" sort in `defaults.json` |
 | `lux_tax_import.py` | once a year: the list of cars subject to the luxury tax → `data/catalog/lux_tax_YYYY.csv` (see [updating-data.md](updating-data.md)) |
 | `validate_data.py` | checks the data against `data/schema.json`; `--doc` rebuilds `data/SCHEMA.md` |
-| `stamp_assets.py` | the `?v=…` version marks for `styles.css` and `app.js`, so the browser does not mix a new `index.html` with an old cached `app.js` |
+| `stamp_assets.py` | the `?v=…` version marks for the styles and code, the import map, so the browser does not mix a new `index.html` with old cached code |
 | `mark_env.py` | marks a built copy of the site with its environment (DEV label, noindex, counter, version in the footer); run by the deploy workflows |
 | `goatcounter_stats.py` | visit summary for the phone widget; run by `pages.yml` |
 
@@ -175,8 +169,8 @@ UTF-8, `\n`, 2-space indent in HTML/CSS/JS, 4 in Python, tabs only in the `Makef
   code comments and docstrings, script messages, test names, CI step names, commit messages and PR titles.
   Ukrainian stays in the code only where visitors see it (site texts, generated pages) and in the data (generation names, tags and so on).
 - **Commits and PRs.** Title as `Area: what changed for the person` (`Compare: …`, `Settings: …`, `Data: …`). One PR, one change.
-- **JS** in `app.js`: ES5, as around it (`var`, `function`), no dependencies and no build step.
-- **Formatting of `site/app.js` and `site/styles.css`**: Prettier (`.prettierrc.json`, lines up to 120 characters): `make format`
+- **JS** in `site/js/`: modern JavaScript in native modules (every browser since 2020), no dependencies and no build step.
+- **Formatting of `site/js` and `site/styles.css`**: Prettier (`.prettierrc.json`, lines up to 120 characters): `make format`
   or `npm run format`. CI checks it on every PR, so run the formatter after an edit.
 - **Python**: standard library only. Formatting: `ruff format scripts` (`make format`), CI checks it on every PR.
   `ruff check scripts` (settings in `scripts/ruff.toml`) catches syntax errors, undefined names and unused imports.

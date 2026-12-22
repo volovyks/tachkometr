@@ -53,7 +53,7 @@ test.describe("first-visit hints", () => {
     await openApp(page, { tour: true });
     await walk(page);
     await expect.poll(() => km(page)).toBe(50000);
-    // the examples are chosen so that the mileage changes which car is cheaper; if prices moved, pick another pair (TOUR_CARS in app.js)
+    // the examples are chosen so that the mileage changes which car is cheaper; if prices moved, pick another pair (TOUR_CARS in js/main.js)
     await expect(page.locator(".tour #tourD")).toContainText("Тепер дешевше");
     await expect(page.locator(".tour .tour-diff b")).toHaveCount(2);
     await next(page).click();

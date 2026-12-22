@@ -4,7 +4,7 @@
 node --test "tests/*.test.js"
 ```
 
-Needs only Node 22+, no `npm install`. The tests take the page script from `site/app.js` and run `calc()` without a browser (`tests/lib/model.js`), so they check exactly the code that runs on the site. GitHub runs them on every push and PR (`.github/workflows/check.yml`).
+Needs only Node 22+, no `npm install`. The tests take the page script from `site/js/main.js` and run `calc()` without a browser (`tests/lib/model.js`), so they check exactly the code that runs on the site. GitHub runs them on every push and PR (`.github/workflows/check.yml`).
 
 ## What is where
 
@@ -16,8 +16,8 @@ Needs only Node 22+, no `npm install`. The tests take the page script from `site
 | `rating.test.js` | The ranking page (`scripts/build_rating.js`) builds, has all sections, no NaN; rows link to model pages and rating/ is added to sitemap.xml when those exist. | Live `site/cars.csv` and `site/defaults.json` | The ranking script broke, or `calc()` changed so that it no longer works |
 | `mark-env.test.js` | The test copy of the site (`scripts/mark_env.py`): the home page, model pages and the ranking do not send visits to the real GoatCounter stats: they either do not count at all or count only in a separate counter | builds the pages in a temporary folder | The counter on the pages or `mark_env.py` changed |
 | `defaults.test.js` | `site/defaults.json`: the `updated` date, the `law.byYear` row for the current year, pension levy thresholds, the luxury tax and fuel prices in dollars = hryvnia amounts at the rate. | Live `site/defaults.json` | Something is out of date or was not updated together (see [docs/updating-data.md](../docs/updating-data.md)) |
-| `model-pages.test.js`, `model-pages-share.test.js` | Model page addresses (`modelSlug()` in `site/app.js`): two models never share one, and an address does not change when a version is added; the "Share" script on the model pages is valid and the button is on every page. | Live `site/cars.csv` | `modelSlug()` or `scripts/build_model_pages.js` changed |
-| `app-structure.test.js`, `typography.test.js` | No top-level function or variable in `site/app.js` is declared twice (the later one would silently replace the earlier); every font size in `site/styles.css` is at least the minimum. | `site/app.js`, `site/styles.css` | A duplicate name, or a font size that is too small |
+| `model-pages.test.js`, `model-pages-share.test.js` | Model page addresses (`modelSlug()` in `site/js/main.js`): two models never share one, and an address does not change when a version is added; the "Share" script on the model pages is valid and the button is on every page. | Live `site/cars.csv` | `modelSlug()` or `scripts/build_model_pages.js` changed |
+| `app-structure.test.js`, `typography.test.js` | No top-level function or variable in `site/js/main.js` is declared twice (the later one would silently replace the earlier); every font size in `site/styles.css` is at least the minimum. | `site/js/main.js`, `site/styles.css` | A duplicate name, or a font size that is too small |
 
 ## You changed a formula on purpose
 

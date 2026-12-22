@@ -2,7 +2,7 @@
 "use strict";
 const base = require("@playwright/test");
 
-const KEY = "car-true-cost-v4"; // localStorage key (app.js: KEY)
+const KEY = "car-true-cost-v4"; // localStorage key (js/main.js: KEY)
 
 // Every check fails if the page had a JavaScript error.
 // External addresses (fonts, the visit counter, AUTO.RIA) are blocked: checks do not depend on the network and count nothing in the stats.
@@ -49,11 +49,11 @@ async function openApp(page, { hash = "", tour = false, storage = null, wait = "
     if (unfold) localStorage.setItem(KEY + "-fold", "{}");
   }, { KEY, tour, storage, unfold });
   await page.goto("/" + hash);
-  // car table loaded: boot() in app.js writes the catalog summary into #coverage
+  // car table loaded: boot() in js/main.js writes the catalog summary into #coverage
   if (wait === "list") await expect(page.locator("#coverage")).toContainText("У каталозі", { timeout: 20_000 });
 }
 
-/** Saved state with chosen cars (format 13, as save() in app.js writes it). */
+/** Saved state with chosen cars (format 13, as save() in js/main.js writes it). */
 function savedWith(ids, extra = {}) {
   return { fmt: 13, shared: {}, filter: {}, cars: ids.map((id) => ({ id, star: true })), ...extra };
 }
