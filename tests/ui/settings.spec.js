@@ -51,6 +51,21 @@ test.describe("settings", () => {
     await expect(page.locator("#fuelPrice")).toHaveValue(shown(+(p0 * 2).toFixed(2)));
   });
 
+  test("a price typed in hryvnias stays the same when the exchange rate changes", async ({ page }) => {
+    await openApp(page, { hash: "#settings" });
+    await openPrices(page);
+    await page.locator("#fuelPrice").fill("80");
+    await expect.poll(async () => (await saved(page))?.fxRate).toBeGreaterThan(0);
+    await page.route("**/defaults.json*", async (route) => {
+      const r = await route.fetch();
+      const d = await r.json();
+      d.currency.rates.UAH *= 1.1;
+      await route.fulfill({ response: r, json: d });
+    });
+    await page.reload();
+    await expect(page.locator("#fuelPrice")).toHaveValue("80");
+  });
+
   test("a comma in a price is the decimal part, not an extra digit; a too-large number is highlighted", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
     await page.locator('#curSeg [data-currency="USD"]').click(); // saved prices are in dollars: type them in dollars

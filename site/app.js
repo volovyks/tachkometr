@@ -3536,10 +3536,14 @@
     var st = clone(DEFAULTS);
     DEFAULTS.cars = cars0;
     var fmt = +s.fmt || 0;
+    // sums you typed are kept in dollars, but were typed in the currency shown: when the rate has changed since, they keep
+    // their value in that currency («80 грн» stays 80). Saves without the rate are from before 22 Dec 2026, at the rates below
+    var sc = RATES[s.currency] ? s.currency : DEFAULTS.currency,
+      fx = (s.fxRate > 0 ? +s.fxRate : { USD: 1, EUR: 0.9314, UAH: 45.33 }[sc]) / RATES[sc];
     // only settings you changed are saved (from format 6 on); older saves hold every setting, so their values are ignored
     if (fmt >= 6 && s.shared)
       SHARED_IDS.forEach(function (k) {
-        if (k in s.shared && isFinite(+s.shared[k])) st.shared[k] = +s.shared[k];
+        if (k in s.shared && isFinite(+s.shared[k])) st.shared[k] = +s.shared[k] * (MONEY_INPUTS[k] ? fx : 1);
       });
     // parking and washing/fines were two settings before format 12: fold a changed one into the monthly sum
     if (fmt >= 6 && fmt < 12 && s.shared && ("misc" in s.shared || "parkMonth" in s.shared))
@@ -3645,7 +3649,7 @@
       Object.keys(state.shared).forEach(function (k) {
         if (state.shared[k] !== DEFAULTS.shared[k]) sh[k] = state.shared[k];
       });
-      var out = { fmt: 13, shared: sh, filter: state.filter, editing: state.editing };
+      var out = { fmt: 13, shared: sh, filter: state.filter, editing: state.editing, fxRate: rate() };
       if (state.currency !== DEFAULTS.currency) out.currency = state.currency;
       if (state.period !== DEFAULTS.period) out.period = state.period;
       // from format 13 only cars you starred or tagged are saved (format 12 listed all 17 000+ ids, ≈ 650 KB, on every tap)

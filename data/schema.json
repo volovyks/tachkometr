@@ -279,6 +279,7 @@
       "currency.rates.USD": {"type": "number", "min": 1, "max": 1},
       "currency.rates.EUR": {"type": "number", "unit": "€ per $1", "min": 0.5, "max": 1.5},
       "currency.rates.UAH": {"type": "number", "unit": "UAH per $1", "min": 10, "max": 200},
+      "currency.date": {"type": "date", "desc": "Date of the exchange rates (set_prices.py by hand, or fuel_prices.py in the site build every day)"},
       "currency.note": {"type": "text"},
       "feedbackUrl": {"type": "text", "pattern": "^https://", "desc": "Feedback form"},
       "popularity": {"type": "object", "desc": "Number of the model's listings on AUTO.RIA for the \"popular\" sort (scripts/popularity.py)"},

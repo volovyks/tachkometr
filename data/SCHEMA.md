@@ -369,6 +369,7 @@ site/defaults.json: default settings, fuel prices, exchange rates, amounts from 
 | `currency.rates.USD` | number |  | 1…1 |  |
 | `currency.rates.EUR` | number | € per $1 | 0.5…1.5 |  |
 | `currency.rates.UAH` | number | UAH per $1 | 10…200 |  |
+| `currency.date` | date |  |  | Date of the exchange rates (set_prices.py by hand, or fuel_prices.py in the site build every day) |
 | `currency.note` | text |  |  |  |
 | `feedbackUrl` | text |  |  | Feedback form |
 | `popularity` | object |  |  | Number of the model's listings on AUTO.RIA for the "popular" sort (scripts/popularity.py) |

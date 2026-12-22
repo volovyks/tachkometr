@@ -11,7 +11,7 @@ node --test "tests/*.test.js"       # calculation tests (see tests/README.md)
 GitHub runs the same checks itself on every push and PR (`.github/workflows/check.yml`).
 The tests print a warning if fuel prices are older than 45 days or the luxury tax list is from last year.
 
-## Every day, by itself: fuel prices
+## Every day, by itself: fuel prices and exchange rates
 
 A-95, diesel and LPG come from several sources once a day (`.github/workflows/fuel-prices.yml`, `scripts/fuel_prices.py`):
 the average across Ukraine from Minfin's index, from Consulting Group A-95 (published by 24 Канал) and, as a spare, from AUTO.RIA.
@@ -19,10 +19,18 @@ Per fuel the price is the median of the sane readings; a reading that moved more
 unless two sources show the same move. A source that is down gives a warning in the run, and the others are enough; if none gives anything,
 the run is red and the site keeps the last good prices. The result is the `fuel-prices` artifact, not a commit: the site builds
 (production and dev) put it over `site/defaults.json`, together with `pricesDate` and the numbers in `pricesNote`.
-`updated` (the reference year for car age), electricity and exchange rates are not touched: they stay manual, below.
-If you set newer prices by hand with `set_prices.py`, they win until the daily prices are newer.
 
-## Monthly (or when prices moved noticeably): fuel, electricity, exchange rates
+The official NBU dollar and euro rates come in the same run: from the NBU API and, as a spare, from PrivatBank's API, which repeats the NBU rate.
+A rate that moved more than 5% from the last known one is dropped unless both sources show the same move; if none is left, the last known rate stays.
+The rates have their own date (`currency.date`). If only fuel or only the rates have no source, the other is still updated, and the run is red.
+
+The site calculates in dollars. Car prices, repairs and servicing are dollar amounts. What is paid in hryvnias (fuel, electricity, compulsory
+insurance, the luxury tax, the pension levy bands) keeps its hryvnia amount in `defaults.json` and is converted at the rate of the day.
+
+`updated` (the reference year for car age) and the hryvnia prices of electricity are not touched: they stay manual, below.
+If you set newer prices or rates by hand with `set_prices.py`, they win until the daily ones are newer.
+
+## By hand: electricity (check monthly), or fuel and exchange rates if the daily run is broken
 
 One command; prices in hryvnias, as at the filling station:
 
