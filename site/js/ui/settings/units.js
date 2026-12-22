@@ -10,5 +10,5 @@ export function drawUnits() {
   const hryvnias = (rate) => `${formatNumber(rate, 2)} грн`;
   $("pricesNote").textContent = pricesNote;
   $("rateNote").textContent =
-    `1 $ = ${hryvnias(rates.UAH)}, 1 € = ${hryvnias(rates.UAH / rates.EUR)}. ${ratesNote}. Усі ціни в таблиці авто — у доларах, ми їх лише перераховуємо.`;
+    `1 $ = ${hryvnias(rates.UAH)}, 1 € = ${hryvnias(rates.UAH / rates.EUR)}. ${ratesNote}. Ціни авто в каталозі — у доларах.`;
 }

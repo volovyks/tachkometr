@@ -47,7 +47,7 @@ export function costTerms(settings, tariffs) {
 // ---- fuel and charging ----
 
 // how much more (or less) a car uses in the city and on the highway than in the half-and-half cycle of the catalog
-const ROAD_USE = {
+export const ROAD_USE = {
   combustion: { city: 0.2, highway: -0.15 },
   hybrid: { city: -0.05, highway: 0.1 },
   electric: { city: -0.1, highway: 0.2 }
@@ -169,7 +169,7 @@ export function luxuryTax(car, age, { luxTax }) {
 // ---- servicing, tyres, repairs ----
 
 /** How prices differ from an independent garage. Repairs move less, since parts dominate their price. */
-const SERVICE_PRICE = {
+export const SERVICE_PRICE = {
   [SERVICE.garage]: { servicing: 1, repairs: 1 },
   [SERVICE.dealer]: { servicing: 1.6, repairs: 1.3 },
   [SERVICE.self]: { servicing: 0.6, repairs: 0.8 }
@@ -206,13 +206,17 @@ export function servicingCost(car, terms) {
   return usualServicing(car, terms) * servicingByMileage(terms) * SERVICE_PRICE[terms.svcMode].servicing;
 }
 
+/** How much dearer repairs get with every year of age, at the usual mileage in an independent garage. */
+export function repairsGrowth({ isElectric, isPremium: premium }, terms) {
+  const growth = isElectric ? terms.repairsGrowthEv : terms.repairsGrowth;
+  return growth * (premium ? terms.repairsPremiumFactor : 1) * terms.repairsFactor;
+}
+
 /** Unplanned repairs in the given year of ownership: they grow with age, and distance adds to the wear. */
 export function repairsCost(car, year, terms) {
-  const growth =
-    (car.fuel === "ev" ? terms.repairsGrowthEv : terms.repairsGrowth) *
-    (isPremium(car, terms) ? terms.repairsPremiumFactor : 1);
+  const growth = repairsGrowth({ isElectric: car.fuel === "ev", isPremium: isPremium(car, terms) }, terms);
   const wear = repairsByMileage(terms);
-  return (car.repairs + growth * year * wear) * terms.repairsFactor * SERVICE_PRICE[terms.svcMode].repairs * wear;
+  return (car.repairs * terms.repairsFactor + growth * year * wear) * SERVICE_PRICE[terms.svcMode].repairs * wear;
 }
 
 // a set of four of a mid-range brand and one seasonal change, by wheel size, Ukraine late 2026
@@ -226,11 +230,11 @@ export const TYRES = {
   big: { set: 665, change: 40, bigger: "big" }
 };
 export const TYRE_LIFE_KM = { usual: 45000, ev: 35000 };
-const TYRE_LIFE_YEARS = 7; // even without a kilometre
+export const TYRE_LIFE_YEARS = 7; // even without a kilometre
 const TYRE_SETS = 2; // summer and winter
 const TYRE_CHANGES = 2; // spring and autumn
 const TYRE_EV_PRICE = 1.15;
-export const BIGGER_WHEELS_FROM = 60000; // showroom price
+const BIGGER_WHEELS_FROM = 60000; // showroom price
 const SUV_TYRES = { small: "suvSmall", compact: "suvCompact", mid: "large", large: "big", offroad: "big" };
 
 function tyreSize({ body, size, newPrice }) {
@@ -258,7 +262,7 @@ export function tyresCost(car, { km }) {
 
 const MAX_DEPRECIATION = 0.6;
 const VAT = 1.2;
-const MILEAGE_STEP = 10000; // km; mileageLossPct percent is added per step over the usual mileage
+export const MILEAGE_STEP = 10000; // km; mileageLossPct percent is added per step over the usual mileage
 const UNDER_USUAL_KM = 0.5; // a smaller mileage saves half of what the same extra mileage takes
 
 const ageOf = (car, { year }) => Math.max(year - car.year, 0);
@@ -401,23 +405,19 @@ export function exampleCosts(terms) {
   const { price, depreciation, use, size } = EXAMPLE_CAR;
   const periods = ownershipPeriods(EXAMPLE_CAR, { ...terms, km: terms.usualKm });
   const endValue = periods.at(-1).end;
-  const priceNextYear = price - percentOf(depreciation, price);
   const servicingPrice = servicing[size] * servicingByMileage(terms);
   const { set, change } = TYRES[size];
   return {
     price,
+    lossPct: depreciation,
     endValue,
     lost: price - endValue,
     lostPerYear: (price - endValue) / years,
     lostIncome: averageOf(periods, "lostIncome", years),
-    fullLostIncome: percentOf(terms.depositPct, price),
     fuel: ((km * use) / RATED_KM) * fuelPrice,
-    casco: percentOf(terms.cascoFullPct, average(price, priceNextYear)),
     servicing: servicingPrice,
     servicingPremium: servicingPrice * servicing.premium,
-    tyreSet: set,
-    tyreWear: tyreWearCost(set, TYRE_LIFE_KM.usual, km),
-    tyreChanges: TYRE_CHANGES * change,
+    tyres: tyreWearCost(set, TYRE_LIFE_KM.usual, km) + TYRE_CHANGES * change,
     lpgSaving: 1 - ((1 + fraction(terms.lpgExtraUsePct)) * lpgPrice) / fuelPrice
   };
 }

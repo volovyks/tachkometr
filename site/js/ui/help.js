@@ -120,7 +120,8 @@ function nameButtonsAndFields() {
 
 function fillExamples() {
   const examples = exampleTexts();
-  for (const element of document.querySelectorAll("[data-dv]")) element.textContent = examples[element.dataset.dv];
+  for (const element of document.querySelectorAll("[data-number]"))
+    element.textContent = examples[element.dataset.number];
 }
 
 export function initHelp() {

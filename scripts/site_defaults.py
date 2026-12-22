@@ -57,8 +57,7 @@ def convert_prices(defaults):
     text = {key: uah_text(price) for key, price in uah.items()}
     remark = {key: f" ({remarks[key]})" if key in remarks else "" for key in uah}
     defaults["pricesNote"] = (
-        f"Ціни станом на {day_text(defaults['pricesDate'])} року в Україні: А-95 близько {text['fuelPrice']} грн за літр, "
-        f"дизель {text['dieselPrice']}, газ {text['lpgPrice']}, домашня електрика {text['elecPrice']} грн/кВт·год{remark['elecPrice']}, "
-        f"публічні швидкі зарядки близько {text['pubPrice']} грн/кВт·год{remark['pubPrice']}, "
-        f"за курсом близько {uah_text(round(rate, 1))} грн за долар."
+        f"Ціни в Україні на {day_text(defaults['pricesDate'])} року. За літр: А-95 {text['fuelPrice']} грн, "
+        f"дизель {text['dieselPrice']} грн, газ {text['lpgPrice']} грн. За кВт·год: удома {text['elecPrice']} грн{remark['elecPrice']}, "
+        f"на швидких станціях {text['pubPrice']} грн{remark['pubPrice']}."
     )

@@ -1,105 +1,118 @@
-// The numbers in the explanations («Як ми рахуємо», the «?» notes) follow the visitor's own settings, currency and period.
-// In index.html they stand as <span data-dv="name">, in help-texts.js as {name}.
+// The numbers in the explanations («Як ми рахуємо», the «?» notes) come from the calculation itself and follow the visitor's
+// settings, currency and period. In index.html they stand as <span data-number="name">, in help-texts.js as {name}.
 import {
-  BIGGER_WHEELS_FROM,
   exampleCosts,
+  MILEAGE_STEP,
   MONTHS_IN_YEAR,
   repairsByMileage,
+  repairsGrowth,
+  ROAD_USE,
+  SERVICE,
+  SERVICE_PRICE,
   servicingByMileage,
   TYRE_LIFE_KM,
+  TYRE_LIFE_YEARS,
   TYRES
 } from "../logic/cost.js";
 import { defaults, terms } from "../store.js";
 import { money } from "./money.js";
+import { WINTER_LOSS_PCT } from "./range.js";
 import { dayText, formatNumber, monthText, plainNumber, yearsText } from "./text.js";
 
 const EXAMPLE_YEAR_COST = 4000; // «$4 000 на рік ≈ $333 на місяць»
-const EXAMPLE_ELECTRIC_SHARE = 60; // percent, as a maker of a plug-in hybrid promises
 const PARKED = { mileage: 0 };
 
 const percent = (share) => String(Math.round(share * 100));
 
-function mileageTexts({ km, usualKm, mileage, mileageLossPct }) {
+function drivingTexts({ km, usualKm, years, mileage, mileageLossPct }) {
   return {
     km: formatNumber(km),
-    ref: formatNumber(usualKm),
-    maintX: plainNumber(servicingByMileage({ mileage })),
-    repX: plainNumber(repairsByMileage({ mileage })),
-    repTime: percent(repairsByMileage(PARKED)),
-    repDist: percent(1 - repairsByMileage(PARKED)),
-    mileSens: plainNumber(mileageLossPct),
-    mileHalf: plainNumber(mileageLossPct / 2)
+    usualKm: formatNumber(usualKm),
+    years: yearsText(years),
+    servicingFactor: plainNumber(servicingByMileage({ mileage })),
+    repairsFactor: plainNumber(repairsByMileage({ mileage })),
+    servicingByTimePct: percent(servicingByMileage(PARKED)),
+    repairsByTimePct: percent(repairsByMileage(PARKED)),
+    kmStep: formatNumber(MILEAGE_STEP),
+    moreKmLossPct: plainNumber(mileageLossPct),
+    lessKmGainPct: plainNumber(mileageLossPct / 2)
   };
 }
 
-function fuelTexts(current, example) {
+function energyTexts(current, example) {
   return {
-    fuelL: money(current.fuelPrice, 2),
-    fuelEx: money(example.fuel),
-    evAdd: plainNumber(current.evExtraUsePct),
-    dieselAdd: plainNumber(current.dieselExtraUsePct),
-    home: String(Math.round(current.homeShare)),
-    phevPct: percent(current.phevRealFactor),
-    phevEx: String(Math.round(EXAMPLE_ELECTRIC_SHARE * current.phevRealFactor)),
-    gboSave: percent(example.lpgSaving),
-    gboService: money(current.lpgKitService),
-    gboCost: money(current.lpgKitCost),
-    gboCostDI: money(current.lpgKitCostDI)
+    fuelPrice: money(current.fuelPrice, 2),
+    fuelCost: money(example.fuel),
+    cityPct: percent(ROAD_USE.combustion.city),
+    highwayPct: percent(-ROAD_USE.combustion.highway),
+    evHighwayPct: percent(ROAD_USE.electric.highway),
+    dieselExtraPct: plainNumber(current.dieselExtraUsePct),
+    evExtraPct: plainNumber(current.evExtraUsePct),
+    homePct: String(Math.round(current.homeShare)),
+    phevRealPct: percent(current.phevRealFactor),
+    winterLossPct: String(WINTER_LOSS_PCT),
+    lpgExtraPct: plainNumber(current.lpgExtraUsePct),
+    lpgSavingPct: percent(example.lpgSaving),
+    lpgService: money(current.lpgKitService),
+    lpgKit: money(current.lpgKitCost),
+    lpgKitDI: money(current.lpgKitCostDI)
   };
 }
 
 function upkeepTexts(current, example) {
+  const dealer = SERVICE_PRICE[SERVICE.dealer];
+  const self = SERVICE_PRICE[SERVICE.self];
   return {
-    maintEx: money(example.servicing),
-    maintExP: money(example.servicingPremium),
-    repPct: percent(current.repairsFactor),
-    repGrow: money(current.repairsGrowth),
-    repGrowEv: money(current.repairsGrowthEv),
-    repGrowPrem: money(current.repairsGrowth * current.repairsPremiumFactor),
-    tyreMin: money(TYRES.small.set),
-    tyreMax: money(TYRES.big.set),
-    tyreUp: money(BIGGER_WHEELS_FROM),
-    tyreLife: formatNumber(TYRE_LIFE_KM.usual),
-    tyreLifeEv: formatNumber(TYRE_LIFE_KM.ev),
-    tyreSet: money(example.tyreSet),
-    tyreWear: money(example.tyreWear),
-    tyreSwap: money(example.tyreChanges),
-    tyreYr: money(example.tyreWear + example.tyreChanges)
+    servicing: money(example.servicing),
+    servicingPremium: money(example.servicingPremium),
+    premiumFactor: plainNumber(current.servicing.premium),
+    dealerServicing: plainNumber(dealer.servicing),
+    dealerRepairs: plainNumber(dealer.repairs),
+    selfServicing: plainNumber(self.servicing),
+    selfRepairs: plainNumber(self.repairs),
+    repairsGrowth: money(repairsGrowth({}, current)),
+    repairsGrowthPremium: money(repairsGrowth({ isPremium: true }, current)),
+    repairsGrowthEv: money(repairsGrowth({ isElectric: true }, current)),
+    tyresFrom: money(TYRES.small.set),
+    tyresTo: money(TYRES.big.set),
+    tyreKm: formatNumber(TYRE_LIFE_KM.usual),
+    tyreKmEv: formatNumber(TYRE_LIFE_KM.ev),
+    tyreYears: yearsText(TYRE_LIFE_YEARS),
+    tyres: money(example.tyres)
   };
 }
 
-function feesTexts({ osagoUah, cascoMini, cascoFullPct, parkMonth, luxTax }, example) {
+function feesTexts({ osagoUah, cascoMini, cascoFullPct, parkMonth }) {
   return {
-    os1: formatNumber(osagoUah.uptoCc1600),
-    os2: formatNumber(osagoUah.uptoCc2000),
-    os3: formatNumber(osagoUah.uptoCc3000),
-    os4: formatNumber(osagoUah.overCc3000),
-    osEv: formatNumber(osagoUah.ev),
-    kaskoMini: money(cascoMini),
-    kaskoPct: plainNumber(cascoFullPct),
-    kaskoEx: money(example.casco),
-    park: money(parkMonth * MONTHS_IN_YEAR),
-    lux: money(luxTax),
-    luxUah: formatNumber(defaults.luxuryTax.uah),
-    luxYear: String(defaults.luxuryTax.listYear)
+    insurance1600: formatNumber(osagoUah.uptoCc1600),
+    insurance2000: formatNumber(osagoUah.uptoCc2000),
+    insurance3000: formatNumber(osagoUah.uptoCc3000),
+    insuranceBig: formatNumber(osagoUah.overCc3000),
+    insuranceEv: formatNumber(osagoUah.ev),
+    cascoMini: money(cascoMini),
+    cascoFullPct: plainNumber(cascoFullPct),
+    parking: money(parkMonth * MONTHS_IN_YEAR),
+    luxuryTaxUah: formatNumber(defaults.luxuryTax.uah),
+    luxuryListYear: String(defaults.luxuryTax.listYear)
   };
 }
 
 function valueTexts(current, example) {
+  const levy = current.pensionLevyPct;
   return {
-    years: yearsText(current.years),
-    newFirst: plainNumber(current.newCarLossPct),
-    minValue: money(current.scrapValue),
-    depBuy: money(example.price),
-    depSell: money(example.endValue),
-    depLoss: money(example.lost),
-    depYr: money(example.lostPerYear),
-    rate: plainNumber(current.depositPct),
-    oppEx: money(example.lostIncome),
-    oppFull: money(example.fullLostIncome),
-    swapIce: money(current.buyingCost),
-    swapEv: money(current.buyingCostEv),
-    sellPct: plainNumber(current.sellingPct)
+    price: money(example.price),
+    lossPct: plainNumber(example.lossPct),
+    soldFor: money(example.endValue),
+    lost: money(example.lost),
+    lostPerYear: money(example.lostPerYear),
+    newCarLossPct: plainNumber(current.newCarLossPct),
+    scrapValue: money(current.scrapValue),
+    depositPct: plainNumber(current.depositPct),
+    lostIncome: money(example.lostIncome),
+    buying: money(current.buyingCost),
+    buyingEv: money(current.buyingCostEv),
+    pensionLevyPct: `${levy.at(0)}–${levy.at(-1)}`,
+    sellingPct: plainNumber(current.sellingPct)
   };
 }
 
@@ -107,14 +120,14 @@ export function exampleTexts() {
   const current = terms();
   const example = exampleCosts(current);
   return {
-    total4: money(EXAMPLE_YEAR_COST),
-    month4: money(EXAMPLE_YEAR_COST / MONTHS_IN_YEAR),
-    ...mileageTexts(current),
-    ...fuelTexts(current, example),
+    yearCost: money(EXAMPLE_YEAR_COST),
+    monthCost: money(EXAMPLE_YEAR_COST / MONTHS_IN_YEAR),
+    ...drivingTexts(current),
+    ...energyTexts(current, example),
     ...upkeepTexts(current, example),
-    ...feesTexts(current, example),
+    ...feesTexts(current),
     ...valueTexts(current, example),
-    asOfMonth: monthText(defaults.pricesDate),
-    asOfDay: dayText(defaults.pricesDate)
+    pricesMonth: monthText(defaults.pricesDate),
+    pricesDay: dayText(defaults.pricesDate)
   };
 }
