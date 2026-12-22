@@ -6915,6 +6915,14 @@
     document.querySelectorAll("button[data-km]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(+b.getAttribute("data-km") === +sh.km));
     });
+    // own mileage on the comparison: one more button, pressed, in thousands; a tap opens the settings, where it is typed
+    var own = !document.querySelector('#cmpBar [data-km="' + +sh.km + '"]');
+    $("kmOwn").hidden = !own;
+    $("kmOwn").textContent = own ? plain(+sh.km / 1000) : "";
+    $("kmOwn").setAttribute(
+      "aria-label",
+      own ? "Свій пробіг: " + Math.round(+sh.km).toLocaleString("uk-UA") + " км на рік, змінити" : ""
+    );
   }
   // the plug-in hybrid slider; until it is moved it stands at the share of a typical car (45 km of range, 60% in the table)
   function phevLabels(sh) {
@@ -7017,11 +7025,15 @@
     if (t.hasAttribute("data-years")) state.shared.years = +t.getAttribute("data-years");
     else if (t.hasAttribute("data-km")) {
       state.shared.km = +t.getAttribute("data-km");
+      kmNote = "";
       $("km").value = numOut(state.shared.km);
     } else {
       var k = t.getAttribute("data-def");
       state.shared[k] = DEFAULTS.shared[k];
-      if (k === "km") $("km").value = numOut(state.shared.km);
+      if (k === "km") {
+        kmNote = "";
+        $("km").value = numOut(state.shared.km);
+      }
     }
     fillShared();
     describeBuiltIn();
@@ -7035,14 +7047,11 @@
       });
     else if ($(k).hasAttribute("data-num")) {
       // a field being cleared to type a new number keeps the old value until a number is there
-      var before = null; // the mileage before typing began: a number out of bounds goes back to it, not to its own first digits
-      $(k).addEventListener("focus", function () {
-        if (!numBad(k)) before = state.shared[k];
-      });
       $(k).addEventListener("input", function () {
         var v = numIn($(k).value);
+        kmNote = "";
         if (numBad(k)) {
-          if (before !== null) state.shared[k] = before;
+          state.shared[k] = DEFAULTS.shared[k];
           numWarn(k);
           render();
           return;
@@ -7056,7 +7065,8 @@
         render();
       });
       $(k).addEventListener("blur", function () {
-        if (numBad(k)) return; // stays red until corrected
+        // a number out of bounds gives way to the usual mileage; the reason stays under the field
+        if (numBad(k)) kmNote = numBad(k) + " Поставили стандартні " + defShown(k) + ".";
         $(k).value = numOut(toShown(k, state.shared[k]));
         numWarn(k);
       });
@@ -7066,16 +7076,16 @@
         render();
       });
   });
-  // a number far above the usual one is most likely a slip (a lost comma, a digit too many): say so under the field,
-  // without blocking it
-  var NUM_HIGH = { km: 100000 };
   // a mileage below zero or above the limit is not counted: why, or "" when it is fine
   function numBad(k) {
     if (k !== "km") return "";
     var t = $(k).value.replace(/[\s\u00A0\u202F]/g, "");
     if (/^[-−–]/.test(t)) return "Пробіг не може бути меншим за 0.";
-    return numIn(t) > KM_MAX ? "Найбільше — " + fmt(KM_MAX).replace(/,/g, "\u00A0") + " км на рік." : "";
+    return numIn(t) > KM_MAX ? "Найбільше — " + KM_MAX.toLocaleString("uk-UA") + " км на рік." : "";
   }
+  var kmNote = ""; // why the mileage went back to the usual one; shown until the next change
+  // a price far above the usual one is most likely a slip (a lost comma, a digit too many): say so under the field,
+  // without blocking it
   function numWarn(k) {
     var inp = $(k),
       box = inp && inp.closest(".f");
@@ -7084,12 +7094,11 @@
       d = +DEFAULTS.shared[k],
       msg = "";
     var bad = numBad(k);
-    box.classList.toggle("numbad", !!bad);
+    box.classList.toggle("numbad", !!bad || (k === "km" && !!kmNote));
     inp.setAttribute("aria-invalid", String(!!bad));
-    if (bad) msg = bad + " Рахуємо як " + fmt(v).replace(/,/g, "\u00A0") + " км.";
-    else if (NUM_HIGH[k]) {
-      if (v > NUM_HIGH[k]) msg = "Понад " + fmt(NUM_HIGH[k]).replace(/,/g, "\u00A0") + " км на рік. Перевірте число.";
-    } else if (d > 0 && v >= d * 4) {
+    if (bad) msg = bad + " Рахуємо стандартні " + defShown(k) + ".";
+    else if (k === "km") msg = kmNote;
+    else if (d > 0 && v >= d * 4) {
       var n = Math.round(v / d),
         w10 = n % 10,
         w100 = n % 100;

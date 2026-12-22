@@ -68,6 +68,16 @@ test.describe("comparison", () => {
     await expect(page.locator('#pane-settings button[data-years="10"]')).toHaveAttribute("aria-pressed", "true");
   });
 
+  test("own mileage shows as one more pressed button, gone for the usual ones", async ({ page }) => {
+    await openApp(page, { storage: savedWith(pickCars(1), { shared: { km: 12500 } }), hash: "#compare" });
+    const own = page.locator("#kmOwn");
+    await expect(own).toHaveText("12,5");
+    await expect(page.locator('#cmpBar button[data-km][aria-pressed="true"]')).toHaveCount(0);
+    await expectNoSideScroll(page);
+    await page.locator('#cmpBar button[data-km="50000"]').click();
+    await expect(own).toBeHidden();
+  });
+
   test("by default hryvnia per month; «На рік» and dollar from settings apply in the comparison too", async ({ page }) => {
     await openApp(page, { unfold: true, storage: savedWith(pickCars(2)), hash: "#compare" });
     await expect(cmpRow(page, /^Вартість на місяць$/).locator("td").nth(1)).toContainText("грн");

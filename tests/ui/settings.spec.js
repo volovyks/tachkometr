@@ -51,21 +51,26 @@ test.describe("settings", () => {
     await expect(page.locator("#fuelPrice")).toHaveValue(shown(+(p0 * 2).toFixed(2)));
   });
 
-  test("a mileage below 0 or above 250 000 is red and not counted", async ({ page }) => {
+  test("a mileage below 0 or above 250 000 is red, explained and replaced with the standard one", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
     const km = page.locator("#km");
     const box = page.locator('.f[data-f="km"]');
+    const note = box.locator(".numwarn");
+    await km.fill("120000"); // a lot, but allowed: no hint
+    await expect(note).toHaveCount(0);
+    await expect.poll(async () => (await saved(page))?.shared?.km).toBe(120000);
     await km.fill("300000");
     await expect(box).toHaveClass(/numbad/);
-    await expect(box.locator(".numwarn")).toContainText(/250\s000/);
-    await expect(box.locator(".numwarn")).toContainText(/Рахуємо як 15\s000 км/);
+    await expect(note).toContainText(/250\s000/);
+    await expect.poll(async () => (await saved(page))?.shared?.km).toBeUndefined();
     await km.blur();
-    await expect(km).toHaveValue("300000");
-    expect((await saved(page))?.shared?.km ?? 15000).toBe(15000);
+    await expect(km).toHaveValue("15000");
+    await expect(note).toContainText(/Поставили стандартні 15\s000 км/);
     await km.fill("-5");
-    await expect(box.locator(".numwarn")).toContainText("меншим за 0");
+    await expect(note).toContainText("меншим за 0");
     await km.fill("250000");
     await expect(box).not.toHaveClass(/numbad/);
+    await expect(note).toHaveCount(0);
     await expect.poll(async () => (await saved(page))?.shared?.km).toBe(250000);
     await km.fill("-5");
     await page.locator('#kmSeg [data-km="10000"]').click();
