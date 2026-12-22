@@ -136,9 +136,9 @@
  "bmw-5-g60-26": {
   "name": "BMW 520i (G60) 2026",
   "default": {
-   "total": 14485.51,
+   "total": 14508.46,
    "energy": 1816.5,
-   "svc": 1036.92,
+   "svc": 1059.87,
    "fees": 377,
    "depYr": 7179.56,
    "opp": 2495.03,
@@ -149,12 +149,12 @@
    "ins": 77,
    "maint": 442,
    "tires": 216.67,
-   "rep": 378.25
+   "rep": 401.2
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 17613.54,
+   "total": 17699.22,
    "energy": 4854.53,
-   "svc": 1821.44,
+   "svc": 1907.12,
    "fees": 377,
    "depYr": 7502.94,
    "opp": 2095.18,
@@ -165,12 +165,12 @@
    "ins": 77,
    "maint": 486.2,
    "tires": 477.78,
-   "rep": 777.47
+   "rep": 863.15
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 10077.44,
+   "total": 10161.57,
    "energy": 881.61,
-   "svc": 1153.68,
+   "svc": 1237.82,
    "fees": 1630.57,
    "depYr": 4115.94,
    "opp": 1880.35,
@@ -181,7 +181,7 @@
    "ins": 77,
    "maint": 542.19,
    "tires": 194.29,
-   "rep": 417.21
+   "rep": 501.35
   },
   "half a year, no mileage, fast chargers only": {
    "total": 25822.23,
@@ -270,9 +270,9 @@
  "audi-a4-b7-05": {
   "name": "Audi A4 2.0 TFSI (B7) 2005",
   "default": {
-   "total": 5612.14,
+   "total": 5635.09,
    "energy": 2205.75,
-   "svc": 2272.08,
+   "svc": 2295.03,
    "fees": 377,
    "depYr": 270.93,
    "opp": 264.84,
@@ -283,12 +283,12 @@
    "ins": 77,
    "maint": 442,
    "tires": 168.33,
-   "rep": 1661.75
+   "rep": 1684.7
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 11415.31,
+   "total": 11500.99,
    "energy": 5894.78,
-   "svc": 4105.09,
+   "svc": 4190.77,
    "fees": 377,
    "depYr": 469.43,
    "opp": 225.29,
@@ -299,12 +299,12 @@
    "ins": 77,
    "maint": 486.2,
    "tires": 365.56,
-   "rep": 3173.33
+   "rep": 3259.01
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 4260.93,
+   "total": 4345.07,
    "energy": 1070.52,
-   "svc": 2156.45,
+   "svc": 2240.59,
    "fees": 533.71,
    "depYr": 202.35,
    "opp": 235.07,
@@ -315,7 +315,7 @@
    "ins": 77,
    "maint": 542.19,
    "tires": 151.43,
-   "rep": 1462.84
+   "rep": 1546.97
   },
   "half a year, no mileage, fast chargers only": {
    "total": 3118.21,
@@ -605,9 +605,9 @@
  "bmw-3-series-g20--318d-dyzel-2019": {
   "name": "BMW 3 Series 318d дизель (G20) 2019",
   "default": {
-   "total": 7700.13,
+   "total": 7723.08,
    "energy": 1658.25,
-   "svc": 1483.83,
+   "svc": 1506.78,
    "fees": 377,
    "depYr": 2779.72,
    "opp": 1042.05,
@@ -618,12 +618,12 @@
    "ins": 77,
    "maint": 508,
    "tires": 168.33,
-   "rep": 807.5
+   "rep": 830.45
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 12038.74,
+   "total": 12124.42,
    "energy": 4952.64,
-   "svc": 2503.09,
+   "svc": 2588.77,
    "fees": 377,
    "depYr": 3211.62,
    "opp": 825.14,
@@ -634,12 +634,12 @@
    "ins": 77,
    "maint": 558.8,
    "tires": 365.56,
-   "rep": 1578.73
+   "rep": 1664.41
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 5825.25,
+   "total": 5909.39,
    "energy": 804.8,
-   "svc": 1541.48,
+   "svc": 1625.62,
    "fees": 886.1,
    "depYr": 1748.89,
    "opp": 763.64,
@@ -650,7 +650,7 @@
    "ins": 77,
    "maint": 623.15,
    "tires": 151.43,
-   "rep": 766.91
+   "rep": 851.04
   },
   "half a year, no mileage, fast chargers only": {
    "total": 7778.01,
@@ -1007,9 +1007,9 @@
  "bmw-3-series-g20--320e-plahin-hibryd-2021": {
   "name": "BMW 3 Series 320e плагін-гібрид (G20) 2021",
   "default": {
-   "total": 7845.96,
+   "total": 7868.91,
    "energy": 1310.83,
-   "svc": 1250.58,
+   "svc": 1273.53,
    "fees": 379,
    "depYr": 3137.25,
    "opp": 1210.08,
@@ -1020,12 +1020,12 @@
    "ins": 79,
    "maint": 398,
    "tires": 168.33,
-   "rep": 684.25
+   "rep": 707.2
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 11022.52,
+   "total": 11108.2,
    "energy": 3585.08,
-   "svc": 2152.02,
+   "svc": 2237.7,
    "fees": 379,
    "depYr": 3663.99,
    "opp": 960.94,
@@ -1036,12 +1036,12 @@
    "ins": 79,
    "maint": 437.8,
    "tires": 365.56,
-   "rep": 1348.67
+   "rep": 1434.35
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 5909.85,
+   "total": 5993.98,
    "energy": 614.86,
-   "svc": 1306.14,
+   "svc": 1390.28,
    "fees": 975.63,
    "depYr": 1982.02,
    "opp": 894.95,
@@ -1052,7 +1052,7 @@
    "ins": 79,
    "maint": 488.21,
    "tires": 151.43,
-   "rep": 666.5
+   "rep": 750.63
   },
   "half a year, no mileage, fast chargers only": {
    "total": 9482.64,
@@ -1074,9 +1074,9 @@
  "leaf": {
   "name": "Nissan Leaf 40 kWh (2-ге покоління) 2019",
   "default": {
-   "total": 3713.09,
+   "total": 3707.99,
    "energy": 681.1,
-   "svc": 587.86,
+   "svc": 582.76,
    "fees": 368,
    "depYr": 1125.47,
    "opp": 518.1,
@@ -1087,12 +1087,12 @@
    "ins": 68,
    "maint": 120,
    "tires": 174.61,
-   "rep": 293.25
+   "rep": 288.15
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 5282.84,
+   "total": 5263.8,
    "energy": 1707.28,
-   "svc": 1143.09,
+   "svc": 1124.05,
    "fees": 368,
    "depYr": 1408.74,
    "opp": 418.19,
@@ -1103,12 +1103,12 @@
    "ins": 68,
    "maint": 132,
    "tires": 392.29,
-   "rep": 618.8
+   "rep": 599.76
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 2670.09,
+   "total": 2651.39,
    "energy": 160.71,
-   "svc": 626.24,
+   "svc": 607.54,
    "fees": 637.33,
    "depYr": 723.64,
    "opp": 403.99,
@@ -1119,7 +1119,7 @@
    "ins": 68,
    "maint": 147.2,
    "tires": 131.07,
-   "rep": 347.96
+   "rep": 329.27
   },
   "half a year, no mileage, fast chargers only": {
    "total": 5261.24,
@@ -1141,9 +1141,9 @@
  "ioniq5-22": {
   "name": "Hyundai Ioniq 5 77 kWh AWD 2022",
   "default": {
-   "total": 6101.4,
+   "total": 6096.3,
    "energy": 851.37,
-   "svc": 924.89,
+   "svc": 919.79,
    "fees": 368,
    "depYr": 2349.7,
    "opp": 1069.59,
@@ -1154,12 +1154,12 @@
    "ins": 68,
    "maint": 170,
    "tires": 291.64,
-   "rep": 463.25
+   "rep": 458.15
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 8370.44,
+   "total": 8351.4,
    "energy": 2134.1,
-   "svc": 1800.85,
+   "svc": 1781.81,
    "fees": 368,
    "depYr": 2927.82,
    "opp": 862.51,
@@ -1170,12 +1170,12 @@
    "ins": 68,
    "maint": 187,
    "tires": 677.71,
-   "rep": 936.13
+   "rep": 917.09
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 4510.9,
+   "total": 4492.2,
    "energy": 200.88,
-   "svc": 909.42,
+   "svc": 890.72,
    "fees": 922.26,
    "depYr": 1509.74,
    "opp": 831.39,
@@ -1186,7 +1186,7 @@
    "ins": 68,
    "maint": 208.53,
    "tires": 214.43,
-   "rep": 486.46
+   "rep": 467.76
   },
   "half a year, no mileage, fast chargers only": {
    "total": 8048.15,
@@ -1208,9 +1208,9 @@
  "bmw-i3-60-14": {
   "name": "BMW i3 60Ah 2014",
   "default": {
-   "total": 3471.76,
+   "total": 3486.55,
    "energy": 553.39,
-   "svc": 909.79,
+   "svc": 924.58,
    "fees": 368,
    "depYr": 873.55,
    "opp": 364.91,
@@ -1221,12 +1221,12 @@
    "ins": 68,
    "maint": 140,
    "tires": 145.04,
-   "rep": 624.75
+   "rep": 639.54
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 5029.68,
+   "total": 5084.9,
    "energy": 1387.17,
-   "svc": 1705.03,
+   "svc": 1760.24,
    "fees": 368,
    "depYr": 1052.04,
    "opp": 292,
@@ -1237,12 +1237,12 @@
    "ins": 68,
    "maint": 154,
    "tires": 313.43,
-   "rep": 1237.6
+   "rep": 1292.82
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 2529.77,
+   "total": 2583.99,
    "energy": 130.57,
-   "svc": 901.12,
+   "svc": 955.34,
    "fees": 552.42,
    "depYr": 557.25,
    "opp": 276.63,
@@ -1253,7 +1253,7 @@
    "ins": 68,
    "maint": 171.73,
    "tires": 111.36,
-   "rep": 618.03
+   "rep": 672.25
   },
   "half a year, no mileage, fast chargers only": {
    "total": 4703.21,
@@ -1275,9 +1275,9 @@
  "byd-seal-25-26": {
   "name": "BYD Seal 06 EV 2026",
   "default": {
-   "total": 6133.16,
+   "total": 6128.06,
    "energy": 595.96,
-   "svc": 590.21,
+   "svc": 585.11,
    "fees": 368,
    "depYr": 3081.4,
    "opp": 984.7,
@@ -1288,12 +1288,12 @@
    "ins": 68,
    "maint": 140,
    "tires": 224.96,
-   "rep": 225.25
+   "rep": 220.15
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 7292.87,
+   "total": 7273.83,
    "energy": 1493.87,
-   "svc": 1162.44,
+   "svc": 1143.4,
    "fees": 368,
    "depYr": 3192.03,
    "opp": 809.09,
@@ -1304,12 +1304,12 @@
    "ins": 68,
    "maint": 154,
    "tires": 516.57,
-   "rep": 491.87
+   "rep": 472.83
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 4246.17,
+   "total": 4227.47,
    "energy": 140.62,
-   "svc": 630.94,
+   "svc": 612.25,
    "fees": 839.96,
    "depYr": 1799.08,
    "opp": 707.94,
@@ -1320,7 +1320,7 @@
    "ins": 68,
    "maint": 171.73,
    "tires": 166.64,
-   "rep": 292.57
+   "rep": 273.87
   },
   "half a year, no mileage, fast chargers only": {
    "total": 10052.28,

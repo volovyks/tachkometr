@@ -419,6 +419,12 @@
     "Maserati",
     "DS"
   ];
+  function isPremium(c) {
+    var n = String(c.name);
+    return PREMIUM_BRANDS.some(function (b) {
+      return n.indexOf(b) === 0 && /^($|[\s,\-/])/.test(n.slice(b.length));
+    });
+  }
   // planned servicing per year at refKm, independent-garage prices: by size class and brand, not by the car's price
   function maintCost(c) {
     var R = RULES.servicing,
@@ -433,11 +439,7 @@
     var base = ev
       ? R[{ small: "evSmall", compact: "evCompact", mid: "evMid", large: "evLarge", offroad: "evLarge" }[cls]]
       : R[cls];
-    var n = String(c.name),
-      prem = PREMIUM_BRANDS.some(function (b) {
-        return n.indexOf(b) === 0 && /^($|[\s,\-/])/.test(n.slice(b.length));
-      });
-    var m = prem ? (ev ? R.premiumEv : R.premium) : 1;
+    var m = isPremium(c) ? (ev ? R.premiumEv : R.premium) : 1;
     if (c.fuel === "diesel") m *= R.diesel;
     if (c.fuel === "hybrid" || c.fuel === "phev") m *= R.hybrid;
     if (!ev && c.cc > R.bigEngineCc) m *= R.bigEngine;
@@ -919,7 +921,9 @@
       sellPct: 3,
       pensionUah: [549120, 965120],
       pensionPct: [3, 4, 5],
-      repGrow: 45,
+      repGrow: 45, // repairs grow by this much a year; electric cars, and premium brands (times)
+      repGrowEv: 39,
+      repPremium: 1.6,
       kaskoMini: 200,
       kaskoPct: 3,
       parkMonth: 25,
@@ -2340,6 +2344,8 @@
       tyreUp: money(60000),
       kaskoMini: money(sh.kaskoMini),
       repGrow: money(sh.repGrow),
+      repGrowEv: money(sh.repGrowEv),
+      repGrowPrem: money(sh.repGrow * sh.repPremium),
       repPct: String(Math.round(sh.repMult * 100)),
       maintEx: money(RULES.servicing.compact * (0.5 + 0.5 * k)),
       maintExP: money(RULES.servicing.compact * RULES.servicing.premium * (0.5 + 0.5 * k)),
@@ -3789,8 +3795,9 @@
     // voluntary comprehensive insurance (КАСКО) on top of the compulsory one (ОСЦПВ): mini is a flat sum, full is a share of the car's value in that year
     // unplanned repairs grow with each year of ownership; they may exceed the car's value: the site shows what such driving
     // would cost, not whether anyone would pay it
+    var repGrow = (c.fuel === "ev" ? s.repGrowEv : s.repGrow) * (isPremium(c) ? s.repPremium : 1);
     function repAt(t) {
-      return (c.rep + s.repGrow * t) * Math.max(s.repMult, 0) * svcM[1] * repKm(k);
+      return (c.rep + repGrow * t) * Math.max(s.repMult, 0) * svcM[1] * repKm(k);
     }
     function kaskoAt(a, b) {
       return +s.kasko === 1 ? s.kaskoMini : +s.kasko === 2 ? (((a + b) / 2) * s.kaskoPct) / 100 : 0;

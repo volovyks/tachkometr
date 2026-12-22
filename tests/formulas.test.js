@@ -211,6 +211,10 @@ describe("tyres", () => {
 
 describe("unplanned repairs", () => {
   it("grow by $45 every year, × 0.85", () => close(calc({}).rep, (300 + 345 + 390) * 0.85 / 3, "3 years"));
+  it("grow by $39 for electric cars, × 1.6 for premium brands", () => {
+    close(calc({fuel: "ev", cons: 16}).rep, (300 + 339 + 378) * 0.85 / 3, "EV");
+    close(calc({name: "BMW 320"}).rep, (300 + 372 + 444) * 0.85 / 3, "premium");
+  });
   it("no growth in the first year", () => close(calc({}, {years: 1}).rep, 300 * 0.85, "1 year"));
   it("mileage: 80% of repairs depends on kilometres, 20% on time", () => {
     close(calc({}, {years: 1, km: 30000}).rep, 300 * 0.85 * 1.8, "30,000 km");
