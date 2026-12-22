@@ -74,23 +74,39 @@ describe("fuel and charging", () => {
     close(calc({fuel: "ev", cons: 16}, {cityShare: 100}).energy, 15000 * 16 * 1.18 * kwh / 100 * 0.9, "city −10%");
     close(calc({fuel: "ev", cons: 16}, {cityShare: 0}).energy, 15000 * 16 * 1.18 * kwh / 100 * 1.2, "highway +20%");
   });
+  it("EV: no more than one full charge a night at home, the rest at fast stations", () => {
+    const e = {fuel: "ev", cons: 16, range: 220};
+    close(calc(e).energy, calc({fuel: "ev", cons: 16}).energy, "usual mileage: no change");
+    const h = 220 * 0.85 * 365 / 200000;
+    close(calc(e, {km: 200000}).energy, 200000 * 16 * 1.18 * (h * 0.0475 + (1 - h) * 0.53) / 100, "200,000 km");
+  });
   it("EVs do not depend on the petrol price", () => {
     assert.equal(calc({fuel: "ev", cons: 16}, {fuelPrice: 5}).energy, calc({fuel: "ev", cons: 16}).energy);
   });
-  it("plug-in hybrid: electricity share × 0.75, charges at home only", () => {
-    const sh = 0.6 * 0.75, home = 0.095 * 0.5;
-    const want = 15000 * (sh * 18 * 1.18 * home + (1 - sh) * 6 * 1.73) / 100;
-    close(calc({fuel: "phev", cons: 6, consE: 18, evShare: 60}).energy, want, "PHEV");
-    // public charging price and home share do not matter for a plug-in hybrid
-    close(calc({fuel: "phev", cons: 6, consE: 18, evShare: 60}, {pubPrice: 9, homeShare: 0}).energy, want, "PHEV without fast stations");
+  const kwh = 0.6 * 0.095 * 0.5 + 0.4 * 0.53; // 60% at home by the night tariff, 40% at fast stations
+  const phev = {fuel: "phev", cons: 6, consE: 18, evShare: 60};
+  const phevCost = (km, sh, price) => km * (sh * 18 * 1.18 * price + (1 - sh) * 6 * 1.73) / 100;
+  it("plug-in hybrid: electricity share × 0.75, charged where the settings say", () => {
+    close(calc(phev).energy, phevCost(15000, 0.45, kwh), "PHEV");
+    close(calc(phev, {homeShare: 100}).energy, phevCost(15000, 0.45, 0.0475), "at home only");
+    close(calc(phev, {homeShare: 0}).energy, phevCost(15000, 0.45, 0.53), "at fast stations only");
+  });
+  it("plug-in hybrid: no more electric distance than one charge a day gives", () => {
+    const c = {...phev, range: 40};
+    close(calc(c).energy, phevCost(15000, 0.45, kwh), "usual mileage: no change");
+    close(calc(c, {km: 40000}).energy, phevCost(40000, 40 * 0.85 * 365 / 40000, kwh), "40,000 km");
+  });
+  it("plug-in hybrid: the electricity share set by the user is used for every car and mileage", () => {
+    close(calc({...phev, range: 40}, {phevEl: 80, km: 40000}).energy, phevCost(40000, 0.8, kwh), "80%");
+    close(calc(phev, {phevEl: 0}).energy, phevCost(15000, 0, kwh), "petrol only");
   });
   it("plug-in hybrid: an electricity share over 100% is clipped", () => {
-    const want = 15000 * (0.75 * 18 * 1.18 * 0.0475 + 0.25 * 6 * 1.73) / 100;
+    const want = 15000 * (0.75 * 18 * 1.18 * kwh + 0.25 * 6 * 1.73) / 100;
     close(calc({fuel: "phev", cons: 6, consE: 18, evShare: 150}).energy, want, "PHEV 150%");
   });
   it("plug-in hybrid in the city: the petrol part as a hybrid, the electric part as an EV", () => {
-    const sh = 0.45, home = 0.0475;
-    close(calc({fuel: "phev", cons: 6, consE: 18, evShare: 60}, {cityShare: 100}).energy, 15000 * (sh * 18 * 0.9 * 1.18 * home + (1 - sh) * 6 * 0.95 * 1.73) / 100, "PHEV city");
+    const sh = 0.45;
+    close(calc({fuel: "phev", cons: 6, consE: 18, evShare: 60}, {cityShare: 100}).energy, 15000 * (sh * 18 * 0.9 * 1.18 * kwh + (1 - sh) * 6 * 0.95 * 1.73) / 100, "PHEV city");
   });
 });
 
@@ -201,22 +217,27 @@ describe("tyres", () => {
 
 describe("unplanned repairs", () => {
   it("grow by $45 every year, × 0.85", () => close(calc({}).rep, (300 + 345 + 390) * 0.85 / 3, "3 years"));
+  it("grow by $39 for electric cars, × 1.6 for premium brands", () => {
+    close(calc({fuel: "ev", cons: 16}).rep, (300 + 339 + 378) * 0.85 / 3, "EV");
+    close(calc({name: "BMW 320"}).rep, (300 + 372 + 444) * 0.85 / 3, "premium");
+  });
   it("no growth in the first year", () => close(calc({}, {years: 1}).rep, 300 * 0.85, "1 year"));
   it("mileage: 80% of repairs depends on kilometres, 20% on time", () => {
     close(calc({}, {years: 1, km: 30000}).rep, 300 * 0.85 * 1.8, "30,000 km");
     close(calc({}, {years: 1, km: 0}).rep, 300 * 0.85 * 0.2, "0 km");
   });
+  it("more mileage also makes repairs grow faster every year", () => {
+    close(calc({}, {years: 2, km: 30000}).rep, (300 + 300 + 45 * 1.8) * 0.85 * 1.8 / 2, "30,000 km, 2 years");
+    close(calc({}, {years: 2, km: 0}).rep, (300 + 300 + 45 * 0.2) * 0.85 * 0.2 / 2, "0 km, 2 years");
+  });
   it("dealer ×1.3, yourself ×0.8", () => {
     close(calc({}, {years: 1, svcMode: 1}).rep, 300 * 0.85 * 1.3, "dealer");
     close(calc({}, {years: 1, svcMode: 2}).rep, 300 * 0.85 * 0.8, "yourself");
   });
-  it("cap: 35% of the car's value, but no less than $400", () => {
-    // $1 000 car, $600 repairs: 510 is over 35% of the average value (332.5), the $400 floor applies
-    close(calc({value: 1000, rep: 600}, {years: 1}).rep, 400, "cheap car");
-    // $3 000 car: 35% of (3000+2700)/2 = 997.5
-    close(calc({value: 3000, rep: 2000}, {years: 1}).rep, 997.5, "35% cap");
+  it("no upper limit: they may cost more than the car", () => {
+    close(calc({value: 1000, rep: 600}, {years: 1}).rep, 600 * 0.85, "cheap car");
+    close(calc({value: 1000, rep: 600}, {years: 1, km: 150000}).rep, 600 * 0.85 * 8.2, "150,000 km");
   });
-  it("the cap applies after the mileage adjustment too (audit 18.12, item 2.3)", () => close(calc({value: 1000, rep: 600}, {years: 1, km: 45000}).rep, 400, "45,000 km"));
   it("upkeep = servicing + tyres + repairs + LPG kit", () => {
     const r = calc({}, {gbo: 1});
     close(r.svc, r.maint + r.tires + r.rep + r.gboSvc, "sum");
@@ -236,6 +257,12 @@ describe("depreciation", () => {
   it("no less than 5% per year", () => {
     const rates = [0.06, 0.057, 0.054, 0.051, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05];
     close(calc({dep: 6}, {years: 10}).endValue, rates.reduce((v, d) => v * (1 - d), 10000), "10 years, 6%");
+  });
+  it("never below $400; a car cheaper than that keeps its price", () => {
+    const old = calc({value: 1000, dep: 15}, {years: 10, km: 100000});
+    assert.equal(old.endValue, 400);
+    assert.equal(calc({value: 300}, {years: 10}).endValue, 300);
+    close(old.cash.at(-1) - old.back, old.total * old.N, "money and total agree");
   });
   it("a car that loses value slower than 5% loses it evenly", () => close(calc({dep: 4}, {years: 10}).endValue, 10000 * Math.pow(0.96, 10), "4% × 10 years"));
   it("more mileage: +2 p.p. per every 10,000 km over 15,000; less: −1 p.p.", () => {

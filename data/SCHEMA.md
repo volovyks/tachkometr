@@ -312,9 +312,10 @@ site/defaults.json: default settings, fuel prices, exchange rates, amounts from 
 | `builtIn.phevReal` | number | multiplier | 0…1 | Real share of PHEV driving on electricity relative to the official figure |
 | `builtIn.kaskoMini` | number | $ per year | 0…5000 |  |
 | `builtIn.kaskoPct` | number | % of price per year | 0…20 |  |
+| `builtIn.minValue` | number | $ | 0…5000 | The lowest value of an old car (scrap and parts, our estimate) |
 | `builtIn.repGrow` | number | $ per year per year of age | 0…500 | Growth of repairs with age |
-| `builtIn.repCapPct` | number | % of price | 0…100 | Repairs per year are no more than this share of the car's price |
-| `builtIn.repCapMin` | number | $ per year | 0…10000 | …but no less than this amount |
+| `builtIn.repGrowEv` | number | $ per year per year of age | 0…500 | The same for electric cars |
+| `builtIn.repPremium` | number | multiplier | 1…5 | Growth of repairs for premium brands (estimateRules.servicing.premiumBrands) |
 | `builtIn.sellPct` | number | % of price | 0…30 | Losses when selling (haggling, dealers) |
 | `builtIn.pensionPct` | list «;» (number) | % of price |  | Pension levy rates for the three bands (law.pensionLivingWages) |
 | `builtIn.evExtra` | number | % | 0…100 | Surcharge on official EV consumption (charging losses, heating) |
@@ -369,6 +370,7 @@ site/defaults.json: default settings, fuel prices, exchange rates, amounts from 
 | `currency.rates.USD` | number |  | 1…1 |  |
 | `currency.rates.EUR` | number | € per $1 | 0.5…1.5 |  |
 | `currency.rates.UAH` | number | UAH per $1 | 10…200 |  |
+| `currency.date` | date |  |  | Date of the exchange rates (set_prices.py by hand, or fuel_prices.py in the site build every day) |
 | `currency.note` | text |  |  |  |
 | `feedbackUrl` | text |  |  | Feedback form |
 | `popularity` | object |  |  | Number of the model's listings on AUTO.RIA for the "popular" sort (scripts/popularity.py) |

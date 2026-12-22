@@ -75,11 +75,12 @@ def main():
     new_uah = {k: (getattr(a, arg) if getattr(a, arg) is not None else uah_now[k]) for k, (arg, _, _) in PRICES.items()}
     d["pricesUah"] = {k: new_uah[k] for k in PRICES}
     for k in PRICES:
-        st[k] = round(new_uah[k] / usd, 3 if new_uah[k] / usd < 1 else 2)
-    rates["UAH"] = round(usd, 2)
+        st[k] = round(new_uah[k] / usd, 4)  # as in fuel_prices.py apply
+    rates["UAH"] = round(usd, 4)
     rates["EUR"] = round(usd / eur, 4)
     day = f"{date.day} {MONTHS[date.month - 1]} {date.year}"
     d["currency"]["note"] = f"Офіційний курс НБУ на {day} року"
+    d["currency"]["date"] = date.isoformat()  # daily rates of the site build override these only when they are newer
     d["updated"] = date.isoformat()
     d["pricesDate"] = date.isoformat()  # the daily prices of the site build (fuel_prices.py) do not override these until they are newer
     d["pricesNote"] = (

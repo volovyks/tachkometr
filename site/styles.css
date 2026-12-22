@@ -4516,6 +4516,14 @@ body.howscreen #how > :not(summary) {
   font-size: var(--fs-sm);
   line-height: 1.35;
 }
+.numbad .field,
+.numbad .field:focus-within {
+  border-color: var(--seg-dep);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--seg-dep) 30%, transparent);
+}
+.numbad .numwarn {
+  color: var(--seg-dep);
+}
 @media (pointer: coarse) {
   .field {
     min-height: 44px;
@@ -4538,6 +4546,11 @@ body.howscreen #how > :not(summary) {
 /* the unit is in the field below and in the group name, so the chips fit 320 px */
 #kmSeg .kmt {
   display: none;
+}
+/* own mileage on the comparison: as wide as its number («12,5», «120») */
+.cmpbar .segs #kmOwn {
+  flex: 0 0 auto;
+  padding-inline: 0.55rem;
 }
 
 /* ---- Mobile First: catalogue audit, 20 Dec 2026 ---- */

@@ -59,7 +59,7 @@ The test copy has a DEV label at the top of the page, is closed to search engine
 | All site code and the calculation | `site/app.js` | by hand |
 | Car database for the site | `site/cars.csv` | **built** by `scripts/build_cars.py` from `data/catalog/` |
 | Packed copy of the database that the site loads first | `site/cars.min.json` | **built** by `scripts/build_site_data.py` (or a GitHub Action on `main`) |
-| Settings, fuel prices, exchange rates, laws | `site/defaults.json` | by hand or with `scripts/set_prices.py`, `scripts/popularity.py`; fuel prices are put over it in the site build every day (`scripts/fuel_prices.py`) |
+| Settings, fuel prices, exchange rates, laws | `site/defaults.json` | by hand or with `scripts/set_prices.py`, `scripts/popularity.py`; fuel prices and exchange rates are put over it in the site build every day (`scripts/fuel_prices.py`) |
 | Car catalog (source of truth) | `data/catalog/*.csv` | by hand and with the `scripts/ria_*.py` scripts; see [its README](../data/catalog/README.md) |
 | Archivo font | `site/fonts/` | by hand (licence `site/fonts/OFL.txt`) |
 | Icons, social preview picture | `site/favicon*`, `site/apple-touch-icon.png`, `site/og-image.png` | by hand |
@@ -144,7 +144,7 @@ so they can be run from any folder.
 |---|---|
 | `build_cars.py` | after any change in `data/catalog/`; `--check` in CI |
 | `build_site_data.py` | after a change to `cars.csv` (runs by itself from `build_cars.py`); `--check` in CI |
-| `set_prices.py` | monthly: fuel, electricity, exchange rates (see [updating-data.md](updating-data.md)) |
+| `set_prices.py` | by hand: electricity, or fuel and exchange rates (see [updating-data.md](updating-data.md)) |
 | `ria_prices.py` | updating car prices from AUTO.RIA; needs `RIA_API_KEY`. Afterwards runs `ria_new_years.py`, `build_cars.py` and the test |
 | `ria_catalog.py` → `ria_map.py` → `ria_add_missing.py` | adding to the catalog from AUTO.RIA |
 | `ria_regen.py` (with `generations_tidy.py`), `ria_new_years.py` | regrouping RIA engines; new model years |
