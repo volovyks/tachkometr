@@ -43,8 +43,6 @@
   "gboCostDI": 1100,
   "gboService": 30,
   "repGrow": 45,
-  "repCapPct": 35,
-  "repCapMin": 400,
   "sellPct": 3,
   "pensionPct": [
    3,

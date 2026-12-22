@@ -29,7 +29,7 @@ describe("input data the cost is calculated from", () => {
 });
 
 describe("every car with different settings", () => {
-  const SETTINGS = [{}, {km: 0}, {km: 60000}, {years: 1}, {years: 0.5}, {years: 10}, {kasko: 2}, {gbo: 2}, {homeShare: 0}, {svcMode: 1}, {svcMode: 2}, {cityShare: 100}, {cityShare: 0}, {night: 0}, {rate: 0}, {sellPct: 0}];
+  const SETTINGS = [{}, {km: 0}, {km: 60000}, {years: 1}, {years: 0.5}, {years: 10}, {kasko: 2}, {gbo: 2}, {homeShare: 0}, {phevEl: 0}, {phevEl: 100}, {svcMode: 1}, {svcMode: 2}, {cityShare: 100}, {cityShare: 0}, {night: 0}, {rate: 0}, {sellPct: 0}];
   const PARTS = ["energy", "other", "depYr", "opp", "extra"];
   for (const o of SETTINGS){
     it(JSON.stringify(o), () => m.with(o, () => {
@@ -67,6 +67,10 @@ describe("direction of each setting's effect (for every car)", () => {
     cmp({kasko: 0}, {kasko: 1}, total, (x, y) => y > x, "mini comprehensive adds nothing");
     cmp({kasko: 0}, {kasko: 2}, total, (x, y) => y > x, "full comprehensive adds nothing");
   });
+  it("more mileage never makes repairs cheaper", () => {
+    cmp({}, {km: 40000}, r => r.rep, (x, y) => y >= x, "repairs fell at 40,000 km");
+    cmp({km: 40000}, {km: 200000}, r => r.rep, (x, y) => y >= x, "repairs fell at 200,000 km");
+  });
   it("servicing: yourself < independent shop < dealer", () => {
     cmp({svcMode: 2}, {svcMode: 0}, r => r.maint, (x, y) => y > x, "the shop is not more expensive than doing it yourself");
     cmp({svcMode: 0}, {svcMode: 1}, r => r.maint, (x, y) => y > x, "the dealer is not more expensive than the shop");
@@ -75,8 +79,8 @@ describe("direction of each setting's effect (for every car)", () => {
     cmp({}, {fuelPrice: 2.5}, energy, (x, y, c) => ["petrol", "hybrid", "phev"].includes(c.fuel) ? y > x : y === x, "wrong direction"));
   it("pricier electricity: more for EVs and PHEVs, the rest unchanged", () =>
     cmp({}, {elecPrice: 0.2}, energy, (x, y, c) => ["ev", "phev"].includes(c.fuel) ? y > x : y === x, "wrong direction"));
-  it("more home charging makes EVs cheaper; PHEVs charge only at home anyway", () =>
-    cmp({homeShare: 20}, {homeShare: 90}, energy, (x, y, c) => c.fuel === "ev" ? y < x : y === x, "wrong direction"));
+  it("more home charging makes EVs and PHEVs cheaper", () =>
+    cmp({homeShare: 20}, {homeShare: 90}, energy, (x, y, c) => ["ev", "phev"].includes(c.fuel) ? y < x : y === x, "wrong direction"));
   it("city instead of highway: combustion costs more, hybrids and EVs less", () =>
     cmp({cityShare: 0}, {cityShare: 100}, energy, (x, y, c) => ["petrol", "diesel", "lpg"].includes(c.fuel) ? y > x : y < x, "wrong direction"));
   it("an LPG kit on a petrol car makes fuel cheaper; others unchanged", () =>

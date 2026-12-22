@@ -51,6 +51,43 @@ test.describe("settings", () => {
     await expect(page.locator("#fuelPrice")).toHaveValue(shown(+(p0 * 2).toFixed(2)));
   });
 
+  test("a mileage below 0 or above 250 000 is red and not counted", async ({ page }) => {
+    await openApp(page, { hash: "#settings" });
+    const km = page.locator("#km");
+    const box = page.locator('.f[data-f="km"]');
+    await km.fill("300000");
+    await expect(box).toHaveClass(/numbad/);
+    await expect(box.locator(".numwarn")).toContainText(/250\s000/);
+    await expect(box.locator(".numwarn")).toContainText(/Рахуємо як 15\s000 км/);
+    await km.blur();
+    await expect(km).toHaveValue("300000");
+    expect((await saved(page))?.shared?.km ?? 15000).toBe(15000);
+    await km.fill("-5");
+    await expect(box.locator(".numwarn")).toContainText("меншим за 0");
+    await km.fill("250000");
+    await expect(box).not.toHaveClass(/numbad/);
+    await expect.poll(async () => (await saved(page))?.shared?.km).toBe(250000);
+    await km.fill("-5");
+    await page.locator('#kmSeg [data-km="10000"]').click();
+    await expect(box).not.toHaveClass(/numbad/);
+    await expect(km).toHaveValue("10000");
+  });
+
+  test("own electricity share of plug-in hybrids is saved and returns to the automatic one", async ({ page }) => {
+    await openApp(page, { hash: "#settings" });
+    const box = page.locator('.f[data-f="phevEl"]');
+    await expect(page.locator("#phevElLbl")).toHaveText("На електриці ≈45%");
+    await expect(box).not.toHaveClass(/\bchg\b/);
+    await page.locator("#phevEl").fill("0");
+    await expect(page.locator("#phevElLbl")).toHaveText("На електриці 0%");
+    await expect.poll(async () => (await saved(page))?.shared?.phevEl).toBe(0);
+    await page.reload();
+    await expect(page.locator("#phevElLbl")).toHaveText("На електриці 0%");
+    await box.locator(".defb").click();
+    await expect(page.locator("#phevElLbl")).toHaveText("На електриці ≈45%");
+    await expect.poll(async () => (await saved(page))?.shared?.phevEl).toBeUndefined();
+  });
+
   test("a price typed in hryvnias stays the same when the exchange rate changes", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
     await openPrices(page);

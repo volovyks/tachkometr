@@ -10,6 +10,7 @@
     "elecPrice",
     "pubPrice",
     "homeShare",
+    "phevEl",
     "night",
     "kasko",
     "parkMonth",
@@ -908,6 +909,7 @@
       elecPrice: 0.095,
       pubPrice: 0.53,
       homeShare: 60,
+      phevEl: -1, // % of a plug-in hybrid's distance on electricity; -1: worked out for each car (phevShare)
       cityShare: 50,
       svcMode: 0,
       night: 1,
@@ -918,8 +920,6 @@
       pensionUah: [549120, 965120],
       pensionPct: [3, 4, 5],
       repGrow: 45,
-      repCapPct: 35,
-      repCapMin: 400,
       kaskoMini: 200,
       kaskoPct: 3,
       parkMonth: 25,
@@ -1254,7 +1254,11 @@
       "dep"
     ],
     charge: [
-      "Яку частку електромобіль заряджає вдома, а яку на швидких станціях (зараз {home}% вдома). Вдома електрика в кілька разів дешевша, а з нічним тарифом — ще вдвічі. Плагін-гібриди рахуємо із зарядкою лише вдома. Ціни за кВт·год можна змінити в «Цінах на пальне та електрику».",
+      "Яку частку електромобіль чи плагін-гібрид заряджає вдома, а яку на швидких станціях (зараз {home}% вдома). Вдома електрика в кілька разів дешевша, а з нічним тарифом — ще вдвічі. Ціни за кВт·год можна змінити в «Цінах на пальне та електрику».",
+      "charge"
+    ],
+    phevEl: [
+      "Яку частку кілометрів плагін-гібрид проїжджає на електриці, решту — на бензині. Поки ви не поставили свого числа, рахуємо для кожного авто окремо: за його запасом ходу, вашим пробігом і однією зарядкою на день. Зазвичай виходить ≈45%, а за великого пробігу менше. Ваше число діятиме для всіх плагін-гібридів.",
       "charge"
     ],
     radar: [
@@ -2337,8 +2341,6 @@
       kaskoMini: money(sh.kaskoMini),
       repGrow: money(sh.repGrow),
       repPct: String(Math.round(sh.repMult * 100)),
-      repCapPct: plain(sh.repCapPct),
-      repCapMin: money(sh.repCapMin),
       maintEx: money(RULES.servicing.compact * (0.5 + 0.5 * k)),
       maintExP: money(RULES.servicing.compact * RULES.servicing.premium * (0.5 + 0.5 * k)),
       gboSave: String(Math.round((1 - ((1 + sh.gboUse / 100) * sh.lpgPrice) / sh.fuelPrice) * 100)),
@@ -2496,7 +2498,7 @@
             " л + " +
             plain(c.consE) +
             " кВт·год, " +
-            Math.round(phevShare(c, state.shared) * 100) +
+            Math.round(phevShare(c, state.shared, state.shared.km) * 100) +
             "% на електриці"
           : iceUse(c, state.shared) !== c.cons
             ? plain(Math.round(iceUse(c, state.shared) * 10) / 10) + " л/100 км (у паспорті " + plain(c.cons) + ")"
@@ -3402,6 +3404,7 @@
   }
   // number fields are plain text with a numeric keyboard: a comma and a dot both mean the decimal point
   // (type="number" silently drops the comma, so «1,8» became 18), spaces between thousands are ignored
+  var KM_MAX = 250000; // the most km a year the site counts with (≈685 a day)
   function numIn(x) {
     var t = String(x == null ? "" : x)
       .replace(/[\s\u00A0\u202F]/g, "")
@@ -3543,6 +3546,7 @@
     // only settings you changed are saved (from format 6 on); older saves hold every setting, so their values are ignored
     if (fmt >= 6 && s.shared)
       SHARED_IDS.forEach(function (k) {
+        if (k === "km" && !(+s.shared[k] >= 0 && +s.shared[k] <= KM_MAX)) return; // saved before the limit: back to the default
         if (k in s.shared && isFinite(+s.shared[k])) st.shared[k] = +s.shared[k] * (MONEY_INPUTS[k] ? fx : 1);
       });
     // parking and washing/fines were two settings before format 12: fold a changed one into the monthly sum
@@ -3678,8 +3682,12 @@
   function homePrice(s) {
     return +s.night === 1 ? s.elecPrice * s.nightFactor : s.elecPrice;
   }
-  function phevShare(c, s) {
-    return (Math.min(Math.max(c.evShare, 0), 100) / 100) * s.phevReal;
+  // the share of a plug-in hybrid's distance driven on electricity: the one set by the user, otherwise the table's share cut to
+  // what owners really get, and no more than one charge a day gives (the real electric range is ≈85% of the rated one)
+  function phevShare(c, s, km) {
+    if (+s.phevEl >= 0) return Math.min(+s.phevEl, 100) / 100;
+    var sh = (Math.min(Math.max(c.evShare, 0), 100) / 100) * s.phevReal;
+    return c.range > 0 && km > 0 ? Math.min(sh, (c.range * 0.85 * 365) / km) : sh;
   }
   function elecBlend(s) {
     var h = Math.min(Math.max(+s.homeShare, 0), 100) / 100;
@@ -3705,7 +3713,6 @@
     var price =
       c.fuel === "ev" ? kwh : c.fuel === "diesel" ? s.dieselPrice : c.fuel === "lpg" ? s.lpgPrice : s.fuelPrice;
     var energyPerKm;
-    // plug-in hybrids charge at home (most have no fast-charge socket)
     // electric cars use more than the rated figure: charging losses all year, plus extra in winter months
     var evF = 1 + s.evExtra / 100; // charging losses (~10%) and winter heating, one combined allowance over the rated use
     var gbo = (+s.gbo === 1 || +s.gbo === 2) && c.fuel === "petrol";
@@ -3719,8 +3726,8 @@
       fEv = road(-0.1, 0.2);
     var fComb = c.fuel === "hybrid" ? fHyb : fIce;
     if (c.fuel === "phev") {
-      var sh = phevShare(c, s);
-      energyPerKm = (sh * c.consE * fEv * evF * homePrice(s) + (1 - sh) * c.cons * fHyb * s.fuelPrice) / 100;
+      var sh = phevShare(c, s, km);
+      energyPerKm = (sh * c.consE * fEv * evF * kwh + (1 - sh) * c.cons * fHyb * s.fuelPrice) / 100;
     } else if (c.fuel === "ev") energyPerKm = (c.cons * fEv * evF * price) / 100;
     else if (gbo) energyPerKm = (c.cons * fComb * (1 + s.gboUse / 100) * s.lpgPrice) / 100;
     else energyPerKm = (iceUse(c, s) * fComb * price) / 100;
@@ -3780,12 +3787,10 @@
     }
     // the ownership period, year by year (the last year may be partial)
     // voluntary comprehensive insurance (КАСКО) on top of the compulsory one (ОСЦПВ): mini is a flat sum, full is a share of the car's value in that year
-    // unplanned repairs grow with each year of ownership, but nobody spends more than a share of the car's value on them
-    function repAt(t, a, b) {
-      return Math.min(
-        (c.rep + s.repGrow * t) * Math.max(s.repMult, 0) * svcM[1] * repKm(k),
-        Math.max(((s.repCapPct / 100) * (a + b)) / 2, s.repCapMin)
-      );
+    // unplanned repairs grow with each year of ownership; they may exceed the car's value: the site shows what such driving
+    // would cost, not whether anyone would pay it
+    function repAt(t) {
+      return (c.rep + s.repGrow * t) * Math.max(s.repMult, 0) * svcM[1] * repKm(k);
     }
     function kaskoAt(a, b) {
       return +s.kasko === 1 ? s.kaskoMini : +s.kasko === 2 ? (((a + b) / 2) * s.kaskoPct) / 100 : 0;
@@ -3801,7 +3806,7 @@
       oppSum += ((v + nv) / 2) * r * fr;
       taxSum += taxAt(t) * fr;
       kaskoSum += kaskoAt(v, nv) * fr;
-      repSum += repAt(t, v, nv) * fr;
+      repSum += repAt(t) * fr;
       v = nv;
     }
     var endValue = v;
@@ -3824,7 +3829,7 @@
       acc = swap;
     for (var y = 0; y < HORIZON; y++) {
       var nw = w * (1 - rateY(y));
-      acc += energy + fixed + taxAt(y) + kaskoAt(w, nw) + repAt(y, w, nw) + (w - nw) + ((w + nw) / 2) * r;
+      acc += energy + fixed + taxAt(y) + kaskoAt(w, nw) + repAt(y) + (w - nw) + ((w + nw) / 2) * r;
       cum.push(acc + ((s.sellPct || 0) / 100) * nw);
       w = nw;
     }
@@ -3838,8 +3843,7 @@
       var f2 = Math.min(1, N - y2),
         cn = cw * Math.pow(1 - rateY(y2), f2);
       cash.push(
-        cash[cash.length - 1] +
-          (energy + fixed + taxAt(y2) + kaskoAt(cw, cn) + repAt(y2, cw, cn) + ((cw + cn) / 2) * r) * f2
+        cash[cash.length - 1] + (energy + fixed + taxAt(y2) + kaskoAt(cw, cn) + repAt(y2) + ((cw + cn) / 2) * r) * f2
       );
       cashT.push(y2 + f2);
       cw = cn;
@@ -4654,9 +4658,9 @@
     SHARED_IDS.forEach(function (k) {
       if (k === "night") $(k).checked = +state.shared[k] === 1;
       else if ($(k).hasAttribute("data-num")) {
-        if (document.activeElement !== $(k)) $(k).value = numOut(toShown(k, state.shared[k]));
+        if (document.activeElement !== $(k) && !numBad(k)) $(k).value = numOut(toShown(k, state.shared[k]));
         numWarn(k);
-      } else $(k).value = toShown(k, state.shared[k]);
+      } else if (k !== "phevEl" || +state.shared[k] >= 0) $(k).value = toShown(k, state.shared[k]); // otherwise phevLabels() places it
     });
     $("currency").value = cur();
     fillUnits();
@@ -6871,6 +6875,7 @@
     if (k === "night") return d ? "так" : "ні";
     if (k === "homeShare") return d + "% вдома";
     if (k === "cityShare") return d + "% місто";
+    if (k === "phevEl") return "рахувати для кожного авто";
     var el = $(k);
     if (el && el.tagName === "SELECT") {
       var o = el.querySelector('option[value="' + d + '"]');
@@ -6892,6 +6897,19 @@
     document.querySelectorAll("button[data-km]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(+b.getAttribute("data-km") === +sh.km));
     });
+  }
+  // the plug-in hybrid slider; until it is moved it stands at the share of a typical car (45 km of range, 60% in the table)
+  function phevLabels(sh) {
+    var auto = !(+sh.phevEl >= 0),
+      p = Math.round(phevShare({ evShare: 60, range: 45 }, sh, sh.km) * 100);
+    if (auto) $("phevEl").value = p;
+    $("phevElLbl").innerHTML = '<i class="sw sw-home"></i>На електриці <b>' + (auto ? "≈" : "") + p + "%</b>";
+    $("phevIceLbl").innerHTML = "На бензині <b>" + (auto ? "≈" : "") + (100 - p) + '%</b><i class="sw sw-pub"></i>';
+    $("phevEl").setAttribute("aria-valuetext", "На електриці " + p + "%, на бензині " + (100 - p) + "%");
+    $("phevEl").style.setProperty("--p", p + "%");
+    $("phevNote").textContent = auto
+      ? "Рахуємо для кожного авто окремо, тут показано типове. Посуньте, щоб задати своє число."
+      : "Ваше число діє для всіх плагін-гібридів.";
   }
   function renderSettingsState(results) {
     var sh = state.shared;
@@ -6927,6 +6945,7 @@
     $("cityShare").setAttribute("aria-valuetext", "Місто " + cs + "%, траса " + (100 - cs) + "%");
     $("hwyLbl").innerHTML = "Траса <b>" + (100 - cs) + '%</b><i class="sw sw-hwy"></i>';
     $("cityShare").style.setProperty("--p", cs + "%");
+    phevLabels(sh);
     var nCh = 0;
     SHARED_IDS.forEach(function (k) {
       var box = $(k) && $(k).closest(".f, .chkrow");
@@ -6978,10 +6997,13 @@
       return;
     }
     if (t.hasAttribute("data-years")) state.shared.years = +t.getAttribute("data-years");
-    else if (t.hasAttribute("data-km")) state.shared.km = +t.getAttribute("data-km");
-    else {
+    else if (t.hasAttribute("data-km")) {
+      state.shared.km = +t.getAttribute("data-km");
+      $("km").value = numOut(state.shared.km);
+    } else {
       var k = t.getAttribute("data-def");
       state.shared[k] = DEFAULTS.shared[k];
+      if (k === "km") $("km").value = numOut(state.shared.km);
     }
     fillShared();
     describeBuiltIn();
@@ -6995,14 +7017,28 @@
       });
     else if ($(k).hasAttribute("data-num")) {
       // a field being cleared to type a new number keeps the old value until a number is there
+      var before = null; // the mileage before typing began: a number out of bounds goes back to it, not to its own first digits
+      $(k).addEventListener("focus", function () {
+        if (!numBad(k)) before = state.shared[k];
+      });
       $(k).addEventListener("input", function () {
         var v = numIn($(k).value);
-        if (!isFinite(v)) return;
+        if (numBad(k)) {
+          if (before !== null) state.shared[k] = before;
+          numWarn(k);
+          render();
+          return;
+        }
+        if (!isFinite(v)) {
+          numWarn(k);
+          return;
+        }
         state.shared[k] = fromShown(k, v);
         numWarn(k);
         render();
       });
       $(k).addEventListener("blur", function () {
+        if (numBad(k)) return; // stays red until corrected
         $(k).value = numOut(toShown(k, state.shared[k]));
         numWarn(k);
       });
@@ -7015,6 +7051,13 @@
   // a number far above the usual one is most likely a slip (a lost comma, a digit too many): say so under the field,
   // without blocking it
   var NUM_HIGH = { km: 100000 };
+  // a mileage below zero or above the limit is not counted: why, or "" when it is fine
+  function numBad(k) {
+    if (k !== "km") return "";
+    var t = $(k).value.replace(/[\s\u00A0\u202F]/g, "");
+    if (/^[-−–]/.test(t)) return "Пробіг не може бути меншим за 0.";
+    return numIn(t) > KM_MAX ? "Найбільше — " + fmt(KM_MAX).replace(/,/g, "\u00A0") + " км на рік." : "";
+  }
   function numWarn(k) {
     var inp = $(k),
       box = inp && inp.closest(".f");
@@ -7022,7 +7065,11 @@
     var v = +state.shared[k],
       d = +DEFAULTS.shared[k],
       msg = "";
-    if (NUM_HIGH[k]) {
+    var bad = numBad(k);
+    box.classList.toggle("numbad", !!bad);
+    inp.setAttribute("aria-invalid", String(!!bad));
+    if (bad) msg = bad + " Рахуємо як " + fmt(v).replace(/,/g, "\u00A0") + " км.";
+    else if (NUM_HIGH[k]) {
       if (v > NUM_HIGH[k]) msg = "Понад " + fmt(NUM_HIGH[k]).replace(/,/g, "\u00A0") + " км на рік. Перевірте число.";
     } else if (d > 0 && v >= d * 4) {
       var n = Math.round(v / d),

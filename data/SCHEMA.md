@@ -313,8 +313,6 @@ site/defaults.json: default settings, fuel prices, exchange rates, amounts from 
 | `builtIn.kaskoMini` | number | $ per year | 0…5000 |  |
 | `builtIn.kaskoPct` | number | % of price per year | 0…20 |  |
 | `builtIn.repGrow` | number | $ per year per year of age | 0…500 | Growth of repairs with age |
-| `builtIn.repCapPct` | number | % of price | 0…100 | Repairs per year are no more than this share of the car's price |
-| `builtIn.repCapMin` | number | $ per year | 0…10000 | …but no less than this amount |
 | `builtIn.sellPct` | number | % of price | 0…30 | Losses when selling (haggling, dealers) |
 | `builtIn.pensionPct` | list «;» (number) | % of price |  | Pension levy rates for the three bands (law.pensionLivingWages) |
 | `builtIn.evExtra` | number | % | 0…100 | Surcharge on official EV consumption (charging losses, heating) |

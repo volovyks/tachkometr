@@ -223,8 +223,6 @@
       "builtIn.kaskoMini": {"type": "number", "unit": "$ per year", "min": 0, "max": 5000},
       "builtIn.kaskoPct": {"type": "number", "unit": "% of price per year", "min": 0, "max": 20},
       "builtIn.repGrow": {"type": "number", "unit": "$ per year per year of age", "min": 0, "max": 500, "desc": "Growth of repairs with age"},
-      "builtIn.repCapPct": {"type": "number", "unit": "% of price", "min": 0, "max": 100, "desc": "Repairs per year are no more than this share of the car's price"},
-      "builtIn.repCapMin": {"type": "number", "unit": "$ per year", "min": 0, "max": 10000, "desc": "…but no less than this amount"},
       "builtIn.sellPct": {"type": "number", "unit": "% of price", "min": 0, "max": 30, "desc": "Losses when selling (haggling, dealers)"},
       "builtIn.pensionPct": {"type": "list", "item": "number", "length": 3, "unit": "% of price", "desc": "Pension levy rates for the three bands (law.pensionLivingWages)"},
       "builtIn.evExtra": {"type": "number", "unit": "%", "min": 0, "max": 100, "desc": "Surcharge on official EV consumption (charging losses, heating)"},
