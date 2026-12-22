@@ -1,0 +1,35 @@
+// Reads defaults.json: the usual settings, tariffs, exchange rates and amounts set by law.
+// What each field means and how to update it: docs/updating-data.md.
+
+/** Amounts set by law change on 1 January: the row of this year, or the latest one before it. */
+function lawOfYear(byYear, year) {
+  const years = Object.keys(byYear).filter((key) => key <= year);
+  return byYear[Math.max(...years)];
+}
+
+/** Everything is in dollars, except osagoUah and pensionUah, which are compared with sums in hryvnias. */
+export function readDefaults(json, today = new Date()) {
+  const { law, currency } = json;
+  const uahRate = currency.rates.UAH;
+  const { livingWageUah } = lawOfYear(law.byYear, today.getFullYear());
+  return {
+    // what a visitor can change, by the names saved in browsers and shared links; a plug-in hybrid's electric share is worked out for each car until it is set
+    settings: { ...json.settings, phevEl: -1 },
+    // what is the same for everyone
+    tariffs: {
+      ...json.tariffs,
+      luxTax: Math.round(law.luxTaxUah / uahRate),
+      pensionUah: law.pensionLivingWages.map((wages) => wages * livingWageUah),
+      uahRate,
+      year: Number(json.updated.slice(0, 4)) // the age of a car is counted from the year of the prices
+    },
+    luxuryTax: { uah: law.luxTaxUah, listYear: law.luxListYear },
+    currency: currency.default,
+    rates: currency.rates, // units of a currency in one dollar
+    ratesNote: currency.note,
+    pricesDate: json.pricesDate,
+    pricesNote: json.pricesNote,
+    feedbackUrl: json.feedbackUrl,
+    popularity: json.popularity // listings on AUTO.RIA by «brand|model»
+  };
+}

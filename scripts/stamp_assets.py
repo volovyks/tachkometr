@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Puts version marks for styles.css and app.js into index.html: href="styles.css?v=1a2b3c4d".
+"""Puts version marks into index.html: one for every style (css/card.css?v=1a2b3c4d)
+and every module of the code (js/main.js?v=… and all that it needs).
 
 GitHub Pages lets browsers cache files for 10 minutes. Without a mark, a visitor could get the new
-index.html with an old cached app.js right after a deploy. The mark is the start of the file's SHA-256,
+index.html with old cached code right after a deploy. The mark is the start of the file's SHA-256,
 so it changes only when the file itself changes.
+
+The modules import each other by plain relative names (import … from "./logic/cost.js"). Their marks live in an import map
+in <head>, which tells the browser to load the marked address instead, and in <link rel="modulepreload">, which starts
+all the downloads at once rather than one level of imports after another. A browser without import maps (Safari before 16.4)
+loads the plain names: the site works there too, only without the protection above.
 
 On main a GitHub Action (.github/workflows/site-data.yml) sets the marks, so running this by hand is optional.
 
@@ -12,39 +18,65 @@ On main a GitHub Action (.github/workflows/site-data.yml) sets the marks, so run
 """
 
 import hashlib
+import json
 import re
 import sys
-from pathlib import Path
+from pathlib import PurePosixPath
 
-ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"  # the files the site serves
+from catalog import SITE
+
 HTML = SITE / "index.html"
-ASSETS = ["styles.css", "app.js"]
+ENTRY = "js/main.js"
+IMPORT = re.compile(r'^(?:import|export|\}) (?:[^;"]*? )?(?:from )?"(\.{1,2}/[^"]+)"', re.M)
+
+
+def marked(name):
+    return f"{name}?v={hashlib.sha256((SITE / name).read_bytes()).hexdigest()[:8]}"
+
+
+def resolved(importer, address):
+    """ "js/ui/card.js" + "../store.js" → "js/store.js" """
+    parts = list(PurePosixPath(importer).parent.parts)
+    for part in PurePosixPath(address).parts:
+        if part == "..":
+            parts.pop()
+        else:
+            parts.append(part)
+    return "/".join(parts)
+
+
+def needed_modules(entry):
+    """Every module the entry imports, directly or through another one."""
+    found, queue = {entry}, [entry]
+    while queue:
+        name = queue.pop()
+        for address in IMPORT.findall((SITE / name).read_text(encoding="utf-8")):
+            module = resolved(name, address)
+            if module not in found:
+                found.add(module)
+                queue.append(module)
+    return sorted(found - {entry})
 
 
 def stamped(html):
-    for name in ASSETS:
-        path = SITE / name
-        if not path.exists():
-            continue
-        v = hashlib.sha256(path.read_bytes()).hexdigest()[:8]
-        html = re.sub(r'(["\'])' + re.escape(name) + r"(\?v=[0-9a-f]*)?\1", lambda m: f"{m.group(1)}{name}?v={v}{m.group(1)}", html)
-    return html
+    html = re.sub(r'"(css/[\w-]+\.css|js/main\.js)(\?v=[0-9a-f]*)?"', lambda link: f'"{marked(link[1])}"', html)
+    modules = needed_modules(ENTRY)
+    imports = {f"./{name}": f"./{marked(name)}" for name in modules}
+    head = [f'<script type="importmap">{json.dumps({"imports": imports}, separators=(",", ":"))}</script>']
+    head += [f'<link rel="modulepreload" href="{marked(name)}">' for name in modules]
+    return re.sub(r'<script type="importmap">.*?</script>\n(<link rel="modulepreload"[^>]*>\n)*', "\n".join(head) + "\n", html)
 
 
 def main():
     old = HTML.read_text(encoding="utf-8")
     new = stamped(old)
-    if "--check" in sys.argv:
-        if new != old:
-            sys.exit("index.html: version marks of styles.css/app.js are out of date: python3 scripts/stamp_assets.py")
+    if new == old:
         print("index.html: version marks are up to date")
-        return
-    if new != old:
+    elif "--check" in sys.argv:
+        sys.exit("index.html: version marks are out of date: python3 scripts/stamp_assets.py")
+    else:
         HTML.write_text(new, encoding="utf-8")
         print("index.html: version marks updated")
-    else:
-        print("index.html: version marks are up to date")
 
 
 if __name__ == "__main__":

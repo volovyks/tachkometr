@@ -1,0 +1,847 @@
+/* The «Порівняння» tab: the ranking, the charts, the table. */
+.cmp thead th button.nm {
+  display: inline;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.cmp {
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  min-width: 100%;
+}
+.cmp th,
+.cmp td {
+  padding: 0.38rem 0.55rem;
+  text-align: right;
+  border-top: 1px solid var(--line);
+  white-space: nowrap;
+  vertical-align: top;
+}
+/* row names on one or two lines instead of four; the cars still scroll sideways under them */
+.cmp th:first-child,
+.cmp td:first-child {
+  text-align: left;
+  color: var(--muted);
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  white-space: normal;
+  background: var(--surface);
+  min-width: 7.4rem;
+  max-width: 8rem;
+  line-height: 1.3;
+}
+.cmp thead th {
+  border-top: 0;
+  vertical-align: bottom;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: normal;
+  max-width: 11rem;
+  min-width: 5.6rem;
+}
+.cmp thead th .cicon {
+  display: block;
+  margin: 0 0 0.25rem auto;
+}
+.cmp thead th small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+.cmp thead th .nm {
+  cursor: pointer;
+}
+.cmp td.best {
+  color: var(--good);
+  font-weight: 700;
+}
+.cmp td.txt {
+  white-space: normal;
+  text-align: right;
+  min-width: 5.6rem;
+}
+/* group headings of the detailed table stay at the left edge while the table scrolls sideways */
+.cmp tr.sec td {
+  color: var(--ink);
+  font-weight: 600;
+  background: transparent;
+  border-top: 2px solid var(--line);
+  padding-top: 0.7rem;
+  position: static;
+}
+.cmp tr.sec td > span {
+  position: sticky;
+  left: 0.9rem;
+}
+.cmp .lnm {
+  display: none;
+}
+.cmp .snm {
+  display: inline;
+}
+.viz {
+  grid-area: viz;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  position: static;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+}
+.viz .panel {
+  grid-column: auto;
+}
+.shareb {
+  border: 1px solid var(--accent);
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 34px;
+  padding: 0.3rem 0.8rem;
+  font-size: var(--fs-sm);
+}
+.shareb:hover {
+  filter: brightness(1.06);
+}
+.shareb .i {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+}
+.shareb .sn {
+  font-weight: 500;
+  opacity: 0.7;
+  font-size: var(--fs-sm);
+}
+.shareb .sn::before {
+  content: "· ";
+}
+.shareb .sn:empty {
+  display: none;
+}
+.shareb.done {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+}
+.shareb.done .sn {
+  display: none;
+}
+/* while the cars load, «Порівняння» shows the same placeholder rows as the catalogue instead of empty panels */
+.cmpskel {
+  display: none;
+}
+.booting .cmpskel {
+  display: block;
+}
+.booting #vizArea,
+.booting #cmpEmpty,
+.loadfail #vizArea,
+.loadfail #cmpEmpty {
+  display: none !important;
+}
+.rrow .rmx {
+  width: 32px;
+  height: 32px;
+  grid-area: rm;
+  align-self: start;
+}
+.rrow .nm {
+  -webkit-user-select: text;
+  user-select: text;
+  grid-area: name;
+  font-weight: 600;
+  line-height: 1.5;
+  min-width: 0;
+}
+/* a car in the ranking: name and cost on top, year and fuel under the name, then the bar and the price */
+.rrow {
+  display: grid;
+  gap: 0.1rem 0.75rem;
+  align-items: baseline;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "name amt rm" "bar bar bar" "diff diff diff";
+  padding: 0.45rem 0.4rem;
+}
+.rrow:hover {
+  border-color: var(--line);
+}
+.rrow.editing {
+  border-color: var(--line);
+  background: var(--surface);
+}
+.rrow .amt {
+  grid-area: amt;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+  justify-self: end;
+}
+.rrow .amt small {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: var(--fs-xs);
+  display: block;
+  margin-left: 0;
+}
+.rrow .rbar {
+  grid-area: bar;
+  display: flex;
+  height: 12px;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  margin: 0.3rem 0 0.1rem;
+}
+.rrow .rbar i {
+  display: block;
+  height: 100%;
+}
+.rrow .diff {
+  grid-area: diff;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+}
+.rrow .pr {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.rrow .nm .tag:not(:has(.fu)),
+.rrow .nm .tag.perf {
+  display: none;
+}
+.cmpwrap {
+  overflow-x: auto;
+  margin: 0 -0.2rem;
+  padding-bottom: 0.3rem;
+}
+.cmpwrap.cut {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 2.5rem);
+  mask-image: linear-gradient(to left, transparent, #000 2.5rem);
+}
+.rank {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0.8rem 0 0;
+  padding: 0 0.65rem;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.legend .muted {
+  color: var(--muted);
+}
+#cumLegend span {
+  font-variant-numeric: tabular-nums;
+}
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 0.5rem;
+}
+svg.chart {
+  touch-action: pan-y;
+}
+.chart text {
+  font-family: inherit;
+  fill: var(--muted);
+  font-size: 13px;
+}
+.chart .axis line,
+.chart .grid line {
+  stroke: var(--grid);
+}
+.chart .axis path {
+  stroke: var(--line);
+  fill: none;
+}
+.chart .lbl {
+  fill: var(--ink);
+  font-weight: 600;
+}
+.ownback {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+.cmpbar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.8rem 1.4rem;
+  padding: 0.2rem 0 0.2rem;
+}
+.cmpbar .cbg {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.cmpbar .cbl {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.cmpbar .segs button {
+  padding: 0.35rem 0.7rem;
+  min-width: 2.2rem;
+  font-size: var(--fs-sm);
+}
+.cmpbar .cbact {
+  margin-left: auto;
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+.cmpbar .linkb {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+/* years and kilometres: the label beside the buttons, one line each */
+.cmpbar .cbg:nth-child(1),
+.cmpbar .cbg:nth-child(2) {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+}
+.cmpbar .cbg:nth-child(1) .cbl,
+.cmpbar .cbg:nth-child(2) .cbl {
+  flex: none;
+  width: 4.2rem;
+  line-height: 1.25;
+}
+.cmpbar .cbg:nth-child(1) .segs button,
+.cmpbar .cbg:nth-child(2) .segs button {
+  flex: 1 1 0;
+  min-width: 0; /* equal shares, the number centred: with side padding «10» did not fit its share and slid to the right */
+  padding-inline: 0;
+}
+.cmpbar .cbg:nth-child(1) .segs,
+.cmpbar .cbg:nth-child(2) .segs {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+/* own mileage on the comparison: as wide as its number («12,5», «120») */
+.cmpbar .segs #kmOwn {
+  flex: 0 0 auto;
+  padding-inline: 0.55rem;
+}
+/* sharing one's list is the way the site spreads, so it is the one filled button on the comparison */
+.phead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  flex-wrap: wrap;
+}
+.phead h2 {
+  margin: 0;
+}
+/* the picture link above the ranking */
+.cmpimg {
+  margin: 0.55rem 0 0.4rem;
+  font-size: var(--fs-sm);
+}
+.cmpimg .linkb {
+  min-height: var(--tap-sm);
+  text-align: left;
+  font-size: inherit;
+  color: var(--accent);
+}
+#ctip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-chart-note);
+  pointer-events: none;
+  opacity: 0;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-pop);
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+}
+#ctip.show {
+  opacity: 1;
+}
+#ctip b {
+  font-weight: 650;
+}
+#ctip .tr {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 0.45rem;
+  align-items: center;
+  padding: 0.08rem 0;
+  color: var(--muted);
+}
+#ctip .tr.on {
+  color: var(--ink);
+  font-weight: 650;
+}
+#ctip .tr i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+#ctip .tr span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#ctip .tr em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+#ctip .tl {
+  color: var(--muted);
+  padding-left: calc(10px + 0.45rem);
+}
+#ctip .tmore {
+  color: var(--muted);
+  font-size: var(--fs-2xs);
+  margin-top: 0.2rem;
+}
+.xhair {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+svg.hovering .ln {
+  opacity: 0.28;
+}
+svg.hovering .ln.hi {
+  opacity: 1;
+  stroke-width: 3;
+}
+.radars {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.radars > button {
+  flex: 0 1 calc((100% - 1rem) / 3);
+  min-width: 120px;
+  max-width: 170px;
+}
+.radars button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.4rem 0.3rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+  cursor: pointer;
+  text-align: center;
+}
+.radars button:hover {
+  border-color: var(--muted);
+}
+.radars button[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.radars button small {
+  color: var(--muted);
+  font-size: var(--fs-2xs);
+}
+.radars svg {
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+}
+.radar-axis {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.radar-lbl {
+  fill: var(--muted);
+  font-size: 13px;
+}
+.radar-lbl.ring {
+  font-size: 12px;
+}
+/* the narrow radar is drawn in a 520-wide box and shown about 290px wide, so 22 here is about 12px on screen */
+#radarBig.narrow .radar-lbl {
+  font-size: 22px;
+}
+#radarBig {
+  max-width: 540px;
+  margin: 0.25rem auto 0;
+}
+.radar-pt {
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.ftog > .i.hi {
+  color: var(--accent);
+  margin-right: 0.5rem;
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.15em;
+}
+.ftog {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ftog::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.ftog .i.hi {
+  flex: none;
+}
+#pane-compare .legend {
+  justify-content: flex-start;
+  padding: 0;
+}
+#pane-compare .sub {
+  max-width: 80ch;
+}
+.cmpEmpty {
+  text-align: center;
+  background: var(--surface);
+  border: 1.5px dashed var(--field-border);
+  border-radius: var(--r-xl);
+  padding: 2.5rem 1.25rem 2.75rem;
+}
+.cmpEmpty .lot {
+  display: block;
+  width: min(260px, 80%);
+  height: auto;
+  margin: 0 auto 1.25rem;
+}
+.cmpEmpty .ejoke {
+  margin: 0 0 0.4rem;
+  color: var(--ink);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+.cmpEmpty .ehint {
+  margin: 0 auto 1.2rem;
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: var(--fs-md);
+}
+.cmpEmpty .btn {
+  padding: 0.55rem 1.1rem;
+  font-weight: 600;
+}
+/* adding a car is an empty place at the end of the list, so it reads as part of the list and needs no explaining.
+   Quiet (no gold), but readable at a glance: light text, a frame lighter than on fields, a faint fill */
+.addslot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0.5rem 0 0;
+  padding: 0.85rem;
+  border: 1.5px dashed var(--muted);
+  border-radius: var(--r-lg);
+  background: var(--track);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.addslot:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.addslot .i {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+/* long how-to-read notes live behind the "?" on a phone */
+.rpanel .fbody > .sub,
+#cumPanel .fbody > .sub {
+  display: none;
+}
+.cmpmore {
+  margin: -0.4rem 0 0.5rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+/* comparison sections fold under their heading: the whole heading row is the toggle, the "?" keeps its own tap */
+.fold > h2 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-lg);
+  margin: -0.35rem 0 0.35rem;
+}
+.fold > h2 .hq {
+  z-index: 1;
+}
+.fold > h2 > .chev {
+  margin-left: auto;
+  padding-left: 0.5rem;
+  width: 1.5em;
+  color: var(--muted);
+  transform: rotate(180deg);
+}
+.fold.shut > h2 > .chev {
+  transform: none;
+}
+.fold.shut > h2 {
+  margin-bottom: -0.35rem;
+}
+.fold.shut > .fbody {
+  display: none;
+}
+.fold {
+  scroll-margin-top: 4.5rem; /* the tabs stay on top of the page */
+}
+/* the short versions are for the folded state; opened, the charts say the same */
+.fold:not(.shut) > .csum,
+.fold:not(.shut) > .csy {
+  display: none;
+}
+.fold.shut > .csum {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.fclose {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: var(--tap-lg);
+  margin-top: 0.6rem;
+  font-size: var(--fs-sm);
+}
+.csy {
+  margin: 0.3rem 0 0.5rem;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.csum {
+  list-style: none;
+  max-width: 34rem;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  font-size: var(--fs-base);
+  font-variant-numeric: tabular-nums;
+}
+.csum li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.csum .chip {
+  flex: none;
+}
+.csum .csn {
+  flex: 1;
+  min-width: 0;
+}
+.csum b {
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rbar i {
+    transition: width var(--time-fast) ease;
+  }
+}
+@media (hover: hover) {
+  .ftog:hover .ftt {
+    color: var(--accent);
+  }
+}
+@media (max-width: 699px) {
+  .cmp {
+    font-size: var(--fs-xs);
+  }
+  .cmp th,
+  .cmp td {
+    padding: 0.35rem 0.4rem;
+  }
+  .cmp th:first-child,
+  .cmp td:first-child {
+    padding-left: 0.9rem;
+  }
+  .cmp thead th {
+    max-width: 7.6rem;
+    font-size: var(--fs-xs);
+  }
+  .viz {
+    gap: 0.9rem;
+  }
+  .shareb {
+    flex: none;
+    min-height: 34px;
+    padding: 0.3rem 0.7rem;
+    font-size: var(--fs-sm);
+  }
+  .shareb .sw,
+  .shareb .sn {
+    display: none;
+  }
+  .cmpwrap {
+    margin: 0 -0.9rem;
+    padding: 0 0.9rem 0.3rem 0;
+  }
+  .cmpbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 0.55rem 0.7rem;
+    padding: 0 0 0.2rem;
+  }
+  .cmpbar .cbg:nth-child(1),
+  .cmpbar .cbg:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+  .cmpbar .cbact {
+    grid-column: 1 / -1;
+    margin: 0;
+    justify-content: flex-end;
+  }
+  .cmpbar .cbg {
+    gap: 0.2rem;
+  }
+  .cmpbar .cbl {
+    font-size: var(--fs-2xs);
+  }
+  .cmpbar .segs button {
+    padding: 0.3rem 0.2rem;
+    min-height: var(--tap-sm);
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+  }
+  /* on a phone it stays a small button beside the heading: the list comes first, sharing is a step after it */
+  .phead {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+  .phead h2 {
+    min-width: 0;
+  }
+  .radars {
+    gap: 0.4rem;
+  }
+  .radars > button {
+    flex-basis: calc((100% - 0.8rem) / 3);
+    min-width: 0;
+  }
+  .radars button {
+    padding: 0.35rem 0.2rem 0.45rem;
+    font-size: var(--fs-2xs);
+  }
+  .radars svg {
+    max-width: 84px;
+  }
+  .radars button small {
+    font-size: var(--fs-2xs);
+  }
+  #pane-compare .legend {
+    justify-content: flex-start;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+  #pane-compare #segLegend {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+  #pane-compare .legend li {
+    align-items: flex-start;
+  }
+  #pane-compare .legend li .chip {
+    margin-top: 0.28em;
+  }
+}
+@media (max-width: 699px) and (pointer: coarse) {
+  .shareb {
+    min-height: var(--tap-lg);
+  }
+  .rrow .rmx {
+    width: var(--tap-md);
+    height: var(--tap-md);
+  }
+}
+@media (max-width: 374px) {
+  .shareb .sl {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 1px 1px);
+    white-space: nowrap;
+  }
+  .shareb {
+    padding: 0.3rem 0.55rem;
+  }
+  .shareb .i {
+    width: 1.2em;
+    height: 1.2em;
+  }
+}
+@media (min-width: 700px) {
+  .cmpbar .cbg:nth-child(1) .segs button,
+  .cmpbar .cbg:nth-child(2) .segs button {
+    min-width: 2.4rem;
+  }
+}

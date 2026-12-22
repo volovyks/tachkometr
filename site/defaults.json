@@ -17,7 +17,7 @@
     "kasko": 0,
     "parkMonth": 25
   },
-  "pricesNote": "Ціни станом на середину грудня 2026 року в Україні: А-95 близько 78 грн за літр, дизель 91, газ 58, домашня електрика 4,32 грн/кВт·год (зафіксовано до 30 квітня 2027), публічні швидкі зарядки близько 24 грн/кВт·год (середня ціна мереж за листопад 2026), за курсом близько 45,3 грн за долар.",
+  "pricesNote": "Ціни в Україні на 16 грудня 2026 року. За літр: А-95 78 грн, дизель 91 грн, газ 58 грн. За кВт·год: удома 4,32 грн (зафіксовано до 30 квітня 2027), на швидких станціях 24 грн (середня ціна мереж за листопад 2026).",
   "pricesUah": {
     "fuelPrice": 78,
     "dieselPrice": 91,
@@ -25,62 +25,38 @@
     "elecPrice": 4.32,
     "pubPrice": 24
   },
-  "builtIn": {
-    "rate": 4.5,
-    "swapIce": 500,
-    "swapEv": 1000,
-    "refKm": 15000,
-    "mileSens": 2,
-    "repMult": 0.85,
-    "depStep": 0,
-    "depFloor": 5,
-    "minValue": 400,
-    "gboCost": 550,
-    "gboUse": 20,
-    "newFirst": 16,
-    "nightFactor": 0.5,
-    "phevReal": 0.75,
-    "kaskoMini": 200,
-    "kaskoPct": 4.2,
-    "gboCostDI": 1100,
-    "gboService": 30,
-    "repGrow": 45,
-    "repGrowEv": 39,
-    "repPremium": 1.6,
-    "sellPct": 3,
-    "pensionPct": [
+  "pricesRemarks": {
+    "elecPrice": "зафіксовано до 30 квітня 2027",
+    "pubPrice": "середня ціна мереж за листопад 2026"
+  },
+  "tariffs": {
+    "depositPct": 4.5,
+    "buyingCost": 500,
+    "buyingCostEv": 1000,
+    "usualKm": 15000,
+    "mileageLossPct": 2,
+    "repairsFactor": 0.85,
+    "scrapValue": 400,
+    "lpgKitCost": 550,
+    "lpgExtraUsePct": 20,
+    "newCarLossPct": 16,
+    "nightPriceFactor": 0.5,
+    "phevRealFactor": 0.75,
+    "cascoMini": 200,
+    "cascoFullPct": 4.2,
+    "lpgKitCostDI": 1100,
+    "lpgKitService": 30,
+    "repairsGrowth": 45,
+    "repairsGrowthEv": 39,
+    "repairsPremiumFactor": 1.6,
+    "sellingPct": 3,
+    "pensionLevyPct": [
       3,
       4,
       5
     ],
-    "evExtra": 18,
-    "dieselReal": 12
-  },
-  "law": {
-    "note": "Суми з законів у гривнях. Сайт бере рядок byYear для поточного року (або найближчий попередній), тож нові суми вмикаються самі 1 січня. livingWageUah — прожитковий мінімум для працездатних осіб на 1 січня (пенсійний збір: 3% до 165 ПМ, 4% до 290 ПМ, 5% понад); minWageUah — мінімальна зарплата на 1 січня (поріг переліку податку на розкіш: 375 мінімалок). luxListYear — рік переліку Мінекономіки, з якого заповнено lux_tax_max_age (data/catalog/lux_tax_YYYY.csv).",
-    "luxListYear": 2026,
-    "luxTaxUah": 25000,
-    "pensionLivingWages": [
-      165,
-      290
-    ],
-    "byYear": {
-      "2026": {
-        "livingWageUah": 3328,
-        "minWageUah": 8647
-      },
-      "2027": {
-        "livingWageUah": 3691,
-        "minWageUah": 9546
-      }
-    }
-  },
-  "estimateRules": {
-    "insurance": {
-      "base": 50,
-      "baseEv": 50,
-      "pricePer": 400
-    },
+    "evExtraUsePct": 18,
+    "dieselExtraUsePct": 12,
     "servicing": {
       "small": 180,
       "compact": 220,
@@ -117,12 +93,6 @@
         "DS"
       ]
     },
-    "tyres": {
-      "base": 150,
-      "baseEv": 190,
-      "pricePer": 200,
-      "suvExtra": 30
-    },
     "osagoUah": {
       "uptoCc1600": 3100,
       "uptoCc2000": 3500,
@@ -131,53 +101,25 @@
       "ev": 3100
     }
   },
-  "previousStarred": [
-    "stelvio",
-    "renegade",
-    "500e",
-    "qashqai-23",
-    "qashqai-new",
-    "accord08",
-    "bmw3-20",
-    "bmw3-09",
-    "ioniq5-22",
-    "ioniq5-23",
-    "cx5",
-    "ev6",
-    "tucson-h",
-    "nx300h",
-    "gv70",
-    "gv60",
-    "q4etron",
-    "polestar2",
-    "polestar2-23",
-    "polestar3",
-    "xc40-ev",
-    "corsair",
-    "rdx",
-    "santafe-h",
-    "nx350h",
-    "cx60-phev",
-    "ipace",
-    "disco-sport",
-    "velar",
-    "defender",
-    "r1t",
-    "r1s",
-    "lightning",
-    "ev9",
-    "blazer-ev",
-    "equinox-ev",
-    "solterra",
-    "renegade-4xe",
-    "renegade-lat",
-    "renegade-23",
-    "renegade-19",
-    "avenger-ev",
-    "avenger-4xe",
-    "compass-4xe"
-  ],
-  "previousStarredNote": "Cars starred by default before 16 Dec 2026. Browsers that saved state before then keep these stars.",
+  "law": {
+    "note": "Суми з законів у гривнях. Сайт бере рядок byYear для поточного року (або найближчий попередній), тож нові суми вмикаються самі 1 січня. livingWageUah — прожитковий мінімум для працездатних осіб на 1 січня (пенсійний збір: 3% до 165 ПМ, 4% до 290 ПМ, 5% понад); minWageUah — мінімальна зарплата на 1 січня (поріг переліку податку на розкіш: 375 мінімалок). luxListYear — рік переліку Мінекономіки, з якого заповнено lux_tax_max_age (data/catalog/lux_tax_YYYY.csv).",
+    "luxListYear": 2026,
+    "luxTaxUah": 25000,
+    "pensionLivingWages": [
+      165,
+      290
+    ],
+    "byYear": {
+      "2026": {
+        "livingWageUah": 3328,
+        "minWageUah": 8647
+      },
+      "2027": {
+        "livingWageUah": 3691,
+        "minWageUah": 9546
+      }
+    }
+  },
   "currency": {
     "default": "UAH",
     "rates": {

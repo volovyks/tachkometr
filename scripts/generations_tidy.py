@@ -14,214 +14,214 @@
    Ypsilon Elettrica does not share RIA generations with Ypsilon.
 """
 
-import csv
 import re
 import sys
 from collections import defaultdict
-from pathlib import Path
+from typing import NamedTuple
 
-ROOT = Path(__file__).resolve().parent.parent
-CAT = ROOT / "data" / "catalog"
-NOW = 2026
-TAG = "мало даних"
-ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10, "XI": 11, "XII": 12, "XIII": 13, "XIV": 14, "XV": 15}
-FL = re.compile(r"\s*(,\s*рестайлінг|\((?:\d+(?:st|nd|rd|th)\s+)?FL\)|\bLCI\b|\bрестайлінг\b)", re.I)
+import site_defaults
+from catalog import CATALOG, LOW_DATA, RIA, RIA_SOURCE, ROMAN, join_ids, read_csv, read_index, split_ids, to_int, write_csv
 
-
-def read(n):
-    with open(CAT / n, encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+REFERENCE_YEAR = site_defaults.reference_year()
+FACELIFT = re.compile(r"\s*(,\s*рестайлінг|\((?:\d+(?:st|nd|rd|th)\s+)?FL\)|\bLCI\b|\bрестайлінг\b)", re.I)
+NUMBERED = re.compile(r"^(?P<prefix>.*?)\s*(?P<number>[IVX]+|\d+)(?:-го)?\s+покоління\s*(?P<rest>.*)$")
+OUTLANDER, OUTLANDER_SPORT, YPSILON_ELETTRICA = "mitsubishi-outlander", "mitsubishi-outlander-sport", "lancia-ypsilon-elettrica"
+TABLES = ("models", "generations", "engines", "ownership", "years")
 
 
-def write(n, rows, fields):
-    with open(CAT / n, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
+class Name(NamedTuple):
+    prefix: str
+    number: int  # 0 when the name has none
+    code: str
+    is_facelift: bool
+
+    @classmethod
+    def parse(cls, label):
+        label = label.replace("поколiння", "покоління").replace("І", "I")  # Cyrillic І -> Latin I
+        is_facelift = bool(FACELIFT.search(label))
+        label = FACELIFT.sub("", label).strip(" ,/")
+        match = NUMBERED.match(label)
+        if not match:
+            return cls("", 0, label.strip(" ,/()"), is_facelift)
+        number = match["number"]
+        code = re.sub(r"^[/(]\s*|\s*\)$", "", match["rest"].strip(" ,")).strip(" ,/()")
+        return cls(match["prefix"].strip(), int(number) if number.isdigit() else ROMAN.get(number, 0), code, is_facelift)
+
+    def label(self, code_only):
+        if self.number and not (code_only and self.code):
+            text = f"{self.number}-го покоління" + (f" ({self.code})" if self.code else "")
+        else:
+            text = self.code
+        return " ".join(x for x in (self.prefix, text) if x)
 
 
-def num(v, d=0):
-    try:
-        return int(float(v))
-    except (TypeError, ValueError):
-        return d
+def made_years(generation):
+    """(first year, last year)"""
+    return to_int(generation["year_from"]), to_int(generation["year_to"]) or REFERENCE_YEAR
 
 
-def parse(label):
-    """-> (prefix, number, code, is_facelift)"""
-    s = label.replace("поколiння", "покоління").replace("І", "I")  # Cyrillic І -> Latin I
-    fl = bool(FL.search(s))
-    s = FL.sub("", s).strip(" ,/")
-    m = re.match(r"^(?P<pre>.*?)\s*(?P<n>[IVX]+|\d+)(?:-го)?\s+покоління\s*(?P<rest>.*)$", s)
-    if not m:
-        return "", 0, s.strip(" ,/()"), fl
-    n = ROMAN.get(m.group("n"), 0) or num(m.group("n"))
-    rest = m.group("rest").strip(" ,")
-    code = re.sub(r"^[/(]\s*|\s*\)$", "", rest).strip(" ,/()")
-    return m.group("pre").strip(), n, code, fl
+def are_adjacent(a, b):
+    (a_first, a_last), (b_first, b_last) = made_years(a), made_years(b)
+    return a_first <= b_last + 1 and b_first <= a_last + 1
 
 
-def label_of(pre, n, code, code_only):
-    if n and not (code_only and code):
-        out = f"{n}-го покоління" + (f" ({code})" if code else "")
-    else:
-        out = code
-    return " ".join(x for x in (pre, out) if x)
+# ---- --prune ----
+
+
+def belongs_elsewhere(ria_generation, first, last):
+    ria_first, ria_last = made_years(ria_generation)
+    shared = min(last, ria_last) - max(first, ria_first) + 1
+    return ria_first < first and shared / (ria_last - ria_first + 1) < 0.5
 
 
 def prune():
-    gens = read("generations.csv")
-    rg = {g["ria_generation_id"]: g for g in read("ria/ria_generations.csv")}
-    dropped = 0
-    for g in gens:
-        a, b = num(g["year_from"]), num(g["year_to"]) or NOW
-        if b - a + 1 < 4:
-            continue  # our narrow (one or two year) generations are not judged
-        keep = []
-        for x in [x for x in g["ria_generation_ids"].split(";") if x]:
-            r = rg.get(x)
-            if r:
-                ra, rb = num(r["year_from"]), num(r["year_to"]) or NOW
-                if ra < a and (min(b, rb) - max(a, ra) + 1) / (rb - ra + 1) < 0.5:
-                    dropped += 1
-                    continue
-            keep.append(x)
-        g["ria_generation_ids"] = ";".join(keep)
-    # Ypsilon Elettrica does not share RIA ids with Ypsilon: all RIA generations belong to Ypsilon
-    for m in (models := read("models.csv")):
-        if m["model_key"] == "lancia-ypsilon-elettrica":
-            m["ria_model_id"] = ""
-    write("models.csv", models, list(models[0]))
-    for g in gens:
-        if g["model_key"] == "lancia-ypsilon-elettrica":
-            g["ria_generation_ids"] = ""
-    write("generations.csv", gens, list(gens[0]))
-    print(f"unlinked foreign RIA generations: {dropped}")
+    generations = read_csv(CATALOG / "generations.csv")
+    ria_generations = read_index(RIA / "ria_generations.csv", "ria_generation_id")
+    unlinked = 0
+    for generation in generations:
+        first, last = made_years(generation)
+        if last - first < 3:
+            continue  # our narrow (up to three years) generations are not judged
+        ids = split_ids(generation["ria_generation_ids"])
+        keep = [x for x in ids if x not in ria_generations or not belongs_elsewhere(ria_generations[x], first, last)]
+        unlinked += len(ids) - len(keep)
+        generation["ria_generation_ids"] = ";".join(keep)
+    # all RIA generations of the model belong to the plain Ypsilon
+    models = read_csv(CATALOG / "models.csv")
+    for row, field in [(m, "ria_model_id") for m in models] + [(g, "ria_generation_ids") for g in generations]:
+        if row["model_key"] == YPSILON_ELETTRICA:
+            row[field] = ""
+    write_csv(CATALOG / "models.csv", models)
+    write_csv(CATALOG / "generations.csv", generations)
+    print(f"unlinked foreign RIA generations: {unlinked}")
+
+
+# ---- names and merges ----
+
+
+def fix_outlander(models, generations):
+    if not any(model["model_key"] == OUTLANDER_SPORT for model in models):
+        row = dict.fromkeys(models[0], "")
+        models.append(row | {"model_key": OUTLANDER_SPORT, "brand": "Mitsubishi", "model": "Outlander Sport", "ria_model_id": "60035"})
+    for generation in generations:
+        if generation["model_key"] == OUTLANDER and generation["generation"].startswith("Sport"):
+            generation["model_key"] = OUTLANDER_SPORT
+            generation["generation"] = generation["generation"].removeprefix("Sport").strip()
+        if generation["model_key"] == OUTLANDER and generation["generation"].startswith("XL"):
+            generation["generation"] = "2-го покоління"
+        if generation["generation_id"] == "mitsubishi-outlander-i-pokolenie":
+            generation["year_to"] = "2006"
+
+
+def ypsilon_copies(generations, engines, years):
+    """Ypsilon Elettrica generations before 2024 are copies of Ypsilon with no cars of their own."""
+    on_site = {year["engine_id"] for year in years}
+    with_cars = {e["generation_id"] for e in engines if e["engine_id"] in on_site and e["source"] != RIA_SOURCE}
+    return {
+        g["generation_id"] for g in generations if g["model_key"] == YPSILON_ELETTRICA and to_int(g["year_from"]) < 2024 and g["generation_id"] not in with_cars
+    }
+
+
+class GenerationMerger:
+    """Merges the generations of one model that are the same one: the same code (RIA and we sometimes count generations
+    differently: Ypsilon "IV покоління/846" = our "3-го покоління (846)"), or a facelift and its main generation (the same number).
+    Only generations adjacent in years."""
+
+    def __init__(self, generations_by_hand):
+        self.by_hand = generations_by_hand
+        self.merged_into = {}  # generation_id -> generation_id
+
+    def merge_model(self, generations):
+        names = {g["generation_id"]: Name.parse(g["generation"]) for g in generations}
+        code_only = sum(not name.number and bool(name.code) for name in names.values()) * 2 > len(generations)
+        for part in ("code", "number"):
+            groups = defaultdict(list)
+            for generation in generations:
+                name = names[generation["generation_id"]]
+                if generation["generation_id"] not in self.merged_into and getattr(name, part):
+                    groups[name.prefix, getattr(name, part)].append(generation)
+            for same in groups.values():
+                self.merge_group(same, names)
+        for generation in generations:
+            generation["generation"] = names[generation["generation_id"]].label(code_only)
+
+    def merge_group(self, same, names):
+        def rank(generation):
+            """The base is our generation (with engines entered by hand), then the main one and not a facelift, then the earlier one."""
+            gid = generation["generation_id"]
+            return gid not in self.by_hand, names[gid].is_facelift, LOW_DATA in generation["tags"], to_int(generation["year_from"])
+
+        def fits(base, generation):
+            codes = {names[g["generation_id"]].code for g in (base, generation)} - {""}
+            return are_adjacent(base, generation) and len(codes) < 2  # different codes (843 and 846) are different generations
+
+        bases = []
+        for generation in sorted(same, key=rank):
+            base = next((b for b in bases if fits(b, generation)), None)
+            if base:
+                self.absorb(base, generation, names)
+            else:
+                bases.append(generation)
+
+    def absorb(self, base, generation, names):
+        base_id, gid = base["generation_id"], generation["generation_id"]
+        self.merged_into[gid] = base_id
+        base["year_from"] = str(min(to_int(base["year_from"]) or 9999, to_int(generation["year_from"]) or 9999))
+        ends = [base["year_to"], generation["year_to"]]
+        base["year_to"] = "" if "" in ends else str(max(map(to_int, ends)))
+        ids = split_ids(base["ria_generation_ids"]) + split_ids(generation["ria_generation_ids"])
+        base["ria_generation_ids"] = ";".join(dict.fromkeys(ids))
+        if LOW_DATA not in generation["tags"]:
+            base["tags"] = ";".join(tag for tag in split_ids(base["tags"]) if tag != LOW_DATA)
+        if not names[base_id].code:
+            names[base_id] = names[base_id]._replace(code=names[gid].code)
+
+    def final_id(self, gid):
+        while gid in self.merged_into:
+            gid = self.merged_into[gid]
+        return gid
+
+
+def merge_ria_engines(engines):
+    """Identical RIA engines in one generation become one. Returns the ids of the engines that are gone."""
+    seen, gone = {}, set()
+    for engine in engines:
+        if engine["source"] != RIA_SOURCE:
+            continue
+        first = seen.setdefault((engine["generation_id"], engine["fuel"], engine["modification"].lower()), engine)
+        if first is not engine:
+            first["ria_modification_ids"] = join_ids(split_ids(first["ria_modification_ids"]) + split_ids(engine["ria_modification_ids"]))
+            gone.add(engine["engine_id"])
+    return gone
 
 
 def tidy():
-    models, gens, engines = read("models.csv"), read("generations.csv"), read("engines.csv")
-    years = read("years.csv")
-    eng_with_years = {y["engine_id"] for y in years}
+    tables = {name: read_csv(CATALOG / f"{name}.csv") for name in TABLES}
 
-    # 4. manual model fixes
-    if not any(m["model_key"] == "mitsubishi-outlander-sport" for m in models):
-        models.append(
-            {
-                **{k: "" for k in models[0]},
-                "model_key": "mitsubishi-outlander-sport",
-                "brand": "Mitsubishi",
-                "model": "Outlander Sport",
-                "ria_model_id": "60035",
-            }
-        )
-    for g in gens:
-        if g["model_key"] == "mitsubishi-outlander" and g["generation"].startswith("Sport"):
-            g["model_key"] = "mitsubishi-outlander-sport"
-            g["generation"] = g["generation"][len("Sport") :].strip()
-        if g["model_key"] == "mitsubishi-outlander" and g["generation"].startswith("XL"):
-            g["generation"] = "2-го покоління"
-        if g["generation_id"] == "mitsubishi-outlander-i-pokolenie":
-            g["year_to"] = "2006"
-    # Ypsilon Elettrica generations before 2024 are copies of Ypsilon with no cars of their own
-    drop_gens = {
-        g["generation_id"]
-        for g in gens
-        if g["model_key"] == "lancia-ypsilon-elettrica"
-        and num(g["year_from"]) < 2024
-        and not any(e["generation_id"] == g["generation_id"] and e["engine_id"] in eng_with_years and e.get("source") != "ria" for e in engines)
-    }
-    gens = [g for g in gens if g["generation_id"] not in drop_gens]
-    engines = [e for e in engines if e["generation_id"] not in drop_gens]
+    def drop(name, field, values):
+        tables[name] = [row for row in tables[name] if row[field] not in values]
 
-    # 1. parse names
+    fix_outlander(tables["models"], tables["generations"])
+    copies = ypsilon_copies(tables["generations"], tables["engines"], tables["years"])
+    drop("generations", "generation_id", copies)
+    drop("engines", "generation_id", copies)
+
     by_model = defaultdict(list)
-    for g in gens:
-        by_model[g["model_key"]].append(g)
-    renamed, merged = {}, 0
+    for generation in tables["generations"]:
+        by_model[generation["model_key"]].append(generation)
+    merger = GenerationMerger({engine["generation_id"] for engine in tables["engines"] if engine["source"] != RIA_SOURCE})
+    for generations in by_model.values():
+        merger.merge_model(generations)
+    drop("generations", "generation_id", merger.merged_into)
+    for engine in tables["engines"]:
+        engine["generation_id"] = merger.final_id(engine["generation_id"])
 
-    def absorb(base, g):
-        nonlocal merged
-        renamed[g["generation_id"]] = base["generation_id"]
-        base["year_from"] = str(min(num(base["year_from"]) or 9999, num(g["year_from"]) or 9999))
-        ends = [base["year_to"], g["year_to"]]
-        base["year_to"] = "" if "" in ends else str(max(num(x) for x in ends))
-        ids = [x for x in (base["ria_generation_ids"] + ";" + g["ria_generation_ids"]).split(";") if x]
-        base["ria_generation_ids"] = ";".join(dict.fromkeys(ids))
-        if TAG not in g["tags"]:
-            base["tags"] = ";".join(t for t in base["tags"].split(";") if t and t != TAG)
-        if not base["_p"][2] and g["_p"][2]:
-            base["_p"] = (base["_p"][0], base["_p"][1], g["_p"][2], base["_p"][3])
-        merged += 1
-
-    def adjacent(a, b):
-        aa, ab = num(a["year_from"]), num(a["year_to"]) or NOW
-        ba, bb = num(b["year_from"]), num(b["year_to"]) or NOW
-        return not (aa > bb + 1 or ba > ab + 1)
-
-    ours = {e["generation_id"] for e in engines if e.get("source") != "ria"}
-    for mk, gs in by_model.items():
-        for g in gs:
-            g["_p"] = parse(g["generation"])
-        code_only = sum(1 for g in gs if not g["_p"][1] and g["_p"][2]) * 2 > len(gs)
-        # 2. merge: first the same code (RIA and we sometimes count generations differently: Ypsilon
-        # "IV покоління/846" = our "3-го покоління (846)"), then a facelift with its main generation (same number).
-        # Only generations adjacent in years.
-        for keyf in (lambda g: f"{g['_p'][0]}|{g['_p'][2]}" if g["_p"][2] else "", lambda g: f"{g['_p'][0]}|{g['_p'][1]}" if g["_p"][1] else ""):
-            alive = [g for g in gs if g["generation_id"] not in renamed]
-            groups = defaultdict(list)
-            for g in alive:
-                if keyf(g):
-                    groups[keyf(g)].append(g)
-            for grp in groups.values():
-                # the base is our generation (with manual engines), then the non-facelift one, then the earlier one
-                grp.sort(key=lambda g: (g["generation_id"] not in ours, g["_p"][3], TAG in g["tags"], num(g["year_from"])))
-                bases = []
-                for g in grp:
-                    # different codes (843 and 846) are different generations, even with the same number
-                    base = next((b for b in bases if adjacent(b, g) and not (b["_p"][2] and g["_p"][2] and b["_p"][2] != g["_p"][2])), None)
-                    if base:
-                        absorb(base, g)
-                    else:
-                        bases.append(g)
-        for g in gs:
-            pre, n, code, fl = g["_p"]
-            g["generation"] = label_of(pre, n, code, code_only)
-    gens = [g for g in gens if g["generation_id"] not in renamed]
-
-    def final(gid):
-        while gid in renamed:
-            gid = renamed[gid]
-        return gid
-
-    for e in engines:
-        e["generation_id"] = final(e["generation_id"])
-
-    # identical RIA engines in one generation -> one
-    seen, gone = {}, {}
-    for e in engines:
-        if e.get("source") != "ria":
-            continue
-        k = (e["generation_id"], e["fuel"], e["modification"].lower())
-        if k in seen:
-            t = seen[k]
-            ids = [x for x in (t["ria_modification_ids"] + ";" + e["ria_modification_ids"]).split(";") if x]
-            t["ria_modification_ids"] = ";".join(sorted(set(ids), key=int))
-            gone[e["engine_id"]] = t["engine_id"]
-        else:
-            seen[k] = e
-    engines = [e for e in engines if e["engine_id"] not in gone]
-    own = [o for o in read("ownership.csv") if o["engine_id"] not in gone]
-    ys = [y for y in years if y["engine_id"] not in gone]
-
-    for g in gens:
-        g.pop("_p", None)
-    write("models.csv", models, list(models[0]))
-    write("generations.csv", gens, list(gens[0]))
-    write("engines.csv", engines, list(engines[0]))
-    write("ownership.csv", own, list(own[0]))
-    write("years.csv", ys, list(years[0]))
-    print(f"generations merged: {merged}, Ypsilon Elettrica copies removed: {len(drop_gens)}, RIA engines merged: {len(gone)}")
+    gone = merge_ria_engines(tables["engines"])
+    for name in ("engines", "ownership", "years"):
+        drop(name, "engine_id", gone)
+    for name, rows in tables.items():
+        write_csv(CATALOG / f"{name}.csv", rows)
+    print(f"generations merged: {len(merger.merged_into)}, Ypsilon Elettrica copies removed: {len(copies)}, RIA engines merged: {len(gone)}")
 
 
 if __name__ == "__main__":

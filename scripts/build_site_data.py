@@ -6,19 +6,23 @@ cars.csv stays the file people edit; cars.min.json is built from it and must not
   python3 scripts/build_site_data.py           # writes cars.min.json
   python3 scripts/build_site_data.py --check   # exits 1 if cars.min.json is missing or out of date
 
-The packing is lossless: app.js turns the file back into exactly the rows of cars.csv.
+The packing is lossless: site/js/data/cars.js turns the file back into exactly the rows of cars.csv.
   * columns are stored one after another instead of row by row, so gzip finds the repeats;
   * a number is written as a JSON number only when JavaScript's String() gives the same text back;
   * a column with few distinct values is stored as a dictionary plus indexes;
   * "name" is left out where it equals "<brand> <model> <modification> (<generation>)", the rule
-    app.js uses to rebuild it.
+    site/js/data/cars.js uses to rebuild it.
 """
 
-import csv, hashlib, io, json, re, sys
-from pathlib import Path
+import csv
+import hashlib
+import io
+import json
+import re
+import sys
 
-ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"  # the files the site serves
+from catalog import SITE
+
 SRC, OUT = SITE / "cars.csv", SITE / "cars.min.json"
 NUM = re.compile(r"-?(0|[1-9]\d{0,14})(\.\d{0,8}[1-9])?")
 
@@ -57,16 +61,20 @@ def build():
     return json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
-def main():
+def write():
     data = build()
+    OUT.write_text(data, encoding="utf-8")
+    print(f"wrote {OUT.name}: {len(data.encode()) // 1024} KB")
+
+
+def main():
     if "--check" in sys.argv:
-        if not OUT.exists() or OUT.read_text(encoding="utf-8") != data:
+        if not OUT.exists() or OUT.read_text(encoding="utf-8") != build():
             print("cars.min.json is out of date: run python3 scripts/build_site_data.py", file=sys.stderr)
             sys.exit(1)
         print("cars.min.json is up to date")
         return
-    OUT.write_text(data, encoding="utf-8")
-    print(f"wrote {OUT.name}: {len(data.encode()) // 1024} KB")
+    write()
 
 
 if __name__ == "__main__":

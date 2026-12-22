@@ -1,6 +1,5 @@
 // General: tabs and address, logo, screen width, fallback paths for loading data.
-"use strict";
-const { test, expect, openApp, goTab, expectNoSideScroll, pickCars, savedWith } = require("./helpers");
+import { test, expect, openApp, goTab, expectNoSideScroll, pickCars, savedWith } from "./helpers.js";
 
 test.describe("tabs and address", () => {
   test("every tab has its own address, and it opens from a link", async ({ page }) => {
@@ -38,25 +37,22 @@ test.describe("data loading", () => {
   test("if cars.min.json is unavailable, the site takes cars.csv", async ({ page }) => {
     await page.route("**/cars.min.json", (r) => r.fulfill({ status: 404, body: "" }));
     await openApp(page);
-    await expect(page.locator("#dataStatus")).toBeHidden();
+    await expect(page.locator("#restList .loaderr")).toHaveCount(0);
     await expect(page.locator("#carList li.mrow").first()).toBeVisible();
   });
 
-  test("if defaults.json is unavailable, the site runs on built-in values and says so", async ({ page }) => {
-    await page.route("**/defaults.json", (r) => r.fulfill({ status: 500, body: "" }));
-    await openApp(page);
-    await expect(page.locator("#dataStatus")).toBeVisible();
-    await expect(page.locator("#dataStatus")).toContainText("вбудовані значення");
-    await expect(page.locator("#carList li.mrow").first()).toBeVisible();
-  });
-
-  test("if the car table did not load, the site explains what happened", async ({ page }) => {
-    await page.route(/cars\.(min\.json|csv)/, (r) => r.fulfill({ status: 503, body: "" }));
-    await openApp(page, { wait: "none" });
-    // catalog and comparison both say the same and offer one action (docs/ux.md, section 6)
-    const err = page.locator("#restList .loaderr");
-    await expect(err).toContainText("Не вдалося завантажити таблицю авто");
-    await expect(err.getByRole("button", { name: "Спробувати ще раз" })).toBeVisible();
-    await expect(page.locator("#pane-compare .loaderr")).toContainText("Не вдалося завантажити таблицю авто");
-  });
+  // without the usual settings every sum would be wrong, so they are needed as much as the cars
+  for (const [what, file] of [
+    ["the car table", /cars\.(min\.json|csv)/],
+    ["the usual settings", /defaults\.json/]
+  ])
+    test(`if ${what} did not load, the site explains what happened`, async ({ page }) => {
+      await page.route(file, (r) => r.fulfill({ status: 503, body: "" }));
+      await openApp(page, { wait: "none" });
+      // catalog and comparison both say the same and offer one action (docs/ux.md, section 6)
+      const err = page.locator("#restList .loaderr");
+      await expect(err).toContainText("Не вдалося завантажити таблицю авто");
+      await expect(err.getByRole("button", { name: "Спробувати ще раз" })).toBeVisible();
+      await expect(page.locator("#pane-compare .loaderr")).toContainText("Не вдалося завантажити таблицю авто");
+    });
 });

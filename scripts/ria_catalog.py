@@ -2,28 +2,34 @@
 """Collects the AUTO.RIA catalog for the brands in data/catalog/brands.csv:
 brand -> models -> generations -> modifications (only for generations made after --since).
 
-The key comes from the RIA_API_KEY environment variable. Every response is cached
-(by default in /mnt/project-files/ria-cache/catalog/, variable RIA_CACHE),
+The key comes from the RIA_API_KEY environment variable. Every response is cached in catalog/ of the RIA_CACHE folder,
 so a repeated run picks up where it stopped and does not spend the quota twice.
 
   python3 scripts/ria_catalog.py --per-hour 1500 --budget 3000 --max-minutes 9
   python3 scripts/ria_catalog.py --offline     # only rebuild the CSVs from the cache
+  python3 scripts/ria_catalog.py --reparse     # only read the modification names in ria_modifications.csv again
 
 Result: data/catalog/ria/{ria_models,ria_generations,ria_modifications}.csv
 and ria_brand_id filled in data/catalog/brands.csv.
 """
 
-import argparse, csv, json, os, re, sys, time, urllib.request, urllib.error
+import argparse
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-CAT = ROOT / "data" / "catalog"
-OUT = CAT / "ria"
-CACHE = Path(os.environ.get("RIA_CACHE", "/mnt/project-files/ria-cache/catalog"))
-USAGE = CACHE.parent / "_usage.log"
-BASE = "https://developers.ria.com"
+from catalog import CATALOG, LOOKALIKE, RIA, RIA_CACHE, SINCE, read_csv, to_float, to_int, write_csv
+
+CACHE = RIA_CACHE / "catalog"
+USAGE_LOG = RIA_CACHE / "_usage.log"
+API = "https://developers.ria.com"
+MODIFICATIONS = RIA / "ria_modifications.csv"
 
 # our brand names -> AUTO.RIA names, where they differ
 BRAND_ALIASES = {
@@ -41,71 +47,64 @@ BRAND_ALIASES = {
 }
 
 
-class Stop(Exception):
-    pass
+class LimitError(Exception):
+    """A limit is reached: what was already fetched stays in the cache, and the next run continues from there."""
 
 
 class Client:
+    """AUTO.RIA requests with a cache and limits."""
+
     def __init__(self, key, budget, per_hour, deadline, offline):
         self.key, self.budget, self.per_hour, self.deadline, self.offline = key, budget, per_hour, deadline, offline
-        self.used, self.stamps = 0, []
+        self.used, self.last_request = 0, 0.0
 
     def get(self, name, path):
-        f = CACHE / f"{name}.json"
-        if f.exists():
-            return json.loads(f.read_text())
+        """The answer as JSON; [] when AUTO.RIA has nothing there, or offline without a cached copy."""
+        cached = CACHE / f"{name}.json"
+        if cached.exists():
+            return json.loads(cached.read_text())
         if self.offline:
-            return None
+            return []
         if self.used >= self.budget:
-            raise Stop("the run budget is used up")
+            raise LimitError("the run budget is used up")
         if time.time() > self.deadline:
-            raise Stop("the run time is used up")
-        now = time.time()
-        self.stamps = [t for t in self.stamps if now - t < 3600]
-        if len(self.stamps) >= self.per_hour:
-            raise Stop("this run's hourly limit")
-        # even pace: no faster than per_hour per hour
-        if self.stamps:
-            gap = 3600 / self.per_hour - (now - self.stamps[-1])
-            if gap > 0:
-                time.sleep(gap)
-        sep = "&" if "?" in path else "?"
-        started = time.time()
-        for attempt in range(3):
-            try:
-                with urllib.request.urlopen(f"{BASE}/{path}{sep}api_key={self.key}", timeout=30) as r:
-                    data = json.load(r)
-                code = 200
-                break
-            except urllib.error.HTTPError as e:
-                code = e.code
-                self._log(name, code)
-                if e.code == 429:
-                    raise Stop("429: RIA limit")
-                if e.code == 404:
-                    data = []
-                    break
-                if attempt == 2:
-                    raise
-                time.sleep(5)
-            except (urllib.error.URLError, TimeoutError):
-                if attempt == 2:
-                    raise
-                time.sleep(5)
+            raise LimitError("the run time is used up")
+        time.sleep(max(0, self.last_request + 3600 / self.per_hour - time.time()))
+        self.last_request = time.time()
+        data = self.request(name, path)
         self.used += 1
-        self.stamps.append(started)
-        self._log(name, code)
         CACHE.mkdir(parents=True, exist_ok=True)
-        f.write_text(json.dumps(data, ensure_ascii=False))
+        cached.write_text(json.dumps(data, ensure_ascii=False))
         return data
 
-    def _log(self, name, code):
-        with open(USAGE, "a") as u:
-            u.write(f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ} build-db {name} HTTP {code}\n")
+    def request(self, name, path):
+        for last_try in (False, False, True):
+            try:
+                with urllib.request.urlopen(f"{API}/{path}?api_key={self.key}", timeout=30) as reply:
+                    data = json.load(reply)
+                self.log(name, 200)
+                return data
+            except urllib.error.HTTPError as error:
+                self.log(name, error.code)
+                if error.code == 429:
+                    raise LimitError("429: RIA limit") from error
+                if error.code == 404:
+                    return []
+                if last_try:
+                    raise
+            except (urllib.error.URLError, TimeoutError):
+                if last_try:
+                    raise
+            time.sleep(5)
+
+    @staticmethod
+    def log(name, code):
+        USAGE_LOG.parent.mkdir(parents=True, exist_ok=True)
+        with open(USAGE_LOG, "a") as f:
+            f.write(f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ} build-db {name} HTTP {code}\n")
 
 
 # ---- parsing modification names ---------------------------------------------
-LOOKALIKE = str.maketrans("АВЕКМНОРСТХаеорсхі", "ABEKMHOPCTXaeopcxi")
 GEARBOX = [
     (r"\b(DSG|S[- ]?tronic|PDK|DCT|EDC|Powershift|AMT|ETG|MMT|SMG|робот)\b", "robot"),
     (r"\b(CVT|e-CVT|Multitronic|Xtronic|Lineartronic|варіатор)\b", "cvt"),
@@ -138,159 +137,161 @@ FUEL = [
 ]
 
 
-def parse_mod(name):
-    n = name.translate(LOOKALIKE)
-    out = {"engine_l": "", "power_hp": "", "fuel_guess": "", "gearbox": "", "drive": ""}
-    m = re.search(r"(?<![\d.])(\d\.\d)(?!\d)", n)
-    if m:
-        out["engine_l"] = m.group(1)
-    m = re.search(r"\((\d+)(?:\+\d+)*\s*([кk]\.?\s*[сc]|hp|л\.?\s*[сc])", n, re.I)  # "(211+82 к.с.)": combustion engine
-    if m:
-        out["power_hp"] = m.group(1)
-    for rx, v in GEARBOX:
-        if re.search(rx, n, re.I):
-            out["gearbox"] = v
+def as_word(pattern):
+    """\\b counts a digit as part of a word; here "2.0TDI" must still match TDI."""
+    return pattern.replace(r"\b(", r"(?<![A-Za-z])(").replace(r")\b", r")(?![A-Za-z])")
+
+
+def fuel_of(name, litres, hp):
+    is_mild = False
+    fuel = "petrol" if litres else ""
+    for pattern, kind in FUEL:
+        flags = 0 if "[Dd]" in pattern else re.I
+        if not re.search(as_word(pattern), name, flags):
+            continue
+        if kind == "mild":
+            is_mild = True
+        elif kind == "ehybrid":
+            fuel = "phev" if hp >= 180 and not is_mild else "petrol"
             break
-    out["drive"] = "AWD" if re.search(AWD, n, re.I) else ""
-    mild = False
-    for rx, v in FUEL:
-        rx = rx.replace(r"\b(", r"(?<![A-Za-z])(").replace(r")\b", r")(?![A-Za-z])")
-        if re.search(rx, n, 0 if v == "diesel" and "[Dd]" in rx else re.I):
-            if v == "mild":
-                mild = True
-                continue
-            if v == "ehybrid":
-                v = "phev" if int(out["power_hp"] or 0) >= 180 and not mild else "petrol"
-            if mild and v in ("hybrid", "electric"):
-                continue
-            out["fuel_guess"] = v
+        elif not (is_mild and kind in ("hybrid", "electric")):
+            fuel = kind
             break
-    if not out["fuel_guess"] and out["engine_l"]:
-        out["fuel_guess"] = "petrol"
     # "Hybrid" on a 2-litre engine with 300+ hp is a plug-in hybrid (Volvo T8 "2.0 AT (407 к.с.) Hybrid")
-    if out["fuel_guess"] == "hybrid" and out["engine_l"] and float(out["engine_l"]) <= 2.1 and int(out["power_hp"] or 0) >= 300:
-        out["fuel_guess"] = "phev"
-    if out["fuel_guess"] == "electric" and not out["gearbox"]:
-        out["gearbox"] = "auto"
-    return out
+    return "phev" if fuel == "hybrid" and 0 < litres <= 2.1 and hp >= 300 else fuel
 
 
-def norm(s):
-    return re.sub(r"[^a-zа-яіїєґё0-9ë]", "", s.lower())
+def parse_modification(name):
+    """Specs written in a modification name: "2.0 TDI DSG (150 к.с.) 4Motion"."""
+    name = name.translate(LOOKALIKE)
+    litres = re.search(r"(?<![\d.])(\d\.\d)(?!\d)", name)
+    power = re.search(r"\((\d+)(?:\+\d+)*\s*([кk]\.?\s*[сc]|hp|л\.?\s*[сc])", name, re.I)  # "(211+82 к.с.)": combustion engine
+    litres, power = litres.group(1) if litres else "", power.group(1) if power else ""
+    fuel = fuel_of(name, to_float(litres, 0), to_int(power))
+    gearbox = next((kind for pattern, kind in GEARBOX if re.search(pattern, name, re.I)), "auto" if fuel == "electric" else "")
+    return {
+        "engine_l": litres,
+        "power_hp": power,
+        "fuel_guess": fuel,
+        "gearbox": gearbox,
+        "drive": "AWD" if re.search(AWD, name, re.I) else "",
+    }
 
 
-def write(path, rows, fields):
-    """CSV with no repeated rows (one RIA generation can belong to several models and arrive several times)."""
-    seen, uniq = set(), []
-    for r in rows:
-        k = tuple(str(r.get(f, "")) for f in fields)
-        if k not in seen:
-            seen.add(k)
-            uniq.append(r)
-    rows = uniq
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
+def reparse():
+    rows, changed = read_csv(MODIFICATIONS), Counter()
+    for row in rows:
+        parsed = parse_modification(row["name_raw"])
+        if parsed["fuel_guess"] != row["fuel_guess"]:
+            changed[f"{row['fuel_guess'] or '-'}->{parsed['fuel_guess'] or '-'}"] += 1
+        row.update(parsed)
+    write_csv(MODIFICATIONS, rows)
+    print(json.dumps({"modifications": len(rows), "fuel_changed": dict(changed.most_common())}, ensure_ascii=False))
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--since", type=int, default=2004)
+# ---- collecting the catalog -------------------------------------------------
+
+
+def simplify(name):
+    return re.sub(r"[^a-zа-яіїєґё0-9ë]", "", name.lower())
+
+
+def match_brands(marks):
+    """Puts AUTO.RIA ids on our brands that have none. Returns (all our brands, names without a match)."""
+    id_by_name = {simplify(mark["name"]): str(mark["value"]) for mark in marks}
+    brands, unmatched = read_csv(CATALOG / "brands.csv"), []
+    for row in brands:
+        name = simplify(row["brand"])
+        row["ria_brand_id"] = row["ria_brand_id"] or id_by_name.get(BRAND_ALIASES.get(name, name), "")
+        if not row["ria_brand_id"]:
+            unmatched.append(row["brand"])
+    write_csv(CATALOG / "brands.csv", brands)
+    return brands, unmatched
+
+
+class Collector:
+    """Rows for the three AUTO.RIA tables."""
+
+    def __init__(self, client, since):
+        self.client, self.since = client, since
+        self.models, self.generations, self.modifications = [], [], []
+
+    def collect_brand(self, brand_id, brand):
+        for model in self.client.get(f"models_mark{brand_id}", f"auto/categories/1/marks/{brand_id}/models"):
+            self.models.append({"ria_model_id": model["value"], "ria_brand_id": brand_id, "brand": brand, "model": model["name"]})
+            answer = self.client.get(f"generations_model{model['value']}", f"generations/by/models/{model['value']}/generations")
+            for generation in answer[0].get("generations", []) if answer else []:
+                self.collect_generation(model["value"], generation)
+
+    def collect_generation(self, model_id, generation):
+        generation_id, last_year = generation["generationId"], generation.get("yearTo") or 0
+        self.generations.append(
+            {
+                "ria_generation_id": generation_id,
+                "ria_model_id": model_id,
+                "name": generation["name"],
+                "slug": generation.get("eng", ""),
+                "year_from": generation.get("yearFrom", ""),
+                "year_to": last_year,
+            }
+        )
+        if 0 < last_year < self.since:
+            return
+        for modification in self.client.get(f"mods_gen{generation_id}", f"modifications/by/generation/{generation_id}/modifications"):
+            name = modification["name"]
+            self.modifications.append(
+                {"ria_modification_id": modification["value"], "ria_generation_id": generation_id, "name_raw": name, **parse_modification(name)}
+            )
+
+    def save(self):
+        for name, rows in (("ria_models", self.models), ("ria_generations", self.generations), ("ria_modifications", self.modifications)):
+            if rows:  # one RIA generation can belong to several models and arrive several times
+                write_csv(RIA / f"{name}.csv", list({tuple(row.values()): row for row in rows}.values()))
+
+
+def parse_args():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--since", type=int, default=SINCE, help="modifications only of generations made in this year or later")
     ap.add_argument("--budget", type=int, default=1000, help="max new requests per run")
     ap.add_argument("--per-hour", type=int, default=1500)
     ap.add_argument("--max-minutes", type=float, default=9)
-    ap.add_argument("--brands", default="", help="only these brands of ours, comma-separated")
     ap.add_argument("--offline", action="store_true")
-    ap.add_argument("--reparse", action="store_true", help="only parse the names in ria_modifications.csv again")
-    a = ap.parse_args()
-    if a.reparse:
-        path = OUT / "ria_modifications.csv"
-        rows = list(csv.DictReader(open(path, encoding="utf-8")))
-        changed = Counter()
-        for r in rows:
-            new = parse_mod(r["name_raw"])
-            if new["fuel_guess"] != r["fuel_guess"]:
-                changed[f"{r['fuel_guess'] or '-'}->{new['fuel_guess'] or '-'}"] += 1
-            r.update(new)
-        write(path, rows, list(rows[0].keys()))
-        print(json.dumps({"modifications": len(rows), "fuel_changed": dict(changed.most_common())}, ensure_ascii=False))
+    ap.add_argument("--reparse", action="store_true")
+    return ap.parse_args()
+
+
+def main():
+    args = parse_args()
+    if args.reparse:
+        reparse()
         return
     key = os.environ.get("RIA_API_KEY", "")
-    if not key and not a.offline:
+    if not key and not args.offline:
         sys.exit("No RIA_API_KEY")
-    c = Client(key, a.budget, a.per_hour, time.time() + a.max_minutes * 60, a.offline)
-
-    brands_path = CAT / "brands.csv"
-    brands = list(csv.DictReader(open(brands_path, encoding="utf-8")))
-    marks = c.get("marks", "auto/categories/1/marks") or []
-    by_norm = {norm(m["name"]): m for m in marks}
-    unmatched = []
-    for b in brands:
-        if not b["ria_brand_id"]:
-            k = norm(b["brand"])
-            k = BRAND_ALIASES.get(k, k)
-            m = by_norm.get(k)
-            if m:
-                b["ria_brand_id"] = str(m["value"])
-            else:
-                unmatched.append(b["brand"])
-    write(brands_path, brands, list(brands[0].keys()))
-
-    only = {norm(x) for x in a.brands.split(",") if x}
-    todo = sorted({b["ria_brand_id"] for b in brands if b["ria_brand_id"] and (not only or norm(b["brand"]) in only)}, key=int)
-    names = {str(m["value"]): m["name"] for m in marks}
-    r_models, r_gens, r_mods = [], [], []
-    stopped = ""
+    client = Client(key, args.budget, args.per_hour, time.time() + args.max_minutes * 60, args.offline)
+    collector = Collector(client, args.since)
+    stopped, unmatched = "", []
     try:
-        for bid in todo:
-            for md in c.get(f"models_mark{bid}", f"auto/categories/1/marks/{bid}/models") or []:
-                r_models.append({"ria_model_id": md["value"], "ria_brand_id": bid, "brand": names.get(bid, ""), "model": md["name"]})
-                g = c.get(f"generations_model{md['value']}", f"generations/by/models/{md['value']}/generations") or []
-                for gen in g[0].get("generations", []) if g else []:
-                    yt = gen.get("yearTo") or 0
-                    r_gens.append(
-                        {
-                            "ria_generation_id": gen["generationId"],
-                            "ria_model_id": md["value"],
-                            "name": gen["name"],
-                            "slug": gen.get("eng", ""),
-                            "year_from": gen.get("yearFrom", ""),
-                            "year_to": yt,
-                        }
-                    )
-                    if yt and yt < a.since:
-                        continue
-                    mods = c.get(f"mods_gen{gen['generationId']}", f"modifications/by/generation/{gen['generationId']}/modifications") or []
-                    for mo in mods:
-                        r_mods.append(
-                            {"ria_modification_id": mo["value"], "ria_generation_id": gen["generationId"], "name_raw": mo["name"], **parse_mod(mo["name"])}
-                        )
-    except Stop as e:
-        stopped = str(e)
-
-    write(OUT / "ria_models.csv", r_models, ["ria_model_id", "ria_brand_id", "brand", "model"])
-    write(OUT / "ria_generations.csv", r_gens, ["ria_generation_id", "ria_model_id", "name", "slug", "year_from", "year_to"])
-    write(
-        OUT / "ria_modifications.csv",
-        r_mods,
-        ["ria_modification_id", "ria_generation_id", "name_raw", "engine_l", "power_hp", "fuel_guess", "gearbox", "drive"],
-    )
-    print(
-        json.dumps(
-            {
-                "requests": c.used,
-                "stopped": stopped or "done",
-                "brands": len(todo),
-                "models": len(r_models),
-                "generations": len(r_gens),
-                "modifications": len(r_mods),
-                "unmatched_brands": unmatched,
-            },
-            ensure_ascii=False,
-        )
-    )
+        marks = client.get("marks", "auto/categories/1/marks")
+        brands, unmatched = match_brands(marks)
+        names = {str(mark["value"]): mark["name"] for mark in marks}
+        for brand_id in sorted({row["ria_brand_id"] for row in brands} - {""}, key=int):
+            collector.collect_brand(brand_id, names.get(brand_id, ""))
+    except LimitError as reason:
+        stopped = str(reason)
+    if stopped:  # a part of the catalog must not replace the whole one
+        print("Stopped before the end, the CSVs are left as they were: run again to continue")
+    else:
+        collector.save()
+    summary = {
+        "requests": client.used,
+        "stopped": stopped or "done",
+        "models": len(collector.models),
+        "generations": len(collector.generations),
+        "modifications": len(collector.modifications),
+        "unmatched_brands": unmatched,
+    }
+    print(json.dumps(summary, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,16 @@
 // Catalog: loading, search, filters, sorting, "Показати ще".
-"use strict";
-const { test, expect, openApp, showFilters, hideFilters, expectNoSideScroll, isPhone, saved, savedWith, pickCars } = require("./helpers");
+import {
+  test,
+  expect,
+  openApp,
+  showFilters,
+  hideFilters,
+  expectNoSideScroll,
+  isPhone,
+  saved,
+  savedWith,
+  pickCars
+} from "./helpers.js";
 
 const rows = (page) => page.locator("#carList li.mrow");
 const restCount = (page) => page.locator("#restCount");
@@ -13,10 +23,25 @@ async function counts(page) {
 }
 
 test.describe("catalog", () => {
+  test("a search typed while the cars are still loading is applied", async ({ page }) => {
+    let answer;
+    const typed = new Promise((resolve) => {
+      answer = resolve;
+    });
+    await page.route("**/cars.min.json", async (route) => {
+      await typed;
+      await route.continue();
+    });
+    await openApp(page, { wait: "none" });
+    await page.locator("#q").fill("Octavia");
+    answer();
+    await expect(rows(page).first()).toContainText("Octavia");
+  });
+
   test("opens with a list of models and no errors", async ({ page }) => {
     await openApp(page);
     await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("#dataStatus")).toBeHidden();
+    await expect(page.locator("#restList .loaderr")).toHaveCount(0);
     const c = await counts(page);
     expect(c.all).toBeGreaterThan(500);
     expect(c.versions).toBeGreaterThan(c.all);
@@ -43,16 +68,27 @@ test.describe("catalog", () => {
     await expect.poll(async () => (await counts(page)).shown).toBe(before.shown);
   });
 
-  test("«До порівняння» under the starred cars opens «Порівняння»; with fewer than two there is no button", async ({ page }) => {
+  test("«До порівняння» under the starred cars opens «Порівняння»; with fewer than two there is no button", async ({
+    page
+  }) => {
     const ids = pickCars(2);
     await openApp(page, { storage: savedWith(ids) });
     const go = page.locator("#carList .picked .lgo");
     await expect(go).toHaveText("До порівняння");
     // right after the starred versions, before «Усі моделі»
-    const kinds = await page.locator("#restList").evaluate((r) => [...r.querySelectorAll(".picked h3, .picked li, .picked .lgo, li.lsep")].map((x) => (x.matches(".lgo") ? "go" : x.matches("h3") ? "title" : x.matches(".lsep") ? "sep" : "car")));
+    const kinds = await page
+      .locator("#restList")
+      .evaluate((r) =>
+        [...r.querySelectorAll(".picked h3, .picked li, .picked .lgo, li.lsep")].map((x) =>
+          x.matches(".lgo") ? "go" : x.matches("h3") ? "title" : x.matches(".lsep") ? "sep" : "car"
+        )
+      );
     await expect(page.locator("#carList li.mrow .mst use").first()).toHaveAttribute("href", "#i-scales");
     // and it is not cut off by the end of its line
-    const [mark, line] = await page.locator("#carList li.mrow .mst").first().evaluate((e) => [e.getBoundingClientRect().right, e.closest(".meta").getBoundingClientRect().right]);
+    const [mark, line] = await page
+      .locator("#carList li.mrow .mst")
+      .first()
+      .evaluate((e) => [e.getBoundingClientRect().right, e.closest(".meta").getBoundingClientRect().right]);
     expect(mark).toBeLessThanOrEqual(line);
     expect(kinds).toEqual(["title", "car", "car", "go", "sep"]);
     await expectNoSideScroll(page);
@@ -132,7 +168,9 @@ test.describe("catalog", () => {
     await openApp(page);
     await showFilters(page);
     const ev = page.locator('#fuelFilter button[data-f="fuel"][data-v="ev"]');
-    const n = Number((await ev.locator("small, .n, span").last().textContent()).replace(/\D/g, "")) || Number((await ev.textContent()).replace(/\D/g, ""));
+    const n =
+      Number((await ev.locator("small, .n, span").last().textContent()).replace(/\D/g, "")) ||
+      Number((await ev.textContent()).replace(/\D/g, ""));
     expect(n).toBeGreaterThan(0);
     await ev.click();
     await expect(ev).toHaveAttribute("aria-pressed", "true");
@@ -180,11 +218,15 @@ test.describe("catalog", () => {
   test("sorting by price puts cheaper ones on top", async ({ page }) => {
     await openApp(page);
     await page.locator("#bsort").selectOption("value");
-    await expect.poll(async () => {
-      // the row shows the purchase price first (then, smaller, the cost per year)
-      const prices = await rows(page).locator(".price").evaluateAll((els) => els.slice(0, 10).map((e) => Number(e.firstChild.textContent.replace(/[^\d]/g, ""))));
-      return prices.length >= 5 && prices[0] > 0 && prices.every((p, i) => i === 0 || p >= prices[i - 1]);
-    }).toBe(true);
+    await expect
+      .poll(async () => {
+        // the row shows the purchase price first (then, smaller, the cost per year)
+        const prices = await rows(page)
+          .locator(".price")
+          .evaluateAll((els) => els.slice(0, 10).map((e) => Number(e.firstChild.textContent.replace(/[^\d]/g, ""))));
+        return prices.length >= 5 && prices[0] > 0 && prices.every((p, i) => i === 0 || p >= prices[i - 1]);
+      })
+      .toBe(true);
   });
 
   test("«Показати ще» adds models to the list", async ({ page }) => {

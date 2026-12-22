@@ -1,0 +1,38 @@
+// The layers of the site's code (docs/development.md): data ← logic ← store ← ui. A layer may import only what is to its left,
+// so the calculation works without a page and can be read, tested and reused on its own.
+import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
+import { dirname, join, normalize } from "node:path";
+import { describe, it } from "node:test";
+import { readText, SITE_DIR } from "../scripts/lib/site.js";
+
+const MAY_IMPORT = {
+  "data/": ["data/"],
+  "logic/": ["logic/"],
+  "store.js": ["data/", "logic/"]
+};
+const PAGE = /\b(document|window|location|navigator)\b/;
+
+const files = readdirSync(join(SITE_DIR, "js"), { recursive: true }).filter((file) => file.endsWith(".js"));
+const codeOf = (file) => readText(`site/js/${file}`).replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, "");
+
+describe("layers", () => {
+  for (const [layer, allowed] of Object.entries(MAY_IMPORT)) {
+    const own = files.filter((file) => file.startsWith(layer));
+    it(`${layer} imports only ${allowed.join(" and ")}`, () => {
+      assert.ok(own.length, "no such files");
+      for (const file of own) {
+        for (const [, address] of codeOf(file).matchAll(/from "([^"]+)"/g)) {
+          const imported = normalize(join(dirname(file), address));
+          assert.ok(
+            allowed.some((name) => imported.startsWith(name)),
+            `${file} imports ${imported}`
+          );
+        }
+      }
+    });
+    it(`${layer} does not touch the page`, () => {
+      for (const file of own) assert.doesNotMatch(codeOf(file), PAGE, file);
+    });
+  }
+});

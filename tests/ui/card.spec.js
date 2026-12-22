@@ -1,6 +1,15 @@
 // Model card: opening, choosing generation, version and year, closing (✕, Esc, "Назад"), link to the car, similar cars.
-"use strict";
-const { test, expect, openApp, openCard, starredIds, expectNoSideScroll, isPhone, pickCars, savedWith } = require("./helpers");
+import {
+  test,
+  expect,
+  openApp,
+  openCard,
+  starredIds,
+  expectNoSideScroll,
+  isPhone,
+  pickCars,
+  savedWith
+} from "./helpers.js";
 
 // Opens the line «Покоління»/«Модифікація» on a phone; on a computer the choices are always shown.
 async function openChoice(page, k) {
@@ -15,7 +24,13 @@ const closeBtn = (page) => page.locator("#details [data-dt-close]:visible").firs
 test.describe("model card", () => {
   test("opens from a list row and shows the name, the cost and the version choice", async ({ page }) => {
     await openApp(page);
-    const name = (await page.locator("#carList li.mrow .row").first().locator(".nm").evaluate((e) => [...e.childNodes].find((n) => n.nodeType === 3).textContent)).trim();
+    const name = (
+      await page
+        .locator("#carList li.mrow .row")
+        .first()
+        .locator(".nm")
+        .evaluate((e) => [...e.childNodes].find((n) => n.nodeType === 3).textContent)
+    ).trim();
     const dlg = await openCard(page);
     await expect(page).toHaveURL(/#car=/);
     await expect(title(page)).toContainText(name);
@@ -25,7 +40,9 @@ test.describe("model card", () => {
     await expectNoSideScroll(page);
   });
 
-  test("«Скільки коштує» splits the cost into «З кишені» and «Невидимі», and the group totals add up to the whole", async ({ page }) => {
+  test("«Скільки коштує» splits the cost into «З кишені» and «Невидимі», and the group totals add up to the whole", async ({
+    page
+  }) => {
     await openApp(page);
     const dlg = await openCard(page, "Octavia");
     const groups = dlg.locator(".rgrp");
@@ -41,7 +58,7 @@ test.describe("model card", () => {
     expect(Math.abs(num(sums[0]) + num(sums[1]) - total)).toBeLessThanOrEqual(30);
   });
 
-  test("an old \"My car\" link (#my=<id>~<thousand km>) opens the card of that version", async ({ page }) => {
+  test('an old "My car" link (#my=<id>~<thousand km>) opens the card of that version', async ({ page }) => {
     const id = pickCars(1)[0];
     await openApp(page, { hash: "?s=my#my=" + encodeURIComponent(id) + "~25" });
     await expect(page.locator("#details")).toBeVisible();
@@ -49,10 +66,13 @@ test.describe("model card", () => {
     expect(decodeURIComponent(page.url().split("#car=")[1])).toBe(id);
   });
 
-  test("choosing another year, generation and modification changes the version in the card and the address", async ({ page }) => {
+  test("choosing another year, generation and modification changes the version in the card and the address", async ({
+    page
+  }) => {
     await openApp(page);
     await openCard(page, "Octavia");
-    const url0 = page.url(), t0 = await title(page).textContent();
+    const url0 = page.url(),
+      t0 = await title(page).textContent();
 
     const year = page.locator('#details [data-pick="year"][aria-pressed="false"]').first();
     const y = await year.getAttribute("data-v");
@@ -62,14 +82,14 @@ test.describe("model card", () => {
     expect(page.url()).not.toBe(url0);
 
     // on a phone generation and modification are one line each; a tap opens the list
-    await openChoice(page, "gen");
-    const gen = page.locator('#details [data-pick="gen"][aria-pressed="false"]').first();
+    await openChoice(page, "generation");
+    const gen = page.locator('#details [data-pick="generation"][aria-pressed="false"]').first();
     const g = await gen.getAttribute("data-v");
     await gen.click();
     await expect(title(page)).toContainText(g);
 
-    await openChoice(page, "ver");
-    const ver = page.locator('#details [data-pick="ver"][aria-pressed="false"]').first();
+    await openChoice(page, "modification");
+    const ver = page.locator('#details [data-pick="modification"][aria-pressed="false"]').first();
     if (await ver.count()) {
       await ver.click();
       await expect(title(page)).not.toHaveText(t0);
@@ -109,7 +129,7 @@ test.describe("model card", () => {
     const id = await page.locator("#carList li.mrow .row").nth(1).getAttribute("data-edit");
     await page.goto("/#car=" + encodeURIComponent(id));
     await expect(page.locator("#details")).toBeVisible();
-    await expect(page.locator('#details .cmpb')).toHaveAttribute("data-star", id);
+    await expect(page.locator("#details .cmpb")).toHaveAttribute("data-star", id);
     // closing a card opened from a link keeps the person on the site
     await closeBtn(page).click();
     await expect(page.locator("#details")).toBeHidden();
@@ -121,7 +141,9 @@ test.describe("model card", () => {
     await expect(page.locator("#details")).toBeHidden();
   });
 
-  test("«Додати до порівняння» adds the version and closes the card; from the card again it is removed", async ({ page }) => {
+  test("«Додати до порівняння» adds the version and closes the card; from the card again it is removed", async ({
+    page
+  }) => {
     await openApp(page);
     const dlg = await openCard(page);
     const btn = dlg.locator(".cmpb");
@@ -132,7 +154,9 @@ test.describe("model card", () => {
     // the new state is shown first, a second tap does not undo it, then the card closes
     await expect(btn).toHaveText("Додано до порівняння", { timeout: 700 });
     // the same news for screen readers is never drawn on the page
-    const say = await page.locator("#say").evaluate((e) => [e.offsetWidth, e.offsetHeight, getComputedStyle(e).position]);
+    const say = await page
+      .locator("#say")
+      .evaluate((e) => [e.offsetWidth, e.offsetHeight, getComputedStyle(e).position]);
     expect(say).toEqual([1, 1, "absolute"]);
     expect(await btn.evaluate((b) => getComputedStyle(b).animationName)).toBe("addFill");
     expect(Math.abs((await btn.boundingBox()).width - width)).toBeLessThan(1);
@@ -165,7 +189,8 @@ test.describe("model card", () => {
     const row = page.locator("#carList li.mrow .row").nth(20);
     await row.scrollIntoViewIfNeeded();
     const name = await row.getAttribute("data-edit");
-    const top = () => page.locator(`#carList li.mrow .row[data-edit="${name}"]`).evaluate((e) => e.getBoundingClientRect().y);
+    const top = () =>
+      page.locator(`#carList li.mrow .row[data-edit="${name}"]`).evaluate((e) => e.getBoundingClientRect().y);
     const before = await top();
     await row.click();
     await page.locator("#details .cmpb").click();
@@ -200,7 +225,11 @@ test.describe("model card", () => {
     expect(Math.abs(after.next.y - before.next.y)).toBeLessThan(1);
   });
 
-  test("«Поділитися» on a computer copies the text with the cost and the address of this version", async ({ page, context, browserName }) => {
+  test("«Поділитися» on a computer copies the text with the cost and the address of this version", async ({
+    page,
+    context,
+    browserName
+  }) => {
     test.skip(browserName !== "chromium", "clipboard permission exists only in Chromium");
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await openApp(page);
@@ -213,7 +242,9 @@ test.describe("model card", () => {
     const txt = await page.evaluate(() => navigator.clipboard.readText());
     expect(txt).toContain("на рік");
     // the link is the model page with this version, so a messenger shows the model and its cost
-    expect(txt).toMatch(new RegExp("/auto/[a-z0-9-]+/\\?car=" + encodeURIComponent(id).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "&s=car$"));
+    expect(txt).toMatch(
+      new RegExp("/auto/[a-z0-9-]+/\\?car=" + encodeURIComponent(id).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "&s=car$")
+    );
   });
 
   test("«Схожі авто» open another model in the same card", async ({ page }) => {
@@ -227,15 +258,17 @@ test.describe("model card", () => {
     await expect(title(page)).not.toContainText("Octavia");
   });
 
-  test("the price and «Додати до порівняння» sit above the version choice, and the choice is folded", async ({ page }) => {
+  test("the price and «Додати до порівняння» sit above the version choice, and the choice is folded", async ({
+    page
+  }) => {
     await openApp(page);
     const dlg = await openCard(page, "Octavia");
     const price = await dlg.locator(".resrow").boundingBox();
     const pick = await dlg.locator(".vpicker").boundingBox();
     expect(price.y).toBeLessThan(pick.y);
     await expect(dlg.locator(".cmpb")).toBeInViewport();
-    await expect(dlg.locator('details.vsel:has([data-pick="ver"])')).not.toHaveAttribute("open", "");
-    await expect(dlg.locator('details.vsel:has([data-pick="ver"]) summary')).toContainText("Модифікація");
+    await expect(dlg.locator('details.vsel:has([data-pick="modification"])')).not.toHaveAttribute("open", "");
+    await expect(dlg.locator('details.vsel:has([data-pick="modification"]) summary')).toContainText("Модифікація");
   });
 
   test("the cost under the chosen year is the headline cost, per month and per year", async ({ page }) => {

@@ -23,6 +23,7 @@ import re
 from pathlib import Path
 
 COUNTER = "tachkometr.goatcounter.com"
+COUNTER_MODULE = "js/ui/analytics.js"
 LABEL = {"develop": ("DEV", "#d9480f")}
 
 
@@ -36,20 +37,18 @@ def label_html(env, version):
     )
 
 
-def mark_page(text, env, host, version, counter):
+def mark_page(text, env, version):
     if env != "prod":
         if 'name="robots"' not in text:
             text = re.sub(r"(<head[^>]*>)", r'\1\n<meta name="robots" content="noindex, nofollow">', text, count=1)
         text = re.sub(r"(</body>)", label_html(env, version) + r"\n\1", text, count=1)
-        if counter:
-            text = text.replace(COUNTER, f"{counter}.goatcounter.com")
-            # index.html and the model pages count only on their own public address
-            # (index.html writes `location.hostname === "…"`, the minified model pages `location.hostname==="…"`)
-            text = re.sub(r'location\.hostname\s*===\s*"[^"]*"', f'location.hostname === "{host}"', text)
-        else:
-            text = re.sub(r"<script[^>]*data-goatcounter=[^>]*></script>\n?", "", text)
-            text = re.sub(r'location\.hostname\s*===\s*"[^"]*"', "false", text)
     return text
+
+
+def mark_counter(code, host, counter):
+    """Counts the visits of this copy on its own GoatCounter site, or on no address at all."""
+    code = re.sub(r'PUBLIC_HOST = "[^"]*"', f'PUBLIC_HOST = "{host if counter else ""}"', code)
+    return code.replace(COUNTER, f"{counter}.goatcounter.com") if counter else code
 
 
 def main():
@@ -65,7 +64,7 @@ def main():
     pages = 0
     for page in site.rglob("*.html"):
         old = page.read_text(encoding="utf-8")
-        new = mark_page(old, a.env, a.host, a.version, a.goatcounter if a.env != "prod" else "")
+        new = mark_page(old, a.env, a.version)
         if page == site / "index.html":
             ver = f'<span class="site-ver"> · Версія {html_lib.escape(a.version)}</span>'
             new = re.sub(r"(</footer>)", ver + r"\1", new, count=1)
@@ -74,6 +73,8 @@ def main():
             pages += 1
 
     if a.env != "prod":
+        module = site / COUNTER_MODULE
+        module.write_text(mark_counter(module.read_text(encoding="utf-8"), a.host, a.goatcounter), encoding="utf-8")
         (site / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
         (site / "_headers").write_text("/*\n  X-Robots-Tag: noindex, nofollow\n", encoding="utf-8")
         for f in ("sitemap.xml", "CNAME"):

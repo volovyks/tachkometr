@@ -1,0 +1,18 @@
+// Builds the static pages into a temporary folder, as the workflows do.
+import { execFileSync } from "node:child_process";
+import { cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { ROOT, SITE_DIR } from "../../scripts/lib/site.js";
+
+export const run = (command, script, ...options) =>
+  execFileSync(command, [join(ROOT, "scripts", script), ...options], { encoding: "utf8" });
+
+/** A temporary folder, deleted when the tests end. files: what to copy into it from site/. */
+export function temporarySite(files = []) {
+  const dir = mkdtempSync(join(tmpdir(), "tachkometr-"));
+  for (const file of files) cpSync(join(SITE_DIR, file), join(dir, file), { recursive: true });
+  const remove = () => rmSync(dir, { recursive: true, force: true });
+  process.once("exit", remove);
+  return { dir, remove, read: (path) => readFileSync(join(dir, path), "utf8") };
+}

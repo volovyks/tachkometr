@@ -22,7 +22,7 @@ env:
     tests/fixtures/**
     **.md
     docs/**
-    site/model-pages.css
+    site/css/pages.css
     scripts/ruff.toml
     Makefile
     site/CNAME

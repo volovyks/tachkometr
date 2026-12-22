@@ -64,8 +64,8 @@ jobs:
         run: pipx run ruff==0.16.9 check scripts
       - name: Script formatting (ruff format)
         run: pipx run ruff==0.16.9 format --check scripts
-      - name: Formatting of app.js and styles.css (prettier, settings in .prettierrc.json)
-        run: npx --yes prettier@3.10.3 --check site/app.js site/styles.css
+      - name: JavaScript and CSS formatting (prettier, settings in .prettierrc.json)
+        run: npx --yes prettier@3.10.3 --check .
   # Summary for the develop ruleset: green when check passed or was not needed; red when it failed.
   check-ok:
     needs: [changes, check]

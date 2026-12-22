@@ -3,13 +3,13 @@
 
 help:
 	@echo "make serve   - site on http://localhost:8000"
-	@echo "make build   - rebuild site/cars.csv, site/cars.min.json and the ?v= marks of site/styles.css and site/app.js"
+	@echo "make build   - rebuild site/cars.csv, site/cars.min.json and the ?v= marks of the styles and code"
 	@echo "make check   - everything CI checks: data in sync, calculation tests, lint"
 	@echo "make test    - calculation tests only"
 	@echo "make ui      - browser tests (npm ci first; see tests/ui/README.md)"
 	@echo "make lint    - ruff lint and format check on scripts/ (skipped if ruff is not installed)"
 	@echo "make rating  - build site/rating/index.html (the yearly ranking by cost of owning; not kept in git, Pages builds it)"
-	@echo "make format  - format scripts/ (ruff) and site/app.js, site/styles.css (prettier)"
+	@echo "make format  - format Python (ruff), JavaScript and CSS (prettier)"
 
 serve:
 	python3 -m http.server 8000 --directory site
@@ -33,11 +33,11 @@ ui:
 
 lint:
 	@if command -v ruff >/dev/null 2>&1; then ruff check scripts && ruff format --check scripts; else echo "ruff is not installed, lint skipped (pipx install ruff)"; fi
-	npx --yes prettier@3.10.3 --check site/app.js site/styles.css
+	npx --yes prettier@3.10.3 --check .
 
 format:
 	ruff format scripts
-	npx --yes prettier@3.10.3 --write site/app.js site/styles.css
+	npx --yes prettier@3.10.3 --write .
 
 rating:
 	node scripts/build_rating.js

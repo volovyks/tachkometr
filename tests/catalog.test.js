@@ -1,109 +1,178 @@
-// The whole catalogue on live data (cars.csv + defaults.json): every car under many settings
-// gives no NaN and no negative amounts, the parts add up to the total, and each setting moves
-// the total the right way for every car. A failure here is more often a data error than a formula error.
-"use strict";
-const {describe, it} = require("node:test");
-const assert = require("node:assert/strict");
-const {loadModel} = require("./lib/model");
+// The whole catalog on live data (cars.csv + defaults.json): every car with many settings gives no NaN and no negative sums,
+// the parts add up to the total, and each setting moves the total the right way for every car. A failure here is more often
+// an error in the data than in a formula.
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { openCatalog } from "../scripts/lib/site.js";
+import { BRAND_COUNTRY, COUNTRIES } from "../site/js/data/brands.js";
+import {
+  CASCO,
+  cashFlow,
+  COST_PARTS,
+  costTerms,
+  LPG,
+  luxuryTax,
+  ownershipCost,
+  SERVICE
+} from "../site/js/logic/cost.js";
+import { sum } from "../site/js/logic/numbers.js";
+import { carById, defaults, state } from "../site/js/store.js";
 
-const m = loadModel();
-const cars = m.cars, NOW = m.nowYear();
-const near = (a, b, tol) => Math.abs(a - b) <= tol;
-// up to 5 examples for the message
-function bad(list, what){ return list.length ? `${list.length} cars: ${what} (e.g. ${list.slice(0, 5).join(", ")})` : ""; }
-function each(fn){ const out = []; for (const c of cars){ const r = fn(c); if (r) out.push(typeof r === "string" ? r : c.id); } return out; }
+openCatalog();
+const { cars } = state;
+const NOW = defaults.tariffs.year;
+const EXAMPLES = 5;
+
+const termsWith = (changes) => costTerms({ ...defaults.settings, ...changes }, defaults.tariffs);
+const isNear = (a, b, tolerance) => Math.abs(a - b) <= tolerance;
+
+/** Fails with a few examples when the test is false for some car. describeCar adds the numbers to an example. */
+function forEveryCar(isRight, describeCar = () => "") {
+  const wrong = cars.filter((car) => !isRight(car));
+  const examples = wrong.slice(0, EXAMPLES).map((car) => `${car.id} ${describeCar(car)}`);
+  assert.equal(wrong.length, 0, `${wrong.length} cars, e.g. ${examples.join(", ")}`);
+}
 
 describe("input data the cost is calculated from", () => {
   it("the catalog loaded", () => assert.ok(cars.length > 10000, `only ${cars.length} cars`));
-  it("price is above 0", () => assert.equal(bad(each(c => !(c.value > 0)), "no price"), ""));
-  it("fuel or electricity consumption is above 0", () => assert.equal(bad(each(c => !(c.cons > 0)), "no consumption"), ""));
+  it("price is above 0", () => forEveryCar(({ price }) => price > 0));
+  it("fuel or electricity consumption is above 0", () => forEveryCar(({ use }) => use > 0));
+  it("a car with an engine has its size", () => forEveryCar(({ fuel, engineCc }) => fuel === "ev" || engineCc > 0));
+  it("every brand has a country", () => forEveryCar(({ brand }) => BRAND_COUNTRY[brand] in COUNTRIES));
   it("plug-in hybrids have electricity consumption and a share of driving on it", () =>
-    assert.equal(bad(each(c => c.fuel === "phev" && !(c.consE > 0 && c.evShare > 0 && c.evShare <= 100)), "no PHEV data"), ""));
-  it("depreciation is 0 to 30% per year", () => assert.equal(bad(each(c => !(c.dep > 0 && c.dep <= 30) && `${c.id} (${c.dep})`), "odd depreciation"), ""));
-  it("model year is not in the future", () => assert.equal(bad(each(c => c.year > NOW && `${c.id} (${c.year})`), "year after the price year"), ""));
+    forEveryCar(
+      ({ fuel, electricUse, electricShare }) =>
+        fuel !== "phev" || (electricUse > 0 && electricShare > 0 && electricShare <= 100)
+    ));
+  it("depreciation is 0 to 30% per year", () =>
+    forEveryCar(
+      ({ depreciation }) => depreciation > 0 && depreciation <= 30,
+      ({ depreciation }) => depreciation
+    ));
+  it("model year is not in the future", () =>
+    forEveryCar(
+      ({ year }) => year > 1900 && year <= NOW,
+      ({ year }) => year
+    ));
   it("showroom price is not below the current price (except rare ones)", () => {
     // collectors' cars may cost more than new; more than a handful means a units or column mix-up
-    const up = each(c => c.newPrice > 0 && c.value > c.newPrice * 1.5);
-    assert.ok(up.length <= 50, bad(up, "current price is 1.5 times the showroom price"));
+    const pricier = cars.filter(({ price, newPrice }) => newPrice > 0 && price > newPrice * 1.5);
+    assert.ok(pricier.length <= 50, `${pricier.length} cars cost 1.5 times their showroom price`);
   });
 });
 
 describe("every car with different settings", () => {
-  const SETTINGS = [{}, {km: 0}, {km: 60000}, {years: 1}, {years: 0.5}, {years: 10}, {kasko: 2}, {gbo: 2}, {homeShare: 0}, {phevEl: 0}, {phevEl: 100}, {svcMode: 1}, {svcMode: 2}, {cityShare: 100}, {cityShare: 0}, {night: 0}, {rate: 0}, {sellPct: 0}];
-  const PARTS = ["energy", "other", "depYr", "opp", "extra"];
-  for (const o of SETTINGS){
-    it(JSON.stringify(o), () => m.with(o, () => {
-      const nan = [], sum = [], cash = [], chart = [];
-      for (const c of cars){
-        const r = m.calc(c);
-        if (![...PARTS, "total", "svc", "fees", "endValue"].every(k => isFinite(r[k]) && r[k] >= 0)) nan.push(c.id);
-        if (!near(PARTS.reduce((s, k) => s + r[k], 0), r.total, 0.01)) sum.push(c.id);
-        if (!near(r.cash[r.cash.length - 1] - r.back, r.total * r.N, 1)) cash.push(c.id);
-        if (Number.isInteger(r.N) && !near(r.cum[r.N], r.total * r.N, 1)) chart.push(c.id);
-      }
-      assert.equal([bad(nan, "NaN or a negative part"), bad(sum, "the parts do not add up to the total"),
-        bad(cash, "money by period does not match the total"), bad(chart, "the chart by year does not match the total")].filter(Boolean).join("; "), "");
-    }));
+  const SETTINGS = [
+    {},
+    { km: 0 },
+    { km: 60000 },
+    { years: 1 },
+    { years: 0.5 },
+    { years: 10 },
+    { kasko: CASCO.full },
+    { gbo: LPG.toInstall },
+    { homeShare: 0 },
+    { phevEl: 0 },
+    { phevEl: 100 },
+    { svcMode: SERVICE.dealer },
+    { svcMode: SERVICE.self },
+    { cityShare: 100 },
+    { cityShare: 0 },
+    { night: 0 },
+    { depositPct: 0 },
+    { sellingPct: 0 }
+  ];
+  for (const changes of SETTINGS) {
+    const terms = termsWith(changes);
+    it(`${JSON.stringify(changes)}: no NaN, no negative sums, and the parts add up`, () =>
+      forEveryCar((car) => {
+        const cost = ownershipCost(car, terms);
+        const parts = COST_PARTS.map((part) => cost[part]);
+        const isValid = [...parts, cost.total, cost.endValue].every((value) => Number.isFinite(value) && value >= 0);
+        return (
+          isValid &&
+          isNear(sum(parts), cost.total, 0.01) &&
+          isNear(cashFlow(car, terms).net, cost.total * terms.years, 1)
+        );
+      }));
   }
-  it("the default total is $1,500 to $80,000 per year", () =>
-    assert.equal(bad(each(c => { const t = m.calc(c).total; return (t < 1500 || t > 80000) && `${c.id} ($${Math.round(t)})`; }), "total out of range"), ""));
+  it("the usual total is $1,500 to $80,000 per year", () => {
+    const total = (car) => ownershipCost(car, termsWith({})).total;
+    forEveryCar(
+      (car) => total(car) >= 1500 && total(car) <= 80000,
+      (car) => `$${Math.round(total(car))}`
+    );
+  });
 });
 
-// a change of one setting moves every car's total the expected way
 describe("direction of each setting's effect (for every car)", () => {
-  function cmp(a, b, pick, test, what){
-    const out = [];
-    for (const c of cars){
-      const x = pick(m.calcWith(c, a)), y = pick(m.calcWith(c, b));
-      if (!test(x, y, c)) out.push(`${c.id} (${Math.round(x)} → ${Math.round(y)})`);
-    }
-    assert.equal(bad(out, what), "");
+  /** isRight(before, after, car): two values of the field with two settings. */
+  function compare(before, after, field, isRight) {
+    const [a, b] = [termsWith(before), termsWith(after)];
+    const valuesOf = (car) => [ownershipCost(car, a)[field], ownershipCost(car, b)[field]];
+    forEveryCar(
+      (car) => isRight(...valuesOf(car), car),
+      (car) => valuesOf(car).map(Math.round).join(" → ")
+    );
   }
-  const total = r => r.total, energy = r => r.energy;
-  it("more mileage costs more", () => cmp({km: 10000}, {km: 20000}, total, (x, y) => y > x, "20,000 km is not more expensive than 10,000"));
-  it("longer ownership means fewer one-off costs per year", () => cmp({years: 2}, {years: 6}, r => r.extra, (x, y) => y < x, "one-off costs per year do not drop"));
-  it("a higher deposit rate means more lost income", () => cmp({rate: 3}, {rate: 8}, r => r.opp, (x, y) => y > x, "income does not grow"));
+  const grows = (before, after) => after > before;
+  /** The fuels listed move as the test says, the others stay the same. */
+  const onlyFor = (fuels, isRight) => (before, after, car) =>
+    fuels.includes(car.fuel) ? isRight(before, after) : after === before;
+
+  it("more mileage costs more", () => compare({ km: 10000 }, { km: 20000 }, "total", grows));
+  it("longer ownership means fewer one-off costs per year", () => compare({ years: 6 }, { years: 2 }, "oneOff", grows));
+  it("a higher deposit rate means more lost income", () =>
+    compare({ depositPct: 3 }, { depositPct: 8 }, "lostIncome", grows));
   it("comprehensive insurance adds costs", () => {
-    cmp({kasko: 0}, {kasko: 1}, total, (x, y) => y > x, "mini comprehensive adds nothing");
-    cmp({kasko: 0}, {kasko: 2}, total, (x, y) => y > x, "full comprehensive adds nothing");
+    compare({ kasko: CASCO.none }, { kasko: CASCO.mini }, "total", grows);
+    compare({ kasko: CASCO.none }, { kasko: CASCO.full }, "total", grows);
   });
-  // a car that stands still, is driven as usual, or a huge distance: no part of the cost may get cheaper with more kilometres
-  // (income lost and the selling loss do: they are a share of the car's value, which falls)
-  const KMS = [0, 5000, 15000, 40000, 100000, 250000];
-  KMS.slice(1).forEach((km, i) => it(`${km} km a year costs no less than ${KMS[i]}, part by part`, () => {
-    for (const part of ["energy", "maint", "tires", "rep", "depYr", "total"])
-      cmp({km: KMS[i]}, {km}, r => r[part], (x, y) => y >= x - 0.01, part + " fell");
-  }));
-  it("servicing: yourself < independent shop < dealer", () => {
-    cmp({svcMode: 2}, {svcMode: 0}, r => r.maint, (x, y) => y > x, "the shop is not more expensive than doing it yourself");
-    cmp({svcMode: 0}, {svcMode: 1}, r => r.maint, (x, y) => y > x, "the dealer is not more expensive than the shop");
+  // no part of the cost may get cheaper with more kilometres, from a car that stands still to a huge distance (the income
+  // lost and the selling loss do: they are a share of the car's value, which falls)
+  const KILOMETRES = [0, 5000, 15000, 40000, 100000, 250000];
+  for (const [i, km] of KILOMETRES.slice(1).entries()) {
+    it(`${km} km a year costs no less than ${KILOMETRES[i]}, part by part`, () => {
+      for (const field of ["energy", "servicing", "tyres", "repairs", "depreciation", "total"])
+        compare({ km: KILOMETRES[i] }, { km }, field, (before, after) => after >= before - 0.01);
+    });
+  }
+  it("servicing: yourself < independent garage < dealer", () => {
+    compare({ svcMode: SERVICE.self }, { svcMode: SERVICE.garage }, "servicing", grows);
+    compare({ svcMode: SERVICE.garage }, { svcMode: SERVICE.dealer }, "servicing", grows);
   });
-  it("pricier petrol: more for petrol cars, hybrids and PHEVs; no change for EVs, diesel and LPG", () =>
-    cmp({}, {fuelPrice: 2.5}, energy, (x, y, c) => ["petrol", "hybrid", "phev"].includes(c.fuel) ? y > x : y === x, "wrong direction"));
-  it("pricier electricity: more for EVs and PHEVs, the rest unchanged", () =>
-    cmp({}, {elecPrice: 0.2}, energy, (x, y, c) => ["ev", "phev"].includes(c.fuel) ? y > x : y === x, "wrong direction"));
-  it("more home charging makes EVs and PHEVs cheaper", () =>
-    cmp({homeShare: 20}, {homeShare: 90}, energy, (x, y, c) => ["ev", "phev"].includes(c.fuel) ? y < x : y === x, "wrong direction"));
-  it("city instead of highway: combustion costs more, hybrids and EVs less", () =>
-    cmp({cityShare: 0}, {cityShare: 100}, energy, (x, y, c) => ["petrol", "diesel", "lpg"].includes(c.fuel) ? y > x : y < x, "wrong direction"));
-  it("an LPG kit on a petrol car makes fuel cheaper; others unchanged", () =>
-    cmp({gbo: 0}, {gbo: 1}, energy, (x, y, c) => c.fuel === "petrol" ? y < x : y === x, "wrong direction"));
-  it("EVs do not pay the pension levy", () => assert.equal(bad(each(c => c.fuel === "ev" && m.calc(c).levy > 0), "an EV with the levy"), ""));
-  it("the pension levy only for cars with a showroom price of the current year", () =>
-    assert.equal(bad(each(c => m.calc(c).levy > 0 && !(c.year === NOW && c.newPrice > 0)), "the levy on a car that is not new"), ""));
-  it("the luxury tax only for cars on the list while they are not older than the limit", () =>
-    assert.equal(bad(each(c => { const t = m.calc(c).tax; return (t > 0) !== (c.luxAge > 0 && NOW - c.year <= c.luxAge); }), "tax not according to the list"), ""));
+  it("pricier petrol: more for petrol cars, hybrids and plug-in hybrids", () =>
+    compare({}, { fuelPrice: 2.5 }, "energy", onlyFor(["petrol", "hybrid", "phev"], grows)));
+  it("pricier electricity: more for electric cars and plug-in hybrids", () =>
+    compare({}, { elecPrice: 0.2 }, "energy", onlyFor(["ev", "phev"], grows)));
+  it("less home charging: more for electric cars and plug-in hybrids", () =>
+    compare({ homeShare: 90 }, { homeShare: 20 }, "energy", onlyFor(["ev", "phev"], grows)));
+  it("city instead of highway: combustion costs more, hybrids and electric cars less", () =>
+    compare({ cityShare: 0 }, { cityShare: 100 }, "energy", (highway, city, { fuel }) =>
+      ["petrol", "diesel", "lpg"].includes(fuel) ? city > highway : city < highway
+    ));
+  it("without an LPG kit fuel is dearer for petrol cars only", () =>
+    compare({ gbo: LPG.installed }, { gbo: LPG.none }, "energy", onlyFor(["petrol"], grows)));
+  it("the pension levy only for new cars with an engine", () =>
+    forEveryCar((car) => {
+      const isNew = car.year === NOW && car.newPrice > 0;
+      return ownershipCost(car, termsWith({})).pensionLevy > 0 === (isNew && car.fuel !== "ev");
+    }));
+  it("the luxury tax only for cars on the list while they are not older than its limit", () =>
+    forEveryCar((car) => {
+      const isOnList = car.luxTaxMaxAge > 0 && NOW - car.year <= car.luxTaxMaxAge;
+      return luxuryTax(car, NOW - car.year, termsWith({})) > 0 === isOnList;
+    }));
 });
 
-// a change of more than 1% means the live calculation moved: formulas, prices in defaults.json or the car's data
-// update the number together with a deliberate change
-describe("reference on live data", () => {
-  const REF = {"qashqai-23": 6265};
-  for (const [id, want] of Object.entries(REF)){
+describe("a well-known car on live data", () => {
+  // when it moves by more than 1%, look why: a formula, the prices in defaults.json or the car's data;
+  // update the number together with a deliberate change
+  const EXPECTED = { "qashqai-23": 6265 };
+  for (const [id, expected] of Object.entries(EXPECTED)) {
     it(id, () => {
-      const c = m.byId(id); assert.ok(c, `reference car ${id} is not in cars.csv`);
-      const got = m.calc(c).total;
-      assert.ok(Math.abs(got - want) / want <= 0.01, `${id}: ${Math.round(got)} $/year instead of ≈${want} (formulas, prices or data changed?)`);
+      const { total } = ownershipCost(carById(id), termsWith({}));
+      assert.ok(isNear(total, expected, expected * 0.01), `$${Math.round(total)} a year instead of ≈$${expected}`);
     });
   }
 });

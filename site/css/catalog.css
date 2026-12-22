@@ -1,0 +1,882 @@
+/* The «Каталог» tab: the search, the filters (a sidebar, or a sheet up to 899px), the list, the pinned cars. */
+.filters {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 0.8rem 0.9rem 0.2rem;
+  margin-bottom: 1rem;
+  background: var(--surface);
+}
+.filters summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: var(--fs-md);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -0.8rem -0.9rem -0.2rem;
+  padding: 0.8rem 0.9rem;
+  gap: 0.75rem;
+}
+.filters summary::-webkit-details-marker {
+  display: none;
+}
+.filters summary .cnt {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: var(--fs-sm);
+  text-align: right;
+}
+.filters[open] summary {
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.filters[open] > summary .chev {
+  transform: rotate(180deg);
+}
+.filters summary .stl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.search {
+  margin: 0 0 0.6rem;
+}
+.lhead {
+  font-size: var(--fs-base);
+  font-weight: 650;
+  margin: 1rem 0 0.4rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+.lhead .cnt {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+#restHead {
+  scroll-margin-top: 90px;
+}
+.freset {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.more button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.more {
+  margin: 0.5rem 0.65rem 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.list {
+  list-style: none;
+  margin: 0 0 0.4rem;
+  padding: 0;
+}
+.list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--line);
+}
+.list .price {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: var(--fs-md);
+}
+.list .row .nm > .cicon {
+  width: 44px !important;
+}
+.list .price small {
+  display: block;
+  color: var(--muted);
+  text-align: right;
+  font-size: var(--fs-2xs);
+  font-weight: 400;
+}
+.list li.lsep {
+  display: block;
+  padding: 0.7rem 0 0.3rem;
+  border: 0;
+  background: none;
+  font-size: var(--fs-2xs);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.list li.lsep:first-child {
+  padding-top: 0.2rem;
+}
+/* the whole row opens the card, the price on the right included */
+.list li.mrow {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  position: relative;
+}
+.list li.mrow .row {
+  grid-template-columns: minmax(0, 1fr);
+}
+.list .cicon {
+  color: var(--ink-soft);
+}
+/* years go to the second line, so the name stays on one */
+.list .row .nm > .yr {
+  display: none;
+}
+.list .row .meta .yrm {
+  display: inline;
+}
+.list .row .nm {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.list li.mrow .row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.list li.mrow .price {
+  pointer-events: none;
+}
+/* second line of a model: years, body and fuels, without a cut-off word */
+.list .row .meta .cla {
+  display: none;
+}
+.list .row .meta .fmany .fnm,
+.list .row .meta .fmany .fsep {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.list .row .meta .fmany .fu {
+  margin-right: 0.15rem;
+}
+/* placeholder rows while cars.csv loads */
+.skel .sk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6rem;
+  grid-template-rows: auto auto;
+  gap: 0.45rem 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line);
+}
+.skel i {
+  display: block;
+  height: 0.9rem;
+  border-radius: var(--r-sm);
+  background: var(--track);
+}
+.skel i:nth-child(1) {
+  width: 55%;
+}
+.skel i:nth-child(2) {
+  grid-row: span 2;
+  height: 2.2rem;
+}
+.skel i:nth-child(3) {
+  width: 80%;
+  height: 0.7rem;
+}
+.skel.failed {
+  display: none;
+}
+.loaderr .btn {
+  margin-top: 0.6rem;
+}
+.lempty {
+  margin: 0.2rem 0 0.6rem;
+}
+.lempty .sub {
+  margin: 0 0 0.6rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: 10px 1fr;
+  gap: 0.55rem;
+  align-items: center;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  padding: 0.25rem 0.4rem;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  min-width: 0;
+}
+.row.editing {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.row .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--track);
+}
+.row .nm {
+  font-size: var(--fs-md);
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  -webkit-user-select: text;
+  user-select: text;
+}
+/* one line of description: kind of car and fuels; versions and power are in the card */
+.row .meta {
+  display: block;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  -webkit-line-clamp: 1;
+  font-size: var(--fs-xs);
+  margin-top: 0.15rem;
+}
+.row .meta .mp > i {
+  font-style: normal;
+}
+.row .meta .mx,
+.row .meta .mx + .mp > i,
+.row .meta .yrm {
+  display: none;
+}
+.yr {
+  display: inline-block;
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  line-height: 1.45;
+  padding: 0 0.4rem;
+  border-radius: var(--r-xs);
+  background: var(--ink);
+  color: var(--bg);
+  margin-left: 0.4rem;
+  vertical-align: middle;
+  letter-spacing: 0.02em;
+}
+.fhint {
+  margin: -0.2rem 0 0.7rem;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+/* ✕ that takes a car out of the comparison: at the right end of its row, in the catalogue and in the ranking.
+   Small to the eye, the button around it is the size of a finger */
+.rmx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-md);
+  height: var(--tap-md);
+  flex: none;
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-md);
+  padding: 0;
+  color: var(--muted);
+  cursor: pointer;
+}
+.rmx .i {
+  width: 1.1em;
+  height: 1.1em;
+}
+.rmx:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+#listHint {
+  margin: 0 0 0.6rem;
+}
+.sortrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.2rem 0 0.4rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.sortrow select {
+  font: inherit;
+  font-size: var(--fs-sm);
+  background: var(--field);
+  color: var(--ink);
+  border: 1px solid var(--field-border);
+  border-radius: var(--r-sm);
+  padding: 0.25rem 0.5rem;
+}
+.bhead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.3rem 1rem;
+  border-top: 1px solid var(--line);
+  margin-top: 1rem;
+  padding-top: 0.7rem;
+}
+.bhead .lhead {
+  border: 0;
+  margin: 0 0 0.3rem;
+  padding: 0;
+}
+.bhead .cntv {
+  display: none;
+}
+.bsort {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.browse {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+/* «Скинути фільтри» sits in the pinned search area, so it stays in view while the list scrolls */
+.bside .freset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: var(--tap-sm);
+  margin-top: 0.5rem;
+  padding: 0 0.8rem 0 0.65rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bside .freset .i {
+  width: 1em;
+  height: 1em;
+  color: var(--accent);
+}
+.qx .i {
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.2em;
+}
+.qx {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: -0.3rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--track);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+.qx:hover {
+  color: var(--ink);
+}
+.fbtn[aria-expanded="true"] .chev {
+  transform: rotate(180deg);
+}
+.fbtn .i {
+  width: 1em;
+  height: 1em;
+}
+.fbtn {
+  display: none;
+}
+#showMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+/* the cars chosen for the comparison: a panel like the others on the site, told apart by a gold edge. Its last row is the
+   button to «Порівняння»: the same width and the same lines as the cars above it */
+.picked {
+  margin: 0.4rem 0 1rem;
+  border: 1px solid var(--accent-soft);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+.picked h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  font-size: var(--fs-md);
+  font-weight: 650;
+}
+.picked h3 .i {
+  color: var(--accent);
+}
+.picked h3 b {
+  color: var(--muted);
+  font-weight: 400;
+}
+.picked .list {
+  margin: 0;
+}
+.picked .list li {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  padding: 0.3rem 0.4rem;
+}
+.lgo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  border-top: 1px solid var(--accent-soft);
+  background: var(--accent-faint);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-size: var(--fs-base);
+  font-weight: 650;
+  cursor: pointer;
+}
+.lgo:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -3px;
+  border-radius: var(--r-lg);
+}
+.fdone .btn[hidden],
+.fdone {
+  display: none;
+}
+.sbar {
+  display: block;
+}
+.qhelp {
+  display: none;
+}
+.fdot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  margin-right: 0.3rem;
+  vertical-align: 0.05em;
+}
+.fu {
+  white-space: nowrap;
+}
+/* price chips under the search box, outside the filter sheet */
+.pricebar {
+  margin: 0.7rem 0 0.8rem;
+}
+.pricebar .lbl {
+  font-weight: 600;
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skel i {
+    animation: skp 1.2s ease-in-out infinite alternate;
+  }
+}
+@media (hover: hover) {
+  /* only where there is a mouse: on a touch screen :hover sticks to the last tapped item */
+  .row:hover {
+    background: var(--surface);
+  }
+  .rmx:hover {
+    background: var(--track);
+    color: var(--ink);
+  }
+  .lgo:hover {
+    background: var(--accent-soft);
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+}
+@media (pointer: coarse) {
+  .rmx {
+    width: var(--tap-lg);
+    height: var(--tap-lg);
+  }
+  .qx {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (max-width: 899px) {
+  /* the open sheet has its own «Скинути»; hiding this one keeps the sheet's «Показати N» above the tab bar on short phones */
+  body.fopen .bside .freset {
+    display: none;
+  }
+  .filters {
+    margin: 0;
+  }
+  .filters:not([open]),
+  .filters summary {
+    display: none;
+  }
+  .filters[open] {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    top: calc(100% + 0.3rem);
+    max-height: 70vh;
+    max-height: min(70vh, calc(100dvh - 9rem));
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0.8rem 0.9rem 0.3rem;
+    box-shadow: var(--shadow-pop);
+    z-index: var(--z-sheet);
+  }
+  /* room for the name: ✕ stands close to the edge, and the chart colour of the car stays on «Порівняння» */
+  .list li.starred .rmx {
+    margin-left: -0.3rem;
+    margin-right: -0.3rem;
+  }
+  .list li.starred .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list li.starred .row .dot {
+    display: none;
+  }
+  .bhead {
+    margin-top: 0;
+  }
+  /* compact search bar with the «Фільтри» button: wherever the filters are a sheet, not the sidebar */
+  .bside > h2 {
+    display: none;
+  }
+  .bside {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-search);
+    background: var(--bg);
+    margin: 0 -1.25rem;
+    padding: 0.55rem 1.25rem 0.5rem;
+    box-shadow: 0 1px 0 var(--line);
+  }
+  /* filter sheet: each label above its chips, and the chips wrap, so no choice hides past the edge; brands still scroll */
+  .bside .chips:not(#brandFilter) {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    margin-right: 0;
+    padding-right: 0;
+  }
+  .bside .chips:not(#brandFilter) > .lbl {
+    flex-basis: 100%;
+  }
+  .bside .fhint {
+    display: none;
+  }
+  /* one row that scrolls sideways, always in view, wherever the filters are a sheet; the counts are left to the sheet */
+  .bside .chips#priceFilter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0.55rem -1rem 0 0;
+    padding: 0 1rem 0.1rem 0;
+  }
+  .bside .chips#priceFilter > .lbl {
+    flex-basis: auto;
+  }
+  .fbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: none;
+    padding: 0 0.85rem;
+    border: 1px solid var(--field-border);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .fbtn[aria-expanded="true"],
+  .fbtn.on {
+    border-color: var(--accent);
+  }
+  .fbtn .fn {
+    min-width: 1.3rem;
+    padding: 0 0.35rem;
+    border-radius: var(--r-pill);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    text-align: center;
+  }
+  .fbtn .fn:empty {
+    display: none;
+  }
+  /* a little wider than the list, so its rows line up with the models below and the names keep their room */
+  .picked {
+    margin-inline: -0.45rem;
+  }
+  .fdone {
+    position: sticky;
+    bottom: -0.3rem;
+    margin: 0;
+    padding: 0.55rem 0 0.7rem;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    display: flex !important;
+    gap: 0.5rem;
+  }
+  .fdone .btn {
+    display: block;
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    padding: 0.6rem;
+    font-weight: 600;
+  }
+  .fdone .btn[data-freset] {
+    flex: 0 0 auto;
+    padding: 0.6rem 0.9rem;
+    background: var(--surface);
+  }
+  .sbar {
+    display: flex;
+    gap: 0.45rem;
+    align-items: stretch;
+  }
+  .sbar .search {
+    flex: 1 1 auto;
+    margin: 0;
+    min-width: 0;
+  }
+  .sbar .field input {
+    padding: 0.45rem 0;
+  }
+  /* chosen filters under the search box, a tap removes one */
+  .fapplied {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0.5rem -1rem 0 0;
+    padding: 0 1rem 0.1rem 0;
+  }
+  .fapplied::-webkit-scrollbar {
+    display: none;
+  }
+  .fapplied button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: var(--tap-sm);
+    padding: 0 0.55rem 0 0.75rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .fapplied button .i {
+    width: 1em;
+    height: 1em;
+    color: var(--muted);
+  }
+  /* the ✕ in the search box already clears it; «Скинути фільтри» stays only when filters are on too */
+  body.searching:not(.filtered) .bside .freset,
+  .pricebar button small {
+    display: none;
+  }
+}
+@media (max-width: 699px) {
+  .list li {
+    gap: 0.45rem;
+  }
+  .list .rmx {
+    width: 34px;
+    height: 34px;
+  }
+  .list li:not(.starred) .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list li:not(.starred) .row .dot {
+    display: none;
+  }
+  .list .price {
+    text-align: right;
+  }
+  .row {
+    padding: 0.25rem 0.2rem;
+    gap: 0.4rem;
+  }
+  .row .nm {
+    white-space: normal;
+    font-size: var(--fs-md);
+    line-height: 1.3;
+  }
+  .row .nm .utag {
+    font-size: var(--fs-2xs);
+    padding: 0 0.4rem;
+  }
+  /* list rows: two lines of description instead of one cut short */
+  .row .meta {
+    text-overflow: ellipsis;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .fhint {
+    font-size: var(--fs-2xs);
+  }
+  .bhead {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 0.2rem;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  .bhead .lhead {
+    margin: 0;
+    font-size: var(--fs-md);
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: wrap;
+    row-gap: 0.1rem;
+  }
+  /* the count wraps instead of sliding under the sort menu */
+  .bhead .lhead .cnt {
+    white-space: normal;
+  }
+  .bsort {
+    margin: 0 0 0 auto;
+    gap: 0.3rem;
+  }
+  .bsort .slbl {
+    display: none;
+  }
+  .qhelp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--field-border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .qhelp[aria-expanded="true"] {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  #pane-browse {
+    padding-top: 0.2rem;
+  }
+  .lhint {
+    display: none;
+    font-size: var(--fs-sm);
+    margin-top: 0.4rem !important;
+  }
+  body.hintopen .lhint {
+    display: block;
+  }
+}
+@media (max-width: 699px) and (pointer: coarse) {
+  .list .rmx {
+    width: var(--tap-md);
+    height: var(--tap-md);
+  }
+  /* sort menu: 16px so iOS does not zoom in, and a full finger's height */
+  .bsort select {
+    min-height: var(--tap-lg);
+    font-size: 16px;
+    padding-left: 0.6rem;
+    padding-right: 0.3rem;
+  }
+  #showMore {
+    min-height: var(--tap-lg);
+  }
+  .qhelp {
+    width: var(--tap-md);
+    height: var(--tap-md);
+  }
+}
+@media (min-width: 700px) {
+  .bside {
+    top: 4.7rem;
+  }
+}
+@media (min-width: 900px) {
+  .bhead {
+    border-top: 0;
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .browse {
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .bside {
+    position: sticky;
+    max-height: calc(100vh - 5rem);
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    padding-right: 0.4rem;
+  }
+  .bmain .lhead {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  /* beside the filter sidebar the chosen filters are already in view */
+  .fapplied {
+    display: none;
+  }
+}
+@media (min-width: 700px) and (max-width: 899px) {
+  /* the pinned search bar tucks its top padding under the sticky header, so no list peeks through between them */
+  .bside {
+    top: 3.4rem;
+  }
+}
+@keyframes skp {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+  }
+}

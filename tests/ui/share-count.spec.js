@@ -1,33 +1,52 @@
 // Counting shares: links carry ?s=share / ?s=car, the visit from such a link sends a "fromshare/…" event and drops the tag
 // from the address; a link that was actually sent or copied sends "shared/…". The counter (GoatCounter) is stubbed.
-"use strict";
-const { test, expect, openApp, savedWith, pickCars } = require("./helpers");
+import { test, expect, openApp, savedWith, pickCars } from "./helpers.js";
 
 // late: the counter object exists but its script is still loading, as on a slow phone
 async function stubCounter(page, { late = false, share = false } = {}) {
   // the counter script answers 1.5 s late, long after the app has started
   await page.route("**/gc-stub.js", async (r) => {
     await new Promise((ok) => setTimeout(ok, 1500));
-    await r.fulfill({ contentType: "text/javascript", body: "window.goatcounter.count = function (v) { window.__gc.push(v); };" });
+    await r.fulfill({
+      contentType: "text/javascript",
+      body: "window.goatcounter.count = function (v) { window.__gc.push(v); };"
+    });
   });
-  await page.addInitScript(({ late, share }) => {
-    window.__gc = [];
-    window.goatcounter = late ? {} : { count: (v) => window.__gc.push(v) };
-    if (late)
-      // as index.html does on the public site: the script tag is added right after app.js
-      document.addEventListener("DOMContentLoaded", () => {
-        const s = document.createElement("script");
-        s.async = true;
-        s.src = "/gc-stub.js";
-        s.setAttribute("data-goatcounter", "stub");
-        document.body.appendChild(s);
+  await page.addInitScript(
+    ({ late, share }) => {
+      window.__gc = [];
+      window.goatcounter = late ? {} : { count: (v) => window.__gc.push(v) };
+      if (late)
+        // as index.html does on the public site: the script tag is on the page before js/main.js, a module, starts
+        document.addEventListener(
+          "readystatechange",
+          () => {
+            const s = document.createElement("script");
+            s.async = true;
+            s.src = "/gc-stub.js";
+            s.setAttribute("data-goatcounter", "stub");
+            document.body.appendChild(s);
+          },
+          { once: true }
+        );
+      window.__copied = [];
+      window.__shared = [];
+      Object.defineProperty(navigator, "clipboard", {
+        value: { writeText: (t) => (window.__copied.push(t), Promise.resolve()) },
+        configurable: true
       });
-    window.__copied = [];
-    window.__shared = [];
-    Object.defineProperty(navigator, "clipboard", { value: { writeText: (t) => (window.__copied.push(t), Promise.resolve()) }, configurable: true });
-    if (share) Object.defineProperty(navigator, "share", { value: (d) => (window.__shared.push(d), Promise.resolve()), configurable: true });
-    else try { delete Navigator.prototype.share; } catch (e) {}
-  }, { late, share });
+      if (share)
+        Object.defineProperty(navigator, "share", {
+          value: (d) => (window.__shared.push(d), Promise.resolve()),
+          configurable: true
+        });
+      else
+        try {
+          delete Navigator.prototype.share;
+        } catch (e) {}
+    },
+    { late, share }
+  );
 }
 const events = (page) => page.evaluate(() => window.__gc.filter((v) => v.event).map((v) => v.path));
 
@@ -73,7 +92,9 @@ test.describe("share counting", () => {
     expect(page.url()).not.toContain("s=car");
     // «Поділитися» in the card: the text carries the model page with the tag (the page counts the visit)
     await page.locator("#details [data-share-car]").click();
-    await expect.poll(() => page.evaluate(() => window.__copied.join(" "))).toMatch(/\/auto\/[a-z0-9-]+\/\?car=[^ ]+&s=car/);
+    await expect
+      .poll(() => page.evaluate(() => window.__copied.join(" ")))
+      .toMatch(/\/auto\/[a-z0-9-]+\/\?car=[^ ]+&s=car/);
     await expect.poll(() => events(page)).toContainEqual("shared/car-copy/" + id);
     // the press carries the id in the path too, like the copy: one row per car in GoatCounter
     expect(await events(page)).toContainEqual("share/car/" + id);

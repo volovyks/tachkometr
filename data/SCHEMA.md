@@ -94,7 +94,7 @@ Key: `engine_id`. References: `generation_id` → `generations.csv`.
 | `drive` | code |  | `FWD`, `RWD`, `AWD` | Main drive: front, rear, all-wheel |
 | `fuel_use_per_100km` | number | l or kWh / 100 km | 1…60 | Official combined consumption: litres for petrol, diesel, lpg, hybrid, phev (on petrol); kWh for ev |
 | `phev_kwh_per_100km` | number | kWh / 100 km | 5…50 | Plug-in hybrid: electricity consumption per 100 km (only phev) |
-| `phev_electric_share_pct` | number | % | 0…100 | Plug-in hybrid: share of kilometres on electricity per the manufacturer (the site also multiplies by builtIn.phevReal) (only phev) |
+| `phev_electric_share_pct` | number | % | 0…100 | Plug-in hybrid: share of kilometres on electricity per the manufacturer (the site also multiplies by tariffs.phevRealFactor) (only phev) |
 | `battery_kwh` | number | kWh | 0.5…250 | Usable battery capacity (only ev, phev, hybrid) |
 | `range_km` | whole | km | 10…1200 | Real mixed range of a new car in mild weather (≈ WLTP × 0.82, EPA × 0.9, CLTC × 0.72, NEDC × 0.65) (only ev, phev) |
 | `range_official_km` | whole | km | 10…1500 | Official range on the range_standard cycle (only ev, phev) |
@@ -238,7 +238,7 @@ Key: `id`.
 | `depreciation_pct_per_year` | number | % per year | 0…40 | By how many percent the car loses value per year (from the AUTO.RIA price ladder or by hand) (required) |
 | `fuel_use_per_100km` | number | l or kWh / 100 km | 1…60 | Official combined consumption: litres for petrol, diesel, lpg, hybrid, phev (on petrol); kWh for ev (required) |
 | `phev_kwh_per_100km` | number | kWh / 100 km | 5…50 | Plug-in hybrid: electricity consumption per 100 km (only phev) |
-| `phev_electric_share_pct` | number | % | 0…100 | Plug-in hybrid: share of kilometres on electricity per the manufacturer (the site also multiplies by builtIn.phevReal) (only phev) |
+| `phev_electric_share_pct` | number | % | 0…100 | Plug-in hybrid: share of kilometres on electricity per the manufacturer (the site also multiplies by tariffs.phevRealFactor) (only phev) |
 | `repairs_usd` | whole | $ per year | 0…50000 | Typical unplanned repairs per year (required) |
 | `hp` | number | hp | 1…2500 | Power (combined for hybrids) |
 | `accel_0_100_s` | number | s | 1.5…60 | Acceleration 0–100 km/h |
@@ -294,32 +294,55 @@ site/defaults.json: default settings, fuel prices, exchange rates, amounts from 
 | `pricesUah.lpgPrice` | number | UAH / l | 1…500 |  |
 | `pricesUah.elecPrice` | number | UAH / kWh | 0.1…100 |  |
 | `pricesUah.pubPrice` | number | UAH / kWh | 0.1…100 |  |
-| `builtIn` | object |  |  | Calculation constants the visitor does not change |
-| `builtIn.rate` | number | % per year | 0…50 | Deposit yield for lost income |
-| `builtIn.swapIce` | number | $ once | 0…10000 | One-off buying costs (re-registration, inspection, minor repairs) |
-| `builtIn.swapEv` | number | $ once | 0…10000 | The same for EVs and PHEVs, with home charging |
-| `builtIn.refKm` | number | km per year | 1000…100000 | Mileage that servicing and repairs are set for |
-| `builtIn.mileSens` | number | p.p. per 10,000 km | 0…20 | Depreciation: + this many percentage points for every 10,000 km above refKm |
-| `builtIn.repMult` | number | multiplier | 0…5 | Adjustment of table repairs for shop prices |
-| `builtIn.depStep` | number | p.p. per year | 0…5 | How much depreciation drops with each year of age |
-| `builtIn.depFloor` | number | % per year | 0…30 | Lower limit of depreciation |
-| `builtIn.gboCost` | number | $ once | 0…10000 | LPG kit installation |
-| `builtIn.gboCostDI` | number | $ once | 0…10000 | LPG kit installation on direct injection |
-| `builtIn.gboUse` | number | % | 0…100 | How much more LPG is used than petrol |
-| `builtIn.gboService` | number | $ per year | 0…2000 | LPG kit servicing |
-| `builtIn.newFirst` | number | % | 0…60 | Minimum value loss of a new car in the first year |
-| `builtIn.nightFactor` | number | multiplier | 0…1 | Night tariff price relative to the day tariff |
-| `builtIn.phevReal` | number | multiplier | 0…1 | Real share of PHEV driving on electricity relative to the official figure |
-| `builtIn.kaskoMini` | number | $ per year | 0…5000 |  |
-| `builtIn.kaskoPct` | number | % of price per year | 0…20 |  |
-| `builtIn.minValue` | number | $ | 0…5000 | The lowest value of an old car (scrap and parts, our estimate) |
-| `builtIn.repGrow` | number | $ per year per year of age | 0…500 | Growth of repairs with age |
-| `builtIn.repGrowEv` | number | $ per year per year of age | 0…500 | The same for electric cars |
-| `builtIn.repPremium` | number | multiplier | 1…5 | Growth of repairs for premium brands (estimateRules.servicing.premiumBrands) |
-| `builtIn.sellPct` | number | % of price | 0…30 | Losses when selling (haggling, dealers) |
-| `builtIn.pensionPct` | list «;» (number) | % of price |  | Pension levy rates for the three bands (law.pensionLivingWages) |
-| `builtIn.evExtra` | number | % | 0…100 | Surcharge on official EV consumption (charging losses, heating) |
-| `builtIn.dieselReal` | number | % | 0…100 | Surcharge on official consumption of hand-entered diesels (NEDC cycle) |
+| `pricesRemarks` | object |  |  | Remarks shown after electricity prices in pricesNote; set_prices.py drops a remark when its price changes |
+| `pricesRemarks.*` | text |  |  |  |
+| `tariffs` | object |  |  | Calculation constants the visitor does not change |
+| `tariffs.depositPct` | number | % per year | 0…50 | Deposit yield for lost income |
+| `tariffs.buyingCost` | number | $ once | 0…10000 | One-off buying costs (re-registration, inspection, minor repairs) |
+| `tariffs.buyingCostEv` | number | $ once | 0…10000 | The same for EVs and PHEVs, with home charging |
+| `tariffs.usualKm` | number | km per year | 1000…100000 | Mileage that servicing and repairs are set for |
+| `tariffs.mileageLossPct` | number | p.p. per 10,000 km | 0…20 | Depreciation: + this many percentage points for every 10,000 km above usualKm |
+| `tariffs.repairsFactor` | number | multiplier | 0…5 | Adjustment of table repairs for shop prices |
+| `tariffs.lpgKitCost` | number | $ once | 0…10000 | LPG kit installation |
+| `tariffs.lpgKitCostDI` | number | $ once | 0…10000 | LPG kit installation on direct injection |
+| `tariffs.lpgExtraUsePct` | number | % | 0…100 | How much more LPG is used than petrol |
+| `tariffs.lpgKitService` | number | $ per year | 0…2000 | LPG kit servicing |
+| `tariffs.newCarLossPct` | number | % | 0…60 | Minimum value loss of a new car in the first year |
+| `tariffs.nightPriceFactor` | number | multiplier | 0…1 | Night tariff price relative to the day tariff |
+| `tariffs.phevRealFactor` | number | multiplier | 0…1 | Real share of PHEV driving on electricity relative to the official figure |
+| `tariffs.cascoMini` | number | $ per year | 0…5000 |  |
+| `tariffs.cascoFullPct` | number | % of price per year | 0…20 |  |
+| `tariffs.scrapValue` | number | $ | 0…5000 | The lowest value of an old car (scrap and parts, our estimate) |
+| `tariffs.repairsGrowth` | number | $ per year per year of age | 0…500 | Growth of repairs with age |
+| `tariffs.repairsGrowthEv` | number | $ per year per year of age | 0…500 | The same for electric cars |
+| `tariffs.repairsPremiumFactor` | number | multiplier | 1…5 | Growth of repairs for premium brands (tariffs.servicing.premiumBrands) |
+| `tariffs.sellingPct` | number | % of price | 0…30 | Losses when selling (haggling, dealers) |
+| `tariffs.pensionLevyPct` | list «;» (number) | % of price |  | Pension levy rates for the three bands (law.pensionLivingWages) |
+| `tariffs.evExtraUsePct` | number | % | 0…100 | Surcharge on official EV consumption (charging losses, heating) |
+| `tariffs.dieselExtraUsePct` | number | % | 0…100 | Surcharge on official consumption of hand-entered diesels (NEDC cycle) |
+| `tariffs.servicing` | object |  |  | Scheduled servicing ($ per year at usualKm) by class, and multipliers |
+| `tariffs.servicing.small` | number | $ per year | 0… |  |
+| `tariffs.servicing.compact` | number | $ per year | 0… |  |
+| `tariffs.servicing.mid` | number | $ per year | 0… |  |
+| `tariffs.servicing.large` | number | $ per year | 0… |  |
+| `tariffs.servicing.offroad` | number | $ per year | 0… |  |
+| `tariffs.servicing.evSmall` | number | $ per year | 0… |  |
+| `tariffs.servicing.evCompact` | number | $ per year | 0… |  |
+| `tariffs.servicing.evMid` | number | $ per year | 0… |  |
+| `tariffs.servicing.evLarge` | number | $ per year | 0… |  |
+| `tariffs.servicing.premium` | number | multiplier | 0…5 |  |
+| `tariffs.servicing.premiumEv` | number | multiplier | 0…5 |  |
+| `tariffs.servicing.diesel` | number | multiplier | 0…5 |  |
+| `tariffs.servicing.hybrid` | number | multiplier | 0…5 |  |
+| `tariffs.servicing.bigEngine` | number | multiplier | 0…5 |  |
+| `tariffs.servicing.bigEngineCc` | number | cc | 500…9000 | Displacement from which the bigEngine multiplier applies |
+| `tariffs.servicing.premiumBrands` | list «;» (text) |  |  | Brands with pricier servicing and repairs |
+| `tariffs.osagoUah` | object |  |  | Compulsory insurance (OSAGO) by engine displacement, UAH per year (average prices in Ukraine) |
+| `tariffs.osagoUah.uptoCc1600` | number | UAH per year | 100…100000 |  |
+| `tariffs.osagoUah.uptoCc2000` | number | UAH per year | 100…100000 |  |
+| `tariffs.osagoUah.uptoCc3000` | number | UAH per year | 100…100000 |  |
+| `tariffs.osagoUah.overCc3000` | number | UAH per year | 100…100000 |  |
+| `tariffs.osagoUah.ev` | number | UAH per year | 100…100000 |  |
 | `law` | object |  |  | Amounts from laws, in hryvnias |
 | `law.note` | text |  |  |  |
 | `law.luxListYear` | whole |  | 2020…next year | Year of the luxury tax list (data/catalog/lux_tax_YYYY.csv) |
@@ -329,41 +352,6 @@ site/defaults.json: default settings, fuel prices, exchange rates, amounts from 
 | `law.byYear.*` | object |  |  |  |
 | `law.byYear.*.livingWageUah` | number | UAH | 1000…100000 | Subsistence minimum for able-bodied persons |
 | `law.byYear.*.minWageUah` | number | UAH | 1000…200000 | Minimum wage |
-| `estimateRules` | object |  |  | Cost estimate rules the site applies itself |
-| `estimateRules.insurance` | object |  |  | Old insurance rule ($): base + price / pricePer |
-| `estimateRules.insurance.base` | number | $ per year | 0… |  |
-| `estimateRules.insurance.baseEv` | number | $ per year | 0… |  |
-| `estimateRules.insurance.pricePer` | number | $ of price per $1 | 1… |  |
-| `estimateRules.servicing` | object |  |  | Scheduled servicing ($ per year at refKm) by class, and multipliers |
-| `estimateRules.servicing.small` | number | $ per year | 0… |  |
-| `estimateRules.servicing.compact` | number | $ per year | 0… |  |
-| `estimateRules.servicing.mid` | number | $ per year | 0… |  |
-| `estimateRules.servicing.large` | number | $ per year | 0… |  |
-| `estimateRules.servicing.offroad` | number | $ per year | 0… |  |
-| `estimateRules.servicing.evSmall` | number | $ per year | 0… |  |
-| `estimateRules.servicing.evCompact` | number | $ per year | 0… |  |
-| `estimateRules.servicing.evMid` | number | $ per year | 0… |  |
-| `estimateRules.servicing.evLarge` | number | $ per year | 0… |  |
-| `estimateRules.servicing.premium` | number | multiplier | 0…5 |  |
-| `estimateRules.servicing.premiumEv` | number | multiplier | 0…5 |  |
-| `estimateRules.servicing.diesel` | number | multiplier | 0…5 |  |
-| `estimateRules.servicing.hybrid` | number | multiplier | 0…5 |  |
-| `estimateRules.servicing.bigEngine` | number | multiplier | 0…5 |  |
-| `estimateRules.servicing.bigEngineCc` | number | cc | 500…9000 | Displacement from which the bigEngine multiplier applies |
-| `estimateRules.servicing.premiumBrands` | list «;» (text) |  |  | Brands with pricier servicing and repairs |
-| `estimateRules.tyres` | object |  |  | Tyres ($ per year): base + price / pricePer (+ suvExtra for crossovers and pickups) |
-| `estimateRules.tyres.base` | number | $ per year | 0… |  |
-| `estimateRules.tyres.baseEv` | number | $ per year | 0… |  |
-| `estimateRules.tyres.pricePer` | number | $ of price per $1 | 1… |  |
-| `estimateRules.tyres.suvExtra` | number | $ per year | 0… |  |
-| `estimateRules.osagoUah` | object |  |  | Compulsory insurance (OSAGO) by engine displacement, UAH per year (Kyiv prices) |
-| `estimateRules.osagoUah.uptoCc1600` | number | UAH per year | 100…100000 |  |
-| `estimateRules.osagoUah.uptoCc2000` | number | UAH per year | 100…100000 |  |
-| `estimateRules.osagoUah.uptoCc3000` | number | UAH per year | 100…100000 |  |
-| `estimateRules.osagoUah.overCc3000` | number | UAH per year | 100…100000 |  |
-| `estimateRules.osagoUah.ev` | number | UAH per year | 100…100000 |  |
-| `previousStarred` | list «;» (text) |  |  | Ids of cars that were in the initial comparison before 16.12.2026 (for old saves) |
-| `previousStarredNote` | text |  |  |  |
 | `currency` | object |  |  |  |
 | `currency.default` | code |  | `USD`, `EUR`, `UAH` | Default site currency |
 | `currency.rates` | object |  |  | Units of currency per $1 (NBU rate) |

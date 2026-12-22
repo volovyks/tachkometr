@@ -1,29 +1,63 @@
-// Shared by tests/reference.test.js and tests/update-reference.js: the frozen inputs and the settings profiles.
-"use strict";
-const {loadModel, readJson, readText} = require("./model");
+// The reference cars counted for a few drivers: shared by tests/reference.test.js and tests/update-reference.js.
+import { costTerms, ownershipCost } from "../../site/js/logic/cost.js";
+import { roundTo } from "../../site/js/ui/text.js";
+import { defaults, state } from "../../site/js/store.js";
+import { fullName } from "../../site/js/ui/names.js";
+import { openFrozenCatalog } from "./frozen.js";
 
-// drivers with different habits; each is a set of changes to the default settings
-const PROFILES = {
-  "default": {},
-  "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {km: 40000, years: 5, cityShare: 80, gbo: 2, svcMode: 2},
-  "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {km: 8000, years: 10, cityShare: 20, svcMode: 1, kasko: 2, homeShare: 100, night: 0},
-  "half a year, no mileage, fast chargers only": {km: 0, years: 0.5, homeShare: 0, kasko: 1}
+export const REFERENCE = "tests/fixtures/reference-expected.json";
+
+/** Drivers with different habits: what each changes in the usual settings. */
+export const DRIVERS = {
+  default: {},
+  "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
+    km: 40000,
+    years: 5,
+    cityShare: 80,
+    gbo: 2,
+    svcMode: 2
+  },
+  "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
+    km: 8000,
+    years: 10,
+    cityShare: 20,
+    svcMode: 1,
+    kasko: 2,
+    homeShare: 100,
+    night: 0
+  },
+  "half a year, no mileage, fast chargers only": { km: 0, years: 0.5, homeShare: 0, kasko: 1 }
 };
-// the parts that are stored for each car and profile
-const FIELDS = ["total", "energy", "svc", "fees", "depYr", "opp", "extra", "endValue", "levy", "tax", "ins", "maint", "tires", "rep"];
 
-function frozenModel(){
-  return loadModel({defaults: readJson("tests/fixtures/defaults-2026-12-16.json"), csv: readText("tests/fixtures/reference-cars.csv"), today: "2026-12-16"});
+export const FIELDS = [
+  "total",
+  "energy",
+  "upkeep",
+  "fees",
+  "depreciation",
+  "lostIncome",
+  "oneOff",
+  "endValue",
+  "pensionLevy",
+  "luxuryTax",
+  "insurance",
+  "servicing",
+  "tyres",
+  "repairs"
+];
+
+const CENT = 0.01;
+const toCents = (sum) => Number(roundTo(sum, CENT).toFixed(2));
+
+export function countReference() {
+  openFrozenCatalog();
+  const countFor = (car, habits) => {
+    const cost = ownershipCost(car, costTerms({ ...state.settings, ...habits }, defaults.tariffs));
+    return Object.fromEntries(FIELDS.map((field) => [field, toCents(cost[field])]));
+  };
+  const countCar = (car) => {
+    const byDriver = Object.entries(DRIVERS).map(([driver, habits]) => [driver, countFor(car, habits)]);
+    return { name: fullName(car), ...Object.fromEntries(byDriver) };
+  };
+  return Object.fromEntries(state.cars.map((car) => [car.id, countCar(car)]));
 }
-function compute(m){
-  const out = {};
-  for (const c of m.cars){
-    out[c.id] = {name: c.name + " " + c.year};
-    for (const [p, set] of Object.entries(PROFILES)){
-      const r = m.calcWith(c, set);
-      out[c.id][p] = Object.fromEntries(FIELDS.map(k => [k, Math.round(r[k] * 100) / 100]));
-    }
-  }
-  return out;
-}
-module.exports = {PROFILES, FIELDS, frozenModel, compute, EXPECTED: "tests/fixtures/reference-expected.json"};

@@ -1,0 +1,195 @@
+/* The page itself and the small pieces that several sections use: panels, icons, tags, silhouettes, text for screen readers. */
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+/* the browser makes <small> "smaller" (5/6 of its parent): inside 13px text that is under 11px, so keep the floor */
+small {
+  font-size: max(var(--fs-2xs), 0.84em);
+}
+[hidden]:not([hidden="until-found" i]) {
+  display: none !important;
+}
+html {
+  height: 100%;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: var(--z-header);
+  background: var(--bg);
+}
+/* one visible focus ring everywhere */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+}
+h2 {
+  margin: 0 0 0.35rem;
+  font-size: var(--fs-xl);
+  font-weight: 600;
+}
+h2 .hq {
+  vertical-align: 0.25em;
+}
+h2 > .i.hi {
+  color: var(--accent);
+  margin-right: 0.5rem;
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.15em;
+}
+.sub {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: var(--fs-md);
+  max-width: 64ch;
+}
+.tag {
+  display: inline-block;
+  font-size: var(--fs-2xs);
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  margin-left: 0.35rem;
+  vertical-align: middle;
+}
+.tag.perf {
+  font-variant-numeric: tabular-nums;
+}
+.cicon {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-right: 0.4rem;
+  flex: none;
+}
+/* user tags: a soft tint of one of eight hues, picked from the tag's text so a tag keeps its colour everywhere */
+.utag {
+  --tc: var(--c1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: var(--fs-2xs);
+  line-height: 1.3;
+  padding: 0.08rem 0.5rem;
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  background: var(--grid);
+  background: color-mix(in srgb, var(--tc) 18%, transparent);
+  border: 1px solid var(--grid);
+  border: 1px solid color-mix(in srgb, var(--tc) 55%, transparent);
+  margin-left: 0.35rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.utag::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--tc);
+  flex: none;
+}
+.chip {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-xs);
+  flex: none;
+}
+.chip.round {
+  border-radius: 50%;
+}
+.empty {
+  color: var(--muted);
+  font-size: var(--fs-md);
+  padding: 1rem 0.65rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-md);
+}
+.i {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  vertical-align: -0.22em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.saved {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.pane {
+  padding-top: 1.4rem;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 1.25rem 1.4rem 1.35rem;
+  scroll-margin-top: 4.5rem; /* the tabs stay on top of the page */
+}
+.panel:first-child {
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+}
+.panel h2 {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+.nw {
+  white-space: nowrap;
+}
+@media (max-width: 699px) {
+  .wrap {
+    padding-bottom: 6rem;
+  }
+  .panel {
+    padding: 1rem 0.9rem 1.1rem;
+    border-radius: var(--r-xl);
+  }
+}
+@media (min-width: 700px) {
+  main.wrap {
+    padding-top: 0.4rem;
+  }
+}
