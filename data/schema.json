@@ -204,6 +204,8 @@
       "pricesUah.lpgPrice": {"type": "number", "unit": "UAH / l", "min": 1, "max": 500},
       "pricesUah.elecPrice": {"type": "number", "unit": "UAH / kWh", "min": 0.1, "max": 100},
       "pricesUah.pubPrice": {"type": "number", "unit": "UAH / kWh", "min": 0.1, "max": 100},
+      "pricesRemarks": {"type": "object", "desc": "Remarks shown after electricity prices in pricesNote; set_prices.py drops a remark when its price changes"},
+      "pricesRemarks.*": {"type": "text", "key_pattern": "^(elecPrice|pubPrice)$"},
       "builtIn": {"type": "object", "desc": "Calculation constants the visitor does not change"},
       "builtIn.rate": {"type": "number", "unit": "% per year", "min": 0, "max": 50, "desc": "Deposit yield for lost income"},
       "builtIn.swapIce": {"type": "number", "unit": "$ once", "min": 0, "max": 10000, "desc": "One-off buying costs (re-registration, inspection, minor repairs)"},

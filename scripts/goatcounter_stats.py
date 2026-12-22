@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Site visit summary from GoatCounter for the phone widget: stats/traffic.json.
 
 The GitHub Action .github/workflows/pages.yml runs it hourly, and the file goes only to the site, not to the repository. The API key comes from
@@ -18,6 +19,7 @@ import time
 import urllib.error
 import urllib.request
 import zoneinfo
+from pathlib import Path
 
 BASE = "https://tachkometr.goatcounter.com/api/v0/stats/"
 KYIV = zoneinfo.ZoneInfo("Europe/Kyiv")
@@ -124,7 +126,7 @@ def get(path):
         except urllib.error.HTTPError as error:
             if error.code != 429:
                 # GoatCounter's own words help: 401 or 404 means that the key is wrong or lacks "read statistics"
-                raise SystemExit("GoatCounter %s on %s: %s" % (error.code, path.split("?")[0], error.read(300).decode("utf-8", "replace")))
+                raise SystemExit(f"GoatCounter {error.code} on {path.split('?')[0]}: {error.read(300).decode('utf-8', 'replace')}") from error
             time.sleep(5 * (attempt + 1))
     raise SystemExit("GoatCounter: too many requests")
 
@@ -162,7 +164,7 @@ def rows(counter, limit):
 
 
 def period(first, end, days):
-    query = "start=%s&end=%s" % (rfc(midnight(first)), rfc(end))
+    query = f"start={rfc(midnight(first))}&end={rfc(end)}"
     hits, seen = [], []
     for _ in range(5):
         page = get("hits?limit=100&" + query + ("&exclude_paths=" + ",".join(seen) if seen else ""))
@@ -215,7 +217,7 @@ def main():
     now = datetime.datetime.now(UTC)
     today = now.astimezone(KYIV).date()
     # Hourly counts come in UTC hours: regroup them by Kyiv day and hour.
-    total = get("total?start=%s&end=%s" % (rfc(midnight(today - datetime.timedelta(days=29))), rfc(now)))
+    total = get(f"total?start={rfc(midnight(today - datetime.timedelta(days=29)))}&end={rfc(now)}")
     daily, hours = collections.Counter(), [0] * 24
     for row in total["stats"]:
         for hour, n in enumerate(row["hourly"]):
@@ -242,11 +244,11 @@ def main():
             return
     except (OSError, ValueError, KeyError):
         pass
-    os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
+    Path(OUT).parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as out:
         json.dump(data, out, ensure_ascii=False, separators=(",", ":"))
         out.write("\n")
-    print("today %d, 7 days %d, 30 days %d" % (data["d"]["n"], data["w"]["n"], data["m"]["n"]))
+    print(f"today {data['d']['n']}, 7 days {data['w']['n']}, 30 days {data['m']['n']}")
 
 
 if __name__ == "__main__":

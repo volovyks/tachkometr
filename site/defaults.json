@@ -25,6 +25,10 @@
     "elecPrice": 4.32,
     "pubPrice": 24
   },
+  "pricesRemarks": {
+    "elecPrice": "зафіксовано до 30 квітня 2027",
+    "pubPrice": "середня ціна мереж за листопад 2026"
+  },
   "builtIn": {
     "rate": 4.5,
     "swapIce": 500,

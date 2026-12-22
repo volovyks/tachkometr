@@ -9,13 +9,14 @@ Output: the columns from data/schema.json: our fuel codes (petrol, diesel, hybri
 plus fuel_raw and volume_raw as in the list, so they can be checked.
 """
 
-import csv, io, re, sys
-from pathlib import Path
+import csv
+import re
+import sys
 
-ROOT = Path(__file__).resolve().parent.parent
-FIELDS = ["brand", "model", "max_age", "fuel", "engine_cc", "fuel_raw", "volume_raw"]
-# order matters: "PHEV гібрид" is phev, not hybrid
-FUEL = [
+from catalog import CATALOG, ROOT, write_csv
+
+# words in the list -> our code; order matters: "PHEV гібрид" is phev, not hybrid
+FUEL_WORDS = [
     ("phev", ("phev", "плагін")),
     ("mhev", ("mhev", "м'ягкий", "м’ягкий", "м'який", "м’який")),
     ("hybrid", ("гібрид", "hev")),
@@ -25,58 +26,42 @@ FUEL = [
 ]
 
 
-def fuel_code(t):
-    t = t.lower()
-    for code, keys in FUEL:
-        if any(k in t for k in keys):
+def fuel_code(name):
+    for code, words in FUEL_WORDS:
+        if any(word in name.lower() for word in words):
             return code
-    return ""
+    sys.exit(f"Unknown fuel in the list: {name!r}; add it to FUEL_WORDS in scripts/lux_tax_import.py")
 
 
-def engine_cc(v):
+def engine_cc(volume):
     """'5203*' is cc; '2.0', '4', '2,5' are litres."""
-    v = v.strip()
-    if not v:
-        return ""
-    if v.endswith("*"):
-        return str(int(float(v[:-1])))
-    return str(int(round(float(v.replace(",", ".")) * 1000)))
+    volume = volume.strip().replace(",", ".")
+    if volume.endswith("*"):
+        return round(float(volume[:-1]))
+    return round(float(volume) * 1000) if volume else ""
 
 
-def convert(rows):
-    out, unknown = [], set()
-    for r in rows:
-        f = fuel_code(r["fuel"])
-        if not f:
-            unknown.add(r["fuel"])
-        out.append(
-            {
-                "brand": r["brand"].strip(),
-                "model": re.sub(r"\s+", " ", r["model"]).strip(),
-                "max_age": r["max_age"].strip(),
-                "fuel": f,
-                "engine_cc": engine_cc(r["volume"]),
-                "fuel_raw": r["fuel"],
-                "volume_raw": r["volume"],
-            }
-        )
-    if unknown:
-        sys.exit(f"Unknown fuel in the list: {sorted(unknown)}; add it to FUEL in scripts/lux_tax_import.py")
-    return out
+def convert(row):
+    return {
+        "brand": row["brand"].strip(),
+        "model": re.sub(r"\s+", " ", row["model"]).strip(),
+        "max_age": row["max_age"].strip(),
+        "fuel": fuel_code(row["fuel"]),
+        "engine_cc": engine_cc(row["volume"]),
+        "fuel_raw": row["fuel"],
+        "volume_raw": row["volume"],
+    }
 
 
 def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
-    src, year = Path(sys.argv[1]), int(sys.argv[2])
-    rows = convert(list(csv.DictReader(open(src, encoding="utf-8-sig"))))
-    buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=FIELDS, lineterminator="\n")
-    w.writeheader()
-    w.writerows(rows)
-    dst = ROOT / "data" / "catalog" / f"lux_tax_{year}.csv"
-    dst.write_text(buf.getvalue(), encoding="utf-8")
-    print(f"{dst.relative_to(ROOT)}: {len(rows)} rows")
+    source, year = sys.argv[1], int(sys.argv[2])
+    with open(source, encoding="utf-8-sig", newline="") as f:
+        rows = [convert(row) for row in csv.DictReader(f)]
+    target = CATALOG / f"lux_tax_{year}.csv"
+    write_csv(target, rows)
+    print(f"{target.relative_to(ROOT)}: {len(rows)} rows")
 
 
 if __name__ == "__main__":

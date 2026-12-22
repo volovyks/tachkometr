@@ -79,7 +79,7 @@ and CI fails on `--check`.
 
 ## Data
 
-Car data is edited in the catalog `data/catalog/` (see its README), and `site/cars.csv` is built from it by `scripts/build_cars.py`. The site first loads `site/cars.min.json`, a packed copy of `cars.csv` (≈ 40% less to download). `scripts/build_site_data.py` builds it: it runs by itself after `build_cars.py` and `sync.sh`, and a GitHub Action rebuilds the file if `cars.csv` changed on `main` without it. Default settings, fuel prices, exchange rates and tariffs are in `site/defaults.json`; its `updated` field sets the year from which car age is counted.
+Car data is edited in the catalog `data/catalog/` (see its README), and `site/cars.csv` is built from it by `scripts/build_cars.py`. The site first loads `site/cars.min.json`, a packed copy of `cars.csv` (≈ 40% less to download). `scripts/build_site_data.py` builds it: it is rebuilt together with `cars.csv`, and a GitHub Action rebuilds the file if `cars.csv` changed on `main` without it. Default settings, fuel prices, exchange rates and tariffs are in `site/defaults.json`; its `updated` field sets the year from which car age is counted.
 
 All data files (`site/cars.csv`, the catalog `data/catalog/`, `site/defaults.json`) are described in one schema, [`data/schema.json`](../data/schema.json): columns, types, units, allowed values, sources. The readable version is [`data/SCHEMA.md`](../data/SCHEMA.md) (built from the schema). `python3 scripts/validate_data.py` checks the data against the schema; GitHub runs it on every push and PR. When adding a column or a key in `defaults.json`, describe it in the schema first, then run `python3 scripts/validate_data.py --doc`.
 
@@ -140,6 +140,15 @@ The site can be installed as an app: on Android and in Chrome/Edge on a computer
 All scripts are `python3 scripts/<name>.py`, standard library only. Each one finds the repository path by itself,
 so they can be run from any folder.
 
+What they share lives in modules that are imported, not run:
+
+| Module | What is there |
+|---|---|
+| `catalog.py` | paths, reading and writing CSV tables, AUTO.RIA fuel codes and names |
+| `site_defaults.py` | reading and writing `site/defaults.json`, converting hryvnia prices to dollars, the note under the prices |
+| `pricing.py` | all price arithmetic of the catalog as pure functions: depreciation, repairs, prices by engine power, smoothing |
+| `lux_tax.py` | which cars are on the luxury tax list |
+
 | Script | When |
 |---|---|
 | `build_cars.py` | after any change in `data/catalog/`; `--check` in CI |
@@ -151,13 +160,11 @@ so they can be run from any folder.
 | `popularity.py` | the "Popularity" sort in `defaults.json` |
 | `lux_tax_import.py` | once a year: the list of cars subject to the luxury tax → `data/catalog/lux_tax_YYYY.csv` (see [updating-data.md](updating-data.md)) |
 | `validate_data.py` | checks the data against `data/schema.json`; `--doc` rebuilds `data/SCHEMA.md` |
-| `archive/` | one-off, already run: `catalog_split.py` (split `cars.csv` into the catalog), `accel_from_autoevolution.py` (0–100), `split_index.py` (moved styles and code out of `index.html` into `styles.css` and `app.js`). Kept as the history of where the data came from |
 | `stamp_assets.py` | the `?v=…` version marks for `styles.css` and `app.js`, so the browser does not mix a new `index.html` with an old cached `app.js` |
 | `mark_env.py` | marks a built copy of the site with its environment (DEV label, noindex, counter, version in the footer); run by the deploy workflows |
 | `goatcounter_stats.py` | visit summary for the phone widget; run by `pages.yml` |
-| `sync.sh` | copies files exported from a Claude artifact into `site/`: splits the old single-page `index.html` into three files, rebuilds `cars.min.json` and the version marks. It does not copy `cars.csv`: that is built from `data/catalog/`. Commits and pushes nothing: next comes a branch and a PR |
 
-The AUTO.RIA cache defaults to `/mnt/project-files/ria-cache` (the `RIA_CACHE` variable); on another machine set your own folder.
+The AUTO.RIA cache defaults to `/mnt/project-files/ria-cache` (the `RIA_CACHE` variable), the price logs to `/mnt/project-files/price-check` (`RIA_PRICE_CHECK`); on another machine set your own folders.
 
 ## Code style
 
