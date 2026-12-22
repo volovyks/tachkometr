@@ -33,6 +33,7 @@
   "repMult": 0.85,
   "depStep": 0.3,
   "depFloor": 5,
+  "minValue": 400,
   "gboCost": 550,
   "gboUse": 20,
   "newFirst": 16,
@@ -43,8 +44,8 @@
   "gboCostDI": 1100,
   "gboService": 30,
   "repGrow": 45,
-  "repCapPct": 35,
-  "repCapMin": 400,
+  "repGrowEv": 39,
+  "repPremium": 1.6,
   "sellPct": 3,
   "pensionPct": [
    3,

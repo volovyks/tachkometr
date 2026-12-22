@@ -1,4 +1,4 @@
-# Average fuel prices across Ukraine (A-95, diesel, LPG), once a day, from several sources: scripts/fuel_prices.py
+# Average fuel prices across Ukraine (A-95, diesel, LPG) and the NBU dollar and euro rates, once a day: scripts/fuel_prices.py
 # (which sources, and how a price is chosen when they disagree or one is down, is described at the top of that file).
 #
 # The result is not committed: it is kept as the fuel-prices artifact (90 days), and the site builds put it over
@@ -41,7 +41,7 @@ jobs:
           new = json.loads(pathlib.Path("fuel-prices.json").read_text())
           p = pathlib.Path("prev/fuel-prices.json")
           old = json.loads(p.read_text()) if p.is_file() else {}
-          print("changed=" + str(new.get("prices") != old.get("prices") or new.get("date") != old.get("date")).lower())
+          print("changed=" + str(new.get("prices") != old.get("prices") or new.get("date") != old.get("date") or new.get("rates") != old.get("rates")).lower())
           PY
       - uses: actions/upload-artifact@v4
         if: github.event_name != 'pull_request'
@@ -56,3 +56,13 @@ jobs:
         run: |
           gh workflow run pages.yml --ref main --repo "${{ github.repository }}" || echo "::warning::Could not start pages.yml; the hourly build will pick the prices up"
           gh workflow run env-deploy.yml --ref develop --repo "${{ github.repository }}" || echo "::warning::Could not start env-deploy.yml"
+      # last, so that a dead source of rates does not hold back the fuel prices, and the other way round; a red run is emailed by GitHub
+      - name: Did both fuel prices and rates have a source
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open("fuel-prices.json"))
+          missing = [n for n, ok in (("fuel price", any(d["used"].values())), ("exchange rate", d["ratesSource"])) if not ok]
+          if missing:
+              sys.exit(f"No source gave a usable {' or '.join(missing)}; the site keeps the last good one. See scripts/fuel_prices.py")
+          PY

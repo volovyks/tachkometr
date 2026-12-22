@@ -21,7 +21,7 @@ Interface texts are quoted in Ukrainian, exactly as the site shows them, with an
 ## 3. Actions that are hard to undo
 
 - Removing a lot at once (for example «Скинути все») takes two presses: the first turns the button into «Точно? Натисніть ще раз» (Sure? Press again) for 4 s, the second does it.
-- An action on one car (removing it from the comparison) is not confirmed: it is just as easy to bring back with the star.
+- An action on one car (removing it from the comparison) is not confirmed: it is just as easy to add back from its card.
 - There are no pop-up bars at the bottom of the screen: no "Undo", no "New version", no offer to install the app.
 - `confirm()` and `alert()` are not used: they block the page and look foreign.
 
@@ -81,11 +81,30 @@ Each way into the site has one expected first screen. `tests/ui/onboarding.spec.
 
 The hints can always be started again from «Показати підказки» at the bottom of «Налаштування».
 
+### What the hints do
+
+Five steps along the real path, on the site's own controls; nothing in them is a mock-up:
+
+| Step | What happens |
+|---|---|
+| 1, 2 | the car is typed into the real search (example: Passat, then Model Y), its card opens from the list, «Додати до порівняння» adds it and closes the card |
+| 3 | «До порівняння» under the pinned cars opens the comparison |
+| 4 | the two sums side by side and which car is cheaper |
+| 5 | years or km per year are changed, and the tip shows both sums before and after («Ось різниця») |
+
+- Each step is done either by pressing the lit-up control or with «Далі» (then the hints press it). In the search one can type a car of one's own instead of the example.
+- The two examples are popular cars that swap places: at 15 thousand km a year the Passat is clearly cheaper, at 50 the Tesla is. A test checks that they still do, because prices change. The texts are computed, not written in advance.
+- What the hints did themselves is taken back: the changed mileage and the search always, the example cars on «Пропустити», «Прибрати приклади» or a reload. What the person chose stays. When replayed, own cars, filters and settings come back as they were.
+- The code (`TOUR` in `app.js`) only presses controls and watches the page; the controls know nothing about it. A renamed or moved control is caught by `tests/ui/tour.spec.js`.
+
 ## 8. Phone
 
 - Mobile first: styles are written for the phone first (360 px), wider screens are added with `min-width`. The first thing visible on every screen is the cost of owning and the main action.
-- The car card on a phone: first the cost per year and «До порівняння» (Add to comparison), the version choice below them. «Покоління» (Generation) and «Модифікація» (Modification) are one row each with the current choice and the number of options; a tap expands the list. Then «Скільки коштує» (What it costs): two groups, «З кишені» (Out of pocket: fuel, servicing and repairs, insurance) and «Невидимі» (Hidden: depreciation, lost income, buying and selling), each with its own total. Then the specs. The name in the top bar appears only after the big title has scrolled away.
+- The car card on a phone: first the cost per year and «Додати до порівняння» (Add to comparison), the version choice below them. «Покоління» (Generation) and «Модифікація» (Modification) are one row each with the current choice and the number of options; a tap expands the list. Then «Скільки коштує» (What it costs): two groups, «З кишені» (Out of pocket: fuel, servicing and repairs, insurance) and «Невидимі» (Hidden: depreciation, lost income, buying and selling), each with its own total. Then the specs. The name in the top bar appears only after the big title has scrolled away.
 - The catalog on a phone: a model row is two lines (name and cost per year; years, body and fuel with the purchase price). The size word («Компактний»), the number of versions and the power are in the card; several fuels are shown only as coloured dots, as in the «Пальне» filter. The second line is not cut with «…». The whole row, price included, opens the card. On 360×780, 7 models are visible.
+- «Додати до порівняння» in the card adds the car at once, turns into «✓ Додано до порівняння» for 0.8 s (`ADDED_MS`; the gold drains from the button, the ✓ jumps, the new words rise into place) and then closes the card: the choice is made, the needle in the logo swings, the counter on «Порівняння» jumps (on a phone the logo may be scrolled away) and the person is back where they opened the card. For a car already added the same button reads «Прибрати з порівняння» (Remove from comparison) and leaves the card open. The card has no button that leads to the comparison.
+- ✕ at the right end of a row removes the car from the comparison, in the catalog and in the ranking; the card says the same in words, «Прибрати з порівняння» with ✕. The comparison has one sign everywhere, the scales: the tab, «Додати до порівняння», «До порівняння» and next to a model that has a car there (the only place without words, so it has a tooltip). It never removes anything. Not a star: it can be read as a favourite or a rating.
+- Cars in the comparison are pinned at the top of the catalog under «У порівнянні · N», and right below them a «До порівняння» button opens the «Порівняння» tab. The button appears once there are at least two. This block does not depend on the search or the filters: it is always there, and what they found follows under «Знайдені моделі» (Models found; «Усі моделі» (All models) without them).
 - The «Ціна» (Price) filter sits under the search, outside the sheet, as one row that scrolls sideways (on screens wider than 899 px, where the filters are a column, above the «Фільтри» block). There is no separate "What to buy for my money" panel: the budget is this filter, and the default sort stays «Популярність» (Popularity). Filters picked in the sheet show under the search as chips with ✕: a tap removes the filter; the price is not there, because its chips are already in view, and the badge on «Фільтри» does not count it. In the sheet the label sits above the row and the chips wrap; only the brands scroll sideways.
 - Write `:hover` inside `@media (hover: hover)`, otherwise on a touch screen the highlight sticks to the last pressed element.
 - The comparison on a phone: «Володіння, років» (Years of ownership) and «Км на рік» (Km per year) are one row each with the label on the left. How to read the charts is behind "?", not a paragraph above the chart.

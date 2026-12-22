@@ -10,6 +10,7 @@
     "elecPrice",
     "pubPrice",
     "homeShare",
+    "phevEl",
     "night",
     "kasko",
     "parkMonth",
@@ -418,6 +419,12 @@
     "Maserati",
     "DS"
   ];
+  function isPremium(c) {
+    var n = String(c.name);
+    return PREMIUM_BRANDS.some(function (b) {
+      return n.indexOf(b) === 0 && /^($|[\s,\-/])/.test(n.slice(b.length));
+    });
+  }
   // planned servicing per year at refKm, independent-garage prices: by size class and brand, not by the car's price
   function maintCost(c) {
     var R = RULES.servicing,
@@ -432,11 +439,7 @@
     var base = ev
       ? R[{ small: "evSmall", compact: "evCompact", mid: "evMid", large: "evLarge", offroad: "evLarge" }[cls]]
       : R[cls];
-    var n = String(c.name),
-      prem = PREMIUM_BRANDS.some(function (b) {
-        return n.indexOf(b) === 0 && /^($|[\s,\-/])/.test(n.slice(b.length));
-      });
-    var m = prem ? (ev ? R.premiumEv : R.premium) : 1;
+    var m = isPremium(c) ? (ev ? R.premiumEv : R.premium) : 1;
     if (c.fuel === "diesel") m *= R.diesel;
     if (c.fuel === "hybrid" || c.fuel === "phev") m *= R.hybrid;
     if (!ev && c.cc > R.bigEngineCc) m *= R.bigEngine;
@@ -908,6 +911,7 @@
       elecPrice: 0.095,
       pubPrice: 0.53,
       homeShare: 60,
+      phevEl: -1, // % of a plug-in hybrid's distance on electricity; -1: worked out for each car (phevShare)
       cityShare: 50,
       svcMode: 0,
       night: 1,
@@ -917,18 +921,19 @@
       sellPct: 3,
       pensionUah: [549120, 965120],
       pensionPct: [3, 4, 5],
-      repGrow: 45,
-      repCapPct: 35,
-      repCapMin: 400,
+      repGrow: 45, // repairs grow by this much a year; electric cars, and premium brands (times)
+      repGrowEv: 39,
+      repPremium: 1.6,
       kaskoMini: 200,
-      kaskoPct: 3,
+      kaskoPct: 4.2,
       parkMonth: 25,
       swapIce: 500,
       swapEv: 1000,
       luxTax: 552,
       luxMin: 71500,
-      depStep: 0.3,
+      depStep: 0, // points a year the depreciation rate falls by; 0: prices of older cars show no slowing (Dec 2026)
       depFloor: 5,
+      minValue: 400, // what a car is worth at the very least: metal and parts
       gboCost: 550,
       gboCostDI: 1100,
       gboService: 30,
@@ -1184,6 +1189,11 @@
   // "fromshare/car/<id>"; a comparison has no id ("share/compare", "shared/compare-copy").
   // by id: a name and year can be shared by several versions (different engines or power), and their stats must not merge
   function track(kind, c) {
+    // cars the first-visit tour opens and adds as its examples are not the visitor's choice
+    if (tour && !tour.own) {
+      if (kind !== "open") return;
+      kind = "tour";
+    }
     gcEvent(kind + "/" + c.id, label(c) + (c.hp ? ", " + c.hp + " к.с." : "") + (c.drive ? ", " + c.drive : ""));
   }
 
@@ -1254,7 +1264,11 @@
       "dep"
     ],
     charge: [
-      "Яку частку електромобіль заряджає вдома, а яку на швидких станціях (зараз {home}% вдома). Вдома електрика в кілька разів дешевша, а з нічним тарифом — ще вдвічі. Плагін-гібриди рахуємо із зарядкою лише вдома. Ціни за кВт·год можна змінити в «Цінах на пальне та електрику».",
+      "Яку частку електромобіль чи плагін-гібрид заряджає вдома, а яку на швидких станціях (зараз {home}% вдома). Вдома електрика в кілька разів дешевша, а з нічним тарифом — ще вдвічі. Ціни за кВт·год можна змінити в «Цінах на пальне та електрику».",
+      "charge"
+    ],
+    phevEl: [
+      "Яку частку кілометрів плагін-гібрид проїжджає на електриці, решту — на бензині. Поки ви не поставили свого числа, рахуємо для кожного авто окремо: за його запасом ходу, вашим пробігом і однією зарядкою на день. Зазвичай виходить ≈45%, а за великого пробігу менше. Ваше число діятиме для всіх плагін-гібридів.",
       "charge"
     ],
     radar: [
@@ -2336,9 +2350,10 @@
       tyreUp: money(60000),
       kaskoMini: money(sh.kaskoMini),
       repGrow: money(sh.repGrow),
+      minValue: money(sh.minValue),
+      repGrowEv: money(sh.repGrowEv),
+      repGrowPrem: money(sh.repGrow * sh.repPremium),
       repPct: String(Math.round(sh.repMult * 100)),
-      repCapPct: plain(sh.repCapPct),
-      repCapMin: money(sh.repCapMin),
       maintEx: money(RULES.servicing.compact * (0.5 + 0.5 * k)),
       maintExP: money(RULES.servicing.compact * RULES.servicing.premium * (0.5 + 0.5 * k)),
       gboSave: String(Math.round((1 - ((1 + sh.gboUse / 100) * sh.lpgPrice) / sh.fuelPrice) * 100)),
@@ -2496,7 +2511,7 @@
             " л + " +
             plain(c.consE) +
             " кВт·год, " +
-            Math.round(phevShare(c, state.shared) * 100) +
+            Math.round(phevShare(c, state.shared, state.shared.km) * 100) +
             "% на електриці"
           : iceUse(c, state.shared) !== c.cons
             ? plain(Math.round(iceUse(c, state.shared) * 10) / 10) + " л/100 км (у паспорті " + plain(c.cons) + ")"
@@ -2595,9 +2610,10 @@
       '" aria-pressed="' +
       !!c.star +
       '" title="' +
-      (c.star ? "Натисніть, щоб прибрати з порівняння" : "Додати цю версію до порівняння") +
+      (c.star ? "Прибрати цю версію з порівняння" : "Додати цю версію до порівняння") +
       '">' +
-      (c.star ? ico("star") + "<span>У порівнянні</span>" : ico("star") + "<span>До порівняння</span>") +
+      ico(c.star ? "x" : "scales") +
+      (c.star ? "<span>Прибрати з порівняння</span>" : "<span>Додати до порівняння</span>") +
       "</button>" +
       '<button type="button" class="shareb dtsh" data-share-car="' +
       esc(c.id) +
@@ -3402,6 +3418,7 @@
   }
   // number fields are plain text with a numeric keyboard: a comma and a dot both mean the decimal point
   // (type="number" silently drops the comma, so «1,8» became 18), spaces between thousands are ignored
+  var KM_MAX = 250000; // the most km a year the site counts with (≈685 a day)
   function numIn(x) {
     var t = String(x == null ? "" : x)
       .replace(/[\s\u00A0\u202F]/g, "")
@@ -3536,10 +3553,15 @@
     var st = clone(DEFAULTS);
     DEFAULTS.cars = cars0;
     var fmt = +s.fmt || 0;
+    // sums you typed are kept in dollars, but were typed in the currency shown: when the rate has changed since, they keep
+    // their value in that currency («80 грн» stays 80). Saves without the rate are from before 22 Dec 2026, at the rates below
+    var sc = RATES[s.currency] ? s.currency : DEFAULTS.currency,
+      fx = (s.fxRate > 0 ? +s.fxRate : { USD: 1, EUR: 0.9314, UAH: 45.33 }[sc]) / RATES[sc];
     // only settings you changed are saved (from format 6 on); older saves hold every setting, so their values are ignored
     if (fmt >= 6 && s.shared)
       SHARED_IDS.forEach(function (k) {
-        if (k in s.shared && isFinite(+s.shared[k])) st.shared[k] = +s.shared[k];
+        if (k === "km" && !(+s.shared[k] >= 0 && +s.shared[k] <= KM_MAX)) return; // saved before the limit: back to the default
+        if (k in s.shared && isFinite(+s.shared[k])) st.shared[k] = +s.shared[k] * (MONEY_INPUTS[k] ? fx : 1);
       });
     // parking and washing/fines were two settings before format 12: fold a changed one into the monthly sum
     if (fmt >= 6 && fmt < 12 && s.shared && ("misc" in s.shared || "parkMonth" in s.shared))
@@ -3645,7 +3667,7 @@
       Object.keys(state.shared).forEach(function (k) {
         if (state.shared[k] !== DEFAULTS.shared[k]) sh[k] = state.shared[k];
       });
-      var out = { fmt: 13, shared: sh, filter: state.filter, editing: state.editing };
+      var out = { fmt: 13, shared: sh, filter: state.filter, editing: state.editing, fxRate: rate() };
       if (state.currency !== DEFAULTS.currency) out.currency = state.currency;
       if (state.period !== DEFAULTS.period) out.period = state.period;
       // from format 13 only cars you starred or tagged are saved (format 12 listed all 17 000+ ids, ≈ 650 KB, on every tap)
@@ -3674,11 +3696,17 @@
   function homePrice(s) {
     return +s.night === 1 ? s.elecPrice * s.nightFactor : s.elecPrice;
   }
-  function phevShare(c, s) {
-    return (Math.min(Math.max(c.evShare, 0), 100) / 100) * s.phevReal;
+  // the share of a plug-in hybrid's distance driven on electricity: the one set by the user, otherwise the table's share cut to
+  // what owners really get, and no more than one charge a day gives (the real electric range is ≈85% of the rated one)
+  function phevShare(c, s, km) {
+    if (+s.phevEl >= 0) return Math.min(+s.phevEl, 100) / 100;
+    var sh = (Math.min(Math.max(c.evShare, 0), 100) / 100) * s.phevReal;
+    return c.range > 0 && km > 0 ? Math.min(sh, (c.range * 0.85 * 365) / km) : sh;
   }
-  function elecBlend(s) {
+  // homeMax: the largest share the car can take at home, when it is driven more than one charge a night allows
+  function elecBlend(s, homeMax) {
     var h = Math.min(Math.max(+s.homeShare, 0), 100) / 100;
+    if (homeMax >= 0) h = Math.min(h, homeMax);
     return h * homePrice(s) + (1 - h) * s.pubPrice;
   }
   // ages are counted from this year: the year of the price data, replaced by defaults.json "updated" when it loads
@@ -3697,11 +3725,11 @@
     var N = s.years > 0 ? s.years : 1,
       r = s.rate / 100,
       km = Math.max(kmOverride === undefined ? s.km : kmOverride, 0);
-    var kwh = elecBlend(s);
+    // an electric car charges at home once a night: what it drives beyond that comes from fast stations
+    var kwh = elecBlend(s, c.fuel === "ev" && c.range > 0 && km > 0 ? (c.range * 0.85 * 365) / km : undefined);
     var price =
       c.fuel === "ev" ? kwh : c.fuel === "diesel" ? s.dieselPrice : c.fuel === "lpg" ? s.lpgPrice : s.fuelPrice;
     var energyPerKm;
-    // plug-in hybrids charge at home (most have no fast-charge socket)
     // electric cars use more than the rated figure: charging losses all year, plus extra in winter months
     var evF = 1 + s.evExtra / 100; // charging losses (~10%) and winter heating, one combined allowance over the rated use
     var gbo = (+s.gbo === 1 || +s.gbo === 2) && c.fuel === "petrol";
@@ -3715,8 +3743,8 @@
       fEv = road(-0.1, 0.2);
     var fComb = c.fuel === "hybrid" ? fHyb : fIce;
     if (c.fuel === "phev") {
-      var sh = phevShare(c, s);
-      energyPerKm = (sh * c.consE * fEv * evF * homePrice(s) + (1 - sh) * c.cons * fHyb * s.fuelPrice) / 100;
+      var sh = phevShare(c, s, km);
+      energyPerKm = (sh * c.consE * fEv * evF * kwh + (1 - sh) * c.cons * fHyb * s.fuelPrice) / 100;
     } else if (c.fuel === "ev") energyPerKm = (c.cons * fEv * evF * price) / 100;
     else if (gbo) energyPerKm = (c.cons * fComb * (1 + s.gboUse / 100) * s.lpgPrice) / 100;
     else energyPerKm = (iceUse(c, s) * fComb * price) / 100;
@@ -3776,12 +3804,17 @@
     }
     // the ownership period, year by year (the last year may be partial)
     // voluntary comprehensive insurance (КАСКО) on top of the compulsory one (ОСЦПВ): mini is a flat sum, full is a share of the car's value in that year
-    // unplanned repairs grow with each year of ownership, but nobody spends more than a share of the car's value on them
-    function repAt(t, a, b) {
-      return Math.min(
-        (c.rep + s.repGrow * t) * Math.max(s.repMult, 0) * svcM[1] * repKm(k),
-        Math.max(((s.repCapPct / 100) * (a + b)) / 2, s.repCapMin)
-      );
+    // unplanned repairs grow with each year of ownership; they may exceed the car's value: the site shows what such driving
+    // would cost, not whether anyone would pay it
+    var repGrow = (c.fuel === "ev" ? s.repGrowEv : s.repGrow) * (isPremium(c) ? s.repPremium : 1);
+    function repAt(t) {
+      // wear adds up with distance too: after a year of 30,000 km the car is nearly two usual years "older"
+      return (c.rep + repGrow * t * repKm(k)) * Math.max(s.repMult, 0) * svcM[1] * repKm(k);
+    }
+    // the value after a year (or its part f), never below the scrap price; a car already cheaper than that keeps its price
+    var scrap = Math.min(c.value, s.minValue);
+    function aged(v0, t, f) {
+      return Math.max(v0 * Math.pow(1 - rateY(t), f), scrap);
     }
     function kaskoAt(a, b) {
       return +s.kasko === 1 ? s.kaskoMini : +s.kasko === 2 ? (((a + b) / 2) * s.kaskoPct) / 100 : 0;
@@ -3793,11 +3826,11 @@
       repSum = 0;
     for (var t = 0; t < N; t++) {
       var fr = Math.min(1, N - t),
-        nv = v * Math.pow(1 - rateY(t), fr);
+        nv = aged(v, t, fr);
       oppSum += ((v + nv) / 2) * r * fr;
       taxSum += taxAt(t) * fr;
       kaskoSum += kaskoAt(v, nv) * fr;
-      repSum += repAt(t, v, nv) * fr;
+      repSum += repAt(t) * fr;
       v = nv;
     }
     var endValue = v;
@@ -3819,8 +3852,8 @@
       w = c.value,
       acc = swap;
     for (var y = 0; y < HORIZON; y++) {
-      var nw = w * (1 - rateY(y));
-      acc += energy + fixed + taxAt(y) + kaskoAt(w, nw) + repAt(y, w, nw) + (w - nw) + ((w + nw) / 2) * r;
+      var nw = aged(w, y, 1);
+      acc += energy + fixed + taxAt(y) + kaskoAt(w, nw) + repAt(y) + (w - nw) + ((w + nw) / 2) * r;
       cum.push(acc + ((s.sellPct || 0) / 100) * nw);
       w = nw;
     }
@@ -3832,10 +3865,9 @@
       cw = c.value;
     for (var y2 = 0; y2 < N; y2++) {
       var f2 = Math.min(1, N - y2),
-        cn = cw * Math.pow(1 - rateY(y2), f2);
+        cn = aged(cw, y2, f2);
       cash.push(
-        cash[cash.length - 1] +
-          (energy + fixed + taxAt(y2) + kaskoAt(cw, cn) + repAt(y2, cw, cn) + ((cw + cn) / 2) * r) * f2
+        cash[cash.length - 1] + (energy + fixed + taxAt(y2) + kaskoAt(cw, cn) + repAt(y2) + ((cw + cn) / 2) * r) * f2
       );
       cashT.push(y2 + f2);
       cw = cn;
@@ -4650,9 +4682,9 @@
     SHARED_IDS.forEach(function (k) {
       if (k === "night") $(k).checked = +state.shared[k] === 1;
       else if ($(k).hasAttribute("data-num")) {
-        if (document.activeElement !== $(k)) $(k).value = numOut(toShown(k, state.shared[k]));
+        if (document.activeElement !== $(k) && !numBad(k)) $(k).value = numOut(toShown(k, state.shared[k]));
         numWarn(k);
-      } else $(k).value = toShown(k, state.shared[k]);
+      } else if (k !== "phevEl" || +state.shared[k] >= 0) $(k).value = toShown(k, state.shared[k]); // otherwise phevLabels() places it
     });
     $("currency").value = cur();
     fillUnits();
@@ -4796,19 +4828,14 @@
       colorIdx[c.id] = i;
     });
     function item(c) {
-      var dot = c.star ? colorFor(colorIdx[c.id]) : "var(--track)";
       var meta = [esc(classLabel(c)), fuelHtml(c.fuel, fuelLabel(c)), esc(perfText(c))].filter(Boolean).join(", ");
       return (
-        "<li" +
-        (c.star ? ' class="starred"' : "") +
-        ">" +
-        starBtn(c) +
-        '<button type="button" class="row' +
+        '<li class="starred"><button type="button" class="row' +
         (c.id === state.editing ? " editing" : "") +
         '" data-edit="' +
         esc(c.id) +
         '"><span class="dot" style="background:' +
-        dot +
+        colorFor(colorIdx[c.id]) +
         '"></span>' +
         '<span class="nm">' +
         iconFor(c) +
@@ -4823,6 +4850,7 @@
         meta +
         "</span></span></button>" +
         priceCell(priceOf(c), lastResults[c.id] ? pm(lastResults[c.id].total) + perU() : "") +
+        rmBtn(c) +
         "</li>"
       );
     }
@@ -4919,7 +4947,8 @@
       var badge = nSt
         ? '<span class="mst" title="' +
           esc("У порівнянні: " + nSt + " " + plural(nSt, "версія", "версії", "версій")) +
-          '">★' +
+          '">' +
+          ico("scales") +
           (nSt > 1 ? "\u00A0" + nSt : "") +
           "</span>"
         : "";
@@ -4936,9 +4965,10 @@
         '<span class="yr">' +
         esc(yearSpan(vs)) +
         "</span>" +
-        badge +
         modelTags(vs) +
-        '<span class="meta"><span class="yrm">' +
+        '<span class="meta">' +
+        badge +
+        '<span class="yrm">' +
         esc(yearSpan(vs)) +
         " · </span>" +
         meta +
@@ -4951,19 +4981,16 @@
       );
     }
     var cmp = BSORTS[state.filter.bsort] || BSORTS.total;
-    // starred cars are pinned to the top as single versions, except in search results, which follow the chosen sort only
-    var pin = !state.filter.q,
-      searching = !!state.filter.q;
+    var searching = !!state.filter.q;
     var match = state.cars.filter(function (c) {
       return visible(c) && matchesSearch(c);
     });
-    var starred = pin
-      ? match
-          .filter(function (c) {
-            return c.star;
-          })
-          .sort(cmp)
-      : [];
+    // starred cars are always pinned to the top as single versions: neither the search nor the filters hide them
+    var starred = state.cars
+      .filter(function (c) {
+        return c.star;
+      })
+      .sort(cmp);
     var groups = {},
       order = [];
     match.forEach(function (c) {
@@ -4983,15 +5010,6 @@
       .sort(function (a, b) {
         return (searching ? searchRank(a.rep) - searchRank(b.rep) : 0) || cmp(a.rep, b.rep);
       });
-    var entries = starred
-      .map(function (c) {
-        return { star: true, c: c };
-      })
-      .concat(
-        models.map(function (g) {
-          return { g: g };
-        })
-      );
     var nModels = Object.keys(modelsIndex()).length;
     var filtering = activeFilterCount() > 0;
     function empty(t) {
@@ -5017,61 +5035,58 @@
       $("restCount").setAttribute("data-h", cntHtml);
       $("restCount").innerHTML = cntHtml;
     }
-    var shown = restShown,
-      page = entries.slice(0, shown),
-      nS = 0;
-    while (nS < page.length && page[nS].star) nS++;
-    var body = page.map(function (e) {
-      return e.star ? item(e.c) : mitem(e.g);
-    });
-    if (nS && nS < page.length) {
-      body.splice(nS, 0, '<li class="lsep" aria-hidden="true"><span>Усі моделі</span></li>');
-      body.unshift('<li class="lsep" aria-hidden="true"><span>У порівнянні · ' + nS + "</span></li>");
-    }
-    $("restList").innerHTML = entries.length
-      ? '<ul class="list">' +
-        body.join("") +
-        "</ul>" +
-        (entries.length > shown
-          ? '<p class="more"><button type="button" class="btn" id="showMore">Показати ще ' +
-            Math.min(REST_PAGE, entries.length - shown) +
-            '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button> <span class="saved">показано ' +
-            (page.length - nS) +
-            " з " +
-            models.length +
-            " " +
-            plural(models.length, "моделі", "моделей", "моделей") +
-            "</span></p>"
-          : "")
-      : empty(
-          searching
-            ? "Немає авто за запитом «" + esc(state.filter.q) + "»" + (filtering ? " з цими фільтрами" : "") + "."
-            : "Немає авто з цими фільтрами."
-        );
+    var page = models.slice(0, restShown),
+      nS = starred.length;
+    // under the starred cars: the way to «Порівняння», once there are two to compare
+    var pinned = nS
+      ? '<li class="lsep" aria-hidden="true"><span>У порівнянні · ' +
+        nS +
+        "</span></li>" +
+        starred.map(item).join("") +
+        (nS > 1
+          ? '<li class="lgo"><button type="button" class="btn" data-goto="compare">' +
+            ico("scales") +
+            '<span>До порівняння</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>'
+          : "") +
+        '<li class="lsep" aria-hidden="true"><span>' +
+        (searching || filtering ? "Знайдені моделі" : "Усі моделі") +
+        "</span></li>"
+      : "";
+    $("restList").innerHTML =
+      (nS || page.length ? '<ul class="list">' + pinned + page.map(mitem).join("") + "</ul>" : "") +
+      (models.length > page.length
+        ? '<p class="more"><button type="button" class="btn" id="showMore">Показати ще ' +
+          Math.min(REST_PAGE, models.length - page.length) +
+          '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button> <span class="saved">показано ' +
+          page.length +
+          " з " +
+          models.length +
+          " " +
+          plural(models.length, "моделі", "моделей", "моделей") +
+          "</span></p>"
+        : "") +
+      (models.length
+        ? ""
+        : empty(
+            searching
+              ? "Немає авто за запитом «" + esc(state.filter.q) + "»" + (filtering ? " з цими фільтрами" : "") + "."
+              : "Немає авто з цими фільтрами."
+          ));
   }
 
   // ---- editor ----
 
-  function starBtn(c, tag) {
-    tag = tag || "button";
-    var on = !!c.star,
-      lbl = (on ? "Прибрати " : "Додати ") + label(c) + (on ? " з порівняння" : " до порівняння"),
-      tip = on ? "У порівнянні. Натисніть, щоб прибрати" : "Додати до порівняння";
+  // ✕ at the right end of a car already in the comparison. The scales are only a sign («in the comparison»), never the way out
+  function rmBtn(c, tag) {
     var a =
-      ' class="star' +
-      (on ? " on" : "") +
-      '" data-star="' +
+      ' class="rmx" data-star="' +
       esc(c.id) +
-      '" aria-pressed="' +
-      on +
       '" aria-label="' +
-      esc(lbl) +
-      '" title="' +
-      tip +
-      '"';
-    return tag === "button"
-      ? '<button type="button"' + a + ">" + ico("star") + "</button>"
-      : '<span role="button" tabindex="0"' + a + ">" + ico("star") + "</span>";
+      esc("Прибрати " + label(c) + " з порівняння") +
+      '" title="Прибрати з порівняння"';
+    return tag === "span"
+      ? '<span role="button" tabindex="0"' + a + ">" + ico("x") + "</span>"
+      : '<button type="button"' + a + ">" + ico("x") + "</button>";
   }
   // ---- starred comparison ----
   function renderStarred(results) {
@@ -5083,7 +5098,8 @@
     );
     var starredN = cars.length;
     if (!starredN) {
-      $("starSub").textContent = "Відкрийте модель у каталозі й натисніть «До порівняння», і вона з’явиться тут.";
+      $("starSub").textContent =
+        "Відкрийте модель у каталозі й натисніть «Додати до порівняння», і вона з’явиться тут.";
       $("starCmp").innerHTML = '<div class="empty">Поки немає авто в порівнянні.</div>';
       return;
     }
@@ -5389,7 +5405,6 @@
           esc(c.id) +
           '">' +
           '<span class="nm">' +
-          starBtn(c, "span") +
           iconFor(c) +
           esc(c.name) +
           '<span class="yr">' +
@@ -5406,6 +5421,7 @@
           esc(pm(x.total)) +
           (x.perKm !== null ? "<small>" + esc(money(x.perKm, 2)) + "/км</small>" : "") +
           "</span>" +
+          rmBtn(c, "span") +
           '<span class="rbar" style="width:' +
           ((Math.max(x.total, 0) / maxT) * 100).toFixed(2) +
           '%">' +
@@ -6746,11 +6762,60 @@
     $("tab-compare").focus({ preventScroll: true });
   });
 
-  function toggleStar(c) {
+  // a car added or removed in its card changes the starred block at the top of the catalogue; when that block is above
+  // the screen, the models being looked at stay where they were
+  function keepListPlace(fn) {
+    var top = $("restList").getBoundingClientRect().top,
+      row =
+        top < 0 && curTab === "browse"
+          ? [].filter.call(document.querySelectorAll("#restList li.mrow .row"), function (r) {
+              return r.getBoundingClientRect().bottom > 0;
+            })[0]
+          : null;
+    if (!row) return fn();
+    var id = row.getAttribute("data-edit"),
+      y = row.getBoundingClientRect().top;
+    fn();
+    var now = [].filter.call(document.querySelectorAll("#restList li.mrow .row"), function (r) {
+      return r.getAttribute("data-edit") === id;
+    })[0];
+    if (now) window.scrollBy(0, now.getBoundingClientRect().top - y);
+  }
+  // the counter on «Порівняння» gives a small jump: on a phone the logo may be scrolled away, the tabs never are
+  function popCount() {
+    var b = $("tabCount");
+    b.classList.remove("pop");
+    void b.offsetWidth; // restarts the animation
+    b.classList.add("pop");
+  }
+  // adding is the end of choosing: the button shows «Додано» long enough to be read, then the card closes, and the needle
+  // in the logo swings where it can be seen. The car is added at once, so closing the card earlier loses nothing.
+  // Removing keeps the card open, so a slip is one press to fix
+  var ADDED_MS = 800;
+  function addFromCard(c) {
+    keepListPlace(function () {
+      toggleStar(c, true);
+    });
+    var btn = document.querySelector("#details .cmpb"); // render() has just redrawn the card with the car added
+    btn.classList.add("added");
+    btn.removeAttribute("title");
+    btn.innerHTML = ico("check") + "<span>Додано до порівняння</span>";
+    say("Додано до порівняння: " + label(c), btn);
+    setTimeout(function () {
+      // meanwhile the person may have picked another version or car in the card: then it stays open
+      if ($("details").open) {
+        if (!document.contains(btn)) return;
+        closeDetails();
+      }
+      swingNeedle();
+      popCount();
+    }, ADDED_MS);
+  }
+  function toggleStar(c, still) {
     c.star = !c.star;
     render();
     if (c.star) {
-      swingNeedle();
+      if (!still) swingNeedle();
       track("star", c);
     }
     if (c.star && !document.body.classList.contains("howdone")) {
@@ -6867,6 +6932,7 @@
     if (k === "night") return d ? "так" : "ні";
     if (k === "homeShare") return d + "% вдома";
     if (k === "cityShare") return d + "% місто";
+    if (k === "phevEl") return "рахувати для кожного авто";
     var el = $(k);
     if (el && el.tagName === "SELECT") {
       var o = el.querySelector('option[value="' + d + '"]');
@@ -6888,6 +6954,27 @@
     document.querySelectorAll("button[data-km]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(+b.getAttribute("data-km") === +sh.km));
     });
+    // own mileage on the comparison: one more button, pressed, in thousands; a tap opens the settings, where it is typed
+    var own = !document.querySelector('#cmpBar [data-km="' + +sh.km + '"]');
+    $("kmOwn").hidden = !own;
+    $("kmOwn").textContent = own ? plain(Math.round(+sh.km / 100) / 10) : "";
+    $("kmOwn").setAttribute(
+      "aria-label",
+      own ? "Свій пробіг: " + Math.round(+sh.km).toLocaleString("uk-UA") + " км на рік, змінити" : ""
+    );
+  }
+  // the plug-in hybrid slider; until it is moved it stands at the share of a typical car (45 km of range, 60% in the table)
+  function phevLabels(sh) {
+    var auto = !(+sh.phevEl >= 0),
+      p = Math.round(phevShare({ evShare: 60, range: 45 }, sh, sh.km) * 100);
+    if (auto) $("phevEl").value = p;
+    $("phevElLbl").innerHTML = '<i class="sw sw-home"></i>На електриці <b>' + (auto ? "≈" : "") + p + "%</b>";
+    $("phevIceLbl").innerHTML = "На бензині <b>" + (auto ? "≈" : "") + (100 - p) + '%</b><i class="sw sw-pub"></i>';
+    $("phevEl").setAttribute("aria-valuetext", "На електриці " + p + "%, на бензині " + (100 - p) + "%");
+    $("phevEl").style.setProperty("--p", p + "%");
+    $("phevNote").textContent = auto
+      ? "Рахуємо для кожного авто окремо, тут показано типове. Посуньте, щоб задати своє число."
+      : "Ваше число діє для всіх плагін-гібридів.";
   }
   function renderSettingsState(results) {
     var sh = state.shared;
@@ -6923,6 +7010,7 @@
     $("cityShare").setAttribute("aria-valuetext", "Місто " + cs + "%, траса " + (100 - cs) + "%");
     $("hwyLbl").innerHTML = "Траса <b>" + (100 - cs) + '%</b><i class="sw sw-hwy"></i>';
     $("cityShare").style.setProperty("--p", cs + "%");
+    phevLabels(sh);
     var nCh = 0;
     SHARED_IDS.forEach(function (k) {
       var box = $(k) && $(k).closest(".f, .chkrow");
@@ -6974,10 +7062,17 @@
       return;
     }
     if (t.hasAttribute("data-years")) state.shared.years = +t.getAttribute("data-years");
-    else if (t.hasAttribute("data-km")) state.shared.km = +t.getAttribute("data-km");
-    else {
+    else if (t.hasAttribute("data-km")) {
+      state.shared.km = +t.getAttribute("data-km");
+      kmNote = "";
+      $("km").value = numOut(state.shared.km);
+    } else {
       var k = t.getAttribute("data-def");
       state.shared[k] = DEFAULTS.shared[k];
+      if (k === "km") {
+        kmNote = "";
+        $("km").value = numOut(state.shared.km);
+      }
     }
     fillShared();
     describeBuiltIn();
@@ -6993,12 +7088,24 @@
       // a field being cleared to type a new number keeps the old value until a number is there
       $(k).addEventListener("input", function () {
         var v = numIn($(k).value);
-        if (!isFinite(v)) return;
+        kmNote = "";
+        if (numBad(k)) {
+          state.shared[k] = DEFAULTS.shared[k];
+          numWarn(k);
+          render();
+          return;
+        }
+        if (!isFinite(v)) {
+          numWarn(k);
+          return;
+        }
         state.shared[k] = fromShown(k, v);
         numWarn(k);
         render();
       });
       $(k).addEventListener("blur", function () {
+        // a number out of bounds gives way to the usual mileage; the reason stays under the field
+        if (numBad(k)) kmNote = numBad(k) + " Поставили стандартні " + defShown(k) + ".";
         $(k).value = numOut(toShown(k, state.shared[k]));
         numWarn(k);
       });
@@ -7008,9 +7115,16 @@
         render();
       });
   });
-  // a number far above the usual one is most likely a slip (a lost comma, a digit too many): say so under the field,
+  // a mileage below zero or above the limit is not counted: why, or "" when it is fine
+  function numBad(k) {
+    if (k !== "km") return "";
+    var t = $(k).value.replace(/[\s\u00A0\u202F]/g, "");
+    if (/^[-−–]/.test(t)) return "Пробіг не може бути меншим за 0.";
+    return numIn(t) > KM_MAX ? "Найбільше — " + KM_MAX.toLocaleString("uk-UA") + " км на рік." : "";
+  }
+  var kmNote = ""; // why the mileage went back to the usual one; shown until the next change
+  // a price far above the usual one is most likely a slip (a lost comma, a digit too many): say so under the field,
   // without blocking it
-  var NUM_HIGH = { km: 100000 };
   function numWarn(k) {
     var inp = $(k),
       box = inp && inp.closest(".f");
@@ -7018,9 +7132,12 @@
     var v = +state.shared[k],
       d = +DEFAULTS.shared[k],
       msg = "";
-    if (NUM_HIGH[k]) {
-      if (v > NUM_HIGH[k]) msg = "Понад " + fmt(NUM_HIGH[k]).replace(/,/g, "\u00A0") + " км на рік. Перевірте число.";
-    } else if (d > 0 && v >= d * 4) {
+    var bad = numBad(k);
+    box.classList.toggle("numbad", !!bad || (k === "km" && !!kmNote));
+    inp.setAttribute("aria-invalid", String(!!bad));
+    if (bad) msg = bad + " Рахуємо стандартні " + defShown(k) + ".";
+    else if (k === "km") msg = kmNote;
+    else if (d > 0 && v >= d * 4) {
       var n = Math.round(v / d),
         w10 = n % 10,
         w100 = n % 100;
@@ -7207,8 +7324,18 @@
         e.stopPropagation();
         var c = carById(st.getAttribute("data-star"));
         if (c) {
-          toggleStar(c);
-          if ($("details").open && st.closest("#details")) openDetails(c.id);
+          var inCard = $("details").open && st.closest("#details");
+          if (st.classList.contains("added")) return; // the card is about to close, a second tap must not undo the first
+          if (inCard && !c.star) {
+            addFromCard(c);
+          } else {
+            if (inCard)
+              keepListPlace(function () {
+                toggleStar(c);
+              });
+            else toggleStar(c);
+            if (inCard) openDetails(c.id);
+          }
         }
         return;
       }
@@ -8182,118 +8309,349 @@
     if (how) goHow(how);
   })();
   // ---- first-visit tour ----
-  // Shown once to a visitor with an empty comparison: a welcome card, then four steps that
-  // highlight the real controls (search and list, «До порівняння» in a model card, the result
-  // in «Порівняння», years and mileage above it). It is a demonstration: the tour adds two example
-  // cars itself and ends on «Порівняння» with them. «Показати підказки» in settings replays it.
+  // Shown once to a visitor with an empty comparison: a welcome card, then the site's own path walked for real.
+  // Two cars are searched for, opened and added, «До порівняння» leads to the comparison, and a change of the mileage
+  // shows how the sums move. Nothing here is a mock-up: every step presses the site's own controls, by the visitor
+  // (a press on the lit-up place) or by the tour («Далі»). The tour only watches what the page shows and never
+  // changes how the controls work. What it did itself (example cars, the mileage, the search) is taken back;
+  // what the visitor picked stays. «Показати підказки» in settings replays it.
   var tour = null;
-  var TOUR_STEPS = [
+  // searched for when the visitor lets the tour do it: both are popular, and the mileage turns them
+  // around: at 15 thousand km a year the Passat is clearly cheaper, at TOUR_KM the Tesla is
+  var TOUR_CARS = ["Passat", "Model Y"];
+  var TOUR_KM = 50000;
+  var TOUR_STEPS_N = 5;
+  // One entry per screen of the tour; `n` is the step it belongs to, `k` which of the two cars it is about.
+  // text() is asked again on every frame, so it follows what happens on the page. go() is «Далі», done() says
+  // that the visitor got there on their own and names the next screen.
+  var TOUR = [
+    tourFind(0),
+    tourAdd(0),
+    tourFind(1),
+    tourAdd(1),
     {
-      title: "Знайдіть модель",
+      n: 3,
+      title: "Перейдіть до порівняння",
       text: function () {
-        return "Шукайте за назвою або фільтрами й відкрийте модель зі списку.";
+        return "Обидва авто тепер зверху каталогу. Порівняймо їх.";
       },
       enter: function () {
-        tourCloseCard();
+        tourSearch("");
         setTab("browse");
         window.scrollTo(0, 0);
+        var b = document.querySelector("#restList .lgo");
+        if (b && b.getBoundingClientRect().bottom > window.innerHeight / 2) b.scrollIntoView({ block: "center" });
       },
       els: function () {
-        var rows = document.querySelectorAll("#carList li.mrow");
-        return window.innerWidth < 900
-          ? [document.querySelector(".sbar")]
-          : [[$("q").closest(".field")], [rows[0], rows[Math.min(2, rows.length - 1)]]];
+        return [document.querySelector("#restList .lgo button")];
+      },
+      go: function () {
+        document.querySelector("#restList .lgo button").click();
+      },
+      done: function () {
+        return curTab === "compare" ? 5 : -1;
+      },
+      back: function () {
+        tourDrop(1);
+        return 2;
       }
     },
     {
-      title: "Додайте до порівняння",
-      text: function () {
-        return 'У картці оберіть модифікацію й рік і натисніть <span class="tour-add">До порівняння</span>. Для прикладу ми додали два авто.';
-      },
-      enter: function () {
-        setTab("browse");
-        var ids = tourDemoIds();
-        if (!ids.length) return;
-        openDetails(ids[0], "tour");
-        tour.card = true;
-        setTimeout(function () {
-          var b = document.querySelector("#details .cmpb");
-          if (b && tour) b.scrollIntoView({ block: "center" });
-        }, 260);
-        setTimeout(function () {
-          if (tour && tour.i === 1) {
-            tourAddDemo();
-            if ($("details").open) openDetails(ids[0], "tour");
-          }
-        }, 1100);
-      },
-      els: function () {
-        return [document.querySelector("#details .cmpb")];
-      }
-    },
-    {
+      n: 4,
       title: "Порівняйте",
       text: function () {
-        return "Додані авто стоять поруч: скільки кожне коштує на рік.";
+        var t = tourTotals();
+        return (
+          tourCheaper(t, "Дешевше обходиться ") +
+          " Кольорова смужка показує, на що йдуть гроші: пальне, ремонти, знецінення та інше."
+        );
       },
       enter: function () {
-        tourCloseCard();
-        tourAddDemo();
         setTab("compare");
         var pn = $("cmpHead").closest(".panel");
         window.scrollTo(0, Math.max(0, pn.getBoundingClientRect().top + window.pageYOffset - 76));
       },
       els: function () {
         return [$("cmpHead").closest(".panel")];
+      },
+      go: function () {
+        tourShow(6);
+      },
+      back: function () {
+        return 4;
       }
     },
     {
+      n: 5,
       title: "Підлаштуйте під себе",
       text: function () {
-        return "Змініть роки володіння і пробіг, і цифри перерахуються.";
+        return "Скільки років ви їздитимете цим авто і скільки кілометрів на рік? Натисніть своє значення, і суми перерахуються.";
       },
       enter: function () {
-        tourCloseCard();
-        tourAddDemo();
         setTab("compare");
         window.scrollTo(0, 0);
+        tour.was = { years: state.shared.years, km: state.shared.km, totals: tourTotals() };
       },
+      els: tourBars,
+      press: true,
+      go: function () {
+        var b = document.querySelector('#cmpBar [data-km="' + (+state.shared.km >= TOUR_KM ? 10000 : TOUR_KM) + '"]');
+        tour.exSet = true;
+        b.click();
+      },
+      done: function () {
+        return tourChanged() ? 7 : -1;
+      },
+      back: function () {
+        return 5;
+      }
+    },
+    {
+      n: 5,
+      title: "Ось різниця",
+      text: function () {
+        var was = tour.was,
+          sh = state.shared,
+          now = tourTotals(),
+          what = [];
+        if (+sh.km !== +was.km) what.push(tourKm(was.km) + " → <b>" + tourKm(sh.km) + " тис. км</b> на рік");
+        if (+sh.years !== +was.years) what.push(plain(was.years) + " → <b>" + yearsUa(+sh.years) + "</b> володіння");
+        return (
+          what.join(", ") +
+          '<span class="tour-diff">' +
+          now
+            .map(function (x, i) {
+              return (
+                "<span>" + esc(x.name) + "</span><span>" + pm(was.totals[i].v) + " → <b>" + pm(x.v) + "</b></span>"
+              );
+            })
+            .join("") +
+          "</span>" +
+          tourCheaper(now, tourMin(now) === tourMin(was.totals) ? "Дешевше, як і було, " : "Тепер дешевше ")
+        );
+      },
+      enter: function () {},
       els: function () {
-        return [].slice.call(document.querySelectorAll("#cmpBar .cbg")).slice(0, 2);
+        // on a low phone the tip needs the room under the buttons, and it says the sums itself
+        return window.innerWidth >= 900 || window.innerHeight >= 720 ? [tourBars(), [$("rank")]] : [tourBars()];
       },
-      click: true
+      press: true,
+      go: function () {
+        tourEnd(true);
+      },
+      done: function () {
+        return tourChanged() ? -1 : 6; // back at the value it started from: nothing to show
+      },
+      back: function () {
+        tourSetBack();
+        return 6;
+      }
     }
   ];
-  // two well-known cars stand in as the example; the tour adds them itself and removes them again if it is skipped
-  function tourDemoIds() {
-    var ids = ["octavia", "corolla-h"].filter(function (id) {
-      return carById(id);
-    });
-    for (var i = 0; ids.length < 2 && i < state.cars.length; i++)
-      if (ids.indexOf(state.cars[i].id) < 0) ids.push(state.cars[i].id);
-    return ids;
-  }
-  function tourAddDemo() {
-    if (!tour) return;
-    var ch = false;
-    tourDemoIds().forEach(function (id) {
-      var c = carById(id);
-      if (!c.star) {
-        c.star = true;
-        tour.added.push(id);
-        ch = true;
+  // search for a car: the visitor types a name of their own, or watches the example being typed into the real search
+  function tourFind(k) {
+    return {
+      n: k + 1,
+      title: k ? "Знайдіть друге авто" : "Знайдіть перше авто",
+      text: function () {
+        if (tour.own && $("q").value.trim() && !tourRows().length) return "Нічого не знайшли. Спробуйте іншу назву.";
+        return tour.own
+          ? "Впишіть марку чи модель і відкрийте авто зі списку."
+          : (k ? "Тепер шукаємо, з чим порівняти. " : "Для прикладу шукаємо " + TOUR_CARS[0] + ". ") +
+              "Відкрийте авто зі списку або впишіть у пошук своє.";
+      },
+      enter: function (kept) {
+        setTab("browse");
+        window.scrollTo(0, 0);
+        if (kept) return;
+        tour.own = false;
+        tourSearch("");
+        tourType(TOUR_CARS[k], k ? 900 : 500); // the second search waits until the first car is seen pinned on top
+      },
+      els: function () {
+        return [[$("q").closest(".field")], tourRows()];
+      },
+      press: true,
+      go: function () {
+        var typed = $("q").value.trim();
+        clearTimeout(tour.typing);
+        if (!(tour.own && typed && tourRows().length)) {
+          tour.own = false;
+          if (state.filter.q !== TOUR_CARS[k]) {
+            tourSearch(TOUR_CARS[k]);
+            // long enough to see what was found
+            tourLater(function () {
+              tourOpenFirst();
+            }, 600);
+            return;
+          }
+        }
+        tourOpenFirst();
+      },
+      done: function () {
+        return $("details").open ? k * 2 + 1 : -1;
+      },
+      back: function () {
+        if (!k) return -1;
+        tourDrop(0);
+        return 0;
       }
-    });
-    if (ch) {
-      render();
-      swingNeedle();
-    }
+    };
   }
-  function tourCloseCard() {
-    if (tour && tour.card) {
-      tour.card = false;
-      closeDetails();
+  // the open card: its own «Додати до порівняння» adds the car, shows that it did and closes the card
+  function tourAdd(k) {
+    var at = k * 2 + 1;
+    return {
+      n: k + 1,
+      title: k ? "Додайте й друге" : "Додайте до порівняння",
+      text: function () {
+        if (tour.had)
+          return tour.picks[0] && tour.picks[0].id === tour.id
+            ? "Це авто ви щойно додали. Поверніться й знайдіть інше."
+            : "Це авто вже є у вашому порівнянні.";
+        return "Тут уся вартість цієї версії. Іншу модифікацію й рік можна вибрати в цій же картці.";
+      },
+      enter: function () {
+        tour.id = state.editing;
+        tour.had = !!carById(tour.id).star;
+        setTimeout(function () {
+          var b = tourAddBtn();
+          if (b && tour) b.scrollIntoView({ block: "center" });
+        }, 260);
+      },
+      els: function () {
+        return [tourAddBtn()];
+      },
+      go: function () {
+        if (tour.had) {
+          if (!(tour.picks[0] && tour.picks[0].id === tour.id)) tour.picks[k] = { id: tour.id, ex: false };
+          closeDetails();
+          return;
+        }
+        tour.picks[k] = { id: tour.id, ex: !tour.own };
+        tour.el.classList.add("wait"); // the button answers «Додано», then the card closes by itself
+        tourAddBtn().click();
+      },
+      done: function () {
+        if ($("details").open) return -1;
+        return tour.picks[k] ? at + 1 : at - 1;
+      },
+      back: function () {
+        closeDetails();
+        return at - 1;
+      }
+    };
+  }
+  function tourAddBtn() {
+    return document.querySelector("#details .cmpb");
+  }
+  function tourBars() {
+    return [].slice.call(document.querySelectorAll("#cmpBar .cbg")).slice(0, 2);
+  }
+  // the first models found, without the cars pinned above them
+  function tourRows() {
+    return [].slice.call(document.querySelectorAll("#restList li.mrow")).slice(0, 3);
+  }
+  function tourOpenFirst() {
+    var r = document.querySelector("#restList li.mrow .row");
+    if (r) r.click();
+  }
+  function tourLater(fn, ms) {
+    tour.el.classList.add("wait");
+    var t = tour;
+    setTimeout(function () {
+      if (tour !== t) return;
+      t.el.classList.remove("wait");
+      fn();
+    }, ms);
+  }
+  function tourSearch(v) {
+    clearTimeout(tour.typing);
+    clearTimeout(qt);
+    $("q").value = v;
+    syncQx();
+    if (state.filter.q === v) return;
+    state.filter.q = v;
+    restShown = REST_PAGE;
+    render();
+  }
+  // letter by letter through the field's own «input», so the list narrows down as it does for a person
+  function tourType(word, wait) {
+    var i = 0;
+    if (calm()) {
+      tourSearch(word);
+      return;
     }
+    (function letter(ms) {
+      tour.typing = setTimeout(function () {
+        if (!tour) return;
+        $("q").value = word.slice(0, ++i);
+        $("q").dispatchEvent(new Event("input", { bubbles: true }));
+        if (i < word.length) letter(170);
+      }, ms);
+    })(wait);
+  }
+  function tourOwnSearch() {
+    if (tour.own) return;
+    tour.own = true;
+    tourSearch("");
+  }
+  function tourKm(km) {
+    return plain(Math.round(+km / 100) / 10);
+  }
+  function tourChanged() {
+    return +state.shared.km !== +tour.was.km || +state.shared.years !== +tour.was.years;
+  }
+  function tourTotals() {
+    return tour.picks
+      .map(function (p) {
+        return carById(p.id);
+      })
+      .filter(Boolean)
+      .map(function (c) {
+        return { name: modelInfo(c).model, v: calc(c).total };
+      });
+  }
+  function tourMin(t) {
+    return t[0].v <= t[1].v ? 0 : 1;
+  }
+  function tourCheaper(t, lead) {
+    var i = tourMin(t);
+    return lead + "<b>" + esc(t[i].name) + "</b>: на " + pm(Math.abs(t[0].v - t[1].v)) + " " + perW() + ".";
+  }
+  // the car of search k leaves the comparison again, if the tour was where it came from
+  function tourDrop(k) {
+    var p = tour.picks[k],
+      c = p && carById(p.id);
+    if (c && c.star && !tour.before[c.id]) c.star = false;
+    tour.picks.length = k;
+    render();
+  }
+  function tourSetBack() {
+    if (!tour.was) return;
+    state.shared.years = tour.was.years;
+    state.shared.km = tour.was.km;
+    tour.exSet = false;
+    fillShared();
+    render();
+  }
+  // everything the tour did by itself is undone; cars and settings the visitor chose stay
+  function tourUndo(t, keepCars) {
+    if (!keepCars)
+      t.picks.forEach(function (p) {
+        var c = carById(p.id);
+        if (c && p.ex) c.star = false;
+      });
+    if (t.exSet && t.was) {
+      state.shared.years = t.was.years;
+      state.shared.km = t.was.km;
+    }
+    state.filter = t.filter;
+    clearTimeout(qt);
+    $("q").value = state.filter.q || "";
+    syncQx();
+    restShown = REST_PAGE;
+    if (t.ownList && starIds().join() === t.ownList.sent.join()) ownListKeep(t.ownList);
   }
   function tourSeen() {
     try {
@@ -8327,23 +8685,57 @@
     el.setAttribute("aria-modal", "true");
     el.setAttribute("aria-label", "Як користуватися сайтом");
     el.setAttribute("aria-describedby", "tourT tourD");
-    tour = { el: el, i: -1, card: false, raf: 0, key: "", added: [] };
+    var before = {};
+    starIds().forEach(function (id) {
+      before[id] = true;
+    });
+    tour = {
+      el: el,
+      i: -1,
+      raf: 0,
+      key: "",
+      picks: [], // {id, ex}: the two cars; ex: the tour chose it as an example
+      before: before, // cars that were in the comparison already
+      ownList: ownListGet(),
+      filter: state.filter,
+      own: false,
+      exSet: false,
+      was: null
+    };
+    // filters left from earlier would hide what the tour looks for; they come back at the end
+    state.filter = Object.assign({}, state.filter, { q: "" });
+    ["body", "size", "fuel", "brand", "price", "acc", "tags"].forEach(function (k) {
+      state.filter[k] = [];
+    });
+    render();
     document.body.appendChild(el);
     el.addEventListener("click", tourClick);
     document.addEventListener("keydown", tourKey, true);
+    window.addEventListener("pagehide", tourLeave);
     tourShow(-1);
     (function loop() {
+      if (!tour) return;
+      tourWatch();
       if (!tour) return;
       tourPlace();
       tour.raf = requestAnimationFrame(loop);
     })();
   }
+  // the page is closed or reloaded halfway: the examples must not be saved as the visitor's own
+  function tourLeave(e) {
+    if (!tour) return;
+    if (e.persisted) return tourEnd(); // the browser keeps the page for Back: it must not come back half-undone
+    tourUndo(tour);
+    save();
+  }
   function tourEnd(keep) {
     if (!tour) return;
     var t = tour;
     cancelAnimationFrame(t.raf);
+    clearTimeout(t.typing);
     document.removeEventListener("keydown", tourKey, true);
-    if (t.card) closeDetails();
+    window.removeEventListener("pagehide", tourLeave);
+    if ($("details").open) closeDetails();
     tour = null;
     t.el.remove();
     tourSeen();
@@ -8353,49 +8745,61 @@
       var tb = $("tab-" + curTab);
       if (tb) tb.focus({ preventScroll: true });
     }, 0);
-    if (
-      keep &&
-      state.cars.some(function (c) {
-        return c.star;
-      })
-    ) {
-      if (curTab !== "compare") setTab("compare");
-      window.scrollTo(0, 0);
-      return;
-    }
-    // skipped: the example cars go away again and the visitor is back at the start
-    var ch = false;
-    t.added.forEach(function (id) {
-      var c = carById(id);
-      if (c && c.star) {
-        c.star = false;
-        ch = true;
-      }
-    });
-    if (ch) render();
-    if (curTab !== "browse") setTab("browse");
+    tourUndo(t, keep);
+    fillShared();
+    render();
+    setTab(keep ? "compare" : "browse");
     window.scrollTo(0, 0);
   }
   function tourKey(e) {
     if (!tour) return;
+    var typing = e.target === $("q");
     if (e.key === "Escape") {
       e.preventDefault();
       e.stopPropagation();
       tourEnd();
-    } else if (e.key === "ArrowRight") {
+    } else if (typing && e.key === "Enter") {
+      e.preventDefault();
+      tourGo();
+    } else if (e.key === "ArrowRight" && !typing) {
       e.preventDefault();
       e.stopPropagation();
-      tourShow(tour.i + 1);
-    } else if (e.key === "ArrowLeft" && tour.i > 0) {
+      tourGo();
+    } else if (e.key === "ArrowLeft" && !typing && tour.i > 0) {
       e.preventDefault();
-      tourShow(tour.i - 1);
+      tourBack();
     } else if (e.key === "Tab") {
-      var b = tour.el.querySelectorAll("button");
+      // the search field is part of the round while it is lit up
+      var b = [].slice.call(tour.el.querySelectorAll("button"));
+      if (tour.i === 0 || tour.i === 2) b.push($("q"));
       if (!b.length) return;
-      var k = [].indexOf.call(b, document.activeElement);
+      var k = b.indexOf(document.activeElement);
       e.preventDefault();
       b[(k + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus();
+    } else if (typing && e.key.length === 1) tourOwnSearch();
+  }
+  function tourGo() {
+    if (!tour || tour.el.classList.contains("wait")) return;
+    if (tour.i < 0) tourShow(0);
+    else TOUR[tour.i].go();
+  }
+  function tourBack() {
+    if (!tour || tour.el.classList.contains("wait")) return;
+    var to = TOUR[tour.i].back();
+    if (to >= 0) tourShow(to);
+  }
+  // the visitor may get ahead on their own (open the car, close the card, press a number): the tour follows
+  function tourWatch() {
+    var st = TOUR[tour.i],
+      to = st && st.done ? st.done() : -1;
+    if (to < 0) {
+      var p = st && tour.el.querySelector("#tourD"),
+        h = p && st.text();
+      if (p && h !== tour.text) p.innerHTML = tour.text = h;
+      return;
     }
+    // a card closed without adding goes back to the same search, not to a new one
+    tourShow(to, to === tour.i - 1 && (to === 0 || to === 2));
   }
   function tourClick(e) {
     if (!tour) return;
@@ -8403,12 +8807,13 @@
     if (b) {
       var a = b.getAttribute("data-tour");
       if (a === "skip") tourEnd();
-      else tourShow(tour.i + (a === "back" ? -1 : 1));
+      else if (a === "back") tourBack();
+      else tourGo();
       return;
     }
-    // a press on the lit-up control goes through to it, so the step can be tried in place
-    var st = TOUR_STEPS[tour.i];
-    if (!st || !st.click || e.target.closest(".tour-tip")) return;
+    if (tour.i < 0 || tour.el.classList.contains("wait") || e.target.closest(".tour-tip")) return;
+    // a press on the lit-up control goes through to it, so the step is done in place
+    var st = TOUR[tour.i];
     tour.el.style.pointerEvents = "none";
     var under = document.elementFromPoint(e.clientX, e.clientY);
     tour.el.style.pointerEvents = "";
@@ -8417,61 +8822,75 @@
       [].concat.apply([], st.els()).some(function (x) {
         return x && x.contains(under);
       });
-    if (ok) {
-      var hit = under.closest("button, input, a, label") || under;
-      hit.click();
-      if (hit.focus && /INPUT/.test(hit.tagName)) hit.focus();
-    }
-  }
-  function tourShow(i) {
-    if (!tour) return;
-    if (i >= TOUR_STEPS.length) {
-      tourEnd(true);
+    if (!ok) return;
+    if (!st.press) {
+      if (st.go && tour.i < 5) st.go(); // one lit-up button: pressing it and «Далі» are the same
       return;
     }
+    if (under.closest(".field")) {
+      tourOwnSearch();
+      $("q").focus();
+      return;
+    }
+    var hit = under.closest("button") || (under.closest("li.mrow") || under).querySelector(".row");
+    if (!hit || (tour.i > 5 && !hit.closest("[data-years],[data-km]"))) return;
+    clearTimeout(tour.typing);
+    if (tour.i > 5) tour.exSet = false; // from here on it is the visitor's own setting
+    hit.click();
+  }
+  function tourShow(i, kept) {
+    if (!tour) return;
     tour.i = i;
     tour.key = "";
-    var el = tour.el,
-      n = TOUR_STEPS.length;
+    var el = tour.el;
+    el.classList.remove("wait");
     if (i < 0) {
       if (el.parentNode !== document.body) document.body.appendChild(el);
       el.classList.remove("spot");
       el.innerHTML =
         '<div class="tour-dim"></div><div class="tour-hi">' +
         document.querySelector(".brand .logo").outerHTML.replace(' class="logo"', "") +
-        '<h2 id="tourT">Вітаємо в Тачко<b>Метрі</b>!</h2><p id="tourD">Тут видно, скільки авто коштує насправді: не лише покупка, а й пальне, сервіс і знецінення.</p>' +
-        '<button type="button" class="tour-go" data-tour="next">Показати, як це працює →</button><button type="button" class="tour-skip" data-tour="skip">Пропустити</button></div>';
+        '<h2 id="tourT">Вітаємо в Тачко<b>Метрі</b>!</h2><p id="tourD">Тут видно, скільки авто коштує насправді: не лише покупка, а й пальне, сервіс і знецінення. Знайдімо два авто й порівняймо їх.</p>' +
+        '<button type="button" class="tour-go" data-tour="next">Спробувати →</button><button type="button" class="tour-skip" data-tour="skip">Пропустити</button></div>';
       el.querySelector(".tour-go").focus();
       return;
     }
-    var st = TOUR_STEPS[i];
-    st.enter();
+    var st = TOUR[i],
+      last = i === TOUR.length - 1,
+      ex = tour.picks.some(function (p) {
+        return p.ex;
+      });
+    st.enter(kept);
     // a modal card sits in the top layer, so the tour moves inside it for that step
     var host = $("details").open ? $("details") : document.body;
     if (el.parentNode !== host) host.appendChild(el);
     var bars = "";
-    for (var k = 0; k < n; k++) bars += "<i" + (k <= i ? ' class="on"' : "") + "></i>";
+    for (var k = 1; k <= TOUR_STEPS_N; k++) bars += "<i" + (k <= st.n ? ' class="on"' : "") + "></i>";
+    tour.text = st.text();
     el.classList.add("spot");
     el.innerHTML =
       '<div class="tour-dim"></div><svg class="tour-mask" aria-hidden="true"><path/></svg><div class="tour-tip" style="visibility:hidden"><div class="tour-k">КРОК ' +
-      (i + 1) +
+      st.n +
       " ІЗ " +
-      n +
+      TOUR_STEPS_N +
       '<span class="tour-bars">' +
       bars +
       "</span></div>" +
       '<h3 id="tourT">' +
       st.title +
       '</h3><p id="tourD">' +
-      st.text() +
+      tour.text +
       '</p><div class="tour-nav' +
-      (i === n - 1 ? " end" : "") +
-      '"><button type="button" class="tour-skip" data-tour="skip">' +
-      (i === n - 1 ? "Прибрати приклади" : "Пропустити") +
-      "</button>" +
+      (last ? " end" : "") +
+      '">' +
+      (last && !ex
+        ? ""
+        : '<button type="button" class="tour-skip" data-tour="skip">' +
+          (last ? "Прибрати приклади" : "Пропустити") +
+          "</button>") +
       (i > 0 ? '<button type="button" class="tour-back" data-tour="back">Назад</button>' : "") +
       '<button type="button" class="tour-go" data-tour="next">' +
-      (i === n - 1 ? "Готово ✓" : "Далі →") +
+      (last ? "Готово ✓" : "Далі →") +
       "</button></div></div>";
     tour.wantFocus = true;
     tourPlace();
@@ -8488,7 +8907,7 @@
       tw = tip.offsetWidth,
       th = tip.offsetHeight;
     // a step lights up one or more groups of elements; each group gets its own frame, and the tip hangs off the last one
-    var gs = TOUR_STEPS[tour.i].els();
+    var gs = TOUR[tour.i].els();
     if (!Array.isArray(gs[0])) gs = [gs];
     var boxes = gs
       .map(function (g) {

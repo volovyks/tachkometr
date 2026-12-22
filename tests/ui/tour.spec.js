@@ -1,46 +1,171 @@
-// First-visit tips: welcome, four steps, "Пропустити", shown only once, "Показати підказки" in settings.
+// First-visit tips: welcome, five steps on the real controls (search, add, compare, change the mileage), "Пропустити", shown only once, "Показати підказки" in settings.
 "use strict";
-const { test, expect, openApp, goTab, starredIds, savedWith, pickCars, KEY } = require("./helpers");
+const { test, expect, openApp, goTab, saved, starredIds, savedWith, pickCars, KEY } = require("./helpers");
 
 const tour = (page) => page.locator(".tour");
 const next = (page) => page.locator('.tour [data-tour="next"]');
 
+const back = (page) => page.locator('.tour [data-tour="back"]');
+const step = (page, n, title) =>
+  Promise.all([
+    expect(page.locator(".tour .tour-k")).toContainText(`КРОК ${n} ІЗ 5`),
+    expect(page.locator(".tour #tourT")).toHaveText(title),
+  ]);
+const km = async (page) => (await saved(page))?.shared?.km ?? 15000; // only what differs from the default is saved
+
+// the tour covers the page and passes a press on to the lit-up control: a real press at its place, not on the element
+async function pressAt(page, target) {
+  await expect(target).toBeVisible();
+  let box, was;
+  await expect.poll(async () => { was = box; box = await target.boundingBox(); return !!was && was.y === box.y; }).toBe(true);
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+}
+const tipFits = async (page) => {
+  const tip = page.locator(".tour .tour-tip");
+  await expect(tip).toBeVisible();
+  await expect(tip).toBeInViewport({ ratio: 0.9 });
+};
+
+// all the way with «Далі»: the tour does everything itself
 async function walk(page) {
-  await expect(tour(page)).toBeVisible();
   await expect(page.locator(".tour #tourT")).toContainText("Вітаємо");
   await next(page).click();
-  const titles = [];
-  for (let i = 1; i <= 4; i++) {
-    await expect(page.locator(".tour .tour-k")).toContainText(`КРОК ${i} ІЗ 4`);
-    // the tip stays within the screen
-    const tip = page.locator(".tour .tour-tip");
-    await expect(tip).toBeVisible();
-    await expect(tip).toBeInViewport({ ratio: 0.9 });
-    titles.push(await page.locator(".tour #tourT").textContent());
-    if (i === 2) await expect(page.locator("#details")).toBeVisible(); // the step inside the model card
+  for (const [n, title] of [
+    [1, "Знайдіть перше авто"],
+    [1, "Додайте до порівняння"],
+    [2, "Знайдіть друге авто"],
+    [2, "Додайте й друге"],
+    [3, "Перейдіть до порівняння"],
+    [4, "Порівняйте"],
+    [5, "Підлаштуйте під себе"],
+  ]) {
+    await step(page, n, title);
+    await tipFits(page);
+    if (title.startsWith("Додайте")) await expect(page.locator("#details")).toBeVisible();
     await next(page).click();
   }
-  return titles;
+  await step(page, 5, "Ось різниця");
+  await tipFits(page);
 }
 
 test.describe("first-visit hints", () => {
-  test("a new visitor goes through all steps and ends up in the comparison with two examples", async ({ page }) => {
+  test("«Далі» all the way: two examples found, added and compared, the changed mileage is taken back", async ({ page }) => {
     await openApp(page, { tour: true });
-    const titles = await walk(page);
-    expect(titles).toEqual(["Знайдіть модель", "Додайте до порівняння", "Порівняйте", "Підлаштуйте під себе"]);
+    await walk(page);
+    await expect.poll(() => km(page)).toBe(50000);
+    // the examples are chosen so that the mileage changes which car is cheaper; if prices moved, pick another pair (TOUR_CARS in app.js)
+    await expect(page.locator(".tour #tourD")).toContainText("Тепер дешевше");
+    await expect(page.locator(".tour .tour-diff b")).toHaveCount(2);
+    await next(page).click();
     await expect(tour(page)).toHaveCount(0);
     await expect(page.locator("#details")).toBeHidden();
     await expect(page.locator("#tab-compare")).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("#tabCount")).toHaveText("2");
     await expect.poll(() => starredIds(page)).toHaveLength(2);
+    await expect.poll(() => km(page)).toBe(15000);
+    await goTab(page, "browse");
+    await expect(page.locator("#q")).toHaveValue("");
+  });
+
+  test("by hand: own cars typed into the search, own mileage; all of it stays", async ({ page }) => {
+    await openApp(page, { tour: true });
+    await next(page).click();
+    const row = page.locator("#restList li.mrow .row").first();
+    for (const [n, name] of [[1, "Golf"], [2, "Corolla"]]) {
+      await step(page, n, n === 1 ? "Знайдіть перше авто" : "Знайдіть друге авто");
+      await pressAt(page, page.locator("#q"));
+      await expect(page.locator("#q")).toBeFocused();
+      await page.keyboard.type(name);
+      await expect(row).toContainText(name);
+      await pressAt(page, row);
+      await expect(page.locator("#details")).toBeVisible();
+      await expect(page.locator(".tour #tourT")).toContainText("Додайте");
+      await pressAt(page, page.locator("#details .cmpb"));
+      await expect(page.locator("#details")).toBeHidden();
+    }
+    await step(page, 3, "Перейдіть до порівняння");
+    await pressAt(page, page.locator("#restList .lgo button"));
+    await step(page, 4, "Порівняйте");
+    await next(page).click();
+    await step(page, 5, "Підлаштуйте під себе");
+    await pressAt(page, page.locator('#cmpBar [data-km="20000"]'));
+    await step(page, 5, "Ось різниця");
+    await expect(page.locator(".tour #tourD")).toContainText("20 тис. км");
+    await expect(page.locator('.tour [data-tour="skip"]')).toHaveCount(0); // no examples to remove
+    await next(page).click();
+    await expect.poll(() => starredIds(page)).toHaveLength(2);
+    await expect.poll(() => km(page)).toBe(20000);
+  });
+
+  test("a card closed without adding returns to the search; «Назад» takes the car out again", async ({ page }) => {
+    await openApp(page, { tour: true });
+    await next(page).click();
+    await next(page).click();
+    await step(page, 1, "Додайте до порівняння");
+    await page.goBack(); // the phone's Back closes the card
+    await step(page, 1, "Знайдіть перше авто");
+    await expect(page.locator("#q")).toHaveValue("Passat");
+    await next(page).click();
+    await step(page, 1, "Додайте до порівняння");
+    await next(page).click();
+    await step(page, 2, "Знайдіть друге авто");
+    await expect.poll(() => starredIds(page)).toHaveLength(1);
+    await back(page).click();
+    await step(page, 1, "Знайдіть перше авто");
+    await expect.poll(() => starredIds(page)).toEqual([]);
+  });
+
+  test("the same car twice is not removed: the tour asks for another one", async ({ page }) => {
+    await openApp(page, { tour: true });
+    await next(page).click();
+    await next(page).click();
+    await step(page, 1, "Додайте до порівняння");
+    await next(page).click();
+    await step(page, 2, "Знайдіть друге авто");
+    await pressAt(page, page.locator("#q"));
+    await page.keyboard.type("Passat");
+    await expect(page.locator("#restList li.mrow").first()).toContainText("Passat");
+    await page.keyboard.press("Enter");
+    await step(page, 2, "Додайте й друге");
+    await expect(page.locator(".tour #tourD")).toContainText("щойно додали");
+    await next(page).click();
+    await step(page, 2, "Знайдіть друге авто");
+    await expect.poll(() => starredIds(page)).toHaveLength(1);
+  });
+
+  test("a reload halfway leaves no example cars behind", async ({ page }) => {
+    await openApp(page, { tour: true });
+    await next(page).click();
+    await next(page).click();
+    await step(page, 1, "Додайте до порівняння");
+    await next(page).click();
+    await step(page, 2, "Знайдіть друге авто");
+    await page.reload();
+    await expect(page.locator(".tour #tourT")).toContainText("Вітаємо");
+    expect(await starredIds(page)).toEqual([]);
+    await expect(page.locator("#q")).toHaveValue("");
+  });
+
+  test("replayed over one's own cars, filters and mileage, it leaves them as they were", async ({ page }) => {
+    const own = pickCars(3);
+    await openApp(page, { hash: "#settings", storage: savedWith(own, { filter: { fuel: ["diesel"] }, shared: { km: 20000 } }) });
+    await page.locator("#tourAgain").click();
+    await walk(page);
+    await page.locator('.tour [data-tour="skip"]').click();
+    await expect(tour(page)).toHaveCount(0);
+    await expect.poll(async () => (await starredIds(page)).sort()).toEqual([...own].sort());
+    await expect.poll(() => km(page)).toBe(20000);
+    await expect.poll(async () => (await saved(page)).filter.fuel).toEqual(["diesel"]);
   });
 
   test("«Пропустити» removes the hints and examples, and they do not appear again", async ({ page }) => {
     await openApp(page, { tour: true });
     await expect(tour(page)).toBeVisible();
     await next(page).click();
-    await next(page).click(); // step 2: the examples are added
-    await expect(page.locator(".tour .tour-k")).toContainText("КРОК 2 ІЗ 4");
+    await next(page).click();
+    await step(page, 1, "Додайте до порівняння");
+    await next(page).click(); // the first example is added
+    await step(page, 2, "Знайдіть друге авто");
     await page.locator('.tour [data-tour="skip"]').click();
     await expect(tour(page)).toHaveCount(0);
     await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
@@ -58,11 +183,11 @@ test.describe("first-visit hints", () => {
     await expect(tour(page)).toBeVisible();
     await expect(next(page)).toBeFocused();
     await page.keyboard.press("ArrowRight");
-    await expect(page.locator(".tour .tour-k")).toContainText("КРОК 1 ІЗ 4");
+    await step(page, 1, "Знайдіть перше авто");
     await page.keyboard.press("ArrowRight");
-    await expect(page.locator(".tour .tour-k")).toContainText("КРОК 2 ІЗ 4");
+    await step(page, 1, "Додайте до порівняння");
     await page.keyboard.press("ArrowLeft");
-    await expect(page.locator(".tour .tour-k")).toContainText("КРОК 1 ІЗ 4");
+    await step(page, 1, "Знайдіть перше авто");
     await page.keyboard.press("Escape");
     await expect(tour(page)).toHaveCount(0);
   });

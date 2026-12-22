@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Daily average fuel prices across Ukraine (A-95, diesel, LPG) from several sources, for the site build.
+"""Daily average fuel prices across Ukraine (A-95, diesel, LPG) and the NBU dollar and euro rates, for the site build.
 
 The GitHub Action .github/workflows/fuel-prices.yml runs `fetch` once a day and keeps the result as the fuel-prices artifact;
 the site builds (pages.yml for production, env-deploy.yml for dev) run `apply` on it. Nothing is committed: the repository
@@ -17,8 +17,14 @@ How the price is chosen, for each fuel separately:
 A source that is down only gives a warning: the others are enough. `fetch` exits with an error only when no source gave anything,
 so that GitHub shows a red run and sends an email; the builds then keep the last good prices.
 
-`apply` changes only the fuel prices (pricesUah, settings.*Price at the exchange rate already in defaults.json), pricesDate and the
-numbers in pricesNote. It does not touch `updated`: that year is the reference year for car age and changes only with car prices.
+The official NBU rates follow the same rules: the NBU API, and PrivatBank's API (it repeats the NBU rate) as a spare; a rate is dropped
+if it is not sane or moved more than MAX_RATE_JUMP from the last known one, unless both sources show the same move; if none is left,
+the last known rate stays. A missing rate never holds back the fuel prices, and the other way round.
+
+`apply` puts in the fuel prices and the rates, each only if newer than in defaults.json, and converts every hryvnia price (fuel and
+electricity) to dollars at that rate: the site calculates in dollars. Amounts from laws and compulsory insurance stay in hryvnias in
+defaults.json, and the site converts them at the same rate. It also updates pricesDate, currency.date and the numbers in the notes.
+It does not touch `updated`: that year is the reference year for car age and changes only with car prices.
 If defaults.json already has newer prices (set by hand), they win.
 """
 
@@ -42,6 +48,11 @@ MAX_JUMP = 0.15  # a day-to-day move larger than this is a parse error, not the 
 DISAGREE = 0.04  # sources further apart than this get a warning in the run summary (the median is still used)
 MONTHS = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"]
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+
+RATE_CODES = ("USD", "EUR")
+RATE_SANE = {"USD": (20.0, 200.0), "EUR": (20.0, 250.0)}  # UAH per unit
+MAX_RATE_JUMP = 0.05  # the official rate moves by a fraction of a percent a day
+RATE_AGREE = 0.005  # two sources of one official rate must show the same number
 
 NUM = r"(\d{2,3}[.,]\d{1,2})"
 DATE = r"(?P<d>\d{2})\.(?P<m>\d{2})\.(?P<y>\d{4})"
@@ -141,6 +152,95 @@ def fetch_text(url):
         return page_text(r.read().decode(r.headers.get_content_charset() or "utf-8", "replace"))
 
 
+def parse_nbu(data):
+    """[{"cc": "USD", "rate": 45.33, "exchangedate": "22.12.2026"}, …] -> ({code: UAH}, date)"""
+    rows = {x["cc"]: x for x in data if x.get("cc") in RATE_CODES}
+    day = next((x["exchangedate"] for x in rows.values() if x.get("exchangedate")), None)
+    return {c: float(x["rate"]) for c, x in rows.items()}, iso_day(day)
+
+
+def parse_privat(data):
+    """{"date": "22.12.2026", "exchangeRate": [{"currency": "USD", "saleRateNB": 45.33, …}, …]} -> ({code: UAH}, date)"""
+    rows = {x.get("currency"): x for x in data.get("exchangeRate", [])}
+    return {c: float(rows[c]["saleRateNB"]) for c in RATE_CODES if rows.get(c, {}).get("saleRateNB")}, iso_day(data.get("date"))
+
+
+def iso_day(text):
+    """22.12.2026 -> 2026-12-22"""
+    m = re.fullmatch(DATE, text or "")
+    return f"{m['y']}-{m['m']}-{m['d']}" if m else None
+
+
+# the first source that gives a sane rate wins: both publish the same official number
+RATE_SOURCES = {
+    "nbu": {
+        "name": "НБУ (bank.gov.ua)",
+        "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?date={d:%Y%m%d}&json",
+        "parse": parse_nbu,
+    },
+    "privat": {
+        "name": "ПриватБанк, курс НБУ (api.privatbank.ua)",
+        "url": "https://api.privatbank.ua/p24api/exchange_rates?json&date={d:%d.%m.%Y}",
+        "parse": parse_privat,
+    },
+}
+
+
+def fetch_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def last_rates(prev_path):
+    """The last good rates in UAH per unit and their date: the previous artifact, otherwise defaults.json."""
+    if prev_path and Path(prev_path).is_file():
+        try:
+            p = json.loads(Path(prev_path).read_text(encoding="utf-8"))
+            if all(isinstance(p["rates"].get(c), (int, float)) for c in RATE_CODES):
+                return p["rates"], p.get("ratesDate")
+        except (ValueError, KeyError, TypeError, AttributeError):
+            pass
+    d = json.loads(DEFAULTS.read_text(encoding="utf-8"))
+    r = d["currency"]["rates"]
+    return {"USD": r["UAH"], "EUR": round(r["UAH"] / r["EUR"], 4)}, d["currency"].get("date") or d.get("updated")
+
+
+def combine_rates(readings, prev, prev_date, today):
+    """readings: {source: ({code: UAH}, date)}. Both rates come from one source and one day. Returns (rates, date, source or None, warnings)."""
+    warns, jumped = [], {}
+    for key, (vals, date) in readings.items():
+        if any(c not in vals for c in RATE_CODES):
+            warns.append(f"курс, {key}: немає долара або євро")
+        elif not all(RATE_SANE[c][0] <= vals[c] <= RATE_SANE[c][1] for c in RATE_CODES):
+            warns.append(f"курс, {key}: {vals} поза межами")
+        elif date and date > today:
+            warns.append(f"курс, {key}: дата {date} ще не настала")
+        elif any(abs(vals[c] / prev[c] - 1) > MAX_RATE_JUMP for c in RATE_CODES):
+            jumped[key] = vals
+        else:
+            return {c: vals[c] for c in RATE_CODES}, date or today, key, warns
+    # a big move is believed only when two sources show it together
+    if len(jumped) >= 2 and all(max(v[c] for v in jumped.values()) / min(v[c] for v in jumped.values()) - 1 <= RATE_AGREE for c in RATE_CODES):
+        key = next(iter(jumped))
+        return {c: jumped[key][c] for c in RATE_CODES}, readings[key][1] or today, key, warns
+    warns += [f"курс, {k}: {v} відрізняється від останнього {prev} більш ніж на {MAX_RATE_JUMP:.0%}" for k, v in jumped.items()]
+    warns.append(f"курс: жодне джерело не підійшло, лишається останній {prev} ({prev_date})")
+    return prev, prev_date, None, warns
+
+
+def fetch_rates(prev_path, today):
+    readings, failed = {}, []
+    for key, src in RATE_SOURCES.items():
+        try:
+            readings[key] = src["parse"](fetch_json(src["url"].format(d=datetime.date.fromisoformat(today))))
+        except Exception as e:  # as with fuel: one source down must not stop the others
+            failed.append(f"джерело курсу {key}: {type(e).__name__}: {e}")
+    prev, prev_date = last_rates(prev_path)
+    rates, date, used, warns = combine_rates(readings, prev, prev_date, today)
+    return {"rates": rates, "ratesDate": date, "ratesSource": used}, failed + warns, readings
+
+
 def last_known(prev_path):
     """The last good prices: the previous artifact if there is one, otherwise defaults.json."""
     if prev_path and Path(prev_path).is_file():
@@ -208,24 +308,26 @@ def cmd_fetch(a):
     prices, date, notes, warns = combine(readings, prev, today)
     warns = [f"джерело {f}" for f in failed] + warns
     got = any(notes[f] for f in FUELS)
+    rates, rate_warns, rate_readings = fetch_rates(a.prev, today)
     out = {
         "date": (date or today) if got else prev_date,
         "fetched": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),
         "prices": prices,
         "sources": {k: {"name": SOURCES[k]["name"], "url": SOURCES[k]["url"], "date": d, "prices": v} for k, (v, d) in readings.items()},
         "used": notes,
-        "warnings": warns,
+        **rates,
+        "warnings": warns + rate_warns,
     }
-    report(out, prev, prev_from)
-    if not got:
-        print("::error::No source gave a usable fuel price; the builds keep the last good prices", file=sys.stderr)
+    report(out, prev, prev_from, rate_readings)
+    if not got and not rates["ratesSource"]:
+        print("::error::No source gave a usable fuel price or rate; the builds keep the last good ones", file=sys.stderr)
         return 1
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Saved {a.out}")
     return 0
 
 
-def report(out, prev, prev_from):
+def report(out, prev, prev_from, rate_readings):
     lines = [
         f"### Ціни на пальне, середні по Україні (дані на {out['date']})",
         "",
@@ -238,6 +340,11 @@ def report(out, prev, prev_from):
     lines.append("")
     for k, s in out["sources"].items():
         lines.append(f"- {k}: [{s['name']}]({s['url']}), дані на {s['date'] or '?'}")
+    lines.append(
+        f"- курс НБУ на {out['ratesDate']}: 1 $ = **{out['rates']['USD']}** грн, 1 € = **{out['rates']['EUR']}** грн ({out['ratesSource'] or 'останній відомий'})"
+    )
+    for k, (vals, date) in rate_readings.items():
+        lines.append(f"  - {RATE_SOURCES[k]['name']}: {vals}, {date or '?'}")
     for w in out["warnings"]:
         lines.append(f"- ⚠️ {w}")
         print(f"::warning::{w}", file=sys.stderr)
@@ -257,6 +364,35 @@ def day_text(iso):
     return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
 
 
+def new_fuel(day, d):
+    """The day's fuel prices if they are sane and not older than those in defaults.json, otherwise None."""
+    have = d.get("pricesDate") or d.get("updated")
+    if not day.get("date") or day["date"] < have:
+        print(f"defaults.json has fuel prices of {have}, newer than {day.get('date')}: keeping them")
+        return None
+    new = {f: float(day["prices"][f]) for f in FUELS}
+    for f in FUELS:
+        if not SANE[0] <= new[f] <= SANE[1]:
+            print(f"::warning::{f} = {new[f]} UAH is not sane: keeping the prices from defaults.json")
+            return None
+    return new
+
+
+def new_rates(day, d):
+    """The day's rates (UAH per unit), by the same rule. Files made before the rates were added have none."""
+    if not day.get("rates") or not day.get("ratesDate"):
+        return None
+    have = d["currency"].get("date") or d.get("updated")
+    if day["ratesDate"] < have:
+        print(f"defaults.json has rates of {have}, newer than {day['ratesDate']}: keeping them")
+        return None
+    new = {c: float(day["rates"][c]) for c in RATE_CODES}
+    if not all(RATE_SANE[c][0] <= new[c] <= RATE_SANE[c][1] for c in RATE_CODES):
+        print(f"::warning::rates {new} are not sane: keeping those from defaults.json")
+        return None
+    return new
+
+
 def cmd_apply(a):
     p = Path(a.file)
     if not p.is_file():
@@ -265,37 +401,40 @@ def cmd_apply(a):
     day = json.loads(p.read_text(encoding="utf-8"))
     path = Path(a.defaults)
     d = json.loads(path.read_text(encoding="utf-8"))
-    have = d.get("pricesDate") or d.get("updated")
-    if not day.get("date") or day["date"] < have:
-        print(f"defaults.json has prices of {have}, newer than {day.get('date')}: keeping them")
+    fuel, rates = new_fuel(day, d), new_rates(day, d)
+    if not fuel and not rates:
         return 0
-    rate = d["currency"]["rates"]["UAH"]
-    new = {f: float(day["prices"][f]) for f in FUELS}
-    for f in FUELS:
-        if not SANE[0] <= new[f] <= SANE[1]:
-            print(f"::warning::{f} = {new[f]} UAH is not sane: keeping the prices from defaults.json")
-            return 0
-    for f in FUELS:
-        d["pricesUah"][f] = new[f]
-        d["settings"][f] = round(new[f] / rate, 2)
-    d["pricesDate"] = day["date"]
+    u, cur = d["pricesUah"], d["currency"]
+    if fuel:
+        u.update(fuel)
+        d["pricesDate"] = day["date"]
+    if rates:
+        cur["rates"]["UAH"] = round(rates["USD"], 4)
+        cur["rates"]["EUR"] = round(rates["USD"] / rates["EUR"], 4)
+        cur["date"] = day["ratesDate"]
+        cur["note"] = f"Офіційний курс НБУ на {day_text(day['ratesDate'])} року"
+    # everything given in hryvnias goes to dollars at the current rate, electricity too; 4 digits, so 78 UAH is shown as 78 again
+    rate = cur["rates"]["UAH"]
+    for k, v in u.items():
+        d["settings"][k] = round(v / rate, 4)
     note = d.get("pricesNote", "")
-    note, n1 = re.subn(r"^Ціни станом на .*? року", f"Ціни станом на {day_text(day['date'])} року", note)
+    note, n1 = re.subn(r"^Ціни станом на .*? року", f"Ціни станом на {day_text(d['pricesDate'])} року", note)
     note, n2 = re.subn(
         r"А-95 близько \d+(?:,\d+)? грн за літр, дизель \d+(?:,\d+)?, газ \d+(?:,\d+)?",
-        f"А-95 близько {fmt_uah(new['fuelPrice'])} грн за літр, дизель {fmt_uah(new['dieselPrice'])}, газ {fmt_uah(new['lpgPrice'])}",
+        f"А-95 близько {fmt_uah(u['fuelPrice'])} грн за літр, дизель {fmt_uah(u['dieselPrice'])}, газ {fmt_uah(u['lpgPrice'])}",
         note,
     )
-    if not (n1 and n2):  # the note was reworded by hand: write a plain one rather than show old numbers
-        u = d["pricesUah"]
+    note, n3 = re.subn(r"за курсом близько \d+(?:,\d+)? грн за долар", f"за курсом близько {fmt_uah(round(rate, 1))} грн за долар", note)
+    if not (n1 and n2 and n3):  # the note was reworded by hand: write a plain one rather than show old numbers
         note = (
-            f"Ціни станом на {day_text(day['date'])} року в Україні: А-95 близько {fmt_uah(new['fuelPrice'])} грн за літр, "
-            f"дизель {fmt_uah(new['dieselPrice'])}, газ {fmt_uah(new['lpgPrice'])}, домашня електрика {fmt_uah(u['elecPrice'])} грн/кВт·год, "
+            f"Ціни станом на {day_text(d['pricesDate'])} року в Україні: А-95 близько {fmt_uah(u['fuelPrice'])} грн за літр, "
+            f"дизель {fmt_uah(u['dieselPrice'])}, газ {fmt_uah(u['lpgPrice'])}, домашня електрика {fmt_uah(u['elecPrice'])} грн/кВт·год, "
             f"публічні швидкі зарядки близько {fmt_uah(u['pubPrice'])} грн/кВт·год, за курсом близько {fmt_uah(round(rate, 1))} грн за долар."
         )
     d["pricesNote"] = note
     path.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(note)
+    print(f"{cur['note']}: 1 $ = {rate} UAH" if cur.get("note") else f"1 $ = {rate} UAH")
     return 0
 
 

@@ -643,7 +643,9 @@ button {
 .tag.perf {
   font-variant-numeric: tabular-nums;
 }
-.star {
+/* ✕ that takes a car out of the comparison: at the right end of its row, in the catalogue and in the ranking.
+   Small to the eye, the button around it is the size of a finger */
+.rmx {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -654,26 +656,15 @@ button {
   border: 0;
   border-radius: var(--r-md);
   padding: 0;
-  font-size: var(--fs-base);
-  line-height: 1;
   color: var(--muted);
   cursor: pointer;
 }
-/* the same star as on «До порівняння» in the model card and its size: outline to add, filled gold once added.
-   The button keeps its size for the finger, without a frame, so the star is not bigger than the car icon */
-.star .i {
-  width: 1.25em;
-  height: 1.25em;
-}
-.star.on {
-  background: transparent;
-  color: var(--accent);
-}
-.star.on .i {
-  fill: var(--accent);
+.rmx .i {
+  width: 1.1em;
+  height: 1.1em;
 }
 @media (pointer: coarse) {
-  .star {
+  .rmx {
     width: 44px;
     height: 44px;
   }
@@ -693,23 +684,22 @@ button {
   color: var(--ink);
   background: var(--track);
 }
-.star:hover {
-  background: var(--track);
-  color: var(--ink);
+@media (hover: hover) {
+  .rmx:hover {
+    background: var(--track);
+    color: var(--ink);
+  }
 }
-.star.on:hover {
-  color: var(--accent);
-}
-.star:focus-visible {
+.rmx:focus-visible {
   outline: var(--focus-ring);
   outline-offset: 2px;
   border-radius: var(--r-xs);
 }
-.rrow .star {
+.rrow .rmx {
   width: 32px;
   height: 32px;
-  margin-right: 0.3rem;
-  vertical-align: middle;
+  grid-area: rm;
+  align-self: start;
 }
 .cmpwrap {
   overflow-x: auto;
@@ -1220,8 +1210,8 @@ a.est:hover {
 }
 .rrow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "name amt" "bar bar" "diff diff";
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "name amt rm" "bar bar bar" "diff diff diff";
   gap: 0.1rem 0.75rem;
   align-items: baseline;
   width: 100%;
@@ -2358,8 +2348,8 @@ summary h2 > .i.hi,
 }
 @media (max-width: 560px) {
   .rrow {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "name" "amt" "bar" "diff";
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name rm" "amt amt" "bar bar" "diff diff";
   }
   .rrow .amt {
     text-align: left;
@@ -2425,8 +2415,22 @@ summary h2 > .i.hi,
   }
 }
 .list li.starred {
+  grid-template-columns: minmax(0, 1fr) auto auto;
   background: rgba(233, 185, 58, 0.07);
   background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+@media (max-width: 899px) {
+  /* room for the name: ✕ stands close to the edge, and the chart colour of the car stays on «Порівняння» */
+  .list li.starred .rmx {
+    margin-left: -0.3rem;
+    margin-right: -0.3rem;
+  }
+  .list li.starred .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list li.starred .row .dot {
+    display: none;
+  }
 }
 .list li.lsep {
   display: block;
@@ -2441,6 +2445,37 @@ summary h2 > .i.hi,
 }
 .list li.lsep:first-child {
   padding-top: 0.2rem;
+}
+/* «До порівняння» under the starred cars: opens the «Порівняння» tab. Gold outline, not gold fill: on the card the
+   filled button with the same words adds a car, this one only leads to the ones already added */
+.list li.lgo {
+  display: block;
+  padding: 0.6rem 0 0.4rem;
+}
+.lgo .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 44px;
+  border-color: var(--accent);
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+.lgo .btn .i {
+  color: var(--accent);
+}
+.lgo .btn .i:first-child {
+  width: 1.3em;
+  height: 1.3em;
+}
+@media (min-width: 900px) {
+  .lgo .btn {
+    width: auto;
+    min-height: 40px;
+    padding: 0.4rem 1.1rem;
+  }
 }
 
 .vpicker {
@@ -2490,13 +2525,18 @@ summary h2 > .i.hi,
 .list li.mrow .row {
   grid-template-columns: minmax(0, 1fr);
 }
+/* at the start of the second line: after a long name it would be cut off together with the name */
 .mst {
   display: inline-block;
-  margin-left: 0.4rem;
+  margin-right: 0.35rem;
   font-size: var(--fs-xs);
   font-weight: 650;
   color: var(--accent);
   vertical-align: middle;
+}
+.mst .i {
+  width: 1.4em;
+  height: 1.4em;
 }
 .resrow {
   display: flex;
@@ -2522,15 +2562,60 @@ summary h2 > .i.hi,
   background: transparent;
   color: var(--ink);
 }
-/* the same star in both states, as ☆/★ in the list: outline to add, filled gold once added */
-.cmpb.on > .i:first-child {
-  fill: var(--accent);
+/* a gold ✓ the moment the car is added; a car already in the comparison shows ✕ here, as in the lists */
+.cmpb.added > .i:first-child {
   stroke: var(--accent);
+  stroke-width: 3;
 }
-/* both labels fit the same width, so a click changes the button's look, not its place.
-   No «Перейти до порівняння» link next to it: the «Порівняння» tab with its counter is the way there */
+/* a car was added in its card: the counter on the «Порівняння» tab jumps once */
+@media (prefers-reduced-motion: no-preference) {
+  .tabs .badge.pop {
+    animation: cntPop 0.45s ease-out;
+  }
+  @keyframes cntPop {
+    40% {
+      transform: scale(1.5);
+    }
+  }
+}
+/* «Додати до порівняння» → «Додано до порівняння»: the gold drains from the button into the ✓, which jumps, and the
+   new words rise into place. Done in half of the 0.8 s the card stays open (ADDED_MS in app.js), the rest is for reading.
+   The card is redrawn on the press, so these are animations from the old look, not transitions */
+@media (prefers-reduced-motion: no-preference) {
+  .cmpb.added {
+    animation: addFill 0.4s ease-out;
+  }
+  .cmpb.added > .i:first-child {
+    animation: addCheck 0.5s ease-out;
+  }
+  .cmpb.added > span {
+    animation: addText 0.35s ease-out;
+  }
+  @keyframes addFill {
+    from {
+      background: var(--accent);
+    }
+  }
+  @keyframes addCheck {
+    from {
+      transform: scale(0.4) rotate(-30deg);
+      stroke: var(--on-accent);
+    }
+    50% {
+      transform: scale(1.55) rotate(0deg);
+    }
+  }
+  @keyframes addText {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em);
+    }
+  }
+}
+/* both labels fit the same width, so a click changes the button's look, not its place. The card only adds and removes:
+   the way to the comparison is «До порівняння» under the starred cars in the catalogue and the tab with its counter */
 .cmpb {
-  min-width: 12.5rem;
+  min-width: 16rem;
   justify-content: center;
 }
 /* «Поділитися» in the car card: the size of «До порівняння» next to it, in the gold outline of a pressed gold button,
@@ -2703,7 +2788,8 @@ summary h2 > .i.hi,
   padding: 0.55rem 1.1rem;
   font-weight: 600;
 }
-/* adding a car is an empty place at the end of the list, so it reads as part of the list and needs no explaining */
+/* adding a car is an empty place at the end of the list, so it reads as part of the list and needs no explaining.
+   Quiet (no gold), but readable at a glance: light text, a frame lighter than on fields, a faint fill */
 .addslot {
   display: flex;
   align-items: center;
@@ -2712,10 +2798,10 @@ summary h2 > .i.hi,
   width: 100%;
   margin: 0.5rem 0 0;
   padding: 0.85rem;
-  border: 1.5px dashed var(--field-border);
+  border: 1.5px dashed var(--muted);
   border-radius: var(--r-lg);
-  background: transparent;
-  color: var(--muted);
+  background: var(--track);
+  color: var(--ink);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -3428,7 +3514,7 @@ summary h2 > .i.hi,
   .list li {
     gap: 0.45rem;
   }
-  .list .star {
+  .list .rmx {
     width: 34px;
     height: 34px;
   }
@@ -3764,11 +3850,11 @@ summary h2 > .i.hi,
   .chips button {
     min-height: 36px;
   }
-  .list .star {
+  .list .rmx {
     width: 40px;
     height: 40px;
   }
-  .rrow .star {
+  .rrow .rmx {
     width: 40px;
     height: 40px;
   }
@@ -3918,7 +4004,7 @@ summary h2 > .i.hi,
     padding-right: 0.5rem;
   }
 }
-/* ---- first-visit tour: a welcome card, then four steps that light up the real controls ---- */
+/* ---- first-visit tour: a welcome card, then five steps on the real controls ---- */
 .tour {
   position: fixed;
   inset: 0;
@@ -4032,15 +4118,20 @@ summary h2 > .i.hi,
 .tour p b {
   color: var(--tip-ink);
 }
-.tour-add {
-  display: inline-block;
-  background: var(--accent);
-  color: var(--on-accent);
-  border-radius: var(--r-sm);
-  font-weight: 650;
-  font-size: var(--fs-xs);
-  padding: 0.02rem 0.4rem;
-  white-space: nowrap;
+/* the sums before and after a changed setting, one car per line */
+.tour-diff {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 0.7rem;
+  margin: 0.4rem 0;
+  padding: 0.4rem 0;
+  border-block: 1px solid var(--tip-line);
+  font-variant-numeric: tabular-nums;
+}
+/* the tour waits for the page (a car being added, a search): its buttons rest */
+.tour.wait .tour-nav {
+  opacity: 0.45;
+  pointer-events: none;
 }
 .tour-nav {
   display: flex;
@@ -4398,8 +4489,8 @@ dialog.details.scrolled .dtbn {
 }
 /* a car in the ranking: name and cost on top, year and fuel under the name, then the bar and the price */
 .rrow {
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "name amt" "bar bar" "diff diff";
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "name amt rm" "bar bar bar" "diff diff diff";
   padding: 0.45rem 0.4rem;
 }
 .rrow .amt {
@@ -4516,6 +4607,14 @@ body.howscreen #how > :not(summary) {
   font-size: var(--fs-sm);
   line-height: 1.35;
 }
+.numbad .field,
+.numbad .field:focus-within {
+  border-color: var(--seg-dep);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--seg-dep) 30%, transparent);
+}
+.numbad .numwarn {
+  color: var(--seg-dep);
+}
 @media (pointer: coarse) {
   .field {
     min-height: 44px;
@@ -4538,6 +4637,11 @@ body.howscreen #how > :not(summary) {
 /* the unit is in the field below and in the group name, so the chips fit 320 px */
 #kmSeg .kmt {
   display: none;
+}
+/* own mileage on the comparison: as wide as its number («12,5», «120») */
+.cmpbar .segs #kmOwn {
+  flex: 0 0 auto;
+  padding-inline: 0.55rem;
 }
 
 /* ---- Mobile First: catalogue audit, 20 Dec 2026 ---- */

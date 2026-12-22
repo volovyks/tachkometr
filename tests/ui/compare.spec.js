@@ -27,8 +27,6 @@ test.describe("comparison", () => {
       const b = page.locator("#details .cmpb");
       ids.push(await b.getAttribute("data-star"));
       await b.click();
-      await expect(b).toHaveAttribute("aria-pressed", "true");
-      await page.locator("#details [data-dt-close]:visible").first().click();
       await expect(page.locator("#details")).toBeHidden();
     }
     await expect(page.locator("#tabCount")).toHaveText("2");
@@ -68,6 +66,16 @@ test.describe("comparison", () => {
     await expect(page.locator('#pane-settings button[data-years="10"]')).toHaveAttribute("aria-pressed", "true");
   });
 
+  test("own mileage shows as one more pressed button, gone for the usual ones", async ({ page }) => {
+    await openApp(page, { storage: savedWith(pickCars(1), { shared: { km: 12500 } }), hash: "#compare" });
+    const own = page.locator("#kmOwn");
+    await expect(own).toHaveText("12,5");
+    await expect(page.locator('#cmpBar button[data-km][aria-pressed="true"]')).toHaveCount(0);
+    await expectNoSideScroll(page);
+    await page.locator('#cmpBar button[data-km="50000"]').click();
+    await expect(own).toBeHidden();
+  });
+
   test("by default hryvnia per month; «На рік» and dollar from settings apply in the comparison too", async ({ page }) => {
     await openApp(page, { unfold: true, storage: savedWith(pickCars(2)), hash: "#compare" });
     await expect(cmpRow(page, /^Вартість на місяць$/).locator("td").nth(1)).toContainText("грн");
@@ -90,6 +98,16 @@ test.describe("comparison", () => {
     await page.locator(`#starCmp [data-select="${a}"]`).click();
     await expect(page.locator("#details")).toBeVisible();
     await expect(page.locator("#details .cmpb")).toHaveAttribute("data-star", a);
+  });
+
+  test("✕ in the ranking removes the car and does not open its card", async ({ page }) => {
+    const [a, b] = pickCars(2);
+    await openApp(page, { storage: savedWith([a, b]), hash: "#compare" });
+    await page.locator(`#rank .rmx[data-star="${a}"]`).click();
+    await expect(page.locator("#rank .rrow")).toHaveCount(1);
+    await expect(page.locator("#details")).toBeHidden();
+    await expect.poll(() => starredIds(page)).toEqual([b]);
+    await expectNoSideScroll(page);
   });
 
   test("a car removed from its card disappears from the comparison", async ({ page }) => {

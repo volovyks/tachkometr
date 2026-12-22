@@ -1,6 +1,6 @@
 // Catalog: loading, search, filters, sorting, "Показати ще".
 "use strict";
-const { test, expect, openApp, showFilters, hideFilters, expectNoSideScroll, isPhone, saved } = require("./helpers");
+const { test, expect, openApp, showFilters, hideFilters, expectNoSideScroll, isPhone, saved, savedWith, pickCars } = require("./helpers");
 
 const rows = (page) => page.locator("#carList li.mrow");
 const restCount = (page) => page.locator("#restCount");
@@ -41,6 +41,63 @@ test.describe("catalog", () => {
     await expect(page.locator("#q")).toHaveValue("");
     await expect(page.locator("#qx")).toBeHidden();
     await expect.poll(async () => (await counts(page)).shown).toBe(before.shown);
+  });
+
+  test("«До порівняння» under the starred cars opens «Порівняння»; with fewer than two there is no button", async ({ page }) => {
+    const ids = pickCars(2);
+    await openApp(page, { storage: savedWith(ids) });
+    const go = page.locator("#carList li.lgo button");
+    await expect(go).toHaveText("До порівняння");
+    // right after the starred versions, before «Усі моделі»
+    const kinds = await page.locator("#carList li").evaluateAll((l) => l.slice(0, 5).map((x) => (x.matches(".lgo") ? "go" : x.matches(".lsep") ? "sep" : "car")));
+    await expect(page.locator("#carList li.mrow .mst use").first()).toHaveAttribute("href", "#i-scales");
+    // and it is not cut off by the end of its line
+    const [mark, line] = await page.locator("#carList li.mrow .mst").first().evaluate((e) => [e.getBoundingClientRect().right, e.closest(".meta").getBoundingClientRect().right]);
+    expect(mark).toBeLessThanOrEqual(line);
+    expect(kinds).toEqual(["sep", "car", "car", "go", "sep"]);
+    await expectNoSideScroll(page);
+    await go.click();
+    await expect(page.locator("#tab-compare")).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#pane-compare")).toBeVisible();
+    await page.goBack();
+    await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
+    // ✕ is at the right end of the row, after the price, and there is no star to press
+    const row = page.locator("#carList li.starred").first();
+    const [px, xx] = [await row.locator(".price").boundingBox(), await row.locator(".rmx").boundingBox()];
+    expect(xx.x).toBeGreaterThanOrEqual(px.x + px.width - 1);
+    expect(Math.min(xx.width, xx.height)).toBeGreaterThanOrEqual(32);
+    // one car left: nothing to compare, the list itself stays in order
+    await page.locator(`#carList .rmx[data-star="${ids[0]}"]`).first().click();
+    await expect(go).toHaveCount(0);
+    const left = await page.locator("#carList li").evaluateAll((l) => l.slice(0, 3).map((x) => (x.matches(".lsep") ? "sep" : "car")));
+    expect(left).toEqual(["sep", "car", "sep"]);
+    await page.locator(`#carList .rmx[data-star="${ids[1]}"]`).first().click();
+    await expect(go).toHaveCount(0);
+  });
+
+  test("starred cars and «До порівняння» stay at the top whatever the search and the filters", async ({ page }) => {
+    const ids = pickCars(2);
+    await openApp(page, { storage: savedWith(ids) });
+    const top = page.locator("#carList li.starred");
+    const seps = page.locator("#carList li.lsep");
+    await expect(seps.last()).toHaveText("Усі моделі");
+    await page.locator("#q").fill("bmw x5");
+    await expect(rows(page).first()).toContainText("X5");
+    await expect(top).toHaveCount(2);
+    await expect(page.locator("#carList li.lgo button")).toBeVisible();
+    await expect(seps.last()).toHaveText("Знайдені моделі");
+    // nothing found: the starred cars stay, the explanation comes below them
+    await page.locator("#q").fill("zzzqqq");
+    await expect(page.locator("#restList .lempty")).toContainText("Немає авто за запитом «zzzqqq»");
+    await expect(rows(page)).toHaveCount(0);
+    await expect(top).toHaveCount(2);
+    await page.locator("#qx").click();
+    // a filter none of them fits: Octavia and Corolla are not SUVs
+    await showFilters(page);
+    await page.locator('#bodyFilter button[data-f="body"][data-v="suv"]').click();
+    await hideFilters(page);
+    await expect(seps.last()).toHaveText("Знайдені моделі");
+    await expect(top).toHaveCount(2);
   });
 
   test("a search with no results explains that nothing was found", async ({ page }) => {

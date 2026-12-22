@@ -51,6 +51,63 @@ test.describe("settings", () => {
     await expect(page.locator("#fuelPrice")).toHaveValue(shown(+(p0 * 2).toFixed(2)));
   });
 
+  test("a mileage below 0 or above 250 000 is red, explained and replaced with the standard one", async ({ page }) => {
+    await openApp(page, { hash: "#settings" });
+    const km = page.locator("#km");
+    const box = page.locator('.f[data-f="km"]');
+    const note = box.locator(".numwarn");
+    await km.fill("120000"); // a lot, but allowed: no hint
+    await expect(note).toHaveCount(0);
+    await expect.poll(async () => (await saved(page))?.shared?.km).toBe(120000);
+    await km.fill("300000");
+    await expect(box).toHaveClass(/numbad/);
+    await expect(note).toContainText(/250\s000/);
+    await expect.poll(async () => (await saved(page))?.shared?.km).toBeUndefined();
+    await km.blur();
+    await expect(km).toHaveValue("15000");
+    await expect(note).toContainText(/Поставили стандартні 15\s000 км/);
+    await km.fill("-5");
+    await expect(note).toContainText("меншим за 0");
+    await km.fill("250000");
+    await expect(box).not.toHaveClass(/numbad/);
+    await expect(note).toHaveCount(0);
+    await expect.poll(async () => (await saved(page))?.shared?.km).toBe(250000);
+    await km.fill("-5");
+    await page.locator('#kmSeg [data-km="10000"]').click();
+    await expect(box).not.toHaveClass(/numbad/);
+    await expect(km).toHaveValue("10000");
+  });
+
+  test("own electricity share of plug-in hybrids is saved and returns to the automatic one", async ({ page }) => {
+    await openApp(page, { hash: "#settings" });
+    const box = page.locator('.f[data-f="phevEl"]');
+    await expect(page.locator("#phevElLbl")).toHaveText("На електриці ≈45%");
+    await expect(box).not.toHaveClass(/\bchg\b/);
+    await page.locator("#phevEl").fill("0");
+    await expect(page.locator("#phevElLbl")).toHaveText("На електриці 0%");
+    await expect.poll(async () => (await saved(page))?.shared?.phevEl).toBe(0);
+    await page.reload();
+    await expect(page.locator("#phevElLbl")).toHaveText("На електриці 0%");
+    await box.locator(".defb").click();
+    await expect(page.locator("#phevElLbl")).toHaveText("На електриці ≈45%");
+    await expect.poll(async () => (await saved(page))?.shared?.phevEl).toBeUndefined();
+  });
+
+  test("a price typed in hryvnias stays the same when the exchange rate changes", async ({ page }) => {
+    await openApp(page, { hash: "#settings" });
+    await openPrices(page);
+    await page.locator("#fuelPrice").fill("80");
+    await expect.poll(async () => (await saved(page))?.fxRate).toBeGreaterThan(0);
+    await page.route("**/defaults.json*", async (route) => {
+      const r = await route.fetch();
+      const d = await r.json();
+      d.currency.rates.UAH *= 1.1;
+      await route.fulfill({ response: r, json: d });
+    });
+    await page.reload();
+    await expect(page.locator("#fuelPrice")).toHaveValue("80");
+  });
+
   test("a comma in a price is the decimal part, not an extra digit; a too-large number is highlighted", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
     await page.locator('#curSeg [data-currency="USD"]').click(); // saved prices are in dollars: type them in dollars

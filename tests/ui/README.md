@@ -9,13 +9,13 @@ Every check also fails if a JavaScript error happened on the page. Outside addre
 | File | What |
 |---|---|
 | `catalog.spec.js` | the model list, search, filters and their counts, «Усі» (All), «Скинути» (Reset), sorting, «Показати ще» (Show more) |
-| `card.spec.js` | the model card: choosing the year, generation and modification, ✕ / Esc / "Back", `#car=…` links, «До порівняння» (Add to comparison), the car link, «Схожі авто» (Similar cars) |
+| `card.spec.js` | the model card: choosing the year, generation and modification, ✕ / Esc / "Back", `#car=…` links, «Додати до порівняння» (Add to comparison), the car link, «Схожі авто» (Similar cars) |
 | `compare.spec.js` | an empty comparison, the table and the ranking, years and mileage, per month and hryvnia, removing a car, keeping it after a reload |
 | `settings.spec.js` | own mileage and «↺ Стандарт» (Default), fuel prices, comprehensive insurance, currency, «Скинути все» (Reset all), "?" hints, `#how-…` links |
 | `share.spec.js` | sharing a selection (clipboard on a computer, system menu on a phone), opening `#compare=…`, getting your own list back |
 | `share-count.spec.js` | visits that come from shared links are counted and the mark leaves the address |
 | `onboarding.spec.js` | how a visit starts: plain visit, returning visitor, every kind of link, dead links, the installed app, the install offer (the table in docs/ux.md, «Entry flows»); `npm run test:entry` runs only these |
-| `tour.spec.js` | the first-visit hints: all steps, «Пропустити» (Skip), keys, shown only once, «Показати підказки» (Show hints) |
+| `tour.spec.js` | the first-visit hints: all steps with «Далі» (Next) and by hand, nothing left behind, «Пропустити» (Skip), keys, shown only once, «Показати підказки» (Show hints) |
 | `app.spec.js` | tabs and addresses, the logo, screen width, fallback loading paths (`cars.csv`, built-in settings, the failure message) |
 | `charts.spec.js` | comparison charts (lines, labels, the hint on tap, the radar) and fuel and charging settings: LPG kit, city/highway, home charging, night tariff |
 | `pwa.spec.js` | the installable app: manifest and icons, «Встановити застосунок» (Chrome's offer, the hint on iPhone), working offline |
