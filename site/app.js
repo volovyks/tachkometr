@@ -2605,9 +2605,10 @@
       '" aria-pressed="' +
       !!c.star +
       '" title="' +
-      (c.star ? "Натисніть, щоб прибрати з порівняння" : "Додати цю версію до порівняння") +
+      (c.star ? "Прибрати цю версію з порівняння" : "Додати цю версію до порівняння") +
       '">' +
-      (c.star ? ico("star") + "<span>У порівнянні</span>" : ico("star") + "<span>До порівняння</span>") +
+      ico("star") +
+      (c.star ? "<span>Прибрати з порівняння</span>" : "<span>Додати до порівняння</span>") +
       "</button>" +
       '<button type="button" class="shareb dtsh" data-share-car="' +
       esc(c.id) +
@@ -5123,7 +5124,8 @@
     );
     var starredN = cars.length;
     if (!starredN) {
-      $("starSub").textContent = "Відкрийте модель у каталозі й натисніть «До порівняння», і вона з’явиться тут.";
+      $("starSub").textContent =
+        "Відкрийте модель у каталозі й натисніть «Додати до порівняння», і вона з’явиться тут.";
       $("starCmp").innerHTML = '<div class="empty">Поки немає авто в порівнянні.</div>';
       return;
     }
@@ -6786,6 +6788,32 @@
     $("tab-compare").focus({ preventScroll: true });
   });
 
+  // a car added or removed in its card changes the starred block at the top of the catalogue; when that block is above
+  // the screen, the models being looked at stay where they were
+  function keepListPlace(fn) {
+    var top = $("restList").getBoundingClientRect().top,
+      row =
+        top < 0 && curTab === "browse"
+          ? [].filter.call(document.querySelectorAll("#restList li.mrow .row"), function (r) {
+              return r.getBoundingClientRect().bottom > 0;
+            })[0]
+          : null;
+    if (!row) return fn();
+    var id = row.getAttribute("data-edit"),
+      y = row.getBoundingClientRect().top;
+    fn();
+    var now = [].filter.call(document.querySelectorAll("#restList li.mrow .row"), function (r) {
+      return r.getAttribute("data-edit") === id;
+    })[0];
+    if (now) window.scrollBy(0, now.getBoundingClientRect().top - y);
+  }
+  // the counter on «Порівняння» gives a small jump: on a phone the logo may be scrolled away, the tabs never are
+  function popCount() {
+    var b = $("tabCount");
+    b.classList.remove("pop");
+    void b.offsetWidth; // restarts the animation
+    b.classList.add("pop");
+  }
   function toggleStar(c) {
     c.star = !c.star;
     render();
@@ -7299,8 +7327,24 @@
         e.stopPropagation();
         var c = carById(st.getAttribute("data-star"));
         if (c) {
-          toggleStar(c);
-          if ($("details").open && st.closest("#details")) openDetails(c.id);
+          var inCard = $("details").open && st.closest("#details");
+          // adding is the end of choosing: the card closes, and the needle in the logo swings where it can be seen.
+          // Removing keeps the card open, so a slip is one press to fix
+          if (inCard && !c.star) {
+            closeDetails();
+            keepListPlace(function () {
+              toggleStar(c);
+            });
+            popCount();
+            say("Додано до порівняння: " + label(c));
+          } else {
+            if (inCard)
+              keepListPlace(function () {
+                toggleStar(c);
+              });
+            else toggleStar(c);
+            if (inCard) openDetails(c.id);
+          }
         }
         return;
       }
@@ -8275,7 +8319,7 @@
   })();
   // ---- first-visit tour ----
   // Shown once to a visitor with an empty comparison: a welcome card, then four steps that
-  // highlight the real controls (search and list, «До порівняння» in a model card, the result
+  // highlight the real controls (search and list, «Додати до порівняння» in a model card, the result
   // in «Порівняння», years and mileage above it). It is a demonstration: the tour adds two example
   // cars itself and ends on «Порівняння» with them. «Показати підказки» in settings replays it.
   var tour = null;
@@ -8300,7 +8344,7 @@
     {
       title: "Додайте до порівняння",
       text: function () {
-        return 'У картці оберіть модифікацію й рік і натисніть <span class="tour-add">До порівняння</span>. Для прикладу ми додали два авто.';
+        return 'У картці оберіть модифікацію й рік і натисніть <span class="tour-add">Додати до порівняння</span>. Для прикладу ми додали два авто.';
       },
       enter: function () {
         setTab("browse");

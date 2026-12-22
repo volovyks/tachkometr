@@ -27,8 +27,6 @@ test.describe("comparison", () => {
       const b = page.locator("#details .cmpb");
       ids.push(await b.getAttribute("data-star"));
       await b.click();
-      await expect(b).toHaveAttribute("aria-pressed", "true");
-      await page.locator("#details [data-dt-close]:visible").first().click();
       await expect(page.locator("#details")).toBeHidden();
     }
     await expect(page.locator("#tabCount")).toHaveText("2");
