@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Puts version marks into index.html: href="styles.css?v=1a2b3c4d", src="js/main.js?v=…" and one for every other module.
+"""Puts version marks into index.html: href="styles.css?v=1a2b3c4d", src="js/main.js?v=…" and one for every module that main.js needs.
 
 GitHub Pages lets browsers cache files for 10 minutes. Without a mark, a visitor could get the new
 index.html with old cached code right after a deploy. The mark is the start of the file's SHA-256,
@@ -20,22 +20,48 @@ import hashlib
 import json
 import re
 import sys
+from pathlib import PurePosixPath
 
 from catalog import SITE
 
 HTML = SITE / "index.html"
+STYLES = ("tokens.css", "styles.css")
 ENTRY = "js/main.js"
+IMPORT = re.compile(r'^(?:import|export|\}) (?:[^;"]*? )?(?:from )?"(\.{1,2}/[^"]+)"', re.M)
 
 
 def marked(name):
     return f"{name}?v={hashlib.sha256((SITE / name).read_bytes()).hexdigest()[:8]}"
 
 
+def resolved(importer, address):
+    """ "js/ui/card.js" + "../store.js" → "js/store.js" """
+    parts = list(PurePosixPath(importer).parent.parts)
+    for part in PurePosixPath(address).parts:
+        if part == "..":
+            parts.pop()
+        else:
+            parts.append(part)
+    return "/".join(parts)
+
+
+def needed_modules(entry):
+    """Every module the entry imports, directly or through another one."""
+    found, queue = {entry}, [entry]
+    while queue:
+        name = queue.pop()
+        for address in IMPORT.findall((SITE / name).read_text(encoding="utf-8")):
+            module = resolved(name, address)
+            if module not in found:
+                found.add(module)
+                queue.append(module)
+    return sorted(found - {entry})
+
+
 def stamped(html):
-    for name in ("styles.css", ENTRY):
+    for name in (*STYLES, ENTRY):
         html = re.sub(rf'"{re.escape(name)}(\?v=[0-9a-f]*)?"', f'"{marked(name)}"', html)
-    modules = sorted(path.relative_to(SITE).as_posix() for path in (SITE / "js").rglob("*.js"))
-    modules.remove(ENTRY)
+    modules = needed_modules(ENTRY)
     imports = {f"./{name}": f"./{marked(name)}" for name in modules}
     head = [f'<script type="importmap">{json.dumps({"imports": imports}, separators=(",", ":"))}</script>']
     head += [f'<link rel="modulepreload" href="{marked(name)}">' for name in modules]

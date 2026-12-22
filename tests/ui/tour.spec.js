@@ -1,6 +1,5 @@
 // First-visit tips: welcome, five steps on the real controls (search, add, compare, change the mileage), "Пропустити", shown only once, "Показати підказки" in settings.
-"use strict";
-const { test, expect, openApp, goTab, saved, starredIds, savedWith, pickCars, KEY } = require("./helpers");
+import { test, expect, openApp, goTab, saved, starredIds, savedWith, pickCars, KEY } from "./helpers.js";
 
 const tour = (page) => page.locator(".tour");
 const next = (page) => page.locator('.tour [data-tour="next"]');
@@ -9,7 +8,7 @@ const back = (page) => page.locator('.tour [data-tour="back"]');
 const step = (page, n, title) =>
   Promise.all([
     expect(page.locator(".tour .tour-k")).toContainText(`КРОК ${n} ІЗ 5`),
-    expect(page.locator(".tour #tourT")).toHaveText(title),
+    expect(page.locator(".tour #tourT")).toHaveText(title)
   ]);
 const km = async (page) => (await saved(page))?.shared?.km ?? 15000; // only what differs from the default is saved
 
@@ -17,7 +16,13 @@ const km = async (page) => (await saved(page))?.shared?.km ?? 15000; // only wha
 async function pressAt(page, target) {
   await expect(target).toBeVisible();
   let box, was;
-  await expect.poll(async () => { was = box; box = await target.boundingBox(); return !!was && was.y === box.y; }).toBe(true);
+  await expect
+    .poll(async () => {
+      was = box;
+      box = await target.boundingBox();
+      return !!was && was.y === box.y;
+    })
+    .toBe(true);
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 }
 const tipFits = async (page) => {
@@ -37,7 +42,7 @@ async function walk(page) {
     [2, "Додайте й друге"],
     [3, "Перейдіть до порівняння"],
     [4, "Порівняйте"],
-    [5, "Підлаштуйте під себе"],
+    [5, "Підлаштуйте під себе"]
   ]) {
     await step(page, n, title);
     await tipFits(page);
@@ -49,7 +54,9 @@ async function walk(page) {
 }
 
 test.describe("first-visit hints", () => {
-  test("«Далі» all the way: two examples found, added and compared, the changed mileage is taken back", async ({ page }) => {
+  test("«Далі» all the way: two examples found, added and compared, the changed mileage is taken back", async ({
+    page
+  }) => {
     await openApp(page, { tour: true });
     await walk(page);
     await expect.poll(() => km(page)).toBe(50000);
@@ -71,7 +78,10 @@ test.describe("first-visit hints", () => {
     await openApp(page, { tour: true });
     await next(page).click();
     const row = page.locator("#restList li.mrow .row").first();
-    for (const [n, name] of [[1, "Golf"], [2, "Corolla"]]) {
+    for (const [n, name] of [
+      [1, "Golf"],
+      [2, "Corolla"]
+    ]) {
       await step(page, n, n === 1 ? "Знайдіть перше авто" : "Знайдіть друге авто");
       await pressAt(page, page.locator("#q"));
       await expect(page.locator("#q")).toBeFocused();
@@ -148,7 +158,10 @@ test.describe("first-visit hints", () => {
 
   test("replayed over one's own cars, filters and mileage, it leaves them as they were", async ({ page }) => {
     const own = pickCars(3);
-    await openApp(page, { hash: "#settings", storage: savedWith(own, { filter: { fuel: ["diesel"] }, shared: { km: 20000 } }) });
+    await openApp(page, {
+      hash: "#settings",
+      storage: savedWith(own, { filter: { fuel: ["diesel"] }, shared: { km: 20000 } })
+    });
     await page.locator("#tourAgain").click();
     await walk(page);
     await page.locator('.tour [data-tour="skip"]').click();
@@ -200,8 +213,8 @@ test.describe("first-visit hints", () => {
 
   // a link shows what was sent first: a car someone sent, a part of «Як ми рахуємо» from a model page or the ranking
   for (const [what, hash] of [
-    ["a friend's old \"My car\"", () => "?s=my#my=" + pickCars(1)[0] + "~15"],
-    ["«Як ми рахуємо» from a link", () => "#how-what"],
+    ['a friend\'s old "My car"', () => "?s=my#my=" + pickCars(1)[0] + "~15"],
+    ["«Як ми рахуємо» from a link", () => "#how-what"]
   ]) {
     test(`a newcomer from a link to ${what} sees it first, not the tour`, async ({ page }) => {
       await openApp(page, { tour: true, hash: hash() });

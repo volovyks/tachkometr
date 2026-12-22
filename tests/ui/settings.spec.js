@@ -1,12 +1,23 @@
 // Settings: own mileage, the "змінено" mark and going back to the default, prices, currency, "Скинути все", "?" tips and "Як ми рахуємо".
-"use strict";
-const { test, expect, openApp, goTab, savedWith, saved, money, pickCars, expectNoSideScroll, openCard } = require("./helpers");
+import {
+  test,
+  expect,
+  openApp,
+  goTab,
+  savedWith,
+  saved,
+  money,
+  pickCars,
+  expectNoSideScroll,
+  openCard
+} from "./helpers.js";
 
 const num = (v) => Number(String(v).replace(",", "."));
 const shown = (n) => String(n).replace(".", ",");
 // fuel and electricity prices sit folded under their heading: a tap on it opens them
 const openPrices = (page) => page.locator("#pricePanel > summary").click();
-const firstCost = async (page) => money(await page.locator("#starCmp table.cmp tbody tr:nth-child(2) td").nth(1).textContent());
+const firstCost = async (page) =>
+  money(await page.locator("#starCmp table.cmp tbody tr:nth-child(2) td").nth(1).textContent());
 
 test.describe("settings", () => {
   test("open without horizontal scrolling and with default values", async ({ page }) => {
@@ -33,7 +44,8 @@ test.describe("settings", () => {
     expect(await firstCost(page)).toBeGreaterThan(cost0);
     await goTab(page, "settings");
     // on a touch screen use a tap: a mouse click in WebKit emulation after the page shifts "hovers" the neighbouring "?" and opens its tip
-    if (hasTouch) await def.tap(); else await def.click();
+    if (hasTouch) await def.tap();
+    else await def.click();
     await expect(page.locator("#km")).toHaveValue(km0);
     await expect(box).not.toHaveClass(/\bchg\b/);
     await goTab(page, "compare");
@@ -108,7 +120,9 @@ test.describe("settings", () => {
     await expect(page.locator("#fuelPrice")).toHaveValue("80");
   });
 
-  test("a comma in a price is the decimal part, not an extra digit; a too-large number is highlighted", async ({ page }) => {
+  test("a comma in a price is the decimal part, not an extra digit; a too-large number is highlighted", async ({
+    page
+  }) => {
     await openApp(page, { hash: "#settings" });
     await page.locator('#curSeg [data-currency="USD"]').click(); // saved prices are in dollars: type them in dollars
     await openPrices(page);
@@ -137,7 +151,10 @@ test.describe("settings", () => {
     await openApp(page, { storage: savedWith(pickCars(1)), hash: "#compare" });
     const cost0 = await firstCost(page);
     await goTab(page, "settings");
-    const v = await page.locator('.tgl[data-for="kasko"] > [data-v]:not([aria-pressed="true"])').last().getAttribute("data-v");
+    const v = await page
+      .locator('.tgl[data-for="kasko"] > [data-v]:not([aria-pressed="true"])')
+      .last()
+      .getAttribute("data-v");
     const kasko = page.locator(`.tgl[data-for="kasko"] > [data-v="${v}"]`);
     await kasko.click();
     await expect(kasko).toHaveAttribute("aria-pressed", "true");
@@ -195,7 +212,9 @@ test.describe("settings", () => {
   });
 });
 
-test("fuel and electricity prices are folded under the header; a tap expands them, a change shows in the summary", async ({ page }) => {
+test("fuel and electricity prices are folded under the header; a tap expands them, a change shows in the summary", async ({
+  page
+}) => {
   await openApp(page, { hash: "#settings" });
   await expect(page.locator("#pricePanel")).not.toHaveAttribute("open", "");
   await expect(page.locator("#fuelPrice")).toBeHidden();

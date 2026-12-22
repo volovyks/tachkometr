@@ -1,7 +1,6 @@
 // Installable app: manifest and icons, «Встановити застосунок» (Chrome's offer, the iPhone how-to),
 // the offline copy (sw.js) and the notice of a new version.
-"use strict";
-const { test, expect, openApp } = require("./helpers");
+import { test, expect, openApp } from "./helpers.js";
 
 const isIphone = (testInfo) => testInfo.project.name === "iphone";
 
@@ -56,7 +55,9 @@ test.describe("installable app", () => {
     await expect(hint).toBeHidden();
   });
 
-  test("in Safari 26 and 27 the hint says where «Поширити» is hidden, in Chrome on iPhone it does not", async ({ browser }, testInfo) => {
+  test("in Safari 26 and 27 the hint says where «Поширити» is hidden, in Chrome on iPhone it does not", async ({
+    browser
+  }, testInfo) => {
     test.skip(testInfo.project.name !== "phone", "one browser with a faked iPhone is enough");
     const ios = (v, extra = "") =>
       `Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ${extra}Version/${v}.0 Mobile/15E148 Safari/604.1`;
@@ -64,7 +65,7 @@ test.describe("installable app", () => {
       [ios(27), "#instIos27"],
       [ios(26), "#instIos26"],
       [ios(18), null],
-      [ios(27, "CriOS/143.0.0.0 "), null],
+      [ios(27, "CriOS/143.0.0.0 "), null]
     ]) {
       const ctx = await browser.newContext({ ...testInfo.project.use, userAgent: ua });
       const page = await ctx.newPage();
@@ -79,9 +80,14 @@ test.describe("installable app", () => {
     }
   });
 
-  test("in Firefox on Android the button shows how to add the site to the home screen", async ({ browser }, testInfo) => {
+  test("in Firefox on Android the button shows how to add the site to the home screen", async ({
+    browser
+  }, testInfo) => {
     test.skip(testInfo.project.name !== "phone", "one browser with a faked Firefox is enough");
-    const ctx = await browser.newContext({ ...testInfo.project.use, userAgent: "Mozilla/5.0 (Android 15; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0" });
+    const ctx = await browser.newContext({
+      ...testInfo.project.use,
+      userAgent: "Mozilla/5.0 (Android 15; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0"
+    });
     const page = await ctx.newPage();
     await openApp(page);
     const btn = page.getByRole("button", { name: "Встановити застосунок" }).filter({ visible: true });
@@ -93,7 +99,9 @@ test.describe("installable app", () => {
     await ctx.close();
   });
 
-  test("in Chrome the button appears only when the browser offers installation, and opens its dialog", async ({ page }, testInfo) => {
+  test("in Chrome the button appears only when the browser offers installation, and opens its dialog", async ({
+    page
+  }, testInfo) => {
     test.skip(isIphone(testInfo), "iPhone has no install offer");
     await openApp(page);
     const btn = page.getByRole("button", { name: "Встановити застосунок" }).filter({ visible: true });
@@ -105,7 +113,6 @@ test.describe("installable app", () => {
     await expect(btn).toHaveCount(0);
     await expect(page.locator("#installHint")).toBeHidden();
   });
-
 });
 
 test.describe("offline", () => {
@@ -114,7 +121,9 @@ test.describe("offline", () => {
   test("after the first visit the site works offline", async ({ page, context }, testInfo) => {
     test.skip(testInfo.project.name !== "desktop", "checking the offline copy in one browser is enough");
     await openApp(page);
-    await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 20_000 });
+    await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, {
+      timeout: 20_000
+    });
     await context.setOffline(true);
     await page.reload();
     await expect(page.locator("#coverage")).toContainText("У каталозі", { timeout: 20_000 });

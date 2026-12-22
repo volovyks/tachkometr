@@ -9,7 +9,7 @@ on:
     # main only: develop is protected by a ruleset (required check-ok / ui-ok), so the bot does not push there.
     # For dev, env-deploy.yml runs the same two scripts during the build, without a commit.
     branches: [main]
-    paths: [site/cars.csv, scripts/build_site_data.py, site/index.html, site/styles.css, site/js/**, scripts/stamp_assets.py]
+    paths: [site/cars.csv, scripts/build_site_data.py, site/index.html, site/tokens.css, site/styles.css, site/js/**, scripts/stamp_assets.py]
   pull_request:
     paths: [site/cars.csv, site/cars.min.json, scripts/build_site_data.py]
 permissions:

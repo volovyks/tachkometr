@@ -1,9 +1,9 @@
 // Comparison charts and the settings no other file touches: LPG kit, city/highway, home charging, night tariff.
-"use strict";
-const { test, expect, openApp, savedWith, goTab, money } = require("./helpers");
+import { test, expect, openApp, savedWith, goTab, money } from "./helpers.js";
 
 // the cost of the first car in the «Детально про кожне авто» table
-const firstCost = async (page) => money(await page.locator("#starCmp table.cmp tbody tr:nth-child(2) td").nth(1).textContent());
+const firstCost = async (page) =>
+  money(await page.locator("#starCmp table.cmp tbody tr:nth-child(2) td").nth(1).textContent());
 
 test.describe("comparison charts", () => {
   test("«Скільки грошей забере авто»: a line and a label for every car, a hint on hover", async ({ page }) => {

@@ -1,41 +1,51 @@
-// The test copy of the site (scripts/mark_env.py, develop → dev.tachkometr.com.ua): visits there must never reach the
-// real statistics. Builds the main page, the model pages and the ranking exactly as env-deploy.yml does and checks that
-// no page still sends visits to tachkometr.goatcounter.com.
-"use strict";
-const {describe, it} = require("node:test");
-const assert = require("node:assert/strict");
-const fs = require("fs"), os = require("os"), path = require("path");
-const {execFileSync} = require("child_process");
-const {ROOT, SITE_DIR} = require("./lib/model");
+// The test copy of the site (scripts/mark_env.py, develop → dev.tachkometr.com.ua): visits there must never reach the real
+// statistics. Builds the copy as env-deploy.yml does and checks that nothing in it counts for the public site.
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { run, temporarySite } from "./lib/build.js";
 
 const HOST = "dev.tachkometr.com.ua";
-function build(counter) {
-  const out = fs.mkdtempSync(path.join(os.tmpdir(), "env-"));
-  for (const f of ["index.html", "robots.txt"]) fs.copyFileSync(path.join(SITE_DIR, f), path.join(out, f));
-  const base = ["--out", out, "--base", "https://" + HOST + "/"];
-  execFileSync(process.execPath, [path.join(ROOT, "scripts", "build_model_pages.js"), ...base]);
-  execFileSync(process.execPath, [path.join(ROOT, "scripts", "build_rating.js"), ...base]);
-  const args = [path.join(ROOT, "scripts", "mark_env.py"), out, "--env", "develop", "--host", HOST, "--version", "develop · test"];
-  execFileSync("python3", counter ? [...args, "--goatcounter", counter] : args);
-  const read = rel => fs.readFileSync(path.join(out, rel), "utf8");
-  return {read, pages: ["index.html", "auto/index.html", "auto/skoda/index.html", "auto/skoda-octavia/index.html", "rating/index.html"]};
+const REAL_COUNTER = "tachkometr.goatcounter.com";
+const TEST_COUNTER = "tachkometr-dev";
+const PAGES = [
+  "index.html",
+  "auto/index.html",
+  "auto/skoda/index.html",
+  "auto/skoda-octavia/index.html",
+  "rating/index.html"
+];
+const COUNTER_MODULE = "js/ui/analytics.js";
+
+function buildCopy(...options) {
+  const { dir, read } = temporarySite(["index.html", "robots.txt", "js"]);
+  const address = ["--out", dir, "--base", `https://${HOST}/`];
+  run("node", "build_model_pages.js", ...address);
+  run("node", "build_rating.js", ...address);
+  run("python3", "mark_env.py", dir, "--env", "develop", "--host", HOST, "--version", "develop · test", ...options);
+  return { read, code: read(COUNTER_MODULE) };
 }
 
-describe("the test copy of the site does not count visits in the real stats", () => {
-  it("without a separate counter it does not count at all", () => {
-    const {read, pages} = build("");
-    for (const p of pages) {
-      const html = read(p);
-      assert.ok(!/location\.hostname\s*===/.test(html), p + ": the address check is still there, the counter will turn on");
-      assert.ok(!/<script[^>]*data-goatcounter=/.test(html), p + ": the counter tag is still there");
+describe("the test copy of the site does not count visits in the real statistics", () => {
+  it("without a counter of its own it does not count at all", () => {
+    const { read, code } = buildCopy();
+    assert.match(code, /PUBLIC_HOST = ""/);
+    assert.doesNotMatch(read("index.html"), /location\.hostname ===/);
+  });
+  it("with a counter of its own it sends only there", () => {
+    const { read, code } = buildCopy("--goatcounter", TEST_COUNTER);
+    assert.ok(code.includes(`PUBLIC_HOST = "${HOST}"`));
+    for (const text of [read("index.html"), code]) {
+      assert.ok(!text.includes(REAL_COUNTER));
+      assert.ok(text.includes(`${TEST_COUNTER}.goatcounter.com`));
     }
   });
-  it("with a separate counter it sends only to it", () => {
-    const {read, pages} = build("tachkometr-dev");
-    for (const p of pages) {
-      const html = read(p);
-      assert.ok(!html.includes("tachkometr.goatcounter.com"), p + ": sends to the real stats");
-      assert.ok(html.includes("tachkometr-dev.goatcounter.com"), p + ": no separate counter");
+  it("every page has the label and is closed to search engines; no page has a counter in it", () => {
+    const { read } = buildCopy();
+    for (const page of PAGES) {
+      const html = read(page);
+      assert.ok(html.includes("data-env-label"), `${page}: no label`);
+      assert.ok(html.includes('content="noindex, nofollow"'), `${page}: open to search engines`);
+      if (page !== "index.html") assert.doesNotMatch(html, /goatcounter/, page);
     }
   });
 });
