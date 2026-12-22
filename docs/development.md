@@ -21,7 +21,7 @@ The site does not open from `file://`: it loads its data with `fetch`, so serve 
 ## Repository layout
 
 ```
-site/        everything the site serves, published as is (index.html, js/, styles.css, cars.csv, defaults.json, fonts, icons …)
+site/        everything the site serves, published as is (index.html, js/, css/, cars.csv, defaults.json, fonts, icons …)
 data/        the car catalog (source of truth) and the data schema
 scripts/     build, data and deploy scripts
 tests/       calculation tests (node --test) and browser tests (tests/ui/, Playwright)
@@ -55,7 +55,7 @@ The test copy has a DEV label at the top of the page, is closed to search engine
 | What | Where | How it changes |
 |---|---|---|
 | Site markup | `site/index.html` | by hand |
-| Styles | `site/tokens.css` (colours, sizes, fonts), `site/styles.css` (the site), `site/pages.css` (model pages and the rating) | by hand |
+| Styles | `site/css/tokens.css` (colours, sizes, fonts), a file for every section of the site, `site/css/pages.css` (model pages and the rating) | by hand |
 | All site code and the calculation | `site/js` | by hand |
 | Car database for the site | `site/cars.csv` | **built** by `scripts/build_cars.py` from `data/catalog/` |
 | Packed copy of the database that the site loads first | `site/cars.min.json` | **built** by `scripts/build_site_data.py` (or a GitHub Action on `main`) |
@@ -73,7 +73,7 @@ The test copy has a DEV label at the top of the page, is closed to search engine
 | Cost-of-owning ranking (`rating/`) | on the site only, not in the repository | **built** by `scripts/build_rating.js` in `pages.yml` on every deploy, so the numbers always use current prices; locally `make rating` |
 | Visit stats for the phone widget | `stats/traffic.json` on the site only, not in the repository | **built** by `scripts/goatcounter_stats.py` in `pages.yml` hourly (needs the `GOATCOUNTER_KEY` secret) |
 
-Generated files (`site/cars.csv`, `site/cars.min.json`) are not edited by hand. The `?v=…` marks next to `styles.css` and `js/main.js`
+Generated files (`site/cars.csv`, `site/cars.min.json`) are not edited by hand. The `?v=…` marks next to `css/*.css` and `js/main.js`
 in `index.html` are set by `scripts/stamp_assets.py` (on `main`, by a GitHub Action); do not change them by hand either: the next build overwrites the edit,
 and CI fails on `--check`.
 

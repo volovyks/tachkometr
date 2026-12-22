@@ -25,7 +25,7 @@ const NAME_SIZES = [
   { letters: Infinity, px: 64 }
 ];
 
-const [TOKENS] = readText("site/tokens.css").match(/:root \{[^}]*\}/);
+const [TOKENS] = readText("site/css/tokens.css").match(/:root \{[^}]*\}/);
 const STYLE = `${TOKENS}
 * { margin: 0; box-sizing: border-box; }
 body { position: relative; width: ${SIZE.width}px; height: ${SIZE.height}px; padding: 56px 64px; overflow: hidden;

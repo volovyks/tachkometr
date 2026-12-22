@@ -1,10 +1,13 @@
 // The type scale stays mobile first: no text under 12px (Material 3 body small, Apple caption 1), which is hard to read on
 // a phone. SVG charts are drawn in their own boxes and checked by eye, not here.
 import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
 import { describe, it } from "node:test";
-import { readText } from "../scripts/lib/site.js";
+import { readText, SITE_DIR } from "../scripts/lib/site.js";
 
-const css = ["tokens.css", "styles.css", "pages.css"].map((file) => readText(`site/${file}`)).join("\n");
+const css = readdirSync(`${SITE_DIR}/css`)
+  .map((file) => readText(`site/css/${file}`))
+  .join("\n");
 const MIN_PX = 12;
 const px = (v, unit) => (unit === "rem" ? v * 16 : v);
 

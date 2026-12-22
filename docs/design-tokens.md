@@ -1,12 +1,12 @@
 # Design tokens
 
-All colours, radii, font sizes and the control height are variables in `site/tokens.css`. In new CSS use the variable, not a number:
+All colours, radii, font sizes and the control height are variables in `site/css/tokens.css`. In new CSS use the variable, not a number:
 
 | What | Variables |
 |---|---|
 | Background, text, lines | `--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--field`, `--field-border`, `--track` |
 | Accent (gold) | `--accent`, `--accent-soft`, text on gold: `--on-accent` |
-| Header | `--brand-bg`, `--brand-ink`, `--brand-strong`, `--brand-muted`, `--brand-gold` (= `--accent`), `--brand-line`, `--brand-outline`, `--brand-hover` |
+| Header | `--brand-bg`, `--brand-ink`, `--brand-strong`, `--brand-muted`, `--brand-gold` (= `--accent`), `--brand-outline`, `--brand-hover` |
 | Best value in a comparison row | `--good` |
 | Cost parts, fuels, cars on charts | `--seg-*`, `--f-*`, `--c1`…`--c12` |
 | Radii | `--r-xs` 4px (small marks), `--r-sm` 6px, `--r-md` 8px (buttons and fields), `--r-lg` 10px (panels), `--r-xl` 14px (large cards), `--r-pill` |

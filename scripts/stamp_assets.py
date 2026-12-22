@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Puts version marks into index.html: href="styles.css?v=1a2b3c4d", src="js/main.js?v=…" and one for every module that main.js needs.
+"""Puts version marks into index.html: one for every style (css/card.css?v=1a2b3c4d)
+and every module of the code (js/main.js?v=… and all that it needs).
 
 GitHub Pages lets browsers cache files for 10 minutes. Without a mark, a visitor could get the new
 index.html with old cached code right after a deploy. The mark is the start of the file's SHA-256,
@@ -25,7 +26,6 @@ from pathlib import PurePosixPath
 from catalog import SITE
 
 HTML = SITE / "index.html"
-STYLES = ("tokens.css", "styles.css")
 ENTRY = "js/main.js"
 IMPORT = re.compile(r'^(?:import|export|\}) (?:[^;"]*? )?(?:from )?"(\.{1,2}/[^"]+)"', re.M)
 
@@ -59,8 +59,7 @@ def needed_modules(entry):
 
 
 def stamped(html):
-    for name in (*STYLES, ENTRY):
-        html = re.sub(rf'"{re.escape(name)}(\?v=[0-9a-f]*)?"', f'"{marked(name)}"', html)
+    html = re.sub(r'"(css/[\w-]+\.css|js/main\.js)(\?v=[0-9a-f]*)?"', lambda link: f'"{marked(link[1])}"', html)
     modules = needed_modules(ENTRY)
     imports = {f"./{name}": f"./{marked(name)}" for name in modules}
     head = [f'<script type="importmap">{json.dumps({"imports": imports}, separators=(",", ":"))}</script>']

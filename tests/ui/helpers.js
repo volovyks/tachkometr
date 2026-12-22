@@ -102,6 +102,7 @@ export async function showFilters(page) {
   if (isPhone(page)) {
     await page.locator("#fbtn").click();
     await expect(page.locator("#filters")).toBeVisible();
+    await expect(page.locator("body")).toHaveClass(/fopen/); // set a moment later: what the open sheet hides is hidden only now
   }
 }
 export async function hideFilters(page) {

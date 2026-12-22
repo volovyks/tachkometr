@@ -26,12 +26,12 @@ export function replayAnimation(element, className) {
 export const icon = (name) => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
 export const chevron = ({ isUp = false } = {}) =>
-  `<svg class="chev${isUp ? " up" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  `<svg class="chev${isUp ? " up" : ""}" aria-hidden="true"><use href="#i-chev"/></svg>`;
 
 /** The «?» button; the texts are in help-texts.js. */
 export const helpButton = (topic) =>
   `<button type="button" class="hq" data-help="${topic}" aria-label="Пояснення">?</button>`;
 
-/** The page without the sidebar: phones, tablets, narrow windows. The same width is in styles.css. */
+/** The page without the sidebar: phones, tablets, narrow windows. The same width is in css/tokens.css. */
 const NARROW_PAGE = matchMedia("(max-width: 899px)");
 export const isNarrowPage = () => NARROW_PAGE.matches;

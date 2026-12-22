@@ -89,7 +89,7 @@ function showWhatIsHidden() {
   const { right } = wrap.getBoundingClientRect();
   const columns = [...wrap.querySelectorAll("thead th:not(:first-child)")];
   const hidden = columns.filter((column) => column.getBoundingClientRect().left + HIDDEN_FROM > right).length;
-  wrap.classList.toggle("more", wrap.scrollLeft + wrap.clientWidth < wrap.scrollWidth - SCROLL_END);
+  wrap.classList.toggle("cut", wrap.scrollLeft + wrap.clientWidth < wrap.scrollWidth - SCROLL_END);
   const hint = document.querySelector("#starCmp .cmpmore");
   hint.hidden = !hidden;
   hint.textContent = hidden ? `Гортайте таблицю вбік: ще ${hidden} авто →` : "";

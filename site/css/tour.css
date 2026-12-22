@@ -1,0 +1,232 @@
+/* The first-visit tour (js/ui/tour/). */
+.tour-go {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  min-height: var(--tap-md);
+  border-radius: var(--r-md);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 0.55rem 1rem;
+}
+.tour-go:hover {
+  filter: brightness(1.06);
+}
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-tour);
+  font-size: var(--fs-base); /* the tips are a light card on the dark site, so the eye finds them at once */
+  --tip-bg: var(--brand-ink);
+  --tip-ink: #1b1d20;
+  --tip-muted: #4a5158;
+  --tip-line: #d6d1c2;
+  --tip-gold: #8a6300; /* gold text that stays readable on the light card */
+}
+.tour.spot .tour-dim {
+  background: transparent;
+}
+.tour h3 {
+  margin: 0.35rem 0 0.3rem;
+  font-size: var(--fs-2xl);
+  font-weight: 780;
+  font-stretch: 92%;
+}
+.tour p {
+  margin: 0;
+  color: var(--tip-muted);
+  font-size: var(--fs-md);
+  line-height: 1.42;
+}
+.tour p b {
+  color: var(--tip-ink);
+}
+/* the tour waits for the page (a car being added, a search): its buttons rest */
+.tour.wait .tour-nav {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.tour-dim {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 5, 6, 0.65);
+}
+.tour-mask {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.tour-mask path {
+  fill: rgba(4, 5, 6, 0.55);
+  fill-rule: evenodd;
+}
+.tour-ring {
+  position: fixed;
+  border-radius: var(--r-xl);
+  box-shadow: 0 0 0 3px var(--accent);
+  pointer-events: none;
+}
+.tour-tip {
+  position: fixed;
+  background: var(--tip-bg);
+  color: var(--tip-ink);
+  border: 1px solid var(--tip-bg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  border-radius: var(--r-xl);
+  padding: 1.05rem 1.1rem 1rem;
+}
+.tour-tip::before {
+  content: "";
+  position: absolute;
+  left: var(--ax, 40px);
+  width: 14px;
+  height: 14px;
+  background: var(--tip-bg);
+  border-left: 1px solid var(--tip-bg);
+  border-top: 1px solid var(--tip-bg);
+}
+.tour-tip.below::before {
+  top: -8px;
+  transform: rotate(45deg);
+}
+.tour-tip.above::before {
+  bottom: -8px;
+  transform: rotate(225deg);
+}
+.tour-tip.float::before {
+  display: none;
+}
+.tour-hi {
+  position: fixed;
+  background: var(--tip-bg);
+  color: var(--tip-ink);
+  border: 1px solid var(--tip-bg);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(430px, calc(100vw - 2rem));
+  text-align: center;
+  border-radius: var(--r-xl);
+  padding: 1.6rem 1.5rem 1.3rem;
+  box-shadow: var(--shadow-modal);
+}
+.tour-hi svg {
+  width: 60px;
+  height: 60px;
+}
+.tour-hi h2 {
+  margin: 0.6rem 0 0.4rem;
+  font-size: var(--fs-4xl);
+  font-weight: 780;
+  font-stretch: 92%;
+  letter-spacing: -0.015em;
+}
+.tour-hi h2 b {
+  color: var(--tip-gold);
+  font-weight: inherit;
+}
+.tour-hi p {
+  margin: 0 0 1.1rem;
+  font-size: var(--fs-base);
+  line-height: 1.45;
+}
+.tour-hi .tour-go {
+  width: 100%;
+  font-size: var(--fs-base);
+  padding: 0.8rem;
+}
+.tour-hi .tour-skip {
+  display: block;
+  margin: 0.5rem auto 0;
+}
+.tour-k {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--tip-gold);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+}
+.tour-bars {
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+}
+.tour-bars i {
+  width: 18px;
+  height: 4px;
+  border-radius: var(--r-xs);
+  background: var(--tip-line);
+}
+.tour-bars i.on {
+  background: var(--tip-gold);
+}
+/* the sums before and after a changed setting, one car per line */
+.tour-diff {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 0.7rem;
+  margin: 0.4rem 0;
+  padding: 0.4rem 0;
+  border-block: 1px solid var(--tip-line);
+  font-variant-numeric: tabular-nums;
+}
+.tour-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+.tour-nav.end {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.tour-nav.end .tour-skip {
+  order: 2;
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+  text-decoration: underline;
+}
+.tour-skip {
+  margin-right: auto;
+  padding: 0.4rem 0;
+  background: none;
+  border: 0;
+  color: var(--tip-muted);
+  font: inherit;
+  font-size: var(--fs-md);
+  cursor: pointer;
+}
+.tour-skip:hover {
+  color: var(--tip-ink);
+}
+.tour-back {
+  min-height: var(--tap-md);
+  border-radius: var(--r-md);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  background: transparent;
+  color: var(--tip-ink);
+  border: 1px solid #bdb7a7;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tour-tip,
+  .tour-hi {
+    animation: tourIn var(--time-fast) ease-out;
+  }
+}
+@keyframes tourIn {
+  from {
+    opacity: 0;
+  }
+}

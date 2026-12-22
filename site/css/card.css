@@ -1,0 +1,816 @@
+/* The card of a car: a dialog, full screen on phones. */
+.chips.vgrouped .vgrp {
+  flex-basis: 100%;
+  font-size: var(--fs-2xs);
+  color: var(--muted);
+  margin: 0.25rem 0 -0.05rem;
+  padding-left: 0.1rem;
+}
+.chips.vgrouped .vgrp:first-of-type {
+  margin-top: 0;
+}
+/* both labels fit the same width, so a click changes the button's look, not its place. The card only adds and removes:
+   the way to the comparison is «До порівняння» under the starred cars in the catalogue and the tab with its counter */
+.cmpb {
+  border: 1px solid var(--accent);
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 42px;
+  padding: 0.5rem 1.1rem;
+  font-size: var(--fs-base);
+  min-width: 16rem;
+  justify-content: center;
+}
+.cmpb:hover {
+  filter: brightness(1.06);
+}
+.cmpb .i {
+  width: 1.1em;
+  height: 1.1em;
+}
+.cmpb.on {
+  background: transparent;
+  color: var(--ink);
+}
+/* a gold ✓ the moment the car is added; a car already in the comparison shows ✕ here, as in the lists */
+.cmpb.added > .i:first-child {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.simsub {
+  margin: -0.2rem 0 0.5rem;
+}
+.simlist .cicon {
+  width: 44px !important;
+  pointer-events: none;
+}
+.simlist .price {
+  white-space: nowrap;
+}
+.dt h3 .nmtext {
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: text;
+}
+.dt h4 {
+  margin: 0.2rem 0 0.4rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--muted);
+}
+.dt .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1rem;
+  font-size: var(--fs-sm);
+}
+.dt .links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.75rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  transition:
+    border-color var(--time-fast),
+    background var(--time-fast);
+}
+.dt .links a svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex: none;
+  color: var(--muted);
+}
+.dt .links a:hover {
+  border-color: var(--ink);
+  background: var(--field);
+}
+.dt {
+  position: relative;
+  padding: 1.25rem 1.35rem 1.35rem;
+}
+.dt .head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.9rem;
+}
+.dt .head .cicon {
+  margin: 0;
+  flex: none;
+}
+.dt h3 {
+  margin: 0;
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.dt .tags {
+  margin-top: 0.2rem;
+}
+.dt .tags .tag {
+  margin-left: 0;
+  margin-right: 0.3rem;
+}
+.dt .big .per {
+  font-size: var(--fs-base);
+  font-weight: 400;
+  color: var(--muted);
+  font-stretch: 100%;
+}
+.dt .big {
+  font-size: var(--fs-5xl);
+  font-weight: 700;
+  font-stretch: 75%;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  margin: 0.2rem 0 0.1rem;
+}
+.dt .sub {
+  margin: 0 0 0.9rem;
+}
+.dt .simlist .price small {
+  display: inline;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 0.1rem;
+}
+.dt .specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.5rem 0.9rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.dt .specs strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-base);
+}
+.dt .rbar {
+  display: flex;
+  height: 16px;
+  cursor: default;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  margin: 0.2rem 0 0.5rem;
+}
+.dt .rbar i {
+  display: block;
+  height: 100%;
+}
+.dt .rows {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  font-size: var(--fs-md);
+}
+.dt .rows li {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--line);
+}
+.dt .rows li:first-child {
+  border-top: 0;
+}
+.dt .rows .amt {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dt .rows .pct {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: var(--fs-xs);
+  margin-left: 0.4rem;
+  display: inline-block;
+  min-width: 2.4rem;
+  text-align: right;
+}
+/* «З кишені» and «Невидимі»: the two halves of the cost in the car card, each with its sum */
+.dt .rgrp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  margin: 0.6rem 0 0.1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+.dt .rgrp .amt {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dt .rgrp .rsub {
+  flex-basis: 100%;
+  order: 3;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+}
+/* what a part of the cost is made of, under its row in the car card */
+.dt .rows .part {
+  grid-column: 2 / -1;
+  margin-top: -0.15rem;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+}
+.dt .notes {
+  font-size: var(--fs-md);
+  color: var(--ink);
+  margin: 0 0 1rem;
+  padding: 0.8rem 0.9rem;
+  background: var(--bg);
+  border-radius: var(--r-md);
+}
+.dt .dttags {
+  margin-top: 0.4rem;
+}
+.dt .dttags > label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0.2rem 0 0.4rem;
+}
+.dt .dttags > label .muted {
+  font-weight: 400;
+}
+.dt .gborow {
+  margin: -0.4rem 0 1rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.dt .gborow strong {
+  color: var(--ink);
+  font-weight: 600;
+  margin-right: 0.3rem;
+}
+/* «Схожі авто»: the purchase price under the cost per year, so the meta line no longer cuts it off */
+.dt .simlist .price small.buy {
+  display: block;
+  margin: 0.1rem 0 0;
+  text-align: right;
+}
+dialog.details {
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 0;
+  background: var(--surface);
+  color: var(--ink);
+  max-width: min(640px, calc(100vw - 2rem));
+  width: 100%;
+  max-height: 92vh;
+  overflow: auto;
+  box-shadow: var(--shadow-modal);
+}
+dialog.details::backdrop {
+  background: var(--backdrop);
+}
+dialog.details.scrolled .dtbn {
+  opacity: 1;
+}
+.dtx2 {
+  position: sticky;
+  top: 0.7rem;
+  float: right;
+  z-index: 3;
+  margin: -0.35rem -0.4rem 0 0.5rem;
+  width: var(--tap-sm);
+  height: var(--tap-sm);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-base);
+  cursor: pointer;
+}
+.dtx2:hover {
+  border-color: var(--ink);
+}
+.dtx2 .i {
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.2em;
+}
+.specs .est {
+  font-weight: 400;
+  font-size: var(--fs-2xs);
+  color: var(--muted);
+  white-space: nowrap;
+}
+a.est {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+a.est:hover {
+  color: var(--ink);
+}
+.tagbox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: var(--control-h);
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--r-md);
+  background: var(--field);
+  cursor: text;
+}
+.tagbox:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.18);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.tagbox .utag {
+  margin: 0;
+  font-size: var(--fs-sm);
+  padding: 0.2rem 0.3rem 0.2rem 0.55rem;
+}
+.tagbox .utag button {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--fs-base);
+  line-height: 1;
+  cursor: pointer;
+}
+.tagbox .utag button:hover {
+  background: var(--grid);
+  background: color-mix(in srgb, var(--tc) 35%, transparent);
+  color: var(--ink);
+}
+.tagbox input {
+  flex: 1 1 8rem;
+  min-width: 6rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-md);
+  padding: 0.25rem 0.15rem;
+}
+.tagsugg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.45rem;
+  align-items: center;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.tagsugg button.utag {
+  margin: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--fs-xs);
+  opacity: 0.8;
+}
+.tagsugg button.utag:hover {
+  opacity: 1;
+  border-color: var(--tc);
+}
+.dtx .i {
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.2em;
+}
+.vpicker {
+  margin: 0.2rem 0 0.8rem;
+  padding: 0.6rem 0.7rem 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.vpicker .vsum {
+  margin: 0 0 0.55rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.vpicker .chips {
+  margin: 0 0 0.5rem;
+  padding: 0;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.vpicker .chips .lbl {
+  flex-basis: auto;
+  min-width: 5.2rem;
+  margin: 0 0.2rem 0 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+.ychart {
+  margin: 0.1rem 0 0.6rem;
+}
+.ychart .lbl {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.ychart .lbl small {
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 0.3rem;
+}
+.ychart .lbl .lowk {
+  color: var(--f-hybrid);
+  font-weight: 600;
+}
+.ybars em {
+  font-style: normal;
+  font-size: var(--fs-2xs);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.ybars button.low em {
+  color: var(--f-hybrid);
+  font-weight: 700;
+}
+.ybars {
+  height: 8.4rem;
+  display: flex;
+  gap: 3px;
+  align-items: stretch;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ybars button {
+  flex: 1 1 0;
+  min-width: 1.55rem;
+  max-width: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: 0;
+  padding: 0 0 0.1rem;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  color: var(--ink);
+  font: inherit;
+}
+.ybars button:hover {
+  background: var(--bg);
+}
+.ybars .bw {
+  display: block;
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+}
+.ybars i {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 0;
+  min-height: 4px;
+  border-radius: var(--r-xs) var(--r-xs) 0 0;
+  background: var(--track);
+}
+.ybars small {
+  font-size: var(--fs-2xs);
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ybars span {
+  font-size: var(--fs-2xs);
+  font-variant-numeric: tabular-nums;
+}
+.ybars button.low i {
+  background: var(--f-hybrid);
+}
+.ybars button[aria-pressed="true"] {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1.5px var(--field-border);
+}
+.ybars button[aria-pressed="true"]:not(.low) i {
+  background: var(--ink);
+}
+.ybars button[aria-pressed="true"] span {
+  font-weight: 700;
+}
+.ybars button[aria-pressed="true"] small {
+  color: var(--ink);
+  font-weight: 600;
+}
+/* the year chart: on a phone the cost under each year is shown only for the picked year and the cheapest one;
+   the others stay in place (and are read by a screen reader) but are not painted, nine near-equal numbers were noise */
+.ybars button:not(.low):not([aria-pressed="true"]) em {
+  color: transparent;
+}
+.resrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.resn {
+  min-width: 0;
+}
+/* «Поділитися» in the car card: the size of «До порівняння» next to it, in the gold outline of a pressed gold button,
+   so it is easy to find without competing with the comparison button */
+.dtacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.shareb.dtsh {
+  min-height: 42px;
+  min-width: 10rem;
+  padding: 0.5rem 1.1rem;
+  gap: 0.6rem;
+  font-size: var(--fs-base);
+  background: transparent;
+  color: var(--ink);
+}
+.shareb.dtsh .i {
+  color: var(--accent);
+}
+.okb {
+  color: var(--ink);
+}
+.dtbar {
+  display: none;
+}
+.dtbn {
+  opacity: 0;
+  transition: opacity var(--time-fast);
+}
+.dtl {
+  display: flex;
+  flex-direction: column;
+}
+.dtl > .resrow {
+  order: -1;
+}
+.vsel {
+  margin: 0 0 0.45rem;
+}
+.vsel > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.35rem 0.2rem;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  list-style: none;
+}
+.vsel > summary::-webkit-details-marker {
+  display: none;
+}
+.vsel .vsl {
+  flex: none;
+  min-width: 5.4rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.vsel .vsv {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.vsel .vsv small {
+  margin-left: 0.4rem;
+  white-space: nowrap;
+  font-weight: 400;
+  color: var(--muted);
+}
+.vsel .vsn {
+  flex: none;
+  min-width: 1.6rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--raised);
+  font-size: var(--fs-xs);
+  text-align: center;
+  color: var(--muted);
+}
+.vsel .chev {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--muted);
+}
+.vsel[open] .chev {
+  transform: rotate(180deg);
+}
+.vsel[open] > summary {
+  border-bottom-color: transparent;
+}
+.vsel > .vpick {
+  padding-top: 0.4rem;
+}
+.vsel > .vpick > .lbl {
+  display: none;
+}
+/* what it costs first, the car's data after it */
+.dtr {
+  display: flex;
+  flex-direction: column;
+}
+.dtr > .dtcar {
+  order: 2;
+}
+/* the heading on two lines: model and year, then version and generation */
+#dtTitle .dtsub {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--muted);
+}
+/* a hint for a keyboard, and 16 px so that iOS Safari does not zoom the page when the field gets the cursor */
+.dttags .thint {
+  display: none;
+}
+#dtTags {
+  font-size: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* «Додати до порівняння» → «Додано до порівняння»: the gold drains from the button into the ✓, which jumps, and the
+   new words rise into place. Done in half of the 0.8 s the card stays open (ADDED_MS in js/main.js), the rest is for reading.
+   The card is redrawn on the press, so these are animations from the old look, not transitions */
+  .cmpb.added {
+    animation: addFill 0.4s ease-out;
+  }
+  .cmpb.added > .i:first-child {
+    animation: addCheck 0.5s ease-out;
+  }
+  .cmpb.added > span {
+    animation: addText 0.35s ease-out;
+  }
+}
+@media (max-width: 699px) {
+  .dt {
+    padding: 0 1rem 1.25rem;
+  }
+  .dt .head {
+    align-items: flex-start;
+  }
+  .dt .head .cicon {
+    width: 64px;
+    height: auto;
+  }
+  .dt h3 {
+    font-size: var(--fs-xl);
+  }
+  .dt h3 .nmtext {
+    display: block;
+  }
+  .dt .specs {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* long engine names in the car card wrap instead of pushing the card sideways */
+  .dt .chips > * {
+    white-space: normal;
+    max-width: 100%;
+    text-align: left;
+  }
+  dialog.details {
+    max-width: 100vw;
+    width: 100vw;
+    max-height: 100%;
+    height: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .dtx2 {
+    display: none;
+  }
+  .dtx {
+    flex: none;
+    width: var(--tap-sm);
+    height: var(--tap-sm);
+    border: 0;
+    border-radius: 50%;
+    background: var(--track);
+    color: var(--ink);
+    font-size: var(--fs-base);
+    cursor: pointer;
+  }
+  .dtacts {
+    width: 100%;
+  }
+  /* one under the other: side by side on a phone, «У порівнянні» would wrap */
+  .dtacts > button {
+    width: 100%;
+  }
+  .dtbar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: 0 -1rem 0.9rem;
+    padding: 0.55rem 1rem;
+    padding-top: calc(0.55rem + env(safe-area-inset-top, 0px));
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .dtbn {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-weight: 650;
+    font-size: var(--fs-base);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 699px) and (prefers-reduced-motion: no-preference) {
+  dialog.details[open] {
+    animation: sheetUp var(--time-fast) ease-out;
+  }
+}
+@media (max-width: 699px) and (pointer: coarse) {
+  .dtx {
+    width: var(--tap-lg);
+    height: var(--tap-lg);
+  }
+}
+@media (max-width: 520px) {
+  .simlist .cicon {
+    display: none;
+  }
+}
+@keyframes addFill {
+  from {
+    background: var(--accent);
+  }
+}
+@keyframes addCheck {
+  from {
+    transform: scale(0.4) rotate(-30deg);
+    stroke: var(--on-accent);
+  }
+  50% {
+    transform: scale(1.55) rotate(0deg);
+  }
+}
+@keyframes addText {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+}
+@keyframes sheetUp {
+  from {
+    transform: translateY(24px);
+    opacity: 0.6;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
