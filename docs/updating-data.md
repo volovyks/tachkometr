@@ -78,6 +78,9 @@ python3 scripts/ria_prices.py --offline          # no requests: apply what is al
 python3 scripts/ria_prices.py --budget 300 --dry-run
 ```
 
+`build_cars.py` then spreads the AUTO.RIA median by engine power (price ~ power^0.45, `split_by_power`) and keeps depreciation within
+±1 point for one model, year and fuel (`even_depreciation`): the catalog layers keep the original numbers, `site/cars.csv` gets the results.
+
 Needs `RIA_API_KEY`; the cache is `/mnt/project-files/ria-cache` (the `RIA_CACHE` variable). The script updates only rows
 whose price already comes from AUTO.RIA (≈11 thousand, `price_source` in ownership.csv): the median of the model's listings by year and fuel,
 from 5 listings. It does not apply changes over 40%, but lists them for a manual check. Then it runs

@@ -931,7 +931,7 @@
       swapEv: 1000,
       luxTax: 552,
       luxMin: 71500,
-      depStep: 0.3,
+      depStep: 0, // points a year the depreciation rate falls by; 0: prices of older cars show no slowing (Dec 2026)
       depFloor: 5,
       minValue: 400, // what a car is worth at the very least: metal and parts
       gboCost: 550,
