@@ -31,8 +31,6 @@
   "refKm": 15000,
   "mileSens": 2,
   "repMult": 0.85,
-  "depStep": 0.3,
-  "depFloor": 5,
   "minValue": 400,
   "gboCost": 550,
   "gboUse": 20,
@@ -75,11 +73,6 @@
   }
  },
  "estimateRules": {
-  "insurance": {
-   "base": 50,
-   "baseEv": 50,
-   "pricePer": 400
-  },
   "servicing": {
    "small": 180,
    "compact": 220,
@@ -116,13 +109,7 @@
     "DS"
    ]
   },
-  "tyres": {
-   "base": 150,
-   "baseEv": 190,
-   "pricePer": 200,
-   "suvExtra": 30
-  },
-  "osago": {
+  "osagoUah": {
    "uptoCc1600": 3100,
    "uptoCc2000": 3500,
    "uptoCc3000": 3600,

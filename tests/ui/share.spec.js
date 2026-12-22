@@ -1,18 +1,40 @@
 // "Поділитися підбіркою": the #compare=... link, the system share menu on a phone, opening someone else's selection and getting your own list back.
-"use strict";
-const { test, expect, openApp, savedWith, starredIds, pickCars } = require("./helpers");
+import { test, expect, openApp, savedWith, starredIds, pickCars } from "./helpers.js";
 
 // The clipboard and the system share menu are stubbed: the check sees exactly what the site passed to them.
 async function stubShare(page, { share, files = false }) {
-  await page.addInitScript(({ share, files }) => {
-    window.__copied = []; window.__shared = [];
-    const clip = { writeText: (t) => { window.__copied.push(t); return Promise.resolve(); }, readText: () => Promise.resolve(window.__copied.at(-1) || "") };
-    Object.defineProperty(navigator, "clipboard", { value: clip, configurable: true });
-    if (share) Object.defineProperty(navigator, "share", { value: (d) => { window.__shared.push(d); return Promise.resolve(); }, configurable: true });
-    else try { delete Navigator.prototype.share; } catch (e) {}
-    if (files) Object.defineProperty(navigator, "canShare", { value: (d) => !!(d && d.files), configurable: true });
-    else try { delete Navigator.prototype.canShare; } catch (e) {}
-  }, { share, files });
+  await page.addInitScript(
+    ({ share, files }) => {
+      window.__copied = [];
+      window.__shared = [];
+      const clip = {
+        writeText: (t) => {
+          window.__copied.push(t);
+          return Promise.resolve();
+        },
+        readText: () => Promise.resolve(window.__copied.at(-1) || "")
+      };
+      Object.defineProperty(navigator, "clipboard", { value: clip, configurable: true });
+      if (share)
+        Object.defineProperty(navigator, "share", {
+          value: (d) => {
+            window.__shared.push(d);
+            return Promise.resolve();
+          },
+          configurable: true
+        });
+      else
+        try {
+          delete Navigator.prototype.share;
+        } catch (e) {}
+      if (files) Object.defineProperty(navigator, "canShare", { value: (d) => !!(d && d.files), configurable: true });
+      else
+        try {
+          delete Navigator.prototype.canShare;
+        } catch (e) {}
+    },
+    { share, files }
+  );
 }
 
 test.describe("sharing a selection", () => {
@@ -32,7 +54,10 @@ test.describe("sharing a selection", () => {
     await expect(b.locator(".sl")).toHaveText("Поділитися підбіркою", { timeout: 5000 });
   });
 
-  test("on a phone without picture sharing the system menu gets the verdict and the link in one text", async ({ page, isMobile }) => {
+  test("on a phone without picture sharing the system menu gets the verdict and the link in one text", async ({
+    page,
+    isMobile
+  }) => {
     test.skip(!isMobile, "touch screens only");
     const ids = pickCars(2);
     await stubShare(page, { share: true });
@@ -89,14 +114,20 @@ test.describe("verdict and comparison picture", () => {
     await expect(page.locator("#cmpVerdict")).toBeHidden();
   });
 
-  test("on a phone «Поділитися» sends a picture, with the link in the text and the clipboard", async ({ page, isMobile }) => {
+  test("on a phone «Поділитися» sends a picture, with the link in the text and the clipboard", async ({
+    page,
+    isMobile
+  }) => {
     test.skip(!isMobile, "touch screens only");
     const ids = pickCars(2);
     await stubShare(page, { share: true, files: true });
     await openApp(page, { storage: savedWith(ids), hash: "#compare" });
     await page.locator("#shareCmp").click();
     await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(1);
-    const d = await page.evaluate(() => { const x = window.__shared[0]; return { text: x.text, n: x.files.length, type: x.files[0].type, size: x.files[0].size }; });
+    const d = await page.evaluate(() => {
+      const x = window.__shared[0];
+      return { text: x.text, n: x.files.length, type: x.files[0].type, size: x.files[0].size };
+    });
     expect(d.n).toBe(1);
     expect(d.type).toBe("image/png");
     expect(d.size).toBeGreaterThan(10000);
@@ -108,7 +139,10 @@ test.describe("verdict and comparison picture", () => {
     test.skip(isMobile, "on a phone it is the system menu");
     await stubShare(page, { share: false });
     await openApp(page, { storage: savedWith(pickCars(2)), hash: "#compare" });
-    const [dl] = await Promise.all([page.waitForEvent("download"), page.locator('#cmpVerdict [data-cmpimg="post"]').click()]);
+    const [dl] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator('#cmpVerdict [data-cmpimg="post"]').click()
+    ]);
     expect(dl.suggestedFilename()).toBe("tachkometr-porivnyannya.png");
     expect(await page.evaluate(() => window.__copied.at(-1))).toMatch(/#compare=/);
   });

@@ -32,7 +32,8 @@
 <script>/* the car table and settings start downloading now, alongside the code, instead of after it (js/main.js picks these up) */ try { window.__tmEarly = { defs: fetch("defaults.json", { cache: "no-cache" }), cars: fetch("cars.min.json", { cache: "no-cache" }) }; } catch (e) {}</script>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="importmap">{"imports":{}}</script>
-<link rel="stylesheet" href="styles.css?v=d4d7f0b3">
+<link rel="stylesheet" href="tokens.css?v=5b82ae19">
+<link rel="stylesheet" href="styles.css?v=05f59b24">
 </head>
 <body class="on-browse booting">
 <script>try { var t0 = location.hash.slice(1); if (!/^(browse|compare|settings|how-[a-z]+)$/.test(t0)) t0 = localStorage.getItem("car-true-cost-v4-tab") || "browse"; if (t0 !== "browse") document.body.classList.remove("on-browse"); if (localStorage.getItem("car-true-cost-v4-howdone")) document.body.classList.add("howdone"); } catch(e){}</script>

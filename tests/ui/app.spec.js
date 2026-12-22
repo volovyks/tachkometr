@@ -1,6 +1,5 @@
 // General: tabs and address, logo, screen width, fallback paths for loading data.
-"use strict";
-const { test, expect, openApp, goTab, expectNoSideScroll, pickCars, savedWith } = require("./helpers");
+import { test, expect, openApp, goTab, expectNoSideScroll, pickCars, savedWith } from "./helpers.js";
 
 test.describe("tabs and address", () => {
   test("every tab has its own address, and it opens from a link", async ({ page }) => {

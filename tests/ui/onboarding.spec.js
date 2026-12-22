@@ -1,8 +1,7 @@
 // How a visit starts: every way in (plain visit, each kind of link, the installed app) and what the person sees first.
 // The expected behaviour is written down in docs/ux.md, section «Entry flows»; this file is its checklist.
 // Fast: each scenario is one page load, no clicks beyond what the flow needs.
-"use strict";
-const { test, expect, openApp, starredIds, savedWith, pickCars, KEY } = require("./helpers");
+import { test, expect, openApp, starredIds, savedWith, pickCars, KEY } from "./helpers.js";
 
 const TOUR_DELAY = 800; // the hints would appear 350 ms after the cars load
 const tour = (page) => page.locator(".tour");
@@ -43,7 +42,7 @@ test.describe("entry flows", () => {
   for (const [what, hash] of [
     ["a car link from the app (?s=car)", (id) => "?s=car#car=" + id],
     ["a car link from a model page or the ranking", (id) => "#car=" + id],
-    ["an old «Моє авто» link (?s=my)", (id) => "?s=my#my=" + id + "~15"],
+    ["an old «Моє авто» link (?s=my)", (id) => "?s=my#my=" + id + "~15"]
   ]) {
     test(`5. ${what}: the card first, the mark leaves the address, hints wait for the next visit`, async ({ page }) => {
       const [id] = pickCars(1);
@@ -103,7 +102,9 @@ test.describe("entry flows", () => {
     await expect(page.locator("#ownBack")).toBeHidden();
   });
 
-  test("8. a link to «Як ми рахуємо»: that section first, no hints; Back leaves «Налаштування» at its own address", async ({ page }) => {
+  test("8. a link to «Як ми рахуємо»: that section first, no hints; Back leaves «Налаштування» at its own address", async ({
+    page
+  }) => {
     await openApp(page, { tour: true, hash: "#how-fuel" });
     await tab(page, "settings");
     await expect(page.locator("#how")).toHaveAttribute("open", "");
@@ -117,7 +118,7 @@ test.describe("entry flows", () => {
   for (const [what, hash] of [
     ["a car that is no longer in the catalog", "?s=car#car=nema-takoho-avto"],
     ["a selection of cars that are all gone", "#compare=nema-takoho,i-takoho"],
-    ["an unknown address", "#shchos"],
+    ["an unknown address", "#shchos"]
   ]) {
     test(`9. a link to ${what}: «Каталог» at its own address, a newcomer gets the hints`, async ({ page }) => {
       await openApp(page, { tour: true, hash });
@@ -140,7 +141,9 @@ test.describe("entry flows", () => {
     await page.addInitScript(() => {
       const mm = window.matchMedia.bind(window);
       window.matchMedia = (q) =>
-        /display-mode:\s*standalone/.test(q) ? { matches: true, media: q, addEventListener() {}, addListener() {} } : mm(q);
+        /display-mode:\s*standalone/.test(q)
+          ? { matches: true, media: q, addEventListener() {}, addListener() {} }
+          : mm(q);
     });
     await openApp(page, { tour: true });
     await expect(tour(page)).toBeVisible();

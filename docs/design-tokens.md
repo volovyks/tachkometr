@@ -1,6 +1,6 @@
 # Design tokens
 
-All colours, radii, font sizes and the control height are variables at the top of `site/styles.css` (the `:root` block). In new CSS use the variable, not a number:
+All colours, radii, font sizes and the control height are variables in `site/tokens.css`. In new CSS use the variable, not a number:
 
 | What | Variables |
 |---|---|

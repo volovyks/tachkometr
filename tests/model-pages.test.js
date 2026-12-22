@@ -1,41 +1,69 @@
-// Addresses of the model pages (auto/<model>/, built by scripts/build_model_pages.js with modelSlug from js/main.js).
-// A shared car link points at its model page, so two models must never get one address, and an address
-// must not change when a version is added: it depends only on the brand and the model.
-"use strict";
-const {describe, it} = require("node:test");
-const assert = require("node:assert/strict");
-const {loadModel} = require("./lib/model");
+// The model pages (scripts/build_model_pages.js). Shared links and search engines point at them, so an address must never
+// change: it depends only on the brand and the model. The page's own script is checked in tests/ui/model-page.spec.js.
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { openCatalog } from "../scripts/lib/site.js";
+import { brandSlug, modelPageUrl, modelSlug } from "../site/js/data/links.js";
+import { carById, state } from "../site/js/store.js";
+import { modelKey } from "../site/js/logic/versions.js";
+import { shareCarText } from "../site/js/ui/share-text.js";
+import { run, temporarySite } from "./lib/build.js";
 
-const m = loadModel();
-const {modelSlug, brandSlug, modelPageUrl} = m.api;
+openCatalog();
 
 describe("model page addresses", () => {
-  it("Latin letters, digits and hyphens", () => {
-    const bad = [...new Set(m.cars.map(c => modelSlug(c)))].filter(s => !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s));
-    assert.deepEqual(bad, []);
+  const slugs = new Map(state.cars.map((car) => [modelKey(car), modelSlug(car)]));
+  it("have only Latin letters, digits and hyphens", () =>
+    assert.deepEqual(
+      [...slugs.values()].filter((slug) => !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)),
+      []
+    ));
+  it("are different for every model and brand", () => {
+    const brands = new Set(state.cars.map(({ brand }) => brandSlug(brand)));
+    assert.equal(new Set([...slugs.values(), ...brands]).size, slugs.size + brands.size);
   });
-  it("every model has its own address, different from the brand's", () => {
-    const byslug = new Map();
-    m.cars.forEach(c => {
-      const k = c.brand + "|" + c.model, s = modelSlug(c);
-      if (!byslug.has(s)) byslug.set(s, new Set());
-      byslug.get(s).add(k);
-    });
-    const clash = [...byslug].filter(([, ks]) => ks.size > 1).map(([s, ks]) => s + ": " + [...ks].join(", "));
-    assert.deepEqual(clash, []);
-    const brands = new Set(m.cars.map(c => brandSlug(c.brand)));
-    assert.deepEqual([...byslug.keys()].filter(s => brands.has(s)), []);
+  it("use names people search for, and Ukrainian letters", () => {
+    const EXPECTED = [
+      ["VW", "Passat", "volkswagen-passat"],
+      ["Mercedes", "E-Class", "mercedes-benz-e-class"],
+      ["Citroën", "C-Elysée", "citroen-c-elysee"],
+      ["ZAZ", "1103 Славута", "zaz-1103-slavuta"],
+      ["Nissan", "Qashqai+2", "nissan-qashqai-plus-2"]
+    ];
+    for (const [brand, model, slug] of EXPECTED) assert.equal(modelSlug({ brand, model }), slug);
   });
-  it("names people search for, and Ukrainian letters", () => {
-    assert.equal(modelSlug({brand: "VW", model: "Passat"}), "volkswagen-passat");
-    assert.equal(modelSlug({brand: "Mercedes", model: "E-Class"}), "mercedes-benz-e-class");
-    assert.equal(modelSlug({brand: "Citroën", model: "C-Elysée"}), "citroen-c-elysee");
-    assert.equal(modelSlug({brand: "ZAZ", model: "1103 Славута"}), "zaz-1103-slavuta");
-    assert.equal(modelSlug({brand: "Nissan", model: "Qashqai+2"}), "nissan-qashqai-plus-2");
+  it("carry the version and the share mark", () => {
+    const car = carById("octavia4-22");
+    assert.equal(modelPageUrl(car, "/", "car"), "/auto/skoda-octavia/?car=octavia4-22&s=car");
+    assert.equal(modelPageUrl(car, "/"), "/auto/skoda-octavia/?car=octavia4-22");
   });
-  it("a link to the page with a version and a share mark", () => {
-    const c = m.byId("octavia4-22");
-    assert.match(modelPageUrl(c, "car"), /auto\/skoda-octavia\/\?car=octavia4-22&s=car$/);
-    assert.match(modelPageUrl(c), /auto\/skoda-octavia\/\?car=octavia4-22$/);
+});
+
+describe("model pages", () => {
+  const { dir, read } = temporarySite();
+  run("node", "build_model_pages.js", "--out", dir);
+  const pageOf = (slug) => read(`auto/${slug}/index.html`);
+
+  it("a link to a version shows the same sum as the message from the site", () => {
+    for (const id of ["octavia4-22", "skoda-octavia-2-ho-pokolinnia-a5--14-benzyn-2008", "egolf15-14"]) {
+      const car = carById(id);
+      const [, json] = pageOf(modelSlug(car)).match(/id="sent-data">([^<]*)</);
+      const [, sum] = JSON.parse(json)[id];
+      assert.match(sum, /^≈[\d\u00A0]+\u00A0грн на місяць$/);
+      assert.ok(shareCarText(car).includes(sum), `${id}: «${sum}» on the page, «${shareCarText(car)}» in the message`);
+    }
+  });
+  it("every model has a page with «Поділитися», without NaN", () => {
+    const slugs = new Set(state.cars.map(modelSlug));
+    assert.ok(slugs.size > 500, `only ${slugs.size} models`);
+    for (const slug of slugs) {
+      const html = pageOf(slug);
+      assert.match(html, /<button type="button" class="btn share" data-share="[^"]+">/, slug);
+      assert.doesNotMatch(html, /NaN|undefined/, slug);
+    }
+  });
+  it("sitemap.xml lists every model page", () => {
+    const listed = [...read("sitemap.xml").matchAll(/\/auto\/([^/<]+)\/<\/loc>/g)].map(([, slug]) => slug);
+    for (const car of state.cars) assert.ok(listed.includes(modelSlug(car)), car.id);
   });
 });

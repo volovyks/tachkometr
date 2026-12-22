@@ -1,12 +1,31 @@
 // Comparison: empty state, cars from the catalog, table, years and mileage, removing, keeping between visits.
-"use strict";
-const { test, expect, openApp, openCard, goTab, savedWith, starredIds, money, pickCars, expectNoSideScroll, isPhone } = require("./helpers");
+import {
+  test,
+  expect,
+  openApp,
+  openCard,
+  goTab,
+  savedWith,
+  starredIds,
+  money,
+  pickCars,
+  expectNoSideScroll,
+  isPhone
+} from "./helpers.js";
 
 const cmpCols = (page) => page.locator("#starCmp table.cmp thead th:not(:first-child)");
 /** Values of a comparison table row by its label (first column). */
-const cmpRow = (page, label) => page.locator("#starCmp table.cmp tbody tr").filter({ has: page.locator("td:first-child", { hasText: label }) }).first();
+const cmpRow = (page, label) =>
+  page
+    .locator("#starCmp table.cmp tbody tr")
+    .filter({ has: page.locator("td:first-child", { hasText: label }) })
+    .first();
 async function yearlyCosts(page) {
-  return (await cmpRow(page, /^Вартість на (рік|місяць)$/).locator("td:not(:first-child)").allTextContents()).map(money);
+  return (
+    await cmpRow(page, /^Вартість на (рік|місяць)$/)
+      .locator("td:not(:first-child)")
+      .allTextContents()
+  ).map(money);
 }
 
 test.describe("comparison", () => {
@@ -76,9 +95,15 @@ test.describe("comparison", () => {
     await expect(own).toBeHidden();
   });
 
-  test("by default hryvnia per month; «На рік» and dollar from settings apply in the comparison too", async ({ page }) => {
+  test("by default hryvnia per month; «На рік» and dollar from settings apply in the comparison too", async ({
+    page
+  }) => {
     await openApp(page, { unfold: true, storage: savedWith(pickCars(2)), hash: "#compare" });
-    await expect(cmpRow(page, /^Вартість на місяць$/).locator("td").nth(1)).toContainText("грн");
+    await expect(
+      cmpRow(page, /^Вартість на місяць$/)
+        .locator("td")
+        .nth(1)
+    ).toContainText("грн");
     const m = await yearlyCosts(page);
     await goTab(page, "settings");
     await page.locator('#perSeg [data-period="year"]').click();
@@ -89,7 +114,11 @@ test.describe("comparison", () => {
     await goTab(page, "settings");
     await page.locator('#curSeg [data-currency="USD"]').click();
     await goTab(page, "compare");
-    await expect(cmpRow(page, /^Вартість на/).locator("td").nth(1)).toContainText("$");
+    await expect(
+      cmpRow(page, /^Вартість на/)
+        .locator("td")
+        .nth(1)
+    ).toContainText("$");
   });
 
   test("pressing a name in the table opens that car's card", async ({ page }) => {
@@ -160,19 +189,36 @@ test("the number stands in the middle of its button, the pressed one stays insid
   await page.locator('#cmpBar [data-years="10"]').click();
   await expect(page.locator('#cmpBar [data-years="10"]')).toHaveAttribute("aria-pressed", "true");
   const bad = await page.locator("#cmpBar .segs button:visible").evaluateAll((bs) =>
-    bs.filter((b) => {
-      const r = document.createRange();
-      r.selectNodeContents(b);
-      const t = r.getBoundingClientRect(), k = b.getBoundingClientRect(), s = b.parentElement.getBoundingClientRect();
-      return Math.abs((t.left + t.right) / 2 - (k.left + k.right) / 2) > 0.6 || k.left < s.left + 2 || k.right > s.right - 2;
-    }).map((b) => b.textContent));
+    bs
+      .filter((b) => {
+        const r = document.createRange();
+        r.selectNodeContents(b);
+        const t = r.getBoundingClientRect(),
+          k = b.getBoundingClientRect(),
+          s = b.parentElement.getBoundingClientRect();
+        return (
+          Math.abs((t.left + t.right) / 2 - (k.left + k.right) / 2) > 0.6 ||
+          k.left < s.left + 2 ||
+          k.right > s.right - 2
+        );
+      })
+      .map((b) => b.textContent)
+  );
   expect(bad).toEqual([]);
 });
 
-test("0 km a year: the profile still tells cars apart by economy, and the hints use the chosen period", async ({ page }) => {
-  await openApp(page, { unfold: true, storage: savedWith(["octavia", "tesla3"], { shared: { km: 0 } }), hash: "#compare" });
+test("0 km a year: the profile still tells cars apart by economy, and the hints use the chosen period", async ({
+  page
+}) => {
+  await openApp(page, {
+    unfold: true,
+    storage: savedWith(["octavia", "tesla3"], { shared: { km: 0 } }),
+    hash: "#compare"
+  });
   await expect(page.locator("#radarBig .radar-pt")).not.toHaveCount(0);
-  const eco = await page.locator("#radarBig").evaluate((svg) => svg._hover.pts.map((p) => p.lines).filter((l) => l[0].startsWith("Економність")));
+  const eco = await page
+    .locator("#radarBig")
+    .evaluate((svg) => svg._hover.pts.map((p) => p.lines).filter((l) => l[0].startsWith("Економність")));
   expect(eco).toHaveLength(2);
   expect(eco[0][1]).not.toBe(eco[1][1]);
   for (const l of eco) expect(l[0]).toMatch(/: [1-9]\d*\u00A0грн .* на 100 км$/);

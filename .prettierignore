@@ -1,7 +1,11 @@
-# Only the site's own code is formatted by prettier; data and generated files are written by scripts.
+# Prettier formats all the JavaScript and CSS written by hand. Data and generated files are written by scripts.
 *
-!site/
-!site/js/
-!site/js/**
-!site/sw.js
-!site/styles.css
+!*/
+!*.js
+!*.css
+node_modules/
+tests/ui/report/
+tests/ui/results/
+site/auto/
+site/rating/
+_site/

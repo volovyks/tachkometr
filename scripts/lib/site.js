@@ -1,0 +1,60 @@
+// What every page builder and test needs: the site's files, its address and its catalog with costs.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { csvTable, readCars } from "../../site/js/data/cars.js";
+import { readDefaults } from "../../site/js/data/defaults.js";
+import { initStore } from "../../site/js/store.js";
+
+export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+/** The files the site serves. */
+export const SITE_DIR = join(ROOT, "site");
+
+export const readText = (path) => readFileSync(resolve(ROOT, path), "utf8");
+export const readJson = (path) => JSON.parse(readText(path));
+
+export function writeText(path, text) {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, text);
+}
+
+/** The value of a command line option: --out DIR */
+export function option(name, usual) {
+  const at = process.argv.indexOf(name);
+  return at < 0 ? usual : process.argv[at + 1];
+}
+
+const GITHUB_PAGES = "https://volovyks.github.io/tachkometr/";
+
+/** The public address, with a slash at the end: the domain in CNAME (GitHub Pages reads the same file), unless --base says another. */
+export function siteAddress() {
+  const domainFile = join(SITE_DIR, "CNAME");
+  const usual = existsSync(domainFile) ? `https://${readFileSync(domainFile, "utf8").trim()}/` : GITHUB_PAGES;
+  return option("--base", usual).replace(/\/?$/, "/");
+}
+
+const HASH_LENGTH = 8;
+
+/** A file of the site with its version mark, as scripts/stamp_assets.py puts them into index.html. */
+export function versioned(file) {
+  const hash = createHash("sha256")
+    .update(readFileSync(join(SITE_DIR, file)))
+    .digest("hex");
+  return `${file}?v=${hash.slice(0, HASH_LENGTH)}`;
+}
+
+/**
+ * Fills the store (site/js/store.js) as the site does when it opens: every car gets its cost with the usual settings.
+ * Tests pass frozen data and a fixed day.
+ */
+export function openCatalog({
+  defaults = readJson("site/defaults.json"),
+  csv = readText("site/cars.csv"),
+  today
+} = {}) {
+  initStore({
+    cars: readCars(csvTable(csv)),
+    defaults: readDefaults(defaults, today && new Date(today))
+  });
+}
