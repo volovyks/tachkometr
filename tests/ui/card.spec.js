@@ -127,7 +127,12 @@ test.describe("model card", () => {
     const btn = dlg.locator(".cmpb");
     const id = await btn.getAttribute("data-star");
     await expect(btn).toHaveText("Додати до порівняння");
+    const width = (await btn.boundingBox()).width;
     await btn.click();
+    // the new state is shown first, a second tap does not undo it, then the card closes
+    await expect(btn).toHaveText("Додано до порівняння", { timeout: 700 });
+    expect(Math.abs((await btn.boundingBox()).width - width)).toBeLessThan(1);
+    await btn.click({ timeout: 500 });
     await expect(dlg).toBeHidden();
     await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("#tabCount")).toHaveText("1");
@@ -138,6 +143,17 @@ test.describe("model card", () => {
     await expect(dlg).toBeVisible();
     await expect(btn).toHaveAttribute("aria-pressed", "false");
     await expect.poll(() => starredIds(page)).toEqual([]);
+  });
+
+  test("another year picked right after adding keeps the card open", async ({ page }) => {
+    await openApp(page);
+    const dlg = await openCard(page, "Octavia");
+    await dlg.locator(".cmpb").click();
+    await dlg.locator('[data-pick="year"][aria-pressed="false"]').first().click();
+    await expect(dlg.locator(".cmpb")).toHaveText("Додати до порівняння");
+    await page.waitForTimeout(1200);
+    await expect(dlg).toBeVisible();
+    await expect(page.locator("#tabCount")).toHaveText("1");
   });
 
   test("adding from far down the list leaves the list where it was", async ({ page }) => {
