@@ -925,7 +925,7 @@
       repGrowEv: 39,
       repPremium: 1.6,
       kaskoMini: 200,
-      kaskoPct: 3,
+      kaskoPct: 4.2,
       parkMonth: 25,
       swapIce: 500,
       swapEv: 1000,
@@ -3799,7 +3799,8 @@
     // would cost, not whether anyone would pay it
     var repGrow = (c.fuel === "ev" ? s.repGrowEv : s.repGrow) * (isPremium(c) ? s.repPremium : 1);
     function repAt(t) {
-      return (c.rep + repGrow * t) * Math.max(s.repMult, 0) * svcM[1] * repKm(k);
+      // wear adds up with distance too: after a year of 30,000 km the car is nearly two usual years "older"
+      return (c.rep + repGrow * t * repKm(k)) * Math.max(s.repMult, 0) * svcM[1] * repKm(k);
     }
     // the value after a year (or its part f), never below the scrap price; a car already cheaper than that keeps its price
     var scrap = Math.min(c.value, s.minValue);

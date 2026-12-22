@@ -41,7 +41,7 @@
     "nightFactor": 0.5,
     "phevReal": 0.75,
     "kaskoMini": 200,
-    "kaskoPct": 3,
+    "kaskoPct": 4.2,
     "gboCostDI": 1100,
     "gboService": 30,
     "repGrow": 45,

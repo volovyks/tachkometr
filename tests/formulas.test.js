@@ -220,6 +220,10 @@ describe("unplanned repairs", () => {
     close(calc({}, {years: 1, km: 30000}).rep, 300 * 0.85 * 1.8, "30,000 km");
     close(calc({}, {years: 1, km: 0}).rep, 300 * 0.85 * 0.2, "0 km");
   });
+  it("more mileage also makes repairs grow faster every year", () => {
+    close(calc({}, {years: 2, km: 30000}).rep, (300 + 300 + 45 * 1.8) * 0.85 * 1.8 / 2, "30,000 km, 2 years");
+    close(calc({}, {years: 2, km: 0}).rep, (300 + 300 + 45 * 0.2) * 0.85 * 0.2 / 2, "0 km, 2 years");
+  });
   it("dealer ×1.3, yourself ×0.8", () => {
     close(calc({}, {years: 1, svcMode: 1}).rep, 300 * 0.85 * 1.3, "dealer");
     close(calc({}, {years: 1, svcMode: 2}).rep, 300 * 0.85 * 0.8, "yourself");

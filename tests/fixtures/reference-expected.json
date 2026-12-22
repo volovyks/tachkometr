@@ -18,9 +18,9 @@
    "rep": 335.75
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 10517.25,
+   "total": 10707.65,
    "energy": 5201.28,
-   "svc": 1461.91,
+   "svc": 1652.31,
    "fees": 368,
    "depYr": 2435.09,
    "opp": 770.02,
@@ -31,12 +31,12 @@
    "ins": 68,
    "maint": 286,
    "tires": 397.78,
-   "rep": 698.13
+   "rep": 888.53
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 4737.69,
+   "total": 4685.34,
    "energy": 944.58,
-   "svc": 870.09,
+   "svc": 817.74,
    "fees": 872.75,
    "depYr": 1207.35,
    "opp": 757.13,
@@ -47,7 +47,7 @@
    "ins": 68,
    "maint": 318.93,
    "tires": 168.57,
-   "rep": 382.59
+   "rep": 330.24
   },
   "half a year, no mileage, fast chargers only": {
    "total": 6157.63,
@@ -85,9 +85,9 @@
    "rep": 250.75
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 11076.14,
+   "total": 11266.54,
    "energy": 5201.28,
-   "svc": 1303.24,
+   "svc": 1493.64,
    "fees": 368,
    "depYr": 2869.25,
    "opp": 827.74,
@@ -98,12 +98,12 @@
    "ins": 68,
    "maint": 286,
    "tires": 397.78,
-   "rep": 539.47
+   "rep": 729.87
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 5110.08,
+   "total": 5057.73,
    "energy": 944.58,
-   "svc": 800.85,
+   "svc": 748.5,
    "fees": 869.66,
    "depYr": 1547.59,
    "opp": 752.49,
@@ -114,7 +114,7 @@
    "ins": 68,
    "maint": 318.93,
    "tires": 168.57,
-   "rep": 313.34
+   "rep": 260.99
   },
   "half a year, no mileage, fast chargers only": {
    "total": 11211.77,
@@ -152,9 +152,9 @@
    "rep": 401.2
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 17699.22,
+   "total": 18003.86,
    "energy": 4854.53,
-   "svc": 1907.12,
+   "svc": 2211.76,
    "fees": 377,
    "depYr": 7502.94,
    "opp": 2095.18,
@@ -165,12 +165,12 @@
    "ins": 77,
    "maint": 486.2,
    "tires": 477.78,
-   "rep": 863.15
+   "rep": 1167.79
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 10161.57,
+   "total": 10077.81,
    "energy": 881.61,
-   "svc": 1237.82,
+   "svc": 1154.06,
    "fees": 1630.57,
    "depYr": 4115.94,
    "opp": 1880.35,
@@ -181,7 +181,7 @@
    "ins": 77,
    "maint": 542.19,
    "tires": 194.29,
-   "rep": 501.35
+   "rep": 417.59
   },
   "half a year, no mileage, fast chargers only": {
    "total": 25822.23,
@@ -219,9 +219,9 @@
    "rep": 378.25
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 7093.17,
+   "total": 7283.57,
    "energy": 4022.32,
-   "svc": 1281.69,
+   "svc": 1472.09,
    "fees": 368,
    "depYr": 803.74,
    "opp": 271.73,
@@ -232,12 +232,12 @@
    "ins": 68,
    "maint": 198,
    "tires": 226.22,
-   "rep": 777.47
+   "rep": 967.87
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 2738.82,
+   "total": 2686.47,
    "energy": 730.48,
-   "svc": 740.58,
+   "svc": 688.23,
    "fees": 549.3,
    "depYr": 383.11,
    "opp": 271.95,
@@ -248,7 +248,7 @@
    "ins": 68,
    "maint": 220.8,
    "tires": 102.57,
-   "rep": 417.21
+   "rep": 364.86
   },
   "half a year, no mileage, fast chargers only": {
    "total": 3226.01,
@@ -286,9 +286,9 @@
    "rep": 1684.7
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 11500.99,
+   "total": 11805.63,
    "energy": 5894.78,
-   "svc": 4190.77,
+   "svc": 4495.41,
    "fees": 377,
    "depYr": 469.43,
    "opp": 225.29,
@@ -299,12 +299,12 @@
    "ins": 77,
    "maint": 486.2,
    "tires": 365.56,
-   "rep": 3259.01
+   "rep": 3563.65
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 4345.07,
+   "total": 4261.31,
    "energy": 1070.52,
-   "svc": 2240.59,
+   "svc": 2156.83,
    "fees": 533.71,
    "depYr": 202.35,
    "opp": 235.07,
@@ -315,7 +315,7 @@
    "ins": 77,
    "maint": 542.19,
    "tires": 151.43,
-   "rep": 1546.97
+   "rep": 1463.21
   },
   "half a year, no mileage, fast chargers only": {
    "total": 3118.21,
@@ -353,9 +353,9 @@
    "rep": 548.25
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 7788.5,
+   "total": 7978.9,
    "energy": 5548.03,
-   "svc": 1599.02,
+   "svc": 1789.42,
    "fees": 368,
    "depYr": 40,
    "opp": 21.04,
@@ -366,12 +366,12 @@
    "ins": 68,
    "maint": 198,
    "tires": 226.22,
-   "rep": 1094.8
+   "rep": 1285.2
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 2361.29,
+   "total": 2308.94,
    "energy": 1007.55,
-   "svc": 879.08,
+   "svc": 826.73,
    "fees": 382.18,
    "depYr": 20,
    "opp": 21.28,
@@ -382,7 +382,7 @@
    "ins": 68,
    "maint": 220.8,
    "tires": 102.57,
-   "rep": 555.7
+   "rep": 503.35
   },
   "half a year, no mileage, fast chargers only": {
    "total": 1951.76,
@@ -420,9 +420,9 @@
    "rep": 442
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 18065.3,
+   "total": 18255.7,
    "energy": 9709.06,
-   "svc": 2069.98,
+   "svc": 2260.38,
    "fees": 523.4,
    "depYr": 4170.71,
    "opp": 1267.28,
@@ -433,12 +433,12 @@
    "ins": 113,
    "maint": 422.4,
    "tires": 671.11,
-   "rep": 896.47
+   "rep": 1086.87
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 7718.3,
+   "total": 7665.95,
    "energy": 1763.22,
-   "svc": 1210.19,
+   "svc": 1157.84,
    "fees": 1289.76,
    "depYr": 2116.3,
    "opp": 1232.33,
@@ -449,7 +449,7 @@
    "ins": 113,
    "maint": 471.04,
    "tires": 270,
-   "rep": 469.15
+   "rep": 416.8
   },
   "half a year, no mileage, fast chargers only": {
    "total": 9959.77,
@@ -487,9 +487,9 @@
    "rep": 442
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 19727.2,
+   "total": 19917.6,
    "energy": 8668.8,
-   "svc": 1797.44,
+   "svc": 1987.84,
    "fees": 523.4,
    "depYr": 6178.77,
    "opp": 2144.15,
@@ -500,12 +500,12 @@
    "ins": 113,
    "maint": 343.2,
    "tires": 477.78,
-   "rep": 896.47
+   "rep": 1086.87
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 9758.1,
+   "total": 9705.75,
    "energy": 1574.3,
-   "svc": 1046.15,
+   "svc": 993.8,
    "fees": 1907.57,
    "depYr": 2913.41,
    "opp": 2159.06,
@@ -516,7 +516,7 @@
    "ins": 113,
    "maint": 382.72,
    "tires": 194.29,
-   "rep": 469.15
+   "rep": 416.8
   },
   "half a year, no mileage, fast chargers only": {
    "total": 13346.62,
@@ -554,9 +554,9 @@
    "rep": 420.75
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 7681.1,
+   "total": 7871.5,
    "energy": 4840.98,
-   "svc": 1414.66,
+   "svc": 1605.06,
    "fees": 368,
    "depYr": 681.09,
    "opp": 251.81,
@@ -567,12 +567,12 @@
    "ins": 68,
    "maint": 278.3,
    "tires": 279.56,
-   "rep": 856.8
+   "rep": 1047.2
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 2844.09,
+   "total": 2791.74,
    "energy": 786.66,
-   "svc": 881.9,
+   "svc": 829.54,
    "fees": 538.91,
    "depYr": 317.27,
    "opp": 256.37,
@@ -583,7 +583,7 @@
    "ins": 68,
    "maint": 310.35,
    "tires": 119.71,
-   "rep": 451.83
+   "rep": 399.48
   },
   "half a year, no mileage, fast chargers only": {
    "total": 3079.29,
@@ -621,9 +621,9 @@
    "rep": 830.45
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 12124.42,
+   "total": 12429.06,
    "energy": 4952.64,
-   "svc": 2588.77,
+   "svc": 2893.41,
    "fees": 377,
    "depYr": 3211.62,
    "opp": 825.14,
@@ -634,12 +634,12 @@
    "ins": 77,
    "maint": 558.8,
    "tires": 365.56,
-   "rep": 1664.41
+   "rep": 1969.05
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 5909.39,
+   "total": 5825.62,
    "energy": 804.8,
-   "svc": 1625.62,
+   "svc": 1541.86,
    "fees": 886.1,
    "depYr": 1748.89,
    "opp": 763.64,
@@ -650,7 +650,7 @@
    "ins": 77,
    "maint": 623.15,
    "tires": 151.43,
-   "rep": 851.04
+   "rep": 767.28
   },
   "half a year, no mileage, fast chargers only": {
    "total": 7778.01,
@@ -688,9 +688,9 @@
    "rep": 480.25
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 16475.84,
+   "total": 16666.24,
    "energy": 8572.57,
-   "svc": 2069.08,
+   "svc": 2259.48,
    "fees": 379,
    "depYr": 3743.78,
    "opp": 1465.72,
@@ -701,12 +701,12 @@
    "ins": 79,
    "maint": 430.1,
    "tires": 671.11,
-   "rep": 967.87
+   "rep": 1158.27
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 7401.69,
+   "total": 7349.34,
    "energy": 1393.04,
-   "svc": 1249.93,
+   "svc": 1197.58,
    "fees": 1377.24,
    "depYr": 1757.84,
    "opp": 1497.37,
@@ -717,7 +717,7 @@
    "ins": 79,
    "maint": 479.63,
    "tires": 270,
-   "rep": 500.31
+   "rep": 447.96
   },
   "half a year, no mileage, fast chargers only": {
    "total": 8693.36,
@@ -755,9 +755,9 @@
    "rep": 480.25
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 22026.96,
+   "total": 22217.36,
    "energy": 11093.91,
-   "svc": 2154.88,
+   "svc": 2345.28,
    "fees": 413,
    "depYr": 5988.66,
    "opp": 2078.17,
@@ -768,12 +768,12 @@
    "ins": 113,
    "maint": 515.9,
    "tires": 671.11,
-   "rep": 967.87
+   "rep": 1158.27
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 10027.14,
+   "total": 9974.79,
    "energy": 1802.76,
-   "svc": 1345.61,
+   "svc": 1293.26,
    "fees": 1808.08,
    "depYr": 2823.77,
    "opp": 2092.63,
@@ -784,7 +784,7 @@
    "ins": 113,
    "maint": 575.31,
    "tires": 270,
-   "rep": 500.31
+   "rep": 447.96
   },
   "half a year, no mileage, fast chargers only": {
    "total": 12625.7,
@@ -822,9 +822,9 @@
    "rep": 442
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 8328.07,
+   "total": 8518.47,
    "energy": 4334.4,
-   "svc": 1580.24,
+   "svc": 1770.64,
    "fees": 368,
    "depYr": 1398.82,
    "opp": 498.56,
@@ -835,12 +835,12 @@
    "ins": 68,
    "maint": 286,
    "tires": 397.78,
-   "rep": 896.47
+   "rep": 1086.87
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 3600.14,
+   "total": 3547.79,
    "energy": 704.34,
-   "svc": 956.65,
+   "svc": 904.3,
    "fees": 704.5,
    "depYr": 654.53,
    "opp": 504.75,
@@ -851,7 +851,7 @@
    "ins": 68,
    "maint": 318.93,
    "tires": 168.57,
-   "rep": 469.15
+   "rep": 416.8
   },
   "half a year, no mileage, fast chargers only": {
    "total": 4383.71,
@@ -889,9 +889,9 @@
    "rep": 293.25
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 5949.89,
+   "total": 6140.29,
    "energy": 2819.21,
-   "svc": 1023.22,
+   "svc": 1213.62,
    "fees": 368,
    "depYr": 1156.36,
    "opp": 439.78,
@@ -902,12 +902,12 @@
    "ins": 68,
    "maint": 178.2,
    "tires": 226.22,
-   "rep": 618.8
+   "rep": 809.2
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 2993.94,
+   "total": 2941.59,
    "energy": 616.16,
-   "svc": 649.26,
+   "svc": 596.91,
    "fees": 667.27,
    "depYr": 539.53,
    "opp": 448.91,
@@ -918,7 +918,7 @@
    "ins": 68,
    "maint": 198.72,
    "tires": 102.57,
-   "rep": 347.96
+   "rep": 295.61
   },
   "half a year, no mileage, fast chargers only": {
    "total": 3824.34,
@@ -956,9 +956,9 @@
    "rep": 335.75
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 6388.07,
+   "total": 6578.47,
    "energy": 2613.13,
-   "svc": 1195.49,
+   "svc": 1385.89,
    "fees": 377,
    "depYr": 1436.05,
    "opp": 516.48,
@@ -969,12 +969,12 @@
    "ins": 77,
    "maint": 217.8,
    "tires": 279.56,
-   "rep": 698.13
+   "rep": 888.53
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 3190.16,
+   "total": 3137.81,
    "energy": 397.95,
-   "svc": 745.18,
+   "svc": 692.83,
    "fees": 726.16,
    "depYr": 670.76,
    "opp": 523.74,
@@ -985,7 +985,7 @@
    "ins": 77,
    "maint": 242.88,
    "tires": 119.71,
-   "rep": 382.59
+   "rep": 330.24
   },
   "half a year, no mileage, fast chargers only": {
    "total": 5357.5,
@@ -1023,9 +1023,9 @@
    "rep": 707.2
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 11108.2,
+   "total": 11412.84,
    "energy": 3585.08,
-   "svc": 2237.7,
+   "svc": 2542.34,
    "fees": 379,
    "depYr": 3663.99,
    "opp": 960.94,
@@ -1036,12 +1036,12 @@
    "ins": 79,
    "maint": 437.8,
    "tires": 365.56,
-   "rep": 1434.35
+   "rep": 1738.99
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 5993.98,
+   "total": 5910.22,
    "energy": 614.86,
-   "svc": 1390.28,
+   "svc": 1306.52,
    "fees": 975.63,
    "depYr": 1982.02,
    "opp": 894.95,
@@ -1052,7 +1052,7 @@
    "ins": 79,
    "maint": 488.21,
    "tires": 151.43,
-   "rep": 750.63
+   "rep": 666.87
   },
   "half a year, no mileage, fast chargers only": {
    "total": 9482.64,
@@ -1090,9 +1090,9 @@
    "rep": 288.15
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 5263.8,
+   "total": 5428.81,
    "energy": 1707.28,
-   "svc": 1124.05,
+   "svc": 1289.06,
    "fees": 368,
    "depYr": 1408.74,
    "opp": 418.19,
@@ -1103,12 +1103,12 @@
    "ins": 68,
    "maint": 132,
    "tires": 392.29,
-   "rep": 599.76
+   "rep": 764.77
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 2651.39,
+   "total": 2606.02,
    "energy": 160.71,
-   "svc": 607.54,
+   "svc": 562.17,
    "fees": 637.33,
    "depYr": 723.64,
    "opp": 403.99,
@@ -1119,7 +1119,7 @@
    "ins": 68,
    "maint": 147.2,
    "tires": 131.07,
-   "rep": 329.27
+   "rep": 283.9
   },
   "half a year, no mileage, fast chargers only": {
    "total": 5261.24,
@@ -1157,9 +1157,9 @@
    "rep": 458.15
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 8351.4,
+   "total": 8516.41,
    "energy": 2134.1,
-   "svc": 1781.81,
+   "svc": 1946.82,
    "fees": 368,
    "depYr": 2927.82,
    "opp": 862.51,
@@ -1170,12 +1170,12 @@
    "ins": 68,
    "maint": 187,
    "tires": 677.71,
-   "rep": 917.09
+   "rep": 1082.11
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 4492.2,
+   "total": 4446.83,
    "energy": 200.88,
-   "svc": 890.72,
+   "svc": 845.35,
    "fees": 922.26,
    "depYr": 1509.74,
    "opp": 831.39,
@@ -1186,7 +1186,7 @@
    "ins": 68,
    "maint": 208.53,
    "tires": 214.43,
-   "rep": 467.76
+   "rep": 422.39
   },
   "half a year, no mileage, fast chargers only": {
    "total": 8048.15,
@@ -1224,9 +1224,9 @@
    "rep": 639.54
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 5084.9,
+   "total": 5348.92,
    "energy": 1387.17,
-   "svc": 1760.24,
+   "svc": 2024.27,
    "fees": 368,
    "depYr": 1052.04,
    "opp": 292,
@@ -1237,12 +1237,12 @@
    "ins": 68,
    "maint": 154,
    "tires": 313.43,
-   "rep": 1292.82
+   "rep": 1556.84
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 2583.99,
+   "total": 2511.4,
    "energy": 130.57,
-   "svc": 955.34,
+   "svc": 882.74,
    "fees": 552.42,
    "depYr": 557.25,
    "opp": 276.63,
@@ -1253,7 +1253,7 @@
    "ins": 68,
    "maint": 171.73,
    "tires": 111.36,
-   "rep": 672.25
+   "rep": 599.65
   },
   "half a year, no mileage, fast chargers only": {
    "total": 4703.21,
@@ -1291,9 +1291,9 @@
    "rep": 220.15
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 7273.83,
+   "total": 7438.84,
    "energy": 1493.87,
-   "svc": 1143.4,
+   "svc": 1308.41,
    "fees": 368,
    "depYr": 3192.03,
    "opp": 809.09,
@@ -1304,12 +1304,12 @@
    "ins": 68,
    "maint": 154,
    "tires": 516.57,
-   "rep": 472.83
+   "rep": 637.84
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 4227.47,
+   "total": 4182.1,
    "energy": 140.62,
-   "svc": 612.25,
+   "svc": 566.88,
    "fees": 839.96,
    "depYr": 1799.08,
    "opp": 707.94,
@@ -1320,7 +1320,7 @@
    "ins": 68,
    "maint": 171.73,
    "tires": 166.64,
-   "rep": 273.87
+   "rep": 228.5
   },
   "half a year, no mileage, fast chargers only": {
    "total": 10052.28,
