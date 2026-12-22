@@ -36,6 +36,16 @@ describe("fuel and charging", () => {
     const r = calc({}, {km: -5000});
     assert.equal(r.energy, 0); assert.equal(r.perKm, null);
   });
+  it("0 km: no fuel cost, but the cost per km of fuel stays known", () => {
+    const r = calc({}, {km: 0});
+    assert.equal(r.energy, 0); close(r.energyPerKm * 100, 7 * 1.73, "per 100 km");
+  });
+  it("0 km: the shared message counts 0 km, not the default mileage", () => {
+    const c = m.byId("octavia") || m.cars[0];
+    const msg = km => m.with({km}, () => m.api.shareCarText(c));
+    assert.match(msg(0), /при 0 км на рік/);
+    assert.notEqual(msg(0).match(/≈[^≈]*?(?:місяць|рік)/)[0], msg(15000).match(/≈[^≈]*?(?:місяць|рік)/)[0]);
+  });
   it("city: petrol +20% in the city, −15% on the highway, linear in between", () => {
     const base = 15000 * 7 * 1.73 / 100;
     close(calc({}, {cityShare: 100}).energy, base * 1.2, "100% city");
@@ -192,7 +202,10 @@ describe("tyres", () => {
 describe("unplanned repairs", () => {
   it("grow by $45 every year, × 0.85", () => close(calc({}).rep, (300 + 345 + 390) * 0.85 / 3, "3 years"));
   it("no growth in the first year", () => close(calc({}, {years: 1}).rep, 300 * 0.85, "1 year"));
-  it("mileage: half of repairs depends on kilometres", () => close(calc({}, {years: 1, km: 30000}).rep, 300 * 0.85 * 1.5, "30,000 km"));
+  it("mileage: 80% of repairs depends on kilometres, 20% on time", () => {
+    close(calc({}, {years: 1, km: 30000}).rep, 300 * 0.85 * 1.8, "30,000 km");
+    close(calc({}, {years: 1, km: 0}).rep, 300 * 0.85 * 0.2, "0 km");
+  });
   it("dealer ×1.3, yourself ×0.8", () => {
     close(calc({}, {years: 1, svcMode: 1}).rep, 300 * 0.85 * 1.3, "dealer");
     close(calc({}, {years: 1, svcMode: 2}).rep, 300 * 0.85 * 0.8, "yourself");
