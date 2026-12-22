@@ -32,7 +32,7 @@
     "refKm": 15000,
     "mileSens": 2,
     "repMult": 0.85,
-    "depStep": 0.3,
+    "depStep": 0,
     "depFloor": 5,
     "minValue": 400,
     "gboCost": 550,
