@@ -207,7 +207,7 @@
       "pricesRemarks": {"type": "object", "desc": "Remarks shown after electricity prices in pricesNote; set_prices.py drops a remark when its price changes"},
       "pricesRemarks.*": {"type": "text", "key_pattern": "^(elecPrice|pubPrice)$"},
       "tariffs": {"type": "object", "desc": "Calculation constants the visitor does not change"},
-      "tariffs.depositPct": {"type": "number", "unit": "% per year", "min": 0, "max": 50, "desc": "Deposit yield for lost income"},
+      "tariffs.depositPct": {"type": "number", "unit": "% per year", "min": 0, "max": 50, "desc": "Deposit yield for lost income, compounded yearly on the price of the car"},
       "tariffs.buyingCost": {"type": "number", "unit": "$ once", "min": 0, "max": 10000, "desc": "One-off buying costs (re-registration, inspection, minor repairs)"},
       "tariffs.buyingCostEv": {"type": "number", "unit": "$ once", "min": 0, "max": 10000, "desc": "The same for EVs and PHEVs, with home charging"},
       "tariffs.usualKm": {"type": "number", "unit": "km per year", "min": 1000, "max": 100000, "desc": "Mileage that servicing and repairs are set for"},

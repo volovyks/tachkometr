@@ -128,8 +128,8 @@ describe("direction of each setting's effect (for every car)", () => {
     compare({ kasko: CASCO.none }, { kasko: CASCO.mini }, "total", grows);
     compare({ kasko: CASCO.none }, { kasko: CASCO.full }, "total", grows);
   });
-  // no part of the cost may get cheaper with more kilometres, from a car that stands still to a huge distance (the income
-  // lost and the selling loss do: they are a share of the car's value, which falls)
+  // no part of the cost may get cheaper with more kilometres, from a car that stands still to a huge distance (the selling
+  // loss does: it is a share of the car's value, which falls)
   const KILOMETRES = [0, 5000, 15000, 40000, 100000, 250000];
   for (const [i, km] of KILOMETRES.slice(1).entries()) {
     it(`${km} km a year costs no less than ${KILOMETRES[i]}, part by part`, () => {
@@ -168,7 +168,7 @@ describe("direction of each setting's effect (for every car)", () => {
 describe("a well-known car on live data", () => {
   // when it moves by more than 1%, look why: a formula, the prices in defaults.json or the car's data;
   // update the number together with a deliberate change
-  const EXPECTED = { "qashqai-23": 6265 };
+  const EXPECTED = { "qashqai-23": 6506 };
   for (const [id, expected] of Object.entries(EXPECTED)) {
     it(id, () => {
       const { total } = ownershipCost(carById(id), termsWith({}));

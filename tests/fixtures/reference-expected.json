@@ -2,12 +2,12 @@
  "qashqai-23": {
   "name": "Nissan Qashqai 1.3 MHEV (J12) 2023",
   "default": {
-   "total": 6321.27,
+   "total": 6506.31,
    "energy": 1946.25,
    "upkeep": 782.42,
    "fees": 368,
    "depreciation": 1931.6,
-   "lostIncome": 944.29,
+   "lostIncome": 1129.33,
    "oneOff": 348.72,
    "endValue": 18205.21,
    "pensionLevy": 0,
@@ -18,12 +18,12 @@
    "repairs": 335.75
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 10779.39,
+   "total": 11197.37,
    "energy": 5201.28,
    "upkeep": 1652.31,
    "fees": 368,
    "depreciation": 2515.57,
-   "lostIncome": 763.69,
+   "lostIncome": 1181.67,
    "oneOff": 278.53,
    "endValue": 11422.14,
    "pensionLevy": 0,
@@ -34,12 +34,12 @@
    "repairs": 888.53
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 4796.03,
+   "total": 5393.54,
    "energy": 944.58,
    "upkeep": 817.74,
    "fees": 854.41,
    "depreciation": 1368.74,
-   "lostIncome": 729.62,
+   "lostIncome": 1327.13,
    "oneOff": 80.94,
    "endValue": 10312.56,
    "pensionLevy": 0,
@@ -50,12 +50,12 @@
    "repairs": 330.24
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 6157.63,
+   "total": 6165.83,
    "energy": 0,
    "upkeep": 358.07,
    "fees": 568,
    "depreciation": 1785.2,
-   "lostIncome": 1059.92,
+   "lostIncome": 1068.12,
    "oneOff": 2386.44,
    "endValue": 23107.4,
    "pensionLevy": 0,
@@ -69,12 +69,12 @@
  "chery-tiggo7-new-26": {
   "name": "Chery Tiggo 7 Pro Max 1.5T 2026",
   "default": {
-   "total": 7501.2,
+   "total": 7779.32,
    "energy": 1946.25,
    "upkeep": 697.42,
    "fees": 368,
    "depreciation": 2790.49,
-   "lostIncome": 978.26,
+   "lostIncome": 1256.38,
    "oneOff": 720.79,
    "endValue": 18328.52,
    "pensionLevy": 1112.5,
@@ -85,12 +85,12 @@
    "repairs": 250.75
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 11342.1,
+   "total": 11835.71,
    "energy": 5201.28,
    "upkeep": 1493.64,
    "fees": 368,
    "depreciation": 2954.1,
-   "lostIncome": 821,
+   "lostIncome": 1314.61,
    "oneOff": 504.08,
    "endValue": 11929.49,
    "pensionLevy": 1112.5,
@@ -101,12 +101,12 @@
    "repairs": 729.87
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 5161.76,
+   "total": 5912.4,
    "energy": 944.58,
    "upkeep": 748.5,
    "fees": 851.86,
    "depreciation": 1700.71,
-   "lostIncome": 725.79,
+   "lostIncome": 1476.43,
    "oneOff": 190.33,
    "endValue": 9692.95,
    "pensionLevy": 1112.5,
@@ -117,12 +117,12 @@
    "repairs": 260.99
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 11211.77,
+   "total": 11248.7,
    "energy": 0,
    "upkeep": 341.07,
    "fees": 568,
    "depreciation": 4458.09,
-   "lostIncome": 1151.35,
+   "lostIncome": 1188.28,
    "oneOff": 4693.26,
    "endValue": 24470.95,
    "pensionLevy": 1112.5,
@@ -136,12 +136,12 @@
  "bmw-5-g60-26": {
   "name": "BMW 520i (G60) 2026",
   "default": {
-   "total": 14652.44,
+   "total": 15372.65,
    "energy": 1816.5,
    "upkeep": 1059.87,
    "fees": 377,
    "depreciation": 7334.24,
-   "lostIncome": 2488.97,
+   "lostIncome": 3209.18,
    "oneOff": 1575.86,
    "endValue": 46197.27,
    "pensionLevy": 2841.67,
@@ -152,12 +152,12 @@
    "repairs": 401.2
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 18192.72,
+   "total": 19472.45,
    "energy": 4854.53,
    "upkeep": 2211.76,
    "fees": 377,
    "depreciation": 7715.15,
-   "lostIncome": 2078.2,
+   "lostIncome": 3357.92,
    "oneOff": 956.08,
    "endValue": 29624.23,
    "pensionLevy": 2841.67,
@@ -168,12 +168,12 @@
    "repairs": 1167.79
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 10328.08,
+   "total": 12284.82,
    "energy": 881.61,
    "upkeep": 1154.06,
    "fees": 1586.68,
    "depreciation": 4487.07,
-   "lostIncome": 1814.51,
+   "lostIncome": 3771.25,
    "oneOff": 404.15,
    "endValue": 23329.26,
    "pensionLevy": 2841.67,
@@ -184,12 +184,12 @@
    "repairs": 417.59
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 25822.23,
+   "total": 25916.56,
    "energy": 0,
    "upkeep": 483.29,
    "fees": 577,
    "depreciation": 11387.34,
-   "lostIncome": 2940.89,
+   "lostIncome": 3035.23,
    "oneOff": 10433.71,
    "endValue": 62506.33,
    "pensionLevy": 2841.67,
@@ -203,12 +203,12 @@
  "fabia": {
   "name": "Skoda Fabia 1.0 TSI (3-тє покоління) 2019",
   "default": {
-   "total": 3717.92,
+   "total": 3777.84,
    "energy": 1505.1,
    "upkeep": 670.58,
    "fees": 368,
    "depreciation": 612.3,
-   "lostIncome": 330.64,
+   "lostIncome": 390.56,
    "oneOff": 231.3,
    "endValue": 6463.11,
    "pensionLevy": 0,
@@ -219,12 +219,12 @@
    "repairs": 378.25
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 7309.34,
+   "total": 7448.52,
    "energy": 4022.32,
    "upkeep": 1472.09,
    "fees": 368,
    "depreciation": 832.62,
-   "lostIncome": 269.48,
+   "lostIncome": 408.66,
    "oneOff": 344.82,
    "endValue": 4136.89,
    "pensionLevy": 0,
@@ -235,12 +235,12 @@
    "repairs": 967.87
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 2726.05,
+   "total": 2923.05,
    "energy": 730.48,
    "upkeep": 688.23,
    "fees": 542.64,
    "depreciation": 441.07,
-   "lostIncome": 261.97,
+   "lostIncome": 458.96,
    "oneOff": 61.67,
    "endValue": 3889.34,
    "pensionLevy": 0,
@@ -251,12 +251,12 @@
    "repairs": 364.86
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 3226.01,
+   "total": 3228.07,
    "energy": 0,
    "upkeep": 260.57,
    "fees": 568,
    "depreciation": 548.56,
-   "lostIncome": 367.33,
+   "lostIncome": 369.39,
    "oneOff": 1481.54,
    "endValue": 8025.72,
    "pensionLevy": 0,
@@ -270,12 +270,12 @@
  "audi-a4-b7-05": {
   "name": "Audi A4 2.0 TFSI (B7) 2005",
   "default": {
-   "total": 5635.09,
+   "total": 5666.7,
    "energy": 2205.75,
    "upkeep": 2295.03,
    "fees": 377,
    "depreciation": 270.93,
-   "lostIncome": 264.84,
+   "lostIncome": 296.45,
    "oneOff": 221.54,
    "endValue": 5487.2,
    "pensionLevy": 0,
@@ -286,12 +286,12 @@
    "repairs": 1684.7
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 11828.6,
+   "total": 11915.41,
    "energy": 5894.78,
    "upkeep": 4495.41,
    "fees": 377,
    "depreciation": 495.08,
-   "lostIncome": 223.37,
+   "lostIncome": 310.19,
    "oneOff": 342.95,
    "endValue": 3824.58,
    "pensionLevy": 0,
@@ -302,12 +302,12 @@
    "repairs": 3563.65
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 4261.31,
+   "total": 4374.61,
    "energy": 1070.52,
    "upkeep": 2156.83,
    "fees": 533.71,
    "depreciation": 202.35,
-   "lostIncome": 235.07,
+   "lostIncome": 348.37,
    "oneOff": 62.83,
    "endValue": 4276.53,
    "pensionLevy": 0,
@@ -318,12 +318,12 @@
    "repairs": 1463.21
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 3118.21,
+   "total": 3117.23,
    "energy": 0,
    "upkeep": 697.13,
    "fees": 577,
    "depreciation": 190.44,
-   "lostIncome": 281.36,
+   "lostIncome": 280.38,
    "oneOff": 1372.29,
    "endValue": 6204.78,
    "pensionLevy": 0,
@@ -337,12 +337,12 @@
  "zaporozhets-90": {
   "name": "ZAZ 968М Запорожець 1.2 1990",
   "default": {
-   "total": 3514.77,
+   "total": 3518.35,
    "energy": 2076,
    "upkeep": 840.58,
    "fees": 368,
    "depreciation": 33.88,
-   "lostIncome": 24.65,
+   "lostIncome": 28.23,
    "oneOff": 171.65,
    "endValue": 498.35,
    "pensionLevy": 0,
@@ -353,12 +353,12 @@
    "repairs": 548.25
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 7978.84,
+   "total": 7987.4,
    "energy": 5548.03,
    "upkeep": 1789.42,
    "fees": 368,
    "depreciation": 40,
-   "lostIncome": 20.99,
+   "lostIncome": 29.54,
    "oneOff": 212.4,
    "endValue": 400,
    "pensionLevy": 0,
@@ -369,12 +369,12 @@
    "repairs": 1285.2
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 2308.71,
+   "total": 2320.75,
    "energy": 1007.55,
    "upkeep": 826.73,
    "fees": 382.09,
    "depreciation": 20,
-   "lostIncome": 21.14,
+   "lostIncome": 33.18,
    "oneOff": 51.2,
    "endValue": 400,
    "pensionLevy": 0,
@@ -385,12 +385,12 @@
    "repairs": 503.35
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 1951.76,
+   "total": 1951.77,
    "energy": 0,
    "upkeep": 294.57,
    "fees": 568,
    "depreciation": 27.31,
-   "lostIncome": 26.69,
+   "lostIncome": 26.7,
    "oneOff": 1035.18,
    "endValue": 586.34,
    "pensionLevy": 0,
@@ -404,12 +404,12 @@
  "suburban": {
   "name": "Chevrolet Suburban 5.3 2021",
   "default": {
-   "total": 10769.19,
+   "total": 11089.77,
    "energy": 3633,
    "upkeep": 1127.67,
    "fees": 597,
    "depreciation": 3384.76,
-   "lostIncome": 1561.63,
+   "lostIncome": 1882.21,
    "oneOff": 465.12,
    "endValue": 29845.71,
    "pensionLevy": 0,
@@ -420,12 +420,12 @@
    "repairs": 442
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 18372.46,
+   "total": 19085,
    "energy": 9709.06,
    "upkeep": 2260.38,
    "fees": 523.4,
    "depreciation": 4301.77,
-   "lostIncome": 1256.91,
+   "lostIncome": 1969.46,
    "oneOff": 320.95,
    "endValue": 18491.16,
    "pensionLevy": 0,
@@ -436,12 +436,12 @@
    "repairs": 1086.87
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 7840.64,
+   "total": 8864.48,
    "energy": 1763.22,
    "upkeep": 1157.84,
    "fees": 1260.23,
    "depreciation": 2372.5,
-   "lostIncome": 1188.04,
+   "lostIncome": 2211.88,
    "oneOff": 98.83,
    "endValue": 16275.04,
    "pensionLevy": 0,
@@ -452,12 +452,12 @@
    "repairs": 416.8
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 9959.77,
+   "total": 9975.78,
    "energy": 0,
    "upkeep": 542.75,
    "fees": 1165,
    "depreciation": 3183.34,
-   "lostIncome": 1764.19,
+   "lostIncome": 1780.19,
    "oneOff": 3304.5,
    "endValue": 38408.33,
    "pensionLevy": 0,
@@ -471,12 +471,12 @@
  "corvette": {
   "name": "Chevrolet Corvette C8 Stingray 2021",
   "default": {
-   "total": 12720.1,
+   "total": 13177.3,
    "energy": 3243.75,
    "upkeep": 970.67,
    "fees": 597,
    "depreciation": 4629.51,
-   "lostIncome": 2601.39,
+   "lostIncome": 3058.6,
    "oneOff": 677.78,
    "endValue": 51111.48,
    "pensionLevy": 0,
@@ -487,12 +487,12 @@
    "repairs": 442
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 20122.23,
+   "total": 21196.21,
    "energy": 8668.8,
    "upkeep": 1987.84,
    "fees": 523.4,
    "depreciation": 6408.04,
-   "lostIncome": 2126.38,
+   "lostIncome": 3200.37,
    "oneOff": 407.76,
    "endValue": 32959.8,
    "pensionLevy": 0,
@@ -503,12 +503,12 @@
    "repairs": 1086.87
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 10002.71,
+   "total": 11516.26,
    "energy": 1574.3,
    "upkeep": 993.8,
    "fees": 1855.37,
    "depreciation": 3354.12,
-   "lostIncome": 2080.75,
+   "lostIncome": 3594.3,
    "oneOff": 144.38,
    "endValue": 31458.85,
    "pensionLevy": 0,
@@ -519,12 +519,12 @@
    "repairs": 416.8
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 13346.62,
+   "total": 13360.5,
    "energy": 0,
    "upkeep": 431.04,
    "fees": 1165,
    "depreciation": 4094.48,
-   "lostIncome": 2878.94,
+   "lostIncome": 2892.81,
    "oneOff": 4777.17,
    "endValue": 62952.76,
    "pensionLevy": 0,
@@ -538,12 +538,12 @@
  "logan": {
   "name": "Renault Logan 1.5 dCi 2019",
   "default": {
-   "total": 3814.47,
+   "total": 3863.96,
    "energy": 1620.86,
    "upkeep": 806.08,
    "fees": 368,
    "depreciation": 489.11,
-   "lostIncome": 303.42,
+   "lostIncome": 352.92,
    "oneOff": 226.99,
    "endValue": 6032.68,
    "pensionLevy": 0,
@@ -554,12 +554,12 @@
    "repairs": 420.75
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 7895.9,
+   "total": 8015.46,
    "energy": 4840.98,
    "upkeep": 1605.06,
    "fees": 368,
    "depreciation": 708.4,
-   "lostIncome": 249.71,
+   "lostIncome": 369.27,
    "oneOff": 123.75,
    "endValue": 3957.99,
    "pensionLevy": 0,
@@ -570,12 +570,12 @@
    "repairs": 1047.2
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 2818.32,
+   "total": 2984.87,
    "energy": 786.66,
    "upkeep": 829.54,
    "fees": 533.45,
    "depreciation": 358.75,
-   "lostIncome": 248.18,
+   "lostIncome": 414.73,
    "oneOff": 61.74,
    "endValue": 3912.53,
    "pensionLevy": 0,
@@ -586,12 +586,12 @@
    "repairs": 399.48
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 3079.29,
+   "total": 3080.28,
    "energy": 0,
    "upkeep": 322.71,
    "fees": 568,
    "depreciation": 418.33,
-   "lostIncome": 332.79,
+   "lostIncome": 333.79,
    "oneOff": 1437.45,
    "endValue": 7290.83,
    "pensionLevy": 0,
@@ -605,12 +605,12 @@
  "bmw-3-series-g20--318d-dyzel-2019": {
   "name": "BMW 3 Series 318d дизель (G20) 2019",
   "default": {
-   "total": 7783.43,
+   "total": 8042.67,
    "energy": 1658.25,
    "upkeep": 1506.78,
    "fees": 377,
    "depreciation": 2844.57,
-   "lostIncome": 1039.5,
+   "lostIncome": 1298.73,
    "oneOff": 357.33,
    "endValue": 19066.28,
    "pensionLevy": 0,
@@ -621,12 +621,12 @@
    "repairs": 830.45
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 12501.14,
+   "total": 13041.54,
    "energy": 4952.64,
    "upkeep": 2893.41,
    "fees": 377,
    "depreciation": 3292.75,
-   "lostIncome": 818.53,
+   "lostIncome": 1358.92,
    "oneOff": 166.82,
    "endValue": 11136.26,
    "pensionLevy": 0,
@@ -637,12 +637,12 @@
    "repairs": 1969.05
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 5918.8,
+   "total": 6707.38,
    "energy": 804.8,
    "upkeep": 1541.86,
    "fees": 868.75,
    "depreciation": 1889.67,
-   "lostIncome": 737.62,
+   "lostIncome": 1526.2,
    "oneOff": 76.11,
    "endValue": 8703.34,
    "pensionLevy": 0,
@@ -653,12 +653,12 @@
    "repairs": 767.28
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 7778.01,
+   "total": 7796.54,
    "energy": 0,
    "upkeep": 559.28,
    "fees": 577,
    "depreciation": 2861.78,
-   "lostIncome": 1209.8,
+   "lostIncome": 1228.33,
    "oneOff": 2570.15,
    "endValue": 26169.11,
    "pensionLevy": 0,
@@ -672,12 +672,12 @@
  "hilux": {
   "name": "Toyota Hilux 2.4 D 2020",
   "default": {
-   "total": 9276.86,
+   "total": 9544.48,
    "energy": 2870.28,
    "upkeep": 1172.92,
    "fees": 379,
    "depreciation": 2579.63,
-   "lostIncome": 1755.76,
+   "lostIncome": 2023.38,
    "oneOff": 519.28,
    "endValue": 35261.11,
    "pensionLevy": 0,
@@ -688,12 +688,12 @@
    "repairs": 480.25
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 16810.03,
+   "total": 17473.73,
    "energy": 8572.57,
    "upkeep": 2259.48,
    "fees": 379,
    "depreciation": 3904.66,
-   "lostIncome": 1453.46,
+   "lostIncome": 2117.16,
    "oneOff": 240.86,
    "endValue": 23476.7,
    "pensionLevy": 0,
@@ -704,12 +704,12 @@
    "repairs": 1158.27
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 7440.54,
+   "total": 8354.18,
    "energy": 1393.04,
    "upkeep": 1197.58,
    "fees": 1355.09,
    "depreciation": 1908.97,
-   "lostIncome": 1464.13,
+   "lostIncome": 2377.77,
    "oneOff": 121.73,
    "endValue": 23910.32,
    "pensionLevy": 0,
@@ -720,12 +720,12 @@
    "repairs": 447.96
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 8693.36,
+   "total": 8696.07,
    "energy": 0,
    "upkeep": 553.9,
    "fees": 579,
    "depreciation": 2133.46,
-   "lostIncome": 1911,
+   "lostIncome": 1913.71,
    "oneOff": 3516,
    "endValue": 41933.27,
    "pensionLevy": 0,
@@ -739,12 +739,12 @@
  "lc200-20": {
   "name": "Toyota Land Cruiser 200 4.5 D 2020",
   "default": {
-   "total": 13048.86,
+   "total": 13492,
    "energy": 3714.48,
    "upkeep": 1250.92,
    "fees": 413,
    "depreciation": 4487.06,
-   "lostIncome": 2521.35,
+   "lostIncome": 2964.49,
    "oneOff": 662.05,
    "endValue": 49538.82,
    "pensionLevy": 0,
@@ -755,12 +755,12 @@
    "repairs": 480.25
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 22415.69,
+   "total": 23456.63,
    "energy": 11093.91,
    "upkeep": 2345.28,
    "fees": 413,
    "depreciation": 6210.87,
-   "lostIncome": 2060.96,
+   "lostIncome": 3101.89,
    "oneOff": 291.67,
    "endValue": 31945.65,
    "pensionLevy": 0,
@@ -771,12 +771,12 @@
    "repairs": 1158.27
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 10262.62,
+   "total": 11729.6,
    "energy": 1802.76,
    "upkeep": 1293.26,
    "fees": 1757.48,
    "depreciation": 3250.91,
-   "lostIncome": 2016.73,
+   "lostIncome": 3483.71,
    "oneOff": 141.47,
    "endValue": 30490.89,
    "pensionLevy": 0,
@@ -787,12 +787,12 @@
    "repairs": 447.96
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 12625.7,
+   "total": 12639.15,
    "energy": 0,
    "upkeep": 592.9,
    "fees": 613,
    "depreciation": 3968.5,
-   "lostIncome": 2790.35,
+   "lostIncome": 2803.8,
    "oneOff": 4660.95,
    "endValue": 61015.75,
    "pensionLevy": 0,
@@ -806,12 +806,12 @@
  "duster2-lpg": {
   "name": "Dacia Duster 1.0 TCe ECO-G (2-ге покоління, LPG) 2021",
   "default": {
-   "total": 4626.68,
+   "total": 4729.4,
    "energy": 1451.25,
    "upkeep": 888.67,
    "fees": 368,
    "depreciation": 1029.89,
-   "lostIncome": 603.11,
+   "lostIncome": 705.83,
    "oneOff": 285.77,
    "endValue": 11910.34,
    "pensionLevy": 0,
@@ -822,12 +822,12 @@
    "repairs": 442
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 8566.35,
+   "total": 8810.48,
    "energy": 4334.4,
    "upkeep": 1770.64,
    "fees": 368,
    "depreciation": 1452.46,
-   "lostIncome": 494.42,
+   "lostIncome": 738.55,
    "oneOff": 146.43,
    "endValue": 7737.7,
    "pensionLevy": 0,
@@ -838,12 +838,12 @@
    "repairs": 1086.87
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 3611.11,
+   "total": 3953.54,
    "energy": 704.34,
    "upkeep": 904.3,
    "fees": 692.69,
    "depreciation": 750.27,
-   "lostIncome": 487.03,
+   "lostIncome": 829.45,
    "oneOff": 72.49,
    "endValue": 7497.35,
    "pensionLevy": 0,
@@ -854,12 +854,12 @@
    "repairs": 416.8
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 4383.71,
+   "total": 4386.39,
    "energy": 0,
    "upkeep": 379.32,
    "fees": 568,
    "depreciation": 898.45,
-   "lostIncome": 664.89,
+   "lostIncome": 667.57,
    "oneOff": 1873.05,
    "endValue": 14550.77,
    "pensionLevy": 0,
@@ -873,12 +873,12 @@
  "yaris-h": {
   "name": "Toyota Yaris Hybrid 2019",
   "default": {
-   "total": 3640.04,
+   "total": 3723.4,
    "energy": 1089.9,
    "upkeep": 567.58,
    "fees": 368,
    "depreciation": 813.95,
-   "lostIncome": 528.37,
+   "lostIncome": 611.72,
    "oneOff": 272.25,
    "endValue": 10558.16,
    "pensionLevy": 0,
@@ -889,12 +889,12 @@
    "repairs": 293.25
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 6183.16,
+   "total": 6387.12,
    "energy": 2819.21,
    "upkeep": 1213.62,
    "fees": 368,
    "depreciation": 1204.35,
-   "lostIncome": 436.11,
+   "lostIncome": 640.07,
    "oneOff": 141.87,
    "endValue": 6978.26,
    "pensionLevy": 0,
@@ -905,12 +905,12 @@
    "repairs": 809.2
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 2979.13,
+   "total": 3261.63,
    "energy": 616.16,
    "upkeep": 596.91,
    "fees": 658.9,
    "depreciation": 599.8,
-   "lostIncome": 436.35,
+   "lostIncome": 718.86,
    "oneOff": 71.01,
    "endValue": 7002,
    "pensionLevy": 0,
@@ -921,12 +921,12 @@
    "repairs": 295.61
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 3824.34,
+   "total": 3825.61,
    "energy": 0,
    "upkeep": 234.57,
    "fees": 568,
    "depreciation": 685.02,
-   "lostIncome": 577.29,
+   "lostIncome": 578.56,
    "oneOff": 1759.45,
    "endValue": 12657.49,
    "pensionLevy": 0,
@@ -940,12 +940,12 @@
  "prius-prime": {
   "name": "Toyota Prius Prime (PHEV) 2018",
   "default": {
-   "total": 4087.23,
+   "total": 4192.41,
    "energy": 912.26,
    "upkeep": 666.08,
    "fees": 377,
    "depreciation": 1050.91,
-   "lostIncome": 624.18,
+   "lostIncome": 729.36,
    "oneOff": 456.81,
    "endValue": 12347.27,
    "pensionLevy": 0,
@@ -956,12 +956,12 @@
    "repairs": 335.75
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 6628.18,
+   "total": 6879.16,
    "energy": 2613.13,
    "upkeep": 1385.89,
    "fees": 377,
    "depreciation": 1491.73,
-   "lostIncome": 512.19,
+   "lostIncome": 763.16,
    "oneOff": 248.25,
    "endValue": 8041.36,
    "pensionLevy": 0,
@@ -972,12 +972,12 @@
    "repairs": 888.53
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 3200.96,
+   "total": 3552.41,
    "energy": 397.95,
    "upkeep": 692.83,
    "fees": 714.1,
    "depreciation": 766.93,
-   "lostIncome": 505.65,
+   "lostIncome": 857.1,
    "oneOff": 123.49,
    "endValue": 7830.7,
    "pensionLevy": 0,
@@ -988,12 +988,12 @@
    "repairs": 330.24
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 5357.5,
+   "total": 5360.09,
    "energy": 0,
    "upkeep": 278.21,
    "fees": 577,
    "depreciation": 912.43,
-   "lostIncome": 687.24,
+   "lostIncome": 689.82,
    "oneOff": 2902.63,
    "endValue": 15043.79,
    "pensionLevy": 0,
@@ -1007,12 +1007,12 @@
  "bmw-3-series-g20--320e-plahin-hibryd-2021": {
   "name": "BMW 3 Series 320e плагін-гібрид (G20) 2021",
   "default": {
-   "total": 7939.14,
+   "total": 8233.09,
    "energy": 1310.83,
    "upkeep": 1273.53,
    "fees": 379,
    "depreciation": 3212.71,
-   "lostIncome": 1207.11,
+   "lostIncome": 1501.07,
    "oneOff": 555.95,
    "endValue": 22261.86,
    "pensionLevy": 0,
@@ -1023,12 +1023,12 @@
    "repairs": 707.2
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 11497.38,
+   "total": 12114.81,
    "energy": 3585.08,
    "upkeep": 2542.34,
    "fees": 379,
    "depreciation": 3759.11,
-   "lostIncome": 953.21,
+   "lostIncome": 1570.64,
    "oneOff": 278.63,
    "endValue": 13104.43,
    "pensionLevy": 0,
@@ -1039,12 +1039,12 @@
    "repairs": 1738.99
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 6021.66,
+   "total": 6921.4,
    "energy": 614.86,
    "upkeep": 1306.52,
    "fees": 955.16,
    "depreciation": 2149.68,
-   "lostIncome": 864.23,
+   "lostIncome": 1763.97,
    "oneOff": 131.21,
    "endValue": 10403.17,
    "pensionLevy": 0,
@@ -1055,12 +1055,12 @@
    "repairs": 666.87
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 9482.64,
+   "total": 9502.92,
    "energy": 0,
    "upkeep": 479.63,
    "fees": 579,
    "depreciation": 3206.79,
-   "lostIncome": 1399.42,
+   "lostIncome": 1419.7,
    "oneOff": 3817.8,
    "endValue": 30296.6,
    "pensionLevy": 0,
@@ -1074,12 +1074,12 @@
  "leaf": {
   "name": "Nissan Leaf 40 kWh (2-ге покоління) 2019",
   "default": {
-   "total": 3738.42,
+   "total": 3847.43,
    "energy": 681.1,
    "upkeep": 582.76,
    "fees": 368,
    "depreciation": 1158.15,
-   "lostIncome": 516.82,
+   "lostIncome": 625.84,
    "oneOff": 431.59,
    "endValue": 9825.55,
    "pensionLevy": 0,
@@ -1090,12 +1090,12 @@
    "repairs": 288.15
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 5467.08,
+   "total": 5707.14,
    "energy": 1707.28,
    "upkeep": 1289.06,
    "fees": 368,
    "depreciation": 1451.71,
-   "lostIncome": 414.78,
+   "lostIncome": 654.84,
    "oneOff": 236.25,
    "endValue": 6041.45,
    "pensionLevy": 0,
@@ -1106,12 +1106,12 @@
    "repairs": 764.77
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 2662.22,
+   "total": 3008.1,
    "energy": 160.71,
    "upkeep": 562.17,
    "fees": 627.71,
    "depreciation": 806.36,
-   "lostIncome": 389.57,
+   "lostIncome": 735.45,
    "oneOff": 115.71,
    "endValue": 5236.43,
    "pensionLevy": 0,
@@ -1122,12 +1122,12 @@
    "repairs": 283.9
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 5261.24,
+   "total": 5267.03,
    "energy": 0,
    "upkeep": 242.07,
    "fees": 568,
    "depreciation": 1100.05,
-   "lostIncome": 586.12,
+   "lostIncome": 591.91,
    "oneOff": 2765,
    "endValue": 12749.98,
    "pensionLevy": 0,
@@ -1141,12 +1141,12 @@
  "ioniq5-22": {
   "name": "Hyundai Ioniq 5 77 kWh AWD 2022",
   "default": {
-   "total": 6159.06,
+   "total": 6386.12,
    "energy": 851.37,
    "upkeep": 919.79,
    "fees": 368,
    "depreciation": 2417.12,
-   "lostIncome": 1066.96,
+   "lostIncome": 1294.02,
    "oneOff": 535.82,
    "endValue": 20248.64,
    "pensionLevy": 0,
@@ -1157,12 +1157,12 @@
    "repairs": 458.15
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 8595.16,
+   "total": 9093.69,
    "energy": 2134.1,
    "upkeep": 1946.82,
    "fees": 368,
    "depreciation": 3016.25,
-   "lostIncome": 855.48,
+   "lostIncome": 1354,
    "oneOff": 274.51,
    "endValue": 12418.75,
    "pensionLevy": 0,
@@ -1173,12 +1173,12 @@
    "repairs": 1082.11
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 4561.76,
+   "total": 5280.65,
    "energy": 200.88,
    "upkeep": 845.35,
    "fees": 902.52,
    "depreciation": 1679.11,
-   "lostIncome": 801.77,
+   "lostIncome": 1520.67,
    "oneOff": 132.13,
    "endValue": 10708.94,
    "pensionLevy": 0,
@@ -1189,12 +1189,12 @@
    "repairs": 422.39
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 8048.15,
+   "total": 8060.44,
    "energy": 0,
    "upkeep": 384.43,
    "fees": 568,
    "depreciation": 2303.23,
-   "lostIncome": 1211.59,
+   "lostIncome": 1223.88,
    "oneOff": 3580.9,
    "endValue": 26348.39,
    "pensionLevy": 0,
@@ -1208,12 +1208,12 @@
  "bmw-i3-60-14": {
   "name": "BMW i3 60Ah 2014",
   "default": {
-   "total": 3507.85,
+   "total": 3590.86,
    "energy": 553.39,
    "upkeep": 924.58,
    "fees": 368,
    "depreciation": 896.43,
-   "lostIncome": 364.01,
+   "lostIncome": 447.03,
    "oneOff": 401.44,
    "endValue": 6810.72,
    "pensionLevy": 0,
@@ -1224,12 +1224,12 @@
    "repairs": 639.54
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 5375.09,
+   "total": 5553.2,
    "energy": 1387.17,
    "upkeep": 2024.27,
    "fees": 368,
    "depreciation": 1081.47,
-   "lostIncome": 289.64,
+   "lostIncome": 467.75,
    "oneOff": 224.56,
    "endValue": 4092.67,
    "pensionLevy": 0,
@@ -1240,12 +1240,12 @@
    "repairs": 1556.84
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 2547.72,
+   "total": 2806.09,
    "energy": 130.57,
    "upkeep": 882.74,
    "fees": 545.97,
    "depreciation": 611.32,
-   "lostIncome": 266.95,
+   "lostIncome": 525.32,
    "oneOff": 110.16,
    "endValue": 3386.8,
    "pensionLevy": 0,
@@ -1256,12 +1256,12 @@
    "repairs": 599.65
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 4703.21,
+   "total": 4708.35,
    "energy": 0,
    "upkeep": 298.66,
    "fees": 568,
    "depreciation": 875.16,
-   "lostIncome": 417.65,
+   "lostIncome": 422.8,
    "oneOff": 2543.75,
    "endValue": 9062.42,
    "pensionLevy": 0,
@@ -1275,12 +1275,12 @@
  "byd-seal-25-26": {
   "name": "BYD Seal 06 EV 2026",
   "default": {
-   "total": 6184.45,
+   "total": 6482.05,
    "energy": 595.96,
    "upkeep": 585.11,
    "fees": 368,
    "depreciation": 3142,
-   "lostIncome": 982.3,
+   "lostIncome": 1279.91,
    "oneOff": 511.07,
    "endValue": 17774.01,
    "pensionLevy": 0,
@@ -1291,12 +1291,12 @@
    "repairs": 220.15
   },
   "taxi: 40,000 km, 5 years, city, installing LPG, self-service": {
-   "total": 7509.18,
+   "total": 8045.79,
    "energy": 1493.87,
    "upkeep": 1308.41,
    "fees": 368,
    "depreciation": 3271.22,
-   "lostIncome": 802.62,
+   "lostIncome": 1339.23,
    "oneOff": 265.06,
    "endValue": 10843.9,
    "pensionLevy": 0,
@@ -1307,12 +1307,12 @@
    "repairs": 637.84
   },
   "careful: 8,000 km, 10 years, highway, dealer, full comprehensive, home by day": {
-   "total": 4266.9,
+   "total": 5086.94,
    "energy": 140.62,
    "upkeep": 566.88,
    "fees": 824.03,
    "depreciation": 1927.56,
-   "lostIncome": 684.04,
+   "lostIncome": 1504.08,
    "oneOff": 123.77,
    "endValue": 7924.36,
    "pensionLevy": 0,
@@ -1323,12 +1323,12 @@
    "repairs": 228.5
   },
   "half a year, no mileage, fast chargers only": {
-   "total": 10052.28,
+   "total": 10089.9,
    "energy": 0,
    "upkeep": 274.04,
    "fees": 568,
    "depreciation": 4541.58,
-   "lostIncome": 1172.91,
+   "lostIncome": 1210.53,
    "oneOff": 3495.75,
    "endValue": 24929.21,
    "pensionLevy": 0,
