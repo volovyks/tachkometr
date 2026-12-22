@@ -2442,6 +2442,36 @@ summary h2 > .i.hi,
 .list li.lsep:first-child {
   padding-top: 0.2rem;
 }
+/* «До порівняння» under the starred cars: opens the «Порівняння» tab. Gold outline, not gold fill: on the card the
+   filled button with the same words adds a car, this one only leads to the ones already added */
+.list li.lgo {
+  display: block;
+  padding: 0.6rem 0 0.4rem;
+}
+.lgo .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 44px;
+  border-color: var(--accent);
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+.lgo .btn .i {
+  color: var(--accent);
+}
+.lgo .btn .i:first-child {
+  fill: var(--accent);
+}
+@media (min-width: 900px) {
+  .lgo .btn {
+    width: auto;
+    min-height: 40px;
+    padding: 0.4rem 1.1rem;
+  }
+}
 
 .vpicker {
   margin: 0.2rem 0 0.8rem;
@@ -2703,7 +2733,8 @@ summary h2 > .i.hi,
   padding: 0.55rem 1.1rem;
   font-weight: 600;
 }
-/* adding a car is an empty place at the end of the list, so it reads as part of the list and needs no explaining */
+/* adding a car is an empty place at the end of the list, so it reads as part of the list and needs no explaining.
+   Quiet (no gold), but readable at a glance: light text, a frame lighter than on fields, a faint fill */
 .addslot {
   display: flex;
   align-items: center;
@@ -2712,10 +2743,10 @@ summary h2 > .i.hi,
   width: 100%;
   margin: 0.5rem 0 0;
   padding: 0.85rem;
-  border: 1.5px dashed var(--field-border);
+  border: 1.5px dashed var(--muted);
   border-radius: var(--r-lg);
-  background: transparent;
-  color: var(--muted);
+  background: var(--track);
+  color: var(--ink);
   font: inherit;
   font-weight: 600;
   cursor: pointer;

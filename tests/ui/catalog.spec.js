@@ -1,6 +1,6 @@
 // Catalog: loading, search, filters, sorting, "Показати ще".
 "use strict";
-const { test, expect, openApp, showFilters, hideFilters, expectNoSideScroll, isPhone, saved } = require("./helpers");
+const { test, expect, openApp, showFilters, hideFilters, expectNoSideScroll, isPhone, saved, savedWith, pickCars } = require("./helpers");
 
 const rows = (page) => page.locator("#carList li.mrow");
 const restCount = (page) => page.locator("#restCount");
@@ -41,6 +41,24 @@ test.describe("catalog", () => {
     await expect(page.locator("#q")).toHaveValue("");
     await expect(page.locator("#qx")).toBeHidden();
     await expect.poll(async () => (await counts(page)).shown).toBe(before.shown);
+  });
+
+  test("«До порівняння» under the starred cars opens «Порівняння»; without stars there is no button", async ({ page }) => {
+    const ids = pickCars(2);
+    await openApp(page, { storage: savedWith(ids) });
+    const go = page.locator("#carList li.lgo button");
+    await expect(go).toHaveText("До порівняння");
+    // right after the starred versions, before «Усі моделі»
+    const kinds = await page.locator("#carList li").evaluateAll((l) => l.slice(0, 5).map((x) => (x.matches(".lgo") ? "go" : x.matches(".lsep") ? "sep" : "car")));
+    expect(kinds).toEqual(["sep", "car", "car", "go", "sep"]);
+    await expectNoSideScroll(page);
+    await go.click();
+    await expect(page.locator("#tab-compare")).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#pane-compare")).toBeVisible();
+    await page.goBack();
+    await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
+    for (const id of ids) await page.locator(`#carList .star[data-star="${id}"]`).first().click();
+    await expect(go).toHaveCount(0);
   });
 
   test("a search with no results explains that nothing was found", async ({ page }) => {
