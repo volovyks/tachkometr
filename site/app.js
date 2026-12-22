@@ -6918,7 +6918,7 @@
     // own mileage on the comparison: one more button, pressed, in thousands; a tap opens the settings, where it is typed
     var own = !document.querySelector('#cmpBar [data-km="' + +sh.km + '"]');
     $("kmOwn").hidden = !own;
-    $("kmOwn").textContent = own ? plain(+sh.km / 1000) : "";
+    $("kmOwn").textContent = own ? plain(Math.round(+sh.km / 100) / 10) : "";
     $("kmOwn").setAttribute(
       "aria-label",
       own ? "Свій пробіг: " + Math.round(+sh.km).toLocaleString("uk-UA") + " км на рік, змінити" : ""

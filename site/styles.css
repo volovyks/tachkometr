@@ -4547,6 +4547,11 @@ body.howscreen #how > :not(summary) {
 #kmSeg .kmt {
   display: none;
 }
+/* own mileage on the comparison: as wide as its number («12,5», «120») */
+.cmpbar .segs #kmOwn {
+  flex: 0 0 auto;
+  padding-inline: 0.55rem;
+}
 
 /* ---- Mobile First: catalogue audit, 20 Dec 2026 ---- */
 /* the whole row opens the card, the price on the right included */

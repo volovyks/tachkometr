@@ -31,7 +31,7 @@
 <meta name="claude:search" content="ТачкоМетр: an interactive Ukrainian-language calculator of the true yearly cost of owning a car (fuel or charging, insurance, servicing, depreciation, one-off buying costs and investment returns forgone). Browse 17,000+ car versions (940 models) from model years 2004–2026, star the ones you like and compare their yearly and ten-year costs, performance and specs side by side.">
 <script>/* the car table and settings start downloading now, alongside app.js, instead of after it (app.js picks these up) */ try { window.__tmEarly = { defs: fetch("defaults.json", { cache: "no-cache" }), cars: fetch("cars.min.json", { cache: "no-cache" }) }; } catch (e) {}</script>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=c49216b8">
+<link rel="stylesheet" href="styles.css?v=3179d5dd">
 </head>
 <body class="on-browse booting">
 <script>try { var t0 = location.hash.slice(1); if (!/^(browse|compare|settings|how-[a-z]+)$/.test(t0)) t0 = localStorage.getItem("car-true-cost-v4-tab") || "browse"; if (t0 !== "browse") document.body.classList.remove("on-browse"); if (localStorage.getItem("car-true-cost-v4-howdone")) document.body.classList.add("howdone"); } catch(e){}</script>
@@ -243,7 +243,7 @@
 
   <footer class="disclaimer"><span id="coverage"></span>Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні (≈ означає, що ціну ще не звіряли з оголошеннями), ціни пального й курси валют станом на <span data-dv="asOfDay">16 грудня 2026</span> року. Перед покупкою перевіряйте конкретне авто. <a href="#how-what" data-howlink="what">Як ми рахуємо</a> · <a href="#how-privacy" data-howlink="privacy">Приватність</a> · <a href="auto/">Усі моделі</a> · <a href="rating/" data-goatcounter-click="rating">Рейтинг 2027</a></footer>
 </main>
-<script src="app.js?v=42c3b76b"></script>
+<script src="app.js?v=41638566"></script>
 <script>
 // visit statistics with GoatCounter, only on the public site (not in previews or local copies)
 if (location.hostname === "tachkometr.com.ua"){
