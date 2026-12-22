@@ -9,7 +9,7 @@ Every check also fails if a JavaScript error happened on the page. Outside addre
 | File | What |
 |---|---|
 | `catalog.spec.js` | the model list, search, filters and their counts, «Усі» (All), «Скинути» (Reset), sorting, «Показати ще» (Show more) |
-| `card.spec.js` | the model card: choosing the year, generation and modification, ✕ / Esc / "Back", `#car=…` links, «До порівняння» (Add to comparison), the car link, «Схожі авто» (Similar cars) |
+| `card.spec.js` | the model card: choosing the year, generation and modification, ✕ / Esc / "Back", `#car=…` links, «Додати до порівняння» (Add to comparison), the car link, «Схожі авто» (Similar cars) |
 | `compare.spec.js` | an empty comparison, the table and the ranking, years and mileage, per month and hryvnia, removing a car, keeping it after a reload |
 | `settings.spec.js` | own mileage and «↺ Стандарт» (Default), fuel prices, comprehensive insurance, currency, «Скинути все» (Reset all), "?" hints, `#how-…` links |
 | `share.spec.js` | sharing a selection (clipboard on a computer, system menu on a phone), opening `#compare=…`, getting your own list back |

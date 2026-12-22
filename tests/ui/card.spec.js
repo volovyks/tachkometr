@@ -1,6 +1,6 @@
 // Model card: opening, choosing generation, version and year, closing (✕, Esc, "Назад"), link to the car, similar cars.
 "use strict";
-const { test, expect, openApp, openCard, starredIds, expectNoSideScroll, isPhone, pickCars } = require("./helpers");
+const { test, expect, openApp, openCard, starredIds, expectNoSideScroll, isPhone, pickCars, savedWith } = require("./helpers");
 
 // Opens the line «Покоління»/«Модифікація» on a phone; on a computer the choices are always shown.
 async function openChoice(page, k) {
@@ -121,25 +121,46 @@ test.describe("model card", () => {
     await expect(page.locator("#details")).toBeHidden();
   });
 
-  test("«До порівняння» adds the version, a second press removes it", async ({ page }) => {
+  test("«Додати до порівняння» adds the version and closes the card; from the card again it is removed", async ({ page }) => {
     await openApp(page);
     const dlg = await openCard(page);
     const btn = dlg.locator(".cmpb");
     const id = await btn.getAttribute("data-star");
+    await expect(btn).toHaveText("Додати до порівняння");
     await btn.click();
-    await expect(btn).toHaveAttribute("aria-pressed", "true");
-    await expect(btn).toContainText("У порівнянні");
+    await expect(dlg).toBeHidden();
+    await expect(page.locator("#tab-browse")).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("#tabCount")).toHaveText("1");
     await expect.poll(() => starredIds(page)).toEqual([id]);
+    await page.locator(`#carList li.starred .row[data-edit="${id}"]`).click();
+    await expect(btn).toHaveText("Прибрати з порівняння");
     await btn.click();
+    await expect(dlg).toBeVisible();
     await expect(btn).toHaveAttribute("aria-pressed", "false");
     await expect.poll(() => starredIds(page)).toEqual([]);
   });
 
-  test("«До порівняння» keeps its place and width after adding, and the card does not shift", async ({ page }) => {
+  test("adding from far down the list leaves the list where it was", async ({ page }) => {
     await openApp(page);
-    const dlg = await openCard(page);
+    const row = page.locator("#carList li.mrow .row").nth(20);
+    await row.scrollIntoViewIfNeeded();
+    const name = await row.getAttribute("data-edit");
+    const top = () => page.locator(`#carList li.mrow .row[data-edit="${name}"]`).evaluate((e) => e.getBoundingClientRect().y);
+    const before = await top();
+    await row.click();
+    await page.locator("#details .cmpb").click();
+    await expect(page.locator("#details")).toBeHidden();
+    await expect(page.locator("#tabCount")).toHaveText("1");
+    await page.waitForTimeout(300);
+    expect(Math.abs((await top()) - before)).toBeLessThan(3);
+  });
+
+  test("removing keeps the button's place and width, and the card does not shift", async ({ page }) => {
+    const [id] = pickCars(1);
+    await openApp(page, { storage: savedWith([id]), hash: "#car=" + id });
+    const dlg = page.locator("#details");
     const btn = dlg.locator(".cmpb");
+    await expect(btn).toHaveAttribute("aria-pressed", "true");
     // places inside the card, so the card sliding in or scrolling on click does not count as a move
     const places = () =>
       page.evaluate(() => {
@@ -152,7 +173,7 @@ test.describe("model card", () => {
       });
     const before = await places();
     await btn.click();
-    await expect(btn).toHaveAttribute("aria-pressed", "true");
+    await expect(btn).toHaveAttribute("aria-pressed", "false");
     await expect(dlg.locator("[data-goto=compare]")).toHaveCount(0);
     const after = await places();
     for (const k of ["x", "y", "w", "h"]) expect(Math.abs(after.btn[k] - before.btn[k])).toBeLessThan(1);
@@ -186,7 +207,7 @@ test.describe("model card", () => {
     await expect(title(page)).not.toContainText("Octavia");
   });
 
-  test("the price and «До порівняння» sit above the version choice, and the choice is folded", async ({ page }) => {
+  test("the price and «Додати до порівняння» sit above the version choice, and the choice is folded", async ({ page }) => {
     await openApp(page);
     const dlg = await openCard(page, "Octavia");
     const price = await dlg.locator(".resrow").boundingBox();

@@ -90,7 +90,7 @@ test.describe("entry flows", () => {
     await openApp(page, { unfold: true, storage: savedWith([a]), hash: "#compare=" + [b, c].join(",") });
     await expect(page.locator("#ownBack")).toBeVisible();
     await page.locator(`#starCmp [data-select="${b}"]`).first().click();
-    await page.locator("#details .cmpb").click(); // «У порівнянні» → removed
+    await page.locator("#details .cmpb").click(); // «Прибрати з порівняння»
     await page.keyboard.press("Escape");
     await expect.poll(() => starredIds(page)).toEqual([c]);
     await expect(page.locator("#ownBack")).toBeHidden();
