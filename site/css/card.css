@@ -37,13 +37,13 @@
   height: 1.1em;
 }
 .cmpb.on {
-  border-color: var(--accent-ink);
+  border-color: var(--accent);
   background: transparent;
   color: var(--ink);
 }
-/* a gold ✓ the moment the car is added; a car already in the comparison shows ✕ here, as in the lists */
+/* a green ✓ the moment the car is added; a car already in the comparison shows ✕ here, as in the lists */
 .cmpb.added > .i:first-child {
-  stroke: var(--accent-ink);
+  stroke: var(--accent);
   stroke-width: 3;
 }
 .simsub {
@@ -448,7 +448,7 @@ a.est:hover {
   margin-left: 0.3rem;
 }
 .ychart .lbl .lowk {
-  color: var(--f-hybrid);
+  color: var(--good);
   font-weight: 600;
 }
 .ybars em {
@@ -458,7 +458,7 @@ a.est:hover {
   font-variant-numeric: tabular-nums;
 }
 .ybars button.low em {
-  color: var(--f-hybrid);
+  color: var(--good);
   font-weight: 700;
 }
 .ybars {
@@ -516,7 +516,7 @@ a.est:hover {
   font-variant-numeric: tabular-nums;
 }
 .ybars button.low i {
-  background: var(--f-hybrid);
+  background: var(--good);
 }
 .ybars button[aria-pressed="true"] {
   background: var(--bg);
@@ -548,7 +548,7 @@ a.est:hover {
 .resn {
   min-width: 0;
 }
-/* «Поділитися» in the car card: the size of «До порівняння» next to it, in the gold outline of a pressed gold button,
+/* «Поділитися» in the car card: the size of «До порівняння» next to it, in the green outline of a pressed main button,
    so it is easy to find without competing with the comparison button */
 .dtacts {
   display: flex;
@@ -565,7 +565,7 @@ a.est:hover {
   color: var(--ink);
 }
 .shareb.dtsh .i {
-  color: var(--accent-ink);
+  color: var(--accent);
 }
 .okb {
   color: var(--ink);
@@ -674,7 +674,7 @@ a.est:hover {
   font-size: 16px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* «Додати до порівняння» → «Додано до порівняння»: the gold drains from the button into the ✓, which jumps, and the
+  /* «Додати до порівняння» → «Додано до порівняння»: the green drains from the button into the ✓, which jumps, and the
    new words rise into place. Done in half of the 0.8 s the card stays open (ADDED_MS in js/main.js), the rest is for reading.
    The card is redrawn on the press, so these are animations from the old look, not transitions */
   .cmpb.added {

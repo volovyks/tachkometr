@@ -45,7 +45,7 @@
 .tour-dim {
   position: fixed;
   inset: 0;
-  background: rgba(4, 5, 6, 0.65);
+  background: rgba(20, 34, 27, 0.65);
 }
 .tour-mask {
   position: fixed;
@@ -55,13 +55,13 @@
   pointer-events: none;
 }
 .tour-mask path {
-  fill: rgba(4, 5, 6, 0.55);
+  fill: rgba(20, 34, 27, 0.6);
   fill-rule: evenodd;
 }
 .tour-ring {
   position: fixed;
   border-radius: var(--r-xl);
-  box-shadow: 0 0 0 3px var(--accent);
+  box-shadow: 0 0 0 3px var(--brand-accent);
   pointer-events: none;
 }
 .tour-tip {
@@ -122,7 +122,7 @@
   letter-spacing: -0.015em;
 }
 .tour-hi h2 b {
-  color: var(--accent-ink);
+  color: var(--mark);
   font-weight: inherit;
 }
 .tour-hi p {
@@ -143,7 +143,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--accent-ink);
+  color: var(--mark);
   font-weight: 700;
   font-size: var(--fs-xs);
   letter-spacing: 0.06em;
@@ -160,7 +160,7 @@
   background: var(--line);
 }
 .tour-bars i.on {
-  background: var(--accent-ink);
+  background: var(--mark);
 }
 /* the sums before and after a changed setting, one car per line */
 .tour-diff {

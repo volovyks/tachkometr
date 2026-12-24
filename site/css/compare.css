@@ -126,7 +126,7 @@
 }
 .shareb .sn {
   font-weight: 500;
-  opacity: 0.7;
+  opacity: 0.9;
   font-size: var(--fs-sm);
 }
 .shareb .sn::before {
@@ -383,7 +383,7 @@ svg.chart {
   min-height: var(--tap-sm);
   text-align: left;
   font-size: inherit;
-  color: var(--accent-ink);
+  color: var(--accent);
 }
 #ctip {
   position: fixed;
@@ -523,7 +523,7 @@ svg.hovering .ln.hi {
   stroke-width: 2;
 }
 .ftog > .i.hi {
-  color: var(--accent-ink);
+  color: var(--accent);
   margin-right: 0.5rem;
   width: 1.05em;
   height: 1.05em;
@@ -586,7 +586,7 @@ svg.hovering .ln.hi {
   font-weight: 600;
 }
 /* adding a car is an empty place at the end of the list, so it reads as part of the list and needs no explaining.
-   Quiet (no gold), but readable at a glance: light text, a frame lighter than on fields, a faint fill */
+   Quiet (no fill of the main button), but readable at a glance: light text, a frame lighter than on fields, a faint fill */
 .addslot {
   display: flex;
   align-items: center;
@@ -604,7 +604,7 @@ svg.hovering .ln.hi {
   cursor: pointer;
 }
 .addslot:hover {
-  border-color: var(--accent-ink);
+  border-color: var(--accent);
   color: var(--ink);
 }
 .addslot .i {
@@ -707,7 +707,7 @@ svg.hovering .ln.hi {
 }
 @media (hover: hover) {
   .ftog:hover .ftt {
-    color: var(--accent-ink);
+    color: var(--accent);
   }
 }
 @media (max-width: 699px) {

@@ -34,13 +34,7 @@ const NAME_GAP = 30; // between the name and the sum
 const SMALLEST_DIFFERENCE = 0.5; // dollars a year
 
 function styles(scale) {
-  const [strong, ink, muted, accent, good] = [
-    "--brand-strong",
-    "--brand-ink",
-    "--brand-faint",
-    "--brand-gold",
-    "--brand-good"
-  ].map(token);
+  const [strong, ink, muted, accent, good] = ["--ink", "--ink", "--muted", "--mark", "--good"].map(token);
   return {
     slogan: { size: 28, weight: 500, color: muted },
     title: { size: 52, weight: 800, color: strong },
@@ -84,7 +78,7 @@ function drawVerdict(painter, verdict, style) {
 }
 
 function drawStackedBar(painter, cost, y, { height, longest }) {
-  painter.rect(MARGIN, y, CONTENT_WIDTH, height, token("--brand-line"));
+  painter.rect(MARGIN, y, CONTENT_WIDTH, height, token("--track"));
   const length = (cost.total / longest) * CONTENT_WIDTH;
   let x = MARGIN;
   for (const { part, share } of partShares(cost)) {
@@ -158,7 +152,7 @@ function drawLegend(painter, style) {
 /** What the sums depend on, and where to check them. */
 function drawFooter(painter, style) {
   const { km, years } = terms();
-  painter.rect(MARGIN, FOOTER_LINE.y, CONTENT_WIDTH, FOOTER_LINE.height, token("--brand-line"));
+  painter.rect(MARGIN, FOOTER_LINE.y, CONTENT_WIDTH, FOOTER_LINE.height, token("--track"));
   painter.text(`${formatNumber(km)} км на рік · володіння ${yearsText(years)}`, MARGIN, FOOTER_Y, style.small);
   painter.text(SITE_ADDRESS, RIGHT, FOOTER_Y, style.address, "right");
 }

@@ -31,7 +31,7 @@ const ROOM_SHARE = { aboveName: 0.4, aboveBar: 0.3, aboveNote: 0.3 };
 const CONDITIONS_SIZE = { most: 40, least: 28, step: 2 };
 
 function styles() {
-  const [strong, soft, muted, accent] = ["--brand-strong", "--brand-muted", "--brand-faint", "--brand-gold"].map(token);
+  const [strong, soft, muted, accent] = ["--ink", "--ink-soft", "--muted", "--mark"].map(token);
   return {
     kind: { size: 30, weight: 500, color: muted },
     name: { size: 54, weight: 700, color: strong },
@@ -90,7 +90,7 @@ function drawColumn(painter, { title, parts, cost, x, y }, style) {
 
 function drawFooter(painter, style) {
   const { width, height } = PICTURE;
-  painter.rect(0, height - FOOTER.height, width, FOOTER.height, token("--brand-surface"));
+  painter.rect(0, height - FOOTER.height, width, FOOTER.height, token("--surface"));
   painter.text("А скільки коштує ваше?", MARGIN, height - FOOTER.question, style.question);
   painter.text(SITE_ADDRESS, MARGIN, height - FOOTER.address, style.address);
 }
@@ -99,7 +99,7 @@ export function carPicture(car) {
   const cost = costOf(car);
   const painter = new Painter();
   const style = styles();
-  painter.rect(0, 0, PICTURE.width, TOP_LINE, token("--brand-gold"));
+  painter.rect(0, 0, PICTURE.width, TOP_LINE, token("--accent"));
   painter.siteName(MARGIN, SITE_NAME.y, SITE_NAME.size);
   painter.text(`${classLabel(car)} · ${fuelName(car)}`, MARGIN, KIND_Y, style.kind);
 

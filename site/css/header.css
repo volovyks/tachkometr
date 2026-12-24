@@ -91,10 +91,14 @@ button.fbtab {
   line-height: inherit;
 }
 .brand {
-  --focus-ring: 2px solid var(--brand-gold);
+  --focus-ring: 2px solid var(--brand-accent);
   background: var(--brand-bg);
   color: var(--brand-ink);
-  border-bottom: 3px solid var(--brand-gold);
+  border-bottom: 3px solid var(--brand-accent);
+}
+.brand .badge {
+  background: var(--brand-accent);
+  color: var(--ink);
 }
 .brand .logo {
   width: 58px;
@@ -112,12 +116,12 @@ button.fbtab {
   color: var(--brand-strong);
 }
 .brand h1 b {
-  color: var(--brand-gold);
+  color: var(--brand-accent);
   font-weight: inherit;
 }
 .brand .slogan {
   margin: 0.3rem 0 0;
-  color: var(--brand-gold);
+  color: var(--brand-accent);
   font-weight: 600;
   font-size: var(--fs-base);
 }
@@ -143,7 +147,7 @@ button.fbtab {
   margin-right: 0.35rem;
   font-size: var(--fs-xs);
   font-weight: 650;
-  color: var(--accent-ink);
+  color: var(--accent);
   vertical-align: middle;
 }
 .mst .i {
@@ -172,7 +176,7 @@ button.fbtab {
   line-height: 1.5;
 }
 .insthint {
-  --focus-ring: 2px solid var(--accent-ink);
+  --focus-ring: 2px solid var(--accent);
   position: absolute;
   z-index: var(--z-note);
   top: calc(100% + 0.5rem);
@@ -225,8 +229,12 @@ button.fbtab {
   }
 }
 @media (max-width: 699px) {
+  .brand .badge {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
   .tabs {
-    --focus-ring: 2px solid var(--accent-ink); /* here the bar is light, not a part of the dark header */
+    --focus-ring: 2px solid var(--accent); /* here the bar is light, not a part of the dark header */
     position: fixed;
     top: auto;
     bottom: 0;
@@ -262,11 +270,11 @@ button.fbtab {
     left: calc(50% + 0.55rem);
   }
   .tabs button[aria-selected="true"] {
-    border-top-color: var(--accent-ink);
+    border-top-color: var(--accent);
     color: var(--ink);
   }
   .tabs button[aria-selected="true"] .ti {
-    color: var(--accent-ink);
+    color: var(--accent);
   }
   .brand .fbtab {
     min-width: var(--tap-lg);
@@ -374,7 +382,7 @@ button.fbtab {
   }
   .brand .tabs button[aria-selected="true"] {
     color: var(--brand-strong);
-    border-bottom-color: var(--brand-gold);
+    border-bottom-color: var(--brand-accent);
     background: transparent;
   }
   .brand .fbtab {
