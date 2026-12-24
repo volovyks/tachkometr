@@ -334,9 +334,6 @@
   outline-offset: 2px;
   border-radius: var(--r-xs);
 }
-#listHint {
-  margin: 0 0 0.6rem;
-}
 .sortrow {
   display: flex;
   flex-wrap: wrap;
@@ -511,9 +508,6 @@
 }
 .sbar {
   display: block;
-}
-.qhelp {
-  display: none;
 }
 .fdot {
   display: inline-block;
@@ -827,36 +821,8 @@
   .bsort .slbl {
     display: none;
   }
-  .qhelp {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    width: 28px;
-    height: 28px;
-    border: 1px solid var(--field-border);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--muted);
-    font: inherit;
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .qhelp[aria-expanded="true"] {
-    border-color: var(--accent);
-    color: var(--ink);
-  }
   #pane-browse {
     padding-top: 0.2rem;
-  }
-  .lhint {
-    display: none;
-    font-size: var(--fs-sm);
-    margin-top: 0.4rem !important;
-  }
-  body.hintopen .lhint {
-    display: block;
   }
 }
 @media (max-width: 699px) and (pointer: coarse) {
@@ -872,10 +838,6 @@
   }
   #showMore {
     min-height: var(--tap-lg);
-  }
-  .qhelp {
-    width: var(--tap-md);
-    height: var(--tap-md);
   }
 }
 @media (min-width: 700px) {
