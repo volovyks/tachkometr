@@ -65,7 +65,6 @@ test.describe("comparison", () => {
     await expect(page.locator("#tab-compare")).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("#tabCount")).toHaveText("3");
     await expect(cmpCols(page)).toHaveCount(3);
-    await expect(page.locator("#rank")).toContainText("Найдешевше");
     const costs = await yearlyCosts(page);
     expect(costs).toEqual([...costs].sort((a, b) => a - b));
   });

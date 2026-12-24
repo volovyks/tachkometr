@@ -232,9 +232,6 @@
   flex-wrap: wrap;
   gap: 0.15rem 1rem;
 }
-.rrow .low {
-  color: var(--good);
-}
 .rrow .pr {
   color: var(--ink);
   font-weight: 600;

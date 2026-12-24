@@ -31,7 +31,6 @@ const ROW_SCALE = { 1: 1.3, 2: 1.3, 3: 1.15, 4: 1 };
 const ROW = { height: 190, tightHeight: 150, ink: 130, name: 38, nameLine: 44, bar: 62, barHeight: 26, price: 36 };
 const NAME_LINES = 2;
 const NAME_GAP = 30; // between the name and the sum
-const SMALLEST_DIFFERENCE = 0.5; // dollars a year
 
 function styles(scale) {
   const [strong, ink, muted, accent, good] = ["--ink", "--ink", "--muted", "--mark", "--good"].map(token);
@@ -87,7 +86,7 @@ function drawStackedBar(painter, cost, y, { height, longest }) {
   }
 }
 
-function drawRow(painter, { car, nameLines, y, scale, longest, cheapestTotal, isBest }, style) {
+function drawRow(painter, { car, nameLines, y, scale, longest, isBest }, style) {
   const at = (size) => y + Math.round(size * scale);
   const cost = costOf(car);
   const nameLine = Math.round(ROW.nameLine * scale);
@@ -96,14 +95,7 @@ function drawRow(painter, { car, nameLines, y, scale, longest, cheapestTotal, is
   painter.paragraph(nameLines, MARGIN, at(ROW.name), nameLine, style.name);
   painter.text(sumText(cost.total), RIGHT, at(ROW.name), isBest ? style.bestTotal : style.total, "right");
   drawStackedBar(painter, cost, barY, { height, longest });
-  const extra = cost.total - cheapestTotal;
-  const extraText = extra >= SMALLEST_DIFFERENCE ? ` · +${sumText(extra)} до найдешевшого` : "";
-  painter.text(
-    `${priceText(car)} покупка${extraText}`,
-    MARGIN,
-    barY + height + Math.round(ROW.price * scale),
-    style.price
-  );
+  painter.text(`${priceText(car)} покупка`, MARGIN, barY + height + Math.round(ROW.price * scale), style.price);
 }
 
 function drawRows(painter, cars, top, isTie, style) {
@@ -126,7 +118,7 @@ function drawRows(painter, cars, top, isTie, style) {
   let y = top + Math.max(0, Math.floor((room - block) / 2));
 
   shown.forEach((car, i) => {
-    const row = { car, nameLines: names[i], y, scale, longest: totals.at(-1), cheapestTotal: totals[0] };
+    const row = { car, nameLines: names[i], y, scale, longest: totals.at(-1) };
     drawRow(painter, { ...row, isBest: i === 0 && !isTie }, style);
     y += rowHeight + (names[i].length - 1) * nameLine;
   });

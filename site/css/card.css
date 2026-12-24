@@ -46,9 +46,6 @@
   stroke: var(--accent);
   stroke-width: 3;
 }
-.simsub {
-  margin: -0.2rem 0 0.5rem;
-}
 .simlist .cicon {
   width: 44px !important;
   pointer-events: none;
@@ -110,37 +107,6 @@
 }
 .dtsec[open] > summary > .chev {
   transform: rotate(180deg);
-}
-.dt .links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 0 0 1rem;
-  font-size: var(--fs-sm);
-}
-.dt .links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.38rem 0.75rem;
-  border: 1px solid var(--field-border);
-  border-radius: var(--r-pill);
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 500;
-  transition:
-    border-color var(--time-fast),
-    background var(--time-fast);
-}
-.dt .links a svg {
-  width: 0.8rem;
-  height: 0.8rem;
-  flex: none;
-  color: var(--muted);
-}
-.dt .links a:hover {
-  border-color: var(--ink);
-  background: var(--field);
 }
 .dt {
   position: relative;
@@ -243,15 +209,6 @@
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   white-space: nowrap;
-}
-.dt .rows .pct {
-  color: var(--muted);
-  font-weight: 400;
-  font-size: var(--fs-xs);
-  margin-left: 0.4rem;
-  display: inline-block;
-  min-width: 2.4rem;
-  text-align: right;
 }
 /* «З кишені» and «Невидимі»: the two halves of the cost in the car card, each with its sum */
 .dt .rgrp {
@@ -359,18 +316,8 @@ dialog.details.scrolled .dtbn {
   height: 1.05em;
   vertical-align: -0.2em;
 }
-.specs .est {
-  font-weight: 400;
-  font-size: var(--fs-2xs);
-  color: var(--muted);
+.dt .nowrap {
   white-space: nowrap;
-}
-a.est {
-  text-decoration: underline dotted;
-  text-underline-offset: 2px;
-}
-a.est:hover {
-  color: var(--ink);
 }
 .tagbox {
   display: flex;
@@ -502,24 +449,10 @@ a.est:hover {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.yrow button.low {
-  border-color: var(--good);
-  box-shadow: inset 0 0 0 1px var(--good);
-  color: var(--good);
-}
 .yrow button[aria-pressed="true"] {
   border-color: var(--ink);
-  box-shadow: none;
   background: var(--ink);
   color: var(--bg);
-}
-.ylow {
-  margin: 0.55rem 0 0;
-  font-size: var(--fs-sm);
-  color: var(--muted);
-}
-.ylow .low {
-  color: var(--good);
 }
 .resn {
   min-width: 0;
@@ -545,8 +478,27 @@ a.est:hover {
 .shareb.dtsh .i {
   color: var(--accent);
 }
-.okb {
+/* the listings: a quiet row at the end of the car's data */
+.rialink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap-md);
+  margin-top: 0.8rem;
+  border-top: 1px solid var(--line);
   color: var(--ink);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+.rialink .i {
+  width: 1em;
+  height: 1em;
+  color: var(--muted);
+}
+@media (hover: hover) {
+  .rialink:hover span {
+    text-decoration: underline;
+  }
 }
 .dtbar {
   display: none;

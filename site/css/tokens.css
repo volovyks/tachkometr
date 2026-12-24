@@ -81,7 +81,7 @@
   --field-border: #89928c;
   --track: #e4e7e1;
   --bar: #bcc2bb; /* a bar of a chart that is not the chosen one */
-  --good: #1e7d3c; /* the best value: the cheapest year, the best number in a comparison row */
+  --good: #1e7d3c; /* the best value: the best number in a comparison row */
   --bad: #a8323f; /* a wrong number, a button that erases */
   /* the header is dark in the same green, with peach for the name and the open tab */
   --brand-bg: #365c48;

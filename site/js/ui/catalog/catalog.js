@@ -173,9 +173,8 @@ function drawList() {
   const pinned = starredCars().sort(catalogOrder());
   const models = foundModels();
   const isNarrowed = state.filter.q || chosenFilters(state.filter).length > 0;
-  const heading = pinned.length
-    ? `<li class="lsep" aria-hidden="true"><span>${isNarrowed ? "Знайдені моделі" : "Усі моделі"}</span></li>`
-    : "";
+  const heading =
+    pinned.length && isNarrowed ? '<li class="lsep" aria-hidden="true"><span>Знайдені моделі</span></li>' : "";
   const rows = models.slice(0, shownModels()).map(modelRow).join("");
   drawCount(models);
   $("restList").innerHTML =
