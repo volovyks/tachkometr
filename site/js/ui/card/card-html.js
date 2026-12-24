@@ -215,10 +215,12 @@ const headingHtml = (car) =>
 
 function totalHtml(car) {
   const { total, perKm } = costOf(car);
-  const other = isMonthly() ? `${money(total)} на рік` : `${money(total / MONTHS_IN_YEAR)} на місяць`;
   const distance = distanceText(terms().km);
+  const other = isMonthly()
+    ? `${money(total)}/рік (${distance})`
+    : `${money(total / MONTHS_IN_YEAR)}/міс, ${distance} на рік`;
   const perKmText = perKm === null ? "" : `, ${money(perKm, 2)}/км`;
-  return `<div class="resn"><p class="big">${periodMoney(total)} <span class="per">витрат ${perPeriodText()}</span></p><p class="sub">${other} (${distance})${perKmText}</p><p class="market"><span><b>${priceText(car)}</b> ціна на ринку</span>${linkHtml(car)}</p></div>`;
+  return `<div class="resn"><p class="big">${periodMoney(total)} <span class="per">витрат ${perPeriodText()}</span></p><p class="sub">${other}${perKmText}</p><p class="market"><span><b>${priceText(car)}</b> ціна на ринку</span>${linkHtml(car)}</p></div>`;
 }
 
 function actionsHtml({ id, starred }) {
