@@ -1,16 +1,7 @@
 // What the card of a car shows: the cost, what it is made of, the car's data, a link to AUTO.RIA and similar cars.
 import { classLabel, DRIVES } from "../../data/labels.js";
 import { riaLink } from "../../data/links.js";
-import {
-  electricShare,
-  HIDDEN_PARTS,
-  LPG,
-  lpgSaving,
-  lpgUse,
-  MONTHS_IN_YEAR,
-  POCKET_PARTS,
-  realFuelUse
-} from "../../logic/cost.js";
+import { electricShare, HIDDEN_PARTS, LPG, lpgSaving, lpgUse, POCKET_PARTS, realFuelUse } from "../../logic/cost.js";
 import { sum } from "../../logic/numbers.js";
 import { similarCars } from "../../logic/similar.js";
 import { costOf, state, terms } from "../../store.js";
@@ -18,7 +9,7 @@ import { carIcon } from "../car-icon.js";
 import { fuelHtml } from "../car-html.js";
 import { colorChip, COST_PART_VIEW, costBar } from "../cost-parts.js";
 import { helpButton, icon } from "../dom.js";
-import { isMonthly, money, perPeriodSuffix, perPeriodText, periodMoney, priceText } from "../money.js";
+import { money, perPeriodSuffix, perPeriodText, periodMoney, priceText } from "../money.js";
 import { engineLine, fuelName, modelName, modelYearName, modificationText } from "../names.js";
 import { rangesText } from "../range.js";
 import { DASH, escapeHtml, MINUS, plainNumber, roundTo, yearsText } from "../text.js";
@@ -122,6 +113,10 @@ const priceSourceText = ({ priceNote, estimated: isEstimated }) =>
   priceNote &&
   `Ціна: AUTO.RIA, ${priceNote}.${isEstimated ? " Витрату енергії, ремонти й знецінення оцінено за класом авто." : ""}`;
 
+/** Nothing for a car that does not drive. */
+const perKmHtml = ({ perKm }) =>
+  perKm === null ? "" : `<p class="perkm"><span>Один кілометр</span><span class="amt">${money(perKm, 2)}</span></p>`;
+
 function costHtml(car) {
   const cost = costOf(car);
   const bar = costBar(cost, (part, text) => `${text} (${percentOfTotal(cost[part], cost)}%)`);
@@ -130,6 +125,7 @@ function costHtml(car) {
   return (
     `<div class="rbar">${bar}</div>` +
     PART_GROUPS.map((group) => partGroup(group, car)).join("") +
+    perKmHtml(cost) +
     (lpg && `<p class="gborow"><strong>ГБО${helpButton("gbo")}</strong> ${lpg}</p>`) +
     (note && `<p class="notes">${escapeHtml(note)}</p>`)
   );
@@ -213,12 +209,10 @@ const headingHtml = (car) =>
   `<button type="button" class="dtx" data-dt-close aria-label="Закрити" title="Закрити (Esc)">${icon("x")}</button></div>` +
   `<div class="tags"><span class="tag">${classLabel(car)}</span><span class="tag">${fuelHtml(car.fuel, fuelName(car))}</span></div>`;
 
-function totalHtml(car) {
-  const { total, perKm } = costOf(car);
-  const other = isMonthly() ? `${money(total)} на рік` : `${money(total / MONTHS_IN_YEAR)} на місяць`;
-  const perKmText = perKm === null ? "" : `, ${money(perKm, 2)} за км`;
-  return `<div class="resn"><p class="big">${periodMoney(total)} <span class="per">${perPeriodText()}</span></p><p class="sub">${other}${perKmText}.</p><p class="market"><span><b>${priceText(car)}</b> ціна на ринку</span>${linkHtml(car)}</p></div>`;
-}
+/** Two sums and nothing else: what the car takes from its owner, and what it sells for. */
+const totalHtml = (car) =>
+  `<div class="resn"><p class="big">${periodMoney(costOf(car).total)} <span class="per">витрат ${perPeriodText()}</span></p>` +
+  `<p class="market"><span><b>${priceText(car)}</b> ціна на ринку</span>${linkHtml(car)}</p></div>`;
 
 function actionsHtml({ id, starred }) {
   const compare = starred

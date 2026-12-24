@@ -339,8 +339,22 @@ test("the market price stands under the cost and follows the chosen year", async
   const dialog = await openCard(page, "Octavia");
   const price = dialog.locator(".market b");
   await expect(price).toBeInViewport();
+  await expect(dialog.locator(".resn .big")).toHaveText(/грн витрат на місяць$/); // not a loan payment
   await expect(price).toHaveText(/\d.*\sгрн$/);
   const before = await price.textContent();
   await dialog.locator('[data-pick="year"][aria-pressed="false"]').last().click();
   await expect(price).not.toHaveText(before);
+});
+
+test("the cost of a kilometre stands under the breakdown", async ({ page }) => {
+  await openApp(page);
+  const dialog = await openCard(page, "Octavia");
+  await expect(dialog.locator('[data-section="cost"] .perkm')).toHaveText(/^Один кілометр\d+,\d\d\sгрн$/);
+});
+
+test("a car that does not drive has no cost of a kilometre", async ({ page }) => {
+  await openApp(page, { storage: savedWith([], { shared: { km: 0 } }) });
+  const dialog = await openCard(page, "Octavia");
+  await expect(dialog.locator(".rgrp")).toHaveCount(2);
+  await expect(dialog.locator(".perkm")).toHaveCount(0);
 });
