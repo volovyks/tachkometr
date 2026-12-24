@@ -244,6 +244,7 @@ test("the rows stand on the left line of the heading, and an opened car leaves n
   await openApp(page);
   const row = page.locator("#restList li.mrow .row").first();
   await row.click();
+  await expect(page.locator("#details")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator("#details")).toBeHidden();
   const left = async (locator) => (await locator.boundingBox()).x;
