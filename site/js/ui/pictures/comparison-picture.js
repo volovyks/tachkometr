@@ -15,8 +15,8 @@ const CONTENT_WIDTH = PICTURE.width - 2 * MARGIN;
 const RIGHT = PICTURE.width - MARGIN;
 const BOTTOM = PICTURE.height - MARGIN;
 
-const HEADER = { y: MARGIN + 38, size: 44 };
-const TITLE = { y: MARGIN + 130, line: 64, lines: 3 };
+const HEADER = { y: MARGIN + 18, size: 44 };
+const TITLE = { y: MARGIN + 146, line: 64, lines: 3 };
 const DETAILS = { line: 40, lines: 3, gap: 28 };
 const LEGEND = { top: BOTTOM - 140, line: 34, mark: 18, sink: 2, text: 26, gap: 54 };
 const ROWS_BOTTOM = LEGEND.top - 30;
@@ -35,7 +35,6 @@ const NAME_GAP = 30; // between the name and the sum
 function styles(scale) {
   const [strong, ink, muted, accent, good] = ["--ink", "--ink", "--muted", "--mark", "--good"].map(token);
   return {
-    slogan: { size: 28, weight: 500, color: muted },
     title: { size: 52, weight: 800, color: strong },
     details: { size: 30, color: muted },
     name: { size: Math.round(34 * scale), weight: 700, color: ink },
@@ -52,11 +51,6 @@ const sumText = (usdPerYear) => periodMoney(usdPerYear) + perPeriodSuffix();
 
 /** The year tells the generation already, and without it the name fits more often. */
 const pictureName = (car) => fullName(car).replace(/\s*\([^()]*поколін[^()]*\)/, "");
-
-function drawHeader(painter, style) {
-  painter.siteName(MARGIN, HEADER.y, HEADER.size);
-  painter.text("скільки авто коштує насправді", RIGHT, HEADER.y, style.slogan, "right");
-}
 
 /** Returns the y where the rows may begin. */
 function drawVerdict(painter, verdict, style) {
@@ -154,7 +148,7 @@ export function comparisonPicture(cars) {
   const sorted = cheapestFirst(cars, costOf);
   const verdict = verdictText(cars);
   const style = styles(ROW_SCALE[Math.min(cars.length, MOST_CARS)]);
-  drawHeader(painter, style);
+  painter.siteName(MARGIN, HEADER.y, HEADER.size);
   const top = drawVerdict(painter, verdict, style);
   drawRows(painter, sorted, top, verdict?.isTie, style);
   drawLegend(painter, style);

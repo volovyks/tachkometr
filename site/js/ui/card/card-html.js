@@ -201,7 +201,7 @@ function linkHtml(car) {
   const link = riaLink(car);
   if (!link) return "";
   const { url, text } = link;
-  return `<a class="rialink" href="${escapeHtml(url)}" target="_blank" rel="noopener" title="${escapeHtml(text)}"><span>Оголошення на AUTO.RIA</span>${OUTSIDE_ICON}</a>`;
+  return `<a class="rialink" href="${escapeHtml(url)}" target="_blank" rel="noopener" title="${escapeHtml(text)}"><span>AUTO.RIA</span>${OUTSIDE_ICON}</a>`;
 }
 
 // ---- the top of the card ----
@@ -217,7 +217,7 @@ function totalHtml(car) {
   const { total, perKm } = costOf(car);
   const other = isMonthly() ? `${money(total)} на рік` : `${money(total / MONTHS_IN_YEAR)} на місяць`;
   const perKmText = perKm === null ? "" : `, ${money(perKm, 2)} за км`;
-  return `<div class="resn"><p class="big">${periodMoney(total)} <span class="per">${perPeriodText()}</span></p><p class="sub">${other}${perKmText}.</p><p class="market"><b>${priceText(car)}</b> ціна на ринку</p></div>`;
+  return `<div class="resn"><p class="big">${periodMoney(total)} <span class="per">${perPeriodText()}</span></p><p class="sub">${other}${perKmText}.</p><p class="market"><span><b>${priceText(car)}</b> ціна на ринку</span>${linkHtml(car)}</p></div>`;
 }
 
 function actionsHtml({ id, starred }) {
@@ -248,7 +248,7 @@ function similarHtml(car) {
 
 // ---- the whole card ----
 
-const specsHtml = (car) => `<ul class="specs">${specRows(car).map(specRow).join("")}</ul>${linkHtml(car)}`;
+const specsHtml = (car) => `<ul class="specs">${specRows(car).map(specRow).join("")}</ul>`;
 
 export function cardHtml(car) {
   const similar = similarHtml(car);
