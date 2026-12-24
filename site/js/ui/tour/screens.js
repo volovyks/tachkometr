@@ -23,9 +23,9 @@ export const STEP_COUNT = 5;
 export const FIRST_SCREEN = "findFirst";
 export const LAST_SCREEN = "difference";
 
-// both are popular, and the mileage turns them around: at 15 thousand km a year the Passat is clearly cheaper, at
-// EXAMPLE_KM the Tesla is
-const EXAMPLE_CARS = ["Passat", "Model Y"];
+// an affordable pair, and the mileage turns it around: at 15 thousand km a year the Octavia is a little cheaper, at
+// EXAMPLE_KM the electric Bolt clearly is
+const EXAMPLE_CARS = ["Octavia", "Bolt"];
 const EXAMPLE_KM = 50000;
 const USUAL_KM = 10000; // when the visitor's own mileage is the example one already
 
