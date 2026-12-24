@@ -43,6 +43,7 @@ test.describe("comparison", () => {
     const ids = [];
     for (const nth of [0, 1]) {
       await page.locator("#carList li.mrow .row").nth(nth).click();
+      await expect(page.locator("#details")).toBeVisible();
       const b = page.locator("#details .cmpb");
       ids.push(await b.getAttribute("data-star"));
       await b.click();
@@ -65,7 +66,6 @@ test.describe("comparison", () => {
     await expect(page.locator("#tab-compare")).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("#tabCount")).toHaveText("3");
     await expect(cmpCols(page)).toHaveCount(3);
-    await expect(page.locator("#rank")).toContainText("Найдешевше");
     const costs = await yearlyCosts(page);
     expect(costs).toEqual([...costs].sort((a, b) => a - b));
   });

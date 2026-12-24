@@ -29,8 +29,10 @@
   min-width: 16rem;
   justify-content: center;
 }
-.cmpb:hover {
-  filter: brightness(1.06);
+@media (hover: hover) {
+  .cmpb:hover {
+    filter: brightness(1.06);
+  }
 }
 .cmpb .i {
   width: 1.1em;
@@ -45,9 +47,6 @@
 .cmpb.added > .i:first-child {
   stroke: var(--accent);
   stroke-width: 3;
-}
-.simsub {
-  margin: -0.2rem 0 0.5rem;
 }
 .simlist .cicon {
   width: 44px !important;
@@ -111,50 +110,10 @@
 .dtsec[open] > summary > .chev {
   transform: rotate(180deg);
 }
-.dt .links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 0 0 1rem;
-  font-size: var(--fs-sm);
-}
-.dt .links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.38rem 0.75rem;
-  border: 1px solid var(--field-border);
-  border-radius: var(--r-pill);
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 500;
-  transition:
-    border-color var(--time-fast),
-    background var(--time-fast);
-}
-.dt .links a svg {
-  width: 0.8rem;
-  height: 0.8rem;
-  flex: none;
-  color: var(--muted);
-}
-.dt .links a:hover {
-  border-color: var(--ink);
-  background: var(--field);
-}
 .dt {
+  --side: 1.35rem;
   position: relative;
-  padding: 1.25rem 1.35rem 1.35rem;
-}
-.dt .head {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  margin-bottom: 0.9rem;
-}
-.dt .head .cicon {
-  margin: 0;
-  flex: none;
+  padding: 0 var(--side) 1.35rem;
 }
 .dt h3 {
   margin: 0;
@@ -162,8 +121,49 @@
   font-weight: 600;
   line-height: 1.25;
 }
+/* The heading stays at the top of the card. --shrink goes from 0 to 1 with the scrolling (card.js): the picture gets smaller,
+   the name moves up to it, and the background turns into that of a strip. Only transforms: its height never changes,
+   so nothing below jumps. */
+.dt .head {
+  --icon-width: 68px;
+  --icon-gap: 0.9rem;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap);
+  margin: 0 calc(-1 * var(--side));
+  padding: calc(0.6rem + env(safe-area-inset-top, 0px)) var(--side) 0.5rem;
+  background: color-mix(in srgb, var(--surface) calc(var(--shrink, 0) * 100%), var(--bg));
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--line) calc(var(--shrink, 0) * 100%), transparent);
+}
+.dt .head .cicon {
+  flex: 0 0 var(--icon-width); /* the pictures of small cars are narrower: the names still start at one place */
+  height: auto;
+  margin: 0;
+  transform: scale(calc(1 - 0.35 * var(--shrink, 0)));
+  transform-origin: left center;
+}
+.dt .head h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+  transform: translateX(calc(-0.35 * var(--icon-width) * var(--shrink, 0))) scale(calc(1 - 0.08 * var(--shrink, 0)));
+  transform-origin: left center;
+}
 .dt .tags {
-  margin-top: 0.2rem;
+  margin: 0 0 0.7rem calc(68px + 0.9rem);
+}
+.dtx {
+  flex: none;
+  width: var(--tap-sm);
+  height: var(--tap-sm);
+  border: 0;
+  border-radius: 50%;
+  background: var(--track);
+  color: var(--ink);
+  font-size: var(--fs-base);
+  cursor: pointer;
 }
 .dt .tags .tag {
   margin-left: 0;
@@ -244,15 +244,6 @@
   font-weight: 600;
   white-space: nowrap;
 }
-.dt .rows .pct {
-  color: var(--muted);
-  font-weight: 400;
-  font-size: var(--fs-xs);
-  margin-left: 0.4rem;
-  display: inline-block;
-  min-width: 2.4rem;
-  text-align: right;
-}
 /* «З кишені» and «Невидимі»: the two halves of the cost in the car card, each with its sum */
 .dt .rgrp {
   display: flex;
@@ -329,48 +320,19 @@ dialog.details {
   max-height: 92vh;
   overflow: auto;
   box-shadow: var(--shadow-modal);
+  scroll-padding-top: 5rem; /* the heading that stays on top */
+  overscroll-behavior: contain;
+}
+/* the list behind the open card stands still; the place of its scrollbar is kept, so nothing moves sideways */
+html:has(dialog.details[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }
 dialog.details::backdrop {
   background: var(--backdrop);
 }
-dialog.details.scrolled .dtbn {
-  opacity: 1;
-}
-.dtx2 {
-  position: sticky;
-  top: 0.7rem;
-  float: right;
-  z-index: 3;
-  margin: -0.35rem -0.4rem 0 0.5rem;
-  width: var(--tap-sm);
-  height: var(--tap-sm);
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: var(--fs-base);
-  cursor: pointer;
-}
-.dtx2:hover {
-  border-color: var(--ink);
-}
-.dtx2 .i {
-  width: 1.05em;
-  height: 1.05em;
-  vertical-align: -0.2em;
-}
-.specs .est {
-  font-weight: 400;
-  font-size: var(--fs-2xs);
-  color: var(--muted);
+.dt .nowrap {
   white-space: nowrap;
-}
-a.est {
-  text-decoration: underline dotted;
-  text-underline-offset: 2px;
-}
-a.est:hover {
-  color: var(--ink);
 }
 .tagbox {
   display: flex;
@@ -408,10 +370,12 @@ a.est:hover {
   line-height: 1;
   cursor: pointer;
 }
-.tagbox .utag button:hover {
-  background: var(--grid);
-  background: color-mix(in srgb, var(--tc) 35%, transparent);
-  color: var(--ink);
+@media (hover: hover) {
+  .tagbox .utag button:hover {
+    background: var(--grid);
+    background: color-mix(in srgb, var(--tc) 35%, transparent);
+    color: var(--ink);
+  }
 }
 .tagbox input {
   flex: 1 1 8rem;
@@ -440,9 +404,11 @@ a.est:hover {
   font-size: var(--fs-xs);
   opacity: 0.8;
 }
-.tagsugg button.utag:hover {
-  opacity: 1;
-  border-color: var(--tc);
+@media (hover: hover) {
+  .tagsugg button.utag:hover {
+    opacity: 1;
+    border-color: var(--tc);
+  }
 }
 .dtx .i {
   width: 1.05em;
@@ -500,26 +466,11 @@ a.est:hover {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.yrow button.low {
-  border-color: var(--good);
-  box-shadow: inset 0 0 0 1px var(--good);
-  color: var(--good);
 }
 .yrow button[aria-pressed="true"] {
   border-color: var(--ink);
-  box-shadow: none;
   background: var(--ink);
   color: var(--bg);
-}
-.ylow {
-  margin: 0.55rem 0 0;
-  font-size: var(--fs-sm);
-  color: var(--muted);
-}
-.ylow .low {
-  color: var(--good);
 }
 .resn {
   min-width: 0;
@@ -545,15 +496,27 @@ a.est:hover {
 .shareb.dtsh .i {
   color: var(--accent);
 }
-.okb {
+/* the listings: a quiet row at the end of the car's data */
+.rialink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap-md);
+  margin-top: 0.8rem;
+  border-top: 1px solid var(--line);
   color: var(--ink);
+  font-size: var(--fs-sm);
+  text-decoration: none;
 }
-.dtbar {
-  display: none;
+.rialink .i {
+  width: 1em;
+  height: 1em;
+  color: var(--muted);
 }
-.dtbn {
-  opacity: 0;
-  transition: opacity var(--time-fast);
+@media (hover: hover) {
+  .rialink:hover span {
+    text-decoration: underline;
+  }
 }
 .dtl {
   display: flex;
@@ -656,17 +619,11 @@ a.est:hover {
 }
 @media (max-width: 699px) {
   .dt {
-    padding: 0 0.9rem 1.25rem;
-  }
-  .dt .head {
-    align-items: flex-start;
+    --side: 0.9rem;
+    padding-bottom: 1.25rem;
   }
   .dtsec {
     padding-inline: 0.9rem;
-  }
-  .dt .head .cicon {
-    width: 64px;
-    height: auto;
   }
   .dt h3 {
     font-size: var(--fs-xl);
@@ -695,20 +652,6 @@ a.est:hover {
     border-radius: 0;
     box-shadow: none;
   }
-  .dtx2 {
-    display: none;
-  }
-  .dtx {
-    flex: none;
-    width: var(--tap-sm);
-    height: var(--tap-sm);
-    border: 0;
-    border-radius: 50%;
-    background: var(--track);
-    color: var(--ink);
-    font-size: var(--fs-base);
-    cursor: pointer;
-  }
   /* one under the other: side by side on a phone, «У порівнянні» would wrap */
   .dtacts {
     display: contents;
@@ -726,28 +669,6 @@ a.est:hover {
   .cmpb.on,
   .cmpb.added {
     background: var(--surface);
-  }
-  .dtbar {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    margin: 0 -0.9rem 0.9rem;
-    padding: 0.55rem 0.9rem;
-    padding-top: calc(0.55rem + env(safe-area-inset-top, 0px));
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-  }
-  .dtbn {
-    flex: 1 1 auto;
-    min-width: 0;
-    font-weight: 650;
-    font-size: var(--fs-base);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 }
 @media (max-width: 699px) and (prefers-reduced-motion: no-preference) {

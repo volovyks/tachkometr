@@ -116,8 +116,10 @@
   padding: 0.3rem 0.8rem;
   font-size: var(--fs-sm);
 }
-.shareb:hover {
-  filter: brightness(1.06);
+@media (hover: hover) {
+  .shareb:hover {
+    filter: brightness(1.06);
+  }
 }
 .shareb .i {
   width: 1.05em;
@@ -190,8 +192,10 @@
   grid-template-areas: "name amt rm" "bar bar bar" "diff diff diff";
   padding: 0.8rem 0.9rem;
 }
-.rrow:hover {
-  border-color: var(--field-border);
+@media (hover: hover) {
+  .rrow:hover {
+    border-color: var(--field-border);
+  }
 }
 .rrow.editing {
   border-color: var(--field-border);
@@ -231,9 +235,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.15rem 1rem;
-}
-.rrow .low {
-  color: var(--good);
 }
 .rrow .pr {
   color: var(--ink);
@@ -490,8 +491,10 @@ svg.hovering .ln.hi {
   cursor: pointer;
   text-align: center;
 }
-.radars button:hover {
-  border-color: var(--muted);
+@media (hover: hover) {
+  .radars button:hover {
+    border-color: var(--muted);
+  }
 }
 .radars button[aria-pressed="true"] {
   border-color: var(--ink);
@@ -610,9 +613,11 @@ svg.hovering .ln.hi {
   font-weight: 600;
   cursor: pointer;
 }
-.addslot:hover {
-  border-color: var(--accent);
-  color: var(--ink);
+@media (hover: hover) {
+  .addslot:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
 }
 .addslot .i {
   width: 1.1em;

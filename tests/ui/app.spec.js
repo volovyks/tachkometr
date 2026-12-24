@@ -56,3 +56,36 @@ test.describe("data loading", () => {
       await expect(page.locator("#pane-compare .loaderr")).toContainText("Не вдалося завантажити таблицю авто");
     });
 });
+
+test("nothing flashes on a press: no browser highlight, no hover styles without a mouse", async ({ page }) => {
+  await openApp(page);
+  const problems = await page.evaluate(() => {
+    const flashing = [...document.querySelectorAll("a, button, summary, input, select, label")].filter(
+      (element) => (getComputedStyle(element).webkitTapHighlightColor ?? "rgba(0, 0, 0, 0)") !== "rgba(0, 0, 0, 0)"
+    );
+    const hoverRules = (rules) =>
+      [...rules].flatMap((rule) => {
+        if (rule.media?.mediaText.includes("hover: hover")) return [];
+        if (rule.selectorText?.includes(":hover")) return [rule.selectorText];
+        return rule.cssRules?.length ? hoverRules(rule.cssRules) : [];
+      });
+    const own = [...document.styleSheets].filter(({ href }) => !href || href.startsWith(location.origin));
+    return [
+      ...flashing.map((element) => element.outerHTML.slice(0, 80)),
+      ...own.flatMap((s) => hoverRules(s.cssRules))
+    ];
+  });
+  expect(problems).toEqual([]);
+});
+
+test("a pressed row is seen as pressed, then its card opens", async ({ page }) => {
+  await openApp(page);
+  const row = page.locator("#carList li.mrow .row").first();
+  const isPressed = await row.evaluate((element) => {
+    element.click();
+    return element.classList.contains("pressed") && !document.querySelector("#details").open;
+  });
+  expect(isPressed).toBe(true);
+  await expect(page.locator("#details")).toBeVisible();
+  await expect(page.locator(".pressed")).toHaveCount(0);
+});

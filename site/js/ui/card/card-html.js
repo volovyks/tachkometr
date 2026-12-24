@@ -1,7 +1,6 @@
-// What the card of a car shows: the cost, what it is made of, the car's data, links and similar cars.
-import { BRAND_COUNTRY, COUNTRIES } from "../../data/brands.js";
-import { classLabel, DRIVES, GEARBOXES } from "../../data/labels.js";
-import { riaLinks } from "../../data/links.js";
+// What the card of a car shows: the cost, what it is made of, the car's data, a link to AUTO.RIA and similar cars.
+import { classLabel, DRIVES } from "../../data/labels.js";
+import { riaLink } from "../../data/links.js";
 import {
   electricShare,
   HIDDEN_PARTS,
@@ -20,7 +19,7 @@ import { fuelHtml } from "../car-html.js";
 import { colorChip, COST_PART_VIEW, costBar } from "../cost-parts.js";
 import { helpButton, icon } from "../dom.js";
 import { isMonthly, money, perPeriodSuffix, perPeriodText, periodMoney, priceText } from "../money.js";
-import { fuelName, modelName, modelYearName, modificationText, versionText } from "../names.js";
+import { engineLine, fuelName, modelName, modelYearName, modificationText } from "../names.js";
 import { rangesText } from "../range.js";
 import { DASH, escapeHtml, MINUS, plainNumber, roundTo, yearsText } from "../text.js";
 import { tagEditor } from "./tags.js";
@@ -30,11 +29,6 @@ import { versionPicker } from "./version-picker.js";
 const TENTH = 0.1;
 const SIMILAR_CARS = 5;
 const ICON_SCALE = 1.9;
-
-const estimated = (isEstimated) =>
-  isEstimated
-    ? ' <a class="est" href="#how-data" data-howlink="data" title="Пораховано за загальним правилом, а не за даними цієї моделі. Натисніть, щоб дізнатися більше">оцінка</a>'
-    : "";
 
 // ---- what the cost is made of ----
 
@@ -59,29 +53,32 @@ const PART_DETAILS = {
       .filter(Boolean)
       .join(" · "),
   depreciation: ({ endValue, depreciationRate }, car) => {
-    const price = priceText(car) + (car.priceChecked ? "" : " (орієнтовна)");
     const percent = plainNumber(roundTo(depreciationRate * 100, TENTH));
-    return `${price} зараз, ${money(endValue)} через ${yearsText(terms().years)}: дешевшає на ${percent}% на рік`;
+    return `${priceText(car)} зараз, ${money(endValue)} через ${yearsText(terms().years)}: дешевшає на ${percent}% на рік`;
   },
   oneOff: ({ buying, pensionLevy, selling }) => {
     const levy = pensionLevy > 0 ? ` (зокрема пенсійний збір ${money(pensionLevy)})` : "";
     return `купівля ${money(buying)}${levy} + продаж ${money(selling)}, один раз, розкладено на ${yearsText(terms().years)}`;
   }
 };
-const ESTIMATED_PARTS = ["upkeep", "depreciation"];
 
 const percentOfTotal = (amount, { total }) => (total > 0 ? Math.round((amount / total) * 100) : 0);
+
+/** «?» goes to the next line only together with the last word. */
+function withHelp(name, topic) {
+  const lastWord = name.lastIndexOf(" ") + 1;
+  return `${name.slice(0, lastWord)}<span class="nowrap">${name.slice(lastWord)}${helpButton(topic)}</span>`;
+}
 
 function partRow(part, car) {
   const cost = costOf(car);
   const { name, help } = COST_PART_VIEW[part];
   const topic = part === "energy" && (car.fuel === "ev" || car.fuel === "phev") ? "energyEv" : help;
   const details = PART_DETAILS[part]?.(cost, car);
-  const mark = estimated(car.estimated && ESTIMATED_PARTS.includes(part));
   return (
-    `<li>${colorChip(part)}<span>${name}${helpButton(topic)}</span>` +
-    `<span class="amt">${periodMoney(cost[part])}<span class="pct">${percentOfTotal(cost[part], cost)}%</span></span>` +
-    `${details ? `<span class="part">${details}${mark}</span>` : ""}</li>`
+    `<li>${colorChip(part)}<span>${withHelp(name, topic)}</span>` +
+    `<span class="amt">${periodMoney(cost[part])}</span>` +
+    `${details ? `<span class="part">${details}</span>` : ""}</li>`
   );
 }
 
@@ -122,7 +119,8 @@ function lpgText(car) {
 }
 
 const priceSourceText = ({ priceNote, estimated: isEstimated }) =>
-  priceNote && `Ціна: AUTO.RIA, ${priceNote}.${isEstimated ? " Витрати оцінено за класом авто." : ""}`;
+  priceNote &&
+  `Ціна: AUTO.RIA, ${priceNote}.${isEstimated ? " Витрату енергії, ремонти й знецінення оцінено за класом авто." : ""}`;
 
 function costHtml(car) {
   const cost = costOf(car);
@@ -158,74 +156,62 @@ function useText(car) {
 }
 
 const POWER = /,?\s*\d+(?:\s*[–-]\s*\d+)?\s*к\.\s*с\.?/g;
-const GEARBOX = /механ|автомат|робот|варіат|dsg|cvt|ст\./i;
 
-/** Power has a row of its own, so it is cut out of the engine: «1.4 бензин 75–122 к.с.» next to «90 к.с.» only confuses. */
-const engineText = ({ engine, hp }) => (hp > 0 ? engine.replace(POWER, "").trim() : engine) || DASH;
+/**
+ * What the engine is, when it says more than the version's name in the heading: «2.0 турбо бензин, 8-ст. автомат» for «2.0T».
+ * Power is in the heading, so it is cut out.
+ */
+function engineText({ engine, modification }) {
+  const text = engine.replace(POWER, "").trim();
+  return text.toLowerCase() === modification.toLowerCase() ? "" : text;
+}
 
+/** What the heading says (the brand, power, the gearbox) is not repeated here. */
 function specRows(car) {
-  const { hp, acceleration, fuel, estimated: isEstimated, drive, gearbox, engine, battery, range } = car;
+  const { acceleration, fuel, drive, battery, range } = car;
+  const engine = engineText(car);
   const isElectric = fuel === "ev";
   const rangeText = isElectric ? rangesText(car) : `${range} км${fuel === "phev" ? " на електриці" : ""}`;
   return [
-    { name: "Потужність", value: withUnit(hp, " к.с.") },
     { name: "0–100 км/год", value: withUnit(acceleration, " с") },
     {
       name: USE_NAMES[fuel] ?? "Витрата пального",
       value: useText(car),
-      help: "cons",
-      isEstimated
+      help: "cons"
     },
     { name: "Привід", value: DRIVES[drive] ?? DASH },
-    !GEARBOX.test(engine) && { name: "Коробка", value: GEARBOXES[gearbox] ?? DASH },
-    { name: "Двигун", value: engineText(car) },
+    engine && { name: "Двигун", value: engine },
     battery > 0 && { name: "Батарея", value: withUnit(battery, " кВт·год") },
     range > 0 && { name: "Запас ходу", value: rangeText, help: isElectric && "range" },
     { name: "Кліренс", value: withUnit(car.clearance, " мм") },
     { name: "Місць", value: withUnit(car.seats, "") },
-    { name: "Довжина", value: withUnit(car.lengthM, " м") },
-    { name: "Марка", value: `${car.brand} (${COUNTRIES[BRAND_COUNTRY[car.brand]]})` }
+    { name: "Довжина", value: withUnit(car.lengthM, " м") }
   ].filter(Boolean);
 }
 
-const specRow = ({ name, value, help, isEstimated }) =>
-  `<li>${name}${help ? helpButton(help) : ""}<strong>${escapeHtml(value)}${estimated(isEstimated)}</strong></li>`;
+const specRow = ({ name, value, help }) =>
+  `<li>${name}${help ? helpButton(help) : ""}<strong>${escapeHtml(value)}</strong></li>`;
 
-// ---- links ----
+// ---- the link to AUTO.RIA ----
 
 const OUTSIDE_ICON =
-  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const SEARCH_ICON =
-  '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.2 10.2 3.3 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-const outsideLink = (url, content) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${content}</a>`;
-
-/** The generation in brackets is written differently everywhere, so the search goes without it. */
-const googleUrl = ({ name, generation, year }) => {
-  const query = `${name.replace(`(${generation})`, "")} ${year}`.replace(/\s+/g, " ").trim();
-  return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
-};
-
-const linksHtml = (car) =>
-  riaLinks(car)
-    .map(({ url, text }) => outsideLink(url, escapeHtml(text) + OUTSIDE_ICON))
-    .join("") + outsideLink(googleUrl(car), `${SEARCH_ICON}Пошук у Google`);
+function linkHtml(car) {
+  const link = riaLink(car);
+  if (!link) return "";
+  const { url, text } = link;
+  return `<a class="rialink" href="${escapeHtml(url)}" target="_blank" rel="noopener" title="${escapeHtml(text)}"><span>Оголошення на AUTO.RIA</span>${OUTSIDE_ICON}</a>`;
+}
 
 // ---- the top of the card ----
 
-const closeButton = (className, title = "") =>
-  `<button type="button" class="${className}" data-dt-close aria-label="Закрити"${title && ` title="${title}"`}>${icon("x")}</button>`;
-
-function headingHtml(car) {
-  const version = versionText(car);
-  return (
-    `<div class="dtbar"><span class="dtbn">${escapeHtml(modelYearName(car))}</span>${closeButton("dtx")}</div>` +
-    closeButton("dtx2", "Закрити (Esc)") +
-    `<div class="head">${carIcon(car, { scale: ICON_SCALE })}<div><h3 id="dtTitle"><span class="nmtext">${escapeHtml(modelYearName(car))}</span>` +
-    `${version && `<span class="dtsub">${escapeHtml(version)}</span>`}</h3>` +
-    `<div class="tags"><span class="tag">${classLabel(car)}</span><span class="tag">${fuelHtml(car.fuel, fuelName(car))}</span></div></div></div>`
-  );
-}
+/** Stays at the top while the card is scrolled and shrinks a little (--shrink, see card.js). */
+const headingHtml = (car) =>
+  `<div class="head">${carIcon(car, { scale: ICON_SCALE })}<h3 id="dtTitle"><span class="nmtext">${escapeHtml(modelYearName(car))}</span>` +
+  `<span class="dtsub">${escapeHtml(engineLine(car))}</span></h3>` +
+  `<button type="button" class="dtx" data-dt-close aria-label="Закрити" title="Закрити (Esc)">${icon("x")}</button></div>` +
+  `<div class="tags"><span class="tag">${classLabel(car)}</span><span class="tag">${fuelHtml(car.fuel, fuelName(car))}</span></div>`;
 
 function totalHtml(car) {
   const { total, perKm } = costOf(car);
@@ -257,16 +243,12 @@ function similarRow(car) {
 function similarHtml(car) {
   const cars = similarCars(car, state.cars, SIMILAR_CARS);
   if (!cars.length) return "";
-  return (
-    '<p class="sub simsub">Той самий тип кузова, близькі за ціною, розміром і потужністю.</p>' +
-    `<ul class="list simlist">${cars.map(similarRow).join("")}</ul>`
-  );
+  return `<ul class="list simlist">${cars.map(similarRow).join("")}</ul>`;
 }
 
 // ---- the whole card ----
 
-const specsHtml = (car) =>
-  `<ul class="specs">${specRows(car).map(specRow).join("")}</ul><p class="links">${linksHtml(car)}</p>`;
+const specsHtml = (car) => `<ul class="specs">${specRows(car).map(specRow).join("")}</ul>${linkHtml(car)}`;
 
 export function cardHtml(car) {
   const similar = similarHtml(car);

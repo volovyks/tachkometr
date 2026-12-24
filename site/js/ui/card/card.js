@@ -4,7 +4,7 @@ import { carById, state } from "../../store.js";
 import { countCar } from "../car-events.js";
 import { popCounter, swingNeedle, toggleCar, toggleKeepingPlace } from "../comparison-cars.js";
 import { $, icon, onPress } from "../dom.js";
-import { say, scrollStyle } from "../feedback.js";
+import { isCalm, pressThen, say, scrollStyle, turnOnPresses } from "../feedback.js";
 import { addStep, currentStep, isCardStep, replaceStep, STEP } from "../history-steps.js";
 import { fullName } from "../names.js";
 import { shareCar } from "../pictures/share-car.js";
@@ -22,18 +22,17 @@ const cardAddress = (car) => `#car=${encodeURIComponent(car.id)}`;
 
 // ---- drawing ----
 
-const TITLE_EDGE = 40; // px; the name moves to the strip a little before the title is out of sight
+const SHRINK_WAY = 72; // px of scrolling, in which the heading gets its small size
 
-/** On a phone the name is in the top strip only once the big title has scrolled away, so it is never shown twice. */
-function showNameInStrip() {
-  const heading = dialog.querySelector(".head");
-  const isTitleGone = dialog.scrollTop > heading.offsetTop + heading.offsetHeight - TITLE_EDGE;
-  dialog.classList.toggle("scrolled", isTitleGone);
+/** The heading follows the finger, so it needs no animation of its own; with calm motion it changes at once. */
+function shrinkHeading() {
+  const way = Math.min(1, Math.max(0, dialog.scrollTop / SHRINK_WAY));
+  dialog.style.setProperty("--shrink", isCalm() ? Math.floor(way) : way);
 }
 
 function drawCard() {
   $("dtBody").innerHTML = cardHtml(carById(state.carId));
-  showNameInStrip();
+  shrinkHeading();
 }
 
 // ---- opening ----
@@ -50,7 +49,7 @@ export function openCard(car, { action = "open" } = {}) {
   if (isOpen) return;
   drawCard();
   dialog.showModal();
-  showNameInStrip();
+  shrinkHeading();
 }
 
 // ---- closing ----
@@ -158,11 +157,18 @@ function pickVersionFrom(button) {
   dialog.scrollTop = scrollTop;
 }
 
+/** A finger on the dark area around the card (a tablet) must not scroll the list behind it: older Safari does not obey CSS here. */
+function holdPage(event) {
+  if (event.target === dialog && event.cancelable) event.preventDefault();
+}
+
 export function initCard() {
+  turnOnPresses();
   initTags();
   initSections(dialog);
   onRender(() => isCardOpen() && drawCard());
-  dialog.addEventListener("scroll", showNameInStrip, { passive: true });
+  dialog.addEventListener("scroll", shrinkHeading, { passive: true });
+  dialog.addEventListener("touchmove", holdPage, { passive: false });
   dialog.addEventListener("close", leaveStep);
   dialog.addEventListener("close", rememberFocus);
   window.addEventListener("popstate", followBack);
@@ -170,14 +176,16 @@ export function initCard() {
   dialog.addEventListener("click", ({ target }) => {
     if (target === dialog || target.closest("[data-dt-close]")) closeCard();
   });
-  onPress("[data-pick], [data-pick-id], [data-pick-all]", pickVersionFrom);
+  onPress("[data-pick], [data-pick-all]", pickVersionFrom);
   onPress("[data-share-car]", (button) => shareCar(carById(button.dataset.shareCar), button));
   // ✕ may stand inside a row that opens the car: the innermost of the two answers
   onPress("[data-star], [data-edit], [data-select]", (element) => {
     const { star, edit, select } = element.dataset;
     if (star !== undefined) return pressCompare(element);
     const isSimilar = dialog.contains(element);
-    openCard(carById(edit ?? select));
-    if (isSimilar) dialog.scrollTo({ top: 0, behavior: scrollStyle() }); // the card now shows another car: its name is on top
+    pressThen(element, () => {
+      openCard(carById(edit ?? select));
+      if (isSimilar) dialog.scrollTo({ top: 0, behavior: scrollStyle() }); // the card now shows another car: its cost is on top
+    });
   });
 }

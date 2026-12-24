@@ -28,6 +28,10 @@
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
     U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* a phone browser flashes a background on everything that is pressed: the site answers a press itself (docs/ux.md) */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
 :root {
   color-scheme: light;
   --bg: #f4f5f2;
@@ -81,7 +85,7 @@
   --field-border: #89928c;
   --track: #e4e7e1;
   --bar: #bcc2bb; /* a bar of a chart that is not the chosen one */
-  --good: #1e7d3c; /* the best value: the cheapest year, the best number in a comparison row */
+  --good: #1e7d3c; /* the best value: the best number in a comparison row */
   --bad: #a8323f; /* a wrong number, a button that erases */
   /* the header is dark in the same green, with peach for the name and the open tab */
   --brand-bg: #365c48;

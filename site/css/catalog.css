@@ -442,8 +442,10 @@
   cursor: pointer;
   padding: 0;
 }
-.qx:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .qx:hover {
+    color: var(--ink);
+  }
 }
 .fbtn[aria-expanded="true"] .chev {
   transform: rotate(180deg);
@@ -592,6 +594,7 @@
     max-height: 70vh;
     max-height: min(70vh, calc(100dvh - 9rem));
     overflow-y: auto;
+    overscroll-behavior: contain;
     overflow-x: hidden;
     padding: 0.8rem 0.9rem 0.3rem;
     box-shadow: var(--shadow-pop);

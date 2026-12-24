@@ -14,6 +14,8 @@ Rules for every button, dialog and message. If a rule gets in the way, change it
 
 - An action that stays in place answers on its button: «✓ Скопійовано». Use `confirmPress()` in `ui/feedback.js`; it also tells screen readers.
 - A choice that changes numbers is answered by the numbers. There is no «Застосувати» and no «Зберегти»: everything is saved at once.
+- A press is seen at once: a button sinks a little, a row of a car also gets a soft tint, and only then the card opens (`pressThen()`).
+- Nothing flashes on a press: the phone browser's own highlight is off in `tokens.css`, and `:hover` works only with a mouse.
 
 ## 3. What is hard to undo
 
@@ -39,6 +41,7 @@ Rules for every button, dialog and message. If a rule gets in the way, change it
 
 - Each tab keeps its place. A press on the open tab goes to its top.
 - Smooth scrolling through `scrollStyle()`, animation only inside `@media (prefers-reduced-motion: no-preference)`.
+- Under an open card the page stands still and keeps its place.
 - `:hover` only inside `@media (hover: hover)`: on a touch screen it sticks to the last pressed element.
 
 ## 6. Loading and empty states
@@ -86,7 +89,7 @@ Every screen is first made for 360px. The cost and the main action come first.
 
 - **Catalog**: a model is two lines, the whole row opens the card. The search and the price stay pinned. The other filters are in the sheet; the chosen ones stand under the search as chips.
 - **Pinned cars**: the comparison is at the top of the catalog whatever the filters are.
-- **Card**: the cost and «Додати до порівняння», then the version, then what the cost is made of, then the car's data. Adding closes the card.
+- **Card**: the cost and «Додати до порівняння», then the version, then what the cost is made of, then the car's data. Adding closes the card. The heading with the picture, the name, the year and the engine stays on top and shrinks with the scrolling; what it says is not repeated in «Характеристики».
 - **Comparison**: the ranking is open, the other sections are folded and remember how they were left. How to read a chart is behind «?».
 - **Signs**: the scales mean the comparison, ✕ takes a car off it. There are no stars: they read as a rating.
 - **Touch**: sizes are the `--tap-*` tokens; small links catch a finger 10px around them. Fields have a 16px font, or iOS zooms the page.
