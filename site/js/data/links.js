@@ -66,20 +66,6 @@ export function modelPageUrl(car, site, mark) {
 // ---- AUTO.RIA ----
 
 const RIA = "https://auto.ria.com/uk";
-const RIA_FUEL_ID = { petrol: 1, diesel: 2, petrolOrGas: 4, hybrid: 5, ev: 6, petrolOrMethane: 8, phev: 10 };
-const RIA_FUEL = {
-  petrol: [RIA_FUEL_ID.petrol, RIA_FUEL_ID.petrolOrGas, RIA_FUEL_ID.petrolOrMethane], // gas is often fitted later
-  lpg: [RIA_FUEL_ID.petrolOrGas],
-  diesel: [RIA_FUEL_ID.diesel],
-  hybrid: [RIA_FUEL_ID.hybrid],
-  phev: [RIA_FUEL_ID.phev],
-  ev: [RIA_FUEL_ID.ev]
-};
-const RIA_MANUAL = [1];
-const RIA_AUTOMATIC = [2, 3, 4, 5]; // automatic, tiptronic, robot, CVT: sellers mix them up
-const RIA_ALL_WHEEL_DRIVE = 1;
-const LITRE_CC = 1000;
-const LITRE_GAP = 0.05; // engine sizes on AUTO.RIA are in tenths of a litre
 
 // models AUTO.RIA had no search ids for when the catalog was matched; checked by hand in December 2026
 const RIA_PAGES = {
@@ -93,39 +79,24 @@ const RIA_PAGES = {
 const NOT_ON_RIA = ["Exeed", "Jaecoo", "Omoda", "Wey"];
 
 function riaPageLink({ brand, model, year }) {
-  if (NOT_ON_RIA.includes(brand)) return [];
+  if (NOT_ON_RIA.includes(brand)) return null;
   const page = RIA_PAGES[`${brand} ${model}`];
   const text = page ? "Оголошення на AUTO.RIA" : `Усі ${brand} ${year} на AUTO.RIA`;
-  return [{ url: `${RIA}/car/${page ?? brandSlug(brand)}/year/${year}/`, text }];
+  return { url: `${RIA}/car/${page ?? brandSlug(brand)}/year/${year}/`, text };
 }
 
-/**
- * Two searches: this version, and the whole model of that year, because an exact version is often not on sale.
- * Power and modification are left out: many sellers leave them empty, and their listings would drop out.
- */
-export function riaLinks(car) {
+/** All listings of the model of that year: an exact version is often not on sale. */
+export function riaLink(car) {
   if (!car.ria) return riaPageLink(car);
-  const [brandId, modelId, generationIds] = car.ria.split("."); // "brand.model.generation;generation"
+  const [brandId, modelId] = car.ria.split("."); // "brand.model.generation;generation"
   const scope = "all[0].any[0]";
-  const list = (name, values) => values.map((value, i) => `${name}[${i}]=${value}`);
-  const model = [
+  const query = [
+    "search_type=1",
+    "category=1",
     `${scope}.brand=${brandId}`,
     `${scope}.any[0].model=${modelId}`,
-    ...list(`${scope}.year`, [car.year, car.year])
+    `${scope}.year[0]=${car.year}`,
+    `${scope}.year[1]=${car.year}`
   ];
-  const generations = generationIds.split(";").filter(Boolean);
-  const version = generations.map((id, i) => `${scope}.any[0].any[${i}].generation=${id}`);
-  version.push(...list("fuel", RIA_FUEL[car.fuel]));
-  if (car.gearbox === "manual") version.push(...list("gearbox", RIA_MANUAL));
-  if (["auto", "robot", "cvt"].includes(car.gearbox)) version.push(...list("gearbox", RIA_AUTOMATIC));
-  if (car.fuel !== "ev" && car.engineCc > 0) {
-    const litres = Number((car.engineCc / LITRE_CC).toFixed(1));
-    version.push(...list("engine_volume", [(litres - LITRE_GAP).toFixed(2), (litres + LITRE_GAP).toFixed(2)]));
-  }
-  if (car.drive === "AWD") version.push(...list("drive", [RIA_ALL_WHEEL_DRIVE]));
-  const modelUrl = `${RIA}/search/?search_type=1&category=1&${model.join("&")}`;
-  return [
-    { url: `${modelUrl}&${version.join("&")}`, text: "Ця версія на AUTO.RIA" },
-    { url: modelUrl, text: `Усі ${car.brand} ${car.model} ${car.year}` }
-  ];
+  return { url: `${RIA}/search/?${query.join("&")}`, text: `Усі ${car.brand} ${car.model} ${car.year} на AUTO.RIA` };
 }

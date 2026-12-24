@@ -170,7 +170,7 @@ export function initCard() {
   dialog.addEventListener("click", ({ target }) => {
     if (target === dialog || target.closest("[data-dt-close]")) closeCard();
   });
-  onPress("[data-pick], [data-pick-id], [data-pick-all]", pickVersionFrom);
+  onPress("[data-pick], [data-pick-all]", pickVersionFrom);
   onPress("[data-share-car]", (button) => shareCar(carById(button.dataset.shareCar), button));
   // ✕ may stand inside a row that opens the car: the innermost of the two answers
   onPress("[data-star], [data-edit], [data-select]", (element) => {

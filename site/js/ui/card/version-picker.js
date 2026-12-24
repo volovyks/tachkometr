@@ -2,11 +2,11 @@
 import { FUELS } from "../../data/labels.js";
 import { average, groupBy, minBy } from "../../logic/numbers.js";
 import { modelKey, pickVersion, VERSION_STEPS, versionsForStep } from "../../logic/versions.js";
-import { carById, catalogFilter, costOf, state, versionsOf } from "../../store.js";
+import { catalogFilter, costOf, state, versionsOf } from "../../store.js";
 import { chevron } from "../dom.js";
-import { money, perPeriodSuffix, perPeriodText, periodMoney } from "../money.js";
-import { modelName, modificationText } from "../names.js";
-import { counted, escapeHtml, range, yearSpan } from "../text.js";
+import { money, perPeriodText, periodMoney } from "../money.js";
+import { modificationText } from "../names.js";
+import { escapeHtml, yearSpan } from "../text.js";
 
 const STEP_NAMES = { generation: "Покоління", modification: "Модифікація", year: "Рік" };
 const LONG_LIST = 8; // more modifications get fuel headings
@@ -60,25 +60,15 @@ function namelessGeneration(cars, offered) {
 
 // ---- HTML ----
 
-/** The years as buttons, and under them the cheapest one to own; what the chosen year costs is above the picker. */
+/** The years as buttons; what the chosen year costs is above the picker. */
 function yearChoice(choices, car) {
-  const cars = choices.map((choice) => oldest(choice.cars));
-  const cheapest = cheapestToOwn(cars);
-  const monthly = (version) => `${periodMoney(costOf(version).total)} ${perPeriodText()}`;
   const button = (version) => {
     const { year, price } = version;
-    const isCheapest = version === cheapest;
-    const title = `${year}: ціна ${money(price)}, ${monthly(version)}${isCheapest ? ", найдешевший у володінні" : ""}`;
-    return `<button type="button" data-pick="year" data-v="${year}" aria-pressed="${year === car.year}" class="${isCheapest ? "low" : ""}" title="${title}">${year}</button>`;
+    const title = `${year}: ціна ${money(price)}, ${periodMoney(costOf(version).total)} ${perPeriodText()}`;
+    return `<button type="button" data-pick="year" data-v="${year}" aria-pressed="${year === car.year}" title="${title}">${year}</button>`;
   };
-  const verdict =
-    cheapest.year === car.year
-      ? '<b class="low">Найдешевший рік у володінні</b>'
-      : `Найдешевше володіти: <b class="low">${cheapest.year}</b>, ${periodMoney(costOf(cheapest).total)}${perPeriodSuffix()}`;
-  return (
-    `<div class="years"><span class="lbl" id="yearsLbl">Рік випуску</span><div class="yrow" role="group" aria-labelledby="yearsLbl">${cars.map(button).join("")}</div>` +
-    `<p class="ylow">${verdict}</p></div>`
-  );
+  const buttons = choices.map(({ cars }) => button(oldest(cars)));
+  return `<div class="years"><span class="lbl" id="yearsLbl">Рік випуску</span><div class="yrow" role="group" aria-labelledby="yearsLbl">${buttons.join("")}</div></div>`;
 }
 
 function choiceList(stepKey, choices, { car, offered, siblings }) {
@@ -120,17 +110,6 @@ function stepHtml({ key, valueOf }, stepIndex, car, offered) {
   return choices.length > 1 ? yearChoice(choices, car) : ""; // the only year is in the card's heading
 }
 
-function summaryHtml(car, offered) {
-  const prices = offered.map(({ price }) => price);
-  const [lowest, highest] = [Math.min(...prices), Math.max(...prices)];
-  const cheapest = cheapestToOwn(offered);
-  let verdict = "";
-  if (cheapest !== car)
-    verdict = ` <button type="button" class="linkb" data-pick-id="${escapeHtml(cheapest.id)}">Найдешевша у володінні: ${escapeHtml(cheapest.modification)} ${cheapest.year}</button>`;
-  else if (offered.length > 1) verdict = ' <span class="okb">Ця версія найдешевша у володінні.</span>';
-  return `<p class="vsum">${escapeHtml(modelName(car))}: ${counted(offered.length, ["версія", "версії", "версій"])}, ${yearSpan(offered)}, ${range(money(lowest), money(highest))}.${verdict}</p>`;
-}
-
 function hiddenVersionsHtml(car, offered) {
   const hidden = versionsOf(car).length - offered.length;
   if (!hidden && !isUnfiltered(car)) return "";
@@ -140,13 +119,13 @@ function hiddenVersionsHtml(car, offered) {
 
 export function versionPicker(car) {
   const offered = offeredVersions(car);
-  const steps = VERSION_STEPS.map((step, i) => stepHtml(step, i, car, offered));
-  return `<div class="vpicker">${summaryHtml(car, offered)}${steps.join("")}${hiddenVersionsHtml(car, offered)}</div>`;
+  const steps = VERSION_STEPS.map((step, i) => stepHtml(step, i, car, offered)).join("");
+  const content = steps + hiddenVersionsHtml(car, offered);
+  return content && `<div class="vpicker">${content}</div>`; // a model with one version has nothing to pick
 }
 
 /** The version that a press in the picker asks for; the same car when only the list has changed. */
-export function pickedVersion(car, { pick, v: value, pickId, pickAll }) {
-  if (pickId !== undefined) return carById(pickId);
+export function pickedVersion(car, { pick, v: value, pickAll }) {
   if (pickAll === undefined) return pickVersion(offeredVersions(car), car, pick, value);
   unfilteredModel = isUnfiltered(car) ? null : modelKey(car);
   return car;

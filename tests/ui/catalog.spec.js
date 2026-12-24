@@ -75,12 +75,12 @@ test.describe("catalog", () => {
     await openApp(page, { storage: savedWith(ids) });
     const go = page.locator("#carList .picked .lgo");
     await expect(go).toHaveText("До порівняння");
-    // right after the starred versions, before «Усі моделі»
+    // right after the starred versions
     const kinds = await page
       .locator("#restList")
       .evaluate((r) =>
-        [...r.querySelectorAll(".picked h3, .picked li, .picked .lgo, li.lsep")].map((x) =>
-          x.matches(".lgo") ? "go" : x.matches("h3") ? "title" : x.matches(".lsep") ? "sep" : "car"
+        [...r.querySelectorAll(".picked h3, .picked li, .picked .lgo")].map((x) =>
+          x.matches(".lgo") ? "go" : x.matches("h3") ? "title" : "car"
         )
       );
     await expect(page.locator("#carList li.mrow .mst use").first()).toHaveAttribute("href", "#i-scales");
@@ -90,7 +90,7 @@ test.describe("catalog", () => {
       .first()
       .evaluate((e) => [e.getBoundingClientRect().right, e.closest(".nm").getBoundingClientRect().right]);
     expect(mark).toBeLessThanOrEqual(line);
-    expect(kinds).toEqual(["title", "car", "car", "go", "sep"]);
+    expect(kinds).toEqual(["title", "car", "car", "go"]);
     await expectNoSideScroll(page);
     await go.click();
     await expect(page.locator("#tab-compare")).toHaveAttribute("aria-selected", "true");
@@ -116,7 +116,7 @@ test.describe("catalog", () => {
     await openApp(page, { storage: savedWith(ids) });
     const top = page.locator("#carList li.starred");
     const seps = page.locator("#carList li.lsep");
-    await expect(seps.last()).toHaveText("Усі моделі");
+    await expect(seps).toHaveCount(0);
     await page.locator("#q").fill("bmw x5");
     await expect(rows(page).first()).toContainText("X5");
     await expect(top).toHaveCount(2);
