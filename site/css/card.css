@@ -29,8 +29,10 @@
   min-width: 16rem;
   justify-content: center;
 }
-.cmpb:hover {
-  filter: brightness(1.06);
+@media (hover: hover) {
+  .cmpb:hover {
+    filter: brightness(1.06);
+  }
 }
 .cmpb .i {
   width: 1.1em;
@@ -109,18 +111,9 @@
   transform: rotate(180deg);
 }
 .dt {
+  --side: 1.35rem;
   position: relative;
-  padding: 1.25rem 1.35rem 1.35rem;
-}
-.dt .head {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  margin-bottom: 0.9rem;
-}
-.dt .head .cicon {
-  margin: 0;
-  flex: none;
+  padding: 0 var(--side) 1.35rem;
 }
 .dt h3 {
   margin: 0;
@@ -128,8 +121,49 @@
   font-weight: 600;
   line-height: 1.25;
 }
+/* The heading stays at the top of the card. --shrink goes from 0 to 1 with the scrolling (card.js): the picture gets smaller,
+   the name moves up to it, and the background turns into that of a strip. Only transforms: its height never changes,
+   so nothing below jumps. */
+.dt .head {
+  --icon-width: 68px;
+  --icon-gap: 0.9rem;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap);
+  margin: 0 calc(-1 * var(--side));
+  padding: calc(0.6rem + env(safe-area-inset-top, 0px)) var(--side) 0.5rem;
+  background: color-mix(in srgb, var(--surface) calc(var(--shrink, 0) * 100%), var(--bg));
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--line) calc(var(--shrink, 0) * 100%), transparent);
+}
+.dt .head .cicon {
+  flex: 0 0 var(--icon-width); /* the pictures of small cars are narrower: the names still start at one place */
+  height: auto;
+  margin: 0;
+  transform: scale(calc(1 - 0.35 * var(--shrink, 0)));
+  transform-origin: left center;
+}
+.dt .head h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+  transform: translateX(calc(-0.35 * var(--icon-width) * var(--shrink, 0))) scale(calc(1 - 0.08 * var(--shrink, 0)));
+  transform-origin: left center;
+}
 .dt .tags {
-  margin-top: 0.2rem;
+  margin: 0 0 0.7rem calc(68px + 0.9rem);
+}
+.dtx {
+  flex: none;
+  width: var(--tap-sm);
+  height: var(--tap-sm);
+  border: 0;
+  border-radius: 50%;
+  background: var(--track);
+  color: var(--ink);
+  font-size: var(--fs-base);
+  cursor: pointer;
 }
 .dt .tags .tag {
   margin-left: 0;
@@ -286,35 +320,10 @@ dialog.details {
   max-height: 92vh;
   overflow: auto;
   box-shadow: var(--shadow-modal);
+  scroll-padding-top: 5rem; /* the heading that stays on top */
 }
 dialog.details::backdrop {
   background: var(--backdrop);
-}
-dialog.details.scrolled .dtbn {
-  opacity: 1;
-}
-.dtx2 {
-  position: sticky;
-  top: 0.7rem;
-  float: right;
-  z-index: 3;
-  margin: -0.35rem -0.4rem 0 0.5rem;
-  width: var(--tap-sm);
-  height: var(--tap-sm);
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: var(--fs-base);
-  cursor: pointer;
-}
-.dtx2:hover {
-  border-color: var(--ink);
-}
-.dtx2 .i {
-  width: 1.05em;
-  height: 1.05em;
-  vertical-align: -0.2em;
 }
 .dt .nowrap {
   white-space: nowrap;
@@ -355,10 +364,12 @@ dialog.details.scrolled .dtbn {
   line-height: 1;
   cursor: pointer;
 }
-.tagbox .utag button:hover {
-  background: var(--grid);
-  background: color-mix(in srgb, var(--tc) 35%, transparent);
-  color: var(--ink);
+@media (hover: hover) {
+  .tagbox .utag button:hover {
+    background: var(--grid);
+    background: color-mix(in srgb, var(--tc) 35%, transparent);
+    color: var(--ink);
+  }
 }
 .tagbox input {
   flex: 1 1 8rem;
@@ -387,9 +398,11 @@ dialog.details.scrolled .dtbn {
   font-size: var(--fs-xs);
   opacity: 0.8;
 }
-.tagsugg button.utag:hover {
-  opacity: 1;
-  border-color: var(--tc);
+@media (hover: hover) {
+  .tagsugg button.utag:hover {
+    opacity: 1;
+    border-color: var(--tc);
+  }
 }
 .dtx .i {
   width: 1.05em;
@@ -447,7 +460,6 @@ dialog.details.scrolled .dtbn {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 .yrow button[aria-pressed="true"] {
   border-color: var(--ink);
@@ -499,13 +511,6 @@ dialog.details.scrolled .dtbn {
   .rialink:hover span {
     text-decoration: underline;
   }
-}
-.dtbar {
-  display: none;
-}
-.dtbn {
-  opacity: 0;
-  transition: opacity var(--time-fast);
 }
 .dtl {
   display: flex;
@@ -608,17 +613,11 @@ dialog.details.scrolled .dtbn {
 }
 @media (max-width: 699px) {
   .dt {
-    padding: 0 0.9rem 1.25rem;
-  }
-  .dt .head {
-    align-items: flex-start;
+    --side: 0.9rem;
+    padding-bottom: 1.25rem;
   }
   .dtsec {
     padding-inline: 0.9rem;
-  }
-  .dt .head .cicon {
-    width: 64px;
-    height: auto;
   }
   .dt h3 {
     font-size: var(--fs-xl);
@@ -647,20 +646,6 @@ dialog.details.scrolled .dtbn {
     border-radius: 0;
     box-shadow: none;
   }
-  .dtx2 {
-    display: none;
-  }
-  .dtx {
-    flex: none;
-    width: var(--tap-sm);
-    height: var(--tap-sm);
-    border: 0;
-    border-radius: 50%;
-    background: var(--track);
-    color: var(--ink);
-    font-size: var(--fs-base);
-    cursor: pointer;
-  }
   /* one under the other: side by side on a phone, «У порівнянні» would wrap */
   .dtacts {
     display: contents;
@@ -678,28 +663,6 @@ dialog.details.scrolled .dtbn {
   .cmpb.on,
   .cmpb.added {
     background: var(--surface);
-  }
-  .dtbar {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    margin: 0 -0.9rem 0.9rem;
-    padding: 0.55rem 0.9rem;
-    padding-top: calc(0.55rem + env(safe-area-inset-top, 0px));
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-  }
-  .dtbn {
-    flex: 1 1 auto;
-    min-width: 0;
-    font-weight: 650;
-    font-size: var(--fs-base);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 }
 @media (max-width: 699px) and (prefers-reduced-motion: no-preference) {

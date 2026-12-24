@@ -37,9 +37,11 @@
     color var(--time-fast),
     background var(--time-fast);
 }
-.tabs button:hover {
-  color: var(--ink);
-  background: var(--accent-soft);
+@media (hover: hover) {
+  .tabs button:hover {
+    color: var(--ink);
+    background: var(--accent-soft);
+  }
 }
 .tabs button[aria-selected="true"] {
   color: var(--ink);
@@ -79,9 +81,11 @@
   text-decoration: none;
   white-space: nowrap;
 }
-.fbtab:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+@media (hover: hover) {
+  .fbtab:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
 }
 /* «Встановити застосунок» and the how-to for browsers that do not offer it */
 button.fbtab {
@@ -206,8 +210,10 @@ button.fbtab {
   color: var(--muted);
   cursor: pointer;
 }
-.insthx:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .insthx:hover {
+    color: var(--ink);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   /* a car was added in its card: the counter on the «Порівняння» tab jumps once */
@@ -363,9 +369,11 @@ button.fbtab {
     color: var(--brand-muted);
     white-space: nowrap;
   }
-  .brand .tabs button:hover {
-    color: var(--brand-strong);
-    background: var(--brand-hover);
+  @media (hover: hover) {
+    .brand .tabs button:hover {
+      color: var(--brand-strong);
+      background: var(--brand-hover);
+    }
   }
   .brand .tabs button[aria-selected="true"] {
     color: var(--brand-strong);
