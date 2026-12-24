@@ -135,7 +135,9 @@ export const catalogFilter = () => carFilter(state.filter, filterMoney(), curren
 
 // ---- saving in the browser ----
 
-const FORMAT = 13;
+const FORMAT = 14;
+/** Since this format the first band of 0–100 is «до 5 с»; before, it was «до 6 с», now two bands. */
+const FIVE_SECONDS_FORMAT = 14;
 /** The rates that saves without fxRate were made at (before 22 December 2026). */
 const FIRST_RATES = { USD: 1, EUR: 0.9314, UAH: 45.33 };
 
@@ -170,19 +172,24 @@ function savedSettings({ shared = {}, currency, fxRate }) {
   return settings;
 }
 
-function savedFilter(saved = {}) {
+const splitFirstBand = (bands) => bands.flatMap((band) => (band === "0" ? ["0", "1"] : String(Number(band) + 1)));
+
+function savedFilter(saved = {}, format = 0) {
+  const lists = { ...saved };
+  if (saved.acc && format < FIVE_SECONDS_FORMAT) lists.acc = splitFirstBand(saved.acc);
   const isBand = (key) => (value) => /^\d$/.test(value) && value < BAND_COUNT[key];
   const isKnown = {
     fuel: (value) => value in FUELS,
     body: (value) => value in BODIES,
     size: (value) => value in SIZES,
     brand: (value) => value in BRAND_COUNTRY,
+    year: isBand("year"),
     price: isBand("price"),
     acc: isBand("acc")
   };
-  const lists = FILTER_KEYS.map((key) => [key, (saved[key] ?? []).filter(isKnown[key] ?? Boolean)]);
+  const known = FILTER_KEYS.map((key) => [key, (lists[key] ?? []).filter(isKnown[key] ?? Boolean)]);
   return {
-    ...Object.fromEntries(lists),
+    ...Object.fromEntries(known),
     q: saved.q ?? "",
     bsort: SORTS.includes(saved.bsort) ? saved.bsort : "pop"
   };
@@ -195,7 +202,7 @@ export function loadState() {
     const car = carById(id); // a car may be gone from the catalog since
     if (car) Object.assign(car, { starred: Boolean(star), tags: uniqueTags(tags ?? []) });
   }
-  state.filter = savedFilter(saved.filter);
+  state.filter = savedFilter(saved.filter, saved.fmt);
   if (defaults.rates[saved.currency]) state.currency = saved.currency;
   if (["month", "year"].includes(saved.period)) state.period = saved.period;
   if (carById(saved.editing)) state.carId = saved.editing;
