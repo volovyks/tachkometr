@@ -1,5 +1,5 @@
 /* Buttons, links, fields, chips, segmented choices, the «?» notes.
-   Buttons come in four looks: outline .btn, solid dark fill .btn.primary, green fill (.cmpb, .shareb, .tour-go: the one main action on a
+   Buttons come in three looks: outline .btn, green fill (.btn.primary, .cmpb, .shareb, .tour-go: the one main action on a
    screen), text link .linkb. A new button takes one of them instead of colours of its own. */
 .f label {
   display: block;

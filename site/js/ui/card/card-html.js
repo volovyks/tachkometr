@@ -24,6 +24,7 @@ import { fuelName, modelName, modelYearName, modificationText, versionText } fro
 import { rangesText } from "../range.js";
 import { DASH, escapeHtml, MINUS, plainNumber, roundTo, yearsText } from "../text.js";
 import { tagEditor } from "./tags.js";
+import { cardSection } from "./sections.js";
 import { versionPicker } from "./version-picker.js";
 
 const TENTH = 0.1;
@@ -129,7 +130,7 @@ function costHtml(car) {
   const lpg = lpgText(car);
   const note = car.note || priceSourceText(car);
   return (
-    `<h4>Скільки коштує${helpButton("total")}</h4><div class="rbar">${bar}</div>` +
+    `<div class="rbar">${bar}</div>` +
     PART_GROUPS.map((group) => partGroup(group, car)).join("") +
     (lpg && `<p class="gborow"><strong>ГБО${helpButton("gbo")}</strong> ${lpg}</p>`) +
     (note && `<p class="notes">${escapeHtml(note)}</p>`)
@@ -257,20 +258,24 @@ function similarHtml(car) {
   const cars = similarCars(car, state.cars, SIMILAR_CARS);
   if (!cars.length) return "";
   return (
-    '<h4>Схожі авто</h4><p class="sub simsub">Той самий тип кузова, близькі за ціною, розміром і потужністю.</p>' +
+    '<p class="sub simsub">Той самий тип кузова, близькі за ціною, розміром і потужністю.</p>' +
     `<ul class="list simlist">${cars.map(similarRow).join("")}</ul>`
   );
 }
 
 // ---- the whole card ----
 
+const specsHtml = (car) =>
+  `<ul class="specs">${specRows(car).map(specRow).join("")}</ul><p class="links">${linksHtml(car)}</p>`;
+
 export function cardHtml(car) {
+  const similar = similarHtml(car);
   return (
-    `${headingHtml(car)}<div class="dtcols">` +
-    `<div class="dtl">${versionPicker(car)}<div class="resrow">${totalHtml(car)}${actionsHtml(car)}</div></div>` +
-    `<div class="dtr"><h4 class="dtcar">Авто</h4><ul class="specs dtcar">${specRows(car).map(specRow).join("")}</ul>` +
-    `<p class="links dtcar">${linksHtml(car)}</p>${costHtml(car)}</div></div>` +
-    similarHtml(car) +
+    // first choose a version, then add it: the buttons go under the picker
+    `${headingHtml(car)}<div class="dtl">${totalHtml(car)}${versionPicker(car)}${actionsHtml(car)}</div>` +
+    cardSection({ name: "cost", image: "wallet", title: "Скільки коштує", help: helpButton("total") }, costHtml(car)) +
+    cardSection({ name: "specs", image: "table", title: "Характеристики" }, specsHtml(car)) +
+    (similar && cardSection({ name: "similar", image: "car", title: "Схожі авто" }, similar)) +
     tagEditor(car)
   );
 }

@@ -24,7 +24,7 @@ The site is light: white panels on a light grey page under a header in the same 
 |---|---|---|
 | Neutral greys, near-black | background, text, numbers, icons of headings, the chosen option | |
 | Sage `--accent` | can be pressed | text or icons that do nothing |
-| Clay `--mark` | look here: a changed setting, a warning, the tour | a button |
+| Clay `--mark` | look here: a warning, the tour | a button |
 | Green `--good` | the cheapest, the best value | decoration |
 | Red `--bad` | a wrong number, erasing | decoration |
 | Green to red silhouettes | the cost of the car among all cars | |

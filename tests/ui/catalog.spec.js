@@ -88,7 +88,7 @@ test.describe("catalog", () => {
     const [mark, line] = await page
       .locator("#carList li.mrow .mst")
       .first()
-      .evaluate((e) => [e.getBoundingClientRect().right, e.closest(".meta").getBoundingClientRect().right]);
+      .evaluate((e) => [e.getBoundingClientRect().right, e.closest(".nm").getBoundingClientRect().right]);
     expect(mark).toBeLessThanOrEqual(line);
     expect(kinds).toEqual(["title", "car", "car", "go", "sep"]);
     await expectNoSideScroll(page);

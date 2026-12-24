@@ -25,13 +25,6 @@
   accent-color: var(--ink);
   cursor: pointer;
 }
-.chkrow.chg span {
-  color: var(--ink);
-  font-weight: 600;
-}
-.chkrow.chg {
-  flex-wrap: wrap;
-}
 .chkrow .defb {
   margin: 0 0 0 0.3rem;
 }
@@ -383,25 +376,6 @@
 .pnote {
   margin-top: 0.8rem;
   font-size: var(--fs-xs);
-}
-.f.chg .field {
-  box-shadow: 0 0 0 2px var(--mark);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mark) 55%, transparent);
-}
-/* a changed segmented choice: the picked pill turns clay instead of a second ring round the whole row */
-.f.chg .segs button[aria-pressed="true"] {
-  background: var(--mark);
-  color: var(--on-accent);
-}
-.f.chg .tgl::before {
-  background: var(--mark);
-}
-.f.chg .segrow .field {
-  box-shadow: none;
-}
-.f.chg > label {
-  color: var(--ink);
-  font-weight: 600;
 }
 .prefs {
   display: flex;
