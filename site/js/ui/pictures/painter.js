@@ -76,7 +76,7 @@ export class Painter {
   siteName(x, y, size) {
     const style = { size, weight: 800 };
     this.text("Тачко", x, y, { ...style, color: token("--brand-strong") });
-    this.text("Метр", x + this.widthOf("Тачко", style), y, { ...style, color: token("--accent") });
+    this.text("Метр", x + this.widthOf("Тачко", style), y, { ...style, color: token("--brand-gold") });
   }
 
   dataUrl() {

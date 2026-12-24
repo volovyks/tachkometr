@@ -1,5 +1,5 @@
 /* Buttons, links, fields, chips, segmented choices, the «?» notes.
-   Buttons come in four looks: outline .btn, light fill .btn.primary, gold fill (.cmpb, .shareb, .tour-go: the one main action on a
+   Buttons come in four looks: outline .btn, solid dark fill .btn.primary, gold fill (.cmpb, .shareb, .tour-go: the one main action on a
    screen), text link .linkb. A new button takes one of them instead of colours of its own. */
 .f label {
   display: block;
@@ -17,7 +17,7 @@
   padding: 0 0.6rem;
 }
 .field:focus-within {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 .field input {
@@ -134,7 +134,7 @@ button {
   border-color: var(--ink);
 }
 .btn.done {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
 }
 .btn.ib {
   display: inline-flex;
@@ -152,7 +152,7 @@ button {
   cursor: pointer;
 }
 .linkb {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .linkb.ib {
   display: inline-flex;
