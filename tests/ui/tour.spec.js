@@ -114,7 +114,7 @@ test.describe("first-visit hints", () => {
     await step(page, 1, "Додайте до порівняння");
     await page.goBack(); // the phone's Back closes the card
     await step(page, 1, "Знайдіть перше авто");
-    await expect(page.locator("#q")).toHaveValue("Passat");
+    await expect(page.locator("#q")).toHaveValue("Octavia");
     await next(page).click();
     await step(page, 1, "Додайте до порівняння");
     await next(page).click();
@@ -133,8 +133,8 @@ test.describe("first-visit hints", () => {
     await next(page).click();
     await step(page, 2, "Знайдіть друге авто");
     await pressAt(page, page.locator("#q"));
-    await page.keyboard.type("Passat");
-    await expect(page.locator("#restList li.mrow").first()).toContainText("Passat");
+    await page.keyboard.type("Octavia");
+    await expect(page.locator("#restList li.mrow").first()).toContainText("Octavia");
     await page.keyboard.press("Enter");
     await step(page, 2, "Додайте й друге");
     await expect(page.locator(".tour #tourD")).toContainText("щойно додали");
