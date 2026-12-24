@@ -129,9 +129,9 @@ button {
   border-color: var(--ink);
 }
 .btn.primary {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 .btn.done {
   border-color: var(--accent);

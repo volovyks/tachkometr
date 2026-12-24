@@ -228,6 +228,9 @@
   flex-wrap: wrap;
   gap: 0.15rem 1rem;
 }
+.rrow .low {
+  color: var(--good);
+}
 .rrow .pr {
   color: var(--ink);
   font-weight: 600;
@@ -523,7 +526,7 @@ svg.hovering .ln.hi {
   stroke-width: 2;
 }
 .ftog > .i.hi {
-  color: var(--accent);
+  color: var(--muted);
   margin-right: 0.5rem;
   width: 1.05em;
   height: 1.05em;

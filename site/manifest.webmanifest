@@ -8,7 +8,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f0f4ed",
+  "background_color": "#f4f5f2",
   "theme_color": "#365c48",
   "categories": ["auto", "finance", "utilities"],
   "icons": [
