@@ -120,6 +120,7 @@ Every script says what it does and how to run it at its top. They can be run fro
 | `set_prices.py`, `fuel_prices.py`, `popularity.py`, `lux_tax_import.py` | prices and laws: [updating-data.md](updating-data.md) |
 | `ria_prices.py`, `ria_catalog.py`, `ria_map.py`, `ria_add_missing.py`, `ria_new_years.py`, `ria_regen.py` | cars from AUTO.RIA: [the catalog](../data/catalog/README.md) |
 | `build_model_pages.js`, `build_rating.js`, `render_og_images.js` | static pages, with the site's own calculation |
+| `render_brand_images.js` | after a change of the logo (`site/favicon.svg`, the same drawing is inline in `index.html`) or the colours: icons and the link preview |
 | `mark_env.py`, `goatcounter_stats.py` | deploys |
 
 Shared modules: `catalog.py` (tables and AUTO.RIA codes), `site_defaults.py` (`defaults.json`), `pricing.py` (price arithmetic), `lux_tax.py`, `lib/` for Node.

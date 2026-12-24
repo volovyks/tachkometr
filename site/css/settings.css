@@ -331,8 +331,8 @@
   flex: none;
 }
 .setbar .btn.armed {
-  border-color: var(--seg-dep);
-  color: var(--seg-dep);
+  border-color: var(--bad);
+  color: var(--bad);
 }
 .segf + .segf {
   margin-top: 1.1rem;
@@ -377,13 +377,16 @@
   font-size: var(--fs-xs);
 }
 .f.chg .field {
-  box-shadow: 0 0 0 2px var(--accent-ink);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-ink) 55%, transparent);
+  box-shadow: 0 0 0 2px var(--mark);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mark) 55%, transparent);
 }
-/* a changed segmented choice: the picked pill turns gold instead of a second ring round the whole row */
+/* a changed segmented choice: the picked pill turns clay instead of a second ring round the whole row */
 .f.chg .segs button[aria-pressed="true"] {
-  background: var(--accent);
+  background: var(--mark);
   color: var(--on-accent);
+}
+.f.chg .tgl::before {
+  background: var(--mark);
 }
 .f.chg .segrow .field {
   box-shadow: none;
@@ -485,7 +488,7 @@ body.howscreen #how > summary .howback {
   align-items: center;
   gap: 0.2rem;
   min-height: var(--tap-md);
-  color: var(--accent-ink);
+  color: var(--accent);
   font-size: var(--fs-sm);
   font-weight: 600;
 }
@@ -504,17 +507,17 @@ body.howscreen #how > :not(summary) {
 /* the warning under a number far above the usual */
 .numwarn {
   margin: 0.35rem 0 0;
-  color: var(--accent-ink);
+  color: var(--mark);
   font-size: var(--fs-sm);
   line-height: 1.35;
 }
 .numbad .field,
 .numbad .field:focus-within {
-  border-color: var(--seg-dep);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--seg-dep) 30%, transparent);
+  border-color: var(--bad);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 30%, transparent);
 }
 .numbad .numwarn {
-  color: var(--seg-dep);
+  color: var(--bad);
 }
 /* the unit is in the field below and in the group name, so the chips fit 320 px */
 #kmSeg .kmt {
@@ -523,8 +526,7 @@ body.howscreen #how > :not(summary) {
 @media (prefers-reduced-motion: reduce) {
   .how p.flash {
     animation: none;
-    background: var(--accent-soft);
-    background: color-mix(in srgb, var(--accent) 25%, transparent);
+    background: var(--mark-soft);
   }
 }
 @media (max-width: 699px) {
@@ -599,8 +601,7 @@ body.howscreen #how > :not(summary) {
 @keyframes howflash {
   0%,
   40% {
-    background: var(--accent-soft);
-    background: color-mix(in srgb, var(--accent) 30%, transparent);
+    background: var(--mark-soft);
   }
   100% {
     background: transparent;

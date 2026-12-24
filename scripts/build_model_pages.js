@@ -153,7 +153,7 @@ function modelPage(model, models) {
   const generationCount = generations.filter((generation) => generation.name).length;
   const versionCount = sum(generations.map(({ versions }) => versions.length));
   const similar = similarModels(model, models);
-  const calculate = `<a class="btn gold" data-app href="${cardAddress(example)}">Порахувати під себе</a>`;
+  const calculate = `<a class="btn main" data-app href="${cardAddress(example)}">Порахувати під себе</a>`;
   return catalogPage({
     title: `${model.name}: ${typical} на місяць утримання · ${monthText(updated)}`,
     description:
@@ -198,7 +198,7 @@ ${notesBlock(generations)}
 <p>${escapeHtml(cheapest.name)} ${cheapest.year} року: ${perMonth(totalOf(cheapest))} на місяць за ціни ${price(cheapest.price)}.</p>
 </section>
 ${similar.length ? `<section><h2>Схожі моделі</h2>${modelList(similar)}</section>` : ""}
-<p><a class="btn gold" data-app href="${cardAddress(example)}">Відкрити ${name} у калькуляторі</a></p>
+<p><a class="btn main" data-app href="${cardAddress(example)}">Відкрити ${name} у калькуляторі</a></p>
 <p class="muted small">Розрахунок для ${km} на рік, ${settings.cityShare}% їзди в місті, володіння ${years}, бензин ${perLitre(settings.fuelPrice)}/л, ОСЦПВ без КАСКО. Дані оновлено ${pricesDay} року.</p>`
   });
 }

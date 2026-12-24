@@ -30,68 +30,67 @@
 }
 :root {
   color-scheme: light;
-  --bg: #f3f4f6;
+  --bg: #f0f4ed;
   --surface: #fff;
-  --ink: #1c2024;
-  --ink-soft: #454d55;
-  --muted: #5a636c;
-  --raised: rgba(20, 24, 28, 0.07); /* a round button over any surface */
-  --backdrop: rgba(20, 24, 28, 0.45); /* the page behind a dialog */
-  --line: #d9dde1;
-  --grid: #e4e7ea;
-  /* gold: --accent only fills and marks; gold text, icons and thin lines on the light page need the darker --accent-ink */
-  --accent: #e9b93a;
-  --accent-ink: #7f5a00;
-  --accent-soft: rgba(233, 185, 58, 0.3);
-  --accent-faint: rgba(233, 185, 58, 0.13);
-  /* data colours: at least 3:1 on the white panels and on the dark header, because the shared pictures are dark */
-  --seg-fuel: #d9742a;
-  --seg-svc: #2f66bf;
-  --seg-run: #7d8791;
-  --seg-dep: #b93a48;
-  --seg-opp: #1a9c8c;
-  --seg-loan: #7d57bd;
+  --ink: #22302a;
+  --ink-soft: #44534b;
+  --muted: #586860;
+  --raised: rgba(34, 48, 42, 0.07); /* a round button over any surface */
+  --backdrop: rgba(24, 38, 31, 0.5); /* the page behind a dialog */
+  --line: #d6dfd2;
+  --grid: #e2e9de;
+  /* sage green: buttons, links, icons and what is chosen; it reads as text on every light surface */
+  --accent: #3d6b52;
+  --accent-soft: rgba(61, 107, 82, 0.24);
+  --accent-faint: rgba(61, 107, 82, 0.09);
+  --on-accent: #fff; /* text on a fill of --accent or --mark */
+  /* clay: what needs a look among the green, that is a changed setting, a warning, the steps of the tour */
+  --mark: #a34f28;
+  --mark-soft: rgba(201, 106, 62, 0.24);
+  /* data colours: at least 3:1 on the white panels; neighbours differ for colour-blind people too */
+  --seg-fuel: #cc7044;
+  --seg-svc: #34654c;
+  --seg-run: #87948b;
+  --seg-dep: #97395a;
+  --seg-opp: #a38432;
+  --seg-loan: #4f7ba0;
   /* fuels are also written as text, so at least 4.5:1 */
-  --f-petrol: #1f6fb5;
-  --f-diesel: #5b636b;
-  --f-hybrid: #1f7a4c;
-  --f-ev: #b45309;
-  --f-lpg: #a8456a;
-  --f-phev: #7a52b8;
-  --c1: #2f78ad;
-  --c2: #bd8600;
-  --c3: #a93c28;
-  --c4: #1f9a78;
-  --c5: #8250c4;
-  --c6: #d07420;
-  --c7: #1692b5;
-  --c8: #85851f;
-  --c9: #c94f86;
-  --c10: #3a5fb0;
-  --c11: #8a6414;
-  --c12: #008f8c;
+  --f-petrol: #3a6ea5;
+  --f-diesel: #4d534f;
+  --f-hybrid: #2a7a4e;
+  --f-ev: #ab5320;
+  --f-lpg: #a83e62;
+  --f-phev: #7354a3;
+  --c1: #3a6ea5;
+  --c2: #c96a3e;
+  --c3: #2b6347;
+  --c4: #a38432;
+  --c5: #97395a;
+  --c6: #2a8f95;
+  --c7: #7354a3;
+  --c8: #7a8a2e;
+  --c9: #46568f;
+  --c10: #cf6f9a;
+  --c11: #2f6f78;
+  --c12: #9a5a2a;
   --field: #fff;
-  --field-border: #8b949d;
-  --track: #e4e7ea;
-  --bar: #b9c1c8; /* a bar of a chart that is not the chosen one */
-  --good: #1f7a4c; /* best value in a comparison row */
-  --on-accent: #1b1b1b; /* text on a gold fill */
-  /* the header and the pictures people share stay dark: the gold of the logo needs it */
-  --brand-bg: #14191e;
-  --brand-surface: #232629;
-  --brand-line: #2e3236;
-  --brand-ink: #f4f1e6;
+  --field-border: #87988b;
+  --track: #e0e8dc;
+  --bar: #b9c8b9; /* a bar of a chart that is not the chosen one */
+  --good: #2a7a4e; /* the best value: the cheapest year, the best number in a comparison row */
+  --bad: #a8323f; /* a wrong number, a button that erases */
+  /* the header is dark in the same green, with peach for the name and the open tab */
+  --brand-bg: #365c48;
+  --brand-ink: #f4f7f1;
   --brand-strong: #fff;
-  --brand-muted: #b7c0c8;
-  --brand-faint: #a2abb3;
-  --brand-good: #6db38a;
-  --brand-gold: var(--accent);
-  --brand-outline: rgba(255, 255, 255, 0.28);
-  --brand-hover: rgba(255, 255, 255, 0.06);
-  --split-home: var(--accent);
-  --split-pub: #3f6e9a;
-  --road-city: #6e8597;
-  --road-hwy: #7a9a4e;
+  --brand-muted: #d3e0d6;
+  --brand-accent: #ffcfae;
+  --brand-outline: rgba(255, 255, 255, 0.4);
+  --brand-hover: rgba(255, 255, 255, 0.09);
+  --split-home: #3d6b52;
+  --split-pub: #cc7044;
+  --road-city: #87948b;
+  --road-hwy: #4f7ba0;
   /* radii: small marks, buttons and fields, panels, big cards, pills */
   --r-xs: 4px;
   --r-sm: 6px;
@@ -113,8 +112,8 @@
   --fs-4xl: 1.55rem;
   --fs-5xl: 2rem;
   /* shadows: floating notes and the filter sheet; dialogs and the tour */
-  --shadow-pop: 0 8px 28px rgba(0, 0, 0, 0.18);
-  --shadow-modal: 0 20px 50px rgba(20, 24, 28, 0.35);
+  --shadow-pop: 0 8px 28px rgba(24, 38, 31, 0.18);
+  --shadow-modal: 0 20px 50px rgba(24, 38, 31, 0.35);
   /* the least size of what a finger presses: main controls, ordinary ones, small ones that stand apart */
   --tap-lg: 44px;
   --tap-md: 40px;
@@ -129,5 +128,5 @@
   --z-tour: 200;
   --time-fast: 0.18s; /* hover, press, turning chevrons */
   --control-h: 2.75rem;
-  --focus-ring: 2px solid var(--accent-ink);
+  --focus-ring: 2px solid var(--accent);
 }

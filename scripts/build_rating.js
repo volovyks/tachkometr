@@ -17,7 +17,7 @@ import { counted, dayText, escapeHtml, formatNumber, yearsText } from "../site/j
 import { dollars, hryvniaFormats } from "./lib/formats.js";
 import { htmlPage, SITE_IMAGE } from "./lib/html.js";
 import { totalOf } from "./lib/models.js";
-import { openCatalog, option, readJson, SITE_DIR, siteAddress, writeText } from "./lib/site.js";
+import { openCatalog, option, readJson, readText, SITE_DIR, siteAddress, writeText } from "./lib/site.js";
 
 const OUT = resolve(option("--out", SITE_DIR));
 const BASE = siteAddress();
@@ -135,7 +135,7 @@ const fuelRow = ({ fuel, count, energy, care, depreciation, total }) =>
 
 const budgetText = ({ from, to }) => `${dollars(from)}–${formatNumber(to)}`;
 
-const LOGO = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#2A3843"/><g transform="translate(-1.5 -2)"><path d="M12 44A20 20 0 0 1 25.2 25.2" fill="none" stroke="#5B6875" stroke-width="5.5" stroke-linecap="round"/><path d="M29 24.2A20 20 0 0 1 42 26.7" fill="none" stroke="#E6B422" stroke-width="5.5" stroke-linecap="round"/><circle cx="49.5" cy="34" r="9" fill="#E6B422"/><text x="49.5" y="38.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="700" fill="#1F2A33">₴</text><path d="M32 44L41.5 38.5" stroke="#E6B422" stroke-width="3.6" stroke-linecap="round"/><circle cx="32" cy="44" r="4.6" fill="#E6B422"/><circle cx="32" cy="44" r="1.8" fill="#1F2A33"/></g></svg>`;
+const LOGO = readText("site/favicon.svg").replace("<svg", '<svg aria-hidden="true"');
 const TABS = [
   ["../#browse", "Каталог", `<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>`],
   [
@@ -200,7 +200,7 @@ ${fuels.map(fuelRow).join("\n")}
 
 <div class="box">
 <p><b>У вас інший пробіг чи заряджаєте лише на станціях?</b> Рейтинг рахує для середнього водія. У Каталозі виберіть свій бюджет і впорядкуйте авто за вартістю року: вона враховує ваші налаштування.</p>
-<p><a class="btn gold" href="../#browse">Підібрати під свій бюджет</a></p>
+<p><a class="btn main" href="../#browse">Підібрати під свій бюджет</a></p>
 </div>
 
 <h2 id="how">Як ми рахуємо</h2>
