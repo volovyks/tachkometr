@@ -7,6 +7,15 @@ import { render } from "../view.js";
 const ALL_FOLDED = { radar: 1, cum: 1, star: 1 }; // so that the ranking is the first thing seen
 const savedFolds = () => ({ ...(readStoredJson(STORED.folds) ?? ALL_FOLDED) });
 
+export const isSavedAsFolded = (name) => Boolean(savedFolds()[name]);
+
+export function saveFold(name, isShut) {
+  const folds = savedFolds();
+  if (isShut) folds[name] = 1;
+  else delete folds[name];
+  writeStoredJson(STORED.folds, folds);
+}
+
 const toggleOf = (section) => section.querySelector(".ftog");
 const isFolded = (section) => section.classList.contains("shut");
 
@@ -17,12 +26,8 @@ function setFolded(section, isShut) {
 
 function toggleSection(section) {
   const isShut = !isFolded(section);
-  const { fold: name } = toggleOf(section).dataset;
-  const folds = savedFolds();
-  if (isShut) folds[name] = 1;
-  else delete folds[name];
   setFolded(section, isShut);
-  writeStoredJson(STORED.folds, folds);
+  saveFold(toggleOf(section).dataset.fold, isShut);
   render(); // charts measure their width, so they are drawn once they are seen
 }
 
@@ -36,9 +41,8 @@ function foldFromEnd(section) {
 }
 
 export function initFolds() {
-  const folds = savedFolds();
   for (const section of $("vizArea").querySelectorAll(".fold")) {
-    setFolded(section, Boolean(folds[toggleOf(section).dataset.fold]));
+    setFolded(section, isSavedAsFolded(toggleOf(section).dataset.fold));
     // the whole heading folds the section, not only its words
     section.querySelector("h2").addEventListener("click", ({ target }) => {
       if (!target.closest(".hq")) toggleSection(section);

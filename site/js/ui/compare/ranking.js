@@ -23,7 +23,9 @@ function rowHtml(car, { lowest, highest }) {
   const { total, perKm } = cost;
   const extra = total - lowest;
   const difference =
-    extra < SMALLEST_DIFFERENCE ? "Найдешевше" : `+${periodMoney(extra)}${perPeriodSuffix()} до найдешевшого`;
+    extra < SMALLEST_DIFFERENCE
+      ? '<b class="low">Найдешевше</b>'
+      : `+${periodMoney(extra)}${perPeriodSuffix()} до найдешевшого`;
   const bar = costBar(cost, (_, text) => `${fullName(car)}\n${text}`);
   return (
     `<button type="button" class="rrow${car.id === state.carId ? " editing" : ""}" data-edit="${escapeHtml(car.id)}">` +

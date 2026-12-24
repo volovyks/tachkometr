@@ -27,7 +27,7 @@ export function tagEditor({ tags }) {
     });
   const placeholder = tags.length ? "Ще тег…" : "напр. тест-драйв, замала";
   return (
-    `<div class="f dttags"><label for="${FIELD_ID}">Ваші теги <span class="muted thint">— Enter або кома, щоб додати</span></label>` +
+    `<div class="f dttags dtsec"><label for="${FIELD_ID}">Ваші теги <span class="muted thint">— Enter або кома, щоб додати</span></label>` +
     `<div class="tagbox" id="tagBox">${removable.join("")}<input id="${FIELD_ID}" type="text" autocomplete="off" enterkeyhint="done" aria-label="Додати тег" placeholder="${placeholder}"></div>` +
     `${suggestions.length ? `<div class="tagsugg">Ваші теги: ${suggestions.join("")}</div>` : ""}</div>`
   );

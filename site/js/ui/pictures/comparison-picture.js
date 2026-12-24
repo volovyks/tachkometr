@@ -34,9 +34,7 @@ const NAME_GAP = 30; // between the name and the sum
 const SMALLEST_DIFFERENCE = 0.5; // dollars a year
 
 function styles(scale) {
-  const [strong, ink, muted, accent, good] = ["--brand-strong", "--brand-ink", "--muted", "--accent", "--good"].map(
-    token
-  );
+  const [strong, ink, muted, accent, good] = ["--ink", "--ink", "--muted", "--mark", "--good"].map(token);
   return {
     slogan: { size: 28, weight: 500, color: muted },
     title: { size: 52, weight: 800, color: strong },

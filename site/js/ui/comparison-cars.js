@@ -42,7 +42,7 @@ export function toggleKeepingPlace(car) {
 
 const SWING_ANGLES = [0, -75, -40, 18, -8, 4, 0];
 const SWING_TIME = 750; // ms
-const NEEDLE_CENTER = "32 44"; // as in the logo in index.html
+const NEEDLE_CENTER = "32 37"; // as in the logo in index.html
 let isSwinging = false;
 
 function angleAt(time) {

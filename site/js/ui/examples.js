@@ -110,6 +110,7 @@ function valueTexts(current, example) {
     scrapValue: money(current.scrapValue),
     depositPct: plainNumber(current.depositPct),
     lostIncome: money(example.lostIncome),
+    lostIncomeInAll: money(example.lostIncomeInAll),
     buying: money(current.buyingCost),
     buyingEv: money(current.buyingCostEv),
     pensionLevyPct: `${levy.at(0)}–${levy.at(-1)}`,

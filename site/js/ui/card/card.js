@@ -11,6 +11,7 @@ import { shareCar } from "../pictures/share-car.js";
 import { currentTab } from "../tabs.js";
 import { onRender, render } from "../view.js";
 import { cardHtml } from "./card-html.js";
+import { initSections } from "./sections.js";
 import { initTags } from "./tags.js";
 import { pickedVersion } from "./version-picker.js";
 
@@ -159,6 +160,7 @@ function pickVersionFrom(button) {
 
 export function initCard() {
   initTags();
+  initSections(dialog);
   onRender(() => isCardOpen() && drawCard());
   dialog.addEventListener("scroll", showNameInStrip, { passive: true });
   dialog.addEventListener("close", leaveStep);

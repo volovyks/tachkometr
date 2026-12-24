@@ -29,10 +29,10 @@ const [TOKENS] = readText("site/css/tokens.css").match(/:root \{[^}]*\}/);
 const STYLE = `${TOKENS}
 * { margin: 0; box-sizing: border-box; }
 body { position: relative; width: ${SIZE.width}px; height: ${SIZE.height}px; padding: 56px 64px; overflow: hidden;
-  background: var(--brand-bg); color: var(--brand-ink); font-family: "DejaVu Sans", "Liberation Sans", sans-serif; }
+  background: var(--bg); color: var(--ink); font-family: "DejaVu Sans", "Liberation Sans", sans-serif; }
 .edge { position: absolute; inset: 0 auto 0 0; width: 10px; background: var(--accent); }
 .logo { font-weight: 800; font-size: 34px; letter-spacing: 0.3px; }
-.logo b, .cost b { color: var(--accent); }
+.logo b { color: var(--mark); }
 .slogan { position: absolute; right: 64px; top: 60px; font-size: 24px; }
 .slogan, .years, .year-cost { color: var(--muted); }
 h1 { margin-top: 54px; font-weight: 800; line-height: 1.05; }

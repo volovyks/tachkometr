@@ -35,7 +35,7 @@ body::before {
   inset: 0 0 auto;
   height: env(safe-area-inset-top, 0px);
   z-index: var(--z-header);
-  background: var(--bg);
+  background: var(--brand-bg); /* under the clock of a phone, one piece with the header */
 }
 /* one visible focus ring everywhere */
 :focus-visible {
@@ -68,7 +68,7 @@ h2 .hq {
   vertical-align: 0.25em;
 }
 h2 > .i.hi {
-  color: var(--accent);
+  color: var(--muted);
   margin-right: 0.5rem;
   width: 1.05em;
   height: 1.05em;

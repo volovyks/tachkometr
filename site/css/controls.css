@@ -1,5 +1,5 @@
 /* Buttons, links, fields, chips, segmented choices, the «?» notes.
-   Buttons come in four looks: outline .btn, light fill .btn.primary, gold fill (.cmpb, .shareb, .tour-go: the one main action on a
+   Buttons come in three looks: outline .btn, green fill (.btn.primary, .cmpb, .shareb, .tour-go: the one main action on a
    screen), text link .linkb. A new button takes one of them instead of colours of its own. */
 .f label {
   display: block;
@@ -129,9 +129,9 @@ button {
   border-color: var(--ink);
 }
 .btn.primary {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 .btn.done {
   border-color: var(--accent);
@@ -153,6 +153,7 @@ button {
 }
 .linkb {
   color: var(--accent);
+  text-align: left;
 }
 .linkb.ib {
   display: inline-flex;
@@ -271,6 +272,14 @@ button {
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
+}
+/* a phone paints the touched place for a moment, and here the choice itself moves there: once is enough */
+.segs button,
+.tgl button,
+.chips button,
+.chkrow,
+input[type="range"] {
+  -webkit-tap-highlight-color: transparent;
 }
 .tgl {
   position: relative;

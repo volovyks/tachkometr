@@ -103,9 +103,11 @@
   white-space: nowrap;
   font-weight: 700;
   font-size: var(--fs-md);
+  text-align: right;
 }
 .list .row .nm > .cicon {
   width: 44px !important;
+  margin-left: -2px; /* the empty edge of the drawing: the car stands on the same line as the text under it */
 }
 .list .price small {
   display: block;
@@ -155,15 +157,53 @@
 .list li.mrow .row::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 0 -0.5rem;
+  border-radius: var(--r-sm);
+}
+/* the ring goes around the whole row too, not around its left part */
+.list li.mrow .row:focus-visible {
+  outline: none;
+}
+.list li.mrow .row:focus-visible::after {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+  z-index: 1;
 }
 .list li.mrow .price {
   pointer-events: none;
+}
+/* «у порівнянні» right after the model's name; a long name gives way to it, so the sign is never cut off */
+.row .nmt.marked {
+  display: inline-block;
+  max-width: calc(100% - 44px - 8.5rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.mst {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.45rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: var(--r-pill);
+  background: var(--track);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  vertical-align: text-bottom;
+}
+.mst .i {
+  width: 1.2em;
+  height: 1.2em;
 }
 /* second line of a model: years, body and fuels, without a cut-off word */
 .list .row .meta .cla {
   display: none;
 }
+.list .row .meta .fmany > i,
 .list .row .meta .fmany .fnm,
 .list .row .meta .fmany .fsep {
   position: absolute;
@@ -172,6 +212,9 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+.list .row .meta .fmany {
+  margin-left: 0.4rem;
 }
 .list .row .meta .fmany .fu {
   margin-right: 0.15rem;
@@ -223,14 +266,10 @@
   background: transparent;
   border: 0;
   color: var(--ink);
-  padding: 0.25rem 0.4rem;
+  padding: 0.25rem 0.4rem 0.25rem 0;
   border-radius: var(--r-sm);
   cursor: pointer;
   min-width: 0;
-}
-.row.editing {
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
 }
 .row .dot {
   width: 10px;
@@ -307,9 +346,6 @@
   outline-offset: 2px;
   border-radius: var(--r-xs);
 }
-#listHint {
-  margin: 0 0 0.6rem;
-}
 .sortrow {
   display: flex;
   flex-wrap: wrap;
@@ -326,7 +362,14 @@
   color: var(--ink);
   border: 1px solid var(--field-border);
   border-radius: var(--r-sm);
-  padding: 0.25rem 0.5rem;
+  padding: 0.25rem 1.7rem 0.25rem 0.5rem;
+  /* our own arrow with its own place: a phone's built-in one can cover the end of a long word */
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2344534b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.45rem center;
+  background-size: 1rem;
 }
 .bhead {
   display: flex;
@@ -417,11 +460,11 @@
   align-items: center;
   gap: 0.35rem;
 }
-/* the cars chosen for the comparison: a panel like the others on the site, told apart by a gold edge. Its last row is the
+/* the cars chosen for the comparison: a panel like the others on the site, told apart by a darker edge. Its last row is the
    button to «Порівняння»: the same width and the same lines as the cars above it */
 .picked {
   margin: 0.4rem 0 1rem;
-  border: 1px solid var(--accent-soft);
+  border: 1px solid var(--field-border);
   border-radius: var(--r-lg);
   background: var(--surface);
   overflow: hidden;
@@ -436,7 +479,7 @@
   font-weight: 650;
 }
 .picked h3 .i {
-  color: var(--accent);
+  color: var(--muted);
 }
 .picked h3 b {
   color: var(--muted);
@@ -447,7 +490,7 @@
 }
 .picked .list li {
   grid-template-columns: minmax(0, 1fr) auto auto;
-  padding: 0.3rem 0.4rem;
+  padding: 0.3rem 0.4rem 0.3rem 0.8rem;
 }
 .lgo {
   display: flex;
@@ -478,9 +521,6 @@
 .sbar {
   display: block;
 }
-.qhelp {
-  display: none;
-}
 .fdot {
   display: inline-block;
   width: 0.5rem;
@@ -507,8 +547,11 @@
 }
 @media (hover: hover) {
   /* only where there is a mouse: on a touch screen :hover sticks to the last tapped item */
-  .row:hover {
+  .list li:not(.lsep):hover {
     background: var(--surface);
+    box-shadow:
+      -0.5rem 0 0 var(--surface),
+      0.5rem 0 0 var(--surface);
   }
   .rmx:hover {
     background: var(--track);
@@ -637,8 +680,13 @@
     display: none;
   }
   /* a little wider than the list, so its rows line up with the models below and the names keep their room */
+  /* a wider box with narrow edges: the heading and the cars stay on the left line of the page */
   .picked {
     margin-inline: -0.45rem;
+  }
+  .picked h3,
+  .picked .list li {
+    padding-left: calc(0.45rem - 1px);
   }
   .fdone {
     position: sticky;
@@ -728,11 +776,8 @@
   .list li:not(.starred) .row .dot {
     display: none;
   }
-  .list .price {
-    text-align: right;
-  }
   .row {
-    padding: 0.25rem 0.2rem;
+    padding: 0.25rem 0.2rem 0.25rem 0;
     gap: 0.4rem;
   }
   .row .nm {
@@ -743,6 +788,17 @@
   .row .nm .utag {
     font-size: var(--fs-2xs);
     padding: 0 0.4rem;
+  }
+  /* no room for the words next to the sum: the scales alone, the same as in the heading «У порівнянні» above */
+  .row .nmt.marked {
+    max-width: calc(100% - 44px - 3.4rem);
+  }
+  .mst .mstt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   /* list rows: two lines of description instead of one cut short */
   .row .meta {
@@ -758,7 +814,7 @@
   .bhead {
     border-top: 0;
     padding-top: 0;
-    margin-top: 0.2rem;
+    margin: 0.2rem 0 0.5rem;
     flex-wrap: nowrap;
     align-items: center;
   }
@@ -776,41 +832,14 @@
   }
   .bsort {
     margin: 0 0 0 auto;
+    flex: none;
     gap: 0.3rem;
   }
   .bsort .slbl {
     display: none;
   }
-  .qhelp {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    width: 28px;
-    height: 28px;
-    border: 1px solid var(--field-border);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--muted);
-    font: inherit;
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .qhelp[aria-expanded="true"] {
-    border-color: var(--accent);
-    color: var(--ink);
-  }
   #pane-browse {
     padding-top: 0.2rem;
-  }
-  .lhint {
-    display: none;
-    font-size: var(--fs-sm);
-    margin-top: 0.4rem !important;
-  }
-  body.hintopen .lhint {
-    display: block;
   }
 }
 @media (max-width: 699px) and (pointer: coarse) {
@@ -823,14 +852,13 @@
     min-height: var(--tap-lg);
     font-size: 16px;
     padding-left: 0.6rem;
-    padding-right: 0.3rem;
+  }
+  /* a menu keeps the focus after a choice, and a phone would leave the keyboard ring around it */
+  .bsort select:focus-visible {
+    outline: none;
   }
   #showMore {
     min-height: var(--tap-lg);
-  }
-  .qhelp {
-    width: var(--tap-md);
-    height: var(--tap-md);
   }
 }
 @media (min-width: 700px) {

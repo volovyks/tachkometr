@@ -17,7 +17,7 @@ export class Painter {
     this.canvas = Object.assign(document.createElement("canvas"), PICTURE);
     this.context = this.canvas.getContext("2d");
     this.context.textBaseline = "alphabetic";
-    this.rect(0, 0, PICTURE.width, PICTURE.height, token("--brand-bg"));
+    this.rect(0, 0, PICTURE.width, PICTURE.height, token("--bg"));
   }
 
   #setFont({ size, weight = 400 }) {
@@ -72,11 +72,11 @@ export class Painter {
     this.context.fill();
   }
 
-  /** The name of the site as in its logo: «Тачко» white, «Метр» gold. */
+  /** The name of the site as in its logo: «Тачко» dark, «Метр» in clay. */
   siteName(x, y, size) {
     const style = { size, weight: 800 };
-    this.text("Тачко", x, y, { ...style, color: token("--brand-strong") });
-    this.text("Метр", x + this.widthOf("Тачко", style), y, { ...style, color: token("--accent") });
+    this.text("Тачко", x, y, { ...style, color: token("--ink") });
+    this.text("Метр", x + this.widthOf("Тачко", style), y, { ...style, color: token("--mark") });
   }
 
   dataUrl() {

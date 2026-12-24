@@ -57,7 +57,6 @@ function usualText(key) {
 
 function drawReturnButton(box, key) {
   const isChanged = !isUsual(key);
-  box.classList.toggle("chg", isChanged);
   let button = box.querySelector(".defb");
   if (!isChanged) return button?.remove();
   if (!button) {

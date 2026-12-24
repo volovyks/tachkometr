@@ -88,7 +88,7 @@ test.describe("catalog", () => {
     const [mark, line] = await page
       .locator("#carList li.mrow .mst")
       .first()
-      .evaluate((e) => [e.getBoundingClientRect().right, e.closest(".meta").getBoundingClientRect().right]);
+      .evaluate((e) => [e.getBoundingClientRect().right, e.closest(".nm").getBoundingClientRect().right]);
     expect(mark).toBeLessThanOrEqual(line);
     expect(kinds).toEqual(["title", "car", "car", "go", "sep"]);
     await expectNoSideScroll(page);
@@ -235,6 +235,19 @@ test.describe("catalog", () => {
     await page.locator("#showMore").click();
     await expect.poll(() => rows(page).count()).toBeGreaterThan(n0);
   });
+});
+
+test("the rows stand on the left line of the heading, and an opened car leaves no box in the list", async ({
+  page
+}) => {
+  await openApp(page);
+  const row = page.locator("#restList li.mrow .row").first();
+  await row.click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#details")).toBeHidden();
+  const left = async (locator) => (await locator.boundingBox()).x;
+  expect(await left(row.locator(".meta"))).toBeCloseTo(await left(page.locator("#restHead")), 0);
+  await expect(row).toHaveCSS("box-shadow", "none");
 });
 
 test("a model row is two lines, and the list starts in the top half of the screen", async ({ page }) => {

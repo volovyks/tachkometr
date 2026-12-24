@@ -17,12 +17,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-tour);
-  font-size: var(--fs-base); /* the tips are a light card on the dark site, so the eye finds them at once */
-  --tip-bg: var(--brand-ink);
-  --tip-ink: #1b1d20;
-  --tip-muted: #4a5158;
-  --tip-line: #d6d1c2;
-  --tip-gold: #8a6300; /* gold text that stays readable on the light card */
+  font-size: var(--fs-base);
 }
 .tour.spot .tour-dim {
   background: transparent;
@@ -35,12 +30,12 @@
 }
 .tour p {
   margin: 0;
-  color: var(--tip-muted);
+  color: var(--ink-soft);
   font-size: var(--fs-md);
   line-height: 1.42;
 }
 .tour p b {
-  color: var(--tip-ink);
+  color: var(--ink);
 }
 /* the tour waits for the page (a car being added, a search): its buttons rest */
 .tour.wait .tour-nav {
@@ -50,7 +45,7 @@
 .tour-dim {
   position: fixed;
   inset: 0;
-  background: rgba(4, 5, 6, 0.65);
+  background: rgba(20, 34, 27, 0.65);
 }
 .tour-mask {
   position: fixed;
@@ -60,21 +55,21 @@
   pointer-events: none;
 }
 .tour-mask path {
-  fill: rgba(4, 5, 6, 0.55);
+  fill: rgba(20, 34, 27, 0.6);
   fill-rule: evenodd;
 }
 .tour-ring {
   position: fixed;
   border-radius: var(--r-xl);
-  box-shadow: 0 0 0 3px var(--accent);
+  box-shadow: 0 0 0 3px var(--brand-accent);
   pointer-events: none;
 }
 .tour-tip {
   position: fixed;
-  background: var(--tip-bg);
-  color: var(--tip-ink);
-  border: 1px solid var(--tip-bg);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--surface);
+  box-shadow: var(--shadow-modal);
   width: 340px;
   max-width: calc(100vw - 24px);
   border-radius: var(--r-xl);
@@ -86,9 +81,9 @@
   left: var(--ax, 40px);
   width: 14px;
   height: 14px;
-  background: var(--tip-bg);
-  border-left: 1px solid var(--tip-bg);
-  border-top: 1px solid var(--tip-bg);
+  background: var(--surface);
+  border-left: 1px solid var(--surface);
+  border-top: 1px solid var(--surface);
 }
 .tour-tip.below::before {
   top: -8px;
@@ -103,9 +98,9 @@
 }
 .tour-hi {
   position: fixed;
-  background: var(--tip-bg);
-  color: var(--tip-ink);
-  border: 1px solid var(--tip-bg);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--surface);
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
@@ -127,7 +122,7 @@
   letter-spacing: -0.015em;
 }
 .tour-hi h2 b {
-  color: var(--tip-gold);
+  color: var(--mark);
   font-weight: inherit;
 }
 .tour-hi p {
@@ -148,7 +143,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--tip-gold);
+  color: var(--mark);
   font-weight: 700;
   font-size: var(--fs-xs);
   letter-spacing: 0.06em;
@@ -162,10 +157,10 @@
   width: 18px;
   height: 4px;
   border-radius: var(--r-xs);
-  background: var(--tip-line);
+  background: var(--line);
 }
 .tour-bars i.on {
-  background: var(--tip-gold);
+  background: var(--mark);
 }
 /* the sums before and after a changed setting, one car per line */
 .tour-diff {
@@ -174,7 +169,7 @@
   gap: 0.15rem 0.7rem;
   margin: 0.4rem 0;
   padding: 0.4rem 0;
-  border-block: 1px solid var(--tip-line);
+  border-block: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
 }
 .tour-nav {
@@ -199,13 +194,13 @@
   padding: 0.4rem 0;
   background: none;
   border: 0;
-  color: var(--tip-muted);
+  color: var(--ink-soft);
   font: inherit;
   font-size: var(--fs-md);
   cursor: pointer;
 }
 .tour-skip:hover {
-  color: var(--tip-ink);
+  color: var(--ink);
 }
 .tour-back {
   min-height: var(--tap-md);
@@ -214,8 +209,8 @@
   cursor: pointer;
   white-space: nowrap;
   background: transparent;
-  color: var(--tip-ink);
-  border: 1px solid #bdb7a7;
+  color: var(--ink);
+  border: 1px solid var(--field-border);
   font-weight: 600;
   padding: 0.55rem 0.9rem;
 }

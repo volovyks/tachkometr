@@ -91,9 +91,14 @@ button.fbtab {
   line-height: inherit;
 }
 .brand {
+  --focus-ring: 2px solid var(--brand-accent);
   background: var(--brand-bg);
   color: var(--brand-ink);
-  border-bottom: 3px solid var(--brand-gold);
+  border-bottom: 3px solid var(--brand-accent);
+}
+.brand .badge {
+  background: var(--brand-accent);
+  color: var(--ink);
 }
 .brand .logo {
   width: 58px;
@@ -111,12 +116,12 @@ button.fbtab {
   color: var(--brand-strong);
 }
 .brand h1 b {
-  color: var(--brand-gold);
+  color: var(--brand-accent);
   font-weight: inherit;
 }
 .brand .slogan {
   margin: 0.3rem 0 0;
-  color: var(--brand-gold);
+  color: var(--brand-accent);
   font-weight: 600;
   font-size: var(--fs-base);
 }
@@ -135,19 +140,6 @@ button.fbtab {
 }
 .brand-end {
   gap: 0.5rem;
-}
-/* at the start of the second line: after a long name it would be cut off together with the name */
-.mst {
-  display: inline-block;
-  margin-right: 0.35rem;
-  font-size: var(--fs-xs);
-  font-weight: 650;
-  color: var(--accent);
-  vertical-align: middle;
-}
-.mst .i {
-  width: 1.4em;
-  height: 1.4em;
 }
 .brand-home {
   display: flex;
@@ -169,9 +161,9 @@ button.fbtab {
   color: var(--muted);
   font-size: var(--fs-xs);
   line-height: 1.5;
-  opacity: 0.85;
 }
 .insthint {
+  --focus-ring: 2px solid var(--accent);
   position: absolute;
   z-index: var(--z-note);
   top: calc(100% + 0.5rem);
@@ -224,7 +216,12 @@ button.fbtab {
   }
 }
 @media (max-width: 699px) {
+  .brand .badge {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
   .tabs {
+    --focus-ring: 2px solid var(--accent); /* here the bar is light, not a part of the dark header */
     position: fixed;
     top: auto;
     bottom: 0;
@@ -372,7 +369,7 @@ button.fbtab {
   }
   .brand .tabs button[aria-selected="true"] {
     color: var(--brand-strong);
-    border-bottom-color: var(--brand-gold);
+    border-bottom-color: var(--brand-accent);
     background: transparent;
   }
   .brand .fbtab {

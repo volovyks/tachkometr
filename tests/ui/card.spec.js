@@ -24,13 +24,7 @@ const closeBtn = (page) => page.locator("#details [data-dt-close]:visible").firs
 test.describe("model card", () => {
   test("opens from a list row and shows the name, the cost and the version choice", async ({ page }) => {
     await openApp(page);
-    const name = (
-      await page
-        .locator("#carList li.mrow .row")
-        .first()
-        .locator(".nm")
-        .evaluate((e) => [...e.childNodes].find((n) => n.nodeType === 3).textContent)
-    ).trim();
+    const name = (await page.locator("#carList li.mrow .row").first().locator(".nmt").textContent()).trim();
     const dlg = await openCard(page);
     await expect(page).toHaveURL(/#car=/);
     await expect(title(page)).toContainText(name);
@@ -214,7 +208,7 @@ test.describe("model card", () => {
           const r = el.getBoundingClientRect();
           return { x: r.x, y: r.y - d.getBoundingClientRect().y + d.scrollTop, w: r.width, h: r.height };
         };
-        return { btn: at(d.querySelector(".cmpb")), next: at(d.querySelector(".dtl > :not(.resrow)")) };
+        return { btn: at(d.querySelector(".cmpb")), next: at(d.querySelector(".vpicker")) };
       });
     const before = await places();
     await btn.click();
@@ -247,6 +241,21 @@ test.describe("model card", () => {
     );
   });
 
+  test("the parts of the card fold under their headings, and what is folded stays so in the next car", async ({
+    page
+  }) => {
+    await openApp(page);
+    const dlg = await openCard(page, "Octavia");
+    const part = (name) => dlg.locator(`[data-section="${name}"]`);
+    for (const name of ["cost", "specs", "similar"]) await expect(part(name)).toHaveAttribute("open", "");
+    await part("specs").locator("summary").click();
+    await expect(part("specs").locator(".specs")).toBeHidden();
+    await part("similar").locator(".row").first().click();
+    await expect(title(page)).not.toContainText("Octavia");
+    await expect(part("specs")).not.toHaveAttribute("open", "");
+    await expect(part("cost")).toHaveAttribute("open", "");
+  });
+
   test("«Схожі авто» open another model in the same card", async ({ page }) => {
     await openApp(page);
     await openCard(page, "Octavia");
@@ -258,29 +267,25 @@ test.describe("model card", () => {
     await expect(title(page)).not.toContainText("Octavia");
   });
 
-  test("the price and «Додати до порівняння» sit above the version choice, and the choice is folded", async ({
+  test("the price is above the version choice, «Додати до порівняння» and «Поділитися» are under it, and the choice is folded", async ({
     page
   }) => {
     await openApp(page);
     const dlg = await openCard(page, "Octavia");
-    const price = await dlg.locator(".resrow").boundingBox();
+    const price = await dlg.locator(".resn").boundingBox();
     const pick = await dlg.locator(".vpicker").boundingBox();
+    const share = await dlg.locator(".shareb").boundingBox();
     expect(price.y).toBeLessThan(pick.y);
+    expect(share.y).toBeGreaterThanOrEqual(pick.y + pick.height);
     await expect(dlg.locator(".cmpb")).toBeInViewport();
     await expect(dlg.locator('details.vsel:has([data-pick="modification"])')).not.toHaveAttribute("open", "");
     await expect(dlg.locator('details.vsel:has([data-pick="modification"]) summary')).toContainText("Модифікація");
   });
 
-  test("the cost under the chosen year is the headline cost, per month and per year", async ({ page }) => {
+  test("the version choice does not repeat the cost and the price of the chosen year", async ({ page }) => {
     await openApp(page, { hash: "#car=octavia" });
-    for (const period of ["month", "year"]) {
-      await page.evaluate((p) => document.querySelector(`[data-period="${p}"]`).click(), period);
-      const words = period === "month" ? "на місяць" : "на рік";
-      const em = await page.locator('#details [data-pick="year"][aria-pressed="true"] em').textContent();
-      expect(em).toContain("тис. грн " + words);
-      const text = await page.locator("#details").innerText();
-      const head = text.match(new RegExp("\\n([\\d\\u00A0 ]+)\\sгрн\\s+" + words))[1].replace(/\D/g, "");
-      expect(Math.abs(parseFloat(em.replace(",", ".")) * 1000 - +head)).toBeLessThan(period === "year" ? 501 : 51);
-    }
+    const cost = (await page.locator("#details .resn .big").innerText()).match(/[\d\u00A0 ]+/)[0].trim();
+    await expect(page.locator("#details .yrow")).toBeVisible();
+    await expect(page.locator("#details .vpicker .years")).not.toContainText(cost);
   });
 });

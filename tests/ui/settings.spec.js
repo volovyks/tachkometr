@@ -23,20 +23,22 @@ test.describe("settings", () => {
   test("open without horizontal scrolling and with default values", async ({ page }) => {
     await openApp(page, { hash: "#settings" });
     await expect(page.locator("#tab-settings")).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("#pane-settings .chg")).toHaveCount(0);
+    await expect(page.locator("#pane-settings .defb")).toHaveCount(0);
     await expect(page.locator("#km")).not.toHaveValue("");
     await expect(page.locator("#fuelPrice")).not.toHaveValue("");
     await expectNoSideScroll(page);
   });
 
-  test("own mileage changes the cost, is marked as changed and returns to the default", async ({ page, hasTouch }) => {
+  test("own mileage changes the cost, offers the standard one and returns to the default", async ({
+    page,
+    hasTouch
+  }) => {
     await openApp(page, { storage: savedWith(pickCars(1)), hash: "#compare" });
     const cost0 = await firstCost(page);
     await goTab(page, "settings");
     const km0 = await page.locator("#km").inputValue();
     await page.locator("#km").fill("40000");
     const box = page.locator("#km").locator("xpath=ancestor::div[contains(@class,'f ')][1]");
-    await expect(box).toHaveClass(/\bchg\b/);
     const def = box.locator(".defb");
     await expect(def).toContainText("Стандарт");
     await expect.poll(async () => (await saved(page))?.shared?.km).toBe(40000);
@@ -47,7 +49,7 @@ test.describe("settings", () => {
     if (hasTouch) await def.tap();
     else await def.click();
     await expect(page.locator("#km")).toHaveValue(km0);
-    await expect(box).not.toHaveClass(/\bchg\b/);
+    await expect(box.locator(".defb")).toHaveCount(0);
     await goTab(page, "compare");
     expect(await firstCost(page)).toBe(cost0);
   });
@@ -94,7 +96,7 @@ test.describe("settings", () => {
     await openApp(page, { hash: "#settings" });
     const box = page.locator('.f[data-field="phevEl"]');
     await expect(page.locator("#phevElLbl")).toHaveText("На електриці ≈45%");
-    await expect(box).not.toHaveClass(/\bchg\b/);
+    await expect(box.locator(".defb")).toHaveCount(0);
     await page.locator("#phevEl").fill("0");
     await expect(page.locator("#phevElLbl")).toHaveText("На електриці 0%");
     await expect.poll(async () => (await saved(page))?.shared?.phevEl).toBe(0);
@@ -182,7 +184,7 @@ test.describe("settings", () => {
     await expect(reset).toContainText("Скинуто");
     await expect(page.locator("#km")).not.toHaveValue("25000");
     await expect(page.locator("#tabCount")).toBeHidden();
-    await expect(page.locator("#pane-settings .chg")).toHaveCount(0);
+    await expect(page.locator("#pane-settings .defb")).toHaveCount(0);
   });
 
   test("the «?» button shows an explanation with a link to the calculation", async ({ page }) => {

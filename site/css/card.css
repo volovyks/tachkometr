@@ -37,10 +37,11 @@
   height: 1.1em;
 }
 .cmpb.on {
+  border-color: var(--accent);
   background: transparent;
   color: var(--ink);
 }
-/* a gold ✓ the moment the car is added; a car already in the comparison shows ✕ here, as in the lists */
+/* a green ✓ the moment the car is added; a car already in the comparison shows ✕ here, as in the lists */
 .cmpb.added > .i:first-child {
   stroke: var(--accent);
   stroke-width: 3;
@@ -60,11 +61,55 @@
   user-select: text;
   cursor: text;
 }
-.dt h4 {
-  margin: 0.2rem 0 0.4rem;
-  font-size: var(--fs-sm);
-  font-weight: 600;
+/* a part of the card: a white panel with its own heading, the same as the sections of the comparison */
+.dtsec {
+  margin-top: 0.8rem;
+  padding: 0.3rem 1.1rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+}
+.dtsec > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-lg);
+  cursor: pointer;
+  list-style: none;
+}
+.dtsec > summary::-webkit-details-marker {
+  display: none;
+}
+.dtsec[open] > summary {
+  margin-bottom: 0.4rem;
+}
+.dtsec:not([open]):not(.dttags) {
+  padding-bottom: 0.3rem;
+}
+.dt h4,
+.dt .dttags > label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--ink);
+}
+.dt h4 > .i {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
   color: var(--muted);
+}
+.dtsec > summary > .chev {
+  flex: none;
+  margin-left: auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--muted);
+}
+.dtsec[open] > summary > .chev {
+  transform: rotate(180deg);
 }
 .dt .links {
   display: flex;
@@ -249,13 +294,10 @@
   border-radius: var(--r-md);
 }
 .dt .dttags {
-  margin-top: 0.4rem;
+  padding-bottom: 1.1rem;
 }
 .dt .dttags > label {
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--muted);
-  margin: 0.2rem 0 0.4rem;
+  min-height: var(--tap-lg);
 }
 .dt .dttags > label .muted {
   font-weight: 400;
@@ -280,7 +322,7 @@ dialog.details {
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
   padding: 0;
-  background: var(--surface);
+  background: var(--bg);
   color: var(--ink);
   max-width: min(640px, calc(100vw - 2rem));
   width: 100%;
@@ -432,127 +474,64 @@ a.est:hover {
   font-weight: 600;
   color: var(--ink);
 }
-.ychart {
-  margin: 0.1rem 0 0.6rem;
+.years {
+  margin: 0.5rem 0 0.7rem;
 }
-.ychart .lbl {
+.years .lbl {
   display: block;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  margin-bottom: 0.3rem;
-}
-.ychart .lbl small {
-  font-weight: 400;
+  margin-bottom: 0.5rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
-  margin-left: 0.3rem;
 }
-.ychart .lbl .lowk {
-  color: var(--f-hybrid);
-  font-weight: 600;
+.yrow {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.1rem, 1fr));
+  gap: 0.45rem;
 }
-.ybars em {
-  font-style: normal;
-  font-size: var(--fs-2xs);
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.ybars button.low em {
-  color: var(--f-hybrid);
-  font-weight: 700;
-}
-.ybars {
-  height: 8.4rem;
-  display: flex;
-  gap: 3px;
-  align-items: stretch;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.ybars button {
-  flex: 1 1 0;
-  min-width: 1.55rem;
-  max-width: 4rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 2px;
-  background: none;
-  border: 0;
-  padding: 0 0 0.1rem;
-  border-radius: var(--r-sm);
-  cursor: pointer;
+.yrow button {
+  min-height: var(--tap-md);
+  padding: 0;
+  border: 1px solid var(--field-border);
+  border-radius: var(--r-md);
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
-}
-.ybars button:hover {
-  background: var(--bg);
-}
-.ybars .bw {
-  display: block;
-  position: relative;
-  flex: 1 1 auto;
-  width: 100%;
-  min-height: 0;
-}
-.ybars i {
-  position: absolute;
-  left: 15%;
-  right: 15%;
-  bottom: 0;
-  min-height: 4px;
-  border-radius: var(--r-xs) var(--r-xs) 0 0;
-  background: var(--track);
-}
-.ybars small {
-  font-size: var(--fs-2xs);
-  color: var(--muted);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.ybars span {
-  font-size: var(--fs-2xs);
-  font-variant-numeric: tabular-nums;
-}
-.ybars button.low i {
-  background: var(--f-hybrid);
-}
-.ybars button[aria-pressed="true"] {
-  background: var(--bg);
-  box-shadow: inset 0 0 0 1.5px var(--field-border);
-}
-.ybars button[aria-pressed="true"]:not(.low) i {
-  background: var(--ink);
-}
-.ybars button[aria-pressed="true"] span {
-  font-weight: 700;
-}
-.ybars button[aria-pressed="true"] small {
-  color: var(--ink);
+  font-size: var(--fs-base);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-/* the year chart: on a phone the cost under each year is shown only for the picked year and the cheapest one;
-   the others stay in place (and are read by a screen reader) but are not painted, nine near-equal numbers were noise */
-.ybars button:not(.low):not([aria-pressed="true"]) em {
-  color: transparent;
+.yrow button.low {
+  border-color: var(--good);
+  box-shadow: inset 0 0 0 1px var(--good);
+  color: var(--good);
 }
-.resrow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
+.yrow button[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: none;
+  background: var(--ink);
+  color: var(--bg);
+}
+.ylow {
+  margin: 0.55rem 0 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.ylow .low {
+  color: var(--good);
 }
 .resn {
   min-width: 0;
+  margin-bottom: 0.3rem;
 }
-/* «Поділитися» in the car card: the size of «До порівняння» next to it, in the gold outline of a pressed gold button,
+/* «Поділитися» in the car card: the size of «До порівняння» next to it, in the green outline of a pressed main button,
    so it is easy to find without competing with the comparison button */
 .dtacts {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
+  margin-bottom: 1rem;
 }
 .shareb.dtsh {
   min-height: 42px;
@@ -579,9 +558,6 @@ a.est:hover {
 .dtl {
   display: flex;
   flex-direction: column;
-}
-.dtl > .resrow {
-  order: -1;
 }
 .vsel {
   margin: 0 0 0.45rem;
@@ -649,14 +625,6 @@ a.est:hover {
 .vsel > .vpick > .lbl {
   display: none;
 }
-/* what it costs first, the car's data after it */
-.dtr {
-  display: flex;
-  flex-direction: column;
-}
-.dtr > .dtcar {
-  order: 2;
-}
 /* the heading on two lines: model and year, then version and generation */
 #dtTitle .dtsub {
   display: block;
@@ -673,7 +641,7 @@ a.est:hover {
   font-size: 16px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* «Додати до порівняння» → «Додано до порівняння»: the gold drains from the button into the ✓, which jumps, and the
+  /* «Додати до порівняння» → «Додано до порівняння»: the green drains from the button into the ✓, which jumps, and the
    new words rise into place. Done in half of the 0.8 s the card stays open (ADDED_MS in js/main.js), the rest is for reading.
    The card is redrawn on the press, so these are animations from the old look, not transitions */
   .cmpb.added {
@@ -688,10 +656,13 @@ a.est:hover {
 }
 @media (max-width: 699px) {
   .dt {
-    padding: 0 1rem 1.25rem;
+    padding: 0 0.9rem 1.25rem;
   }
   .dt .head {
     align-items: flex-start;
+  }
+  .dtsec {
+    padding-inline: 0.9rem;
   }
   .dt .head .cicon {
     width: 64px;
@@ -738,12 +709,23 @@ a.est:hover {
     font-size: var(--fs-base);
     cursor: pointer;
   }
-  .dtacts {
-    width: 100%;
-  }
   /* one under the other: side by side on a phone, «У порівнянні» would wrap */
+  .dtacts {
+    display: contents;
+  }
   .dtacts > button {
-    width: 100%;
+    margin-bottom: 0.6rem;
+  }
+  /* on a low screen the button waits at the bottom edge until the card is scrolled to its place under the picker */
+  .cmpb {
+    position: sticky;
+    bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
+    z-index: 1;
+    box-shadow: 0 0.6rem 0 var(--bg); /* what scrolls under it does not peek out below */
+  }
+  .cmpb.on,
+  .cmpb.added {
+    background: var(--surface);
   }
   .dtbar {
     display: flex;
@@ -752,8 +734,8 @@ a.est:hover {
     position: sticky;
     top: 0;
     z-index: 2;
-    margin: 0 -1rem 0.9rem;
-    padding: 0.55rem 1rem;
+    margin: 0 -0.9rem 0.9rem;
+    padding: 0.55rem 0.9rem;
     padding-top: calc(0.55rem + env(safe-area-inset-top, 0px));
     background: var(--surface);
     border-bottom: 1px solid var(--line);

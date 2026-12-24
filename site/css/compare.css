@@ -126,7 +126,7 @@
 }
 .shareb .sn {
   font-weight: 500;
-  opacity: 0.7;
+  opacity: 0.9;
   font-size: var(--fs-sm);
 }
 .shareb .sn::before {
@@ -161,6 +161,10 @@
   height: 32px;
   grid-area: rm;
   align-self: start;
+  /* in the corner of the car's own card, on a disc, so that it reads as a button */
+  margin: -0.25rem -0.35rem 0 0;
+  border-radius: 50%;
+  background: var(--track);
 }
 .rrow .nm {
   -webkit-user-select: text;
@@ -176,21 +180,21 @@
   gap: 0.1rem 0.75rem;
   align-items: baseline;
   width: 100%;
-  border: 1px solid transparent;
-  border-radius: var(--r-md);
-  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--bg);
   color: inherit;
   text-align: left;
   cursor: pointer;
   grid-template-columns: minmax(0, 1fr) auto auto;
   grid-template-areas: "name amt rm" "bar bar bar" "diff diff diff";
-  padding: 0.45rem 0.4rem;
+  padding: 0.8rem 0.9rem;
 }
 .rrow:hover {
-  border-color: var(--line);
+  border-color: var(--field-border);
 }
 .rrow.editing {
-  border-color: var(--line);
+  border-color: var(--field-border);
   background: var(--surface);
 }
 .rrow .amt {
@@ -228,6 +232,9 @@
   flex-wrap: wrap;
   gap: 0.15rem 1rem;
 }
+.rrow .low {
+  color: var(--good);
+}
 .rrow .pr {
   color: var(--ink);
   font-weight: 600;
@@ -248,7 +255,7 @@
 }
 .rank {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.6rem;
   margin-top: 0.75rem;
 }
 .legend {
@@ -523,7 +530,7 @@ svg.hovering .ln.hi {
   stroke-width: 2;
 }
 .ftog > .i.hi {
-  color: var(--accent);
+  color: var(--muted);
   margin-right: 0.5rem;
   width: 1.05em;
   height: 1.05em;
@@ -586,7 +593,7 @@ svg.hovering .ln.hi {
   font-weight: 600;
 }
 /* adding a car is an empty place at the end of the list, so it reads as part of the list and needs no explaining.
-   Quiet (no gold), but readable at a glance: light text, a frame lighter than on fields, a faint fill */
+   Quiet (no fill of the main button), but readable at a glance: light text, a frame lighter than on fields, a faint fill */
 .addslot {
   display: flex;
   align-items: center;

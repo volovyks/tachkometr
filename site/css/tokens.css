@@ -29,59 +29,75 @@
     U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 :root {
-  color-scheme: dark;
-  --bg: #1b1d20;
-  --surface: #232629;
-  --ink: #eceeef;
-  --ink-soft: #c3cad1;
-  --muted: #a2abb3;
-  --raised: rgba(255, 255, 255, 0.08); /* a round button over any surface */
-  --backdrop: rgba(20, 24, 28, 0.45); /* the page behind a dialog */
-  --line: #353a3f;
-  --grid: #2e3236;
-  --accent: #e9b93a;
-  --accent-soft: rgba(233, 185, 58, 0.3);
-  --accent-faint: rgba(233, 185, 58, 0.13);
-  --seg-fuel: #e59a4c;
-  --seg-svc: #4f86d6;
-  --seg-run: #b4bac1;
-  --seg-dep: #e0646e;
-  --seg-opp: #7ccb96;
-  --seg-loan: #a58ad6;
-  --f-petrol: #8fb0c9;
-  --f-diesel: #b9b96a;
-  --f-hybrid: #6db38a;
-  --f-ev: #e9b93a;
-  --f-lpg: #d27e9a;
-  --f-phev: #b59be0;
-  --c1: #8fb0c9;
-  --c2: #e9b93a;
-  --c3: #c96e57;
-  --c4: #6db38a;
-  --c5: #a98bd6;
-  --c6: #e0a058;
-  --c7: #5fb3d1;
-  --c8: #b9b96a;
-  --c9: #d27e9a;
-  --c10: #7fa3c4;
-  --c11: #c9b072;
-  --c12: #6fbdbd;
-  --field: #1f2225;
-  --field-border: #434950;
-  --track: #2e3236;
-  --good: #6db38a; /* best value in a comparison row */
-  --on-accent: #1b1b1b; /* text on a gold fill */
-  --brand-bg: #14191e;
-  --brand-ink: #f4f1e6;
+  color-scheme: light;
+  --bg: #f4f5f2;
+  --surface: #fff;
+  --ink: #22302a;
+  --ink-soft: #47504b;
+  --muted: #5a645e;
+  --raised: rgba(34, 48, 42, 0.07); /* a round button over any surface */
+  --backdrop: rgba(24, 38, 31, 0.5); /* the page behind a dialog */
+  --line: #dcdfd9;
+  --grid: #e6e8e3;
+  /* sage green means «press»: buttons, links, the open tab. Text and icons that do nothing are never in it */
+  --accent: #3d6b52;
+  --accent-soft: rgba(61, 107, 82, 0.24);
+  --accent-faint: rgba(61, 107, 82, 0.09);
+  --on-accent: #fff; /* text on a fill of --accent or --mark */
+  /* clay means «look here»: a warning, the steps of the tour */
+  --mark: #a34f28;
+  --mark-soft: rgba(201, 106, 62, 0.24);
+  /* Data colours: at least 3:1 on the white panels, neighbours differ for colour-blind people too. None of them is
+     green or red, because those two mean «cheap» and «expensive» (--good, --bad, js/ui/car-icon.js).
+     Cost parts: warm is paid from the pocket, cool is what the owner does not see */
+  --seg-fuel: #cc6f38;
+  --seg-svc: #83502f;
+  --seg-run: #998d80;
+  --seg-dep: #34609a;
+  --seg-opp: #9a80cf;
+  --seg-loan: #56646f;
+  /* fuels: cool has a battery, warm and dark only burn. None is clay, which marks a warning.
+     They are also written as text, so at least 4.5:1 */
+  --f-petrol: #8f6a00;
+  --f-diesel: #524e4a;
+  --f-hybrid: #1f827c;
+  --f-ev: #2c62c4;
+  --f-lpg: #b8406f;
+  --f-phev: #6f4fb5;
+  /* cars on the charts and your own tags: only tell one from another */
+  --c1: #3a6ea5;
+  --c2: #c96a3e;
+  --c3: #7354a3;
+  --c4: #a38432;
+  --c5: #2a8f95;
+  --c6: #8f5a2c;
+  --c7: #46568f;
+  --c8: #cf6f9a;
+  --c9: #5d6875;
+  --c10: #b5793a;
+  --c11: #1f86b8;
+  --c12: #a04f8a;
+  --field: #fff;
+  --field-border: #89928c;
+  --track: #e4e7e1;
+  --bar: #bcc2bb; /* a bar of a chart that is not the chosen one */
+  --good: #1e7d3c; /* the best value: the cheapest year, the best number in a comparison row */
+  --bad: #a8323f; /* a wrong number, a button that erases */
+  /* the header is dark in the same green, with peach for the name and the open tab */
+  --brand-bg: #365c48;
+  --brand-ink: #f4f7f1;
   --brand-strong: #fff;
-  --brand-muted: #b7c0c8;
-  --brand-gold: var(--accent);
-  --brand-outline: rgba(255, 255, 255, 0.28);
-  --brand-hover: rgba(255, 255, 255, 0.06);
-  --split-home: var(--brand-gold);
-  --split-pub: #3f6e9a;
-  --road-city: #6e8597;
-  --road-hwy: #7a9a4e;
+  --brand-muted: #d3e0d6;
+  --brand-accent: #ffcfae;
+  --brand-outline: rgba(255, 255, 255, 0.4);
+  --brand-hover: rgba(255, 255, 255, 0.09);
+  /* what a slider splits: electricity from home and from stations, electricity and petrol, city and highway (it has no meaning, so grey) */
+  --split-home: #34609a;
+  --split-pub: #8aa9cf;
+  --split-ev: var(--f-ev);
+  --split-petrol: var(--f-petrol);
+  --road-city: #7f8983;
+  --road-hwy: #b4bcb5;
   /* radii: small marks, buttons and fields, panels, big cards, pills */
   --r-xs: 4px;
   --r-sm: 6px;
@@ -103,8 +119,8 @@
   --fs-4xl: 1.55rem;
   --fs-5xl: 2rem;
   /* shadows: floating notes and the filter sheet; dialogs and the tour */
-  --shadow-pop: 0 8px 28px rgba(0, 0, 0, 0.18);
-  --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 8px 28px rgba(24, 38, 31, 0.18);
+  --shadow-modal: 0 20px 50px rgba(24, 38, 31, 0.35);
   /* the least size of what a finger presses: main controls, ordinary ones, small ones that stand apart */
   --tap-lg: 44px;
   --tap-md: 40px;

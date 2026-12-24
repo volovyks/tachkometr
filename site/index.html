@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#14191E">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#365C48">
 <title>ТачкоМетр</title>
 <meta name="description" content="Скільки авто коштує насправді: пальне, страховка, ремонти й знецінення — сума на рік і за 10 років для 17 000+ версій авто 2004–2026 років з українського ринку.">
 <meta property="og:type" content="website">
@@ -31,7 +31,7 @@
 <meta name="claude:search" content="ТачкоМетр: an interactive Ukrainian-language calculator of the true yearly cost of owning a car (fuel or charging, insurance, servicing, depreciation, one-off buying costs and investment returns forgone). Browse 17,000+ car versions (940 models) from model years 2004–2026, pick the ones you like and compare their yearly and ten-year costs, performance and specs side by side.">
 <script>/* the car table and settings start downloading now, alongside the code, instead of after it (js/main.js picks these up) */ try { window.__tmEarly = { defs: fetch("defaults.json", { cache: "no-cache" }), cars: fetch("cars.min.json", { cache: "no-cache" }) }; } catch (e) {}</script>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script type="importmap">{"imports":{"./js/data/brands.js":"./js/data/brands.js?v=34c8ac0c","./js/data/cars.js":"./js/data/cars.js?v=d4164f9c","./js/data/defaults.js":"./js/data/defaults.js?v=91ecd1e7","./js/data/labels.js":"./js/data/labels.js?v=6b31b59e","./js/data/links.js":"./js/data/links.js?v=edc8f62b","./js/data/load.js":"./js/data/load.js?v=1dfe85cd","./js/data/storage.js":"./js/data/storage.js?v=5bb2446c","./js/logic/comparison.js":"./js/logic/comparison.js?v=23adf568","./js/logic/cost.js":"./js/logic/cost.js?v=826e732b","./js/logic/filters.js":"./js/logic/filters.js?v=c2baedd4","./js/logic/numbers.js":"./js/logic/numbers.js?v=0fe200c1","./js/logic/profile.js":"./js/logic/profile.js?v=e599d334","./js/logic/search-words.js":"./js/logic/search-words.js?v=cd88ff98","./js/logic/search.js":"./js/logic/search.js?v=315c2fc6","./js/logic/similar.js":"./js/logic/similar.js?v=1517f08d","./js/logic/versions.js":"./js/logic/versions.js?v=526e1045","./js/store.js":"./js/store.js?v=c3e61c60","./js/ui/analytics.js":"./js/ui/analytics.js?v=e4ec77f3","./js/ui/car-events.js":"./js/ui/car-events.js?v=a132c185","./js/ui/car-html.js":"./js/ui/car-html.js?v=bdc07e1e","./js/ui/car-icon.js":"./js/ui/car-icon.js?v=c2a94b5b","./js/ui/card/card-html.js":"./js/ui/card/card-html.js?v=0561675e","./js/ui/card/card.js":"./js/ui/card/card.js?v=f7f3f7ed","./js/ui/card/tags.js":"./js/ui/card/tags.js?v=cccadc00","./js/ui/card/version-picker.js":"./js/ui/card/version-picker.js?v=64a5cfd0","./js/ui/catalog/catalog.js":"./js/ui/catalog/catalog.js?v=a159a1b8","./js/ui/catalog/filter-names.js":"./js/ui/catalog/filter-names.js?v=7738f1c3","./js/ui/catalog/filter-sheet.js":"./js/ui/catalog/filter-sheet.js?v=2d0ff108","./js/ui/catalog/filters.js":"./js/ui/catalog/filters.js?v=c3c4661e","./js/ui/catalog/page.js":"./js/ui/catalog/page.js?v=ecf96f0d","./js/ui/catalog/search-box.js":"./js/ui/catalog/search-box.js?v=0ad1106a","./js/ui/chart-tooltip.js":"./js/ui/chart-tooltip.js?v=c66a87fc","./js/ui/compare/compare.js":"./js/ui/compare/compare.js?v=9c24c285","./js/ui/compare/folds.js":"./js/ui/compare/folds.js?v=c64c3317","./js/ui/compare/money-chart.js":"./js/ui/compare/money-chart.js?v=255a090a","./js/ui/compare/profile-chart.js":"./js/ui/compare/profile-chart.js?v=9585bb7e","./js/ui/compare/ranking.js":"./js/ui/compare/ranking.js?v=eff93008","./js/ui/compare/shared-list.js":"./js/ui/compare/shared-list.js?v=ea7322fd","./js/ui/compare/table.js":"./js/ui/compare/table.js?v=5303233c","./js/ui/compare/verdict.js":"./js/ui/compare/verdict.js?v=b8aa2024","./js/ui/comparison-cars.js":"./js/ui/comparison-cars.js?v=749c59d8","./js/ui/cost-parts.js":"./js/ui/cost-parts.js?v=0ff17ba9","./js/ui/dom.js":"./js/ui/dom.js?v=c35cbde4","./js/ui/examples.js":"./js/ui/examples.js?v=a0878793","./js/ui/feedback.js":"./js/ui/feedback.js?v=5785b570","./js/ui/help-texts.js":"./js/ui/help-texts.js?v=767d8a7f","./js/ui/help.js":"./js/ui/help.js?v=ba38f3a4","./js/ui/history-steps.js":"./js/ui/history-steps.js?v=35a3f247","./js/ui/how.js":"./js/ui/how.js?v=2fa1926c","./js/ui/install.js":"./js/ui/install.js?v=c5c171d1","./js/ui/load-state.js":"./js/ui/load-state.js?v=aa689e13","./js/ui/money.js":"./js/ui/money.js?v=2a5840ba","./js/ui/names.js":"./js/ui/names.js?v=e54be91b","./js/ui/pictures/car-picture.js":"./js/ui/pictures/car-picture.js?v=c03547f3","./js/ui/pictures/comparison-picture.js":"./js/ui/pictures/comparison-picture.js?v=ef154bd1","./js/ui/pictures/painter.js":"./js/ui/pictures/painter.js?v=5cf38c15","./js/ui/pictures/share-car.js":"./js/ui/pictures/share-car.js?v=99940079","./js/ui/pictures/share-comparison.js":"./js/ui/pictures/share-comparison.js?v=7d7f3028","./js/ui/range.js":"./js/ui/range.js?v=666da9df","./js/ui/routes.js":"./js/ui/routes.js?v=7c131397","./js/ui/send.js":"./js/ui/send.js?v=c67e5d57","./js/ui/settings/number-field.js":"./js/ui/settings/number-field.js?v=18cb1a08","./js/ui/settings/settings.js":"./js/ui/settings/settings.js?v=4566f494","./js/ui/settings/sliders.js":"./js/ui/settings/sliders.js?v=1add072a","./js/ui/settings/units.js":"./js/ui/settings/units.js?v=53a66254","./js/ui/share-text.js":"./js/ui/share-text.js?v=f5177a87","./js/ui/sort.js":"./js/ui/sort.js?v=b5e6fb3c","./js/ui/tabs.js":"./js/ui/tabs.js?v=3858b742","./js/ui/text.js":"./js/ui/text.js?v=a2497367","./js/ui/tour/mode.js":"./js/ui/tour/mode.js?v=cd5b290e","./js/ui/tour/screens.js":"./js/ui/tour/screens.js?v=0d4a91dc","./js/ui/tour/spotlight.js":"./js/ui/tour/spotlight.js?v=4be6ae43","./js/ui/tour/tour.js":"./js/ui/tour/tour.js?v=28c49001","./js/ui/view.js":"./js/ui/view.js?v=adc80b0e"}}</script>
+<script type="importmap">{"imports":{"./js/data/brands.js":"./js/data/brands.js?v=34c8ac0c","./js/data/cars.js":"./js/data/cars.js?v=d4164f9c","./js/data/defaults.js":"./js/data/defaults.js?v=91ecd1e7","./js/data/labels.js":"./js/data/labels.js?v=6b31b59e","./js/data/links.js":"./js/data/links.js?v=edc8f62b","./js/data/load.js":"./js/data/load.js?v=1dfe85cd","./js/data/storage.js":"./js/data/storage.js?v=5bb2446c","./js/logic/comparison.js":"./js/logic/comparison.js?v=23adf568","./js/logic/cost.js":"./js/logic/cost.js?v=857a2ff6","./js/logic/filters.js":"./js/logic/filters.js?v=c2baedd4","./js/logic/numbers.js":"./js/logic/numbers.js?v=0fe200c1","./js/logic/profile.js":"./js/logic/profile.js?v=e599d334","./js/logic/search-words.js":"./js/logic/search-words.js?v=cd88ff98","./js/logic/search.js":"./js/logic/search.js?v=315c2fc6","./js/logic/similar.js":"./js/logic/similar.js?v=1517f08d","./js/logic/versions.js":"./js/logic/versions.js?v=526e1045","./js/store.js":"./js/store.js?v=c3e61c60","./js/ui/analytics.js":"./js/ui/analytics.js?v=e4ec77f3","./js/ui/car-events.js":"./js/ui/car-events.js?v=a132c185","./js/ui/car-html.js":"./js/ui/car-html.js?v=bdc07e1e","./js/ui/car-icon.js":"./js/ui/car-icon.js?v=bb95f00b","./js/ui/card/card-html.js":"./js/ui/card/card-html.js?v=90cf1a9b","./js/ui/card/card.js":"./js/ui/card/card.js?v=b6b3d2c9","./js/ui/card/sections.js":"./js/ui/card/sections.js?v=12375fb8","./js/ui/card/tags.js":"./js/ui/card/tags.js?v=2176d1bf","./js/ui/card/version-picker.js":"./js/ui/card/version-picker.js?v=7b26ffa8","./js/ui/catalog/catalog.js":"./js/ui/catalog/catalog.js?v=e5131534","./js/ui/catalog/filter-names.js":"./js/ui/catalog/filter-names.js?v=7738f1c3","./js/ui/catalog/filter-sheet.js":"./js/ui/catalog/filter-sheet.js?v=2d0ff108","./js/ui/catalog/filters.js":"./js/ui/catalog/filters.js?v=c3c4661e","./js/ui/catalog/page.js":"./js/ui/catalog/page.js?v=ecf96f0d","./js/ui/catalog/search-box.js":"./js/ui/catalog/search-box.js?v=0ad1106a","./js/ui/chart-tooltip.js":"./js/ui/chart-tooltip.js?v=c66a87fc","./js/ui/compare/compare.js":"./js/ui/compare/compare.js?v=9c24c285","./js/ui/compare/folds.js":"./js/ui/compare/folds.js?v=0be92c3d","./js/ui/compare/money-chart.js":"./js/ui/compare/money-chart.js?v=255a090a","./js/ui/compare/profile-chart.js":"./js/ui/compare/profile-chart.js?v=9585bb7e","./js/ui/compare/ranking.js":"./js/ui/compare/ranking.js?v=b76c7ef0","./js/ui/compare/shared-list.js":"./js/ui/compare/shared-list.js?v=ea7322fd","./js/ui/compare/table.js":"./js/ui/compare/table.js?v=5303233c","./js/ui/compare/verdict.js":"./js/ui/compare/verdict.js?v=b8aa2024","./js/ui/comparison-cars.js":"./js/ui/comparison-cars.js?v=ec948546","./js/ui/cost-parts.js":"./js/ui/cost-parts.js?v=0ff17ba9","./js/ui/dom.js":"./js/ui/dom.js?v=c35cbde4","./js/ui/examples.js":"./js/ui/examples.js?v=5de278cb","./js/ui/feedback.js":"./js/ui/feedback.js?v=5785b570","./js/ui/help-texts.js":"./js/ui/help-texts.js?v=2997fe4a","./js/ui/help.js":"./js/ui/help.js?v=ba38f3a4","./js/ui/history-steps.js":"./js/ui/history-steps.js?v=35a3f247","./js/ui/how.js":"./js/ui/how.js?v=2fa1926c","./js/ui/install.js":"./js/ui/install.js?v=c5c171d1","./js/ui/load-state.js":"./js/ui/load-state.js?v=aa689e13","./js/ui/money.js":"./js/ui/money.js?v=7645d729","./js/ui/names.js":"./js/ui/names.js?v=e54be91b","./js/ui/pictures/car-picture.js":"./js/ui/pictures/car-picture.js?v=0435dd62","./js/ui/pictures/comparison-picture.js":"./js/ui/pictures/comparison-picture.js?v=017594b4","./js/ui/pictures/painter.js":"./js/ui/pictures/painter.js?v=59bd6205","./js/ui/pictures/share-car.js":"./js/ui/pictures/share-car.js?v=99940079","./js/ui/pictures/share-comparison.js":"./js/ui/pictures/share-comparison.js?v=7d7f3028","./js/ui/range.js":"./js/ui/range.js?v=666da9df","./js/ui/routes.js":"./js/ui/routes.js?v=7c131397","./js/ui/send.js":"./js/ui/send.js?v=c67e5d57","./js/ui/settings/number-field.js":"./js/ui/settings/number-field.js?v=18cb1a08","./js/ui/settings/settings.js":"./js/ui/settings/settings.js?v=f1631b5a","./js/ui/settings/sliders.js":"./js/ui/settings/sliders.js?v=8ce97fa8","./js/ui/settings/units.js":"./js/ui/settings/units.js?v=53a66254","./js/ui/share-text.js":"./js/ui/share-text.js?v=f5177a87","./js/ui/sort.js":"./js/ui/sort.js?v=b5e6fb3c","./js/ui/tabs.js":"./js/ui/tabs.js?v=3858b742","./js/ui/text.js":"./js/ui/text.js?v=a2497367","./js/ui/tour/mode.js":"./js/ui/tour/mode.js?v=cd5b290e","./js/ui/tour/screens.js":"./js/ui/tour/screens.js?v=0d4a91dc","./js/ui/tour/spotlight.js":"./js/ui/tour/spotlight.js?v=4be6ae43","./js/ui/tour/tour.js":"./js/ui/tour/tour.js?v=28c49001","./js/ui/view.js":"./js/ui/view.js?v=adc80b0e"}}</script>
 <link rel="modulepreload" href="js/data/brands.js?v=34c8ac0c">
 <link rel="modulepreload" href="js/data/cars.js?v=d4164f9c">
 <link rel="modulepreload" href="js/data/defaults.js?v=91ecd1e7">
@@ -40,7 +40,7 @@
 <link rel="modulepreload" href="js/data/load.js?v=1dfe85cd">
 <link rel="modulepreload" href="js/data/storage.js?v=5bb2446c">
 <link rel="modulepreload" href="js/logic/comparison.js?v=23adf568">
-<link rel="modulepreload" href="js/logic/cost.js?v=826e732b">
+<link rel="modulepreload" href="js/logic/cost.js?v=857a2ff6">
 <link rel="modulepreload" href="js/logic/filters.js?v=c2baedd4">
 <link rel="modulepreload" href="js/logic/numbers.js?v=0fe200c1">
 <link rel="modulepreload" href="js/logic/profile.js?v=e599d334">
@@ -52,12 +52,13 @@
 <link rel="modulepreload" href="js/ui/analytics.js?v=e4ec77f3">
 <link rel="modulepreload" href="js/ui/car-events.js?v=a132c185">
 <link rel="modulepreload" href="js/ui/car-html.js?v=bdc07e1e">
-<link rel="modulepreload" href="js/ui/car-icon.js?v=c2a94b5b">
-<link rel="modulepreload" href="js/ui/card/card-html.js?v=0561675e">
-<link rel="modulepreload" href="js/ui/card/card.js?v=f7f3f7ed">
-<link rel="modulepreload" href="js/ui/card/tags.js?v=cccadc00">
-<link rel="modulepreload" href="js/ui/card/version-picker.js?v=64a5cfd0">
-<link rel="modulepreload" href="js/ui/catalog/catalog.js?v=a159a1b8">
+<link rel="modulepreload" href="js/ui/car-icon.js?v=bb95f00b">
+<link rel="modulepreload" href="js/ui/card/card-html.js?v=90cf1a9b">
+<link rel="modulepreload" href="js/ui/card/card.js?v=b6b3d2c9">
+<link rel="modulepreload" href="js/ui/card/sections.js?v=12375fb8">
+<link rel="modulepreload" href="js/ui/card/tags.js?v=2176d1bf">
+<link rel="modulepreload" href="js/ui/card/version-picker.js?v=7b26ffa8">
+<link rel="modulepreload" href="js/ui/catalog/catalog.js?v=e5131534">
 <link rel="modulepreload" href="js/ui/catalog/filter-names.js?v=7738f1c3">
 <link rel="modulepreload" href="js/ui/catalog/filter-sheet.js?v=2d0ff108">
 <link rel="modulepreload" href="js/ui/catalog/filters.js?v=c3c4661e">
@@ -65,37 +66,37 @@
 <link rel="modulepreload" href="js/ui/catalog/search-box.js?v=0ad1106a">
 <link rel="modulepreload" href="js/ui/chart-tooltip.js?v=c66a87fc">
 <link rel="modulepreload" href="js/ui/compare/compare.js?v=9c24c285">
-<link rel="modulepreload" href="js/ui/compare/folds.js?v=c64c3317">
+<link rel="modulepreload" href="js/ui/compare/folds.js?v=0be92c3d">
 <link rel="modulepreload" href="js/ui/compare/money-chart.js?v=255a090a">
 <link rel="modulepreload" href="js/ui/compare/profile-chart.js?v=9585bb7e">
-<link rel="modulepreload" href="js/ui/compare/ranking.js?v=eff93008">
+<link rel="modulepreload" href="js/ui/compare/ranking.js?v=b76c7ef0">
 <link rel="modulepreload" href="js/ui/compare/shared-list.js?v=ea7322fd">
 <link rel="modulepreload" href="js/ui/compare/table.js?v=5303233c">
 <link rel="modulepreload" href="js/ui/compare/verdict.js?v=b8aa2024">
-<link rel="modulepreload" href="js/ui/comparison-cars.js?v=749c59d8">
+<link rel="modulepreload" href="js/ui/comparison-cars.js?v=ec948546">
 <link rel="modulepreload" href="js/ui/cost-parts.js?v=0ff17ba9">
 <link rel="modulepreload" href="js/ui/dom.js?v=c35cbde4">
-<link rel="modulepreload" href="js/ui/examples.js?v=a0878793">
+<link rel="modulepreload" href="js/ui/examples.js?v=5de278cb">
 <link rel="modulepreload" href="js/ui/feedback.js?v=5785b570">
-<link rel="modulepreload" href="js/ui/help-texts.js?v=767d8a7f">
+<link rel="modulepreload" href="js/ui/help-texts.js?v=2997fe4a">
 <link rel="modulepreload" href="js/ui/help.js?v=ba38f3a4">
 <link rel="modulepreload" href="js/ui/history-steps.js?v=35a3f247">
 <link rel="modulepreload" href="js/ui/how.js?v=2fa1926c">
 <link rel="modulepreload" href="js/ui/install.js?v=c5c171d1">
 <link rel="modulepreload" href="js/ui/load-state.js?v=aa689e13">
-<link rel="modulepreload" href="js/ui/money.js?v=2a5840ba">
+<link rel="modulepreload" href="js/ui/money.js?v=7645d729">
 <link rel="modulepreload" href="js/ui/names.js?v=e54be91b">
-<link rel="modulepreload" href="js/ui/pictures/car-picture.js?v=c03547f3">
-<link rel="modulepreload" href="js/ui/pictures/comparison-picture.js?v=ef154bd1">
-<link rel="modulepreload" href="js/ui/pictures/painter.js?v=5cf38c15">
+<link rel="modulepreload" href="js/ui/pictures/car-picture.js?v=0435dd62">
+<link rel="modulepreload" href="js/ui/pictures/comparison-picture.js?v=017594b4">
+<link rel="modulepreload" href="js/ui/pictures/painter.js?v=59bd6205">
 <link rel="modulepreload" href="js/ui/pictures/share-car.js?v=99940079">
 <link rel="modulepreload" href="js/ui/pictures/share-comparison.js?v=7d7f3028">
 <link rel="modulepreload" href="js/ui/range.js?v=666da9df">
 <link rel="modulepreload" href="js/ui/routes.js?v=7c131397">
 <link rel="modulepreload" href="js/ui/send.js?v=c67e5d57">
 <link rel="modulepreload" href="js/ui/settings/number-field.js?v=18cb1a08">
-<link rel="modulepreload" href="js/ui/settings/settings.js?v=4566f494">
-<link rel="modulepreload" href="js/ui/settings/sliders.js?v=1add072a">
+<link rel="modulepreload" href="js/ui/settings/settings.js?v=f1631b5a">
+<link rel="modulepreload" href="js/ui/settings/sliders.js?v=8ce97fa8">
 <link rel="modulepreload" href="js/ui/settings/units.js?v=53a66254">
 <link rel="modulepreload" href="js/ui/share-text.js?v=f5177a87">
 <link rel="modulepreload" href="js/ui/sort.js?v=b5e6fb3c">
@@ -106,22 +107,22 @@
 <link rel="modulepreload" href="js/ui/tour/spotlight.js?v=4be6ae43">
 <link rel="modulepreload" href="js/ui/tour/tour.js?v=28c49001">
 <link rel="modulepreload" href="js/ui/view.js?v=adc80b0e">
-<link rel="stylesheet" href="css/tokens.css?v=d5f57b9a">
-<link rel="stylesheet" href="css/base.css?v=8dc7add7">
-<link rel="stylesheet" href="css/controls.css?v=5341c7c5">
-<link rel="stylesheet" href="css/header.css?v=c99d140c">
-<link rel="stylesheet" href="css/catalog.css?v=33c5aec8">
-<link rel="stylesheet" href="css/card.css?v=abadcace">
-<link rel="stylesheet" href="css/compare.css?v=c4665e6c">
-<link rel="stylesheet" href="css/settings.css?v=30870617">
-<link rel="stylesheet" href="css/tour.css?v=c26cc0d1">
+<link rel="stylesheet" href="css/tokens.css?v=7df5ee3e">
+<link rel="stylesheet" href="css/base.css?v=b0393b7b">
+<link rel="stylesheet" href="css/controls.css?v=d2a0dfa8">
+<link rel="stylesheet" href="css/header.css?v=8dce4544">
+<link rel="stylesheet" href="css/catalog.css?v=ad982c4c">
+<link rel="stylesheet" href="css/card.css?v=2f0d6196">
+<link rel="stylesheet" href="css/compare.css?v=82a8d4e2">
+<link rel="stylesheet" href="css/settings.css?v=b9a6db8d">
+<link rel="stylesheet" href="css/tour.css?v=fa695773">
 </head>
 <body class="on-browse booting">
 <script>try { var t0 = location.hash.slice(1); if (!/^(browse|compare|settings|how-[a-z]+)$/.test(t0)) t0 = localStorage.getItem("car-true-cost-v4-tab") || "browse"; if (t0 !== "browse") document.body.classList.remove("on-browse"); if (localStorage.getItem("car-true-cost-v4-howdone")) document.body.classList.add("howdone"); } catch(e){}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol><symbol id="i-scales" viewBox="0 0 24 24"><path d="M12 3.5v17M8 20.5h8M4.5 6.5h15"/><path d="M4.8 6.5 2 13.2a3 3 0 0 0 5.6 0zM19.2 6.5l-2.8 6.7a3 3 0 0 0 5.6 0z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol><symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v3h-3a2 2 0 0 0 0 4h3v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/></symbol><symbol id="i-radar" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"/><path d="M12 8l3.5 2v4L12 16l-3.5-2v-4z"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17H3.5a1 1 0 0 1-1-1v-3.2a2 2 0 0 1 .4-1.2L5.2 8a2 2 0 0 1 1.6-.9h8.6a2 2 0 0 1 1.5.7L19.5 11l1.6.5a1.3 1.3 0 0 1 .9 1.2V16a1 1 0 0 1-1 1H19M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2.5v19l2-1.2 2 1.2 2-1.2 2 1.2 2-1.2 2 1.2 2-1.2v-19l-2 1.2-2-1.2-2 1.2-2-1.2-2 1.2-2-1.2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-fuel" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L18 5"/></symbol><symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol><symbol id="i-ios-share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h.01M12 18h.01"/></symbol></svg>
 
 <header class="brand"><div class="brand-in">
-  <a class="brand-home" href="#browse" title="На початок"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#2A3843"/><g transform="translate(-1.5 -2)"><path d="M12 44A20 20 0 0 1 25.2 25.2" fill="none" stroke="#5B6875" stroke-width="5.5" stroke-linecap="round"/><path d="M29 24.2A20 20 0 0 1 42 26.7" fill="none" stroke="#E6B422" stroke-width="5.5" stroke-linecap="round"/><circle cx="49.5" cy="34" r="9" fill="#E6B422"/><text x="49.5" y="38.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="700" fill="#1F2A33">₴</text><path id="needle" d="M32 44L41.5 38.5" stroke="#E6B422" stroke-width="3.6" stroke-linecap="round"/><circle cx="32" cy="44" r="4.6" fill="#E6B422"/><circle cx="32" cy="44" r="1.8" fill="#1F2A33"/></g></svg>
+  <a class="brand-home" href="#browse" title="На початок"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#24402F"/><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M9.2 47.2A25 25 0 0 1 36.3 12.4" stroke="#8FB39D"/><path d="M54.3 25.7A25 25 0 0 1 54.8 47.2" stroke="#F0A67C"/><path id="needle" d="M44.6 20.2L49.2 14.2" stroke="#FFCFAE"/></g><path transform="translate(32 38.5) scale(2.15)" d="M-5.83 -2.98H2.46V-3.12Q2.46 -4.63 0.06 -4.63Q-0.83 -4.63 -1.4 -4.4Q-1.96 -4.18 -2.25 -3.66L-4.84 -4.13Q-4.41 -5.38 -3.27 -5.94Q-2.13 -6.5 0.01 -6.5Q2.45 -6.5 3.74 -5.59Q5.04 -4.69 5.04 -2.98H5.83V-1.08H4.25Q3.83 -0.66 3.23 -0.35Q2.63 -0.03 1.91 0.22Q1.2 0.46 -0.35 0.8H5.83V2.69H-2.7V2.83Q-2.7 3.7 -2.04 4.11Q-1.37 4.52 -0.03 4.52Q2.08 4.52 2.77 3.36L5.4 3.8Q4.32 6.5 0.04 6.5Q-5.13 6.5 -5.13 2.69H-5.83V0.8H-4.64Q-4.25 0.16 -3.42 -0.28Q-2.58 -0.73 -0.96 -1.08H-5.83Z" fill="#FFF" stroke="#FFF" stroke-width=".4" stroke-linejoin="round"/></svg>
   <div class="brand-txt">
     <h1>Тачко<b>Метр</b></h1>
     <p class="slogan">Справжня ціна авто</p>
@@ -159,8 +160,7 @@
         </div>
         <div class="bmain">
           <div class="bhead"><h3 class="lhead" id="restHead">Усі авто <span class="cnt" id="restCount" role="status"></span></h3>
-            <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="pop">Популярність</option><option value="total" id="bsortTotal">Вартість/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label><button type="button" class="qhelp" id="qhelp" aria-controls="listHint" aria-expanded="false" title="Підказка">?</button></div>
-          <p class="sub lhint" id="listHint">Один рядок — одна модель, у картці оберете покоління, модифікацію й рік.</p>
+            <label class="sortrow bsort"><span class="slbl">Сортувати:</span> <select id="bsort" aria-label="Сортувати"><option value="pop">Популярність</option><option value="total" id="bsortTotal">Вартість/рік</option><option value="value">Ціна</option><option value="acc">0–100</option><option value="year">Рік</option><option value="name">Назва</option></select></label></div>
           <div id="carList"><div id="restList"><div class="skel" aria-hidden="true"><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div></div><div class="loaderr" hidden><p class="sub">Не вдалося завантажити таблицю авто. Перевірте з’єднання й спробуйте ще раз.</p><button type="button" class="btn primary" data-reload>Спробувати ще раз</button></div></div></div>
         </div>
       </div>
@@ -169,7 +169,7 @@
       <div class="empty cmpEmpty" id="cmpEmpty" hidden><svg class="lot" viewBox="0 0 260 120" aria-hidden="true"><rect x="0" y="96" width="260" height="24" rx="4" fill="var(--track)"/>
 <g stroke="var(--muted)" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M20 96V40M80 96V40M140 96V40M200 96V40"/></g>
 <g fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 6"><path d="M28 88h44M88 88h44M148 88h44"/></g>
-<g transform="translate(214 18)"><rect width="34" height="34" rx="7" fill="#1F4E9B"/><text x="17" y="26" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Arial,Helvetica,sans-serif">P</text><rect x="15" y="34" width="4" height="62" fill="var(--muted)" opacity=".6"/></g>
+<g transform="translate(214 18)"><rect width="34" height="34" rx="7" fill="var(--c1)"/><text x="17" y="26" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Arial,Helvetica,sans-serif">P</text><rect x="15" y="34" width="4" height="62" fill="var(--muted)" opacity=".6"/></g>
 <g transform="translate(144 55)"><path d="M2 24 Q2 14 10 12 L16 4 Q18 2 22 2 H34 Q38 2 40 5 L45 12 Q52 13 52 22 V26 H2Z" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="13" cy="27" r="5" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="3 3"/><circle cx="41" cy="27" r="5" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="3 3"/></g></svg>
         <p class="ejoke">Тут порожньо, як на парковці о п’ятій ранку.</p>
         <p class="ehint">Відкрийте кілька моделей у Каталозі й додайте до порівняння версії, що подобаються, і ТачкоМетр порахує, у скільки кожна обійдеться за рік і за весь час володіння.</p>
@@ -296,13 +296,13 @@
             <li><em>Гроші, які могли б заробляти</em>: дохід від депозиту, якого ви не отримали.</li>
             <li><em>Разові витрати</em>, поділені на роки володіння. При купівлі: переоформлення, перевірка й дрібний ремонт ≈<span data-number="buying"></span>, для електромобіля чи плагін-гібрида ≈<span data-number="buyingEv"></span> із зарядкою вдома; для нового авто ще й пенсійний збір <span data-number="pensionLevyPct"></span>% ціни, крім електромобілів. При продажі: ≈<span data-number="sellingPct"></span>% ціни на торг або перекупа.</li>
           </ol>
-          <p id="how-opp"><strong>Гроші, які могли б заробляти.</strong> Якби ви не купили авто, ці гроші лежали б на депозиті під <span data-number="depositPct"></span>% на рік. Рахуємо від середньої ціни авто за час володіння, бо воно дешевшає. Для авто за <span data-number="price"></span> це ≈<span data-number="lostIncome"></span> на рік.</p>
+          <p id="how-opp"><strong>Гроші, які могли б заробляти.</strong> Якби ви не купили авто, ці гроші лежали б на депозиті під <span data-number="depositPct"></span>% на рік. Рахуємо від повної ціни купівлі й зі складним відсотком: зароблене за рік додається до вкладу, тому кожного наступного року ви втрачаєте більше. Для авто за <span data-number="price"></span> через <span data-number="years"></span> це ≈<span data-number="lostIncomeInAll"></span>, або в середньому ≈<span data-number="lostIncome"></span> на рік.</p>
           <p id="how-dep"><strong>Знецінення.</strong> На скільки дешевше ви продасте авто, ніж купили. Відсоток беремо з цін тієї ж моделі різних років на AUTO.RIA, а якщо їх мало, то з цін схожих авто. Наприклад, авто за <span data-number="price"></span> дешевшає на <span data-number="lossPct"></span>% на рік: через <span data-number="years"></span> його продадуть за <span data-number="soldFor"></span>, тобто втрата <span data-number="lost"></span>, або <span data-number="lostPerYear"></span> на рік.</p>
           <p>Нове авто за перший рік втрачає щонайменше <span data-number="newCarLossPct"></span>%. Кожні <span data-number="kmStep"></span> км понад <span data-number="usualKm"></span> на рік додають до втрати <span data-number="moreKmLossPct"></span>%, менший пробіг віднімає <span data-number="lessKmGainPct"></span>%. Нижче за <span data-number="scrapValue"></span> ціна не падає. Знос батареї електромобіля вже видно в цінах старших авто, тому окремо його не додаємо.</p>
           <p id="how-fuel"><strong>Пальне.</strong> Пробіг × витрата × ціна. Витрата в каталозі — порівну місто й траса. У місті бензинове чи дизельне авто витрачає до <span data-number="cityPct"></span>% більше, на трасі до <span data-number="highwayPct"></span>% менше. Гібрид і електромобіль навпаки: на трасі електромобіль витрачає до <span data-number="evHighwayPct"></span>% більше. До паспортної витрати дизелів додаємо <span data-number="dieselExtraPct"></span>%: так виходить у відгуках власників.</p>
           <p id="how-charge"><strong>Зарядка.</strong> Ціна кВт·год залежить від того, скільки ви заряджаєте вдома (зараз <span data-number="homePct"></span>%), а скільки на швидких станціях. Удома рахуємо не більше однієї повної зарядки за ніч. До паспортного споживання додаємо <span data-number="evExtraPct"></span>%: втрати при зарядці й обігрів узимку. Плагін-гібриди їздять на електриці менше, ніж обіцяє виробник, тому беремо <span data-number="phevRealPct"></span>% обіцяного. Свою частку можна задати в налаштуваннях.</p>
           <p id="how-range"><strong>Запас ходу.</strong> Скільки нове авто проїжджає насправді, порівну місто й траса, за помірної погоди. Узимку приблизно на <span data-number="winterLossPct"></span>% менше, зі зношеною батареєю ще менше. Офіційні цифри за циклами CLTC і NEDC помітно завищені.</p>
-          <p id="how-km"><strong>Пробіг.</strong> Пальне росте разом із пробігом, решта повільніше: <span data-number="servicingByTimePct"></span>% ціни ТО і <span data-number="repairsByTimePct"></span>% ціни ремонтів залежать лише від часу. За ваших <span data-number="km"></span> км на рік ТО коштує ×<span data-number="servicingFactor"></span>, а ремонти ×<span data-number="repairsFactor"></span> від звичайних <span data-number="usualKm"></span> км.</p>
+          <p id="how-km"><strong>Пробіг.</strong> Витрати на пальне прямо залежать від пробігу: проїдете за рік удвічі більше — заплатите вдвічі більше. Страховка й податок від пробігу не залежать. ТО й ремонти залежать частково: <span data-number="servicingByTimePct"></span>% ціни ТО і <span data-number="repairsByTimePct"></span>% ціни ремонтів ви платите незалежно від того, скільки їздите. Звичайним вважаємо пробіг <span data-number="usualKm"></span> км на рік. За ваших <span data-number="km"></span> км на рік ціну ТО множимо на <span data-number="servicingFactor"></span>, а ціну ремонтів на <span data-number="repairsFactor"></span>.</p>
           <p id="how-maint"><strong>ТО.</strong> Оливи, фільтри, рідини, свічки й гальма за регламентом. Ціна залежить від розміру авто, двигуна й марки (преміум ×<span data-number="premiumFactor"></span>). У дилера ×<span data-number="dealerServicing"></span>, своїми руками ×<span data-number="selfServicing"></span>. За вашого пробігу компактне авто коштує ≈<span data-number="servicing"></span> на рік, преміум того ж розміру ≈<span data-number="servicingPremium"></span>.</p>
           <p id="how-rep"><strong>Ремонти.</strong> Поломки поза планом ТО. Суму беремо за моделлю або за віком і маркою, з поправкою на ціни українських СТО. Щороку вона росте на ≈<span data-number="repairsGrowth"></span>, у преміум-марок на ≈<span data-number="repairsGrowthPremium"></span>, в електромобілів на ≈<span data-number="repairsGrowthEv"></span>. У дилера ×<span data-number="dealerRepairs"></span>, своїми руками ×<span data-number="selfRepairs"></span>. У старого авто з великим пробігом ремонти можуть перевищити його ціну.</p>
           <p id="how-tires"><strong>Шини.</strong> Два комплекти, літній і зимовий, і дві перевзувки на рік. Комплект середнього бренду коштує від <span data-number="tyresFrom"></span> до <span data-number="tyresTo"></span> залежно від розміру коліс, для електромобілів і дорогих авто дорожче. Його вистачає на ≈<span data-number="tyreKm"></span> км (в електромобіля ≈<span data-number="tyreKmEv"></span> км) або на <span data-number="tyreYears"></span>. Для компактного авто за вашого пробігу це ≈<span data-number="tyres"></span> на рік.</p>

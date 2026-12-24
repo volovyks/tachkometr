@@ -376,16 +376,18 @@ describe("depreciation", () => {
 });
 
 describe("lost income from the money", () => {
-  it("4.5% of the car's average value per year", () =>
-    close(calc({}, { years: 1 }).lostIncome, ((10000 + 9000) / 2) * 0.045, "1 year"));
-  it("over several years, the average", () => {
-    const v = [10000, 9000, 9000 * 0.9, 9000 * 0.9 * 0.9];
-    close(
-      calc({}).lostIncome,
-      [0, 1, 2].map((t) => ((v[t] + v[t + 1]) / 2) * 0.045).reduce((a, b) => a + b) / 3,
-      "3 years"
-    );
+  it("4.5% of the whole price in the first year", () => close(calc({}, { years: 1 }).lostIncome, 450, "1 year"));
+  it("compound interest over several years, the average per year", () =>
+    close(calc({}).lostIncome, (10000 * (1.045 ** 3 - 1)) / 3, "3 years"));
+  it("every year loses more than the one before", () => {
+    const inAll = (years) => calc({}, { years }).lostIncome * years;
+    close(inAll(2) - inAll(1), 450 * 1.045, "second year");
+    close(inAll(3) - inAll(2), 450 * 1.045 ** 2, "third year");
   });
+  it("part of a year: 2.5 years", () =>
+    close(calc({}, { years: 2.5 }).lostIncome, (10000 * (1.045 ** 2.5 - 1)) / 2.5, "2.5 years"));
+  it("does not depend on how fast the car loses value", () =>
+    assert.equal(calc({ depreciation: 20 }).lostIncome, calc({ depreciation: 5 }).lostIncome));
   it("a 0% rate gives zero", () => assert.equal(calc({}, { depositPct: 0 }).lostIncome, 0));
 });
 
@@ -446,13 +448,13 @@ describe("luxury tax", () => {
 });
 
 describe("the total and what it is made of", () => {
-  it("made-up car: $4,359 per year", () => {
+  it("made-up car: $4,444 per year", () => {
     const r = calc({});
-    // energy 1816.50 + servicing 645.58 + fees 368 + depreciation 903.33 + money 386.18 + one-off 239.57
+    // energy 1816.50 + servicing 645.58 + fees 368 + depreciation 903.33 + money 470.55 + one-off 239.57
     close(r.energy, 1816.5, "fuel");
     close(r.upkeep, 220 + 132.3333 + 293.25, "servicing, tyres, repairs", 0.001);
     close(r.fees, 368, "fees");
-    close(r.total, 4359.16, "total");
+    close(r.total, 4443.54, "total");
   });
   it("total = the sum of its six parts", () => {
     for (const s of [{}, { years: 7, km: 30000, kasko: CASCO.full, gbo: LPG.toInstall }, { years: 0.5, km: 0 }]) {

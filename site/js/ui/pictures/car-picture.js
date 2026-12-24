@@ -31,13 +31,13 @@ const ROOM_SHARE = { aboveName: 0.4, aboveBar: 0.3, aboveNote: 0.3 };
 const CONDITIONS_SIZE = { most: 40, least: 28, step: 2 };
 
 function styles() {
-  const [strong, soft, muted, accent] = ["--brand-strong", "--brand-muted", "--muted", "--accent"].map(token);
+  const [strong, soft, muted, accent] = ["--ink", "--ink-soft", "--muted", "--mark"].map(token);
   return {
     kind: { size: 30, weight: 500, color: muted },
     name: { size: 54, weight: 700, color: strong },
     lead: { size: 40, weight: 500, color: soft },
-    total: { size: 150, weight: 800, color: accent },
-    currency: { size: 56, weight: 700, color: accent },
+    total: { size: 150, weight: 800, color: strong },
+    currency: { size: 56, weight: 700, color: strong },
     conditions: { size: CONDITIONS_SIZE.most, weight: 500, color: soft },
     columnTitle: { size: 34, weight: 700, color: strong },
     part: { size: 30, weight: 500, color: soft },
