@@ -187,6 +187,17 @@
 .dt .sub {
   margin: 0 0 0.9rem;
 }
+/* what the car sells for: next to the cost of owning it, but quieter */
+.dt .market {
+  margin: -0.35rem 0 0.9rem;
+  color: var(--muted);
+}
+.dt .market b {
+  color: var(--ink);
+  font-size: var(--fs-xl);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
 .dt .simlist .price small {
   display: inline;
   font-weight: 400;
