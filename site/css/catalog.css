@@ -386,19 +386,6 @@
   margin: 0 0 0.3rem;
   padding: 0;
 }
-/* the names of the two columns of the list, in one thin line */
-.lcols {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  margin: 0 0 0.35rem;
-  color: var(--muted);
-  font-size: var(--fs-xs);
-}
-.lcols .linkb {
-  font-size: inherit;
-}
 .bhead .cntv {
   display: none;
 }

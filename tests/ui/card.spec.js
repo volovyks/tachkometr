@@ -339,6 +339,7 @@ test("the market price stands under the cost and follows the chosen year", async
   const dialog = await openCard(page, "Octavia");
   const price = dialog.locator(".market b");
   await expect(price).toBeInViewport();
+  await expect(dialog.locator(".resn .big")).toHaveText(/грн витрат на місяць$/); // not a loan payment
   await expect(price).toHaveText(/\d.*\sгрн$/);
   const before = await price.textContent();
   await dialog.locator('[data-pick="year"][aria-pressed="false"]').last().click();

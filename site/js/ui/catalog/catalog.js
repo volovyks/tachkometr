@@ -4,16 +4,7 @@ import { classLabel } from "../../data/labels.js";
 import { isNamed } from "../../logic/search.js";
 import { chosenFilters } from "../../logic/filters.js";
 import { groupByModel } from "../../logic/versions.js";
-import {
-  catalogFilter,
-  costOf,
-  currentSearch,
-  modelCount,
-  starredCars,
-  state,
-  terms,
-  uniqueTags
-} from "../../store.js";
+import { catalogFilter, costOf, currentSearch, modelCount, starredCars, state, uniqueTags } from "../../store.js";
 import { carIcon } from "../car-icon.js";
 import { classHtml, fuelHtml, removeButton, tagPills } from "../car-html.js";
 import { colorOf } from "../comparison-cars.js";
@@ -22,7 +13,7 @@ import { money, periodMoney, perPeriodSuffix, priceText } from "../money.js";
 import { fuelName, modelName, performanceText } from "../names.js";
 import { catalogOrder } from "../sort.js";
 import { isTabOpen } from "../tabs.js";
-import { counted, distanceText, escapeHtml, NBSP, plural, range, yearSpan, yearsText } from "../text.js";
+import { counted, escapeHtml, NBSP, plural, range, yearSpan } from "../text.js";
 import { onRender, render } from "../view.js";
 import { drawFilterBar, forgetLostTags, initFilters, resetText } from "./filters.js";
 import { drawSheet, initFilterSheet } from "./filter-sheet.js";
@@ -33,10 +24,9 @@ const VERSIONS = ["версія", "версії", "версій"];
 const costText = (total) => periodMoney(total) + perPeriodSuffix();
 
 /** The sum the list is sorted by goes first: the yearly cost, or the price of the car. */
-const isByCost = () => ["pop", "total"].includes(state.filter.bsort);
-
 function sumsHtml(price, cost) {
-  const [first, second] = isByCost() ? [cost, `${price} покупка`] : [price, cost];
+  const isByCost = ["pop", "total"].includes(state.filter.bsort);
+  const [first, second] = isByCost ? [cost, `${price} покупка`] : [price, cost];
   return `<span class="price">${first}<small>${second}</small></span>`;
 }
 
@@ -179,13 +169,6 @@ function drawCount(models) {
   countHtml = html;
 }
 
-/** What the big sums below are and what they depend on: «грн/міс» alone looks like a loan payment. */
-function drawColumnNames() {
-  const { km, years } = terms();
-  $("lterms").textContent = `${distanceText(km)} на рік, ${yearsText(years)}`;
-  $("lsum").textContent = isByCost() ? "Усі витрати" : "Ціна покупки";
-}
-
 function drawList() {
   const pinned = starredCars().sort(catalogOrder());
   const models = foundModels();
@@ -206,7 +189,6 @@ function drawCatalog() {
   forgetLostTags();
   drawFilterBar(drawSheet());
   drawSearchBox();
-  drawColumnNames();
   drawList();
 }
 
