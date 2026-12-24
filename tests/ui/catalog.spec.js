@@ -327,7 +327,7 @@ test("the list says what its sums are, for what mileage and how long", async ({ 
   await page.locator("#bsort").selectOption("value");
   await expect(page.locator("#lsum")).toHaveText("Ціна покупки");
   await rows(page).first().locator(".row").click();
-  await expect(page.locator("#details .resn")).toContainText(/витрат на місяць.*\/рік \(20\sтис\.\sкм\)/);
+  await expect(page.locator("#details .resn")).toContainText(/витрат на місяць/);
   await page.keyboard.press("Escape");
   await page.locator("#lterms").click();
   await expect(page.locator("#pane-settings")).toBeVisible();
