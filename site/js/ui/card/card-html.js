@@ -217,7 +217,7 @@ function totalHtml(car) {
   const { total, perKm } = costOf(car);
   const other = isMonthly() ? `${money(total)} на рік` : `${money(total / MONTHS_IN_YEAR)} на місяць`;
   const perKmText = perKm === null ? "" : `, ${money(perKm, 2)} за км`;
-  return `<div class="resn"><p class="big">${periodMoney(total)} <span class="per">${perPeriodText()}</span></p><p class="sub">${other}${perKmText}.</p></div>`;
+  return `<div class="resn"><p class="big">${periodMoney(total)} <span class="per">${perPeriodText()}</span></p><p class="sub">${other}${perKmText}.</p><p class="market"><b>${priceText(car)}</b> ціна на ринку</p></div>`;
 }
 
 function actionsHtml({ id, starred }) {
