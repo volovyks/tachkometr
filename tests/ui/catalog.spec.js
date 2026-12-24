@@ -246,7 +246,8 @@ test("the rows stand on the left line of the heading, and an opened car leaves n
   await page.keyboard.press("Escape");
   await expect(page.locator("#details")).toBeHidden();
   const left = async (locator) => (await locator.boundingBox()).x;
-  expect(await left(row.locator(".meta"))).toBeCloseTo(await left(page.locator("#restHead")), 0);
+  const line = await left(page.locator("#restHead"));
+  await expect.poll(() => left(row.locator(".meta"))).toBeCloseTo(line, 0); // the row comes back from the press
   await expect(row).toHaveCSS("box-shadow", "none");
 });
 
