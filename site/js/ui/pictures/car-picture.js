@@ -1,11 +1,10 @@
 // The picture of one car: its cost in the sender's currency and period, what is paid from the pocket and what is not seen.
-import { classLabel } from "../../data/labels.js";
 import { HIDDEN_PARTS, POCKET_PARTS } from "../../logic/cost.js";
 import { sum } from "../../logic/numbers.js";
 import { costOf, terms } from "../../store.js";
 import { COST_PART_VIEW, partShares } from "../cost-parts.js";
 import { headlineMoney, perPeriodText, readableMoney } from "../money.js";
-import { fuelName, fullName } from "../names.js";
+import { fullName } from "../names.js";
 import { formatNumber, NBSP, yearsText } from "../text.js";
 import { Painter, PICTURE, SITE_ADDRESS, token } from "./painter.js";
 
@@ -13,9 +12,8 @@ const MARGIN = 84;
 const CONTENT_WIDTH = PICTURE.width - 2 * MARGIN;
 
 const TOP_LINE = 14;
-const SITE_NAME = { y: 130, size: 52 };
-const KIND_Y = 178;
-const NAME_Y = 300;
+const SITE_NAME = { y: 112, size: 52 };
+const NAME_Y = 326;
 const NAME_LINES = 2;
 const NAME_LINE = 66;
 const BAR = { height: 36, gap: 4 };
@@ -24,16 +22,15 @@ const COLUMN_GAP = 60;
 const LEGEND = { title: 58, row: 50, dot: 11, text: 36 };
 
 /** From one line of text to the next. */
-const SPACE = { name: 30, total: 150, currency: 22, conditions: 70, bar: 80, legend: 96, note: 250 };
+const SPACE = { name: 30, total: 150, currency: 22, conditions: 70, bar: 96, legend: 100 };
 const ONE_LINE_ROOM = 66; // a name of one line leaves this much, spread over the gaps below
-const ROOM_SHARE = { aboveName: 0.4, aboveBar: 0.3, aboveNote: 0.3 };
+const ROOM_SHARE = { aboveName: 0.5, aboveBar: 0.5 };
 
 const CONDITIONS_SIZE = { most: 40, least: 28, step: 2 };
 
 function styles() {
-  const [strong, soft, muted, accent] = ["--ink", "--ink-soft", "--muted", "--mark"].map(token);
+  const [strong, soft, accent] = ["--ink", "--ink-soft", "--mark"].map(token);
   return {
-    kind: { size: 30, weight: 500, color: muted },
     name: { size: 54, weight: 700, color: strong },
     lead: { size: 40, weight: 500, color: soft },
     total: { size: 150, weight: 800, color: strong },
@@ -42,7 +39,6 @@ function styles() {
     columnTitle: { size: 34, weight: 700, color: strong },
     part: { size: 30, weight: 500, color: soft },
     partSum: { size: 30, weight: 500, color: strong },
-    note: { size: 30, weight: 500, color: muted },
     question: { size: 44, weight: 700, color: strong },
     address: { size: 32, weight: 500, color: accent }
   };
@@ -101,7 +97,6 @@ export function carPicture(car) {
   const style = styles();
   painter.rect(0, 0, PICTURE.width, TOP_LINE, token("--accent"));
   painter.siteName(MARGIN, SITE_NAME.y, SITE_NAME.size);
-  painter.text(`${classLabel(car)} · ${fuelName(car)}`, MARGIN, KIND_Y, style.kind);
 
   const nameLines = painter.lines(fullName(car), CONTENT_WIDTH, style.name, NAME_LINES);
   const room = (NAME_LINES - nameLines.length) * ONE_LINE_ROOM;
@@ -118,8 +113,6 @@ export function carPicture(car) {
   const secondColumn = MARGIN + (CONTENT_WIDTH + COLUMN_GAP) / 2;
   drawColumn(painter, { title: "З кишені", parts: POCKET_PARTS, cost, x: MARGIN, y }, style);
   drawColumn(painter, { title: "Невидимі", parts: HIDDEN_PARTS, cost, x: secondColumn, y }, style);
-  y += SPACE.note + room * ROOM_SHARE.aboveNote;
-  painter.text("Невидимі: авто дешевшає, а гроші в ньому не заробляють.", MARGIN, y, style.note);
   drawFooter(painter, style);
   return painter;
 }

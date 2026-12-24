@@ -147,3 +147,17 @@ test.describe("verdict and comparison picture", () => {
     expect(await page.evaluate(() => window.__copied.at(-1))).toMatch(/#compare=/);
   });
 });
+
+test("the shared pictures have the logo of the site", async ({ page }) => {
+  await openApp(page);
+  const greenDots = await page.evaluate(async () => {
+    const files = performance.getEntriesByType("resource").map(({ name }) => name);
+    const load = (path) => import(files.find((name) => name.includes(path)));
+    const [{ state }, { carPicture }] = await Promise.all([load("/js/store.js"), load("/pictures/car-picture.js")]);
+    const { context } = carPicture(state.cars[0]);
+    const { data } = context.getImageData(84, 60, 100, 100);
+    const isLogoGreen = (i) => data[i] === 0x24 && data[i + 1] === 0x40 && data[i + 2] === 0x2f;
+    return Array.from({ length: data.length / 4 }, (_, i) => i * 4).filter(isLogoGreen).length;
+  });
+  expect(greenDots).toBeGreaterThan(1000);
+});

@@ -189,6 +189,10 @@
 }
 /* what the car sells for: next to the cost of owning it, but quieter */
 .dt .market {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.9rem;
   margin: -0.35rem 0 0.9rem;
   color: var(--muted);
 }
@@ -507,26 +511,33 @@ dialog.details::backdrop {
 .shareb.dtsh .i {
   color: var(--accent);
 }
-/* the listings: a quiet row at the end of the car's data */
+/* the listings that the price comes from: a quiet link next to it, easy to hit with a finger */
 .rialink {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  min-height: var(--tap-md);
-  margin-top: 0.8rem;
-  border-top: 1px solid var(--line);
-  color: var(--ink);
+  gap: 0.3rem;
+  color: var(--ink-soft);
   font-size: var(--fs-sm);
-  text-decoration: none;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--field-border);
+  text-underline-offset: 3px;
+}
+.rialink::after {
+  content: "";
+  position: absolute;
+  inset: -0.7rem -0.6rem;
 }
 .rialink .i {
-  width: 1em;
-  height: 1em;
+  width: 0.9em;
+  height: 0.9em;
   color: var(--muted);
 }
 @media (hover: hover) {
-  .rialink:hover span {
-    text-decoration: underline;
+  .rialink:hover {
+    color: var(--ink);
+    text-decoration-color: currentcolor;
   }
 }
 .dtl {
