@@ -333,3 +333,14 @@ test("on a tablet the list behind the open card does not scroll, and it keeps it
   expect(await place()).toBe(500);
   expect(await canPageScroll()).toBe(true);
 });
+
+test("the market price stands under the cost and follows the chosen year", async ({ page }) => {
+  await openApp(page);
+  const dialog = await openCard(page, "Octavia");
+  const price = dialog.locator(".market b");
+  await expect(price).toBeInViewport();
+  await expect(price).toHaveText(/\d.*\sгрн$/);
+  const before = await price.textContent();
+  await dialog.locator('[data-pick="year"][aria-pressed="false"]').last().click();
+  await expect(price).not.toHaveText(before);
+});
