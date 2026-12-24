@@ -14,6 +14,7 @@ import { showFirstPage } from "./page.js";
 import { setSearch } from "./search-box.js";
 
 const TITLES = {
+  year: "Рік випуску",
   fuel: "Пальне",
   body: "Кузов",
   size: "Розмір",

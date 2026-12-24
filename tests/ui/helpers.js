@@ -63,7 +63,7 @@ export async function openApp(page, { hash = "", tour = false, storage = null, w
 
 /** Saved state with chosen cars (format 13, as saveState() in js/store.js writes it). */
 export function savedWith(ids, extra = {}) {
-  return { fmt: 13, shared: {}, filter: {}, cars: ids.map((id) => ({ id, star: true })), ...extra };
+  return { fmt: 14, shared: {}, filter: {}, cars: ids.map((id) => ({ id, star: true })), ...extra };
 }
 
 /** What is saved in localStorage under the site's key right now. */
