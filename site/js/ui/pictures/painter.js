@@ -5,11 +5,25 @@ export const PICTURE = { width: 1080, height: 1350 };
 export const SITE_ADDRESS = "tachkometr.com.ua";
 
 const FONT = '"Archivo", "Helvetica Neue", Arial, sans-serif';
+const LOGO = ".brand .logo";
+const SLOGAN_TEXT = ".brand .slogan";
+/** In sizes of the letters: the logo, the gap after it, the middle of the two lines, and the slogan under the name. */
+const LOGO_SCALE = 1.7;
+const LOGO_GAP = 0.36;
+const LINES_MIDDLE = 0.02;
+const SLOGAN = { size: 0.54, line: 0.74 };
 const ELLIPSIS = "…";
 const FULL_CIRCLE = 2 * Math.PI;
 
 /** The value of a design token, such as "--accent". */
 export const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+/** The path of a square with round corners. */
+const roundSquare = (side, r) => {
+  const corner = (x, y) => `A${r} ${r} 0 0 1 ${x} ${y}`;
+  const far = side - r;
+  return `M${r} 0H${far}${corner(side, r)}V${far}${corner(far, side)}H${r}${corner(0, far)}V${r}${corner(r, 0)}Z`;
+};
 
 /** A style of text is { size, weight, color }. */
 export class Painter {
@@ -72,11 +86,38 @@ export class Painter {
     this.context.fill();
   }
 
-  /** The name of the site as in its logo: «Тачко» dark, «Метр» in clay. */
-  siteName(x, y, size) {
+  /** The logo from the header of the page. An <img> of the file would load later, and the picture must be ready at once. */
+  #logo(x, y, size) {
+    const { context } = this;
+    const logo = document.querySelector(LOGO);
+    const { width } = logo.viewBox.baseVal;
+    context.save();
+    context.translate(x, y);
+    context.scale(size / width, size / width);
+    for (const shape of logo.querySelectorAll("rect, path")) {
+      const { fill, stroke, strokeWidth, strokeLinecap, strokeLinejoin } = getComputedStyle(shape);
+      const path = new Path2D(shape.getAttribute("d") ?? roundSquare(width, shape.rx.baseVal.value));
+      context.save();
+      const own = shape.transform.baseVal.consolidate()?.matrix;
+      if (own) context.transform(own.a, own.b, own.c, own.d, own.e, own.f);
+      Object.assign(context, { lineWidth: parseFloat(strokeWidth), lineCap: strokeLinecap, lineJoin: strokeLinejoin });
+      if (fill !== "none") Object.assign(context, { fillStyle: fill }).fill(path);
+      if (stroke !== "none") Object.assign(context, { strokeStyle: stroke }).stroke(path);
+      context.restore();
+    }
+    context.restore();
+  }
+
+  /** As in the header of the site: the logo, the name («Тачко» dark, «Метр» in clay) and the slogan under it. y: the line of the name. */
+  siteName(left, y, size) {
     const style = { size, weight: 800 };
+    const logoSize = size * LOGO_SCALE;
+    this.#logo(left, y + size * LINES_MIDDLE - logoSize / 2, logoSize);
+    const x = left + logoSize + size * LOGO_GAP;
     this.text("Тачко", x, y, { ...style, color: token("--ink") });
     this.text("Метр", x + this.widthOf("Тачко", style), y, { ...style, color: token("--mark") });
+    const slogan = document.querySelector(SLOGAN_TEXT).textContent;
+    this.text(slogan, x, y + size * SLOGAN.line, { size: size * SLOGAN.size, weight: 500, color: token("--muted") });
   }
 
   dataUrl() {
