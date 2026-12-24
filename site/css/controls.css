@@ -125,8 +125,10 @@ button {
   cursor: pointer;
   font-size: var(--fs-sm);
 }
-.btn:hover {
-  border-color: var(--ink);
+@media (hover: hover) {
+  .btn:hover {
+    border-color: var(--ink);
+  }
 }
 .btn.primary {
   background: var(--accent);
@@ -168,8 +170,10 @@ button {
   font-size: var(--fs-xs);
   text-decoration-style: dotted;
 }
-.defb:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .defb:hover {
+    color: var(--ink);
+  }
 }
 /* "?" help buttons and their note */
 .hq {
@@ -195,10 +199,15 @@ button {
   font-stretch: 100%;
   position: relative;
 }
-.hq:hover,
 .hq[aria-expanded="true"] {
   border-color: var(--ink);
   color: var(--ink);
+}
+@media (hover: hover) {
+  .hq:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
 }
 .hq::after {
   content: "";
@@ -265,21 +274,15 @@ button {
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
-.segs button:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .segs button:hover {
+    color: var(--ink);
+  }
 }
 .segs button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
-}
-/* a phone paints the touched place for a moment, and here the choice itself moves there: once is enough */
-.segs button,
-.tgl button,
-.chips button,
-.chkrow,
-input[type="range"] {
-  -webkit-tap-highlight-color: transparent;
 }
 .tgl {
   position: relative;

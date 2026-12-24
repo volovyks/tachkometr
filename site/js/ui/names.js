@@ -7,10 +7,18 @@ import { plainNumber } from "./text.js";
 
 /** «Skoda Octavia» */
 export const modelName = ({ brand, model }) => `${brand} ${model}`;
-/** «Skoda Octavia 2017»; versionText() goes under it. */
+/** «Skoda Octavia 2017»; engineLine() goes under it. */
 export const modelYearName = (car) => `${modelName(car)} ${car.year}`;
-/** «1.4 TSI · 3-тє покоління (A7)» */
-export const versionText = ({ modification, generation }) => [modification, generation].filter(Boolean).join(" · ");
+const GEARBOX = /механ|автомат|робот|варіат|dsg|cvt|ст\./i;
+
+/** «1.4 TSI · робот · 150 к.с.», the line under the name in the car card. */
+export function engineLine(car) {
+  const { modification, engine, fuel, gearbox, hp } = car;
+  const name = modification || engine.split(",")[0] || FUELS[fuel];
+  const hasGearbox = gearbox && gearbox !== "none" && !GEARBOX.test(name);
+  return [name, hasGearbox && GEARBOXES[gearbox].toLowerCase(), hp > 0 && `${hp} к.с.`].filter(Boolean).join(" · ");
+}
+
 /** «Skoda Octavia 1.4 TSI (A7) 2017» */
 export const fullName = ({ name, year }) => `${name} ${year}`;
 

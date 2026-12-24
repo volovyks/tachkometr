@@ -1,6 +1,5 @@
 // What the card of a car shows: the cost, what it is made of, the car's data, a link to AUTO.RIA and similar cars.
-import { BRAND_COUNTRY, COUNTRIES } from "../../data/brands.js";
-import { classLabel, DRIVES, GEARBOXES } from "../../data/labels.js";
+import { classLabel, DRIVES } from "../../data/labels.js";
 import { riaLink } from "../../data/links.js";
 import {
   electricShare,
@@ -20,7 +19,7 @@ import { fuelHtml } from "../car-html.js";
 import { colorChip, COST_PART_VIEW, costBar } from "../cost-parts.js";
 import { helpButton, icon } from "../dom.js";
 import { isMonthly, money, perPeriodSuffix, perPeriodText, periodMoney, priceText } from "../money.js";
-import { fuelName, modelName, modelYearName, modificationText, versionText } from "../names.js";
+import { engineLine, fuelName, modelName, modelYearName, modificationText } from "../names.js";
 import { rangesText } from "../range.js";
 import { DASH, escapeHtml, MINUS, plainNumber, roundTo, yearsText } from "../text.js";
 import { tagEditor } from "./tags.js";
@@ -157,17 +156,23 @@ function useText(car) {
 }
 
 const POWER = /,?\s*\d+(?:\s*[–-]\s*\d+)?\s*к\.\s*с\.?/g;
-const GEARBOX = /механ|автомат|робот|варіат|dsg|cvt|ст\./i;
 
-/** Power has a row of its own, so it is cut out of the engine: «1.4 бензин 75–122 к.с.» next to «90 к.с.» only confuses. */
-const engineText = ({ engine, hp }) => (hp > 0 ? engine.replace(POWER, "").trim() : engine) || DASH;
+/**
+ * What the engine is, when it says more than the version's name in the heading: «2.0 турбо бензин, 8-ст. автомат» for «2.0T».
+ * Power is in the heading, so it is cut out.
+ */
+function engineText({ engine, modification }) {
+  const text = engine.replace(POWER, "").trim();
+  return text.toLowerCase() === modification.toLowerCase() ? "" : text;
+}
 
+/** What the heading says (the brand, power, the gearbox) is not repeated here. */
 function specRows(car) {
-  const { hp, acceleration, fuel, drive, gearbox, engine, battery, range } = car;
+  const { acceleration, fuel, drive, battery, range } = car;
+  const engine = engineText(car);
   const isElectric = fuel === "ev";
   const rangeText = isElectric ? rangesText(car) : `${range} км${fuel === "phev" ? " на електриці" : ""}`;
   return [
-    { name: "Потужність", value: withUnit(hp, " к.с.") },
     { name: "0–100 км/год", value: withUnit(acceleration, " с") },
     {
       name: USE_NAMES[fuel] ?? "Витрата пального",
@@ -175,14 +180,12 @@ function specRows(car) {
       help: "cons"
     },
     { name: "Привід", value: DRIVES[drive] ?? DASH },
-    !GEARBOX.test(engine) && { name: "Коробка", value: GEARBOXES[gearbox] ?? DASH },
-    { name: "Двигун", value: engineText(car) },
+    engine && { name: "Двигун", value: engine },
     battery > 0 && { name: "Батарея", value: withUnit(battery, " кВт·год") },
     range > 0 && { name: "Запас ходу", value: rangeText, help: isElectric && "range" },
     { name: "Кліренс", value: withUnit(car.clearance, " мм") },
     { name: "Місць", value: withUnit(car.seats, "") },
-    { name: "Довжина", value: withUnit(car.lengthM, " м") },
-    { name: "Марка", value: `${car.brand} (${COUNTRIES[BRAND_COUNTRY[car.brand]]})` }
+    { name: "Довжина", value: withUnit(car.lengthM, " м") }
   ].filter(Boolean);
 }
 
@@ -203,19 +206,12 @@ function linkHtml(car) {
 
 // ---- the top of the card ----
 
-const closeButton = (className, title = "") =>
-  `<button type="button" class="${className}" data-dt-close aria-label="Закрити"${title && ` title="${title}"`}>${icon("x")}</button>`;
-
-function headingHtml(car) {
-  const version = versionText(car);
-  return (
-    `<div class="dtbar"><span class="dtbn">${escapeHtml(modelYearName(car))}</span>${closeButton("dtx")}</div>` +
-    closeButton("dtx2", "Закрити (Esc)") +
-    `<div class="head">${carIcon(car, { scale: ICON_SCALE })}<div><h3 id="dtTitle"><span class="nmtext">${escapeHtml(modelYearName(car))}</span>` +
-    `${version && `<span class="dtsub">${escapeHtml(version)}</span>`}</h3>` +
-    `<div class="tags"><span class="tag">${classLabel(car)}</span><span class="tag">${fuelHtml(car.fuel, fuelName(car))}</span></div></div></div>`
-  );
-}
+/** Stays at the top while the card is scrolled and shrinks a little (--shrink, see card.js). */
+const headingHtml = (car) =>
+  `<div class="head">${carIcon(car, { scale: ICON_SCALE })}<h3 id="dtTitle"><span class="nmtext">${escapeHtml(modelYearName(car))}</span>` +
+  `<span class="dtsub">${escapeHtml(engineLine(car))}</span></h3>` +
+  `<button type="button" class="dtx" data-dt-close aria-label="Закрити" title="Закрити (Esc)">${icon("x")}</button></div>` +
+  `<div class="tags"><span class="tag">${classLabel(car)}</span><span class="tag">${fuelHtml(car.fuel, fuelName(car))}</span></div>`;
 
 function totalHtml(car) {
   const { total, perKm } = costOf(car);

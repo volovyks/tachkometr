@@ -442,8 +442,10 @@
   cursor: pointer;
   padding: 0;
 }
-.qx:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .qx:hover {
+    color: var(--ink);
+  }
 }
 .fbtn[aria-expanded="true"] .chev {
   transform: rotate(180deg);

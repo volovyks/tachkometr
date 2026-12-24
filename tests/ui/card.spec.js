@@ -80,7 +80,10 @@ test.describe("model card", () => {
     const gen = page.locator('#details [data-pick="generation"][aria-pressed="false"]').first();
     const g = await gen.getAttribute("data-v");
     await gen.click();
-    await expect(title(page)).toContainText(g);
+    await expect(page.locator(`#details [data-pick="generation"][data-v="${g}"]`)).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
 
     await openChoice(page, "modification");
     const ver = page.locator('#details [data-pick="modification"][aria-pressed="false"]').first();
@@ -288,4 +291,19 @@ test.describe("model card", () => {
     await expect(page.locator("#details .yrow")).toBeVisible();
     await expect(page.locator("#details .vpicker .years")).not.toContainText(cost);
   });
+});
+
+test("the heading stays on top while the card is scrolled, and the page under it does not jump", async ({ page }) => {
+  await openApp(page, { hash: "#car=" + pickCars(1)[0] });
+  const dialog = page.locator("#details");
+  await expect(dialog).toBeVisible();
+  const height = () => dialog.evaluate((d) => d.scrollHeight);
+  const before = await height();
+  await dialog.evaluate((d) => d.scrollTo(0, 600));
+  await expect.poll(() => dialog.evaluate((d) => d.style.getPropertyValue("--shrink"))).toBe("1");
+  await expect(dialog.locator("#dtTitle .nmtext")).toBeInViewport({ ratio: 0.99 });
+  await expect(dialog.locator(".head .dtsub")).toBeInViewport({ ratio: 0.99 });
+  await expect(closeBtn(page)).toBeInViewport({ ratio: 0.99 });
+  expect(await height()).toBe(before);
+  for (const name of ["Потужність", "Коробка", "Марка"]) await expect(dialog.locator(".specs")).not.toContainText(name);
 });

@@ -10,8 +10,10 @@
   white-space: nowrap;
   padding: 0.55rem 1rem;
 }
-.tour-go:hover {
-  filter: brightness(1.06);
+@media (hover: hover) {
+  .tour-go:hover {
+    filter: brightness(1.06);
+  }
 }
 .tour {
   position: fixed;
@@ -199,8 +201,10 @@
   font-size: var(--fs-md);
   cursor: pointer;
 }
-.tour-skip:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .tour-skip:hover {
+    color: var(--ink);
+  }
 }
 .tour-back {
   min-height: var(--tap-md);
