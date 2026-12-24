@@ -283,6 +283,20 @@
   font-size: var(--fs-xs);
   font-weight: 400;
 }
+/* the whole cost in one kilometre: looks like the heading of a group, but adds nothing to the sum */
+.dt .perkm {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+.dt .perkm .amt {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 /* what a part of the cost is made of, under its row in the car card */
 .dt .rows .part {
   grid-column: 2 / -1;

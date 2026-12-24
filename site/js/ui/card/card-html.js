@@ -113,6 +113,10 @@ const priceSourceText = ({ priceNote, estimated: isEstimated }) =>
   priceNote &&
   `Ціна: AUTO.RIA, ${priceNote}.${isEstimated ? " Витрату енергії, ремонти й знецінення оцінено за класом авто." : ""}`;
 
+/** Nothing for a car that does not drive. */
+const perKmHtml = ({ perKm }) =>
+  perKm === null ? "" : `<p class="perkm"><span>Один кілометр</span><span class="amt">${money(perKm, 2)}</span></p>`;
+
 function costHtml(car) {
   const cost = costOf(car);
   const bar = costBar(cost, (part, text) => `${text} (${percentOfTotal(cost[part], cost)}%)`);
@@ -121,6 +125,7 @@ function costHtml(car) {
   return (
     `<div class="rbar">${bar}</div>` +
     PART_GROUPS.map((group) => partGroup(group, car)).join("") +
+    perKmHtml(cost) +
     (lpg && `<p class="gborow"><strong>ГБО${helpButton("gbo")}</strong> ${lpg}</p>`) +
     (note && `<p class="notes">${escapeHtml(note)}</p>`)
   );
