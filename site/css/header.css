@@ -91,6 +91,7 @@ button.fbtab {
   line-height: inherit;
 }
 .brand {
+  --focus-ring: 2px solid var(--brand-gold);
   background: var(--brand-bg);
   color: var(--brand-ink);
   border-bottom: 3px solid var(--brand-gold);
@@ -142,7 +143,7 @@ button.fbtab {
   margin-right: 0.35rem;
   font-size: var(--fs-xs);
   font-weight: 650;
-  color: var(--accent);
+  color: var(--accent-ink);
   vertical-align: middle;
 }
 .mst .i {
@@ -169,9 +170,9 @@ button.fbtab {
   color: var(--muted);
   font-size: var(--fs-xs);
   line-height: 1.5;
-  opacity: 0.85;
 }
 .insthint {
+  --focus-ring: 2px solid var(--accent-ink);
   position: absolute;
   z-index: var(--z-note);
   top: calc(100% + 0.5rem);
@@ -225,6 +226,7 @@ button.fbtab {
 }
 @media (max-width: 699px) {
   .tabs {
+    --focus-ring: 2px solid var(--accent-ink); /* here the bar is light, not a part of the dark header */
     position: fixed;
     top: auto;
     bottom: 0;
@@ -260,11 +262,11 @@ button.fbtab {
     left: calc(50% + 0.55rem);
   }
   .tabs button[aria-selected="true"] {
-    border-top-color: var(--accent);
+    border-top-color: var(--accent-ink);
     color: var(--ink);
   }
   .tabs button[aria-selected="true"] .ti {
-    color: var(--accent);
+    color: var(--accent-ink);
   }
   .brand .fbtab {
     min-width: var(--tap-lg);

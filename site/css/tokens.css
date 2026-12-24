@@ -29,56 +29,66 @@
     U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 :root {
-  color-scheme: dark;
-  --bg: #1b1d20;
-  --surface: #232629;
-  --ink: #eceeef;
-  --ink-soft: #c3cad1;
-  --muted: #a2abb3;
-  --raised: rgba(255, 255, 255, 0.08); /* a round button over any surface */
+  color-scheme: light;
+  --bg: #f3f4f6;
+  --surface: #fff;
+  --ink: #1c2024;
+  --ink-soft: #454d55;
+  --muted: #5a636c;
+  --raised: rgba(20, 24, 28, 0.07); /* a round button over any surface */
   --backdrop: rgba(20, 24, 28, 0.45); /* the page behind a dialog */
-  --line: #353a3f;
-  --grid: #2e3236;
+  --line: #d9dde1;
+  --grid: #e4e7ea;
+  /* gold: --accent only fills and marks; gold text, icons and thin lines on the light page need the darker --accent-ink */
   --accent: #e9b93a;
+  --accent-ink: #7f5a00;
   --accent-soft: rgba(233, 185, 58, 0.3);
   --accent-faint: rgba(233, 185, 58, 0.13);
-  --seg-fuel: #e59a4c;
-  --seg-svc: #4f86d6;
-  --seg-run: #b4bac1;
-  --seg-dep: #e0646e;
-  --seg-opp: #7ccb96;
-  --seg-loan: #a58ad6;
-  --f-petrol: #8fb0c9;
-  --f-diesel: #b9b96a;
-  --f-hybrid: #6db38a;
-  --f-ev: #e9b93a;
-  --f-lpg: #d27e9a;
-  --f-phev: #b59be0;
-  --c1: #8fb0c9;
-  --c2: #e9b93a;
-  --c3: #c96e57;
-  --c4: #6db38a;
-  --c5: #a98bd6;
-  --c6: #e0a058;
-  --c7: #5fb3d1;
-  --c8: #b9b96a;
-  --c9: #d27e9a;
-  --c10: #7fa3c4;
-  --c11: #c9b072;
-  --c12: #6fbdbd;
-  --field: #1f2225;
-  --field-border: #434950;
-  --track: #2e3236;
-  --good: #6db38a; /* best value in a comparison row */
+  /* data colours: at least 3:1 on the white panels and on the dark header, because the shared pictures are dark */
+  --seg-fuel: #d9742a;
+  --seg-svc: #2f66bf;
+  --seg-run: #7d8791;
+  --seg-dep: #b93a48;
+  --seg-opp: #1a9c8c;
+  --seg-loan: #7d57bd;
+  /* fuels are also written as text, so at least 4.5:1 */
+  --f-petrol: #1f6fb5;
+  --f-diesel: #5b636b;
+  --f-hybrid: #1f7a4c;
+  --f-ev: #b45309;
+  --f-lpg: #a8456a;
+  --f-phev: #7a52b8;
+  --c1: #2f78ad;
+  --c2: #bd8600;
+  --c3: #a93c28;
+  --c4: #1f9a78;
+  --c5: #8250c4;
+  --c6: #d07420;
+  --c7: #1692b5;
+  --c8: #85851f;
+  --c9: #c94f86;
+  --c10: #3a5fb0;
+  --c11: #8a6414;
+  --c12: #008f8c;
+  --field: #fff;
+  --field-border: #8b949d;
+  --track: #e4e7ea;
+  --bar: #b9c1c8; /* a bar of a chart that is not the chosen one */
+  --good: #1f7a4c; /* best value in a comparison row */
   --on-accent: #1b1b1b; /* text on a gold fill */
+  /* the header and the pictures people share stay dark: the gold of the logo needs it */
   --brand-bg: #14191e;
+  --brand-surface: #232629;
+  --brand-line: #2e3236;
   --brand-ink: #f4f1e6;
   --brand-strong: #fff;
   --brand-muted: #b7c0c8;
+  --brand-faint: #a2abb3;
+  --brand-good: #6db38a;
   --brand-gold: var(--accent);
   --brand-outline: rgba(255, 255, 255, 0.28);
   --brand-hover: rgba(255, 255, 255, 0.06);
-  --split-home: var(--brand-gold);
+  --split-home: var(--accent);
   --split-pub: #3f6e9a;
   --road-city: #6e8597;
   --road-hwy: #7a9a4e;
@@ -104,7 +114,7 @@
   --fs-5xl: 2rem;
   /* shadows: floating notes and the filter sheet; dialogs and the tour */
   --shadow-pop: 0 8px 28px rgba(0, 0, 0, 0.18);
-  --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 20px 50px rgba(20, 24, 28, 0.35);
   /* the least size of what a finger presses: main controls, ordinary ones, small ones that stand apart */
   --tap-lg: 44px;
   --tap-md: 40px;
@@ -119,5 +129,5 @@
   --z-tour: 200;
   --time-fast: 0.18s; /* hover, press, turning chevrons */
   --control-h: 2.75rem;
-  --focus-ring: 2px solid var(--accent);
+  --focus-ring: 2px solid var(--accent-ink);
 }

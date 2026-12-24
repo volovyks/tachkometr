@@ -37,12 +37,13 @@
   height: 1.1em;
 }
 .cmpb.on {
+  border-color: var(--accent-ink);
   background: transparent;
   color: var(--ink);
 }
 /* a gold ✓ the moment the car is added; a car already in the comparison shows ✕ here, as in the lists */
 .cmpb.added > .i:first-child {
-  stroke: var(--accent);
+  stroke: var(--accent-ink);
   stroke-width: 3;
 }
 .simsub {
@@ -502,7 +503,7 @@ a.est:hover {
   bottom: 0;
   min-height: 4px;
   border-radius: var(--r-xs) var(--r-xs) 0 0;
-  background: var(--track);
+  background: var(--bar);
 }
 .ybars small {
   font-size: var(--fs-2xs);
@@ -564,7 +565,7 @@ a.est:hover {
   color: var(--ink);
 }
 .shareb.dtsh .i {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .okb {
   color: var(--ink);

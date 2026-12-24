@@ -383,7 +383,7 @@ svg.chart {
   min-height: var(--tap-sm);
   text-align: left;
   font-size: inherit;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 #ctip {
   position: fixed;
@@ -523,7 +523,7 @@ svg.hovering .ln.hi {
   stroke-width: 2;
 }
 .ftog > .i.hi {
-  color: var(--accent);
+  color: var(--accent-ink);
   margin-right: 0.5rem;
   width: 1.05em;
   height: 1.05em;
@@ -604,7 +604,7 @@ svg.hovering .ln.hi {
   cursor: pointer;
 }
 .addslot:hover {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   color: var(--ink);
 }
 .addslot .i {
@@ -707,7 +707,7 @@ svg.hovering .ln.hi {
 }
 @media (hover: hover) {
   .ftog:hover .ftt {
-    color: var(--accent);
+    color: var(--accent-ink);
   }
 }
 @media (max-width: 699px) {

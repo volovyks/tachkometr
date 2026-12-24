@@ -377,8 +377,8 @@
   font-size: var(--fs-xs);
 }
 .f.chg .field {
-  box-shadow: 0 0 0 2px var(--accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 0 2px var(--accent-ink);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-ink) 55%, transparent);
 }
 /* a changed segmented choice: the picked pill turns gold instead of a second ring round the whole row */
 .f.chg .segs button[aria-pressed="true"] {
@@ -485,7 +485,7 @@ body.howscreen #how > summary .howback {
   align-items: center;
   gap: 0.2rem;
   min-height: var(--tap-md);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: var(--fs-sm);
   font-weight: 600;
 }
@@ -504,7 +504,7 @@ body.howscreen #how > :not(summary) {
 /* the warning under a number far above the usual */
 .numwarn {
   margin: 0.35rem 0 0;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: var(--fs-sm);
   line-height: 1.35;
 }

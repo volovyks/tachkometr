@@ -17,7 +17,7 @@ body {
     sans-serif;
 }
 a {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 main,
 .crumbs,
@@ -88,6 +88,7 @@ h3 {
 /* ---- header of the model pages ---- */
 
 .top {
+  --focus-ring: 2px solid var(--brand-gold);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -96,6 +97,10 @@ h3 {
   background: var(--brand-bg);
   border-bottom: 1px solid var(--line);
 }
+.top .btn {
+  border-color: var(--brand-outline);
+  color: var(--brand-ink);
+}
 .logo {
   color: var(--brand-ink);
   font-weight: 800;
@@ -103,7 +108,7 @@ h3 {
   text-decoration: none;
 }
 .logo b {
-  color: var(--accent);
+  color: var(--brand-gold);
 }
 .crumbs {
   padding-top: 2px;
@@ -128,7 +133,7 @@ h3 {
   background: var(--surface);
 }
 .sent strong {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .kpis {
   display: grid;
@@ -148,7 +153,7 @@ h3 {
   font-size: var(--fs-xs);
 }
 .kpis b {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: var(--fs-4xl);
 }
 .fuels {
@@ -316,7 +321,8 @@ h3 {
 /* ---- rating: the header is the site's own, so the page reads as one more tab ---- */
 
 .brand {
-  border-bottom: 3px solid var(--accent);
+  --focus-ring: 2px solid var(--brand-gold);
+  border-bottom: 3px solid var(--brand-gold);
   background: var(--brand-bg);
   color: var(--brand-ink);
 }
@@ -441,7 +447,7 @@ td a {
   text-decoration: none;
 }
 td a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
   text-decoration: underline;
 }
 .place {

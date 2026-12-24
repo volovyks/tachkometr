@@ -66,11 +66,11 @@ export function silhouette({ body, size }, { color = "currentColor", scale = 1 }
 
 /** From the cheapest car to the most expensive one, in equal steps. */
 const COST_COLORS = [
-  [109, 179, 138],
-  [169, 196, 106],
-  [233, 185, 58],
-  [229, 154, 76],
-  [224, 100, 110]
+  [46, 139, 87],
+  [122, 143, 34],
+  [185, 131, 0],
+  [207, 109, 36],
+  [192, 63, 76]
 ];
 
 function costColor(place) {
