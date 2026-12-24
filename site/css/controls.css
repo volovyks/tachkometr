@@ -153,6 +153,7 @@ button {
 }
 .linkb {
   color: var(--accent);
+  text-align: left;
 }
 .linkb.ib {
   display: inline-flex;
@@ -271,6 +272,14 @@ button {
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
+}
+/* a phone paints the touched place for a moment, and here the choice itself moves there: once is enough */
+.segs button,
+.tgl button,
+.chips button,
+.chkrow,
+input[type="range"] {
+  -webkit-tap-highlight-color: transparent;
 }
 .tgl {
   position: relative;

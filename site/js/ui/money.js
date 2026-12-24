@@ -2,7 +2,7 @@
 import { THOUSAND } from "../logic/numbers.js";
 import { MONTHS_IN_YEAR } from "../logic/cost.js";
 import { currencyRate, state } from "../store.js";
-import { currencySign, formatNumber, NBSP, roundTo, withCurrency } from "./text.js";
+import { formatNumber, NBSP, roundTo, withCurrency } from "./text.js";
 
 const isHryvnia = () => state.currency === "UAH";
 export const toCurrency = (usd) => usd * currencyRate();
@@ -58,15 +58,6 @@ export function shortMoney(usd, gap) {
   const short = formatNumber(roundTo(number, step) / unit, MOST_DECIMALS).replace(/,?0+$/, "");
   return withCurrency(`${short}${NBSP}${isMillions ? "млн" : "тис."}`, state.currency);
 }
-
-const WHOLE_THOUSANDS_FROM = 100;
-
-/** Where there is room only for a few digits, «18,5»: the unit is named once for all of them. */
-export function thousands(usd) {
-  const number = toCurrency(usd) / THOUSAND;
-  return formatNumber(number, number >= WHOLE_THOUSANDS_FROM ? 0 : 1);
-}
-export const thousandsUnit = () => `тис. ${currencySign(state.currency)}`;
 
 // ---- prices ----
 

@@ -4,21 +4,12 @@ import { average, groupBy, minBy } from "../../logic/numbers.js";
 import { modelKey, pickVersion, VERSION_STEPS, versionsForStep } from "../../logic/versions.js";
 import { carById, catalogFilter, costOf, state, versionsOf } from "../../store.js";
 import { chevron } from "../dom.js";
-import {
-  isMonthly,
-  money,
-  perPeriod,
-  perPeriodText,
-  periodMoney,
-  thousands,
-  thousandsUnit,
-  toCurrency
-} from "../money.js";
+import { money, perPeriodSuffix, perPeriodText, periodMoney, priceText } from "../money.js";
 import { modelName, modificationText } from "../names.js";
-import { counted, currencySign, escapeHtml, formatNumber, range, yearSpan } from "../text.js";
+import { counted, escapeHtml, range, yearSpan } from "../text.js";
 
 const STEP_NAMES = { generation: "Покоління", modification: "Модифікація", year: "Рік" };
-const LONG_LIST = 8; // more modifications get fuel headings, more years are written as «’17»
+const LONG_LIST = 8; // more modifications get fuel headings
 const FUEL_ORDER = ["petrol", "lpg", "diesel", "hybrid", "phev", "ev"];
 
 /** «Показати ще …» was pressed for this model: the versions that the filters hide are shown too. */
@@ -69,28 +60,26 @@ function namelessGeneration(cars, offered) {
 
 // ---- HTML ----
 
-function yearBars(choices, car) {
+/** The years as buttons, and under them what the chosen one costs, in words. */
+function yearChoice(choices, car) {
   const cars = choices.map((choice) => oldest(choice.cars));
-  const cheapest = Math.min(...cars.map((version) => costOf(version).total));
-  const highestPrice = Math.max(...cars.map(({ price }) => price));
-  // a month in dollars or euros is written in full: in thousands every year would round to the same «0,2»
-  const isInFull = isMonthly() && state.currency !== "UAH";
-  const costUnit = isInFull ? currencySign(state.currency) : thousandsUnit();
-  const bar = (version) => {
+  const cheapest = cheapestToOwn(cars);
+  const monthly = (version) => `${periodMoney(costOf(version).total)} ${perPeriodText()}`;
+  const button = (version) => {
     const { year, price } = version;
-    const { total } = costOf(version);
-    const cost = isInFull ? formatNumber(toCurrency(perPeriod(total))) : thousands(perPeriod(total));
-    const isCheapest = total === cheapest;
-    const title = `${year}: ціна ${money(price)}, ${periodMoney(total)} ${perPeriodText()}`;
-    return (
-      `<button type="button" data-pick="year" data-v="${year}" aria-pressed="${year === car.year}" class="${isCheapest ? "low" : ""}" title="${title}">` +
-      `<small>${thousands(price)}<span class="sr"> ${thousandsUnit()} покупка,</span></small>` +
-      `<b class="bw"><i style="height:${((price / highestPrice) * 100).toFixed(0)}%"></i></b>` +
-      `<span>${cars.length > LONG_LIST ? `’${String(year).slice(2)}` : year}</span>` +
-      `<em>${cost}<span class="sr"> ${costUnit} ${perPeriodText()}${isCheapest ? ", найдешевший у володінні" : ""}</span></em></button>`
-    );
+    const isCheapest = version === cheapest;
+    const title = `${year}: ціна ${money(price)}, ${monthly(version)}${isCheapest ? ", найдешевший у володінні" : ""}`;
+    return `<button type="button" data-pick="year" data-v="${year}" aria-pressed="${year === car.year}" class="${isCheapest ? "low" : ""}" title="${title}">${year}</button>`;
   };
-  return `<div class="ychart"><span class="lbl">Рік <small>ціна, ${thousandsUnit()}; <b class="lowk">зелений</b> — найдешевший у володінні</small></span><div class="ybars">${cars.map(bar).join("")}</div></div>`;
+  const verdict =
+    cheapest.year === car.year
+      ? '<b class="low">Найдешевший рік у володінні</b>'
+      : `Найдешевше володіти: <b class="low">${cheapest.year}</b>, ${periodMoney(costOf(cheapest).total)}${perPeriodSuffix()}`;
+  return (
+    `<div class="years"><span class="lbl" id="yearsLbl">Рік випуску</span><div class="yrow" role="group" aria-labelledby="yearsLbl">${cars.map(button).join("")}</div>` +
+    `<div class="ysums"><p>Купити ${car.year} року<b>${priceText(car)}</b></p><p>Володіти, ${perPeriodText()}<b>${periodMoney(costOf(car).total)}</b></p></div>` +
+    `<p class="ylow">${verdict}</p></div>`
+  );
 }
 
 function choiceList(stepKey, choices, { car, offered, siblings }) {
@@ -129,7 +118,7 @@ function stepHtml({ key, valueOf }, stepIndex, car, offered) {
   const choices = [...groupBy(siblings, valueOf)].map(([value, cars]) => ({ value, cars }));
   choices.sort(ORDER[key](versionsOf(car)));
   if (key !== "year") return choiceList(key, choices, { car, offered, siblings });
-  return choices.length > 1 ? yearBars(choices, car) : ""; // the only year is in the card's heading
+  return choices.length > 1 ? yearChoice(choices, car) : ""; // the only year is in the card's heading
 }
 
 function summaryHtml(car, offered) {
