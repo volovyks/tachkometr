@@ -307,3 +307,29 @@ test("the heading stays on top while the card is scrolled, and the page under it
   expect(await height()).toBe(before);
   for (const name of ["Потужність", "Коробка", "Марка"]) await expect(dialog.locator(".specs")).not.toContainText(name);
 });
+
+test("on a tablet the list behind the open card does not scroll, and it keeps its place", async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await openApp(page);
+  await page.evaluate(() => window.scrollTo(0, 500));
+  const place = () => page.evaluate(() => Math.round(window.scrollY));
+  await expect.poll(place).toBe(500);
+  await page.evaluate(() => [...document.querySelectorAll("#restList li.mrow .row")].at(12).click());
+  const dialog = page.locator("#details");
+  await expect(dialog).toBeVisible();
+  expect(await place()).toBe(500);
+  const canPageScroll = () => page.evaluate(() => getComputedStyle(document.documentElement).overflowY !== "hidden");
+  expect(await canPageScroll()).toBe(false);
+  // a finger that moves over the dark area is stopped, over the card it is not
+  const isStopped = (selector) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((e) => !e.dispatchEvent(new Event("touchmove", { bubbles: true, cancelable: true })));
+  expect(await isStopped("#details")).toBe(true);
+  expect(await isStopped("#details .rows li")).toBe(false);
+  await closeBtn(page).click();
+  await expect(dialog).toBeHidden();
+  expect(await place()).toBe(500);
+  expect(await canPageScroll()).toBe(true);
+});

@@ -41,6 +41,7 @@ Rules for every button, dialog and message. If a rule gets in the way, change it
 
 - Each tab keeps its place. A press on the open tab goes to its top.
 - Smooth scrolling through `scrollStyle()`, animation only inside `@media (prefers-reduced-motion: no-preference)`.
+- Under an open card the page stands still and keeps its place.
 - `:hover` only inside `@media (hover: hover)`: on a touch screen it sticks to the last pressed element.
 
 ## 6. Loading and empty states
