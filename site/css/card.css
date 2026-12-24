@@ -321,6 +321,12 @@ dialog.details {
   overflow: auto;
   box-shadow: var(--shadow-modal);
   scroll-padding-top: 5rem; /* the heading that stays on top */
+  overscroll-behavior: contain;
+}
+/* the list behind the open card stands still; the place of its scrollbar is kept, so nothing moves sideways */
+html:has(dialog.details[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }
 dialog.details::backdrop {
   background: var(--backdrop);

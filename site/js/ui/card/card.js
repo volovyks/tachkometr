@@ -157,12 +157,18 @@ function pickVersionFrom(button) {
   dialog.scrollTop = scrollTop;
 }
 
+/** A finger on the dark area around the card (a tablet) must not scroll the list behind it: older Safari does not obey CSS here. */
+function holdPage(event) {
+  if (event.target === dialog && event.cancelable) event.preventDefault();
+}
+
 export function initCard() {
   turnOnPresses();
   initTags();
   initSections(dialog);
   onRender(() => isCardOpen() && drawCard());
   dialog.addEventListener("scroll", shrinkHeading, { passive: true });
+  dialog.addEventListener("touchmove", holdPage, { passive: false });
   dialog.addEventListener("close", leaveStep);
   dialog.addEventListener("close", rememberFocus);
   window.addEventListener("popstate", followBack);
