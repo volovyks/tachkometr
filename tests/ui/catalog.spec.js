@@ -147,7 +147,8 @@ test.describe("catalog", () => {
     await openApp(page);
     await showFilters(page);
     await page.locator('#bodyFilter button[data-f="body"][data-v="suv"]').click();
-    await page.locator('#accFilter button[data-f="acc"][data-v="0"]').click();
+    // «до 5 с» and «5–6 с»
+    for (const band of [0, 1]) await page.locator(`#accFilter button[data-f="acc"][data-v="${band}"]`).click();
     await hideFilters(page);
     const byChips = await counts(page);
     expect(byChips.shown).toBeGreaterThan(20);
@@ -243,6 +244,7 @@ test("the rows stand on the left line of the heading, and an opened car leaves n
   await openApp(page);
   const row = page.locator("#restList li.mrow .row").first();
   await row.click();
+  await expect(page.locator("#details")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator("#details")).toBeHidden();
   const left = async (locator) => (await locator.boundingBox()).x;
@@ -285,4 +287,35 @@ test("«Скинути фільтри» is visible next to the search, after scr
   await reset.click();
   await expect(reset).toBeHidden();
   await expect(page.locator("#priceFilter button").nth(1)).toHaveAttribute("aria-pressed", "false");
+});
+
+test("filters by the model year and «до 5 с»: only such versions, also in the card", async ({ page }) => {
+  await openApp(page);
+  const all = (await counts(page)).shown;
+  await showFilters(page);
+  await expect(page.locator("#yearFilter button")).toHaveText([
+    /^Усі/,
+    /^до 2010/,
+    /^2010–2014/,
+    /^2015–2019/,
+    /^2020–2022/,
+    /^від 2023/
+  ]);
+  await page.locator('#yearFilter button[data-v="4"]').click();
+  await expect(page.locator("#accFilter button").nth(1)).toContainText("до 5 с");
+  await page.locator('#accFilter button[data-v="0"]').click();
+  await hideFilters(page);
+  await expect.poll(async () => (await counts(page)).shown).toBeLessThan(all / 4);
+  await rows(page).first().locator(".row").click();
+  await expect(page.locator("#details")).toBeVisible();
+  const year = Number((await page.locator("#dtTitle .nmtext").textContent()).match(/\d{4}$/)[0]);
+  expect(year).toBeGreaterThanOrEqual(2023);
+  const seconds = await page.locator("#details .specs li", { hasText: "0–100" }).locator("strong").textContent();
+  expect(parseFloat(seconds.replace(",", "."))).toBeLessThan(5);
+});
+
+test("«до 6 с» saved before there was «до 5 с» still means up to 6 seconds", async ({ page }) => {
+  const storage = savedWith(pickCars(1), { fmt: 13, filter: { acc: ["0", "2"] } });
+  await openApp(page, { storage });
+  await expect.poll(async () => (await saved(page)).filter.acc).toEqual(["0", "1", "3"]);
 });

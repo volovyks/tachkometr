@@ -2,7 +2,7 @@
 import { THOUSAND } from "../../logic/numbers.js";
 import { BRAND_COUNTRY } from "../../data/brands.js";
 import { BODIES, FUELS, SIZES } from "../../data/labels.js";
-import { ACCELERATION_EDGES, PRICE_EDGES } from "../../logic/filters.js";
+import { ACCELERATION_EDGES, PRICE_EDGES, YEAR_EDGES } from "../../logic/filters.js";
 import { allTags, state } from "../../store.js";
 import { NBSP, plainNumber, withCurrency } from "../text.js";
 
@@ -41,6 +41,12 @@ function priceNames() {
   });
 }
 
+const YEAR_NAMES = bandNames(YEAR_EDGES, {
+  below: (edge) => `до ${edge}`,
+  between: (from, to) => `${from}–${to - 1}`,
+  above: (edge) => `від ${edge}`
+});
+
 const ACCELERATION_NAMES = bandNames(ACCELERATION_EDGES, {
   below: (edge) => `до ${edge} с`,
   between: (from, to) => `${from}–${to} с`,
@@ -55,6 +61,7 @@ const BRANDS = Object.fromEntries(
 
 /** { [filter key]: { [value]: name } }, in the order of the chips. */
 export const filterNames = () => ({
+  year: YEAR_NAMES,
   fuel: FUELS,
   body: BODIES,
   size: SIZES,
