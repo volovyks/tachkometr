@@ -103,9 +103,11 @@
   white-space: nowrap;
   font-weight: 700;
   font-size: var(--fs-md);
+  text-align: right;
 }
 .list .row .nm > .cicon {
   width: 44px !important;
+  margin-left: -2px; /* the empty edge of the drawing: the car stands on the same line as the text under it */
 }
 .list .price small {
   display: block;
@@ -155,7 +157,17 @@
 .list li.mrow .row::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 0 -0.5rem;
+  border-radius: var(--r-sm);
+}
+/* the ring goes around the whole row too, not around its left part */
+.list li.mrow .row:focus-visible {
+  outline: none;
+}
+.list li.mrow .row:focus-visible::after {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+  z-index: 1;
 }
 .list li.mrow .price {
   pointer-events: none;
@@ -191,6 +203,7 @@
 .list .row .meta .cla {
   display: none;
 }
+.list .row .meta .fmany > i,
 .list .row .meta .fmany .fnm,
 .list .row .meta .fmany .fsep {
   position: absolute;
@@ -199,6 +212,9 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+.list .row .meta .fmany {
+  margin-left: 0.4rem;
 }
 .list .row .meta .fmany .fu {
   margin-right: 0.15rem;
@@ -250,14 +266,10 @@
   background: transparent;
   border: 0;
   color: var(--ink);
-  padding: 0.25rem 0.4rem;
+  padding: 0.25rem 0.4rem 0.25rem 0;
   border-radius: var(--r-sm);
   cursor: pointer;
   min-width: 0;
-}
-.row.editing {
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
 }
 .row .dot {
   width: 10px;
@@ -478,7 +490,7 @@
 }
 .picked .list li {
   grid-template-columns: minmax(0, 1fr) auto auto;
-  padding: 0.3rem 0.4rem;
+  padding: 0.3rem 0.4rem 0.3rem 0.8rem;
 }
 .lgo {
   display: flex;
@@ -535,8 +547,11 @@
 }
 @media (hover: hover) {
   /* only where there is a mouse: on a touch screen :hover sticks to the last tapped item */
-  .row:hover {
+  .list li:not(.lsep):hover {
     background: var(--surface);
+    box-shadow:
+      -0.5rem 0 0 var(--surface),
+      0.5rem 0 0 var(--surface);
   }
   .rmx:hover {
     background: var(--track);
@@ -665,8 +680,13 @@
     display: none;
   }
   /* a little wider than the list, so its rows line up with the models below and the names keep their room */
+  /* a wider box with narrow edges: the heading and the cars stay on the left line of the page */
   .picked {
     margin-inline: -0.45rem;
+  }
+  .picked h3,
+  .picked .list li {
+    padding-left: calc(0.45rem - 1px);
   }
   .fdone {
     position: sticky;
@@ -756,11 +776,8 @@
   .list li:not(.starred) .row .dot {
     display: none;
   }
-  .list .price {
-    text-align: right;
-  }
   .row {
-    padding: 0.25rem 0.2rem;
+    padding: 0.25rem 0.2rem 0.25rem 0;
     gap: 0.4rem;
   }
   .row .nm {
@@ -797,7 +814,7 @@
   .bhead {
     border-top: 0;
     padding-top: 0;
-    margin-top: 0.2rem;
+    margin: 0.2rem 0 0.5rem;
     flex-wrap: nowrap;
     align-items: center;
   }
@@ -835,6 +852,10 @@
     min-height: var(--tap-lg);
     font-size: 16px;
     padding-left: 0.6rem;
+  }
+  /* a menu keeps the focus after a choice, and a phone would leave the keyboard ring around it */
+  .bsort select:focus-visible {
+    outline: none;
   }
   #showMore {
     min-height: var(--tap-lg);

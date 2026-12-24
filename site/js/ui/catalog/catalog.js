@@ -30,9 +30,9 @@ function sumsHtml(price, cost) {
   return `<span class="price">${first}<small>${second}</small></span>`;
 }
 
-function rowHtml({ car, versions, isOpen, name, years, tags, meta, mark = "", badge = "" }) {
+function rowHtml({ car, versions, name, years, tags, meta, mark = "", badge = "" }) {
   return (
-    `<button type="button" class="row${isOpen ? " editing" : ""}" data-edit="${escapeHtml(car.id)}">${mark}` +
+    `<button type="button" class="row" data-edit="${escapeHtml(car.id)}">${mark}` +
     `<span class="nm">${carIcon(car, { versions })}<span class="nmt${badge && " marked"}">${escapeHtml(name)}</span>${badge}<span class="yr">${years}</span>${tagPills(tags)}` +
     `<span class="meta">${meta.replace("{years}", `<span class="yrm">${years} · </span>`)}</span></span></button>`
   );
@@ -44,7 +44,6 @@ function pinnedRow(car) {
   const meta = [classLabel(car), fuelHtml(car.fuel, fuelName(car)), performanceText(car)].filter(Boolean).join(", ");
   const row = rowHtml({
     car,
-    isOpen: car.id === state.carId,
     name: car.name,
     years: car.year,
     tags: car.tags,
@@ -112,7 +111,6 @@ function modelRow({ car, versions }) {
   const row = rowHtml({
     car,
     versions,
-    isOpen: versions.some(({ id }) => id === state.carId),
     name: modelName(car),
     years: yearSpan(versions),
     tags: uniqueTags(versions.flatMap(({ tags }) => tags)),

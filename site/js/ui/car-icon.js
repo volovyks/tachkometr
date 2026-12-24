@@ -56,7 +56,7 @@ export function silhouette({ body, size }, { color = "currentColor", scale = 1 }
   const width = WIDTH[size] * scale;
   const { x, y } = shape.headlight ?? HEADLIGHT;
   return (
-    `<svg class="cicon" style="width:${width.toFixed(1)}px;height:${(width * HEIGHT_TO_WIDTH).toFixed(1)}px" viewBox="-1 -1 50 24" preserveAspectRatio="xMidYMax meet" aria-hidden="true">` +
+    `<svg class="cicon" style="width:${width.toFixed(1)}px;height:${(width * HEIGHT_TO_WIDTH).toFixed(1)}px" viewBox="-1 -1 50 24" preserveAspectRatio="xMinYMax meet" aria-hidden="true">` +
     `<path d="${shape.body}" fill="${color}" stroke="${color}" stroke-width="1.6" stroke-linejoin="round"/>` +
     `<path d="${shape.windows}" fill="var(--bg)" stroke="var(--bg)" stroke-width=".5" stroke-linejoin="round"/>` +
     WHEELS_X.map((wheelX) => wheel(wheelX, color)).join("") +
