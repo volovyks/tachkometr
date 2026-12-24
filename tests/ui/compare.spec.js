@@ -43,6 +43,7 @@ test.describe("comparison", () => {
     const ids = [];
     for (const nth of [0, 1]) {
       await page.locator("#carList li.mrow .row").nth(nth).click();
+      await expect(page.locator("#details")).toBeVisible();
       const b = page.locator("#details .cmpb");
       ids.push(await b.getAttribute("data-star"));
       await b.click();
