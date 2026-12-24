@@ -21,7 +21,7 @@ import { helpButton, icon } from "../dom.js";
 import { isMonthly, money, perPeriodSuffix, perPeriodText, periodMoney, priceText } from "../money.js";
 import { engineLine, fuelName, modelName, modelYearName, modificationText } from "../names.js";
 import { rangesText } from "../range.js";
-import { DASH, escapeHtml, MINUS, plainNumber, roundTo, yearsText } from "../text.js";
+import { DASH, distanceText, escapeHtml, MINUS, plainNumber, roundTo, yearsText } from "../text.js";
 import { tagEditor } from "./tags.js";
 import { cardSection } from "./sections.js";
 import { versionPicker } from "./version-picker.js";
@@ -216,8 +216,9 @@ const headingHtml = (car) =>
 function totalHtml(car) {
   const { total, perKm } = costOf(car);
   const other = isMonthly() ? `${money(total)} на рік` : `${money(total / MONTHS_IN_YEAR)} на місяць`;
-  const perKmText = perKm === null ? "" : `, ${money(perKm, 2)} за км`;
-  return `<div class="resn"><p class="big">${periodMoney(total)} <span class="per">${perPeriodText()}</span></p><p class="sub">${other}${perKmText}.</p><p class="market"><span><b>${priceText(car)}</b> ціна на ринку</span>${linkHtml(car)}</p></div>`;
+  const distance = distanceText(terms().km);
+  const perKmText = perKm === null ? "" : `, ${money(perKm, 2)}/км`;
+  return `<div class="resn"><p class="big">${periodMoney(total)} <span class="per">усі витрати ${perPeriodText()}</span></p><p class="sub">${other} (${distance})${perKmText}</p><p class="market"><span><b>${priceText(car)}</b> ціна на ринку</span>${linkHtml(car)}</p></div>`;
 }
 
 function actionsHtml({ id, starred }) {

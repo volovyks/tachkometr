@@ -50,6 +50,10 @@ export function plural(number, [one, few, many]) {
 /** «5 версій» */
 export const counted = (number, forms) => `${formatNumber(number)} ${plural(number, forms)}`;
 
+/** «15 тис. км», «800 км» */
+export const distanceText = (km) =>
+  km >= 1000 ? `${plainNumber(km / 1000)}${NBSP}тис.${NBSP}км` : `${plainNumber(km)}${NBSP}км`;
+
 /** «3 роки», «2,5 року» */
 export function yearsText(years) {
   const rounded = Number(years.toFixed(1));

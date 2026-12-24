@@ -319,3 +319,16 @@ test("«до 6 с» saved before there was «до 5 с» still means up to 6 sec
   await openApp(page, { storage });
   await expect.poll(async () => (await saved(page)).filter.acc).toEqual(["0", "1", "3"]);
 });
+
+test("the list says what its sums are, for what mileage and how long", async ({ page }) => {
+  await openApp(page, { storage: savedWith([], { shared: { km: 20000, years: 5 } }) });
+  await expect(page.locator("#lterms")).toHaveText(/^20\sтис\.\sкм на рік, 5 років$/);
+  await expect(page.locator("#lsum")).toHaveText("Усі витрати");
+  await page.locator("#bsort").selectOption("value");
+  await expect(page.locator("#lsum")).toHaveText("Ціна покупки");
+  await rows(page).first().locator(".row").click();
+  await expect(page.locator("#details .resn")).toContainText(/усі витрати на місяць.*на рік \(20\sтис\.\sкм\)/);
+  await page.keyboard.press("Escape");
+  await page.locator("#lterms").click();
+  await expect(page.locator("#pane-settings")).toBeVisible();
+});
