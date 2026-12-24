@@ -30,10 +30,10 @@ function sumsHtml(price, cost) {
   return `<span class="price">${first}<small>${second}</small></span>`;
 }
 
-function rowHtml({ car, versions, isOpen, name, years, tags, meta, mark = "" }) {
+function rowHtml({ car, versions, isOpen, name, years, tags, meta, mark = "", badge = "" }) {
   return (
     `<button type="button" class="row${isOpen ? " editing" : ""}" data-edit="${escapeHtml(car.id)}">${mark}` +
-    `<span class="nm">${carIcon(car, { versions })}${escapeHtml(name)}<span class="yr">${years}</span>${tagPills(tags)}` +
+    `<span class="nm">${carIcon(car, { versions })}<span class="nmt${badge && " marked"}">${escapeHtml(name)}</span>${badge}<span class="yr">${years}</span>${tagPills(tags)}` +
     `<span class="meta">${meta.replace("{years}", `<span class="yrm">${years} · </span>`)}</span></span></button>`
   );
 }
@@ -101,7 +101,7 @@ function comparisonBadge(versions) {
   const { length } = versions.filter(({ starred }) => starred);
   if (!length) return "";
   const count = length > 1 ? NBSP + length : "";
-  return `<span class="mst" title="У порівнянні: ${counted(length, VERSIONS)}">${icon("scales")}${count}</span>`;
+  return `<span class="mst" title="У порівнянні: ${counted(length, VERSIONS)}">${icon("scales")}<span class="mstt">у порівнянні</span>${count}</span>`;
 }
 
 function modelRow({ car, versions }) {
@@ -116,7 +116,8 @@ function modelRow({ car, versions }) {
     name: modelName(car),
     years: yearSpan(versions),
     tags: uniqueTags(versions.flatMap(({ tags }) => tags)),
-    meta: `${comparisonBadge(versions)}{years}${modelMeta(car, versions)}`
+    badge: comparisonBadge(versions),
+    meta: `{years}${modelMeta(car, versions)}`
   });
   const price = isOne ? priceText(car) : (lowest === highest ? "" : "від ") + money(lowest);
   return `<li class="mrow">${row}${sumsHtml(price, isOne ? cost : `від ${cost}`)}</li>`;

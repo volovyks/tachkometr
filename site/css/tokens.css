@@ -44,7 +44,7 @@
   --accent-soft: rgba(61, 107, 82, 0.24);
   --accent-faint: rgba(61, 107, 82, 0.09);
   --on-accent: #fff; /* text on a fill of --accent or --mark */
-  /* clay means «look here»: a setting you changed, a warning, the steps of the tour */
+  /* clay means «look here»: a warning, the steps of the tour */
   --mark: #a34f28;
   --mark-soft: rgba(201, 106, 62, 0.24);
   /* Data colours: at least 3:1 on the white panels, neighbours differ for colour-blind people too. None of them is
@@ -56,7 +56,7 @@
   --seg-dep: #34609a;
   --seg-opp: #9a80cf;
   --seg-loan: #56646f;
-  /* fuels: cool has a battery, warm and dark only burn. None is clay, which marks a changed setting.
+  /* fuels: cool has a battery, warm and dark only burn. None is clay, which marks a warning.
      They are also written as text, so at least 4.5:1 */
   --f-petrol: #8f6a00;
   --f-diesel: #524e4a;

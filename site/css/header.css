@@ -141,19 +141,6 @@ button.fbtab {
 .brand-end {
   gap: 0.5rem;
 }
-/* at the start of the second line: after a long name it would be cut off together with the name */
-.mst {
-  display: inline-block;
-  margin-right: 0.35rem;
-  font-size: var(--fs-xs);
-  font-weight: 650;
-  color: var(--ink-soft);
-  vertical-align: middle;
-}
-.mst .i {
-  width: 1.4em;
-  height: 1.4em;
-}
 .brand-home {
   display: flex;
   gap: 1.1rem;

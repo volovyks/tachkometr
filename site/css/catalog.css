@@ -160,6 +160,33 @@
 .list li.mrow .price {
   pointer-events: none;
 }
+/* «у порівнянні» right after the model's name; a long name gives way to it, so the sign is never cut off */
+.row .nmt.marked {
+  display: inline-block;
+  max-width: calc(100% - 44px - 8.5rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.mst {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.45rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: var(--r-pill);
+  background: var(--track);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  vertical-align: text-bottom;
+}
+.mst .i {
+  width: 1.2em;
+  height: 1.2em;
+}
 /* second line of a model: years, body and fuels, without a cut-off word */
 .list .row .meta .cla {
   display: none;
@@ -750,6 +777,17 @@
   .row .nm .utag {
     font-size: var(--fs-2xs);
     padding: 0 0.4rem;
+  }
+  /* no room for the words next to the sum: the scales alone, the same as in the heading «У порівнянні» above */
+  .row .nmt.marked {
+    max-width: calc(100% - 44px - 3.4rem);
+  }
+  .mst .mstt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   /* list rows: two lines of description instead of one cut short */
   .row .meta {
