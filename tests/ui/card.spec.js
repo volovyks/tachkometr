@@ -282,17 +282,10 @@ test.describe("model card", () => {
     await expect(dlg.locator('details.vsel:has([data-pick="modification"]) summary')).toContainText("Модифікація");
   });
 
-  test("the cost under the chosen year is the headline cost, per month and per year", async ({ page }) => {
+  test("the version choice does not repeat the cost and the price of the chosen year", async ({ page }) => {
     await openApp(page, { hash: "#car=octavia" });
-    for (const period of ["month", "year"]) {
-      await page.evaluate((p) => document.querySelector(`[data-period="${p}"]`).click(), period);
-      const words = period === "month" ? "на місяць" : "на рік";
-      const own = page.locator("#details .ysums p").nth(1);
-      await expect(own).toContainText(words);
-      const sum = (await own.locator("b").textContent()).replace(/\D/g, "");
-      const text = await page.locator("#details").innerText();
-      const head = text.match(new RegExp("\\n([\\d\\u00A0 ]+)\\sгрн\\s+" + words))[1].replace(/\D/g, "");
-      expect(sum).toBe(head);
-    }
+    const cost = (await page.locator("#details .resn .big").innerText()).match(/[\d\u00A0 ]+/)[0].trim();
+    await expect(page.locator("#details .yrow")).toBeVisible();
+    await expect(page.locator("#details .vpicker .years")).not.toContainText(cost);
   });
 });
