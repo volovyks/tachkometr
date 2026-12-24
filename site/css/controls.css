@@ -400,3 +400,37 @@ button {
     min-height: var(--tap-md);
   }
 }
+
+/* ---- the answer to a press ---- */
+
+/* a row gets a soft tint and sinks a little; .pressed is kept until what it opens is shown (pressThen in js/ui/feedback.js) */
+.list li.mrow .row::after,
+.rrow {
+  transition: background-color var(--time-fast);
+}
+.list li.mrow .row:is(:active, .pressed)::after {
+  background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.rrow:is(.pressed, :active:not(:has(.rmx:active))) {
+  background-color: color-mix(in srgb, var(--accent) 14%, var(--bg));
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  .rialink,
+  .list li.mrow {
+    transition: scale var(--time-fast);
+  }
+  button:not(.row, .rrow):active,
+  .rialink:active {
+    scale: 0.96;
+  }
+  .rrow:is(.pressed, :active:not(:has(.rmx:active))),
+  .list li.mrow:has(.row:is(:active, .pressed)) {
+    scale: 0.98;
+  }
+  .rrow {
+    transition:
+      background-color var(--time-fast),
+      scale var(--time-fast);
+  }
+}

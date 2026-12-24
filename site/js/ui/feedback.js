@@ -4,6 +4,21 @@
 export const isCalm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const scrollStyle = () => (isCalm() ? "auto" : "smooth");
 
+const PRESS_TIME = 110; // ms; enough to see the pressed row, too short to feel like waiting
+
+/** Shows that a row is pressed, and only then does what it is for: what opens next covers the row. */
+export function pressThen(element, action) {
+  if (element.classList.contains("pressed")) return; // a second tap of the same press
+  element.classList.add("pressed");
+  setTimeout(() => {
+    element.classList.remove("pressed");
+    action();
+  }, PRESS_TIME);
+}
+
+/** Safari on a phone shows :active only on a page that listens to touches. */
+export const turnOnPresses = () => document.addEventListener("touchstart", () => {}, { passive: true });
+
 export const isTouchScreen = () => matchMedia("(pointer: coarse)").matches;
 
 const LIVE_REGION_ID = "say";
