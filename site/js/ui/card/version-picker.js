@@ -4,7 +4,7 @@ import { average, groupBy, minBy } from "../../logic/numbers.js";
 import { modelKey, pickVersion, VERSION_STEPS, versionsForStep } from "../../logic/versions.js";
 import { carById, catalogFilter, costOf, state, versionsOf } from "../../store.js";
 import { chevron } from "../dom.js";
-import { money, perPeriodSuffix, perPeriodText, periodMoney, priceText } from "../money.js";
+import { money, perPeriodSuffix, perPeriodText, periodMoney } from "../money.js";
 import { modelName, modificationText } from "../names.js";
 import { counted, escapeHtml, range, yearSpan } from "../text.js";
 
@@ -60,7 +60,7 @@ function namelessGeneration(cars, offered) {
 
 // ---- HTML ----
 
-/** The years as buttons, and under them what the chosen one costs, in words. */
+/** The years as buttons, and under them the cheapest one to own; what the chosen year costs is above the picker. */
 function yearChoice(choices, car) {
   const cars = choices.map((choice) => oldest(choice.cars));
   const cheapest = cheapestToOwn(cars);
@@ -77,7 +77,6 @@ function yearChoice(choices, car) {
       : `Найдешевше володіти: <b class="low">${cheapest.year}</b>, ${periodMoney(costOf(cheapest).total)}${perPeriodSuffix()}`;
   return (
     `<div class="years"><span class="lbl" id="yearsLbl">Рік випуску</span><div class="yrow" role="group" aria-labelledby="yearsLbl">${cars.map(button).join("")}</div>` +
-    `<div class="ysums"><p>Купити ${car.year} року<b>${priceText(car)}</b></p><p>Володіти, ${perPeriodText()}<b>${periodMoney(costOf(car).total)}</b></p></div>` +
     `<p class="ylow">${verdict}</p></div>`
   );
 }

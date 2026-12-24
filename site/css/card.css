@@ -513,27 +513,6 @@ a.est:hover {
   background: var(--ink);
   color: var(--bg);
 }
-/* what the chosen year costs: to buy and to own */
-.ysums {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.45rem;
-  margin-top: 0.6rem;
-}
-.ysums p {
-  margin: 0;
-  padding: 0.5rem 0.7rem;
-  border-radius: var(--r-md);
-  background: var(--bg);
-  font-size: var(--fs-xs);
-  color: var(--muted);
-}
-.ysums b {
-  display: block;
-  font-size: var(--fs-base);
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
 .ylow {
   margin: 0.55rem 0 0;
   font-size: var(--fs-sm);
