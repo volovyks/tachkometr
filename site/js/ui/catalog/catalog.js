@@ -195,18 +195,10 @@ function drawCatalog() {
   drawList();
 }
 
-function initHint() {
-  $("qhelp").addEventListener("click", ({ currentTarget }) => {
-    const isOpen = document.body.classList.toggle("hintopen");
-    currentTarget.setAttribute("aria-expanded", String(isOpen));
-  });
-}
-
 export function initCatalog() {
   initSearchBox();
   initFilters();
   initFilterSheet();
-  initHint();
   $("bsort").addEventListener("change", ({ currentTarget }) => {
     state.filter.bsort = currentTarget.value;
     showFirstPage();
