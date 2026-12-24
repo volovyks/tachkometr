@@ -77,3 +77,15 @@ test("nothing flashes on a press: no browser highlight, no hover styles without 
   });
   expect(problems).toEqual([]);
 });
+
+test("a pressed row is seen as pressed, then its card opens", async ({ page }) => {
+  await openApp(page);
+  const row = page.locator("#carList li.mrow .row").first();
+  const isPressed = await row.evaluate((element) => {
+    element.click();
+    return element.classList.contains("pressed") && !document.querySelector("#details").open;
+  });
+  expect(isPressed).toBe(true);
+  await expect(page.locator("#details")).toBeVisible();
+  await expect(page.locator(".pressed")).toHaveCount(0);
+});

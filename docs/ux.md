@@ -14,6 +14,7 @@ Rules for every button, dialog and message. If a rule gets in the way, change it
 
 - An action that stays in place answers on its button: «✓ Скопійовано». Use `confirmPress()` in `ui/feedback.js`; it also tells screen readers.
 - A choice that changes numbers is answered by the numbers. There is no «Застосувати» and no «Зберегти»: everything is saved at once.
+- A press is seen at once: a button sinks a little, a row of a car also gets a soft tint, and only then the card opens (`pressThen()`).
 - Nothing flashes on a press: the phone browser's own highlight is off in `tokens.css`, and `:hover` works only with a mouse.
 
 ## 3. What is hard to undo

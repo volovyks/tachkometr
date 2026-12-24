@@ -4,7 +4,7 @@ import { carById, state } from "../../store.js";
 import { countCar } from "../car-events.js";
 import { popCounter, swingNeedle, toggleCar, toggleKeepingPlace } from "../comparison-cars.js";
 import { $, icon, onPress } from "../dom.js";
-import { isCalm, say, scrollStyle } from "../feedback.js";
+import { isCalm, pressThen, say, scrollStyle, turnOnPresses } from "../feedback.js";
 import { addStep, currentStep, isCardStep, replaceStep, STEP } from "../history-steps.js";
 import { fullName } from "../names.js";
 import { shareCar } from "../pictures/share-car.js";
@@ -158,6 +158,7 @@ function pickVersionFrom(button) {
 }
 
 export function initCard() {
+  turnOnPresses();
   initTags();
   initSections(dialog);
   onRender(() => isCardOpen() && drawCard());
@@ -176,7 +177,9 @@ export function initCard() {
     const { star, edit, select } = element.dataset;
     if (star !== undefined) return pressCompare(element);
     const isSimilar = dialog.contains(element);
-    openCard(carById(edit ?? select));
-    if (isSimilar) dialog.scrollTo({ top: 0, behavior: scrollStyle() }); // the card now shows another car: its name is on top
+    pressThen(element, () => {
+      openCard(carById(edit ?? select));
+      if (isSimilar) dialog.scrollTo({ top: 0, behavior: scrollStyle() }); // the card now shows another car: its cost is on top
+    });
   });
 }
