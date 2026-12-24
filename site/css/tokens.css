@@ -30,54 +30,58 @@
 }
 :root {
   color-scheme: light;
-  --bg: #f0f4ed;
+  --bg: #f4f5f2;
   --surface: #fff;
   --ink: #22302a;
-  --ink-soft: #44534b;
-  --muted: #586860;
+  --ink-soft: #47504b;
+  --muted: #5a645e;
   --raised: rgba(34, 48, 42, 0.07); /* a round button over any surface */
   --backdrop: rgba(24, 38, 31, 0.5); /* the page behind a dialog */
-  --line: #d6dfd2;
-  --grid: #e2e9de;
-  /* sage green: buttons, links, icons and what is chosen; it reads as text on every light surface */
+  --line: #dcdfd9;
+  --grid: #e6e8e3;
+  /* sage green means «press»: buttons, links, the open tab. Text and icons that do nothing are never in it */
   --accent: #3d6b52;
   --accent-soft: rgba(61, 107, 82, 0.24);
   --accent-faint: rgba(61, 107, 82, 0.09);
   --on-accent: #fff; /* text on a fill of --accent or --mark */
-  /* clay: what needs a look among the green, that is a changed setting, a warning, the steps of the tour */
+  /* clay means «look here»: a setting you changed, a warning, the steps of the tour */
   --mark: #a34f28;
   --mark-soft: rgba(201, 106, 62, 0.24);
-  /* data colours: at least 3:1 on the white panels; neighbours differ for colour-blind people too */
-  --seg-fuel: #cc7044;
-  --seg-svc: #34654c;
-  --seg-run: #87948b;
-  --seg-dep: #97395a;
-  --seg-opp: #a38432;
-  --seg-loan: #4f7ba0;
-  /* fuels are also written as text, so at least 4.5:1 */
-  --f-petrol: #3a6ea5;
-  --f-diesel: #4d534f;
-  --f-hybrid: #2a7a4e;
-  --f-ev: #ab5320;
-  --f-lpg: #a83e62;
-  --f-phev: #7354a3;
+  /* Data colours: at least 3:1 on the white panels, neighbours differ for colour-blind people too. None of them is
+     green or red, because those two mean «cheap» and «expensive» (--good, --bad, js/ui/car-icon.js).
+     Cost parts: warm is paid from the pocket, cool is what the owner does not see */
+  --seg-fuel: #cc6f38;
+  --seg-svc: #83502f;
+  --seg-run: #998d80;
+  --seg-dep: #34609a;
+  --seg-opp: #9a80cf;
+  --seg-loan: #56646f;
+  /* fuels: cool has a battery, warm and dark only burn. None is clay, which marks a changed setting.
+     They are also written as text, so at least 4.5:1 */
+  --f-petrol: #8f6a00;
+  --f-diesel: #524e4a;
+  --f-hybrid: #1f827c;
+  --f-ev: #2c62c4;
+  --f-lpg: #b8406f;
+  --f-phev: #6f4fb5;
+  /* cars on the charts and your own tags: only tell one from another */
   --c1: #3a6ea5;
   --c2: #c96a3e;
-  --c3: #2b6347;
+  --c3: #7354a3;
   --c4: #a38432;
-  --c5: #97395a;
-  --c6: #2a8f95;
-  --c7: #7354a3;
-  --c8: #7a8a2e;
-  --c9: #46568f;
-  --c10: #cf6f9a;
-  --c11: #2f6f78;
-  --c12: #9a5a2a;
+  --c5: #2a8f95;
+  --c6: #8f5a2c;
+  --c7: #46568f;
+  --c8: #cf6f9a;
+  --c9: #5d6875;
+  --c10: #b5793a;
+  --c11: #1f86b8;
+  --c12: #a04f8a;
   --field: #fff;
-  --field-border: #87988b;
-  --track: #e0e8dc;
-  --bar: #b9c8b9; /* a bar of a chart that is not the chosen one */
-  --good: #2a7a4e; /* the best value: the cheapest year, the best number in a comparison row */
+  --field-border: #89928c;
+  --track: #e4e7e1;
+  --bar: #bcc2bb; /* a bar of a chart that is not the chosen one */
+  --good: #1e7d3c; /* the best value: the cheapest year, the best number in a comparison row */
   --bad: #a8323f; /* a wrong number, a button that erases */
   /* the header is dark in the same green, with peach for the name and the open tab */
   --brand-bg: #365c48;
@@ -87,10 +91,13 @@
   --brand-accent: #ffcfae;
   --brand-outline: rgba(255, 255, 255, 0.4);
   --brand-hover: rgba(255, 255, 255, 0.09);
-  --split-home: #3d6b52;
-  --split-pub: #cc7044;
-  --road-city: #87948b;
-  --road-hwy: #4f7ba0;
+  /* what a slider splits: electricity from home and from stations, electricity and petrol, city and highway (it has no meaning, so grey) */
+  --split-home: #34609a;
+  --split-pub: #8aa9cf;
+  --split-ev: var(--f-ev);
+  --split-petrol: var(--f-petrol);
+  --road-city: #7f8983;
+  --road-hwy: #b4bcb5;
   /* radii: small marks, buttons and fields, panels, big cards, pills */
   --r-xs: 4px;
   --r-sm: 6px;

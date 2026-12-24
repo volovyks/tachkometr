@@ -23,8 +23,8 @@ function drawSlider(key, percent, { left, right, isAbout = false }) {
 function drawPlugInShare() {
   const isAutomatic = state.settings.phevEl < 0;
   drawSlider("phevEl", Math.round(electricShare(TYPICAL_PLUG_IN, terms()) * 100), {
-    left: { label: "phevElLbl", name: "На електриці", mark: "sw-home" },
-    right: { label: "phevIceLbl", name: "На бензині", mark: "sw-pub" },
+    left: { label: "phevElLbl", name: "На електриці", mark: "sw-ev" },
+    right: { label: "phevIceLbl", name: "На бензині", mark: "sw-petrol" },
     isAbout: isAutomatic
   });
   $("phevNote").textContent = isAutomatic

@@ -147,7 +147,7 @@ button.fbtab {
   margin-right: 0.35rem;
   font-size: var(--fs-xs);
   font-weight: 650;
-  color: var(--accent);
+  color: var(--ink-soft);
   vertical-align: middle;
 }
 .mst .i {

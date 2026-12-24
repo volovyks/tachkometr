@@ -235,6 +235,14 @@
   background: var(--split-home);
   margin-left: 0;
 }
+.sliderlbl .sw-ev {
+  background: var(--split-ev);
+  margin-left: 0;
+}
+.sliderlbl .sw-petrol {
+  background: var(--split-petrol);
+  margin-right: 0;
+}
 .sliderlbl .sw-pub {
   background: var(--split-pub);
   margin-right: 0;
@@ -262,7 +270,7 @@
   color: var(--ink);
   padding: 0.8rem 1rem;
   border-radius: var(--r-lg);
-  background: var(--accent-faint);
+  background: var(--track);
 }
 .how[open] > summary .chev {
   transform: rotate(180deg);
@@ -446,6 +454,10 @@
   background: var(--surface);
   border: 2px solid var(--ink);
   cursor: grab;
+}
+#phevEl {
+  --home: var(--split-ev);
+  --pub: var(--split-petrol);
 }
 .road {
   --home: var(--road-city);

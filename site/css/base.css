@@ -68,7 +68,7 @@ h2 .hq {
   vertical-align: 0.25em;
 }
 h2 > .i.hi {
-  color: var(--accent);
+  color: var(--muted);
   margin-right: 0.5rem;
   width: 1.05em;
   height: 1.05em;

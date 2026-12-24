@@ -417,11 +417,11 @@
   align-items: center;
   gap: 0.35rem;
 }
-/* the cars chosen for the comparison: a panel like the others on the site, told apart by a green edge. Its last row is the
+/* the cars chosen for the comparison: a panel like the others on the site, told apart by a darker edge. Its last row is the
    button to «Порівняння»: the same width and the same lines as the cars above it */
 .picked {
   margin: 0.4rem 0 1rem;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--field-border);
   border-radius: var(--r-lg);
   background: var(--surface);
   overflow: hidden;
@@ -436,7 +436,7 @@
   font-weight: 650;
 }
 .picked h3 .i {
-  color: var(--accent);
+  color: var(--muted);
 }
 .picked h3 b {
   color: var(--muted);
