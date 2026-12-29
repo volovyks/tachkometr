@@ -1,4 +1,5 @@
 // «Детально про кожне авто»: the figures of every car side by side, the best in each row in green.
+import type { Car, Drive } from "../../types.ts";
 import { classLabel, DRIVES } from "../../data/labels.ts";
 import { COST_PARTS, MONTHS_IN_YEAR } from "../../logic/cost.ts";
 import { costOf, starredCars } from "../../store.ts";
@@ -12,7 +13,19 @@ import { DASH, escapeHtml, plainNumber } from "../text.ts";
 
 const WIDE_TABLE = 3; // more cars do not fit a screen
 
-const sums = (name, numberOf, best = "low", shortName) => ({
+type Best = "low" | "high";
+/** A row with only a name is a heading. */
+interface Row {
+  name: string;
+  /** On a phone. */
+  shortName?: string;
+  numberOf?: (car: Car) => number;
+  textOf?: (value: number, car: Car) => string;
+  best?: Best;
+  isText?: boolean;
+}
+
+const sums = (name: string, numberOf: (car: Car) => number, best: Best = "low", shortName?: string): Row => ({
   name,
   shortName,
   numberOf,
@@ -21,15 +34,19 @@ const sums = (name, numberOf, best = "low", shortName) => ({
 });
 
 /** unit: after the number; a car without the figure gets a dash. */
-const figures = (name, key, unit, best) => ({
+const figures = (
+  name: string,
+  key: "hp" | "acceleration" | "range" | "clearance" | "seats",
+  unit: string,
+  best: Best
+): Row => ({
   name,
   numberOf: (car) => car[key],
   textOf: (value) => (value > 0 ? `${plainNumber(value)}${unit}` : DASH),
   best
 });
 
-/** A row is { name, numberOf(car), textOf(value, car), best: "low" | "high" }; a row with only a name is a heading. */
-const rows = () => [
+const rows = (): Row[] => [
   { name: "Гроші" },
   sums(`Вартість ${perPeriodText()}`, (car) => perPeriod(costOf(car).total)),
   isMonthly()
@@ -43,7 +60,7 @@ const rows = () => [
     return sums(name, (car) => costOf(car)[part], "low", shortName);
   }),
   { name: "Авто" },
-  { name: "Привід", numberOf: (car) => DRIVES[car.drive], textOf: (value) => value ?? DASH, isText: true },
+  { name: "Привід", numberOf: () => 0, textOf: (_, car) => DRIVES[car.drive as Drive] ?? DASH, isText: true },
   figures("Потужність", "hp", " к.с.", "high"),
   figures("0–100 км/год", "acceleration", " с", "low"),
   figures("Запас ходу", "range", " км", "high"),
@@ -52,27 +69,27 @@ const rows = () => [
 ];
 
 /** Nothing is the best when all the cars are equal or only one has the figure. */
-function bestOf(values, best) {
+function bestOf(values: number[], best?: Best) {
   const known = values.filter((value) => best && value !== 0);
   const [lowest, highest] = [Math.min(...known), Math.max(...known)];
   if (known.length < 2 || lowest === highest) return null;
   return best === "low" ? lowest : highest;
 }
 
-function headHtml(cars) {
-  const cell = (car) =>
+function headHtml(cars: Car[]) {
+  const cell = (car: Car) =>
     `<th>${carIcon(car)}<button type="button" class="nm" data-select="${escapeHtml(car.id)}" title="${escapeHtml(fullName(car))}">${escapeHtml(modelYearName(car))}</button>` +
     `<small>${escapeHtml(car.modification || classLabel(car))}</small></th>`;
   return `<tr><th><span class="sr">Параметр</span></th>${cars.map(cell).join("")}</tr>`;
 }
 
-function rowHtml({ name, shortName, numberOf, textOf, best, isText }, cars) {
+function rowHtml({ name, shortName, numberOf, textOf, best, isText }: Row, cars: Car[]) {
   if (!numberOf) return `<tr class="sec"><td colspan="${cars.length + 1}"><span>${name}</span></td></tr>`;
   const values = cars.map(numberOf);
   const bestValue = bestOf(values, best);
-  const cell = (value, i) => {
+  const cell = (value: number, i: number) => {
     const className = isText ? "txt" : value === bestValue ? "best" : "";
-    return `<td${className && ` class="${className}"`}>${textOf(value, cars[i])}</td>`;
+    return `<td${className && ` class="${className}"`}>${textOf!(value, cars[i])}</td>`;
   };
   const nameHtml = shortName ? `<span class="lnm">${name}</span><span class="snm">${shortName}</span>` : name;
   return `<tr><td>${nameHtml}</td>${values.map(cell).join("")}</tr>`;
@@ -90,7 +107,7 @@ function showWhatIsHidden() {
   const columns = [...wrap.querySelectorAll("thead th:not(:first-child)")];
   const hidden = columns.filter((column) => column.getBoundingClientRect().left + HIDDEN_FROM > right).length;
   wrap.classList.toggle("cut", wrap.scrollLeft + wrap.clientWidth < wrap.scrollWidth - SCROLL_END);
-  const hint = document.querySelector("#starCmp .cmpmore");
+  const hint = document.querySelector<HTMLElement>("#starCmp .cmpmore")!;
   hint.hidden = !hidden;
   hint.textContent = hidden ? `Гортайте таблицю вбік: ще ${hidden} авто →` : "";
 }
@@ -106,7 +123,7 @@ export function drawTable() {
   $("starCmp").innerHTML =
     `<p class="cmpmore" hidden></p><div class="cmpwrap"><table class="cmp"><colgroup>${columns}</colgroup>` +
     `<thead>${headHtml(cars)}</thead><tbody>${body.join("")}</tbody></table></div>`;
-  const wrap = $("starCmp").querySelector(".cmpwrap");
+  const wrap = $("starCmp").querySelector(".cmpwrap")!;
   wrap.addEventListener("scroll", showWhatIsHidden, { passive: true });
   sizeObserver.disconnect();
   sizeObserver.observe(wrap);

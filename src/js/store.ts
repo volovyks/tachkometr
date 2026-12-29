@@ -39,7 +39,7 @@ interface State {
   filter: CatalogFilter;
   currency: Currency;
   period: Period;
-  carId: string | null;
+  carId: string;
 }
 
 /** Empty until initStore(). */
@@ -49,7 +49,7 @@ export const state: State = {
   filter: { ...NO_CHOICE },
   currency: "UAH",
   period: "month", // sums per "month" or "year"
-  carId: null // the car whose card was opened last
+  carId: "" // the car whose card was opened last
 };
 
 export let defaults: Defaults; // data/defaults.ts

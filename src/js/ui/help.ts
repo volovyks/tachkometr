@@ -1,8 +1,8 @@
 // The notes behind the «?» buttons. With a mouse a note opens on hover, elsewhere on a press; one at a time.
 import { carById, state } from "../store.ts";
-import { $, onPress } from "./dom.ts";
+import { $, onPress, type Timer } from "./dom.ts";
 import { exampleTexts } from "./examples.ts";
-import { HELP } from "./help-texts.ts";
+import { HELP, type HelpNote, type HelpTopic } from "./help-texts.ts";
 import { onRender } from "./view.ts";
 
 const HOVER_DELAY = 250; // ms to move the pointer from the button to the link in the note
@@ -10,9 +10,9 @@ const GAP = 8; // px between the note, the button and the edge of the screen
 
 const note = Object.assign(document.createElement("div"), { id: "hpop", hidden: true });
 note.setAttribute("role", "tooltip");
-let openButton = null;
+let openButton: HTMLElement | null = null;
 let hasMouse = false;
-let hoverTimer;
+let hoverTimer: Timer;
 
 export function closeHelp() {
   note.hidden = true;
@@ -20,16 +20,16 @@ export function closeHelp() {
   openButton = null;
 }
 
-function noteHtml({ text, section }) {
+function noteHtml({ text, section }: HelpNote) {
   const examples = exampleTexts();
-  const template = typeof text === "function" ? text(carById(state.carId)) : text;
+  const template = typeof text === "function" ? text(carById(state.carId)!) : text;
   const filled = template.replace(/\{(\w+)\}/g, (_, name) => examples[name]);
   const more = section ? `<a href="#how-${section}" data-howlink="${section}">Детальніше про розрахунок →</a>` : "";
   return `<p>${filled}</p>${more}`;
 }
 
 /** Under the button, or above it when there is no room below. */
-function placeNote(button) {
+function placeNote(button: HTMLElement) {
   const { left, width, top, bottom } = button.getBoundingClientRect();
   const { offsetWidth, offsetHeight } = note;
   const mostLeft = document.documentElement.clientWidth - offsetWidth - GAP;
@@ -39,9 +39,9 @@ function placeNote(button) {
   note.style.top = `${fitsBelow || above <= GAP ? bottom + GAP : above}px`;
 }
 
-function openHelp(button) {
+function openHelp(button: HTMLElement) {
   closeHelp();
-  note.innerHTML = noteHtml(HELP[button.dataset.help]);
+  note.innerHTML = noteHtml(HELP[button.dataset.help as HelpTopic]);
   const host = button.closest("dialog") ?? document.body; // an open dialog hides the rest of the page
   if (note.parentNode !== host) host.append(note);
   note.hidden = false;
@@ -51,7 +51,8 @@ function openHelp(button) {
 }
 
 function initHover() {
-  const partOf = (element) => element?.closest?.(".hq, #hpop") ?? null;
+  const partOf = (element: EventTarget | null) =>
+    (element as Element | null)?.closest?.<HTMLElement>(".hq, #hpop") ?? null;
   document.addEventListener("pointerover", ({ pointerType, target }) => {
     if (pointerType !== "mouse") return;
     hasMouse = true;
@@ -77,7 +78,7 @@ function initPresses() {
     if (!isMouse) closeHelp();
   });
   document.addEventListener("click", ({ target }) => {
-    if (openButton && !target.closest(".hq, #hpop")) closeHelp();
+    if (openButton && !(target as Element).closest(".hq, #hpop")) closeHelp();
   });
   document.addEventListener(
     "keydown",
@@ -98,13 +99,13 @@ function initPresses() {
  * explains instead of a row of equal «Пояснення».
  */
 function nameButtonsAndFields() {
-  const textOf = (element) => {
-    const copy = element.cloneNode(true);
+  const textOf = (element: Element) => {
+    const copy = element.cloneNode(true) as Element;
     for (const button of copy.querySelectorAll(".hq")) button.replaceWith(" ");
     return copy.textContent.replace(/\s+/g, " ").trim();
   };
   for (const group of document.querySelectorAll("[aria-labelledby]")) {
-    const label = $(group.getAttribute("aria-labelledby"));
+    const label = $(group.getAttribute("aria-labelledby")!);
     if (!label?.querySelector(".hq")) continue; // the title of the card is not there until the card opens
     group.setAttribute("aria-label", textOf(label));
     group.removeAttribute("aria-labelledby");
@@ -120,8 +121,8 @@ function nameButtonsAndFields() {
 
 function fillExamples() {
   const examples = exampleTexts();
-  for (const element of document.querySelectorAll("[data-number]"))
-    element.textContent = examples[element.dataset.number];
+  for (const element of document.querySelectorAll<HTMLElement>("[data-number]"))
+    element.textContent = examples[element.dataset.number!];
 }
 
 export function initHelp() {

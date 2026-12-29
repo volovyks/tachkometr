@@ -1,7 +1,19 @@
 // What the card of a car shows: the cost, what it is made of, the car's data, a link to AUTO.RIA and similar cars.
+import type { HelpTopic } from "../help-texts.ts";
+import type { Car, Drive, Fuel } from "../../types.ts";
 import { classLabel, DRIVES } from "../../data/labels.ts";
 import { riaLink } from "../../data/links.ts";
-import { electricShare, HIDDEN_PARTS, LPG, lpgSaving, lpgUse, POCKET_PARTS, realFuelUse } from "../../logic/cost.ts";
+import {
+  type Cost,
+  type CostPart,
+  electricShare,
+  HIDDEN_PARTS,
+  LPG,
+  lpgSaving,
+  lpgUse,
+  POCKET_PARTS,
+  realFuelUse
+} from "../../logic/cost.ts";
 import { sum } from "../../logic/numbers.ts";
 import { similarCars } from "../../logic/similar.ts";
 import { costOf, state, terms } from "../../store.ts";
@@ -24,7 +36,7 @@ const ICON_SCALE = 1.9;
 // ---- what the cost is made of ----
 
 /** The line under a part of the cost: what it is made of, so that no sum is shown twice in the card. */
-const PART_DETAILS = {
+const PART_DETAILS: Partial<Record<CostPart, (cost: Cost, car: Car) => string>> = {
   upkeep: ({ repairs, servicing, tyres, lpgService }) =>
     [
       `ремонти ${periodMoney(repairs)}`,
@@ -53,15 +65,15 @@ const PART_DETAILS = {
   }
 };
 
-const percentOfTotal = (amount, { total }) => (total > 0 ? Math.round((amount / total) * 100) : 0);
+const percentOfTotal = (amount: number, { total }: Cost) => (total > 0 ? Math.round((amount / total) * 100) : 0);
 
 /** «?» goes to the next line only together with the last word. */
-function withHelp(name, topic) {
+function withHelp(name: string, topic: HelpTopic) {
   const lastWord = name.lastIndexOf(" ") + 1;
   return `${name.slice(0, lastWord)}<span class="nowrap">${name.slice(lastWord)}${helpButton(topic)}</span>`;
 }
 
-function partRow(part, car) {
+function partRow(part: CostPart, car: Car) {
   const cost = costOf(car);
   const { name, help } = COST_PART_VIEW[part];
   const topic = part === "energy" && (car.fuel === "ev" || car.fuel === "phev") ? "energyEv" : help;
@@ -73,7 +85,14 @@ function partRow(part, car) {
   );
 }
 
-function partGroup({ className, title, note = "", parts }, car) {
+interface PartGroup {
+  className: string;
+  title: string;
+  note?: string;
+  parts: readonly CostPart[];
+}
+
+function partGroup({ className, title, note = "", parts }: PartGroup, car: Car) {
   const total = periodMoney(sum(parts.map((part) => costOf(car)[part])));
   const noteHtml = note && `<span class="rsub">${note}</span>`;
   return (
@@ -82,7 +101,7 @@ function partGroup({ className, title, note = "", parts }, car) {
   );
 }
 
-const PART_GROUPS = [
+const PART_GROUPS: PartGroup[] = [
   { className: "pocket", title: "З кишені", parts: POCKET_PARTS },
   {
     className: "hidden",
@@ -92,12 +111,19 @@ const PART_GROUPS = [
   }
 ];
 
+const NO_LPG: Partial<Record<Fuel, string>> = {
+  diesel: "дизель",
+  hybrid: "гібриди",
+  phev: "плагін-гібриди",
+  ev: "електромобілі"
+};
+
 /** What LPG saves on fuel, or why it does not fit the car; nothing when the visitor drives without it. */
-function lpgText(car) {
+function lpgText(car: Car) {
   const { gbo, years } = terms();
   if (gbo === LPG.none) return "";
   if (car.fuel === "lpg") return "вже на газі";
-  const unfit = { diesel: "дизель", hybrid: "гібриди", phev: "плагін-гібриди", ev: "електромобілі" }[car.fuel];
+  const unfit = NO_LPG[car.fuel];
   if (unfit) return `не ставиться на ${unfit}`;
   const { fuel, service, install, perYear, total, paybackYears } = lpgSaving(car, terms());
   const running = `газ дешевший на ${money(fuel)}/рік, обслуговування ${MINUS}${money(service)}/рік`;
@@ -109,15 +135,15 @@ function lpgText(car) {
   return `${start}${MINUS}${money(-total)}, ${payback}`;
 }
 
-const priceSourceText = ({ priceNote, estimated: isEstimated }) =>
+const priceSourceText = ({ priceNote, estimated: isEstimated }: Car) =>
   priceNote &&
   `Ціна: AUTO.RIA, ${priceNote}.${isEstimated ? " Витрату енергії, ремонти й знецінення оцінено за класом авто." : ""}`;
 
 /** Nothing for a car that does not drive. */
-const perKmHtml = ({ perKm }) =>
+const perKmHtml = ({ perKm }: Cost) =>
   perKm === null ? "" : `<p class="perkm"><span>Один кілометр</span><span class="amt">${money(perKm, 2)}</span></p>`;
 
-function costHtml(car) {
+function costHtml(car: Car) {
   const cost = costOf(car);
   const bar = costBar(cost, (part, text) => `${text} (${percentOfTotal(cost[part], cost)}%)`);
   const lpg = lpgText(car);
@@ -133,11 +159,11 @@ function costHtml(car) {
 
 // ---- the car's data ----
 
-const withUnit = (value, unit) => (value > 0 ? `${plainNumber(value)}${unit}` : DASH);
+const withUnit = (value: number, unit: string) => (value > 0 ? `${plainNumber(value)}${unit}` : DASH);
 
-const USE_NAMES = { ev: "Споживання", phev: "Бензин / електрика" };
+const USE_NAMES: Partial<Record<Fuel, string>> = { ev: "Споживання", phev: "Бензин / електрика" };
 
-function useText(car) {
+function useText(car: Car) {
   const { fuel, use, electricUse } = car;
   if (fuel === "ev") return `${plainNumber(use)} кВт·год/100 км`;
   if (fuel === "phev") {
@@ -157,13 +183,19 @@ const POWER = /,?\s*\d+(?:\s*[–-]\s*\d+)?\s*к\.\s*с\.?/g;
  * What the engine is, when it says more than the version's name in the heading: «2.0 турбо бензин, 8-ст. автомат» for «2.0T».
  * Power is in the heading, so it is cut out.
  */
-function engineText({ engine, modification }) {
+function engineText({ engine, modification }: Car) {
   const text = engine.replace(POWER, "").trim();
   return text.toLowerCase() === modification.toLowerCase() ? "" : text;
 }
 
+interface Spec {
+  name: string;
+  value: string;
+  help?: HelpTopic | false;
+}
+
 /** What the heading says (the brand, power, the gearbox) is not repeated here. */
-function specRows(car) {
+function specRows(car: Car): Spec[] {
   const { acceleration, fuel, drive, battery, range } = car;
   const engine = engineText(car);
   const isElectric = fuel === "ev";
@@ -175,17 +207,17 @@ function specRows(car) {
       value: useText(car),
       help: "cons"
     },
-    { name: "Привід", value: DRIVES[drive] ?? DASH },
+    { name: "Привід", value: DRIVES[drive as Drive] ?? DASH },
     engine && { name: "Двигун", value: engine },
     battery > 0 && { name: "Батарея", value: withUnit(battery, " кВт·год") },
     range > 0 && { name: "Запас ходу", value: rangeText, help: isElectric && "range" },
     { name: "Кліренс", value: withUnit(car.clearance, " мм") },
     { name: "Місць", value: withUnit(car.seats, "") },
     { name: "Довжина", value: withUnit(car.lengthM, " м") }
-  ].filter(Boolean);
+  ].filter(Boolean) as Spec[];
 }
 
-const specRow = ({ name, value, help }) =>
+const specRow = ({ name, value, help }: Spec) =>
   `<li>${name}${help ? helpButton(help) : ""}<strong>${escapeHtml(value)}</strong></li>`;
 
 // ---- the link to AUTO.RIA ----
@@ -193,7 +225,7 @@ const specRow = ({ name, value, help }) =>
 const OUTSIDE_ICON =
   '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-function linkHtml(car) {
+function linkHtml(car: Car) {
   const link = riaLink(car);
   if (!link) return "";
   const { url, text } = link;
@@ -203,18 +235,18 @@ function linkHtml(car) {
 // ---- the top of the card ----
 
 /** Stays at the top while the card is scrolled and shrinks a little (--shrink, see card.ts). */
-const headingHtml = (car) =>
+const headingHtml = (car: Car) =>
   `<div class="head">${carIcon(car, { scale: ICON_SCALE })}<h3 id="dtTitle"><span class="nmtext">${escapeHtml(modelYearName(car))}</span>` +
   `<span class="dtsub">${escapeHtml(engineLine(car))}</span></h3>` +
   `<button type="button" class="dtx" data-dt-close aria-label="Закрити" title="Закрити (Esc)">${icon("x")}</button></div>` +
   `<div class="tags"><span class="tag">${classLabel(car)}</span><span class="tag">${fuelHtml(car.fuel, fuelName(car))}</span></div>`;
 
 /** Two sums and nothing else: what the car takes from its owner, and what it sells for. */
-const totalHtml = (car) =>
+const totalHtml = (car: Car) =>
   `<div class="resn"><p class="big">${periodMoney(costOf(car).total)} <span class="per">витрат ${perPeriodText()}</span></p>` +
   `<p class="market"><span><b>${priceText(car)}</b> ціна на ринку</span>${linkHtml(car)}</p></div>`;
 
-function actionsHtml({ id, starred }) {
+function actionsHtml({ id, starred }: Car) {
   const compare = starred
     ? { className: "cmpb on", title: "Прибрати цю версію з порівняння", image: "x", text: "Прибрати з порівняння" }
     : { className: "cmpb", title: "Додати цю версію до порівняння", image: "scales", text: "Додати до порівняння" };
@@ -226,7 +258,7 @@ function actionsHtml({ id, starred }) {
 
 // ---- similar cars ----
 
-function similarRow(car) {
+function similarRow(car: Car) {
   return (
     `<li class="mrow"><button type="button" class="row" data-select="${escapeHtml(car.id)}"><span class="nm">${carIcon(car)}${escapeHtml(modelName(car))}` +
     `<span class="yr">${car.year}</span><span class="meta">${escapeHtml(modificationText(car))}</span></span></button>` +
@@ -234,7 +266,7 @@ function similarRow(car) {
   );
 }
 
-function similarHtml(car) {
+function similarHtml(car: Car) {
   const cars = similarCars(car, state.cars, SIMILAR_CARS);
   if (!cars.length) return "";
   return `<ul class="list simlist">${cars.map(similarRow).join("")}</ul>`;
@@ -242,9 +274,9 @@ function similarHtml(car) {
 
 // ---- the whole card ----
 
-const specsHtml = (car) => `<ul class="specs">${specRows(car).map(specRow).join("")}</ul>`;
+const specsHtml = (car: Car) => `<ul class="specs">${specRows(car).map(specRow).join("")}</ul>`;
 
-export function cardHtml(car) {
+export function cardHtml(car: Car) {
   const similar = similarHtml(car);
   return (
     // first choose a version, then add it: the buttons go under the picker

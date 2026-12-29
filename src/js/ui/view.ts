@@ -1,10 +1,12 @@
 // Drawing the page: each part of the site registers its renderer, and render() draws them all after the state changes.
+import type { Timer } from "./dom.ts";
 import { saveState } from "../store.ts";
 
-const renderers = [];
+type Renderer = () => void;
+const renderers: Renderer[] = [];
 let isStarted = false;
 
-export const onRender = (renderer) => renderers.push(renderer);
+export const onRender = (renderer: Renderer) => renderers.push(renderer);
 
 /** Draws everything that shows the state, and saves the state. Does nothing until the catalog is loaded. */
 export function render() {
@@ -16,7 +18,7 @@ export function render() {
 // ---- saving: after a pause in typing or moving a slider, and at once when the page is left ----
 
 const SAVE_DELAY = 400; // ms
-let saveTimer;
+let saveTimer: Timer;
 
 function saveSoon() {
   clearTimeout(saveTimer);
@@ -31,7 +33,7 @@ export function saveNow() {
 // ---- redrawing when the width changes: charts and folded filters depend on it ----
 
 const RESIZE_DELAY = 150; // ms
-let resizeTimer;
+let resizeTimer: Timer;
 let lastWidth = window.innerWidth;
 
 function redrawOnNewWidth() {

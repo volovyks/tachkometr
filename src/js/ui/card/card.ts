@@ -1,5 +1,6 @@
 // The card of a car: a dialog over any tab. It is a step in the browser's history, so Back closes it; closing it puts the
 // focus back where it was opened from.
+import type { Car } from "../../types.ts";
 import { carById, state } from "../../store.ts";
 import { countCar } from "../car-events.ts";
 import { popCounter, swingNeedle, toggleCar, toggleKeepingPlace } from "../comparison-cars.ts";
@@ -15,10 +16,10 @@ import { initSections } from "./sections.ts";
 import { initTags } from "./tags.ts";
 import { pickedVersion } from "./version-picker.ts";
 
-const dialog = $("details");
+const dialog = $<HTMLDialogElement>("details");
 
 export const isCardOpen = () => dialog.open;
-const cardAddress = (car) => `#car=${encodeURIComponent(car.id)}`;
+const cardAddress = (car: Car) => `#car=${encodeURIComponent(car.id)}`;
 
 // ---- drawing ----
 
@@ -27,20 +28,20 @@ const SHRINK_WAY = 72; // px of scrolling, in which the heading gets its small s
 /** The heading follows the finger, so it needs no animation of its own; with calm motion it changes at once. */
 function shrinkHeading() {
   const way = Math.min(1, Math.max(0, dialog.scrollTop / SHRINK_WAY));
-  dialog.style.setProperty("--shrink", isCalm() ? Math.floor(way) : way);
+  dialog.style.setProperty("--shrink", String(isCalm() ? Math.floor(way) : way));
 }
 
 function drawCard() {
-  $("dtBody").innerHTML = cardHtml(carById(state.carId));
+  $("dtBody").innerHTML = cardHtml(carById(state.carId)!);
   shrinkHeading();
 }
 
 // ---- opening ----
 
 /** action: how it is counted, "open" or "variant" (another version of the same model picked in the card). */
-export function openCard(car, { action = "open" } = {}) {
+export function openCard(car: Car, { action = "open" } = {}) {
   const isOpen = isCardOpen();
-  if (!isOpen) opener = document.activeElement;
+  if (!isOpen) opener = document.activeElement as HTMLElement | null;
   if (!isOpen || state.carId !== car.id) countCar(action, car);
   state.carId = car.id;
   render();
@@ -85,16 +86,16 @@ function followBack() {
 // ---- focus ----
 
 const FOCUS_TIME = 1000; // ms; Back redraws the list once more after the card has closed
-let opener = null;
-let focusTarget = null; // { element, selector }
+let opener: HTMLElement | null = null;
+let focusTarget: { element: HTMLElement; selector?: string } | null = null;
 
-const isVisible = (element) => element.getClientRects().length > 0;
+const isVisible = (element: Element) => element.getClientRects().length > 0;
 
 function restoreFocus() {
   if (!focusTarget || document.activeElement !== document.body) return;
   const { element, selector } = focusTarget;
   // the list may have been redrawn: then the same car is in another element
-  const same = element.isConnected ? [element] : selector ? [...document.querySelectorAll(selector)] : [];
+  const same = element.isConnected ? [element] : selector ? [...document.querySelectorAll<HTMLElement>(selector)] : [];
   same.find(isVisible)?.focus({ preventScroll: true });
 }
 
@@ -118,9 +119,9 @@ const ADDED_TIME = 800; // ms; long enough to read «Додано»
  * Adding is the end of choosing: the button says «Додано», then the card closes, and the needle in the logo swings where it
  * can be seen. Taking a car off keeps the card open, so a slip is one press to fix.
  */
-function addFromCard(car) {
+function addFromCard(car: Car) {
   toggleKeepingPlace(car);
-  const button = dialog.querySelector(".cmpb"); // the card has just been redrawn
+  const button = dialog.querySelector(".cmpb")!; // the card has just been redrawn
   button.classList.add("added");
   button.removeAttribute("title");
   button.innerHTML = `${icon("check")}<span>Додано до порівняння</span>`;
@@ -135,8 +136,8 @@ function addFromCard(car) {
   }, ADDED_TIME);
 }
 
-function pressCompare(button) {
-  const car = carById(button.dataset.star);
+function pressCompare(button: HTMLElement) {
+  const car = carById(button.dataset.star!)!;
   if (!dialog.contains(button)) {
     toggleCar(car);
     if (car.starred) swingNeedle();
@@ -148,8 +149,8 @@ function pressCompare(button) {
 
 // ---- presses ----
 
-function pickVersionFrom(button) {
-  const car = carById(state.carId);
+function pickVersionFrom(button: HTMLElement) {
+  const car = carById(state.carId)!;
   const picked = pickedVersion(car, button.dataset);
   const { scrollTop } = dialog;
   if (picked === car) drawCard();
@@ -158,7 +159,7 @@ function pickVersionFrom(button) {
 }
 
 /** A finger on the dark area around the card (a tablet) must not scroll the list behind it: older Safari does not obey CSS here. */
-function holdPage(event) {
+function holdPage(event: TouchEvent) {
   if (event.target === dialog && event.cancelable) event.preventDefault();
 }
 
@@ -174,17 +175,17 @@ export function initCard() {
   window.addEventListener("popstate", followBack);
   window.addEventListener("hashchange", () => setTimeout(restoreFocus));
   dialog.addEventListener("click", ({ target }) => {
-    if (target === dialog || target.closest("[data-dt-close]")) closeCard();
+    if (target === dialog || (target as Element).closest("[data-dt-close]")) closeCard();
   });
   onPress("[data-pick], [data-pick-all]", pickVersionFrom);
-  onPress("[data-share-car]", (button) => shareCar(carById(button.dataset.shareCar), button));
+  onPress("[data-share-car]", (button) => shareCar(carById(button.dataset.shareCar!)!, button));
   // ✕ may stand inside a row that opens the car: the innermost of the two answers
   onPress("[data-star], [data-edit], [data-select]", (element) => {
     const { star, edit, select } = element.dataset;
     if (star !== undefined) return pressCompare(element);
     const isSimilar = dialog.contains(element);
     pressThen(element, () => {
-      openCard(carById(edit ?? select));
+      openCard(carById((edit ?? select)!)!);
       if (isSimilar) dialog.scrollTo({ top: 0, behavior: scrollStyle() }); // the card now shows another car: its cost is on top
     });
   });

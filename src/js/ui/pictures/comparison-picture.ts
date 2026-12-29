@@ -1,9 +1,10 @@
 // The picture of the comparison: the verdict, then a bar for each car, the cheapest first.
+import type { Car } from "../../types.ts";
 import { cheapestFirst } from "../../logic/comparison.ts";
-import { COST_PARTS } from "../../logic/cost.ts";
+import { type Cost, COST_PARTS } from "../../logic/cost.ts";
 import { sum } from "../../logic/numbers.ts";
 import { costOf, terms } from "../../store.ts";
-import { verdictText } from "../compare/verdict.ts";
+import { type Verdict, verdictText } from "../compare/verdict.ts";
 import { COST_PART_VIEW, partShares } from "../cost-parts.ts";
 import { periodMoney, perPeriodSuffix, perPeriodText, priceText } from "../money.ts";
 import { fullName } from "../names.ts";
@@ -26,13 +27,13 @@ const FOOTER_Y = BOTTOM - 22;
 const MOST_CARS = 4;
 const MORE_CARS_ROOM = 50;
 /** Two or three cars get bigger rows, so that they fill the picture instead of leaving a gap. */
-const ROW_SCALE = { 1: 1.3, 2: 1.3, 3: 1.15, 4: 1 };
+const ROW_SCALE: Record<number, number> = { 1: 1.3, 2: 1.3, 3: 1.15, 4: 1 };
 /** Sizes of a row at scale 1; y from the top of the row. */
 const ROW = { height: 190, tightHeight: 150, ink: 130, name: 38, nameLine: 44, bar: 62, barHeight: 26, price: 36 };
 const NAME_LINES = 2;
 const NAME_GAP = 30; // between the name and the sum
 
-function styles(scale) {
+function styles(scale: number) {
   const [strong, ink, muted, accent, good] = ["--ink", "--ink", "--muted", "--mark", "--good"].map(token);
   return {
     title: { size: 52, weight: 800, color: strong },
@@ -47,13 +48,15 @@ function styles(scale) {
   };
 }
 
-const sumText = (usdPerYear) => periodMoney(usdPerYear) + perPeriodSuffix();
+type Styles = ReturnType<typeof styles>;
+
+const sumText = (usdPerYear: number) => periodMoney(usdPerYear) + perPeriodSuffix();
 
 /** The year tells the generation already, and without it the name fits more often. */
-const pictureName = (car) => fullName(car).replace(/\s*\([^()]*поколін[^()]*\)/, "");
+const pictureName = (car: Car) => fullName(car).replace(/\s*\([^()]*поколін[^()]*\)/, "");
 
 /** Returns the y where the rows may begin. */
-function drawVerdict(painter, verdict, style) {
+function drawVerdict(painter: Painter, verdict: Verdict | null, style: Styles) {
   const title = verdict?.title ?? `Вартість ${perPeriodText()}`;
   let y = TITLE.y;
   y = painter.paragraph(
@@ -70,7 +73,12 @@ function drawVerdict(painter, verdict, style) {
   return y + DETAILS.gap;
 }
 
-function drawStackedBar(painter, cost, y, { height, longest }) {
+function drawStackedBar(
+  painter: Painter,
+  cost: Cost,
+  y: number,
+  { height, longest }: { height: number; longest: number }
+) {
   painter.rect(MARGIN, y, CONTENT_WIDTH, height, token("--track"));
   const length = (cost.total / longest) * CONTENT_WIDTH;
   let x = MARGIN;
@@ -80,8 +88,18 @@ function drawStackedBar(painter, cost, y, { height, longest }) {
   }
 }
 
-function drawRow(painter, { car, nameLines, y, scale, longest, isBest }, style) {
-  const at = (size) => y + Math.round(size * scale);
+interface Row {
+  car: Car;
+  nameLines: string[];
+  y: number;
+  scale: number;
+  /** The total that fills the whole width. */
+  longest: number;
+  isBest: boolean;
+}
+
+function drawRow(painter: Painter, { car, nameLines, y, scale, longest, isBest }: Row, style: Styles) {
+  const at = (size: number) => y + Math.round(size * scale);
   const cost = costOf(car);
   const nameLine = Math.round(ROW.nameLine * scale);
   const barY = at(ROW.bar) + (nameLines.length - 1) * nameLine;
@@ -92,7 +110,7 @@ function drawRow(painter, { car, nameLines, y, scale, longest, isBest }, style) 
   painter.text(`${priceText(car)} покупка`, MARGIN, barY + height + Math.round(ROW.price * scale), style.price);
 }
 
-function drawRows(painter, cars, top, isTie, style) {
+function drawRows(painter: Painter, cars: Car[], top: number, isTie: boolean, style: Styles) {
   const shown = cars.slice(0, MOST_CARS);
   const scale = ROW_SCALE[shown.length];
   const nameLine = Math.round(ROW.nameLine * scale);
@@ -112,14 +130,14 @@ function drawRows(painter, cars, top, isTie, style) {
   let y = top + Math.max(0, Math.floor((room - block) / 2));
 
   shown.forEach((car, i) => {
-    const row = { car, nameLines: names[i], y, scale, longest: totals.at(-1) };
+    const row = { car, nameLines: names[i], y, scale, longest: totals.at(-1)! };
     drawRow(painter, { ...row, isBest: i === 0 && !isTie }, style);
     y += rowHeight + (names[i].length - 1) * nameLine;
   });
   if (hiddenCars) painter.text(`і ще ${hiddenCars} авто за посиланням`, MARGIN, y + style.small.size, style.small);
 }
 
-function drawLegend(painter, style) {
+function drawLegend(painter: Painter, style: Styles) {
   let x = MARGIN;
   let y = LEGEND.top;
   for (const part of COST_PARTS) {
@@ -136,21 +154,21 @@ function drawLegend(painter, style) {
 }
 
 /** What the sums depend on, and where to check them. */
-function drawFooter(painter, style) {
+function drawFooter(painter: Painter, style: Styles) {
   const { km, years } = terms();
   painter.rect(MARGIN, FOOTER_LINE.y, CONTENT_WIDTH, FOOTER_LINE.height, token("--track"));
   painter.text(`${formatNumber(km)} км на рік · володіння ${yearsText(years)}`, MARGIN, FOOTER_Y, style.small);
   painter.text(SITE_ADDRESS, RIGHT, FOOTER_Y, style.address, "right");
 }
 
-export function comparisonPicture(cars) {
+export function comparisonPicture(cars: Car[]) {
   const painter = new Painter();
   const sorted = cheapestFirst(cars, costOf);
   const verdict = verdictText(cars);
   const style = styles(ROW_SCALE[Math.min(cars.length, MOST_CARS)]);
   painter.siteName(MARGIN, HEADER.y, HEADER.size);
   const top = drawVerdict(painter, verdict, style);
-  drawRows(painter, sorted, top, verdict?.isTie, style);
+  drawRows(painter, sorted, top, Boolean(verdict?.isTie), style);
   drawLegend(painter, style);
   drawFooter(painter, style);
   return painter;

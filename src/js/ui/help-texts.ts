@@ -1,9 +1,15 @@
 // The notes behind the «?» buttons: a topic, its text and the section of «Як ми рахуємо» that says more.
 // {names} stand for numbers from examples.ts. A text that depends on the open car is a function.
+import type { Car } from "../types.ts";
 import { RANGE_STANDARDS } from "../data/labels.ts";
 import { WINTER_LOSS_PCT, winterRange } from "./range.ts";
 
-function rangeText(car) {
+export interface HelpNote {
+  text: string | ((car: Car) => string);
+  section?: string;
+}
+
+function rangeText(car: Car) {
   const { range, officialRange, rangeStandard } = car;
   const cycle = rangeStandard ? ` за ${rangeStandard} (${RANGE_STANDARDS[rangeStandard]})` : "";
   const official = officialRange > 0 ? `${officialRange} км — офіційно${cycle}. ` : "";
@@ -90,4 +96,6 @@ export const HELP = {
     section: "ins"
   },
   range: { text: rangeText, section: "range" }
-};
+} satisfies Record<string, HelpNote>;
+
+export type HelpTopic = keyof typeof HELP;

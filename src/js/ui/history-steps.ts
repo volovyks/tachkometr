@@ -6,12 +6,13 @@ export const STEP = {
   linkedCard: "linked-card", // opened from a link: there is nothing on the site to go back to
   filters: "filters",
   how: "how"
-};
+} as const;
+type Step = (typeof STEP)[keyof typeof STEP];
 
-export const currentStep = () => history.state?.step;
-export const isCardStep = () => [STEP.card, STEP.linkedCard].includes(currentStep());
+export const currentStep = (): Step | undefined => history.state?.step;
+export const isCardStep = () => currentStep() === STEP.card || currentStep() === STEP.linkedCard;
 
-function change(method, step, address) {
+function change(method: "pushState" | "replaceState", step: Step | null | undefined, address: string) {
   try {
     history[method](step ? { step } : null, "", address);
   } catch {
@@ -19,6 +20,7 @@ function change(method, step, address) {
   }
 }
 
-export const addStep = (step, address = location.href) => change("pushState", step, address);
-export const replaceStep = (step, address = location.href) => change("replaceState", step, address);
-export const replaceAddress = (address) => replaceStep(currentStep(), address);
+export const addStep = (step: Step | null, address = location.href) => change("pushState", step, address);
+export const replaceStep = (step: Step | null | undefined, address = location.href) =>
+  change("replaceState", step, address);
+export const replaceAddress = (address: string) => replaceStep(currentStep(), address);

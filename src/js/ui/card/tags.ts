@@ -1,4 +1,5 @@
 // «Ваші теги» in the card: Enter, a comma or Tab adds a tag, Backspace in the empty field removes the last one, × any.
+import type { Car } from "../../types.ts";
 import { allTags, carById, state, uniqueTags } from "../../store.ts";
 import { tagColor, tagPill } from "../car-html.ts";
 import { $, onPress } from "../dom.ts";
@@ -10,10 +11,10 @@ const SUGGESTIONS = 12;
 const SEPARATOR = /[;,]/;
 const ADD_KEYS = ["Enter", ",", ";"];
 
-const openCar = () => carById(state.carId);
-const isField = (element) => element.id === FIELD_ID;
+const openCar = () => carById(state.carId)!;
+const isField = (element: EventTarget | null): element is HTMLInputElement => (element as Element).id === FIELD_ID;
 
-export function tagEditor({ tags }) {
+export function tagEditor({ tags }: Car) {
   const removable = tags.map((tag, i) =>
     tagPill(tag, `<button type="button" data-untag="${i}" aria-label="Прибрати тег ${escapeHtml(tag)}">×</button>`)
   );
@@ -33,18 +34,18 @@ export function tagEditor({ tags }) {
   );
 }
 
-function setTags(tags) {
+function setTags(tags: string[]) {
   openCar().tags = uniqueTags(tags);
   render();
 }
 
-function setTagsAndTypeOn(tags) {
+function setTagsAndTypeOn(tags: string[]) {
   setTags(tags);
   $(FIELD_ID).focus();
 }
 
 /** Takes the text out of the field and returns the tags with it. */
-function tagsWithTyped(field) {
+function tagsWithTyped(field: HTMLInputElement) {
   const typed = field.value.split(SEPARATOR);
   field.value = "";
   return [...openCar().tags, ...typed];
@@ -73,7 +74,7 @@ export function initTags() {
   onPress("[data-untag]", ({ dataset }) =>
     setTagsAndTypeOn(openCar().tags.filter((_, i) => i !== Number(dataset.untag)))
   );
-  onPress("[data-addtag]", ({ dataset }) => setTagsAndTypeOn([...openCar().tags, dataset.addtag]));
+  onPress("[data-addtag]", ({ dataset }) => setTagsAndTypeOn([...openCar().tags, dataset.addtag!]));
   onPress("#tagBox", (box, { target }) => {
     if (target === box) $(FIELD_ID).focus();
   });

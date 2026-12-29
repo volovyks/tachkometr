@@ -26,6 +26,6 @@ export function showLoaded() {
 export function showLoadError() {
   document.body.classList.replace("booting", "loadfail");
   document.querySelector("#restList .skel")?.classList.add("failed");
-  for (const box of document.querySelectorAll(".loaderr")) box.hidden = false;
+  for (const box of document.querySelectorAll<HTMLElement>(".loaderr")) box.hidden = false;
   onPress("[data-reload]", () => location.reload());
 }

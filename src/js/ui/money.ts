@@ -1,20 +1,22 @@
 // Sums in the chosen currency and period. Inside the site every sum is in US dollars per year.
+import type { Car } from "../types.ts";
 import { THOUSAND } from "../logic/numbers.ts";
 import { MONTHS_IN_YEAR } from "../logic/cost.ts";
 import { currencyRate, state } from "../store.ts";
 import { formatNumber, NBSP, roundTo, withCurrency } from "./text.ts";
 
 const isHryvnia = () => state.currency === "UAH";
-export const toCurrency = (usd) => usd * currencyRate();
+export const toCurrency = (usd: number) => usd * currencyRate();
 
 /** «$4 297», «180 000 грн» */
-export const money = (usd, decimals) => withCurrency(formatNumber(toCurrency(usd), decimals), state.currency);
+export const money = (usd: number, decimals?: number) =>
+  withCurrency(formatNumber(toCurrency(usd), decimals), state.currency);
 
 // ---- per month or per year ----
 
 export const isMonthly = () => state.period === "month";
-export const perPeriod = (usdPerYear) => (isMonthly() ? usdPerYear / MONTHS_IN_YEAR : usdPerYear);
-export const periodMoney = (usdPerYear) => money(perPeriod(usdPerYear));
+export const perPeriod = (usdPerYear: number) => (isMonthly() ? usdPerYear / MONTHS_IN_YEAR : usdPerYear);
+export const periodMoney = (usdPerYear: number) => money(perPeriod(usdPerYear));
 export const perPeriodSuffix = () => (isMonthly() ? "/міс" : "/рік");
 export const perPeriodText = () => (isMonthly() ? "на місяць" : "на рік");
 
@@ -22,21 +24,21 @@ export const perPeriodText = () => (isMonthly() ? "на місяць" : "на р
 
 const HEADLINE_STEP_UAH = 100; // as on the model pages, where a shared link leads
 
-function readableStep(number) {
+function readableStep(number: number) {
   const size = Math.abs(number);
   if (size >= 10000) return 100;
   return size >= 1000 ? 10 : 1;
 }
 
-function roundedMoney(usdPerYear, stepOf) {
+function roundedMoney(usdPerYear: number, stepOf: (number: number) => number) {
   const number = toCurrency(perPeriod(usdPerYear));
   return withCurrency(formatNumber(roundTo(number, stepOf(number))), state.currency);
 }
 
 /** For pictures and messages: three or four digits that matter. */
-export const readableMoney = (usdPerYear) => roundedMoney(usdPerYear, readableStep);
+export const readableMoney = (usdPerYear: number) => roundedMoney(usdPerYear, readableStep);
 /** The main sum of a message or a picture. */
-export const headlineMoney = (usdPerYear) =>
+export const headlineMoney = (usdPerYear: number) =>
   roundedMoney(usdPerYear, (number) => (isHryvnia() ? HEADLINE_STEP_UAH : readableStep(number)));
 
 const MILLION = 1e6;
@@ -45,7 +47,7 @@ const MILLION = 1e6;
  * «180 тис. грн», «$1,2 млн». gap: the distance between neighbouring labels of a chart, in the chosen currency:
  * the sums keep enough digits to stay different.
  */
-export function shortMoney(usd, gap) {
+export function shortMoney(usd: number, gap?: number) {
   const number = toCurrency(usd);
   const size = Math.abs(number);
   if (size < THOUSAND) return withCurrency(formatNumber(number), state.currency);
@@ -62,7 +64,8 @@ export function shortMoney(usd, gap) {
 // ---- prices ----
 
 /** The price of a litre or a kWh. */
-export const unitPrice = (usd) => money(usd, isHryvnia() ? 2 : 3);
+export const unitPrice = (usd: number) => money(usd, isHryvnia() ? 2 : 3);
 
 /** «≈» marks a price that was not checked against listings. */
-export const priceText = (car) => (car.priceChecked ? "" : `≈${NBSP}`) + money(car.price);
+export const priceText = (car: Pick<Car, "price" | "priceChecked">) =>
+  (car.priceChecked ? "" : `≈${NBSP}`) + money(car.price);

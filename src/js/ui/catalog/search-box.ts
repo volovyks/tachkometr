@@ -1,17 +1,17 @@
 // The search field above the catalog.
 import { state } from "../../store.ts";
-import { $ } from "../dom.ts";
+import { $, type Timer } from "../dom.ts";
 import { render } from "../view.ts";
 import { showFirstPage } from "./page.ts";
 
 const TYPING_PAUSE = 150; // ms
-let typingTimer;
+let typingTimer: Timer;
 
-const field = $("q");
+const field = $<HTMLInputElement>("q");
 const showClearButton = () => ($("qx").hidden = !field.value);
 
 /** Searches at once; the page is not drawn yet. */
-export function setSearch(text) {
+export function setSearch(text: string) {
   clearTimeout(typingTimer);
   field.value = text;
   state.filter.q = text.trim();

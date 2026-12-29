@@ -1,10 +1,20 @@
 // The «Каталог» tab: the search, the filters and the list. A row is a model: the versions that pass the filters are folded into
 // it, and it shows the best of them for the chosen order. The cars in the comparison are pinned above the list one by one.
+import type { Car } from "../../types.ts";
 import { classLabel } from "../../data/labels.ts";
 import { isNamed } from "../../logic/search.ts";
 import { chosenFilters } from "../../logic/filters.ts";
 import { groupByModel } from "../../logic/versions.ts";
-import { catalogFilter, costOf, currentSearch, modelCount, starredCars, state, uniqueTags } from "../../store.ts";
+import {
+  catalogFilter,
+  costOf,
+  currentSearch,
+  modelCount,
+  type Sort,
+  starredCars,
+  state,
+  uniqueTags
+} from "../../store.ts";
 import { carIcon } from "../car-icon.ts";
 import { classHtml, fuelHtml, removeButton, tagPills } from "../car-html.ts";
 import { colorOf } from "../comparison-cars.ts";
@@ -13,24 +23,36 @@ import { money, periodMoney, perPeriodSuffix, priceText } from "../money.ts";
 import { fuelName, modelName, performanceText } from "../names.ts";
 import { catalogOrder } from "../sort.ts";
 import { isTabOpen } from "../tabs.ts";
-import { counted, escapeHtml, NBSP, plural, range, yearSpan } from "../text.ts";
+import { counted, escapeHtml, NBSP, plural, type PluralForms, range, yearSpan } from "../text.ts";
 import { onRender, render } from "../view.ts";
 import { drawFilterBar, forgetLostTags, initFilters, resetText } from "./filters.ts";
 import { drawSheet, initFilterSheet } from "./filter-sheet.ts";
 import { PAGE, showFirstPage, showMoreModels, shownModels } from "./page.ts";
 import { drawSearchBox, initSearchBox } from "./search-box.ts";
 
-const VERSIONS = ["версія", "версії", "версій"];
-const costText = (total) => periodMoney(total) + perPeriodSuffix();
+const VERSIONS: PluralForms = ["версія", "версії", "версій"];
+const costText = (total: number) => periodMoney(total) + perPeriodSuffix();
 
 /** The sum the list is sorted by goes first: the yearly cost, or the price of the car. */
-function sumsHtml(price, cost) {
+function sumsHtml(price: string, cost: string) {
   const isByCost = ["pop", "total"].includes(state.filter.bsort);
   const [first, second] = isByCost ? [cost, `${price} покупка`] : [price, cost];
   return `<span class="price">${first}<small>${second}</small></span>`;
 }
 
-function rowHtml({ car, versions, name, years, tags, meta, mark = "", badge = "" }) {
+interface Row {
+  car: Car;
+  versions?: Car[];
+  name: string;
+  years: string | number;
+  tags: string[];
+  /** HTML; {years} in it: where a phone shows them. */
+  meta: string;
+  mark?: string;
+  badge?: string;
+}
+
+function rowHtml({ car, versions, name, years, tags, meta, mark = "", badge = "" }: Row) {
   return (
     `<button type="button" class="row" data-edit="${escapeHtml(car.id)}">${mark}` +
     `<span class="nm">${carIcon(car, { versions })}<span class="nmt${badge && " marked"}">${escapeHtml(name)}</span>${badge}<span class="yr">${years}</span>${tagPills(tags)}` +
@@ -40,7 +62,7 @@ function rowHtml({ car, versions, name, years, tags, meta, mark = "", badge = ""
 
 // ---- pinned cars ----
 
-function pinnedRow(car) {
+function pinnedRow(car: Car) {
   const meta = [classLabel(car), fuelHtml(car.fuel, fuelName(car)), performanceText(car)].filter(Boolean).join(", ");
   const row = rowHtml({
     car,
@@ -56,7 +78,7 @@ function pinnedRow(car) {
 const ARROW = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 /** Neither the search nor the filters hide the pinned cars. */
-function pinnedHtml(cars) {
+function pinnedHtml(cars: Car[]) {
   if (!cars.length) return "";
   const go = `<button type="button" class="lgo" data-goto="compare"><span>До порівняння</span>${ARROW}</button>`;
   return (
@@ -68,7 +90,7 @@ function pinnedHtml(cars) {
 // ---- models ----
 
 /** Each part of the line is a span of its own; on a phone the ones with class "mx" are left out, so that the line fits. */
-function metaHtml(parts) {
+function metaHtml(parts: { html: string | 0; className?: string }[]) {
   return parts
     .filter(({ html }) => html)
     .map(({ html, className }, i) => {
@@ -78,7 +100,7 @@ function metaHtml(parts) {
     .join("");
 }
 
-function modelMeta(car, versions) {
+function modelMeta(car: Car, versions: Car[]) {
   const fuels = [...new Set(versions.map((version) => fuelHtml(version.fuel, fuelName(version))))];
   const fuelsHtml = {
     html: fuels.join('<i class="fsep"> / </i>'),
@@ -96,14 +118,20 @@ function modelMeta(car, versions) {
 }
 
 /** The scales show that versions of this model are in the comparison. */
-function comparisonBadge(versions) {
+function comparisonBadge(versions: Car[]) {
   const { length } = versions.filter(({ starred }) => starred);
   if (!length) return "";
   const count = length > 1 ? NBSP + length : "";
   return `<span class="mst" title="У порівнянні: ${counted(length, VERSIONS)}">${icon("scales")}<span class="mstt">у порівнянні</span>${count}</span>`;
 }
 
-function modelRow({ car, versions }) {
+/** car: the best of the versions. */
+interface Model {
+  car: Car;
+  versions: Car[];
+}
+
+function modelRow({ car, versions }: Model) {
   const prices = versions.map(({ price }) => price);
   const [lowest, highest] = [Math.min(...prices), Math.max(...prices)];
   const cost = costText(Math.min(...versions.map((version) => costOf(version).total)));
@@ -121,7 +149,7 @@ function modelRow({ car, versions }) {
   return `<li class="mrow">${row}${sumsHtml(price, isOne ? cost : `від ${cost}`)}</li>`;
 }
 
-/** The models with versions that pass the filters and the search, in the chosen order: { car: the best version, versions }. */
+/** The models with versions that pass the filters and the search, in the chosen order. */
 function foundModels() {
   const order = catalogOrder();
   const search = currentSearch();
@@ -130,7 +158,7 @@ function foundModels() {
     versions
   }));
   // models with the words in their own name go first: «bmw 3» is a 3 Series, not an i3
-  const namedFirst = (model) => (search && !isNamed(model.car, search.query) ? 1 : 0);
+  const namedFirst = (model: Model) => (search && !isNamed(model.car, search.query) ? 1 : 0);
   return models
     .map((model) => ({ ...model, place: namedFirst(model) }))
     .sort((a, b) => a.place - b.place || order(a.car, b.car));
@@ -147,7 +175,7 @@ function emptyHtml() {
   return `<div class="lempty"><p class="sub">${text}</p><button type="button" class="btn" data-freset>${resetText()}</button></div>`;
 }
 
-function moreHtml(total) {
+function moreHtml(total: number) {
   const rest = total - shownModels();
   if (rest <= 0) return "";
   const shown = `показано ${shownModels()} з ${counted(total, ["моделі", "моделей", "моделей"])}`;
@@ -156,7 +184,7 @@ function moreHtml(total) {
 
 let countHtml = "";
 
-function drawCount(models) {
+function drawCount(models: Model[]) {
   const all = modelCount();
   const count = models.length === all ? all : `${models.length} з ${all}`;
   const versions = counted(
@@ -183,7 +211,7 @@ function drawList() {
 }
 
 function drawCatalog() {
-  $("bsort").value = state.filter.bsort;
+  $<HTMLSelectElement>("bsort").value = state.filter.bsort;
   $("bsortTotal").textContent = `Вартість${perPeriodSuffix()}`;
   if (!isTabOpen("browse")) return;
   forgetLostTags();
@@ -197,7 +225,7 @@ export function initCatalog() {
   initFilters();
   initFilterSheet();
   $("bsort").addEventListener("change", ({ currentTarget }) => {
-    state.filter.bsort = currentTarget.value;
+    state.filter.bsort = (currentTarget as HTMLSelectElement).value as Sort;
     showFirstPage();
     render();
   });

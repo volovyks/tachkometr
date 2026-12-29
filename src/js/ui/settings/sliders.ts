@@ -1,4 +1,5 @@
 // The sliders that split something in two: city and highway, home and stations, electricity and petrol.
+import type { SettingKey } from "../../types.ts";
 import { electricityPrice, electricShare } from "../../logic/cost.ts";
 import { state, terms } from "../../store.ts";
 import { $ } from "../dom.ts";
@@ -7,13 +8,25 @@ import { unitPrice } from "../money.ts";
 /** An ordinary plug-in hybrid: the slider stands at its share until the visitor sets one. */
 const TYPICAL_PLUG_IN = { electricShare: 60, range: 45 };
 
-/** left, right: { label: the element, name, mark: the class of its colour }. isAbout: «≈» before the numbers. */
-function drawSlider(key, percent, { left, right, isAbout = false }) {
-  const slider = $(key);
+interface Side {
+  /** The id of the element. */
+  label: string;
+  name: string;
+  /** The class of its colour. */
+  mark: string;
+}
+
+/** isAbout: «≈» before the numbers. */
+function drawSlider(
+  key: SettingKey,
+  percent: number,
+  { left, right, isAbout = false }: { left: Side; right: Side; isAbout?: boolean }
+) {
+  const slider = $<HTMLInputElement>(key);
   const about = isAbout ? "≈" : "";
   const rest = 100 - percent;
-  const mark = (side) => `<i class="sw ${side.mark}"></i>`;
-  slider.value = percent;
+  const mark = (side: Side) => `<i class="sw ${side.mark}"></i>`;
+  slider.value = String(percent);
   slider.style.setProperty("--p", `${percent}%`);
   slider.setAttribute("aria-valuetext", `${left.name} ${percent}%, ${right.name.toLowerCase()} ${rest}%`);
   $(left.label).innerHTML = `${mark(left)}${left.name} <b>${about}${percent}%</b>`;

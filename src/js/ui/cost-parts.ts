@@ -1,12 +1,24 @@
 // The six parts of the yearly cost (COST_PARTS in logic/cost.ts) as people see them: names and colours, the same in the card,
 // the comparison, the pictures and the model pages.
-import { COST_PARTS } from "../logic/cost.ts";
+import type { HelpTopic } from "./help-texts.ts";
+import { type Cost, COST_PARTS, type CostPart } from "../logic/cost.ts";
 import { sum } from "../logic/numbers.ts";
 import { periodMoney, perPeriodText } from "./money.ts";
 import { escapeHtml } from "./text.ts";
 
-/** shortName: in the comparison table; inPicture: in the legend of the pictures; where: after «економить …». */
-export const COST_PART_VIEW = {
+interface PartView {
+  name: string;
+  /** In the comparison table on a phone. */
+  shortName?: string;
+  /** In the legend of the pictures. */
+  inPicture: string;
+  /** After «економить …». */
+  where: string;
+  color: string;
+  help: HelpTopic;
+}
+
+export const COST_PART_VIEW: Record<CostPart, PartView> = {
   energy: {
     name: "Пальне чи зарядка",
     inPicture: "Пальне",
@@ -54,17 +66,17 @@ export const COST_PART_VIEW = {
   }
 };
 
-export const shortPartName = (part) => COST_PART_VIEW[part].shortName ?? COST_PART_VIEW[part].name;
+export const shortPartName = (part: CostPart) => COST_PART_VIEW[part].shortName ?? COST_PART_VIEW[part].name;
 
 /** A part as a share of the whole bar, from 0 to 1. A negative part (a car that gains value) takes no place in the bar. */
-export function partShares(cost) {
+export function partShares(cost: Cost) {
   const sizes = COST_PARTS.map((part) => Math.max(cost[part], 0));
   const whole = sum(sizes);
   return COST_PARTS.map((part, i) => ({ part, share: whole > 0 ? sizes[i] / whole : 0 }));
 }
 
-/** The coloured bar of what the cost is made of. tipOf: (part, text) → the tooltip of a part. */
-export function costBar(cost, tipOf) {
+/** The coloured bar of what the cost is made of. tipOf: the tooltip of a part. */
+export function costBar(cost: Cost, tipOf: (part: CostPart, text: string) => string) {
   return partShares(cost)
     .map(({ part, share }) => {
       const { name, color } = COST_PART_VIEW[part];
@@ -74,4 +86,5 @@ export function costBar(cost, tipOf) {
     .join("");
 }
 
-export const colorChip = (part) => `<span class="chip" style="background:var(${COST_PART_VIEW[part].color})"></span>`;
+export const colorChip = (part: CostPart) =>
+  `<span class="chip" style="background:var(${COST_PART_VIEW[part].color})"></span>`;

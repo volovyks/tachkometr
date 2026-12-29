@@ -1,4 +1,5 @@
 // Adding a car to the comparison and taking it off, anywhere on the site.
+import type { Car } from "../types.ts";
 import { STORED, writeStored } from "../data/storage.ts";
 import { starredCars, state } from "../store.ts";
 import { countCar } from "./car-events.ts";
@@ -10,9 +11,9 @@ import { onRender, render } from "./view.ts";
 const COLORS = 12; // --c1 … --c12 in tokens.css
 
 /** The colour of a car in the comparison, the same in every chart. */
-export const colorOf = (car) => `var(--c${(starredCars().indexOf(car) % COLORS) + 1})`;
+export const colorOf = (car: Car) => `var(--c${(starredCars().indexOf(car) % COLORS) + 1})`;
 
-export function toggleCar(car) {
+export function toggleCar(car: Car) {
   car.starred = !car.starred;
   render();
   if (!car.starred) return;
@@ -25,9 +26,9 @@ export function toggleCar(car) {
  * A car added or taken off in its card changes the block of chosen cars at the top of the catalog. When that block is above
  * the screen, the models being looked at stay where they were.
  */
-export function toggleKeepingPlace(car) {
-  const rows = () => [...document.querySelectorAll("#restList li.mrow .row")];
-  const topOf = (row) => row.getBoundingClientRect().top;
+export function toggleKeepingPlace(car: Car) {
+  const rows = () => [...document.querySelectorAll<HTMLElement>("#restList li.mrow .row")];
+  const topOf = (row: Element) => row.getBoundingClientRect().top;
   const isScrolled = isTabOpen("browse") && topOf($("restList")) < 0;
   const row = isScrolled && rows().find((other) => other.getBoundingClientRect().bottom > 0);
   if (!row) return toggleCar(car);
@@ -45,7 +46,7 @@ const SWING_TIME = 750; // ms
 const NEEDLE_CENTER = "32 37"; // as in the logo in index.html
 let isSwinging = false;
 
-function angleAt(time) {
+function angleAt(time: number) {
   const position = Math.min(time / SWING_TIME, 1) * (SWING_ANGLES.length - 1);
   const index = Math.min(Math.floor(position), SWING_ANGLES.length - 2);
   const step = position - index;
@@ -57,8 +58,8 @@ export function swingNeedle() {
   if (isSwinging || isCalm()) return;
   isSwinging = true;
   const needle = $("needle");
-  let start = null;
-  const draw = (now) => {
+  let start: number | null = null;
+  const draw = (now: number) => {
     start ??= now;
     if (now - start < SWING_TIME) {
       needle.setAttribute("transform", `rotate(${angleAt(now - start).toFixed(2)} ${NEEDLE_CENTER})`);
@@ -76,12 +77,13 @@ export const popCounter = () => replayAnimation($("tabCount"), "pop");
 
 export function initComparisonCars() {
   onRender(() => {
-    $("tabCount").textContent = starredCars().length || "";
+    $("tabCount").textContent = String(starredCars().length || "");
   });
   document.addEventListener("keydown", (event) => {
+    const target = event.target as HTMLElement;
     // ✕ inside another button is a <span role="button">, so it needs its own answer to the keyboard
-    if (!["Enter", " "].includes(event.key) || !event.target.matches?.("span[data-star]")) return;
+    if (!["Enter", " "].includes(event.key) || !target.matches?.("span[data-star]")) return;
     event.preventDefault();
-    toggleCar(state.cars.find(({ id }) => id === event.target.dataset.star));
+    toggleCar(state.cars.find(({ id }) => id === target.dataset.star)!);
   });
 }

@@ -1,9 +1,16 @@
 // A car drawn as a small silhouette: the body and the size of the class. The colour shows where its yearly cost is among all
 // cars, from green to red. It is a hint, not a rating, so there is no legend.
+import type { Body, Car, Size } from "../types.ts";
 import { countBelow } from "../logic/numbers.ts";
 import { allTotals, costOf } from "../store.ts";
 
-const SHAPES = {
+interface Shape {
+  body: string;
+  windows: string;
+  headlight?: { x: number; y: number };
+}
+
+const SHAPES: Record<Body | "offroad", Shape> = {
   offroad: {
     body: "M2 16V7h5V3h23l5 4h11q2 0 2 2v7z",
     windows: "M8.5 4.3h6.5v3.3H8.5zM16.5 4.3H23v3.3h-6.5zM24.5 4.3h5l3.5 3.3h-8.5z"
@@ -44,14 +51,17 @@ const SHAPES = {
 };
 const HEADLIGHT = { x: 45, y: 11.6 };
 const WHEELS_X = [11, 37];
-const WIDTH = { small: 28, compact: 33, mid: 38, large: 44, offroad: 38 }; // px
+const WIDTH: Record<Size, number> = { small: 28, compact: 33, mid: 38, large: 44, offroad: 38 }; // px
 const HEIGHT_TO_WIDTH = 24 / 50;
 
-const wheel = (x, color) =>
+const wheel = (x: number, color: string) =>
   `<circle cx="${x}" cy="16.2" r="5.3" fill="var(--bg)"/><circle cx="${x}" cy="16.2" r="4" fill="${color}"/><circle cx="${x}" cy="16.2" r="1.5" fill="var(--bg)"/>`;
 
 /** size: "offroad" of a crossover is drawn as an off-roader. */
-export function silhouette({ body, size }, { color = "currentColor", scale = 1 } = {}) {
+export function silhouette(
+  { body, size }: Pick<Car, "body" | "size">,
+  { color = "currentColor", scale = 1 }: { color?: string; scale?: number } = {}
+) {
   const shape = body === "suv" && size === "offroad" ? SHAPES.offroad : SHAPES[body];
   const width = WIDTH[size] * scale;
   const { x, y } = shape.headlight ?? HEADLIGHT;
@@ -73,15 +83,15 @@ const COST_COLORS = [
   [158, 58, 72]
 ];
 
-function costColor(place) {
+function costColor(place: number) {
   const position = place * (COST_COLORS.length - 1);
   const index = Math.min(Math.floor(position), COST_COLORS.length - 2);
-  const mix = (from, i) => Math.round(from + (COST_COLORS[index + 1][i] - from) * (position - index));
+  const mix = (from: number, i: number) => Math.round(from + (COST_COLORS[index + 1][i] - from) * (position - index));
   return `rgb(${COST_COLORS[index].map(mix).join(",")})`;
 }
 
 /** versions: when the icon stands for several versions, the cheapest of them gives the colour. */
-export function carIcon(car, { versions = [car], scale } = {}) {
+export function carIcon(car: Car, { versions = [car], scale }: { versions?: Car[]; scale?: number } = {}) {
   const totals = allTotals();
   const lowest = Math.min(...versions.map((version) => costOf(version).total));
   return silhouette(car, { color: costColor(countBelow(totals, lowest) / (totals.length - 1)), scale });

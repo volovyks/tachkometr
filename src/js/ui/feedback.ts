@@ -1,13 +1,14 @@
 // How the site answers a press and speaks to screen readers. The rules: docs/ux.md.
+import type { Timer } from "./dom.ts";
 
 /** For people who turned motion off, scrolls and animations jump instead of gliding. */
 export const isCalm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-export const scrollStyle = () => (isCalm() ? "auto" : "smooth");
+export const scrollStyle = (): ScrollBehavior => (isCalm() ? "auto" : "smooth");
 
 const PRESS_TIME = 110; // ms; enough to see the pressed row, too short to feel like waiting
 
 /** Shows that a row is pressed, and only then does what it is for: what opens next covers the row. */
-export function pressThen(element, action) {
+export function pressThen(element: HTMLElement, action: () => void) {
   if (element.classList.contains("pressed")) return; // a second tap of the same press
   element.classList.add("pressed");
   setTimeout(() => {
@@ -32,7 +33,7 @@ function liveRegion() {
 }
 
 /** Says the text to screen readers. near: the pressed element; an open dialog hides the rest of the page from them. */
-export function say(text, near) {
+export function say(text: string, near?: Element) {
   const region = document.getElementById(LIVE_REGION_ID) ?? liveRegion();
   const host = near?.closest("dialog") ?? document.body;
   if (region.parentNode !== host) host.append(region);
@@ -45,12 +46,12 @@ export function say(text, near) {
 const CONFIRM_TIME = 2500; // ms
 const BLINK_TIME = 120;
 
-const confirmations = new WeakMap(); // button → { usualHtml, timers }
+const confirmations = new WeakMap<HTMLElement, { usualHtml: string; timers: Timer[] }>(); // by button
 
 /** The button itself says what happened, «✓ Скопійовано», then its label comes back. A second press blinks the answer. */
-export function confirmPress(button, text, label = button) {
+export function confirmPress(button: HTMLElement, text: string, label = button) {
   const isRepeated = confirmations.has(button);
-  const usualHtml = isRepeated ? confirmations.get(button).usualHtml : label.innerHTML;
+  const usualHtml = isRepeated ? confirmations.get(button)!.usualHtml : label.innerHTML;
   cancelConfirmation(button);
   const show = () => {
     label.textContent = `✓ ${text}`;
@@ -70,7 +71,7 @@ export function confirmPress(button, text, label = button) {
 }
 
 /** Forgets the answer without bringing the label back: for a button that is drawn anew. */
-export function cancelConfirmation(button) {
+export function cancelConfirmation(button: HTMLElement) {
   confirmations.get(button)?.timers.forEach(clearTimeout);
   confirmations.delete(button);
   button.classList.remove("done");

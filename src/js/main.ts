@@ -20,7 +20,7 @@ import { initTour, offerTour } from "./ui/tour/tour.ts";
 import { startRendering } from "./ui/view.ts";
 
 function initLogo() {
-  document.querySelector(".brand-home").addEventListener("click", (event) => {
+  document.querySelector(".brand-home")!.addEventListener("click", (event) => {
     event.preventDefault();
     if (isCardOpen()) closeCard();
     openTab("browse");

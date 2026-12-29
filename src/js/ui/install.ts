@@ -3,6 +3,20 @@ import { readStored, STORED, writeStored } from "../data/storage.ts";
 import { countEvent } from "./analytics.ts";
 import { $ } from "./dom.ts";
 
+/** Chrome's own dialog; the standard library does not know it. */
+interface InstallOffer extends Event {
+  prompt: () => void;
+}
+declare global {
+  interface WindowEventMap {
+    beforeinstallprompt: InstallOffer;
+  }
+  interface Navigator {
+    /** Safari on iPhone and iPad. */
+    standalone?: boolean;
+  }
+}
+
 const { userAgent, platform, maxTouchPoints } = navigator;
 // an iPad calls itself a Mac, but no Mac has a touch screen
 const isApple = /iPhone|iPad|iPod/.test(userAgent) || (platform === "MacIntel" && maxTouchPoints > 1);
@@ -10,17 +24,17 @@ const isAndroidFirefox = /Android/.test(userAgent) && /Firefox\//.test(userAgent
 const isInstalled = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 
 const hint = $("installHint");
-const buttons = document.querySelectorAll("[data-install]");
+const buttons = document.querySelectorAll<HTMLElement>("[data-install]");
 
-let browserOffer = null; // Chrome's own dialog, kept until the button is pressed
-let hintOpener = null;
+let browserOffer: InstallOffer | null = null; // kept until the button is pressed
+let hintOpener: HTMLElement | null = null;
 
-function showButtons(isShown) {
+function showButtons(isShown: boolean) {
   for (const button of buttons) button.hidden = !isShown;
   document.body.classList.toggle("caninstall", isShown); // makes room next to the logo on phones
 }
 
-function showHint(isShown) {
+function showHint(isShown: boolean) {
   hint.hidden = !isShown;
   for (const button of buttons) button.setAttribute("aria-expanded", String(isShown));
 }
@@ -41,12 +55,12 @@ const SHARE_IN_DOTS_FROM = 26;
 const SHARE_IN_MENU_FROM = 27;
 
 function showWhereShareIs() {
-  const version = safariVersion();
+  const version = safariVersion() ?? 0;
   if (version >= SHARE_IN_MENU_FROM) $("instIos27").hidden = false;
   else if (version >= SHARE_IN_DOTS_FROM) $("instIos26").hidden = false;
 }
 
-function pressInstall(button) {
+function pressInstall(button: HTMLElement) {
   if (browserOffer) {
     browserOffer.prompt();
     browserOffer = null;
@@ -54,17 +68,18 @@ function pressInstall(button) {
     return;
   }
   hintOpener = button;
-  showHint(hint.hidden);
+  showHint(Boolean(hint.hidden));
 }
 
 function initHint() {
   for (const button of buttons) button.addEventListener("click", () => pressInstall(button));
-  hint.querySelector(".insthx").addEventListener("click", closeHint);
+  hint.querySelector(".insthx")!.addEventListener("click", closeHint);
   document.addEventListener("keydown", ({ key }) => {
     if (key === "Escape" && !hint.hidden) closeHint();
   });
   document.addEventListener("click", ({ target }) => {
-    if (!hint.hidden && !hint.contains(target) && !target.closest("[data-install]")) showHint(false);
+    if (!hint.hidden && !hint.contains(target as Element) && !(target as Element).closest("[data-install]"))
+      showHint(false);
   });
 }
 

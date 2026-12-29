@@ -1,8 +1,9 @@
 // «Профіль характеристик»: a ray per characteristic; the farther from the centre, the better the car is among all cars.
-import { PROFILE_AXES, profileScale } from "../../logic/profile.ts";
+import type { Car } from "../../types.ts";
+import { type AxisKey, type Profile, PROFILE_AXES, profileScale } from "../../logic/profile.ts";
 import { minBy } from "../../logic/numbers.ts";
 import { carById, costOf, starredCars, state } from "../../store.ts";
-import { describeOnHover, initChartHover } from "../chart-tooltip.ts";
+import { describeOnHover, initChartHover, type Point } from "../chart-tooltip.ts";
 import { colorOf } from "../comparison-cars.ts";
 import { $, onPress } from "../dom.ts";
 import { money, periodMoney, perPeriodText } from "../money.ts";
@@ -10,7 +11,7 @@ import { fullName } from "../names.ts";
 import { comparisonOrder } from "../sort.ts";
 import { escapeHtml, plainNumber } from "../text.ts";
 
-const AXIS_VIEW = {
+const AXIS_VIEW: Record<AxisKey, { name: string; textOf: (value: number) => string }> = {
   power: { name: "Потужність", textOf: (hp) => `${hp} к.с.` },
   acceleration: { name: "Розгін", textOf: (seconds) => `${plainNumber(seconds)} с до 100 км/год` },
   economy: {
@@ -39,20 +40,41 @@ const LABEL_GAP = 14;
 const TOUCH_RADIUS = 28; // px
 const UPRIGHT = 0.2; // a ray this close to the vertical has its label in the middle
 
-let chosenIds = null; // on the big chart; null: the first cars of the list
+let chosenIds: string[] | null = null; // on the big chart; null: the first cars of the list
 
-const percent = (score) => `${Math.round(score * 100)}%`;
+interface Circle {
+  x: number;
+  y: number;
+  radius: number;
+}
+type Axis = (typeof AXES)[number];
+interface ProfileView {
+  car: Car;
+  color: string;
+  scores: Profile;
+}
+interface Dot {
+  x: number;
+  y: number;
+  axis: Axis;
+  profile: ProfileView;
+  value: number;
+  score: number;
+}
 
-function pointAt({ x, y, radius }, { angle }, score) {
+const percent = (score: number) => `${Math.round(score * 100)}%`;
+
+function pointAt({ x, y, radius }: Circle, { angle }: Axis, score: number) {
   const distance = radius * (CENTRE + (1 - CENTRE) * score);
   return { x: x + distance * Math.cos(angle), y: y + distance * Math.sin(angle) };
 }
 
-const pointsText = (points) => points.map(({ x, y }) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+const pointsText = (points: { x: number; y: number }[]) =>
+  points.map(({ x, y }) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
 
 // ---- drawing ----
 
-function webSvg(chart) {
+function webSvg(chart: Circle) {
   const rings = RINGS.map((ring) => {
     const points = pointsText(AXES.map((axis) => pointAt(chart, axis, ring)));
     const dashes = ring === MIDDLE_RING ? ' stroke-dasharray="3 3"' : "";
@@ -65,7 +87,7 @@ function webSvg(chart) {
   return [...rings, ...rays].join("");
 }
 
-function labelsSvg(chart) {
+function labelsSvg(chart: Circle) {
   const names = AXES.map((axis) => {
     const { x, y } = pointAt({ ...chart, radius: chart.radius + LABEL_GAP }, axis, 1);
     const side = Math.cos(axis.angle);
@@ -78,18 +100,18 @@ function labelsSvg(chart) {
 
 const SHAPE_OPACITY = { big: 0.12, small: 0.18 }; // several shapes overlap on the big chart
 
-function shapeSvg(chart, { color, scores }, opacity) {
+function shapeSvg(chart: Circle, { color, scores }: ProfileView, opacity: number) {
   const points = AXES.map((axis) => pointAt(chart, axis, scores[axis.key].score ?? 0));
   return `<polygon points="${pointsText(points)}" fill="${color}" fill-opacity="${opacity}" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>`;
 }
 
-function drawBigChart(profiles) {
-  const svg = $("radarBig");
+function drawBigChart(profiles: ProfileView[]) {
+  const svg = $<SVGSVGElement>("radarBig");
   const isNarrow = (svg.getBoundingClientRect().width || BIG.width) < NARROW_CHART;
   const chart = { ...BIG, radius: isNarrow ? BIG.narrowRadius : BIG.radius };
-  const dots = profiles.flatMap((profile) =>
+  const dots: Dot[] = profiles.flatMap((profile) =>
     AXES.filter(({ key }) => profile.scores[key].score !== null).map((axis) => {
-      const { value, score } = profile.scores[axis.key];
+      const { value, score } = profile.scores[axis.key] as { value: number; score: number };
       return { ...pointAt(chart, axis, score), axis, profile, value, score };
     })
   );
@@ -108,8 +130,8 @@ function drawBigChart(profiles) {
   describeOnHover(svg, (point) => describeDot(dots, point));
 }
 
-function describeDot(dots, point) {
-  const distance = (dot) => Math.hypot(dot.x - point.x, dot.y - point.y);
+function describeDot(dots: Dot[], point: Point) {
+  const distance = (dot: Dot) => Math.hypot(dot.x - point.x, dot.y - point.y);
   if (!dots.length) return null;
   const dot = minBy(dots, distance);
   if (distance(dot) > TOUCH_RADIUS * Math.max(1, point.pixel)) return null;
@@ -122,15 +144,15 @@ function describeDot(dots, point) {
   };
 }
 
-function legendRow({ car, color, scores }) {
+function legendRow({ car, color, scores }: ProfileView) {
   const missing = AXES.filter(({ key }) => scores[key].score === null).map(({ name }) => name.toLowerCase());
   const note = missing.length ? ` <span class="muted">(немає даних: ${missing.join(", ")})</span>` : "";
   return `<li><span class="chip round" style="background:${color}"></span><span>${escapeHtml(fullName(car))}${note}</span></li>`;
 }
 
-function smallProfile(profile, isShown) {
+function smallProfile(profile: ProfileView, isShown: boolean) {
   const { car, scores } = profile;
-  const scoreText = ({ score }) => (score === null ? "немає даних" : percent(score));
+  const scoreText = ({ score }: { score: number | null }) => (score === null ? "немає даних" : percent(score));
   const title = [fullName(car), ...AXES.map(({ key, name }) => `${name}: ${scoreText(scores[key])}`)].join("\n");
   return (
     `<button type="button" data-radar="${escapeHtml(car.id)}" aria-pressed="${isShown}" title="${escapeHtml(title)}">` +
@@ -143,13 +165,13 @@ function smallProfile(profile, isShown) {
 
 /** The cars on the big chart, in the order they were added. */
 function chosenCars() {
-  const chosen = chosenIds?.map(carById).filter(({ starred }) => starred);
-  if (chosen?.length || chosenIds?.length === 0) return chosen;
+  const chosen = chosenIds?.map((id) => carById(id)!).filter(({ starred }) => starred);
+  if (chosen?.length || chosenIds?.length === 0) return chosen!;
   return starredCars().sort(comparisonOrder()).slice(0, MOST_SHOWN);
 }
 
-function toggleProfile(button) {
-  const car = carById(button.dataset.radar);
+function toggleProfile(button: HTMLElement) {
+  const car = carById(button.dataset.radar!)!;
   const cars = chosenCars();
   const next = cars.includes(car) ? cars.filter((other) => other !== car) : [...cars, car].slice(-MOST_SHOWN);
   chosenIds = next.map(({ id }) => id);
@@ -162,7 +184,7 @@ export function forgetProfiles() {
 
 export function drawProfiles() {
   const scoresOf = profileScale(state.cars, costOf);
-  const profileOf = (car) => ({ car, color: colorOf(car), scores: scoresOf(car) });
+  const profileOf = (car: Car): ProfileView => ({ car, color: colorOf(car), scores: scoresOf(car) });
   const chosen = chosenCars();
   const shown = chosen.map(profileOf);
   drawBigChart(shown);
@@ -175,6 +197,6 @@ export function drawProfiles() {
 }
 
 export function initProfileChart() {
-  initChartHover($("radarBig"));
+  initChartHover($<SVGSVGElement>("radarBig"));
   onPress("[data-radar]", toggleProfile);
 }

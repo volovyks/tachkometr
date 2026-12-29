@@ -1,10 +1,13 @@
 // The orders of the catalog and the comparison: see SORTS in store.ts.
-import { costOf, popularityOf, state } from "../store.ts";
+import type { Car } from "../types.ts";
+import { costOf, popularityOf, type Sort, state } from "../store.ts";
 import { fullName } from "./names.ts";
 
-const byTotal = (a, b) => costOf(a).total - costOf(b).total;
+type Order = (a: Car, b: Car) => number;
 
-const COMPARE = {
+const byTotal: Order = (a, b) => costOf(a).total - costOf(b).total;
+
+const COMPARE: Record<Sort, Order> = {
   pop: (a, b) => popularityOf(b) - popularityOf(a) || byTotal(a, b),
   total: byTotal,
   value: (a, b) => a.price - b.price,

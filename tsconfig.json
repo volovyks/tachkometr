@@ -2,7 +2,7 @@
 // Node runs the same .ts files directly in the tests and the page builders, so only syntax that can be erased is allowed.
 {
   "compilerOptions": {
-    "strict": false,
+    "strict": true,
     "target": "es2022",
     "module": "esnext",
     "moduleResolution": "bundler",

@@ -1,5 +1,6 @@
 // «Як ми рахуємо»: the explanation of the calculation. It opens as a screen of its own over «Налаштування»; Back closes it,
 // and when it was opened from a card, brings the card back.
+import type { Car } from "../types.ts";
 import { carById, state } from "../store.ts";
 import { countEvent } from "./analytics.ts";
 import { isCardOpen, leaveCard, openCard } from "./card/card.ts";
@@ -7,23 +8,28 @@ import { $, onPress, replayAnimation } from "./dom.ts";
 import { scrollStyle } from "./feedback.ts";
 import { closeHelp } from "./help.ts";
 import { addStep, currentStep, isCardStep, replaceAddress, replaceStep, STEP } from "./history-steps.ts";
-import { currentTab, onOpenTabPress, openTab } from "./tabs.ts";
+import { currentTab, onOpenTabPress, openTab, type Tab } from "./tabs.ts";
 import { escapeHtml } from "./text.ts";
 
 const ADDRESS = /^#how-([a-z]+)$/;
 const LAYOUT_DELAY = 30; // ms; the opened section needs a moment to get its place on the page
 
-const how = $("how");
-let cardBefore = null; // { car, tab }: the card the explanation was opened from
+interface Card {
+  car: Car;
+  tab: Tab;
+}
+
+const how = $<HTMLDetailsElement>("how");
+let cardBefore: Card | null = null; // the card the explanation was opened from
 
 export const sectionOfAddress = () => location.hash.match(ADDRESS)?.[1];
 
-function setCardBefore(card) {
+function setCardBefore(card: Card | null) {
   cardBefore = card;
-  how.querySelector(".howback").lastChild.textContent = card ? "До авто" : "Налаштування";
+  how.querySelector(".howback")!.lastChild!.textContent = card ? "До авто" : "Налаштування";
 }
 
-function showSection(section) {
+function showSection(section: string) {
   const target = $(`how-${section}`) ?? how;
   setTimeout(() => {
     target.scrollIntoView({ block: "center", behavior: scrollStyle() });
@@ -31,9 +37,9 @@ function showSection(section) {
   }, LAYOUT_DELAY);
 }
 
-export function openHow(section) {
+export function openHow(section: string) {
   const address = `#how-${section}`;
-  const card = isCardOpen() ? { car: carById(state.carId), tab: currentTab() } : null;
+  const card = isCardOpen() ? { car: carById(state.carId)!, tab: currentTab() } : null;
   closeHelp();
   if (card) leaveCard(); // its history step stays: Back returns to it
   openTab("settings");
@@ -83,8 +89,8 @@ function followBack() {
 
 /** A list of the topics on top, so that a phone reader can jump instead of scrolling nine screens. */
 function fillContents() {
-  const link = (paragraph) => {
-    const name = paragraph.querySelector("strong").textContent.replace(/[.:]\s*$/, "");
+  const link = (paragraph: Element) => {
+    const name = paragraph.querySelector("strong")!.textContent.replace(/[.:]\s*$/, "");
     return `<a href="#${paragraph.id}" data-how-jump="${paragraph.id}">${escapeHtml(name)}</a>`;
   };
   $("howToc").innerHTML = [...document.querySelectorAll("#how > p[id^='how-']")].map(link).join("");
@@ -93,17 +99,17 @@ function fillContents() {
 export function initHow() {
   fillContents();
   how.addEventListener("toggle", followToggle);
-  how.querySelector("summary").addEventListener("click", () => {
+  how.querySelector("summary")!.addEventListener("click", () => {
     if (!how.open) countEvent("how/open", "Як ми рахуємо");
   });
   window.addEventListener("popstate", followBack);
   onOpenTabPress("settings", closeHow);
   onPress("[data-howlink]", (link, event) => {
     event.preventDefault();
-    openHow(link.dataset.howlink);
+    openHow(link.dataset.howlink!);
   });
   onPress("[data-how-jump]", (link, event) => {
     event.preventDefault();
-    $(link.dataset.howJump).scrollIntoView({ block: "start", behavior: scrollStyle() });
+    $(link.dataset.howJump!).scrollIntoView({ block: "start", behavior: scrollStyle() });
   });
 }

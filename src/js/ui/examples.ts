@@ -10,6 +10,7 @@ import {
   SERVICE,
   SERVICE_PRICE,
   servicingByMileage,
+  type Terms,
   TYRE_LIFE_KM,
   TYRE_LIFE_YEARS,
   TYRES
@@ -22,9 +23,11 @@ import { dayText, formatNumber, monthText, plainNumber, yearsText } from "./text
 const EXAMPLE_YEAR_COST = 4000; // «$4 000 на рік ≈ $333 на місяць»
 const PARKED = { mileage: 0 };
 
-const percent = (share) => String(Math.round(share * 100));
+type Example = ReturnType<typeof exampleCosts>;
 
-function drivingTexts({ km, usualKm, years, mileage, mileageLossPct }) {
+const percent = (share: number) => String(Math.round(share * 100));
+
+function drivingTexts({ km, usualKm, years, mileage, mileageLossPct }: Terms) {
   return {
     km: formatNumber(km),
     usualKm: formatNumber(usualKm),
@@ -39,7 +42,7 @@ function drivingTexts({ km, usualKm, years, mileage, mileageLossPct }) {
   };
 }
 
-function energyTexts(current, example) {
+function energyTexts(current: Terms, example: Example) {
   return {
     fuelPrice: money(current.fuelPrice, 2),
     fuelUse: plainNumber(example.fuelUse),
@@ -60,7 +63,7 @@ function energyTexts(current, example) {
   };
 }
 
-function upkeepTexts(current, example) {
+function upkeepTexts(current: Terms, example: Example) {
   const dealer = SERVICE_PRICE[SERVICE.dealer];
   const self = SERVICE_PRICE[SERVICE.self];
   return {
@@ -83,7 +86,7 @@ function upkeepTexts(current, example) {
   };
 }
 
-function feesTexts({ osagoUah, cascoMini, cascoFullPct, parkMonth }) {
+function feesTexts({ osagoUah, cascoMini, cascoFullPct, parkMonth }: Terms) {
   return {
     insurance1600: formatNumber(osagoUah.uptoCc1600),
     insurance2000: formatNumber(osagoUah.uptoCc2000),
@@ -98,7 +101,7 @@ function feesTexts({ osagoUah, cascoMini, cascoFullPct, parkMonth }) {
   };
 }
 
-function valueTexts(current, example) {
+function valueTexts(current: Terms, example: Example) {
   const levy = current.pensionLevyPct;
   return {
     price: money(example.price),
@@ -118,7 +121,7 @@ function valueTexts(current, example) {
   };
 }
 
-export function exampleTexts() {
+export function exampleTexts(): Record<string, string> {
   const current = terms();
   const example = exampleCosts(current);
   return {

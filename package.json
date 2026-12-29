@@ -5,7 +5,7 @@
   "description": "Build and checks of TachkoMetr. Nothing from here reaches the browser: the site has no dependencies.",
   "scripts": {
     "build": "python3 scripts/build_site.py",
-    "typecheck": "tsc --project tsconfig.strict.json",
+    "typecheck": "tsc --noEmit",
     "test": "npm run build && node --test \"tests/*.test.js\" && playwright test -c tests/ui",
     "test:calc": "npm run build && node --test \"tests/*.test.js\"",
     "test:ui": "npm run build && playwright test -c tests/ui --project=desktop --project=phone --project=iphone",

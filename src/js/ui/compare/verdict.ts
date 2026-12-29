@@ -1,4 +1,5 @@
 // The comparison in one or two sentences, for the picture and the message that «Поділитися» sends.
+import type { Car } from "../../types.ts";
 import { compareCosts } from "../../logic/comparison.ts";
 import { costOf, terms } from "../../store.ts";
 import { COST_PART_VIEW } from "../cost-parts.ts";
@@ -6,8 +7,8 @@ import { money, periodMoney, perPeriodText, shortMoney } from "../money.ts";
 import { shortestNames } from "../names.ts";
 import { yearsText } from "../text.ts";
 
-/** { title, details, isTie } or null for fewer than two cars. */
-export function verdictText(cars) {
+/** Null for fewer than two cars. */
+export function verdictText(cars: Car[]) {
   const verdict = compareCosts(cars, costOf);
   if (!verdict) return null;
   const { cheapest, next, difference, isTie, saving, loss, extraPrice } = verdict;
@@ -18,7 +19,7 @@ export function verdictText(cars) {
     return { title, details: "", isTie };
   }
   const { years } = terms();
-  const reasons = [];
+  const reasons: string[] = [];
   if (saving)
     reasons.push(
       `Найбільше економить ${COST_PART_VIEW[saving.part].where}: ${periodMoney(saving.amount)} ${perPeriodText()}`
@@ -33,3 +34,5 @@ export function verdictText(cars) {
     isTie
   };
 }
+
+export type Verdict = NonNullable<ReturnType<typeof verdictText>>;

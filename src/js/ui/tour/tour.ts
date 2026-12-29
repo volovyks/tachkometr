@@ -14,25 +14,17 @@ import { $ } from "../dom.ts";
 import { currentTab, openTab } from "../tabs.ts";
 import { render, saveNow } from "../view.ts";
 import { tourMode } from "./mode.ts";
-import { FIRST_SCREEN, LAST_SCREEN, SCREENS, STEP_COUNT } from "./screens.ts";
+import { FIRST_SCREEN, LAST_SCREEN, type ScreenKey, SCREENS, STEP_COUNT, type Tour } from "./screens.ts";
 import { drawSpotlight, forgetSpotlight } from "./spotlight.ts";
 
 const START_DELAY = 350; // ms after the catalog is drawn
 
-/**
- * null while there is no tour.
- *   layer     the element over the page
- *   screen    the key in SCREENS; null is the welcome
- *   picks     the two cars: { car, isExample }; an example was chosen by the tour
- *   isOwnSearch, isOwnChange   the visitor types a car's name, sets the years or the mileage
- *   start     { years, km, totals }: before the settings were changed
- *   before    what to bring back at the end
- */
-let tour = null;
+/** Null while there is no tour: startTour(), endTour() and watch() ask, the rest runs only during one. */
+let tour: Tour = null!;
 
 // ---- start and end ----
 
-function takeBack({ keepsExamples }) {
+function takeBack({ keepsExamples }: { keepsExamples: boolean }) {
   const { picks, start, isOwnChange, before } = tour;
   if (!keepsExamples) for (const { car, isExample } of picks) if (isExample) car.starred = false;
   if (start && !isOwnChange) changeSettings({ years: start.years, km: start.km });
@@ -43,7 +35,7 @@ function takeBack({ keepsExamples }) {
 }
 
 /** The page is closed or reloaded halfway: the examples must not be saved as the visitor's own. */
-function leavePage({ persisted }) {
+function leavePage({ persisted }: PageTransitionEvent) {
   if (persisted) return endTour(); // the browser keeps the page for Back: it must not come back half-undone
   takeBack({ keepsExamples: false });
   saveNow();
@@ -51,14 +43,14 @@ function leavePage({ persisted }) {
 
 export function endTour({ keepsExamples = false } = {}) {
   if (!tour) return;
-  cancelAnimationFrame(tour.frame);
+  cancelAnimationFrame(tour.frame!);
   clearTimeout(tour.timer);
   document.removeEventListener("keydown", pressKey, true);
   window.removeEventListener("pagehide", leavePage);
   if (isCardOpen()) closeCard();
   tour.layer.remove();
   takeBack({ keepsExamples });
-  tour = null;
+  tour = null!;
   Object.assign(tourMode, { isOn: false, isExample: false });
   writeStored(STORED.tour, "1");
   render();
@@ -102,22 +94,22 @@ export function offerTour() {
     if (readStored(STORED.tour)) return;
     if (starredCars().length)
       writeStored(STORED.tour, "1"); // a returning visitor already knows the way
-    else if (!isCardOpen() && !$("how").open) startTour();
+    else if (!isCardOpen() && !$<HTMLDetailsElement>("how").open) startTour();
   }, START_DELAY);
 }
 
 // ---- screens ----
 
 function showWelcome() {
-  const logo = document.querySelector(".brand .logo").outerHTML.replace(' class="logo"', "");
+  const logo = document.querySelector(".brand .logo")!.outerHTML.replace(' class="logo"', "");
   tour.layer.innerHTML =
     `<div class="tour-dim"></div><div class="tour-hi">${logo}<h2 id="tourT">Вітаємо в Тачко<b>Метрі</b>!</h2>` +
     '<p id="tourD">Тут видно, скільки авто коштує насправді: не лише покупка, а й пальне, сервіс і знецінення. Знайдімо два авто й порівняймо їх.</p>' +
     '<button type="button" class="tour-go" data-tour="next">Спробувати →</button><button type="button" class="tour-skip" data-tour="skip">Пропустити</button></div>';
-  tour.layer.querySelector(".tour-go").focus();
+  tour.layer.querySelector<HTMLElement>(".tour-go")!.focus();
 }
 
-function tipHtml(screen, text) {
+function tipHtml(screen: ScreenKey, text: string) {
   const { step, title } = SCREENS[screen];
   const isLast = screen === LAST_SCREEN;
   const bars = Array.from({ length: STEP_COUNT }, (_, i) => `<i${i < step ? ' class="on"' : ""}></i>`);
@@ -136,7 +128,7 @@ function tipHtml(screen, text) {
 }
 
 /** isReturn: a card was closed without adding the car, so the same search goes on instead of a new one. */
-function showScreen(screen, { isReturn = false } = {}) {
+function showScreen(screen: ScreenKey, { isReturn = false } = {}) {
   const { layer } = tour;
   tour.screen = screen;
   layer.classList.remove("wait");
@@ -148,7 +140,7 @@ function showScreen(screen, { isReturn = false } = {}) {
   layer.innerHTML = tipHtml(screen, tour.text);
   forgetSpotlight();
   drawSpotlight(layer, SCREENS[screen].targets(tour));
-  layer.querySelector(".tour-go").focus({ preventScroll: true });
+  layer.querySelector<HTMLElement>(".tour-go")!.focus({ preventScroll: true });
 }
 
 /** On every frame: the visitor may get ahead on their own (open the car, press a number), and the tour follows. */
@@ -160,7 +152,7 @@ function watch() {
     if (reached) showScreen(reached, { isReturn: SCREENS[reached].step === screen.step });
     else {
       const text = screen.text(tour);
-      if (text !== tour.text) tour.layer.querySelector("#tourD").innerHTML = text;
+      if (text !== tour.text) tour.layer.querySelector("#tourD")!.innerHTML = text;
       tour.text = text;
     }
     drawSpotlight(tour.layer, SCREENS[tour.screen].targets(tour));
@@ -176,12 +168,12 @@ function goOn() {
   if (isWaiting()) return;
   if (!tour.screen) return showScreen(FIRST_SCREEN);
   if (tour.screen === LAST_SCREEN) return endTour({ keepsExamples: true });
-  const next = SCREENS[tour.screen].next(tour);
+  const next = SCREENS[tour.screen].next!(tour);
   if (next) showScreen(next);
 }
 
 /** Forgets the car of search `index` and takes it off, unless it was in the comparison before the tour. */
-function dropPicks(index) {
+function dropPicks(index: number) {
   for (const { car } of tour.picks.splice(index)) car.starred = tour.before.starred.includes(car);
   render();
 }
@@ -192,10 +184,10 @@ function goBack() {
   if (isCardOpen()) closeCard();
   if (dropsFrom !== undefined) dropPicks(dropsFrom);
   if (dropsChange) {
-    changeSettings({ years: tour.start.years, km: tour.start.km });
+    changeSettings({ years: tour.start!.years, km: tour.start!.km });
     render();
   }
-  showScreen(back);
+  showScreen(back!);
 }
 
 const isSearching = () => Boolean(tour.screen && SCREENS[tour.screen].isSearch);
@@ -209,17 +201,17 @@ function searchOwn() {
   render();
 }
 
-function moveFocus(isBackwards) {
-  const stops = [...tour.layer.querySelectorAll("button")];
+function moveFocus(isBackwards: boolean) {
+  const stops = [...tour.layer.querySelectorAll<HTMLElement>("button")];
   if (isSearching()) stops.push($("q")); // the lit-up field is part of the round
   const step = isBackwards ? stops.length - 1 : 1;
-  stops[(stops.indexOf(document.activeElement) + step) % stops.length].focus();
+  stops[(stops.indexOf(document.activeElement as HTMLElement) + step) % stops.length].focus();
 }
 
-function pressKey(event) {
+function pressKey(event: KeyboardEvent) {
   const { key, target, shiftKey } = event;
   const isTyping = target === $("q");
-  const actions = {
+  const actions: Record<string, false | (() => void)> = {
     Escape: () => endTour(),
     Tab: () => moveFocus(shiftKey),
     Enter: isTyping && goOn,
@@ -234,17 +226,20 @@ function pressKey(event) {
 }
 
 /** What is under the tour's layer at the pointer. */
-function elementUnder({ clientX, clientY }) {
+function elementUnder({ clientX, clientY }: MouseEvent) {
   tour.layer.style.pointerEvents = "none";
-  const element = document.elementFromPoint(clientX, clientY);
+  const element = document.elementFromPoint(clientX, clientY)!;
   tour.layer.style.pointerEvents = "";
   return element;
 }
 
-function pressLayer(event) {
-  const action = event.target.closest("[data-tour]")?.dataset.tour;
-  if (action) return { skip: endTour, back: goBack, next: goOn }[action]();
-  if (!tour.screen || isWaiting() || event.target.closest(".tour-tip")) return;
+function pressLayer(event: MouseEvent) {
+  const target = event.target as Element;
+  const action = target.closest<HTMLElement>("[data-tour]")?.dataset.tour;
+  if (action === "skip") return endTour();
+  if (action === "back") return goBack();
+  if (action === "next") return goOn();
+  if (!tour.screen || isWaiting() || target.closest(".tour-tip")) return;
   const pressed = elementUnder(event);
   const { targets, pressTarget } = SCREENS[tour.screen];
   const isLit = targets(tour).some((group) => group.some((element) => element?.contains(pressed)));
