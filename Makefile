@@ -31,11 +31,11 @@ check: build
 	python3 scripts/validate_data.py
 	python3 scripts/build_cars.py --check
 	python3 scripts/build_site_data.py --check
-	node --test "tests/*.test.js"
+	node --test "tests/*.test.ts"
 	@$(MAKE) --no-print-directory lint
 
 test: build
-	node --test "tests/*.test.js"
+	node --test "tests/*.test.ts"
 
 ui: $(NODE_MODULES)
 	npm run test:ui
@@ -49,4 +49,4 @@ format:
 	npx --yes prettier@3.10.3 --write .
 
 rating: build
-	node scripts/build_rating.js
+	node scripts/build_rating.ts

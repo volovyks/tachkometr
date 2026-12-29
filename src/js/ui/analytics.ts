@@ -12,7 +12,7 @@ const SCRIPT = {
   async: true
 };
 
-interface Visit {
+export interface Visit {
   path: string;
   title?: string;
   event?: boolean;

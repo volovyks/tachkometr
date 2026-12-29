@@ -23,7 +23,7 @@ def main():
         sys.exit("The TypeScript compiler is not installed: run npm ci")
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(SITE, OUT)
-    subprocess.run(["node", COMPILER, "--project", ROOT / "tsconfig.json", "--noCheck"], check=True)
+    subprocess.run(["node", COMPILER, "--project", ROOT / "tsconfig.build.json", "--noCheck"], check=True)
     stamp(OUT)
     print(f"{OUT.name}/: built")
 

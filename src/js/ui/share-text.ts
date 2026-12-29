@@ -5,7 +5,7 @@ import { headlineMoney, perPeriodText } from "./money.ts";
 import { fullName } from "./names.ts";
 import { formatNumber, yearsText } from "./text.ts";
 
-/** The sum is the same as on the model page the link opens (scripts/build_model_pages.js). */
+/** The sum is the same as on the model page the link opens (scripts/build_model_pages.ts). */
 export function shareCarText(car: Car) {
   const { km, years } = state.settings;
   const sum = `≈${headlineMoney(costOf(car).total)} ${perPeriodText()}`;

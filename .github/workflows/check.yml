@@ -15,7 +15,7 @@ concurrency:
 env:
   SKIP: |
     tests/ui/**
-    tests/ui/playwright.config.js
+    tests/ui/playwright.config.ts
     **.md
     docs/**
     site/fonts/**
@@ -64,7 +64,7 @@ jobs:
       - name: site/cars.csv matches data/catalog/
         run: python3 scripts/build_cars.py --check
       - name: Calculation
-        run: node --test --test-reporter=spec "tests/*.test.js"
+        run: node --test --test-reporter=spec "tests/*.test.ts"
       - name: Script lint (ruff, settings in scripts/ruff.toml)
         run: pipx run ruff==0.16.9 check scripts
       - name: Script formatting (ruff format)

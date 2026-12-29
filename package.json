@@ -5,11 +5,11 @@
   "description": "Build and checks of TachkoMetr. Nothing from here reaches the browser: the site has no dependencies.",
   "scripts": {
     "build": "python3 scripts/build_site.py",
-    "typecheck": "tsc --noEmit",
-    "test": "npm run build && node --test \"tests/*.test.js\" && playwright test -c tests/ui",
-    "test:calc": "npm run build && node --test \"tests/*.test.js\"",
+    "typecheck": "tsc && tsc -p tsconfig.build.json --noEmit",
+    "test": "npm run build && node --test \"tests/*.test.ts\" && playwright test -c tests/ui",
+    "test:calc": "npm run build && node --test \"tests/*.test.ts\"",
     "test:ui": "npm run build && playwright test -c tests/ui --project=desktop --project=phone --project=iphone",
-    "test:entry": "npm run build && playwright test -c tests/ui onboarding.spec.js --project=desktop --project=phone",
+    "test:entry": "npm run build && playwright test -c tests/ui onboarding.spec.ts --project=desktop --project=phone",
     "report": "playwright show-report tests/ui/report",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

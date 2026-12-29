@@ -18,10 +18,10 @@ env:
     scripts/**
     !scripts/build_site.py
     !scripts/stamp_assets.py
-    !scripts/build_model_pages.js
+    !scripts/build_model_pages.ts
     !scripts/lib/**
     data/**
-    tests/*.test.js
+    tests/*.test.ts
     tests/lib/**
     tests/fixtures/**
     **.md

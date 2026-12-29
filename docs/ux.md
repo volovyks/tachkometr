@@ -57,7 +57,7 @@ Rules for every button, dialog and message. If a rule gets in the way, change it
 
 ## Entry flows
 
-What a person sees first. `tests/ui/onboarding.spec.js` checks every row by its number: `npm run test:entry`.
+What a person sees first. `tests/ui/onboarding.spec.ts` checks every row by its number: `npm run test:entry`.
 
 | # | How they arrive | First screen | Tour |
 |---|---|---|---|

@@ -8,7 +8,7 @@ Whatever is not given stays the same in hryvnias (only converted at the new rate
   python3 scripts/set_prices.py --date 2027-01-15 --nbu          # rates from the NBU API for that date
   python3 scripts/set_prices.py --show                            # only show the current values in hryvnias
 
-After running: check `git diff site/defaults.json`, run `node --test "tests/*.test.js"`, commit.
+After running: check `git diff site/defaults.json`, run `node --test "tests/*.test.ts"`, commit.
 """
 
 import argparse
@@ -77,7 +77,7 @@ def main():
     site_defaults.convert_prices(defaults)
     site_defaults.save(defaults)
     print(defaults["pricesNote"])
-    print("Saved to site/defaults.json. Check: git diff site/defaults.json && node --test 'tests/*.test.js'")
+    print("Saved to site/defaults.json. Check: git diff site/defaults.json && node --test 'tests/*.test.ts'")
 
 
 if __name__ == "__main__":

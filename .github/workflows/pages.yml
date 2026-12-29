@@ -58,7 +58,7 @@ jobs:
       # and the previous version of the site (with these pages) stays up, not a site with a 404 on every shared link.
       - name: Model pages and sitemap.xml
         id: pages
-        run: node scripts/build_model_pages.js --out _site
+        run: node scripts/build_model_pages.ts --out _site
       # Preview pictures (940 PNGs, ≈ 30 s in Playwright) are drawn only when the data or the scripts changed, otherwise taken from the cache.
       - name: Preview pictures from the cache
         id: og
@@ -66,7 +66,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: og-cache
-          key: og-${{ hashFiles('site/cars.csv', 'site/defaults.json', 'site/css/tokens.css', 'src/js/**', 'scripts/lib/**', 'scripts/build_model_pages.js', 'scripts/render_og_images.js') }}
+          key: og-${{ hashFiles('site/cars.csv', 'site/defaults.json', 'site/css/tokens.css', 'src/js/**', 'scripts/lib/**', 'scripts/build_model_pages.ts', 'scripts/render_og_images.ts') }}
       # The pictures are only for messenger previews: if they fail, the site is deployed without them, with a warning in the summary.
       - name: Preview pictures
         id: ogimg
@@ -75,7 +75,7 @@ jobs:
         run: |
           if [ "${{ steps.og.outputs.cache-hit }}" != "true" ]; then
             npx playwright install --with-deps chromium
-            node scripts/render_og_images.js _site
+            node scripts/render_og_images.ts _site
             mkdir -p og-cache && (cd _site/auto && find . -name og.png -exec cp --parents {} ../../og-cache/ \;)
           else
             cp -r og-cache/. _site/auto/
@@ -89,7 +89,7 @@ jobs:
       # so it updates by itself after a price update. Runs after the model pages: so its rows link to them and rating/ goes into sitemap.xml.
       # Required, like the model pages: the site footer links to it.
       - name: Cost-of-owning ranking
-        run: node scripts/build_rating.js --out _site
+        run: node scripts/build_rating.ts --out _site
       - name: Stats from GoatCounter
         env:
           GOATCOUNTER_KEY: ${{ secrets.GOATCOUNTER_KEY }}

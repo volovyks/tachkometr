@@ -38,4 +38,4 @@ Colour is never the only sign: there is always a word, a number or a weight next
 
 **Screen widths** in `@media` cannot be variables. The two that matter are 699px (phone) and 899px (the filters are a sheet); the full list is at the top of `tokens.css`.
 
-`tests/styles.test.js` keeps every font size a token of at least 12px.
+`tests/styles.test.ts` keeps every font size a token of at least 12px.

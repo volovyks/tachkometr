@@ -1,5 +1,5 @@
 // Car brands: country, full name, popularity in Ukraine. A brand that is new in the catalog needs a line in BRAND_COUNTRY
-// (tests/catalog.test.js reminds of it).
+// (tests/catalog.test.ts reminds of it).
 
 export const BRAND_COUNTRY: Record<string, Country> = {
   "Alfa Romeo": "Italy",

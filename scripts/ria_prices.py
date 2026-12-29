@@ -164,7 +164,7 @@ def rebuild(prices):
     """The steps after a price update. ria_new_years.py gets the prices in one file instead of 11k small ones."""
     index = Path(tempfile.gettempdir()) / "ria_price_index.json"
     index.write_text(json.dumps(prices))
-    for command in ([sys.executable, "scripts/ria_new_years.py"], [sys.executable, "scripts/build_cars.py"], ["node", "--test", "tests/*.test.js"]):
+    for command in ([sys.executable, "scripts/ria_new_years.py"], [sys.executable, "scripts/build_cars.py"], ["node", "--test", "tests/*.test.ts"]):
         print("$ " + " ".join(command))
         if subprocess.run(command, cwd=ROOT, env={**os.environ, "RIA_PRICE_INDEX": str(index)}).returncode:
             sys.exit(f"{command[-1]} failed")

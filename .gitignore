@@ -3,5 +3,5 @@ node_modules/
 tests/ui/report/
 tests/ui/results/
 site/stats/
-# built by scripts/build_site.py, build_model_pages.js, render_og_images.js and build_rating.js
+# built by scripts/build_site.py, build_model_pages.ts, render_og_images.ts and build_rating.ts
 _site/

@@ -1,5 +1,5 @@
-// The script of the static pages: auto/<model>/ and auto/<brand>/ (scripts/build_model_pages.js) and rating/
-// (scripts/build_rating.js). Counts the visit, «Поділитися», and shows the version that a shared link is about.
+// The script of the static pages: auto/<model>/ and auto/<brand>/ (scripts/build_model_pages.ts) and rating/
+// (scripts/build_rating.ts). Counts the visit, «Поділитися», and shows the version that a shared link is about.
 import { countEvent, startCounter, takeShareMark } from "./ui/analytics.ts";
 import { sendMessage } from "./ui/send.ts";
 
