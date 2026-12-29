@@ -1,5 +1,6 @@
 // What the comparison says in one sentence: which car is cheaper to own, by how much and why.
-import { COST_PARTS } from "./cost.ts";
+import type { Car } from "../types.ts";
+import { COST_PARTS, type Cost } from "./cost.ts";
 
 const TIE = { usd: 50, share: 0.03 }; // a smaller difference is within the error of the estimate
 const WORTH_SAYING = {
@@ -7,27 +8,34 @@ const WORTH_SAYING = {
   price: { usd: 500, share: 0.05 } // of the other car's price
 };
 
-const above = (value, { usd, share }, base) => value > Math.max(usd, share * base);
+interface Threshold {
+  usd: number;
+  share: number;
+}
+type CostOf = (car: Car) => Cost;
 
-export const cheapestFirst = (cars, costOf) => [...cars].sort((a, b) => costOf(a).total - costOf(b).total);
+const above = (value: number, { usd, share }: Threshold, base: number) => value > Math.max(usd, share * base);
+
+export const cheapestFirst = (cars: Car[], costOf: CostOf) =>
+  [...cars].sort((a, b) => costOf(a).total - costOf(b).total);
 
 /**
  * Compares the two cheapest of the cars, per year. Null when there is nothing to compare.
  * saving: the part where the cheapest car wins most; loss: the part where it loses most; extraPrice: how much more it costs
  * to buy. Each is 0 or null when it is too small to mention.
  */
-export function compareCosts(cars, costOf) {
+export function compareCosts(cars: Car[], costOf: CostOf) {
   if (cars.length < 2) return null;
   const sorted = cheapestFirst(cars, costOf);
   const [cheapest, next] = sorted;
-  const last = sorted.at(-1);
+  const last = sorted.at(-1)!;
   const cost = costOf(cheapest);
   const nextCost = costOf(next);
   const difference = nextCost.total - cost.total;
   const gains = COST_PARTS.map((part) => ({ part, amount: nextCost[part] - cost[part] }));
   gains.sort((a, b) => b.amount - a.amount);
   const saving = gains[0];
-  const loss = { part: gains.at(-1).part, amount: -gains.at(-1).amount };
+  const loss = { part: gains.at(-1)!.part, amount: -gains.at(-1)!.amount };
   const extraPrice = cheapest.price - next.price;
   return {
     cheapest,
@@ -40,3 +48,5 @@ export function compareCosts(cars, costOf) {
     last: { car: last, difference: costOf(last).total - cost.total }
   };
 }
+
+export type Comparison = NonNullable<ReturnType<typeof compareCosts>>;

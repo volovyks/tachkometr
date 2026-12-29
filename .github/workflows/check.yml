@@ -57,6 +57,8 @@ jobs:
       # model-pages, rating and mark-env tests need the built site
       - name: Build
         run: npm ci && python3 scripts/build_site.py
+      - name: Types (TypeScript)
+        run: npm run typecheck
       - name: Data against the schema (data/schema.json)
         run: python3 scripts/validate_data.py
       - name: site/cars.csv matches data/catalog/

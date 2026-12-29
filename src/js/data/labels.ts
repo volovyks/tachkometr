@@ -1,6 +1,7 @@
 // Ukrainian names of the codes used in the catalog, in the order the filters show them.
+import type { Body, Car, Drive, Fuel, Gearbox, RangeStandard, Size } from "../types.ts";
 
-export const FUELS = {
+export const FUELS: Record<Fuel, string> = {
   petrol: "Бензин",
   diesel: "Дизель",
   lpg: "Газ",
@@ -9,7 +10,7 @@ export const FUELS = {
   ev: "Електро"
 };
 
-export const BODIES = {
+export const BODIES: Record<Body | "offroad", string> = {
   suv: "Кросовер",
   offroad: "Позашляховик",
   sedan: "Седан",
@@ -21,10 +22,16 @@ export const BODIES = {
   coupe: "Купе"
 };
 
-export const SIZES = { small: "Малий", compact: "Компактний", mid: "Середній", large: "Великий" };
-const COUPE_SIZES = { small: "Мале", compact: "Компактне", mid: "Середнє", large: "Велике" }; // «купе» is neuter
+type UsualSize = Exclude<Size, "offroad">;
+export const SIZES: Record<UsualSize, string> = {
+  small: "Малий",
+  compact: "Компактний",
+  mid: "Середній",
+  large: "Великий"
+};
+const COUPE_SIZES: Record<UsualSize, string> = { small: "Мале", compact: "Компактне", mid: "Середнє", large: "Велике" }; // «купе» is neuter
 
-export const GEARBOXES = {
+export const GEARBOXES: Record<Gearbox, string> = {
   manual: "Механіка",
   auto: "Автомат",
   robot: "Робот",
@@ -32,9 +39,9 @@ export const GEARBOXES = {
   none: "Без коробки (редуктор)"
 };
 
-export const DRIVES = { FWD: "передній", RWD: "задній", AWD: "повний" };
+export const DRIVES: Record<Drive, string> = { FWD: "передній", RWD: "задній", AWD: "повний" };
 
-export const RANGE_STANDARDS = {
+export const RANGE_STANDARDS: Record<RangeStandard, string> = {
   WLTP: "європейський лабораторний цикл",
   EPA: "американський цикл, найближчий до реального",
   CLTC: "китайський цикл, найоптимістичніший",
@@ -42,10 +49,10 @@ export const RANGE_STANDARDS = {
 };
 
 /** «Компактний кросовер», «Мале купе», «Позашляховик». */
-export function classLabel({ body, size }) {
+export function classLabel({ body, size }: Pick<Car, "body" | "size">) {
   if (body === "suv" && size === "offroad") return BODIES.offroad;
   if (body === "pickup" && size === "large") return "Повнорозмірний пікап";
   if (body === "pickup" && size === "offroad") return "Позашляховий пікап";
   if (body === "coupe" && size === "small") return "Малий родстер";
-  return `${(body === "coupe" ? COUPE_SIZES : SIZES)[size]} ${BODIES[body].toLowerCase()}`;
+  return `${(body === "coupe" ? COUPE_SIZES : SIZES)[size as UsualSize]} ${BODIES[body].toLowerCase()}`;
 }

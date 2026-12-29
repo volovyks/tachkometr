@@ -1,7 +1,7 @@
 // What people type into the search and what the catalog calls it. Everything is lower case.
 
 /** Brands and models written in Cyrillic, slang names. */
-export const ALIASES = {
+export const ALIASES: Record<string, string> = {
   мерседес: "mercedes",
   мерс: "mercedes",
   бмв: "bmw",
@@ -155,7 +155,7 @@ export const STEMS = [
 export const LINKING_WORDS = ["до", "від", "з", "із", "зі", "та", "і", "и", "на", "за", "або", "чи", "для", "по"];
 
 /** How a Cyrillic word is most often typed in Latin. */
-export const TRANSLITERATION = {
+export const TRANSLITERATION: Record<string, string> = {
   а: "a",
   б: "b",
   в: "v",

@@ -7,9 +7,9 @@ import { describe, it } from "node:test";
 import { readText, ROOT } from "../scripts/lib/site.js";
 
 const MAY_IMPORT = {
-  "data/": ["data/"],
-  "logic/": ["logic/"],
-  "store.ts": ["data/", "logic/"]
+  "data/": ["data/", "types.ts"],
+  "logic/": ["logic/", "types.ts"],
+  "store.ts": ["data/", "logic/", "types.ts"]
 };
 const PAGE = /\b(document|window|location|navigator)\b/;
 

@@ -1,11 +1,12 @@
 // Addresses made of a car's data: its page on this site and its listings on AUTO.RIA.
+import type { Car } from "../types.ts";
 import { fullBrandName } from "./brands.ts";
 
 // ---- model pages: auto/<model>/, static pages for search engines and link previews (scripts/build_model_pages.js) ----
 // An address never changes once it is published: search engines and shared links point to it.
 
 /** Ukrainian letters in Latin: the national transliteration. */
-const LATIN = {
+const LATIN: Record<string, string> = {
   а: "a",
   б: "b",
   в: "v",
@@ -43,7 +44,7 @@ const LATIN = {
   "'": ""
 };
 
-function slug(text) {
+function slug(text: string) {
   return text
     .toLowerCase()
     .replace(/[а-яієїґ’']/g, (letter) => LATIN[letter] ?? letter)
@@ -55,11 +56,11 @@ function slug(text) {
     .replace(/^-|-$/g, "");
 }
 
-export const brandSlug = (brand) => slug(fullBrandName(brand));
-export const modelSlug = ({ brand, model }) => slug(`${fullBrandName(brand)} ${model}`);
+export const brandSlug = (brand: string) => slug(fullBrandName(brand));
+export const modelSlug = ({ brand, model }: Pick<Car, "brand" | "model">) => slug(`${fullBrandName(brand)} ${model}`);
 
 /** The model page with this version picked. mark: a tag that counts visits from shared links. */
-export function modelPageUrl(car, site, mark) {
+export function modelPageUrl(car: Pick<Car, "id" | "brand" | "model">, site: string, mark?: string) {
   return `${site}auto/${modelSlug(car)}/?car=${encodeURIComponent(car.id)}${mark ? `&s=${mark}` : ""}`;
 }
 
@@ -67,8 +68,13 @@ export function modelPageUrl(car, site, mark) {
 
 const RIA = "https://auto.ria.com/uk";
 
+interface Link {
+  url: string;
+  text: string;
+}
+
 // models AUTO.RIA had no search ids for when the catalog was matched; checked by hand in December 2026
-const RIA_PAGES = {
+const RIA_PAGES: Record<string, string> = {
   "Audi RS": "audi/rs3",
   "BYD Leopard": "byd/leopard-3",
   "Chery Arrizo": "chery/arrizo-8",
@@ -78,7 +84,7 @@ const RIA_PAGES = {
 };
 const NOT_ON_RIA = ["Exeed", "Jaecoo", "Omoda", "Wey"];
 
-function riaPageLink({ brand, model, year }) {
+function riaPageLink({ brand, model, year }: Car): Link | null {
   if (NOT_ON_RIA.includes(brand)) return null;
   const page = RIA_PAGES[`${brand} ${model}`];
   const text = page ? "Оголошення на AUTO.RIA" : `Усі ${brand} ${year} на AUTO.RIA`;
@@ -86,7 +92,7 @@ function riaPageLink({ brand, model, year }) {
 }
 
 /** All listings of the model of that year: an exact version is often not on sale. */
-export function riaLink(car) {
+export function riaLink(car: Car): Link | null {
   if (!car.ria) return riaPageLink(car);
   const [brandId, modelId] = car.ria.split("."); // "brand.model.generation;generation"
   const scope = "all[0].any[0]";
