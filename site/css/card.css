@@ -641,7 +641,7 @@ dialog.details::backdrop {
 }
 @media (prefers-reduced-motion: no-preference) {
   /* «Додати до порівняння» → «Додано до порівняння»: the green drains from the button into the ✓, which jumps, and the
-   new words rise into place. Done in half of the 0.8 s the card stays open (ADDED_MS in js/main.js), the rest is for reading.
+   new words rise into place. Done in half of the 0.8 s the card stays open (ADDED_MS in js/main.ts), the rest is for reading.
    The card is redrawn on the press, so these are animations from the old look, not transitions */
   .cmpb.added {
     animation: addFill 0.4s ease-out;

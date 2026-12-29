@@ -1,5 +1,4 @@
-#!/usr/bin/env python3
-"""Puts version marks into index.html: one for every style (css/card.css?v=1a2b3c4d)
+"""Puts version marks into index.html of the built site: one for every style (css/card.css?v=1a2b3c4d)
 and every module of the code (js/main.js?v=… and all that it needs).
 
 GitHub Pages lets browsers cache files for 10 minutes. Without a mark, a visitor could get the new
@@ -11,27 +10,20 @@ in <head>, which tells the browser to load the marked address instead, and in <l
 all the downloads at once rather than one level of imports after another. A browser without import maps (Safari before 16.4)
 loads the plain names: the site works there too, only without the protection above.
 
-On main a GitHub Action (.github/workflows/site-data.yml) sets the marks, so running this by hand is optional.
-
-  python3 scripts/stamp_assets.py           # updates the marks in index.html
-  python3 scripts/stamp_assets.py --check   # only checks that the marks are current
+site/index.html itself has no marks: scripts/build_site.py sets them in _site/ on every build.
 """
 
 import hashlib
 import json
 import re
-import sys
 from pathlib import PurePosixPath
 
-from catalog import SITE
-
-HTML = SITE / "index.html"
 ENTRY = "js/main.js"
 IMPORT = re.compile(r'^(?:import|export|\}) (?:[^;"]*? )?(?:from )?"(\.{1,2}/[^"]+)"', re.M)
 
 
-def marked(name):
-    return f"{name}?v={hashlib.sha256((SITE / name).read_bytes()).hexdigest()[:8]}"
+def marked(site, name):
+    return f"{name}?v={hashlib.sha256((site / name).read_bytes()).hexdigest()[:8]}"
 
 
 def resolved(importer, address):
@@ -45,12 +37,12 @@ def resolved(importer, address):
     return "/".join(parts)
 
 
-def needed_modules(entry):
+def needed_modules(site, entry):
     """Every module the entry imports, directly or through another one."""
     found, queue = {entry}, [entry]
     while queue:
         name = queue.pop()
-        for address in IMPORT.findall((SITE / name).read_text(encoding="utf-8")):
+        for address in IMPORT.findall((site / name).read_text(encoding="utf-8")):
             module = resolved(name, address)
             if module not in found:
                 found.add(module)
@@ -58,26 +50,15 @@ def needed_modules(entry):
     return sorted(found - {entry})
 
 
-def stamped(html):
-    html = re.sub(r'"(css/[\w-]+\.css|js/main\.js)(\?v=[0-9a-f]*)?"', lambda link: f'"{marked(link[1])}"', html)
-    modules = needed_modules(ENTRY)
-    imports = {f"./{name}": f"./{marked(name)}" for name in modules}
+def stamped(site, html):
+    html = re.sub(r'"(css/[\w-]+\.css|js/main\.js)(\?v=[0-9a-f]*)?"', lambda link: f'"{marked(site, link[1])}"', html)
+    modules = needed_modules(site, ENTRY)
+    imports = {f"./{name}": f"./{marked(site, name)}" for name in modules}
     head = [f'<script type="importmap">{json.dumps({"imports": imports}, separators=(",", ":"))}</script>']
-    head += [f'<link rel="modulepreload" href="{marked(name)}">' for name in modules]
+    head += [f'<link rel="modulepreload" href="{marked(site, name)}">' for name in modules]
     return re.sub(r'<script type="importmap">.*?</script>\n(<link rel="modulepreload"[^>]*>\n)*', "\n".join(head) + "\n", html)
 
 
-def main():
-    old = HTML.read_text(encoding="utf-8")
-    new = stamped(old)
-    if new == old:
-        print("index.html: version marks are up to date")
-    elif "--check" in sys.argv:
-        sys.exit("index.html: version marks are out of date: python3 scripts/stamp_assets.py")
-    else:
-        HTML.write_text(new, encoding="utf-8")
-        print("index.html: version marks updated")
-
-
-if __name__ == "__main__":
-    main()
+def stamp(site):
+    page = site / "index.html"
+    page.write_text(stamped(site, page.read_text(encoding="utf-8")), encoding="utf-8")

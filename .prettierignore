@@ -1,11 +1,10 @@
-# Prettier formats all the JavaScript and CSS written by hand. Data and generated files are written by scripts.
+# Prettier formats all the TypeScript, JavaScript and CSS written by hand. Data and generated files are written by scripts.
 *
 !*/
 !*.js
+!*.ts
 !*.css
 node_modules/
 tests/ui/report/
 tests/ui/results/
-site/auto/
-site/rating/
 _site/

@@ -12,7 +12,7 @@ Rules for every button, dialog and message. If a rule gets in the way, change it
 
 ## 2. Answer to a press
 
-- An action that stays in place answers on its button: «✓ Скопійовано». Use `confirmPress()` in `ui/feedback.js`; it also tells screen readers.
+- An action that stays in place answers on its button: «✓ Скопійовано». Use `confirmPress()` in `ui/feedback.ts`; it also tells screen readers.
 - A choice that changes numbers is answered by the numbers. There is no «Застосувати» and no «Зберегти»: everything is saved at once.
 - A press is seen at once: a button sinks a little, a row of a car also gets a soft tint, and only then the card opens (`pressThen()`).
 - Nothing flashes on a press: the phone browser's own highlight is off in `tokens.css`, and `:hover` works only with a mouse.
@@ -33,7 +33,7 @@ Rules for every button, dialog and message. If a rule gets in the way, change it
 | «Як ми рахуємо» | «‹ Налаштування» or «‹ До авто», the «Налаштування» tab | — | closes; brings the card back if it was opened from there |
 | Tour | «Пропустити», Esc | nothing | — |
 
-- A layer over the whole screen is a step in the history (`ui/history-steps.js`), so Back closes it and not the site.
+- A layer over the whole screen is a step in the history (`ui/history-steps.ts`), so Back closes it and not the site.
 - After closing, the focus returns to what opened the layer.
 - No gestures: nothing closes only by a swipe.
 
@@ -57,7 +57,7 @@ Rules for every button, dialog and message. If a rule gets in the way, change it
 
 ## Entry flows
 
-What a person sees first. `tests/ui/onboarding.spec.js` checks every row by its number: `npm run test:entry`.
+What a person sees first. `tests/ui/onboarding.spec.ts` checks every row by its number: `npm run test:entry`.
 
 | # | How they arrive | First screen | Tour |
 |---|---|---|---|

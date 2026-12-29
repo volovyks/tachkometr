@@ -1,0 +1,12 @@
+// `npm run build` (scripts/build_site.py): src/js/*.ts → _site/js/*.js, file by file, no bundler.
+// `npm run typecheck` runs it too: here the names of Node are not known, so none can slip into the browser.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "types": [],
+    "rootDir": "src/js",
+    "outDir": "_site/js"
+  },
+  "include": ["src/js"]
+}

@@ -3,7 +3,7 @@
    What each group is for: docs/design-tokens.md.
    A width in @media cannot be a variable, so the widths are agreed here:
      699px  a phone: tabs at the bottom, the card full screen
-     899px  no sidebar: the filters are a sheet (the same width is in js/ui/dom.js)
+     899px  no sidebar: the filters are a sheet (the same width is in js/ui/dom.ts)
      others  only where one row of a section stops fitting: 374, 420, 520, 799, 999px */
 /* Archivo (SIL OFL 1.1, fonts/OFL.txt) served from this site, not from Google Fonts: visitors' addresses are not sent to Google */
 @font-face {
@@ -52,7 +52,7 @@ html {
   --mark: #a34f28;
   --mark-soft: rgba(201, 106, 62, 0.24);
   /* Data colours: at least 3:1 on the white panels, neighbours differ for colour-blind people too. None of them is
-     green or red, because those two mean «cheap» and «expensive» (--good, --bad, js/ui/car-icon.js).
+     green or red, because those two mean «cheap» and «expensive» (--good, --bad, js/ui/car-icon.ts).
      Cost parts: warm is paid from the pocket, cool is what the owner does not see */
   --seg-fuel: #cc6f38;
   --seg-svc: #83502f;
