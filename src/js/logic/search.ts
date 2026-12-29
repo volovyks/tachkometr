@@ -59,7 +59,7 @@ const pattern = (...parts: string[]) => new RegExp(START + parts.join(""), "g");
 const between = (a: number, b: number): Range => ({ min: Math.min(a, b), max: Math.max(a, b) });
 const toNumber = (text: string) => parseFloat(text.replace(/\s/g, "").replace(",", "."));
 
-/** Lower case, without accents, quotes and brackets. */
+/** Lower case, without accents, quotes and brackets. The accents of «й», «ї» and «ё» go too: they become «и», «і» and «е». */
 export function normalize(text: string) {
   return text
     .toLowerCase()
@@ -120,11 +120,14 @@ function takeLimits(text: string, { currency, rates }: SearchMoney) {
   return { limits, text };
 }
 
+/** normalize() writes «й» as «и», in what is typed too, so the names are looked up as it writes them. */
+const LATIN_NAMES = new Map(Object.entries(ALIASES).map(([name, latin]) => [normalize(name), latin]));
+
 /** What else a word may be written as in the catalog. */
 function spellings(word: string) {
-  const latin = word.replace(/[а-яіїєґыэъё]/g, (letter) => TRANSLITERATION[letter] ?? letter);
+  const latin = word.replace(/[а-яієґ]/g, (letter) => TRANSLITERATION[letter] ?? letter);
   const stems = STEMS.filter(([stem]) => word.startsWith(stem)).map(([, name]) => name);
-  return [...new Set([word, ALIASES[word] ?? word, ...stems, latin])];
+  return [...new Set([word, LATIN_NAMES.get(word) ?? word, ...stems, latin])];
 }
 
 /** money: { currency, rates } for prices in the search; a price without a sign is in the currency on the screen. */
