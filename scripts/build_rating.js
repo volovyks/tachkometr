@@ -1,25 +1,25 @@
 #!/usr/bin/env node
 // Builds rating/index.html: which cars cost least to own, by budget, model and fuel. Every sum is counted by the site's own
-// code (site/js/logic/cost.js) with the usual settings from defaults.json. Not kept in git: it is built on every publish.
+// code (src/js/logic/cost.ts) with the usual settings from defaults.json. Not kept in git: it is built on every publish.
 //
 //   node scripts/build_rating.js [--out DIR] [--base URL] [--csv FILE]
 //
-// Writes into DIR (usually site/). When the model pages are already there (scripts/build_model_pages.js), the rows link to
+// Writes into DIR (usually _site/, after scripts/build_site.py). When the model pages are already there (scripts/build_model_pages.js), the rows link to
 // them and the rating is added to DIR/sitemap.xml. --csv also saves every version with its yearly cost.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { FUELS } from "../site/js/data/labels.js";
-import { modelPageUrl, modelSlug } from "../site/js/data/links.js";
-import { groupBy, median, minBy } from "../site/js/logic/numbers.js";
-import { groupByModel, modelKey } from "../site/js/logic/versions.js";
-import { costOf, defaults, popularityOf, state } from "../site/js/store.js";
-import { counted, dayText, escapeHtml, formatNumber, yearsText } from "../site/js/ui/text.js";
+import { FUELS } from "../src/js/data/labels.ts";
+import { modelPageUrl, modelSlug } from "../src/js/data/links.ts";
+import { groupBy, median, minBy } from "../src/js/logic/numbers.ts";
+import { groupByModel, modelKey } from "../src/js/logic/versions.ts";
+import { costOf, defaults, popularityOf, state } from "../src/js/store.ts";
+import { counted, dayText, escapeHtml, formatNumber, yearsText } from "../src/js/ui/text.ts";
 import { dollars, hryvniaFormats } from "./lib/formats.js";
 import { htmlPage, SITE_IMAGE } from "./lib/html.js";
 import { totalOf } from "./lib/models.js";
-import { openCatalog, option, readJson, readText, SITE_DIR, siteAddress, writeText } from "./lib/site.js";
+import { openCatalog, option, readJson, readText, BUILD_DIR, siteAddress, writeText } from "./lib/site.js";
 
-const OUT = resolve(option("--out", SITE_DIR));
+const OUT = resolve(option("--out", BUILD_DIR));
 const BASE = siteAddress();
 const CSV = option("--csv", "");
 const ADDRESS = `${BASE}rating/`;

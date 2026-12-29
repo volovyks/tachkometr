@@ -1,34 +1,42 @@
 # Shortcuts for the commands in docs/development.md. Each target is one plain command, so it is fine to run them without make.
-.PHONY: help serve build check test ui lint format rating
+NODE_MODULES = node_modules/.package-lock.json
+
+.PHONY: help serve build data check test ui lint format rating
 
 help:
-	@echo "make serve   - site on http://localhost:8000"
-	@echo "make build   - rebuild site/cars.csv, site/cars.min.json and the ?v= marks of the styles and code"
+	@echo "make serve   - build the site and open it on http://localhost:8000"
+	@echo "make build   - build the site into _site/"
+	@echo "make data    - rebuild site/cars.csv and site/cars.min.json after a change in data/catalog/"
 	@echo "make check   - everything CI checks: data in sync, calculation tests, lint"
 	@echo "make test    - calculation tests only"
-	@echo "make ui      - browser tests (npm ci first; see tests/ui/README.md)"
+	@echo "make ui      - browser tests (see tests/ui/README.md)"
 	@echo "make lint    - ruff lint and format check on scripts/ (skipped if ruff is not installed)"
-	@echo "make rating  - build site/rating/index.html (the yearly ranking by cost of owning; not kept in git, Pages builds it)"
+	@echo "make rating  - build _site/rating/index.html (the yearly ranking by cost of owning; not kept in git, Pages builds it)"
 	@echo "make format  - format Python (ruff), JavaScript and CSS (prettier)"
 
-serve:
-	python3 -m http.server 8000 --directory site
+$(NODE_MODULES): package-lock.json
+	npm ci
 
-build:
+serve: build
+	python3 -m http.server 8000 --directory _site
+
+build: $(NODE_MODULES)
+	python3 scripts/build_site.py
+
+data:
 	python3 scripts/build_cars.py
-	python3 scripts/stamp_assets.py
 
-check:
+check: build
 	python3 scripts/validate_data.py
 	python3 scripts/build_cars.py --check
 	python3 scripts/build_site_data.py --check
 	node --test "tests/*.test.js"
 	@$(MAKE) --no-print-directory lint
 
-test:
+test: build
 	node --test "tests/*.test.js"
 
-ui:
+ui: $(NODE_MODULES)
 	npm run test:ui
 
 lint:
@@ -39,5 +47,5 @@ format:
 	ruff format scripts
 	npx --yes prettier@3.10.3 --write .
 
-rating:
+rating: build
 	node scripts/build_rating.js

@@ -3,9 +3,5 @@ node_modules/
 tests/ui/report/
 tests/ui/results/
 site/stats/
+# built by scripts/build_site.py, build_model_pages.js, render_og_images.js and build_rating.js
 _site/
-# built by scripts/build_model_pages.js and render_og_images.js in .github/workflows/pages.yml, not kept in git
-/site/auto/
-/site/sitemap.xml
-# built by scripts/build_rating.js in .github/workflows/pages.yml, not kept in git
-/site/rating/

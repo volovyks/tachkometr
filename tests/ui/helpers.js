@@ -1,7 +1,7 @@
 // Shared by the UI checks: open the site, wait for the list, catch page errors.
 import { expect, test as base } from "@playwright/test";
 import { readJson } from "../../scripts/lib/site.js";
-import { STORED } from "../../site/js/data/storage.js";
+import { STORED } from "../../src/js/data/storage.ts";
 
 export { expect };
 /** Where the site keeps its state in localStorage. */
@@ -57,11 +57,11 @@ export async function openApp(page, { hash = "", tour = false, storage = null, w
     { STORED, tour, storage, unfold }
   );
   await page.goto("/" + hash);
-  // car table loaded: showLoaded() in js/ui/load-state.js writes the catalog summary into #coverage
+  // car table loaded: showLoaded() in js/ui/load-state.ts writes the catalog summary into #coverage
   if (wait === "list") await expect(page.locator("#coverage")).toContainText("У каталозі", { timeout: 20_000 });
 }
 
-/** Saved state with chosen cars (format 13, as saveState() in js/store.js writes it). */
+/** Saved state with chosen cars (format 13, as saveState() in js/store.ts writes it). */
 export function savedWith(ids, extra = {}) {
   return { fmt: 14, shared: {}, filter: {}, cars: ids.map((id) => ({ id, star: true })), ...extra };
 }

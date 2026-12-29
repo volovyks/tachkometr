@@ -1,8 +1,8 @@
 // The reference cars counted for a few drivers: shared by tests/reference.test.js and tests/update-reference.js.
-import { costTerms, ownershipCost } from "../../site/js/logic/cost.js";
-import { roundTo } from "../../site/js/ui/text.js";
-import { defaults, state } from "../../site/js/store.js";
-import { fullName } from "../../site/js/ui/names.js";
+import { costTerms, ownershipCost } from "../../src/js/logic/cost.ts";
+import { roundTo } from "../../src/js/ui/text.ts";
+import { defaults, state } from "../../src/js/store.ts";
+import { fullName } from "../../src/js/ui/names.ts";
 import { openFrozenCatalog } from "./frozen.js";
 
 export const REFERENCE = "tests/fixtures/reference-expected.json";

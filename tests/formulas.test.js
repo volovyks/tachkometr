@@ -1,12 +1,12 @@
-// The formulas of logic/cost.js: a made-up car with simple numbers, expected values worked out by hand.
+// The formulas of logic/cost.ts: a made-up car with simple numbers, expected values worked out by hand.
 // Inputs are frozen (tests/fixtures/defaults-2026-12-16.json), so the tests do not depend on price updates or the calendar.
 // A failure means that a formula changed: if it is deliberate, fix the expectation here and the «Як ми рахуємо» text.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { readDefaults } from "../site/js/data/defaults.js";
-import { CASCO, cashFlow, costTerms, LPG, lpgSaving, ownershipCost, SERVICE } from "../site/js/logic/cost.js";
-import { shareCarText } from "../site/js/ui/share-text.js";
-import { changeSettings, state } from "../site/js/store.js";
+import { readDefaults } from "../src/js/data/defaults.ts";
+import { CASCO, cashFlow, costTerms, LPG, lpgSaving, ownershipCost, SERVICE } from "../src/js/logic/cost.ts";
+import { shareCarText } from "../src/js/ui/share-text.ts";
+import { changeSettings, state } from "../src/js/store.ts";
 import { FROZEN_DAY, frozenDefaults, openFrozenCatalog } from "./lib/frozen.js";
 
 const { settings, tariffs } = readDefaults(frozenDefaults(), new Date(FROZEN_DAY));

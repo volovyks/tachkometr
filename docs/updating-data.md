@@ -1,6 +1,6 @@
 # Updating the data
 
-After any change: `make build && make check`. The checks warn when prices or the luxury tax list are old.
+After any change: `make data && make check`. The checks warn when prices or the luxury tax list are old.
 
 | When | What | How |
 |---|---|---|

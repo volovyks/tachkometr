@@ -9,11 +9,11 @@
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { chromium } from "@playwright/test";
-import { sum } from "../site/js/logic/numbers.js";
-import { escapeHtml } from "../site/js/ui/text.js";
-import { readText, SITE_DIR } from "./lib/site.js";
+import { sum } from "../src/js/logic/numbers.ts";
+import { escapeHtml } from "../src/js/ui/text.ts";
+import { readText, BUILD_DIR } from "./lib/site.js";
 
-const DIR = resolve(process.argv[2] ?? SITE_DIR);
+const DIR = resolve(process.argv[2] ?? BUILD_DIR);
 const ONLY = process.argv[3]?.split(",");
 const SIZE = { width: 1200, height: 630 };
 const TOP_PARTS = 4; // the biggest parts of the cost that fit under the bar

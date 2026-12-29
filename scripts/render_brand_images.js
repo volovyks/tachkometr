@@ -7,10 +7,10 @@
 // Needs Playwright (npm ci), as the browser tests do.
 import { join } from "node:path";
 import { chromium } from "@playwright/test";
-import { COST_PARTS } from "../site/js/logic/cost.js";
-import { costOf, defaults, state } from "../site/js/store.js";
-import { COST_PART_VIEW, partShares } from "../site/js/ui/cost-parts.js";
-import { formatNumber } from "../site/js/ui/text.js";
+import { COST_PARTS } from "../src/js/logic/cost.ts";
+import { costOf, defaults, state } from "../src/js/store.ts";
+import { COST_PART_VIEW, partShares } from "../src/js/ui/cost-parts.ts";
+import { formatNumber } from "../src/js/ui/text.ts";
 import { hryvniaFormats } from "./lib/formats.js";
 import { allModels } from "./lib/models.js";
 import { openCatalog, readText, SITE_DIR } from "./lib/site.js";

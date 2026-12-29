@@ -3,30 +3,30 @@
 // the list of all models (auto/) and sitemap.xml.
 //
 // The site itself is one page whose cards open from "#car=<id>", and search engines and messengers never see what is after
-// "#". These pages are plain HTML with the cost already in the text, counted by the site's own code (site/js/logic/cost.js)
-// with the usual settings from defaults.json. Every page links into the site. Their script is site/js/model-page.js.
+// "#". These pages are plain HTML with the cost already in the text, counted by the site's own code (src/js/logic/cost.ts)
+// with the usual settings from defaults.json. Every page links into the site. Their script is src/js/model-page.ts.
 //
 //   node scripts/build_model_pages.js [--out DIR] [--base URL]
 //
-// Writes into DIR (usually site/), and also DIR/auto/og-data.json, from which scripts/render_og_images.js draws
+// Writes into DIR (usually _site/, after scripts/build_site.py), and also DIR/auto/og-data.json, from which scripts/render_og_images.js draws
 // the pictures for link previews.
 import { rmSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { fullBrandName } from "../site/js/data/brands.js";
-import { FUELS } from "../site/js/data/labels.js";
-import { brandSlug } from "../site/js/data/links.js";
-import { COST_PARTS } from "../site/js/logic/cost.js";
-import { groupBy, median, sum } from "../site/js/logic/numbers.js";
-import { costOf, defaults, state } from "../site/js/store.js";
-import { COST_PART_VIEW, shortPartName } from "../site/js/ui/cost-parts.js";
-import { fullName } from "../site/js/ui/names.js";
-import { counted, dayText, escapeHtml, formatNumber, monthText, NBSP, plural, yearSpan } from "../site/js/ui/text.js";
+import { fullBrandName } from "../src/js/data/brands.ts";
+import { FUELS } from "../src/js/data/labels.ts";
+import { brandSlug } from "../src/js/data/links.ts";
+import { COST_PARTS } from "../src/js/logic/cost.ts";
+import { groupBy, median, sum } from "../src/js/logic/numbers.ts";
+import { costOf, defaults, state } from "../src/js/store.ts";
+import { COST_PART_VIEW, shortPartName } from "../src/js/ui/cost-parts.ts";
+import { fullName } from "../src/js/ui/names.ts";
+import { counted, dayText, escapeHtml, formatNumber, monthText, NBSP, plural, yearSpan } from "../src/js/ui/text.ts";
 import { hryvniaFormats } from "./lib/formats.js";
 import { htmlPage, SITE_IMAGE, SITE_NAME } from "./lib/html.js";
 import { allModels, checkAddresses, similarModels, totalOf } from "./lib/models.js";
-import { openCatalog, option, readJson, SITE_DIR, siteAddress, writeText } from "./lib/site.js";
+import { openCatalog, option, readJson, BUILD_DIR, siteAddress, writeText } from "./lib/site.js";
 
-const OUT = resolve(option("--out", SITE_DIR));
+const OUT = resolve(option("--out", BUILD_DIR));
 const BASE = siteAddress();
 const POPULAR_COUNT = 24; // models on the page of all models
 

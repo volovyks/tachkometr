@@ -16,6 +16,10 @@ concurrency:
 env:
   SKIP: |
     scripts/**
+    !scripts/build_site.py
+    !scripts/stamp_assets.py
+    !scripts/build_model_pages.js
+    !scripts/lib/**
     data/**
     tests/*.test.js
     tests/lib/**
@@ -64,8 +68,8 @@ jobs:
       options: --ipc=host
     steps:
       - uses: actions/checkout@v4
-      - name: Dependencies
-        run: npm ci
+      - name: Dependencies and build
+        run: npm ci && python3 scripts/build_site.py
       - name: Scenarios (desktop, Android, iPhone)
         run: npx playwright test -c tests/ui --shard=${{ matrix.shard }}/3
       - name: Report with recordings of failed checks

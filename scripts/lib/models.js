@@ -1,9 +1,9 @@
 // The catalog summed up by models, for the static pages: costs with the usual settings, generations, versions.
-import { brandSlug, modelSlug } from "../../site/js/data/links.js";
-import { fullBrandName } from "../../site/js/data/brands.js";
-import { groupBy, median, minBy } from "../../site/js/logic/numbers.js";
-import { groupByModel } from "../../site/js/logic/versions.js";
-import { costOf, popularityOf, state } from "../../site/js/store.js";
+import { brandSlug, modelSlug } from "../../src/js/data/links.ts";
+import { fullBrandName } from "../../src/js/data/brands.ts";
+import { groupBy, median, minBy } from "../../src/js/logic/numbers.ts";
+import { groupByModel } from "../../src/js/logic/versions.ts";
+import { costOf, popularityOf, state } from "../../src/js/store.ts";
 
 export const totalOf = (car) => costOf(car).total;
 const lowest = (items, valueOf) => Math.min(...items.map(valueOf));

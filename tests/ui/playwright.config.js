@@ -27,7 +27,7 @@ export default defineConfig({
     serviceWorkers: "block"
   },
   webServer: {
-    command: `python3 -m http.server ${PORT} --bind 127.0.0.1 --directory ../../site`,
+    command: `python3 -m http.server ${PORT} --bind 127.0.0.1 --directory ../../_site`,
     url: `http://localhost:${PORT}/index.html`,
     reuseExistingServer: !CI,
     stdout: "ignore",

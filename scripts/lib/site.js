@@ -3,13 +3,15 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { csvTable, readCars } from "../../site/js/data/cars.js";
-import { readDefaults } from "../../site/js/data/defaults.js";
-import { initStore } from "../../site/js/store.js";
+import { csvTable, readCars } from "../../src/js/data/cars.ts";
+import { readDefaults } from "../../src/js/data/defaults.ts";
+import { initStore } from "../../src/js/store.ts";
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 /** The files the site serves. */
 export const SITE_DIR = join(ROOT, "site");
+/** The built site (scripts/build_site.py): what is really served. */
+export const BUILD_DIR = join(ROOT, "_site");
 
 export const readText = (path) => readFileSync(resolve(ROOT, path), "utf8");
 export const readJson = (path) => JSON.parse(readText(path));
@@ -36,16 +38,16 @@ export function siteAddress() {
 
 const HASH_LENGTH = 8;
 
-/** A file of the site with its version mark, as scripts/stamp_assets.py puts them into index.html. */
+/** A file of the built site with its version mark, as scripts/stamp_assets.py puts them into index.html. */
 export function versioned(file) {
   const hash = createHash("sha256")
-    .update(readFileSync(join(SITE_DIR, file)))
+    .update(readFileSync(join(BUILD_DIR, file)))
     .digest("hex");
   return `${file}?v=${hash.slice(0, HASH_LENGTH)}`;
 }
 
 /**
- * Fills the store (site/js/store.js) as the site does when it opens: every car gets its cost with the usual settings.
+ * Fills the store (src/js/store.ts) as the site does when it opens: every car gets its cost with the usual settings.
  * Tests pass frozen data and a fixed day.
  */
 export function openCatalog({
