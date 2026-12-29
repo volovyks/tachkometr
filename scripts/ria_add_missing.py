@@ -19,7 +19,7 @@ import re
 from collections import Counter, defaultdict
 
 import site_defaults
-from catalog import CATALOG, LOOKALIKE, LOW_DATA, RIA, RIA_FUEL, RIA_SOURCE, SINCE
+from catalog import CATALOG, ENGINE_LITRES, LOOKALIKE, LOW_DATA, RIA, RIA_FUEL, RIA_SOURCE, SINCE
 from catalog import generation_number, join_ids, read_csv, sort_gearboxes, split_ids, to_int, write_csv
 
 REFERENCE_YEAR = site_defaults.reference_year()
@@ -116,7 +116,7 @@ def power_text(powers):
 
 
 def displacement_cc(version, fuel):
-    if fuel == "ev" or not re.fullmatch(r"\d\.\d", version) or not 0.6 <= float(version) <= 8.5:
+    if fuel == "ev" or not re.fullmatch(r"\d\.\d", version) or not ENGINE_LITRES[0] <= float(version) <= ENGINE_LITRES[1]:
         return ""
     return str(round(float(version) * 1000))
 

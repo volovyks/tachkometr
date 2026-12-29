@@ -161,8 +161,10 @@ function findScreen({
   };
 }
 
-/** The open card: its own «Додати до порівняння» adds the car, shows that it did and closes the card. */
-/** found: the screen after the car is added. */
+/**
+ * The open card: its own «Додати до порівняння» adds the car, shows that it did and closes the card.
+ * found: the screen after the car is added.
+ */
 function addScreen({
   index,
   title,

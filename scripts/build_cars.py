@@ -5,7 +5,7 @@ Cars worked out by hand are taken as they are. For the rest (costs_estimated=yes
 and the luxury tax are estimated here; the arithmetic is in pricing.py.
 
   python3 scripts/build_cars.py            # rewrites cars.csv and cars.min.json
-  python3 scripts/build_cars.py --check    # only checks that both match the catalog
+  python3 scripts/build_cars.py --check    # only checks that cars.csv matches the catalog
 """
 
 import csv
@@ -18,7 +18,7 @@ from collections import defaultdict
 import build_site_data
 import pricing
 import site_defaults
-from catalog import CATALOG, LOW_DATA, RIA, SITE, read_csv, read_index, split_ids, to_float
+from catalog import CATALOG, ENGINE_LITRES, LOW_DATA, RIA, SITE, group_by, read_csv, read_index, split_ids, to_float
 from lux_tax import fill_lux_tax
 
 CARS = SITE / "cars.csv"
@@ -27,6 +27,10 @@ COLUMNS = """
     phev_electric_share_pct repairs_usd hp accel_0_100_s drive engine battery_kwh range_km range_official_km range_standard clearance_mm
     seats length_m notes new_price_usd engine_cc lux_tax_max_age brand model generation modification gearbox ria price_source costs_estimated
 """.split()
+AGE_BAND = 3  # years of age compared together
+LAST_AGE_BAND = 5  # this one and all the older cars
+MIN_CARS_FOR_BAND = 5  # a median of fewer cars says nothing about the others
+MIN_CARS_FOR_BRAND = 8
 NEAR_POWER = 0.15  # versions within this share of power are nearly the same car
 
 
@@ -55,13 +59,6 @@ class Car(dict):
         return to_float(self[column])
 
 
-def group_by(cars, key):
-    groups = defaultdict(list)
-    for car in cars:
-        groups[key(car)].append(car)
-    return groups
-
-
 def is_premium(name, brands):
     return any(name == brand or (name.startswith(brand) and name[len(brand)] in " ,-/") for brand in brands)
 
@@ -73,13 +70,13 @@ def estimate_depreciation(cars, reference_year):
         return car["fuel"] if car["fuel"] in ("ev", "phev") else "ice"
 
     def age_band(car):
-        return min(pricing.car_age(int(car["year"]), reference_year) // 3, 5)
+        return min(pricing.car_age(int(car["year"]), reference_year) // AGE_BAND, LAST_AGE_BAND)
 
     by_hand = [car for car in cars if not car.is_estimated and car.number("depreciation_pct_per_year")]
     medians = {
         group: statistics.median(car.number("depreciation_pct_per_year") for car in same)
         for group, same in group_by(by_hand, lambda car: (kind(car), age_band(car))).items()
-        if len(same) >= 5
+        if len(same) >= MIN_CARS_FOR_BAND
     }
 
     def typical(car):
@@ -89,7 +86,7 @@ def estimate_depreciation(cars, reference_year):
     brands = {
         brand: pricing.brand_factor([car.number("depreciation_pct_per_year") / typical(car) for car in same])
         for brand, same in group_by(by_hand, lambda car: car["brand"]).items()
-        if len(same) >= 8
+        if len(same) >= MIN_CARS_FOR_BRAND
     }
     estimated = [car for car in cars if car.is_estimated]
     prices = {
@@ -172,7 +169,7 @@ def fill_engine_cc(cars):
         if car["engine_cc"] or car["fuel"] == "ev":
             continue
         sizes = [litres.get(x, 0) for x in split_ids(car.engine["ria_modification_ids"])]
-        sizes = [size for size in sizes if 0.6 <= size <= 8.5]
+        sizes = [size for size in sizes if ENGINE_LITRES[0] <= size <= ENGINE_LITRES[1]]
         if sizes:
             car["engine_cc"] = str(round(statistics.median(sizes) * 10) * 100)
         elif car.number("hp"):

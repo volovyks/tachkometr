@@ -37,6 +37,10 @@ const RINGS = [0.25, 0.5, 0.75, 1];
 const MIDDLE_RING = 0.5;
 const CENTRE = 0.06; // the worst car is not drawn as a dot
 const LABEL_GAP = 14;
+const LABEL_DROP = 4; // a text stands on its baseline: this puts its middle on the ray
+const RING_LABEL = { right: 4, up: 3 }; // «50%» beside its ring
+const DOT_RADIUS = 4.5;
+const HOVERED_RADIUS = 11;
 const TOUCH_RADIUS = 28; // px
 const UPRIGHT = 0.2; // a ray this close to the vertical has its label in the middle
 
@@ -92,10 +96,10 @@ function labelsSvg(chart: Circle) {
     const { x, y } = pointAt({ ...chart, radius: chart.radius + LABEL_GAP }, axis, 1);
     const side = Math.cos(axis.angle);
     const anchor = Math.abs(side) < UPRIGHT ? "middle" : side > 0 ? "start" : "end";
-    return `<text class="radar-lbl" x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${anchor}">${axis.name}</text>`;
+    return `<text class="radar-lbl" x="${x.toFixed(1)}" y="${(y + LABEL_DROP).toFixed(1)}" text-anchor="${anchor}">${axis.name}</text>`;
   });
   const middle = pointAt(chart, AXES[0], MIDDLE_RING);
-  return `${names.join("")}<text class="radar-lbl ring" x="${chart.x + 4}" y="${(middle.y - 3).toFixed(1)}">${percent(MIDDLE_RING)}</text>`;
+  return `${names.join("")}<text class="radar-lbl ring" x="${chart.x + RING_LABEL.right}" y="${(middle.y - RING_LABEL.up).toFixed(1)}">${percent(MIDDLE_RING)}</text>`;
 }
 
 const SHAPE_OPACITY = { big: 0.12, small: 0.18 }; // several shapes overlap on the big chart
@@ -123,7 +127,7 @@ function drawBigChart(profiles: ProfileView[]) {
     profiles.map((profile) => shapeSvg(chart, profile, SHAPE_OPACITY.big)).join("") +
     dots
       .map(({ x, y, profile }) => {
-        return `<circle class="radar-pt" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${profile.color}"/>`;
+        return `<circle class="radar-pt" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${DOT_RADIUS}" fill="${profile.color}"/>`;
       })
       .join("") +
     '<g class="hov"></g>';
@@ -140,7 +144,7 @@ function describeDot(dots: Dot[], point: Point) {
     html:
       `<div class="tr on"><i style="background:${profile.color}"></i><span><b>${escapeHtml(fullName(profile.car))}</b></span></div>` +
       `<div class="tl">${axis.name}: ${axis.textOf(value)}</div><div class="tl">краще за ${percent(score)} авто</div>`,
-    marks: `<circle cx="${dot.x.toFixed(1)}" cy="${dot.y.toFixed(1)}" r="11" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`
+    marks: `<circle cx="${dot.x.toFixed(1)}" cy="${dot.y.toFixed(1)}" r="${HOVERED_RADIUS}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`
   };
 }
 
@@ -163,7 +167,7 @@ function smallProfile(profile: ProfileView, isShown: boolean) {
 
 // ---- choosing ----
 
-/** The cars on the big chart, in the order they were added. */
+/** The cars on the big chart, in the order they were pressed; at first, those at the top of the comparison. */
 function chosenCars() {
   const chosen = chosenIds?.map((id) => carById(id)!).filter(({ starred }) => starred);
   if (chosen?.length || chosenIds?.length === 0) return chosen!;

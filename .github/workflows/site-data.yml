@@ -1,8 +1,6 @@
 # Rebuilds site/cars.min.json (the packed copy of site/cars.csv that the site loads first)
-# whenever cars.csv changes on main without it, so the site never shows stale data,
-# and updates the ?v= version marks of the styles and code in site/index.html, so browsers
-# do not mix a new index.html with cached old code.
-# Both happen in one job so that two bot commits never race each other.
+# whenever cars.csv changes on main without it, so the site never shows stale data.
+# On a pull request it only checks that the file is up to date.
 name: Build cars.min.json
 on:
   push:

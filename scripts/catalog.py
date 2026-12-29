@@ -4,6 +4,7 @@ import csv
 import math
 import os
 import re
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -14,6 +15,7 @@ RIA_CACHE = Path(os.environ.get("RIA_CACHE", "/mnt/project-files/ria-cache"))  #
 PRICE_CHECK = Path(os.environ.get("RIA_PRICE_CHECK", "/mnt/project-files/price-check"))  # price logs outside the repository
 
 SINCE = 2004  # the first model year in the catalog
+ENGINE_LITRES = (0.6, 8.5)  # a displacement outside these is a mistake in the source
 MIN_LISTINGS = 5  # a median of fewer AUTO.RIA listings is not a price
 LOW_DATA = "мало даних"  # internal tag of a model known only from AUTO.RIA, never sent to the site
 RIA_SOURCE = "ria"  # engines.csv source: the engine was added from AUTO.RIA, not by hand
@@ -41,6 +43,14 @@ def write_csv(path, rows, fields=None):
 def read_index(path, key):
     """A table as {key: row}."""
     return {row[key]: row for row in read_csv(path)}
+
+
+def group_by(rows, key):
+    """{key(row): [rows]}, in the order of the rows."""
+    groups = defaultdict(list)
+    for row in rows:
+        groups[key(row)].append(row)
+    return groups
 
 
 def to_float(value, default=None):

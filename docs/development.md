@@ -53,13 +53,13 @@ data/  →  logic/  →  store.ts  →  ui/
 
 | Layer | What it does | What it must not do |
 |---|---|---|
-| `js/data/` | downloads and reads files, codes and their names, saved state | know the page |
-| `js/logic/` | counts, filters, searches: pure functions of what they are given | load, save or draw anything |
-| `js/types.ts` | the types all layers share: a car, the settings, the tariffs | have code |
-| `js/store.ts` | keeps the catalog, settings, filters and the comparison; caches the cost of every car | draw |
-| `js/ui/` | shows the state and changes it through the store | do price arithmetic |
+| `src/js/data/` | downloads and reads files, codes and their names, saved state | know the page |
+| `src/js/logic/` | counts, filters, searches: pure functions of what they are given | load, save or draw anything |
+| `src/js/types.ts` | the types all layers share: a car, the settings, the tariffs | have code |
+| `src/js/store.ts` | keeps the catalog, settings, filters and the comparison; caches the cost of every car | draw |
+| `src/js/ui/` | shows the state and changes it through the store | do price arithmetic |
 
-A layer imports only from the left; `tests/layers.test.ts` checks it. `js/main.ts` only starts the parts.
+A layer imports only from the left; `tests/layers.test.ts` checks it. `src/js/main.ts` only starts the parts.
 
 **All price arithmetic is in two files**, because the site is in TypeScript and the catalog is built in Python:
 
@@ -79,13 +79,13 @@ Sums inside the code are US dollars per year. Currency and period are applied on
 | an explanation | `#how` in `index.html`, the «?» notes in `ui/help-texts.ts`. Numbers come from `ui/examples.ts`: `<span data-number="name">` or `{name}` |
 | a setting | the field in `index.html` (`data-field`, `data-setting`), the default in `defaults.json`, its use in `cost.ts` |
 | a filter | `logic/filters.ts`, names in `ui/catalog/filter-names.ts` |
-| a column of the catalog | `data/schema.json`, `scripts/build_cars.py`, `js/data/cars.ts` |
+| a column of the catalog | `data/schema.json`, `scripts/build_cars.py`, `src/js/data/cars.ts` |
 | a key of `defaults.json` | `data/schema.json`, then `validate_data.py --doc` |
 
 ## Do not break
 
-- **Saved state**: the `localStorage` keys in `js/data/storage.ts` and the names of settings inside them (`gbo`, `kasko`, `svcMode` …). A renamed key loses what every visitor saved.
-- **Addresses**: `#browse`, `#compare`, `#settings`, `#how-…`, `#car=`, `#compare=`, the old `#my=`, the marks `?s=…`, model pages `auto/<model>/` (`modelSlug()` in `js/data/links.ts`). They are in shared links and in Google.
+- **Saved state**: the `localStorage` keys in `src/js/data/storage.ts` and the names of settings inside them (`gbo`, `kasko`, `svcMode` …). A renamed key loses what every visitor saved.
+- **Addresses**: `#browse`, `#compare`, `#settings`, `#how-…`, `#car=`, `#compare=`, the old `#my=`, the marks `?s=…`, model pages `auto/<model>/` (`modelSlug()` in `src/js/data/links.ts`). They are in shared links and in Google.
 - **Names of visit events** in `ui/analytics.ts`: the statistics continue under them.
 - **Offline copy** (`site/sw.js`): the network always goes first, so a deploy needs no change there. Change `CACHE` only when the way of saving changes.
 

@@ -82,7 +82,7 @@ export async function openApp(
   if (wait === "list") await expect(page.locator("#coverage")).toContainText("У каталозі", { timeout: 20_000 });
 }
 
-/** Saved state with chosen cars (format 13, as saveState() in js/store.ts writes it). */
+/** Saved state with chosen cars (as saveState() in src/js/store.ts writes it). */
 export function savedWith(ids: string[], extra: object = {}) {
   return { fmt: 14, shared: {}, filter: {}, cars: ids.map((id) => ({ id, star: true })), ...extra };
 }

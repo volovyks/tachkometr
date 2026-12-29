@@ -14,10 +14,10 @@ import { COST_PART_VIEW, partShares } from "../src/js/ui/cost-parts.ts";
 import { formatNumber } from "../src/js/ui/text.ts";
 import { hryvniaFormats } from "./lib/formats.ts";
 import { allModels } from "./lib/models.ts";
-import { openCatalog, readText, SITE_DIR } from "./lib/site.ts";
+import { colorTokens, openCatalog, readText, SITE_DIR } from "./lib/site.ts";
 
 const LOGO = readText("site/favicon.svg");
-const [TOKENS] = readText("site/css/tokens.css").match(/:root \{[^}]*\}/)!;
+const TOKENS = colorTokens();
 /** The tile without round corners: iOS and Android cut the corners themselves. */
 const SQUARE_LOGO = LOGO.replace(/ rx="\d+"/, "");
 

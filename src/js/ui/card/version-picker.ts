@@ -97,8 +97,8 @@ function choiceList(
   const button = (choice: Choice, i: number) => {
     const isFuelFirst = hasFuelHeads && (i === 0 || fuelOf(choices[i - 1]) !== fuelOf(choice));
     const head = isFuelFirst ? `<span class="vgrp">${FUELS[fuelOf(choice)]}</span>` : "";
-    const lowest = money(costOf(cheapestToOwn(choice.cars)).total);
-    return `${head}<button type="button" data-pick="${stepKey}" data-v="${escapeHtml(choice.value)}" aria-pressed="${isCurrent(choice)}" title="від ${lowest} на рік">${escapeHtml(nameOf(choice))}${generationYears(choice)}</button>`;
+    const lowest = periodMoney(costOf(cheapestToOwn(choice.cars)).total);
+    return `${head}<button type="button" data-pick="${stepKey}" data-v="${escapeHtml(choice.value)}" aria-pressed="${isCurrent(choice)}" title="від ${lowest} ${perPeriodText()}">${escapeHtml(nameOf(choice))}${generationYears(choice)}</button>`;
   };
   // each step is one line with the current choice; a press opens the full list
   return (

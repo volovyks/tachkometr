@@ -17,9 +17,10 @@ import json
 import re
 import unicodedata
 from collections import Counter, defaultdict
+from operator import itemgetter
 
 import site_defaults
-from catalog import CATALOG, RIA, RIA_FUEL, SINCE, generation_number, join_ids, read_csv, read_index, sort_gearboxes, split_ids, to_int, write_csv
+from catalog import CATALOG, RIA, RIA_FUEL, SINCE, generation_number, group_by, join_ids, read_csv, read_index, sort_gearboxes, split_ids, to_int, write_csv
 
 REFERENCE_YEAR = site_defaults.reference_year()
 MODEL_ALIASES = {"ml": "m", "johncooperworks": "cooper", "sealion": "sealion07", "emgrand7": "emgrand7ec7"}
@@ -120,13 +121,6 @@ def link_engine(engine, modifications):
     engine["drives"] = engine["drives"] or ";".join(sorted(drives - {""}))
 
 
-def group_by(rows, field):
-    groups = defaultdict(list)
-    for row in rows:
-        groups[row[field]].append(row)
-    return groups
-
-
 class Mapper:
     def __init__(self):
         self.brand_ids = {row["brand"]: row["ria_brand_id"] for row in read_csv(CATALOG / "brands.csv")}
@@ -134,9 +128,9 @@ class Mapper:
         self.generations = read_index(CATALOG / "generations.csv", "generation_id")
         self.engines = read_csv(CATALOG / "engines.csv")
         self.ria_models = read_csv(RIA / "ria_models.csv")
-        self.models_of_brand = group_by(self.ria_models, "ria_brand_id")
-        self.generations_of_model = group_by(read_csv(RIA / "ria_generations.csv"), "ria_model_id")
-        self.modifications_of_generation = group_by(read_csv(RIA / "ria_modifications.csv"), "ria_generation_id")
+        self.models_of_brand = group_by(self.ria_models, itemgetter("ria_brand_id"))
+        self.generations_of_model = group_by(read_csv(RIA / "ria_generations.csv"), itemgetter("ria_model_id"))
+        self.modifications_of_generation = group_by(read_csv(RIA / "ria_modifications.csv"), itemgetter("ria_generation_id"))
         self.counts, self.unmatched = Counter(), defaultdict(list)
 
     def map_models(self):

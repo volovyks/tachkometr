@@ -1,6 +1,7 @@
 // Small helpers over lists of numbers and cars.
 
 export const THOUSAND = 1000;
+export const MILLION = 1000 * THOUSAND;
 
 export const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
 

@@ -13,7 +13,8 @@ import {
   type Terms,
   TYRE_LIFE_KM,
   TYRE_LIFE_YEARS,
-  TYRES
+  TYRES,
+  UNDER_USUAL_KM
 } from "../logic/cost.ts";
 import { defaults, terms } from "../store.ts";
 import { money } from "./money.ts";
@@ -38,7 +39,7 @@ function drivingTexts({ km, usualKm, years, mileage, mileageLossPct }: Terms) {
     repairsByTimePct: percent(repairsByMileage(PARKED)),
     kmStep: formatNumber(MILEAGE_STEP),
     moreKmLossPct: plainNumber(mileageLossPct),
-    lessKmGainPct: plainNumber(mileageLossPct / 2)
+    lessKmGainPct: plainNumber(mileageLossPct * UNDER_USUAL_KM)
   };
 }
 
@@ -133,6 +134,7 @@ export function exampleTexts(): Record<string, string> {
     ...feesTexts(current),
     ...valueTexts(current, example),
     pricesMonth: monthText(defaults.pricesDate),
-    pricesDay: dayText(defaults.pricesDate)
+    pricesDay: dayText(defaults.pricesDate),
+    ratingYear: String(defaults.ratingYear)
   };
 }

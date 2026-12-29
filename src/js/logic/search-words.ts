@@ -54,7 +54,6 @@ export const ALIASES: Record<string, string> = {
   чери: "chery",
   заз: "zaz",
   запорожець: "zaz",
-  славута: "slavuta",
   ленд: "land",
   ровер: "rover",
   смарт: "smart",
@@ -120,7 +119,6 @@ export const ALIASES: Record<string, string> = {
   матіз: "matiz",
   сенс: "sens",
   нексія: "nexia",
-  таврія: "tavria",
   кібертрак: "cybertruck"
 };
 
@@ -154,7 +152,7 @@ export const STEMS = [
 /** Linking words that mean nothing on their own once «до 6 с» or «до $20 тис.» is taken out of the search. */
 export const LINKING_WORDS = ["до", "від", "з", "із", "зі", "та", "і", "и", "на", "за", "або", "чи", "для", "по"];
 
-/** How a Cyrillic word is most often typed in Latin. */
+/** How a Cyrillic word is most often typed in Latin. Without «й», «ї» and «ё»: normalize() in search.ts turns them into «и», «і» and «е». */
 export const TRANSLITERATION: Record<string, string> = {
   а: "a",
   б: "b",
@@ -168,8 +166,6 @@ export const TRANSLITERATION: Record<string, string> = {
   з: "z",
   и: "y",
   і: "i",
-  ї: "i",
-  й: "y",
   к: "k",
   л: "l",
   м: "m",
@@ -191,6 +187,5 @@ export const TRANSLITERATION: Record<string, string> = {
   я: "ya",
   ы: "y",
   э: "e",
-  ъ: "",
-  ё: "e"
+  ъ: ""
 };
