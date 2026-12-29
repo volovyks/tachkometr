@@ -1,8 +1,9 @@
 // «Скільки грошей забере авто»: a line per car with the money spent by the end of each year, and the sale at the end.
+import type { Car } from "../../types.ts";
 import { cashFlow } from "../../logic/cost.ts";
 import { minBy } from "../../logic/numbers.ts";
 import { currencyRate, starredCars, terms } from "../../store.ts";
-import { describeOnHover, initChartHover } from "../chart-tooltip.ts";
+import { type Describe, describeOnHover, initChartHover } from "../chart-tooltip.ts";
 import { colorOf } from "../comparison-cars.ts";
 import { $ } from "../dom.ts";
 import { money, shortMoney } from "../money.ts";
@@ -23,13 +24,16 @@ const NAME_HEIGHT = 13;
 
 const TOOLTIP = { cars: 10, nameLength: 30 };
 
+type Flow = { car: Car } & ReturnType<typeof cashFlow>;
+type Drawing = ReturnType<typeof layout>;
+
 // ---- the grid ----
 
 const STEPS = [1, 2, 2.5, 5];
 const LINES = { least: 4, most: 8 };
 
 /** A round step (1, 2, 2.5 or 5 × 10ⁿ) that wastes the least height around the values. */
-function roundGrid(lowest, highest) {
+function roundGrid(lowest: number, highest: number) {
   const range = highest - lowest;
   const power = 10 ** Math.floor(Math.log10(range / (LINES.most - 1)));
   const grids = [power, power * 10]
@@ -43,7 +47,7 @@ function roundGrid(lowest, highest) {
 }
 
 /** Everything the drawing needs: the size, the lines of the grid and the scales x(years), y(dollars). */
-function layout(chart, flows) {
+function layout(chart: Element, flows: Flow[]) {
   const width = Math.max(LEAST_WIDTH, Math.round(chart.getBoundingClientRect().width));
   const isWide = width >= WIDE_FROM;
   const height = isWide ? HEIGHT.wide : HEIGHT.narrow;
@@ -61,14 +65,14 @@ function layout(chart, flows) {
   const left = Math.max(MARGIN.left, Math.ceil(longest * LABEL.letter) + LABEL.padding);
   const right = width - (isWide ? MARGIN.right.wide : MARGIN.right.narrow);
   const { years } = flows[0];
-  const lastYear = years.at(-1);
-  const x = (year) => left + (year / (lastYear + SALE_STEP)) * (right - left);
-  const y = (usd) => bottom - ((usd - lines[0]) / (lines.at(-1) - lines[0])) * (bottom - top);
+  const lastYear = years.at(-1)!;
+  const x = (year: number) => left + (year / (lastYear + SALE_STEP)) * (right - left);
+  const y = (usd: number) => bottom - ((usd - lines[0]) / (lines.at(-1)! - lines[0])) * (bottom - top);
   const saleX = x(lastYear + SALE_STEP);
   return { width, height, isWide, top, bottom, left, right, lines, labels, years, x, y, saleX };
 }
 
-function gridSvg({ lines, labels, left, right, y }) {
+function gridSvg({ lines, labels, left, right, y }: Drawing) {
   return lines
     .map(
       (usd, i) =>
@@ -78,13 +82,13 @@ function gridSvg({ lines, labels, left, right, y }) {
     .join("");
 }
 
-function yearName(year) {
+function yearName(year: number) {
   if (year === 0) return "покупка";
   return Number.isInteger(year) ? `${year}-й рік` : yearsText(year);
 }
 
-function axisSvg({ years, lines, left, right, bottom, x, y, saleX, isWide }) {
-  const label = (text, at, anchor) =>
+function axisSvg({ years, lines, left, right, bottom, x, y, saleX, isWide }: Drawing) {
+  const label = (text: string, at: number, anchor: string) =>
     `<text x="${at}" y="${bottom + LABEL.underAxis}" text-anchor="${anchor}">${text}</text>`;
   const labels = years.map((year, i) => {
     // on a narrow chart the last year would collide with «продаж», which marks the same moment
@@ -97,7 +101,7 @@ function axisSvg({ years, lines, left, right, bottom, x, y, saleX, isWide }) {
 
 // ---- the lines ----
 
-function lineSvg({ car, spent, net }, { years, x, y, saleX }) {
+function lineSvg({ car, spent, net }: Flow, { years, x, y, saleX }: Drawing) {
   const color = colorOf(car);
   const points = spent.map((usd, i) => `${x(years[i]).toFixed(1)} ${y(usd).toFixed(1)}`);
   const end = `${saleX.toFixed(1)} ${y(net).toFixed(1)}`;
@@ -109,7 +113,7 @@ function lineSvg({ car, spent, net }, { years, x, y, saleX }) {
 }
 
 /** Names at the ends of the lines, moved down where they would overlap. */
-function namesSvg(flows, { isWide, y, saleX }) {
+function namesSvg(flows: Flow[], { isWide, y, saleX }: Drawing) {
   if (!isWide || flows.length > NAMED_LINES) return "";
   let lowestY = -Infinity;
   return [...flows]
@@ -124,16 +128,21 @@ function namesSvg(flows, { isWide, y, saleX }) {
 
 // ---- the tooltip: all the cars at the moment nearest to the pointer ----
 
-function momentName(i, years) {
+function momentName(i: number, years: number[]) {
   if (i === 0) return "Покупка: ціна й разові витрати";
   if (i === years.length) return "Після продажу: скільки авто коштувало насправді";
   if (i === years.length - 1) return `Перед продажем, через ${yearsText(years[i])}`;
   return `Після ${years[i]}-го року`;
 }
 
-function describer(flows, { years, x, y, saleX, top, bottom }) {
+interface Series {
+  car: Car;
+  sums: number[];
+}
+
+function describer(flows: Flow[], { years, x, y, saleX, top, bottom }: Drawing): Describe {
   const moments = [...years.map(x), saleX];
-  const series = flows.map(({ car, spent, net }) => ({ car, sums: [...spent, net] }));
+  const series: Series[] = flows.map(({ car, spent, net }) => ({ car, sums: [...spent, net] }));
   return (point) => {
     const at = minBy([...moments.keys()], (i) => Math.abs(moments[i] - point.x));
     const nearest = minBy(series, ({ sums }) => Math.abs(y(sums[at]) - point.y));
@@ -141,12 +150,12 @@ function describer(flows, { years, x, y, saleX, top, bottom }) {
     const byCost = [...series].sort((a, b) => a.sums[at] - b.sums[at]);
     const shown = byCost.slice(0, TOOLTIP.cars);
     if (!shown.includes(nearest)) shown.splice(-1, 1, nearest);
-    const row = (one) =>
+    const row = (one: Series) =>
       `<div class="tr${one === nearest ? " on" : ""}"><i style="background:${colorOf(one.car)}"></i><span>${escapeHtml(shorten(fullName(one.car), TOOLTIP.nameLength))}</span><em>${money(one.sums[at])}</em></div>`;
     const rest = series.length - shown.length;
     const more = rest ? `<div class="tmore">+ ще ${rest}, від найдешевших</div>` : "";
 
-    const mark = (one, attributes) =>
+    const mark = (one: Series, attributes: string) =>
       `<circle cx="${moments[at].toFixed(1)}" cy="${y(one.sums[at]).toFixed(1)}" fill="${colorOf(one.car)}" ${attributes}/>`;
     const others = series.filter((one) => one !== nearest).map((one) => mark(one, 'r="3"'));
     return {
@@ -161,10 +170,10 @@ function describer(flows, { years, x, y, saleX, top, bottom }) {
 
 // ---- the whole section ----
 
-const chip = (car) => `<span class="chip round" style="background:${colorOf(car)}"></span>`;
+const chip = (car: Car) => `<span class="chip round" style="background:${colorOf(car)}"></span>`;
 
-function drawLines(flows) {
-  const chart = $("cumChart");
+function drawLines(flows: Flow[]) {
+  const chart = $<SVGSVGElement>("cumChart");
   if (!chart.getBoundingClientRect().width) return; // folded: it is drawn when it opens
   const drawing = layout(chart, flows);
   const { width, height } = drawing;
@@ -198,4 +207,4 @@ export function drawMoneyChart() {
     .join("");
 }
 
-export const initMoneyChart = () => initChartHover($("cumChart"));
+export const initMoneyChart = () => initChartHover($<SVGSVGElement>("cumChart"));

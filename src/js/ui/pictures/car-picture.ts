@@ -1,12 +1,13 @@
 // The picture of one car: its cost in the sender's currency and period, what is paid from the pocket and what is not seen.
-import { HIDDEN_PARTS, POCKET_PARTS } from "../../logic/cost.ts";
+import type { Car } from "../../types.ts";
+import { type Cost, type CostPart, HIDDEN_PARTS, POCKET_PARTS } from "../../logic/cost.ts";
 import { sum } from "../../logic/numbers.ts";
 import { costOf, terms } from "../../store.ts";
 import { COST_PART_VIEW, partShares } from "../cost-parts.ts";
 import { headlineMoney, perPeriodText, readableMoney } from "../money.ts";
 import { fullName } from "../names.ts";
 import { formatNumber, NBSP, yearsText } from "../text.ts";
-import { Painter, PICTURE, SITE_ADDRESS, token } from "./painter.ts";
+import { Painter, PICTURE, SITE_ADDRESS, type TextStyle, token } from "./painter.ts";
 
 const MARGIN = 84;
 const CONTENT_WIDTH = PICTURE.width - 2 * MARGIN;
@@ -44,16 +45,18 @@ function styles() {
   };
 }
 
+type Styles = ReturnType<typeof styles>;
+
 /** «12 400» big and «грн» small; a sign before the number stays as big as the number. */
-function drawTotal(painter, total, y, style) {
-  const [, number, currency] = total.match(/^(.+?)(?:\s(грн))?$/);
+function drawTotal(painter: Painter, total: string, y: number, style: Styles) {
+  const [, number, currency] = total.match(/^(.+?)(?:\s(грн))?$/)!;
   painter.text(number, MARGIN, y, style.total);
   if (currency)
     painter.text(currency, MARGIN + painter.widthOf(number, style.total) + SPACE.currency, y, style.currency);
 }
 
 /** The sum depends on the mileage and on how long the car is kept, so the picture says both. */
-function drawConditions(painter, y, style) {
+function drawConditions(painter: Painter, y: number, style: TextStyle) {
   const { km, years } = terms();
   const text = `${perPeriodText()} · пробіг ${formatNumber(km)}${NBSP}км/рік · володіння ${yearsText(years)}`;
   let { size } = style;
@@ -62,7 +65,7 @@ function drawConditions(painter, y, style) {
   painter.text(text, MARGIN, y, { ...style, size });
 }
 
-function drawBar(painter, cost, y) {
+function drawBar(painter: Painter, cost: Cost, y: number) {
   let x = MARGIN;
   for (const { part, share } of partShares(cost)) {
     const width = CONTENT_WIDTH * share;
@@ -71,7 +74,15 @@ function drawBar(painter, cost, y) {
   }
 }
 
-function drawColumn(painter, { title, parts, cost, x, y }, style) {
+interface Column {
+  title: string;
+  parts: readonly CostPart[];
+  cost: Cost;
+  x: number;
+  y: number;
+}
+
+function drawColumn(painter: Painter, { title, parts, cost, x, y }: Column, style: Styles) {
   const right = x + (CONTENT_WIDTH - COLUMN_GAP) / 2;
   const total = sum(parts.map((part) => Math.max(cost[part], 0)));
   painter.text(`${title} ${headlineMoney(total)}`, x, y, style.columnTitle);
@@ -84,14 +95,14 @@ function drawColumn(painter, { title, parts, cost, x, y }, style) {
   });
 }
 
-function drawFooter(painter, style) {
+function drawFooter(painter: Painter, style: Styles) {
   const { width, height } = PICTURE;
   painter.rect(0, height - FOOTER.height, width, FOOTER.height, token("--surface"));
   painter.text("А скільки коштує ваше?", MARGIN, height - FOOTER.question, style.question);
   painter.text(SITE_ADDRESS, MARGIN, height - FOOTER.address, style.address);
 }
 
-export function carPicture(car) {
+export function carPicture(car: Car) {
   const cost = costOf(car);
   const painter = new Painter();
   const style = styles();

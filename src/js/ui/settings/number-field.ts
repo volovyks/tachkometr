@@ -5,23 +5,24 @@
 const FIELD = "[data-num]";
 
 /** NaN when it is not a number. */
-export function readNumber(text) {
+export function readNumber(text: string) {
   const number = text.replace(/\s/g, "").replace(",", ".");
   return /^(\d+\.?\d*|\.\d+)$/.test(number) ? parseFloat(number) : NaN;
 }
 
-export const writeNumber = (value) => String(value).replace(".", ",");
+export const writeNumber = (value: number) => String(value).replace(".", ",");
 
-const isField = (element) => element.matches?.(FIELD) ?? false;
-const selectAll = (field) => field.setSelectionRange(0, field.value.length); // Safari ignores select() while focusing
+const isField = (element: EventTarget | null): element is HTMLInputElement =>
+  (element as Element).matches?.(FIELD) ?? false;
+const selectAll = (field: HTMLInputElement) => field.setSelectionRange(0, field.value.length); // Safari ignores select() while focusing
 
 export function initNumberFields() {
-  let untouched = null; // { field, value }: focused, and nothing is typed yet
+  let untouched: { field: HTMLInputElement; value: string } | null = null; // focused, and nothing is typed yet
   let isTapping = false; // the tap that focused the field is not over
 
-  const isUntouched = (field) =>
+  const isUntouched = (field: HTMLInputElement) =>
     untouched?.field === field && field.value === untouched.value && document.activeElement === field;
-  const isAllSelected = ({ selectionStart, selectionEnd, value }) =>
+  const isAllSelected = ({ selectionStart, selectionEnd, value }: HTMLInputElement) =>
     selectionStart === 0 && selectionEnd === value.length;
 
   document.addEventListener("focusin", ({ target: field }) => {
@@ -36,8 +37,8 @@ export function initNumberFields() {
   });
 
   // Safari places the caret on mouseup, after focus
-  const selectAgain = (event) => {
-    const { target: field } = event;
+  const selectAgain = (event: MouseEvent) => {
+    const field = event.target as HTMLInputElement;
     const hasCaret = field.selectionStart === field.selectionEnd;
     if (!isTapping || !isUntouched(field) || !hasCaret) return;
     if (event.type === "mouseup") event.preventDefault();

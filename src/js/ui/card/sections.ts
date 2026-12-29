@@ -3,10 +3,18 @@
 import { isSavedAsFolded, saveFold } from "../compare/folds.ts";
 import { chevron, icon } from "../dom.ts";
 
-const foldKey = (name) => `card-${name}`;
+const foldKey = (name: string) => `card-${name}`;
 
-/** name: "cost", "specs" or "similar"; image: the icon of the heading; help: its "?" button. */
-export function cardSection({ name, image, title, help = "" }, content) {
+interface Section {
+  name: "cost" | "specs" | "similar";
+  /** The icon of the heading. */
+  image: string;
+  title: string;
+  /** The «?» button of the heading. */
+  help?: string;
+}
+
+export function cardSection({ name, image, title, help = "" }: Section, content: string) {
   const open = isSavedAsFolded(foldKey(name)) ? "" : " open";
   return (
     `<details class="dtsec" data-section="${name}"${open}><summary><h4>${icon(image)}<span>${title}</span>${help}</h4>${chevron()}</summary>` +
@@ -14,13 +22,14 @@ export function cardSection({ name, image, title, help = "" }, content) {
   );
 }
 
-export function initSections(dialog) {
+export function initSections(dialog: HTMLDialogElement) {
   // «toggle» does not bubble, so it is caught on the way down; it also comes for every open section that was just drawn
   dialog.addEventListener(
     "toggle",
     ({ target }) => {
-      const { section } = target.dataset;
-      if (section && isSavedAsFolded(foldKey(section)) === target.open) saveFold(foldKey(section), !target.open);
+      const details = target as HTMLDetailsElement;
+      const { section } = details.dataset;
+      if (section && isSavedAsFolded(foldKey(section)) === details.open) saveFold(foldKey(section), !details.open);
     },
     true
   );

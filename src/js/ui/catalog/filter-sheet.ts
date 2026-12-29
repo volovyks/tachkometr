@@ -6,7 +6,7 @@ import { addStep, currentStep, STEP } from "../history-steps.ts";
 import { tourMode } from "../tour/mode.ts";
 import { drawFilters } from "./filters.ts";
 
-const sheet = $("filters");
+const sheet = $<HTMLDetailsElement>("filters");
 let areChipsOld = false; // the chips were not redrawn while the sheet was closed
 
 const isOpenSheet = () => sheet.open && isNarrowPage();
@@ -28,8 +28,8 @@ function followToggle() {
   else if (!sheet.open && hasStep) history.back();
 }
 
-function closeByOutsidePress(event) {
-  if (!isOpenSheet() || tourMode.isOn || event.target.closest(".bside, #hpop, dialog")) return;
+function closeByOutsidePress(event: MouseEvent) {
+  if (!isOpenSheet() || tourMode.isOn || (event.target as Element).closest(".bside, #hpop, dialog")) return;
   event.preventDefault(); // the press only closes the sheet
   event.stopPropagation();
   sheet.open = false;

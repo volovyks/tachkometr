@@ -1,6 +1,7 @@
 // The first panel of the comparison: the cars from the best one with a bar of what each cost is made of.
+import type { Car } from "../../types.ts";
 import { classLabel } from "../../data/labels.ts";
-import { COST_PARTS } from "../../logic/cost.ts";
+import { COST_PARTS, type CostPart } from "../../logic/cost.ts";
 import { costOf, starredCars, state } from "../../store.ts";
 import { carIcon } from "../car-icon.ts";
 import { fuelHtml, removeButton, tagPills } from "../car-html.ts";
@@ -15,9 +16,9 @@ import { render } from "../view.ts";
 const PAGE = 30;
 let shownCount = PAGE;
 
-const tag = (html, className = "tag") => (html ? `<span class="${className}">${html}</span>` : "");
+const tag = (html: string, className = "tag") => (html ? `<span class="${className}">${html}</span>` : "");
 
-function rowHtml(car, highest) {
+function rowHtml(car: Car, highest: number) {
   const cost = costOf(car);
   const { total, perKm } = cost;
   const bar = costBar(cost, (_, text) => `${fullName(car)}\n${text}`);
@@ -35,7 +36,7 @@ function rowHtml(car, highest) {
   );
 }
 
-function moreHtml(count) {
+function moreHtml(count: number) {
   if (count > shownCount) {
     const next = Math.min(PAGE, count - shownCount);
     return `Показано ${shownCount} з ${count}. <button type="button" data-rank-count="${shownCount + PAGE}">Показати ще ${next}</button>`;
@@ -45,7 +46,7 @@ function moreHtml(count) {
     : "";
 }
 
-function legendRow(part) {
+function legendRow(part: CostPart) {
   return `<li>${colorChip(part)}<span>${COST_PART_VIEW[part].name}</span></li>`;
 }
 

@@ -9,12 +9,23 @@ const CORNER = 12;
 const LEAST_FRAME = 70; // a tall target is not cut shorter than this
 const ARROW = { half: 7, fromLeft: 18, fromRight: 32 };
 
-const clamp = (value, least, most) => Math.min(Math.max(value, least), most);
+interface Frame {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+interface TipSize {
+  width: number;
+  height: number;
+}
+
+const clamp = (value: number, least: number, most: number) => Math.min(Math.max(value, least), most);
 
 /** One frame around several elements; null when none of them is seen. */
-function frameAround(elements) {
+function frameAround(elements: (Element | null | undefined)[]) {
   const boxes = elements
-    .filter(Boolean)
+    .filter((element) => element != null)
     .map((element) => element.getBoundingClientRect())
     .filter(({ width, height }) => width > 0 && height > 0);
   if (!boxes.length) return null;
@@ -28,7 +39,7 @@ function frameAround(elements) {
 }
 
 /** A target taller than the room left for the tip is framed only as far as the tip lets it show. */
-function cutForTip(frame, tip) {
+function cutForTip(frame: Frame, tip: TipSize) {
   const lowest = innerHeight - tip.height - TIP_GAP - TIP_SIDE;
   const fitsBeside =
     frame.right + TIP_GAP + tip.width <= innerWidth - TIP_EDGE || frame.left - TIP_GAP - tip.width >= TIP_EDGE;
@@ -36,8 +47,14 @@ function cutForTip(frame, tip) {
   if (!fitsBeside && !fitsAbove && frame.bottom > lowest && lowest - frame.top >= LEAST_FRAME) frame.bottom = lowest;
 }
 
-/** { side, left, top } of the tip. side: "below", "above" or "float", when it points at nothing. */
-function placeTip(frame, tip, host) {
+/** side: "float" when the tip points at nothing. */
+interface Place {
+  side: "below" | "above" | "float";
+  left: number;
+  top: number;
+}
+
+function placeTip(frame: Frame | undefined, tip: TipSize, host: Element): Place {
   if (!frame) return { side: "float", left: (innerWidth - tip.width) / 2, top: (innerHeight - tip.height) / 2 };
   // inside the card the tip stays within its edges: Safari cuts what pokes out of a dialog, even a fixed element
   const inside = host.tagName === "DIALOG" ? host.getBoundingClientRect() : { left: 0, right: innerWidth };
@@ -57,18 +74,18 @@ function placeTip(frame, tip, host) {
 }
 
 /** The dimmed page with a round-cornered hole for each frame. */
-function maskPath(frames) {
+function maskPath(frames: Frame[]) {
   const holes = frames.map(({ left, top, right, bottom }) => {
     const [width, height] = [right - left, bottom - top];
     const r = Math.min(CORNER, width / 2, height / 2);
     const [across, down] = [width - 2 * r, height - 2 * r];
-    const corner = (dx, dy) => `a${r} ${r} 0 0 1 ${dx} ${dy}`;
+    const corner = (dx: number, dy: number) => `a${r} ${r} 0 0 1 ${dx} ${dy}`;
     return `M${left + r} ${top}h${across}${corner(r, r)}v${down}${corner(-r, r)}h${-across}${corner(-r, -r)}v${-down}${corner(r, -r)}Z`;
   });
   return `M0 0H${innerWidth}V${innerHeight}H0Z${holes.join("")}`;
 }
 
-function drawRings(layer, tip, frames) {
+function drawRings(layer: HTMLElement, tip: HTMLElement, frames: Frame[]) {
   for (const ring of layer.querySelectorAll(".tour-ring")) ring.remove();
   for (const { left, top, right, bottom } of frames) {
     const ring = Object.assign(document.createElement("div"), { className: "tour-ring" });
@@ -90,19 +107,19 @@ export function forgetSpotlight() {
 }
 
 /** groups: lists of elements; each list gets one frame, and the tip hangs off the last one. */
-export function drawSpotlight(layer, groups) {
-  const tip = layer.querySelector(".tour-tip");
+export function drawSpotlight(layer: HTMLElement, groups: (Element | null | undefined)[][]) {
+  const tip = layer.querySelector<HTMLElement>(".tour-tip")!;
   const tipSize = { width: tip.offsetWidth, height: tip.offsetHeight };
-  const frames = groups.map(frameAround).filter(Boolean);
-  if (frames.length) cutForTip(frames.at(-1), tipSize);
+  const frames = groups.map(frameAround).filter((frame) => frame !== null);
+  if (frames.length) cutForTip(frames.at(-1)!, tipSize);
   const drawing = JSON.stringify([frames, tipSize, innerWidth, innerHeight]);
   if (drawing === lastDrawing) return;
   lastDrawing = drawing;
 
-  layer.querySelector(".tour-mask path").setAttribute("d", maskPath(frames));
+  layer.querySelector(".tour-mask path")!.setAttribute("d", maskPath(frames));
   drawRings(layer, tip, frames);
   const frame = frames.at(-1);
-  const { side, left, top } = placeTip(frame, tipSize, layer.parentNode);
+  const { side, left, top } = placeTip(frame, tipSize, layer.parentElement!);
   tip.className = `tour-tip ${side}`;
   Object.assign(tip.style, { left: `${Math.round(left)}px`, top: `${Math.round(top)}px`, visibility: "" });
   if (!frame) return;

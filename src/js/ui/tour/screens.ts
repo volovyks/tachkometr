@@ -1,16 +1,11 @@
-// The screens of the first-visit tour, by the site's own path. Each one is:
-//   step, title, text(tour)   the text is asked again on every frame, so it follows what happens on the page
-//   enter(tour, isReturn)     gets the page ready
-//   targets(tour)             what is lit up: lists of elements, a frame around each list
-//   next(tour)                «Далі»: does the step for the visitor; may return the key of the next screen
-//   pressTarget(tour, element) a press on a lit-up place
-//   reached(tour)             the key of another screen when the visitor got there on their own
-//   back                      the key of the screen before; dropsFrom, dropsChange: what «Назад» takes back on the way
+// The screens of the first-visit tour, by the site's own path.
+import type { KeptLists } from "../compare/shared-list.ts";
+import type { Car } from "../../types.ts";
 import { THOUSAND } from "../../logic/numbers.ts";
-import { carById, changeSettings, costOf, state } from "../../store.ts";
+import { carById, type CatalogFilter, changeSettings, costOf, state } from "../../store.ts";
 import { closeCard, isCardOpen } from "../card/card.ts";
 import { setSearch } from "../catalog/search-box.ts";
-import { $, isNarrowPage } from "../dom.ts";
+import { $, isNarrowPage, type Timer } from "../dom.ts";
 import { isCalm } from "../feedback.ts";
 import { periodMoney, perPeriodText } from "../money.ts";
 import { modelName } from "../names.ts";
@@ -19,9 +14,63 @@ import { escapeHtml, plainNumber, roundTo, yearsText } from "../text.ts";
 import { render } from "../view.ts";
 import { tourMode } from "./mode.ts";
 
+export type ScreenKey =
+  "findFirst" | "addFirst" | "findSecond" | "addSecond" | "goCompare" | "compare" | "adjust" | "difference";
+
+/** One of the two cars. An example was chosen by the tour. */
+interface PickedCar {
+  car: Car;
+  isExample: boolean;
+}
+type Totals = { name: string; total: number }[];
+
+export interface Tour {
+  /** The element over the page. */
+  layer: HTMLElement;
+  /** Null is the welcome. */
+  screen: ScreenKey | null;
+  picks: PickedCar[];
+  /** The visitor types a car's name, sets the years or the mileage. */
+  isOwnSearch: boolean;
+  isOwnChange: boolean;
+  /** Before the settings were changed. */
+  start: { years: number; km: number; totals: Totals } | null;
+  /** What to bring back at the end. */
+  before: { filter: CatalogFilter; starred: Car[]; ownList: KeptLists | null };
+  /** The car in the open card, and was it in the comparison before. */
+  car?: Car;
+  wasAdded?: boolean;
+  /** What the tip says now. */
+  text?: string;
+  timer?: Timer;
+  frame?: number;
+}
+
+interface Screen {
+  step: number;
+  title: string;
+  isSearch?: boolean;
+  /** Asked again on every frame, so it follows what happens on the page. */
+  text: (tour: Tour) => string;
+  /** Gets the page ready. isReturn: a card was closed without adding the car. */
+  enter?: (tour: Tour, isReturn: boolean) => void;
+  /** What is lit up: a frame around each list. */
+  targets: (tour: Tour) => (Element | null | undefined)[][];
+  /** «Далі»: does the step for the visitor; may return the next screen. */
+  next?: (tour: Tour) => ScreenKey | void;
+  /** A press on a lit-up place. */
+  pressTarget?: (tour: Tour, element: Element) => void;
+  /** Another screen, when the visitor got there on their own. */
+  reached?: (tour: Tour) => ScreenKey | null | false;
+  back?: ScreenKey;
+  /** What «Назад» takes back on the way: the picks from this one on, the changed settings. */
+  dropsFrom?: number;
+  dropsChange?: boolean;
+}
+
 export const STEP_COUNT = 5;
-export const FIRST_SCREEN = "findFirst";
-export const LAST_SCREEN = "difference";
+export const FIRST_SCREEN = "findFirst" satisfies ScreenKey;
+export const LAST_SCREEN = "difference" satisfies ScreenKey;
 
 // an affordable pair, and the mileage turns it around: at 15 thousand km a year the Octavia is a little cheaper, at
 // EXAMPLE_KM the electric Bolt clearly is
@@ -35,14 +84,14 @@ const CARD_TIME = 260; // ms until an opened card is in place
 const LIT_MODELS = 3;
 const LOW_SCREEN = 720; // px; there the tip needs the room, and it says the sums itself
 
-const search = () => $("q").value.trim();
+const search = () => $<HTMLInputElement>("q").value.trim();
 const foundRows = () => [...document.querySelectorAll("#restList li.mrow")].slice(0, LIT_MODELS); // without the pinned cars
-const openFirstFound = () => foundRows()[0]?.querySelector(".row").click();
-const compareButton = () => document.querySelector("#restList .lgo");
-const addButton = () => $("details").querySelector(".cmpb");
-const costPanel = () => $("cmpHead").closest(".panel");
+const openFirstFound = () => foundRows()[0]?.querySelector<HTMLElement>(".row")!.click();
+const compareButton = () => document.querySelector<HTMLElement>("#restList .lgo")!;
+const addButton = () => $("details").querySelector<HTMLElement>(".cmpb");
+const costPanel = () => $("cmpHead").closest(".panel")!;
 
-function searchFor(text) {
+function searchFor(text: string) {
   setSearch(text);
   render();
 }
@@ -50,22 +99,29 @@ function searchFor(text) {
 // ---- 1 and 2: find a car and add it ----
 
 /** Letter by letter through the field's own «input», so that the list narrows down as it does for a person. */
-function typeExample(tour, name, delay) {
+function typeExample(tour: Tour, name: string, delay: number) {
   if (isCalm()) return searchFor(name);
   tour.timer = setTimeout(() => {
-    const field = $("q");
+    const field = $<HTMLInputElement>("q");
     field.value = name.slice(0, field.value.length + 1);
     field.dispatchEvent(new Event("input", { bubbles: true }));
     if (field.value.length < name.length) typeExample(tour, name, TYPING.letter);
   }, delay);
 }
 
-function setOwnSearch(tour, isOwn) {
+function setOwnSearch(tour: Tour, isOwn: boolean) {
   tour.isOwnSearch = isOwn;
   tourMode.isExample = !isOwn;
 }
 
-function findScreen({ index, title, lead, ...screen }) {
+type Given = Pick<Screen, "title" | "back" | "dropsFrom">;
+
+function findScreen({
+  index,
+  title,
+  lead,
+  ...screen
+}: Given & Pick<Screen, "reached"> & { index: number; lead: string }): Screen {
   const example = EXAMPLE_CARS[index];
   return {
     ...screen,
@@ -88,7 +144,7 @@ function findScreen({ index, title, lead, ...screen }) {
     targets: () => [[$("q").closest(".field")], foundRows()],
     pressTarget: (tour, element) => {
       clearTimeout(tour.timer);
-      element.closest("li").querySelector(".row").click();
+      element.closest("li")!.querySelector<HTMLElement>(".row")!.click();
     },
     next: (tour) => {
       clearTimeout(tour.timer);
@@ -106,10 +162,17 @@ function findScreen({ index, title, lead, ...screen }) {
 }
 
 /** The open card: its own «Додати до порівняння» adds the car, shows that it did and closes the card. */
-function addScreen({ index, title, found, ...screen }) {
-  const isFirstPick = ({ picks, car }) => index > 0 && picks[0].car === car;
-  const pressAdd = (tour) => {
-    const { car, wasAdded, isOwnSearch, picks } = tour;
+/** found: the screen after the car is added. */
+function addScreen({
+  index,
+  title,
+  found,
+  ...screen
+}: Given & { index: number; back: ScreenKey; found: ScreenKey }): Screen {
+  const isFirstPick = ({ picks, car }: Tour) => index > 0 && picks[0].car === car;
+  const pressAdd = (tour: Tour) => {
+    const { wasAdded, isOwnSearch, picks } = tour;
+    const car = tour.car!;
     if (wasAdded) {
       if (!isFirstPick(tour)) picks[index] = { car, isExample: false };
       closeCard();
@@ -117,7 +180,7 @@ function addScreen({ index, title, found, ...screen }) {
     }
     picks[index] = { car, isExample: !isOwnSearch };
     tour.layer.classList.add("wait"); // the button answers «Додано», then the card closes by itself
-    addButton().click();
+    addButton()!.click();
   };
   return {
     ...screen,
@@ -130,7 +193,7 @@ function addScreen({ index, title, found, ...screen }) {
         : "Це авто вже є у вашому порівнянні.";
     },
     enter: (tour) => {
-      tour.car = carById(state.carId);
+      tour.car = carById(state.carId)!;
       tour.wasAdded = tour.car.starred;
       setTimeout(() => addButton()?.scrollIntoView({ block: "center" }), CARD_TIME);
     },
@@ -146,27 +209,27 @@ function addScreen({ index, title, found, ...screen }) {
 
 // ---- 3 to 5: compare and change the settings ----
 
-const totalsNow = ({ picks }) => picks.map(({ car }) => ({ name: modelName(car), total: costOf(car).total }));
-const cheaperOf = ([first, second]) => (first.total <= second.total ? first : second);
+const totalsNow = ({ picks }: Tour) => picks.map(({ car }) => ({ name: modelName(car), total: costOf(car).total }));
+const cheaperOf = ([first, second]: Totals) => (first.total <= second.total ? first : second);
 
-function cheaperText(totals, lead) {
+function cheaperText(totals: Totals, lead: string) {
   const difference = Math.abs(totals[0].total - totals[1].total);
   return `${lead} <b>${escapeHtml(cheaperOf(totals).name)}</b>: на ${periodMoney(difference)} ${perPeriodText()}.`;
 }
 
 const yearsAndMileage = () => [...$("cmpBar").querySelectorAll(".cbg")];
-const hasChanged = ({ start }) => state.settings.km !== start.km || state.settings.years !== start.years;
-const thousands = (km) => plainNumber(roundTo(km / THOUSAND, 0.1));
+const hasChanged = ({ start }: Tour) => state.settings.km !== start!.km || state.settings.years !== start!.years;
+const thousands = (km: number) => plainNumber(roundTo(km / THOUSAND, 0.1));
 
-function pressSetting(tour, element) {
-  const button = element.closest("[data-setting]");
+function pressSetting(tour: Tour, element: Element) {
+  const button = element.closest<HTMLElement>("[data-setting]");
   if (!button) return;
   tour.isOwnChange = true;
   button.click();
 }
 
-function differenceText(tour) {
-  const { start } = tour;
+function differenceText(tour: Tour) {
+  const start = tour.start!;
   const { km, years } = state.settings;
   const totals = totalsNow(tour);
   const changes = [
@@ -182,7 +245,7 @@ function differenceText(tour) {
   return `${changes.join(", ")}<span class="tour-diff">${rows.join("")}</span>${verdict}`;
 }
 
-export const SCREENS = {
+export const SCREENS: Record<ScreenKey, Screen> = {
   findFirst: findScreen({
     index: 0,
     title: "Знайдіть перше авто",

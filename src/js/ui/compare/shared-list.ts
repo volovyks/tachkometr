@@ -7,18 +7,25 @@ import { say } from "../feedback.ts";
 import { NBSP } from "../text.ts";
 import { onRender, render, saveNow } from "../view.ts";
 
-const sameIds = (a, b) => a.length === b.length && a.every((id) => b.includes(id));
+const sameIds = (a: string[], b: string[]) => a.length === b.length && a.every((id) => b.includes(id));
 export const starredIds = () => starredCars().map(({ id }) => id);
 
-/** { own, sent }: ids of the cars; null when nothing is kept aside. */
-export const keptList = () => readStoredJson(STORED.ownList);
-export const keepList = (lists) => (lists ? writeStoredJson(STORED.ownList, lists) : removeStored(STORED.ownList));
+/** Ids of the cars. */
+export interface KeptLists {
+  own: string[];
+  sent: string[];
+}
 
-function starOnly(ids) {
+/** Null when nothing is kept aside. */
+export const keptList = () => readStoredJson(STORED.ownList) as KeptLists | null;
+export const keepList = (lists: KeptLists | null) =>
+  lists ? writeStoredJson(STORED.ownList, lists) : removeStored(STORED.ownList);
+
+function starOnly(ids: string[]) {
   for (const car of state.cars) car.starred = ids.includes(car.id);
 }
 
-export function showSharedList(ids) {
+export function showSharedList(ids: string[]) {
   const own = starredIds();
   if (own.length && !sameIds(own, ids)) keepList({ own, sent: ids });
   starOnly(ids);
@@ -35,7 +42,7 @@ function drawOffer() {
 }
 
 function bringBack() {
-  starOnly(keptList().own);
+  starOnly(keptList()!.own);
   keepList(null);
   render();
   const tab = $("tab-compare");

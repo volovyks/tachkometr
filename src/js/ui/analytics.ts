@@ -12,8 +12,20 @@ const SCRIPT = {
   async: true
 };
 
+interface Visit {
+  path: string;
+  title?: string;
+  event?: boolean;
+}
+declare global {
+  interface Window {
+    /** Ours before their script has loaded: what to count. Then theirs. */
+    goatcounter?: { path?: () => string; count?: (visit: Visit) => void };
+  }
+}
+
 /** Loads the counter, which counts this view. pathOf: returns the address to count, when it is not the page's own. */
-export function startCounter(pathOf) {
+export function startCounter(pathOf?: () => string) {
   if (location.hostname !== PUBLIC_HOST) return;
   if (pathOf) window.goatcounter = { path: pathOf };
   const script = Object.assign(document.createElement("script"), SCRIPT);
@@ -21,16 +33,16 @@ export function startCounter(pathOf) {
   document.body.append(script);
 }
 
-function count(visit) {
+function count(visit: Visit) {
   try {
-    window.goatcounter.count(visit);
+    window.goatcounter!.count!(visit);
   } catch {
     // statistics must never break the page
   }
 }
 
 /** Counts a view of another part of the page. Before the counter is loaded there is none to add: it counts the first view. */
-export function countView(path) {
+export function countView(path: string) {
   if (window.goatcounter?.count) count({ path });
 }
 
@@ -38,7 +50,7 @@ export function countView(path) {
  * Counts an event. Names are "<action>/<kind>[-variant]/<id>": the id is last in the path, never in the title, so that
  * GoatCounter keeps one row per car. An event from the first moments waits for the counter.
  */
-export function countEvent(path, title = path) {
+export function countEvent(path: string, title = path) {
   const send = () => count({ path, title, event: true });
   if (window.goatcounter?.count) send();
   else document.querySelector("script[data-goatcounter]")?.addEventListener("load", send);

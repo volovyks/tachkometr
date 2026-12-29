@@ -3,7 +3,7 @@ import { countEvent } from "./analytics.ts";
 import { confirmPress, isTouchScreen } from "./feedback.ts";
 
 /** Copies the text. Resolves to false when the browser does not allow it. */
-export async function copyText(text) {
+export async function copyText(text: string) {
   try {
     await navigator.clipboard.writeText(text);
     return true;
@@ -20,17 +20,23 @@ export const canSendPictures = () => hasShareMenu() && Boolean(navigator.canShar
 
 const busyButtons = new WeakSet(); // their share menu is open
 
-/**
- * Sends a message by a press of the button.
- *   label        the part of the button that answers «Скопійовано»
- *   title, text  the message; the link is the last word of the text and never a separate field, because several apps
- *                drop one of the two
- *   picture      a File to go with it, or null. It must be ready at the press: Safari opens the menu only straight from a tap
- *   eventPath    (action, variant) → the name of an event, see countEvent()
- *   eventTitle   the title of the events
- *   countPress   counts the press itself; gets true when a picture goes with the message
- */
-export async function sendMessage(button, message) {
+interface Message {
+  /** The part of the button that answers «Скопійовано». */
+  label: HTMLElement;
+  title: string;
+  /** The link is its last word and never a separate field, because several apps drop one of the two. */
+  text: string;
+  /** It must be ready at the press: Safari opens the menu only straight from a tap. */
+  picture?: File | null;
+  /** The name of an event, see countEvent(). */
+  eventPath: (action: string, variant?: string) => string;
+  eventTitle: string;
+  /** Counts the press itself. */
+  countPress: (hasPicture: boolean) => void;
+}
+
+/** Sends a message by a press of the button. */
+export async function sendMessage(button: HTMLElement, message: Message) {
   const { title, text, picture, eventPath, eventTitle, countPress } = message;
   if (busyButtons.has(button)) return;
   if (!hasShareMenu()) {
@@ -40,7 +46,7 @@ export async function sendMessage(button, message) {
     await copyMessage(button, message);
     return;
   }
-  const data = { title, text };
+  const data: ShareData = { title, text };
   const files = picture ? [picture] : null;
   if (files && navigator.canShare?.({ ...data, files })) data.files = files;
   countPress(Boolean(data.files));
@@ -49,8 +55,9 @@ export async function sendMessage(button, message) {
     await navigator.share(data); // succeeds only when an app was picked in the menu
     countEvent(eventPath("shared", "-app"), eventTitle);
   } catch (error) {
-    if (error.name !== "AbortError") {
-      countEvent(eventPath("share-error"), `${error.name}: ${error.message}`);
+    const { name, message: details } = error as Error;
+    if (name !== "AbortError") {
+      countEvent(eventPath("share-error"), `${name}: ${details}`);
       await copyMessage(button, message);
     } // otherwise the menu was closed
   } finally {
@@ -58,7 +65,7 @@ export async function sendMessage(button, message) {
   }
 }
 
-async function copyMessage(button, { label, text, eventPath, eventTitle }) {
+async function copyMessage(button: HTMLElement, { label, text, eventPath, eventTitle }: Message) {
   if (await copyText(text)) {
     countEvent(eventPath("shared", "-copy"), eventTitle);
     confirmPress(button, "Скопійовано, вставте в чат", label);

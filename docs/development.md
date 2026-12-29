@@ -61,7 +61,7 @@ data/  →  logic/  →  store.ts  →  ui/
 
 A layer imports only from the left; `tests/layers.test.js` checks it. `js/main.ts` only starts the parts.
 
-**All price arithmetic is in two files**, because the site is in JavaScript and the catalog is built in Python:
+**All price arithmetic is in two files**, because the site is in TypeScript and the catalog is built in Python:
 
 - `src/js/logic/cost.ts`: the yearly cost. `ownershipCost(car, terms)` adds up six parts, each a function of its own. `costTerms(settings, tariffs)` makes `terms`.
 - `scripts/pricing.py`: what goes into the catalog, that is depreciation and repairs of estimated cars and prices by engine power.
