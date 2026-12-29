@@ -11,7 +11,7 @@ The site is light: white panels on a light grey page under a header in the same 
 | Action | `--accent`, `--accent-soft`, `--accent-faint`; text on a fill `--on-accent` |
 | Attention | `--mark`, `--mark-soft` |
 | Header | `--brand-*` |
-| Data | cost parts `--seg-*`, fuels `--f-*`, cars on charts `--c1`…`--c12`, the best value `--good`, a wrong one `--bad`, a quiet bar `--bar` |
+| Data | cost parts `--seg-*`, fuels `--f-*`, cars on charts `--c1`…`--c12`, the best value `--good`, a wrong one `--bad` |
 | Radii | `--r-xs` marks, `--r-sm`, `--r-md` buttons and fields, `--r-lg` panels, `--r-xl` cards, `--r-pill` |
 | Font sizes | `--fs-2xs` (12px, the smallest) … `--fs-base` (16px) … `--fs-5xl` |
 | Touch targets | `--tap-lg` main controls, `--tap-md` ordinary, `--tap-sm` small ones that stand apart |

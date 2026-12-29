@@ -12,6 +12,7 @@ function lawOfYear(byYear: DefaultsFile["law"]["byYear"], year: number) {
 export function readDefaults(json: DefaultsFile, today = new Date()): Defaults {
   const { law, currency } = json;
   const uahRate = currency.rates.UAH;
+  const pricesYear = Number(json.updated.slice(0, 4));
   const { livingWageUah } = lawOfYear(law.byYear, today.getFullYear());
   return {
     // what a visitor can change, by the names saved in browsers and shared links; a plug-in hybrid's electric share is worked out for each car until it is set
@@ -22,7 +23,7 @@ export function readDefaults(json: DefaultsFile, today = new Date()): Defaults {
       luxTax: Math.round(law.luxTaxUah / uahRate),
       pensionUah: law.pensionLivingWages.map((wages) => wages * livingWageUah),
       uahRate,
-      year: Number(json.updated.slice(0, 4)) // the age of a car is counted from the year of the prices
+      year: pricesYear // the age of a car is counted from the year of the prices
     },
     luxuryTax: { uah: law.luxTaxUah, listYear: law.luxListYear },
     currency: currency.default,
@@ -31,6 +32,7 @@ export function readDefaults(json: DefaultsFile, today = new Date()): Defaults {
     pricesDate: json.pricesDate,
     pricesNote: json.pricesNote,
     feedbackUrl: json.feedbackUrl,
+    ratingYear: pricesYear + 1, // the prices of December 2026 make the rating of 2027
     popularity: json.popularity // listings on AUTO.RIA by «brand|model»
   };
 }

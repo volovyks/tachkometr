@@ -1,6 +1,6 @@
 // Sums in the chosen currency and period. Inside the site every sum is in US dollars per year.
 import type { Car } from "../types.ts";
-import { THOUSAND } from "../logic/numbers.ts";
+import { MILLION, THOUSAND } from "../logic/numbers.ts";
 import { MONTHS_IN_YEAR } from "../logic/cost.ts";
 import { currencyRate, state } from "../store.ts";
 import { formatNumber, NBSP, roundTo, withCurrency } from "./text.ts";
@@ -41,7 +41,7 @@ export const readableMoney = (usdPerYear: number) => roundedMoney(usdPerYear, re
 export const headlineMoney = (usdPerYear: number) =>
   roundedMoney(usdPerYear, (number) => (isHryvnia() ? HEADLINE_STEP_UAH : readableStep(number)));
 
-const MILLION = 1e6;
+const MOST_DECIMALS = 3;
 
 /**
  * «180 тис. грн», «$1,2 млн». gap: the distance between neighbouring labels of a chart, in the chosen currency:
@@ -56,7 +56,6 @@ export function shortMoney(usd: number, gap?: number) {
   if (!isMillions && size >= 100 * THOUSAND) step = THOUSAND;
   while (gap && step > 1 && Math.round(gap) % step) step /= 10;
   const unit = isMillions ? MILLION : THOUSAND;
-  const MOST_DECIMALS = 3;
   const short = formatNumber(roundTo(number, step) / unit, MOST_DECIMALS).replace(/,?0+$/, "");
   return withCurrency(`${short}${NBSP}${isMillions ? "млн" : "тис."}`, state.currency);
 }

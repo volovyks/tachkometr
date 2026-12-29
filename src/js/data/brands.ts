@@ -102,7 +102,7 @@ export const COUNTRIES = {
   Ukraine: "Україна"
 };
 
-export type Country = keyof typeof COUNTRIES;
+type Country = keyof typeof COUNTRIES;
 
 /** Most bought in Ukraine: shown first in the filter, the rest fold under «+N марок». */
 export const POPULAR_BRANDS = [

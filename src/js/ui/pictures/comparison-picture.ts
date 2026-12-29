@@ -34,9 +34,9 @@ const NAME_LINES = 2;
 const NAME_GAP = 30; // between the name and the sum
 
 function styles(scale: number) {
-  const [strong, ink, muted, accent, good] = ["--ink", "--ink", "--muted", "--mark", "--good"].map(token);
+  const [ink, muted, accent, good] = ["--ink", "--muted", "--mark", "--good"].map(token);
   return {
-    title: { size: 52, weight: 800, color: strong },
+    title: { size: 52, weight: 800, color: ink },
     details: { size: 30, color: muted },
     name: { size: Math.round(34 * scale), weight: 700, color: ink },
     total: { size: Math.round(38 * scale), weight: 800, color: ink },
@@ -58,14 +58,8 @@ const pictureName = (car: Car) => fullName(car).replace(/\s*\([^()]*поколі
 /** Returns the y where the rows may begin. */
 function drawVerdict(painter: Painter, verdict: Verdict | null, style: Styles) {
   const title = verdict?.title ?? `Вартість ${perPeriodText()}`;
-  let y = TITLE.y;
-  y = painter.paragraph(
-    painter.lines(title, CONTENT_WIDTH, style.title, TITLE.lines),
-    MARGIN,
-    y,
-    TITLE.line,
-    style.title
-  );
+  const titleLines = painter.lines(title, CONTENT_WIDTH, style.title, TITLE.lines);
+  let y = painter.paragraph(titleLines, MARGIN, TITLE.y, TITLE.line, style.title);
   if (verdict?.details) {
     const lines = painter.lines(verdict.details, CONTENT_WIDTH, style.details, DETAILS.lines);
     y = painter.paragraph(lines, MARGIN, y, DETAILS.line, style.details);

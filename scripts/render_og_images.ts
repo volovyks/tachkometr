@@ -12,7 +12,7 @@ import { join, resolve } from "node:path";
 import { chromium } from "@playwright/test";
 import { sum } from "../src/js/logic/numbers.ts";
 import { escapeHtml } from "../src/js/ui/text.ts";
-import { readText, BUILD_DIR } from "./lib/site.ts";
+import { BUILD_DIR, colorTokens } from "./lib/site.ts";
 
 const DIR = resolve(process.argv[2] ?? BUILD_DIR);
 const ONLY = process.argv[3]?.split(",");
@@ -26,7 +26,7 @@ const NAME_SIZES = [
   { letters: Infinity, px: 64 }
 ];
 
-const [TOKENS] = readText("site/css/tokens.css").match(/:root \{[^}]*\}/)!;
+const TOKENS = colorTokens();
 const STYLE = `${TOKENS}
 * { margin: 0; box-sizing: border-box; }
 body { position: relative; width: ${SIZE.width}px; height: ${SIZE.height}px; padding: 56px 64px; overflow: hidden;

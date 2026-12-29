@@ -1,12 +1,10 @@
 // How the values of the filters are written on the chips.
-import { THOUSAND } from "../../logic/numbers.ts";
+import { MILLION, THOUSAND } from "../../logic/numbers.ts";
 import { BRAND_COUNTRY } from "../../data/brands.ts";
 import { BODIES, FUELS, SIZES } from "../../data/labels.ts";
 import { ACCELERATION_EDGES, type FilterKey, PRICE_EDGES, YEAR_EDGES } from "../../logic/filters.ts";
 import { allTags, state } from "../../store.ts";
 import { NBSP, plainNumber, withCurrency } from "../text.ts";
-
-const MILLION = 1e6;
 
 const amount = (number: number) =>
   number < MILLION

@@ -37,7 +37,7 @@ export const BAND_COUNT = {
 
 const bandOf = (edges: number[], value: number) => String(edges.filter((edge) => value >= edge).length);
 
-export interface FilterMoney {
+interface FilterMoney {
   currency: Currency;
   rate: number;
 }

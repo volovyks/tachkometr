@@ -74,7 +74,7 @@ function roadFactor(engine: keyof typeof ROAD_USE, { cityShare }: Terms) {
   return 1 + (offBalance >= 0 ? city * offBalance : highway * -offBalance);
 }
 
-export function homeElectricityPrice({ elecPrice, night, nightPriceFactor }: Terms) {
+function homeElectricityPrice({ elecPrice, night, nightPriceFactor }: Terms) {
   return night === NIGHT_TARIFF ? elecPrice * nightPriceFactor : elecPrice;
 }
 
@@ -117,7 +117,7 @@ function fuelCostPerKm(car: Car, terms: Terms) {
   return (realFuelUse(car, terms) * roadFactor(engine, terms) * price) / RATED_KM;
 }
 
-export function energyCostPerKm(car: Car, terms: Terms) {
+function energyCostPerKm(car: Car, terms: Terms) {
   // beyond one charge a night an electric car is charged at fast stations
   if (car.fuel === "ev")
     return electricCostPerKm(car.use, electricityPrice(terms, nightChargeShare(car, terms)), terms);
@@ -132,7 +132,7 @@ export function energyCostPerKm(car: Car, terms: Terms) {
 
 const DIRECT_INJECTION = /TSI|TFSI|FSI|GDI|T-GDI|EcoBoost|DIG-T|THP|PureTech|SkyActiv-G|безпосередн/i;
 
-export function hasLpgKit(car: Car, { gbo }: Terms) {
+function hasLpgKit(car: Car, { gbo }: Terms) {
   return car.fuel === "petrol" && (gbo === LPG.installed || gbo === LPG.toInstall);
 }
 
@@ -164,13 +164,13 @@ const INSURANCE_BY_ENGINE: { toCc: number; tariff: keyof Tariffs["osagoUah"] }[]
 ];
 
 /** Compulsory insurance (ОСЦПВ): the average price in Ukraine by engine size. */
-export function insuranceCost({ fuel, engineCc }: Car, { osagoUah, uahRate }: Terms) {
+function insuranceCost({ fuel, engineCc }: Car, { osagoUah, uahRate }: Terms) {
   const tariff = fuel === "ev" ? "ev" : INSURANCE_BY_ENGINE.find(({ toCc }) => engineCc <= toCc)!.tariff;
   return Math.round(osagoUah[tariff] / uahRate);
 }
 
 /** Voluntary insurance (КАСКО): mini is a flat sum, full is a share of the car's value. */
-export function cascoCost(value: number, { kasko, cascoMini, cascoFullPct }: Terms) {
+function cascoCost(value: number, { kasko, cascoMini, cascoFullPct }: Terms) {
   if (kasko === CASCO.mini) return cascoMini;
   return kasko === CASCO.full ? percentOf(cascoFullPct, value) : 0;
 }
@@ -218,7 +218,7 @@ function serviceClass({ body, size }: Car) {
 }
 
 /** Planned servicing at the usual mileage in an independent garage: by class and brand, not by the car's price. */
-export function usualServicing(car: Car, terms: Terms) {
+function usualServicing(car: Car, terms: Terms) {
   const rules = terms.servicing;
   const electric = car.fuel === "ev";
   const carClass = serviceClass(car);
@@ -230,7 +230,7 @@ export function usualServicing(car: Car, terms: Terms) {
   return Math.round(price);
 }
 
-export function servicingCost(car: Car, terms: Terms) {
+function servicingCost(car: Car, terms: Terms) {
   return usualServicing(car, terms) * servicingByMileage(terms) * SERVICE_PRICE[terms.svcMode].servicing;
 }
 
@@ -244,7 +244,7 @@ export function repairsGrowth(
 }
 
 /** Unplanned repairs in the given year of ownership: they grow with age, and distance adds to the wear. */
-export function repairsCost(car: ValuedCar, year: number, terms: Terms) {
+function repairsCost(car: ValuedCar, year: number, terms: Terms) {
   const growth = repairsGrowth({ isElectric: car.fuel === "ev", isPremium: isPremium(car, terms) }, terms);
   const wear = repairsByMileage(terms);
   return (car.repairs * terms.repairsFactor + growth * year * wear) * SERVICE_PRICE[terms.svcMode].repairs * wear;
@@ -283,11 +283,11 @@ function tyreSize({ body, size, newPrice }: Car) {
 }
 
 /** A summer and a winter set wear out in turn; even unused tyres are replaced in time. */
-export function tyreWearCost(setPrice: number, lifeKm: number, km: number) {
+function tyreWearCost(setPrice: number, lifeKm: number, km: number) {
   return setPrice * Math.max(km / lifeKm, TYRE_SETS / TYRE_LIFE_YEARS);
 }
 
-export function tyresCost(car: Car, { km }: Terms) {
+function tyresCost(car: Car, { km }: Terms) {
   const { set, change } = TYRES[tyreSize(car)];
   const wear =
     car.fuel === "ev"
@@ -301,7 +301,7 @@ export function tyresCost(car: Car, { km }: Terms) {
 const MAX_DEPRECIATION = 0.6;
 const VAT = 1.2;
 export const MILEAGE_STEP = 10000; // km; mileageLossPct percent is added per step over the usual mileage
-const UNDER_USUAL_KM = 0.5; // a smaller mileage saves half of what the same extra mileage takes
+export const UNDER_USUAL_KM = 0.5; // a smaller mileage saves half of what the same extra mileage takes
 
 const ageOf = (car: ValuedCar, { year }: Terms) => Math.max(year - car.year, 0);
 
