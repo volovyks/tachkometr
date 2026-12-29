@@ -14,7 +14,7 @@
 | `share-count.spec.ts` | visits that come from shared links are counted and the mark leaves the address |
 | `onboarding.spec.ts` | how a visit starts: plain visit, returning visitor, every kind of link, dead links, the installed app, the install offer (the table in docs/ux.md, «Entry flows»); `npm run test:entry` runs only these |
 | `tour.spec.ts` | the first-visit hints: all steps with «Далі» (Next) and by hand, nothing left behind, «Пропустити» (Skip), keys, shown only once, «Показати підказки» (Show hints) |
-| `app.spec.ts` | tabs and addresses, the logo, screen width, loading: `cars.csv` when the packed file is missing, the failure message |
+| `app.spec.ts` | tabs and addresses, the logo, screen width, loading: `cars.csv` when the packed file is missing, the failure message, a mix of old and new files during a deploy |
 | `charts.spec.ts` | comparison charts (lines, labels, the hint on tap, the radar) and fuel and charging settings: LPG kit, city/highway, home charging, night tariff |
 | `pwa.spec.ts` | the installable app: manifest and icons, «Встановити застосунок» (Chrome's offer, the hint on iPhone), working offline |
 
