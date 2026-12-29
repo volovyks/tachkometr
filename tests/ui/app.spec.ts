@@ -57,6 +57,39 @@ test.describe("data loading", () => {
     });
 });
 
+test.describe("a mix of old and new files, as during a deploy", () => {
+  // the code asks a module for a name that its old version does not have, so the browser starts none of it
+  const OLD_MODULE = { contentType: "text/javascript", body: "export const old = 1;" };
+  const MODULE = /js\/logic\/cost\.js/;
+
+  test("is replaced by the new files without the visitor noticing", async ({ page, pageErrors }) => {
+    let requests = 0;
+    await page.route(MODULE, (r) => (++requests === 1 ? r.fulfill(OLD_MODULE) : r.continue()));
+    await openApp(page);
+    await expect(page.locator("#carList li.mrow").first()).toBeVisible();
+    expect(requests).toBeGreaterThan(1);
+    pageErrors.length = 0; // of the first, mixed page
+  });
+
+  test("that stays is explained, with one reload and not an endless row of them", async ({ page, pageErrors }) => {
+    let opened = 0;
+    page.on("request", (request) => {
+      if (request.isNavigationRequest()) opened++;
+    });
+    await page.route(MODULE, (r) => r.fulfill(OLD_MODULE));
+    await openApp(page, { wait: "none" });
+    const failure = page.locator("#restList .loaderr");
+    await expect(failure).toContainText("Не вдалося завантажити таблицю авто");
+    await expect(page.locator("#restList .skel")).toBeHidden();
+    expect(opened).toBe(2);
+    // the site is whole again: the button brings it back
+    await page.unroute(MODULE);
+    await failure.getByRole("button", { name: "Спробувати ще раз" }).click();
+    await expect(page.locator("#carList li.mrow").first()).toBeVisible();
+    pageErrors.length = 0; // of the mixed pages; a page that reloads may not get to report its own
+  });
+});
+
 test("nothing flashes on a press: no browser highlight, no hover styles without a mouse", async ({ page }) => {
   await openApp(page);
   const problems = await page.evaluate(() => {

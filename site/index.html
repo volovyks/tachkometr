@@ -29,6 +29,36 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="ТачкоМетр">
 <meta name="claude:search" content="ТачкоМетр: an interactive Ukrainian-language calculator of the true yearly cost of owning a car (fuel or charging, insurance, servicing, depreciation, one-off buying costs and investment returns forgone). Browse 17,000+ car versions (940 models) from model years 2004–2026, pick the ones you like and compare their yearly and ten-year costs, performance and specs side by side.">
+<script>
+/* A page opened while the site is being updated can get a mix of old and new files, and its code does not start. Then every
+   file is downloaded again past the browser's cache and the page reloads. If that has just been tried, it says so instead. */
+(function () {
+  var TRIED = "car-true-cost-v4-refreshed", PAUSE = 60000; // ms
+  var OWN_FILES = 'link[rel="modulepreload"], link[rel="stylesheet"], script[src]';
+  function showError() {
+    document.body.classList.replace("booting", "loadfail");
+    document.querySelectorAll("#restList .skel").forEach(function (rows) { rows.classList.add("failed"); });
+    document.querySelectorAll(".loaderr").forEach(function (box) { box.hidden = false; });
+    document.getElementById("filters").open = false; // on a phone it lies over the message until the code closes it
+    document.querySelectorAll("[data-reload]").forEach(function (button) { button.addEventListener("click", refresh); });
+  }
+  function refresh() {
+    var own = [].map.call(document.querySelectorAll(OWN_FILES), function (file) { return file.href || file.src; })
+      .filter(function (url) { return url.indexOf(location.origin) === 0; });
+    var all = [location.pathname].concat(own).map(function (url) { return fetch(url, { cache: "reload" }); });
+    return Promise.all(all).then(function () { location.reload(); });
+  }
+  function recover() {
+    try {
+      if (Date.now() - sessionStorage.getItem(TRIED) < PAUSE) return showError();
+      sessionStorage.setItem(TRIED, Date.now());
+    } catch (e) { return showError(); }
+    refresh().catch(showError);
+  }
+  // the browser runs js/main.js, or gives up on it, before this event
+  addEventListener("DOMContentLoaded", function () { if (!window.__tmStarted) recover(); });
+})();
+</script>
 <script>/* the car table and settings start downloading now, alongside the code, instead of after it (js/main.js picks these up) */ try { window.__tmEarly = { defs: fetch("defaults.json", { cache: "no-cache" }), cars: fetch("cars.min.json", { cache: "no-cache" }) }; } catch (e) {}</script>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="importmap">{"imports":{}}</script>
