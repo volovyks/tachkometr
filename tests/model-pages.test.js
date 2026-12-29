@@ -3,10 +3,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { openCatalog } from "../scripts/lib/site.js";
-import { brandSlug, modelPageUrl, modelSlug } from "../site/js/data/links.js";
-import { carById, state } from "../site/js/store.js";
-import { modelKey } from "../site/js/logic/versions.js";
-import { shareCarText } from "../site/js/ui/share-text.js";
+import { brandSlug, modelPageUrl, modelSlug } from "../src/js/data/links.ts";
+import { carById, state } from "../src/js/store.ts";
+import { modelKey } from "../src/js/logic/versions.ts";
+import { shareCarText } from "../src/js/ui/share-text.ts";
 import { run, temporarySite } from "./lib/build.js";
 
 openCatalog();

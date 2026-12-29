@@ -54,6 +54,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # model-pages, rating and mark-env tests need the built site
+      - name: Build
+        run: npm ci && python3 scripts/build_site.py
       - name: Data against the schema (data/schema.json)
         run: python3 scripts/validate_data.py
       - name: site/cars.csv matches data/catalog/

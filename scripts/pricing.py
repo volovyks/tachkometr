@@ -1,7 +1,7 @@
 """The price arithmetic of the car catalog: what a car costs in listings, how fast it gets cheaper, what its repairs cost.
 
 Pure functions of numbers, with no files and no catalog rows, so each rule can be read and tested on its own.
-What an owner pays per year is worked out from these numbers on the site, in site/js/logic/cost.js.
+What an owner pays per year is worked out from these numbers on the site, in src/js/logic/cost.ts.
 """
 
 import math

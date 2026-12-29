@@ -1,4 +1,4 @@
-// The script of the model pages (site/js/model-page.js): visits from shared links and «Поділитися».
+// The script of the model pages (src/js/model-page.ts): visits from shared links and «Поділитися».
 import { extname } from "node:path";
 import { run, temporarySite } from "../lib/build.js";
 import { expect, test } from "./helpers.js";

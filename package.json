@@ -1,19 +1,25 @@
 {
-  "name": "tachkometr-tests",
+  "name": "tachkometr",
   "private": true,
   "type": "module",
-  "description": "TachkoMetr checks. The site itself needs none of these dependencies: it is static.",
+  "description": "Build and checks of TachkoMetr. Nothing from here reaches the browser: the site has no dependencies.",
   "scripts": {
-    "test": "node --test \"tests/*.test.js\" && playwright test -c tests/ui",
-    "test:calc": "node --test \"tests/*.test.js\"",
-    "test:ui": "playwright test -c tests/ui --project=desktop --project=phone --project=iphone",
-    "test:entry": "playwright test -c tests/ui onboarding.spec.js --project=desktop --project=phone",
+    "build": "python3 scripts/build_site.py",
+    "test": "npm run build && node --test \"tests/*.test.js\" && playwright test -c tests/ui",
+    "test:calc": "npm run build && node --test \"tests/*.test.js\"",
+    "test:ui": "npm run build && playwright test -c tests/ui --project=desktop --project=phone --project=iphone",
+    "test:entry": "npm run build && playwright test -c tests/ui onboarding.spec.js --project=desktop --project=phone",
     "report": "playwright show-report tests/ui/report",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
-    "prettier": "3.10.3"
+    "@types/node": "22.20.8",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }

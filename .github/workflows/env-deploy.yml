@@ -41,12 +41,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # cars.min.json and the ?v= marks in index.html: the bot commits them on main (site-data.yml) but does not push to develop
-      # (the branch is protected by a ruleset with required checks), so for dev they are rebuilt here, without a commit.
-      - name: cars.min.json and version marks
-        run: |
-          python3 scripts/build_site_data.py
-          python3 scripts/stamp_assets.py
+      # cars.min.json: the bot commits it on main (site-data.yml) but does not push to develop
+      # (the branch is protected by a ruleset with required checks), so for dev it is rebuilt here, without a commit.
+      - name: cars.min.json
+        run: python3 scripts/build_site_data.py
       # Average fuel prices of the day (fuel-prices.yml), as on production (pages.yml).
       - name: Fuel prices of the day
         env:
@@ -54,9 +52,12 @@ jobs:
         run: |
           sh .github/scripts/last_fuel_prices.sh fuel
           python3 scripts/fuel_prices.py apply fuel/fuel-prices.json || echo "::warning::Fuel prices of the day were not applied"
-      # Everything in site/ is public; data/, scripts/, tests/ and docs stay in the repository only.
-      - name: Site files (site/)
-        run: cp -r site _site
+      # The site itself: a copy of site/ and the code of src/js/ as JavaScript. Everything in _site/ is public;
+      # data/, scripts/, src/, tests/ and docs stay in the repository only.
+      - name: Site (_site/)
+        run: |
+          npm ci
+          python3 scripts/build_site.py
       # required, as on production (pages.yml): a failure here shows on dev before a release
       - name: Model pages and the ranking
         run: |

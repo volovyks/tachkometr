@@ -33,13 +33,14 @@ Then:
 
 ```
 npm run test:ui                       # scenarios on all three screens
+npm run build                         # after every change of the site, before the commands below
 npx playwright test -c tests/ui --project=desktop  # desktop only
 npx playwright test -c tests/ui card               # only card.spec.js
 npx playwright test -c tests/ui --ui               # a window that shows every step
 npm run report                        # the report of the last run
 ```
 
-Playwright starts the server (`python3 -m http.server 8765 --directory site`) itself.
+Playwright starts the server (`python3 -m http.server 8765 --directory _site`) itself.
 
 ## If a check failed in CI
 

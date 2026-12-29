@@ -1,5 +1,5 @@
 // The frame of a static page: head with link previews, icons and styles.
-import { escapeHtml } from "../../site/js/ui/text.js";
+import { escapeHtml } from "../../src/js/ui/text.ts";
 import { versioned } from "./site.js";
 
 export const SITE_NAME = "ТачкоМетр";

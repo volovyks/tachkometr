@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { readJson } from "../scripts/lib/site.js";
-import { readDefaults } from "../site/js/data/defaults.js";
+import { readDefaults } from "../src/js/data/defaults.ts";
 
 const json = readJson("site/defaults.json");
 const { law, pricesUah, settings: usualSettings } = json;

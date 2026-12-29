@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { openCatalog } from "../scripts/lib/site.js";
-import { BRAND_COUNTRY, COUNTRIES } from "../site/js/data/brands.js";
+import { BRAND_COUNTRY, COUNTRIES } from "../src/js/data/brands.ts";
 import {
   CASCO,
   cashFlow,
@@ -14,9 +14,9 @@ import {
   luxuryTax,
   ownershipCost,
   SERVICE
-} from "../site/js/logic/cost.js";
-import { sum } from "../site/js/logic/numbers.js";
-import { carById, defaults, state } from "../site/js/store.js";
+} from "../src/js/logic/cost.ts";
+import { sum } from "../src/js/logic/numbers.ts";
+import { carById, defaults, state } from "../src/js/store.ts";
 
 openCatalog();
 const { cars } = state;

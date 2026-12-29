@@ -1,6 +1,6 @@
-// Sums on the static pages: hryvnias at the usual settings. The site shows the same sums to a new visitor (site/js/ui/money.js).
-import { formatNumber, NBSP, range, roundTo, withCurrency } from "../../site/js/ui/text.js";
-import { MONTHS_IN_YEAR } from "../../site/js/logic/cost.js";
+// Sums on the static pages: hryvnias at the usual settings. The site shows the same sums to a new visitor (src/js/ui/money.ts).
+import { formatNumber, NBSP, range, roundTo, withCurrency } from "../../src/js/ui/text.ts";
+import { MONTHS_IN_YEAR } from "../../src/js/logic/cost.ts";
 
 const COST_STEP = 100; // hryvnias
 const THOUSAND = 1e3;

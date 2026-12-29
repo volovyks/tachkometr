@@ -403,7 +403,7 @@ button {
 
 /* ---- the answer to a press ---- */
 
-/* a row gets a soft tint and sinks a little; .pressed is kept until what it opens is shown (pressThen in js/ui/feedback.js) */
+/* a row gets a soft tint and sinks a little; .pressed is kept until what it opens is shown (pressThen in js/ui/feedback.ts) */
 .list li.mrow .row::after,
 .rrow {
   transition: background-color var(--time-fast);

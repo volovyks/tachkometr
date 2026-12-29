@@ -17,7 +17,7 @@ async function stubCounter(page, { late = false, share = false } = {}) {
       window.__gc = [];
       window.goatcounter = late ? {} : { count: (v) => window.__gc.push(v) };
       if (late)
-        // as index.html does on the public site: the script tag is on the page before js/main.js, a module, starts
+        // as index.html does on the public site: the script tag is on the page before js/main.ts, a module, starts
         document.addEventListener(
           "readystatechange",
           () => {

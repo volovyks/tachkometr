@@ -4,17 +4,17 @@ import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { dirname, join, normalize } from "node:path";
 import { describe, it } from "node:test";
-import { readText, SITE_DIR } from "../scripts/lib/site.js";
+import { readText, ROOT } from "../scripts/lib/site.js";
 
 const MAY_IMPORT = {
   "data/": ["data/"],
   "logic/": ["logic/"],
-  "store.js": ["data/", "logic/"]
+  "store.ts": ["data/", "logic/"]
 };
 const PAGE = /\b(document|window|location|navigator)\b/;
 
-const files = readdirSync(join(SITE_DIR, "js"), { recursive: true }).filter((file) => file.endsWith(".js"));
-const codeOf = (file) => readText(`site/js/${file}`).replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, "");
+const files = readdirSync(join(ROOT, "src/js"), { recursive: true }).filter((file) => file.endsWith(".ts"));
+const codeOf = (file) => readText(`src/js/${file}`).replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, "");
 
 describe("layers", () => {
   for (const [layer, allowed] of Object.entries(MAY_IMPORT)) {
