@@ -11,6 +11,12 @@ DEPRECIATION_LIMITS = (4, 15)  # % per year for estimated cars
 TYPICAL_DEPRECIATION = 7.5  # % per year when there is nothing to compare with
 DEPRECIATION_SPREAD = 1.0  # versions of one model, year and fuel differ by no more than this many points from the middle
 BRAND_FACTOR_LIMITS = (0.85, 1.2)
+OWN_DROP_LIMITS = (0.6, 1.6)  # how far a car's own listings may move it from what is typical
+
+TREND_YEARS = 4  # a price trend is drawn through the model years this close to the car's
+TREND_MIN_PRICES = 3
+TREND_MIN_SPAN = 3  # years between the oldest and the newest of them
+TREND_TRUSTED_PRICES = 5  # with this many prices the trend is trusted as far as they lie on one line
 
 POWER_EXPONENT = 0.45  # price ~ power^0.45: the median over 637 pairs of hand-priced versions of one model, year and fuel
 POWER_FACTOR_LIMITS = (0.4, 1.6)
@@ -43,11 +49,11 @@ def car_age(year, reference_year):
 def yearly_drop(price_by_year, year):
     """(% per year, trust 0…1) from prices of one engine in neighbouring model years, or None when they say too little.
 
-    A straight line through the logarithms of prices within 4 years of the car's year, at least 3 prices over 3 years or more.
+    A straight line through the logarithms of prices of the model years around the car's.
     The smoother the prices and the more of them, the higher the trust.
     """
-    points = [(y, math.log(price)) for y, price in price_by_year.items() if abs(y - year) <= 4]
-    if len(points) < 3 or max(y for y, _ in points) - min(y for y, _ in points) < 3:
+    points = [(y, math.log(price)) for y, price in price_by_year.items() if abs(y - year) <= TREND_YEARS]
+    if len(points) < TREND_MIN_PRICES or max(y for y, _ in points) - min(y for y, _ in points) < TREND_MIN_SPAN:
         return None
     mid_year = sum(y for y, _ in points) / len(points)
     mid_log = sum(log for _, log in points) / len(points)
@@ -58,7 +64,7 @@ def yearly_drop(price_by_year, year):
     if rate <= 0:
         return None
     fit = slope * slope * year_spread / log_spread if log_spread > 0 else 0
-    return rate, fit * min(1, (len(points) - 2) / 3)
+    return rate, fit * min(1, (len(points) - 2) / (TREND_TRUSTED_PRICES - 2))  # any two prices lie on one line
 
 
 def estimate_depreciation(typical, drop):
@@ -66,7 +72,8 @@ def estimate_depreciation(typical, drop):
     rate = typical
     if drop:
         own, trust = drop
-        rate = trust * clamp(own, typical * 0.6, typical * 1.6) + (1 - trust) * typical
+        low, high = OWN_DROP_LIMITS
+        rate = trust * clamp(own, typical * low, typical * high) + (1 - trust) * typical
     return clamp(rate, *DEPRECIATION_LIMITS)
 
 
