@@ -19,6 +19,11 @@ import { initTabs, openFirstTab, openTab, tabPath } from "./ui/tabs.ts";
 import { initTour, offerTour } from "./ui/tour/tour.ts";
 import { startRendering } from "./ui/view.ts";
 
+declare global {
+  /** The code works. index.html looks at it: without it, the page got a mix of old and new files. */
+  var __tmStarted: boolean | undefined;
+}
+
 function initLogo() {
   document.querySelector(".brand-home")!.addEventListener("click", (event) => {
     event.preventDefault();
@@ -49,6 +54,7 @@ async function start() {
   const shareMark = takeShareMark();
   initPage();
   openFirstTab();
+  globalThis.__tmStarted = true;
   startCounter(tabPath);
   try {
     initStore(await loadData());

@@ -35,7 +35,6 @@
 (function () {
   var TRIED = "car-true-cost-v4-refreshed", PAUSE = 60000; // ms
   var OWN_FILES = 'link[rel="modulepreload"], link[rel="stylesheet"], script[src]';
-  var isHandled = false;
   function showError() {
     document.body.classList.replace("booting", "loadfail");
     document.querySelectorAll("#restList .skel").forEach(function (rows) { rows.classList.add("failed"); });
@@ -50,19 +49,14 @@
     return Promise.all(all).then(function () { location.reload(); });
   }
   function recover() {
-    if (isHandled || !document.body || !document.body.classList.contains("booting")) return;
-    isHandled = true;
     try {
       if (Date.now() - sessionStorage.getItem(TRIED) < PAUSE) return showError();
       sessionStorage.setItem(TRIED, Date.now());
     } catch (e) { return showError(); }
     refresh().catch(showError);
   }
-  addEventListener("error", function (event) {
-    var file = event.filename || (event.target && event.target.src) || "";
-    if (file.indexOf(new URL("js/", document.baseURI).href) === 0) recover();
-  }, true);
-  addEventListener("unhandledrejection", recover);
+  // the browser runs js/main.js, or gives up on it, before this event
+  addEventListener("DOMContentLoaded", function () { if (!window.__tmStarted) recover(); });
 })();
 </script>
 <script>/* the car table and settings start downloading now, alongside the code, instead of after it (js/main.js picks these up) */ try { window.__tmEarly = { defs: fetch("defaults.json", { cache: "no-cache" }), cars: fetch("cars.min.json", { cache: "no-cache" }) }; } catch (e) {}</script>
