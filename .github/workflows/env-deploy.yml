@@ -61,9 +61,9 @@ jobs:
       # required, as on production (pages.yml): a failure here shows on dev before a release
       - name: Model pages and the ranking
         run: |
-          node scripts/build_model_pages.js --out _site --base "https://${{ steps.env.outputs.host }}/"
+          node scripts/build_model_pages.ts --out _site --base "https://${{ steps.env.outputs.host }}/"
           rm -f _site/auto/og-data.json
-          node scripts/build_rating.js --out _site --base "https://${{ steps.env.outputs.host }}/"
+          node scripts/build_rating.ts --out _site --base "https://${{ steps.env.outputs.host }}/"
       - name: Environment label, noindex, counter
         run: |
           python3 scripts/mark_env.py _site --env "${{ steps.env.outputs.name }}" --host "${{ steps.env.outputs.host }}" \

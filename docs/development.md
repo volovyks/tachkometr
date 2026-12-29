@@ -59,7 +59,7 @@ data/  →  logic/  →  store.ts  →  ui/
 | `js/store.ts` | keeps the catalog, settings, filters and the comparison; caches the cost of every car | draw |
 | `js/ui/` | shows the state and changes it through the store | do price arithmetic |
 
-A layer imports only from the left; `tests/layers.test.js` checks it. `js/main.ts` only starts the parts.
+A layer imports only from the left; `tests/layers.test.ts` checks it. `js/main.ts` only starts the parts.
 
 **All price arithmetic is in two files**, because the site is in TypeScript and the catalog is built in Python:
 
@@ -74,7 +74,7 @@ Sums inside the code are US dollars per year. Currency and period are applied on
 
 | To change | Do |
 |---|---|
-| a formula | `logic/cost.ts`, its test in `tests/formulas.test.js`, the matching `#how-…` paragraph in `index.html`; then [update the references](../tests/README.md) |
+| a formula | `logic/cost.ts`, its test in `tests/formulas.test.ts`, the matching `#how-…` paragraph in `index.html`; then [update the references](../tests/README.md) |
 | a number of the calculation | `tariffs` in `site/defaults.json` if it is a price or a rate; a named constant in `cost.ts` if it is a rule |
 | an explanation | `#how` in `index.html`, the «?» notes in `ui/help-texts.ts`. Numbers come from `ui/examples.ts`: `<span data-number="name">` or `{name}` |
 | a setting | the field in `index.html` (`data-field`, `data-setting`), the default in `defaults.json`, its use in `cost.ts` |
@@ -92,7 +92,7 @@ Sums inside the code are US dollars per year. Currency and period are applied on
 ## Code style
 
 - A name says what it is; a comment says why. No bare numbers: a named constant, a token in CSS, a tariff in `defaults.json`.
-- TypeScript for browsers since 2020, no dependencies on the page. The compiler only erases the types, file by file, so no `enum` and no other syntax that needs translation: Node runs the same files in the tests. Imports name the `.ts` file. Python with the standard library only.
+- TypeScript for browsers since 2020, strict and without `any`, no dependencies on the page. The compiler only erases the types, file by file, so no `enum` and no other syntax that needs translation: Node runs the same files in the tests. Imports name the `.ts` file. Python with the standard library only.
 - Prettier and ruff format everything; CI checks it.
 - English everywhere except what visitors read and the data.
 - Titles of commits and PRs: `Area: what changed for the person`. One PR, one change.
@@ -123,8 +123,8 @@ Every script says what it does and how to run it at its top. They can be run fro
 | `build_site.py` | builds `_site/`, through `make`; `stamp_assets.py` is its part that sets the version marks |
 | `set_prices.py`, `fuel_prices.py`, `popularity.py`, `lux_tax_import.py` | prices and laws: [updating-data.md](updating-data.md) |
 | `ria_prices.py`, `ria_catalog.py`, `ria_map.py`, `ria_add_missing.py`, `ria_new_years.py`, `ria_regen.py` | cars from AUTO.RIA: [the catalog](../data/catalog/README.md) |
-| `build_model_pages.js`, `build_rating.js`, `render_og_images.js` | static pages, with the site's own calculation |
-| `render_brand_images.js` | after a change of the logo (`site/favicon.svg`, the same drawing is inline in `index.html`) or the colours: icons and the link preview |
+| `build_model_pages.ts`, `build_rating.ts`, `render_og_images.ts` | static pages, with the site's own calculation |
+| `render_brand_images.ts` | after a change of the logo (`site/favicon.svg`, the same drawing is inline in `index.html`) or the colours: icons and the link preview |
 | `mark_env.py`, `goatcounter_stats.py` | deploys |
 
 Shared modules: `catalog.py` (tables and AUTO.RIA codes), `site_defaults.py` (`defaults.json`), `pricing.py` (price arithmetic), `lux_tax.py`, `lib/` for Node.

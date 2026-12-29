@@ -61,7 +61,8 @@ export function yearsText(years: number) {
   return `${plainNumber(rounded)} ${Number.isInteger(rounded) ? plural(rounded, ["рік", "роки", "років"]) : "року"}`;
 }
 
-export const range = (from: number, to: number) => (from === to ? String(from) : `${from}–${to}`);
+export const range = <Value extends string | number>(from: Value, to: Value) =>
+  from === to ? String(from) : `${from}–${to}`;
 
 /** The model years of the cars: «2014–2020». */
 export function yearSpan(cars: Pick<Car, "year">[]) {

@@ -2,7 +2,7 @@
 import type { Car } from "../types.ts";
 import { fullBrandName } from "./brands.ts";
 
-// ---- model pages: auto/<model>/, static pages for search engines and link previews (scripts/build_model_pages.js) ----
+// ---- model pages: auto/<model>/, static pages for search engines and link previews (scripts/build_model_pages.ts) ----
 // An address never changes once it is published: search engines and shared links point to it.
 
 /** Ukrainian letters in Latin: the national transliteration. */

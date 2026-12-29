@@ -169,7 +169,7 @@ const FIVE_SECONDS_FORMAT = 14;
 const FIRST_RATES: Rates = { USD: 1, EUR: 0.9314, UAH: 45.33 };
 
 /** What saveState() writes. Older versions of the site wrote less, so anything may be missing. */
-interface SavedState {
+export interface SavedState {
   fmt?: number;
   shared?: Record<string, number>;
   filter?: Partial<CatalogFilter>;
