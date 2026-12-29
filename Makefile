@@ -7,7 +7,7 @@ help:
 	@echo "make serve   - build the site and open it on http://localhost:8000"
 	@echo "make build   - build the site into _site/"
 	@echo "make data    - rebuild site/cars.csv and site/cars.min.json after a change in data/catalog/"
-	@echo "make check   - everything CI checks: data in sync, calculation tests, lint"
+	@echo "make check   - everything CI checks: data in sync, types, calculation tests, lint"
 	@echo "make test    - calculation tests only"
 	@echo "make ui      - browser tests (see tests/ui/README.md)"
 	@echo "make lint    - ruff lint and format check on scripts/ (skipped if ruff is not installed)"
@@ -27,6 +27,7 @@ data:
 	python3 scripts/build_cars.py
 
 check: build
+	npm run typecheck
 	python3 scripts/validate_data.py
 	python3 scripts/build_cars.py --check
 	python3 scripts/build_site_data.py --check

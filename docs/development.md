@@ -13,7 +13,7 @@
 
 ```
 make serve    # builds the site and opens it on http://localhost:8000; run it again after a change
-make check    # everything CI checks except the browser
+make check    # everything CI checks except the browser, the types included
 make ui       # browser tests
 make build    # the site into _site/, without serving it
 make data     # after a change in data/catalog/
@@ -55,6 +55,7 @@ data/  →  logic/  →  store.ts  →  ui/
 |---|---|---|
 | `js/data/` | downloads and reads files, codes and their names, saved state | know the page |
 | `js/logic/` | counts, filters, searches: pure functions of what they are given | load, save or draw anything |
+| `js/types.ts` | the types all layers share: a car, the settings, the tariffs | have code |
 | `js/store.ts` | keeps the catalog, settings, filters and the comparison; caches the cost of every car | draw |
 | `js/ui/` | shows the state and changes it through the store | do price arithmetic |
 

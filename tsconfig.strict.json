@@ -1,0 +1,6 @@
+// The parts of the code that are already fully typed: `npm run typecheck`. The interface joins them next.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "strict": true, "noEmit": true },
+  "include": ["src/js/data", "src/js/logic", "src/js/store.ts"]
+}

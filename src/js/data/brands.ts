@@ -1,7 +1,7 @@
 // Car brands: country, full name, popularity in Ukraine. A brand that is new in the catalog needs a line in BRAND_COUNTRY
 // (tests/catalog.test.js reminds of it).
 
-export const BRAND_COUNTRY = {
+export const BRAND_COUNTRY: Record<string, Country> = {
   "Alfa Romeo": "Italy",
   Fiat: "Italy",
   Abarth: "Italy",
@@ -102,6 +102,8 @@ export const COUNTRIES = {
   Ukraine: "Україна"
 };
 
+export type Country = keyof typeof COUNTRIES;
+
 /** Most bought in Ukraine: shown first in the filter, the rest fold under «+N марок». */
 export const POPULAR_BRANDS = [
   "VW",
@@ -133,6 +135,6 @@ export const POPULAR_BRANDS = [
 ];
 
 /** Names people type into Google, where the catalog keeps a short one. */
-const FULL_NAMES = { VW: "Volkswagen", Mercedes: "Mercedes-Benz", ZAZ: "ЗАЗ" };
+const FULL_NAMES: Record<string, string> = { VW: "Volkswagen", Mercedes: "Mercedes-Benz", ZAZ: "ЗАЗ" };
 
-export const fullBrandName = (brand) => FULL_NAMES[brand] ?? brand;
+export const fullBrandName = (brand: string) => FULL_NAMES[brand] ?? brand;

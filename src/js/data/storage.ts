@@ -10,9 +10,10 @@ export const STORED = {
   ownList: `${KEY}-own`, // the own comparison, while a shared one is shown
   tour: `${KEY}-tour`, // «1» once the first-visit tour was seen
   app: `${KEY}-app` // «1» once the site was opened as an installed app
-};
+} as const;
+type StoredName = (typeof STORED)[keyof typeof STORED];
 
-export function readStored(name) {
+export function readStored(name: StoredName) {
   try {
     return localStorage.getItem(name);
   } catch {
@@ -20,7 +21,7 @@ export function readStored(name) {
   }
 }
 
-export function writeStored(name, text) {
+export function writeStored(name: StoredName, text: string) {
   try {
     localStorage.setItem(name, text);
   } catch {
@@ -28,7 +29,7 @@ export function writeStored(name, text) {
   }
 }
 
-export function removeStored(name) {
+export function removeStored(name: StoredName) {
   try {
     localStorage.removeItem(name);
   } catch {
@@ -36,12 +37,13 @@ export function removeStored(name) {
   }
 }
 
-export function readStoredJson(name) {
+/** Whatever was saved, maybe by an older version of the site: check it before use. */
+export function readStoredJson(name: StoredName): unknown {
   try {
-    return JSON.parse(readStored(name));
+    return JSON.parse(readStored(name)!); // null is «null» for JSON
   } catch {
     return null;
   }
 }
 
-export const writeStoredJson = (name, value) => writeStored(name, JSON.stringify(value));
+export const writeStoredJson = (name: StoredName, value: unknown) => writeStored(name, JSON.stringify(value));

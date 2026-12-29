@@ -1,14 +1,15 @@
 // Reads defaults.json: the usual settings, tariffs, exchange rates and amounts set by law.
 // What each field means and how to update it: docs/updating-data.md.
+import type { Defaults, DefaultsFile } from "../types.ts";
 
 /** Amounts set by law change on 1 January: the row of this year, or the latest one before it. */
-function lawOfYear(byYear, year) {
-  const years = Object.keys(byYear).filter((key) => key <= year);
-  return byYear[Math.max(...years)];
+function lawOfYear(byYear: DefaultsFile["law"]["byYear"], year: number) {
+  const years = Object.keys(byYear).filter((key) => Number(key) <= year);
+  return byYear[Math.max(...years.map(Number))];
 }
 
 /** Everything is in dollars, except osagoUah and pensionUah, which are compared with sums in hryvnias. */
-export function readDefaults(json, today = new Date()) {
+export function readDefaults(json: DefaultsFile, today = new Date()): Defaults {
   const { law, currency } = json;
   const uahRate = currency.rates.UAH;
   const { livingWageUah } = lawOfYear(law.byYear, today.getFullYear());
