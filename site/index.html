@@ -40,6 +40,7 @@
     document.body.classList.replace("booting", "loadfail");
     document.querySelectorAll("#restList .skel").forEach(function (rows) { rows.classList.add("failed"); });
     document.querySelectorAll(".loaderr").forEach(function (box) { box.hidden = false; });
+    document.getElementById("filters").open = false; // on a phone it lies over the message until the code closes it
     document.querySelectorAll("[data-reload]").forEach(function (button) { button.addEventListener("click", refresh); });
   }
   function refresh() {
