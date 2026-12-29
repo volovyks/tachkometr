@@ -29,9 +29,9 @@ import {
   formatNumber,
   monthText,
   NBSP,
-  plural,
   type PluralForms,
-  yearSpan
+  yearSpan,
+  yearsText
 } from "../src/js/ui/text.ts";
 import { hryvniaFormats } from "./lib/formats.ts";
 import { htmlPage, type Page, SITE_IMAGE, SITE_NAME } from "./lib/html.ts";
@@ -66,13 +66,12 @@ const GEARBOXES: Record<Gearbox | "", string> = {
 };
 const VERSION_FORMS: PluralForms = ["версія", "версії", "версій"];
 const MODEL_FORMS: PluralForms = ["модель", "моделі", "моделей"];
-const YEAR_FORMS: PluralForms = ["рік", "роки", "років"];
 
 const fuelName = (fuel: Fuel) => FUELS[fuel].toLowerCase();
 const pageAddress = (slug = "") => `${BASE}auto/${slug && `${slug}/`}`;
 const cardAddress = (car: Car) => `${BASE}#car=${encodeURIComponent(car.id)}`;
 
-const years = `${settings.years} ${plural(settings.years, YEAR_FORMS)}`;
+const years = yearsText(settings.years);
 const km = `${formatNumber(settings.km)}${NBSP}км`;
 
 // ---- the frame ----
@@ -102,7 +101,7 @@ function catalogPage({ path, body, ...page }: CatalogPage) {
 <main>
 ${body}
 </main>
-<footer class="disclaimer">Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні, ціни пального й курси валют станом на ${pricesDay} року. Перед покупкою перевіряйте конкретне авто. <a href="${up}#how-what">Як ми рахуємо</a> · <a href="${pageAddress()}">Усі моделі</a> · <a href="${BASE}rating/">Рейтинг 2027</a></footer>`
+<footer class="disclaimer">Розрахунки приблизні й не є фінансовою порадою. Ціни авто орієнтовні, ціни пального й курси валют станом на ${pricesDay} року. Перед покупкою перевіряйте конкретне авто. <a href="${up}#how-what">Як ми рахуємо</a> · <a href="${pageAddress()}">Усі моделі</a> · <a href="${BASE}rating/">Рейтинг ${defaults.ratingYear}</a></footer>`
   });
 }
 

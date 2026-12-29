@@ -1,5 +1,5 @@
-// Installable app: manifest and icons, «Встановити застосунок» (Chrome's offer, the iPhone how-to),
-// the offline copy (sw.js) and the notice of a new version.
+// Installable app: manifest and icons, «Встановити застосунок» (Chrome's offer, the iPhone how-to)
+// and the offline copy (sw.js).
 import type { TestInfo } from "@playwright/test";
 import { test, expect, openApp } from "./helpers.ts";
 

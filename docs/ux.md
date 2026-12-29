@@ -47,6 +47,7 @@ Rules for every button, dialog and message. If a rule gets in the way, change it
 ## 6. Loading and empty states
 
 - While the cars load, a tab shows grey rows. If loading fails, every tab says the same and offers «Спробувати ще раз».
+- A page opened during a deploy can get a mix of old and new files. It downloads them again and reloads once by itself (the first script in `index.html`); only if that does not help, it says so as above.
 - An empty place says why it is empty and offers one action.
 
 ## 7. Addresses

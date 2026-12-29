@@ -1,7 +1,7 @@
 // Adding a car to the comparison and taking it off, anywhere on the site.
 import type { Car } from "../types.ts";
 import { STORED, writeStored } from "../data/storage.ts";
-import { starredCars, state } from "../store.ts";
+import { carById, starredCars } from "../store.ts";
 import { countCar } from "./car-events.ts";
 import { $, replayAnimation } from "./dom.ts";
 import { isCalm } from "./feedback.ts";
@@ -84,6 +84,6 @@ export function initComparisonCars() {
     // ✕ inside another button is a <span role="button">, so it needs its own answer to the keyboard
     if (!["Enter", " "].includes(event.key) || !target.matches?.("span[data-star]")) return;
     event.preventDefault();
-    toggleCar(state.cars.find(({ id }) => id === target.dataset.star)!);
+    toggleCar(carById(target.dataset.star!)!);
   });
 }

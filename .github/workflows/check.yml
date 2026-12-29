@@ -15,7 +15,6 @@ concurrency:
 env:
   SKIP: |
     tests/ui/**
-    tests/ui/playwright.config.ts
     **.md
     docs/**
     site/fonts/**
@@ -70,7 +69,7 @@ jobs:
       - name: Script formatting (ruff format)
         run: pipx run ruff==0.16.9 format --check scripts
       - name: JavaScript and CSS formatting (prettier, settings in .prettierrc.json)
-        run: npx --yes prettier@3.10.3 --check .
+        run: npm run format:check
   # Summary for the develop ruleset: green when check passed or was not needed; red when it failed.
   check-ok:
     needs: [changes, check]

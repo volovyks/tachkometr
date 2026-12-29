@@ -53,8 +53,15 @@ export interface Table {
   value: (column: string, row: number) => string | number | null | undefined;
 }
 
+/** Where the quoted field ends. Without this check a file cut off in the middle would be read forever. */
+function closingQuote(text: string, from: number) {
+  const at = text.indexOf('"', from);
+  if (at < 0) throw new Error("cars.csv: a quoted field does not end");
+  return at;
+}
+
 /** Rows of a CSV text. Fields are cut out with indexOf and slice, not letter by letter: about 4× faster on 6 MB. */
-export function parseCsv(text: string) {
+function parseCsv(text: string) {
   const rows: string[][] = [];
   let row: string[] = [];
   let at = 0;
@@ -62,11 +69,11 @@ export function parseCsv(text: string) {
     let field = "";
     if (text[at] === '"') {
       let from = at + 1;
-      let quote = text.indexOf('"', from);
+      let quote = closingQuote(text, from);
       while (text[quote + 1] === '"') {
         field += text.slice(from, quote + 1); // "" inside a quoted field is one quote
         from = quote + 2;
-        quote = text.indexOf('"', from);
+        quote = closingQuote(text, from);
       }
       field += text.slice(from, quote);
       at = quote + 1;

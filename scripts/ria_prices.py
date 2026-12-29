@@ -33,12 +33,11 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from catalog import CATALOG, MIN_LISTINGS, PRICE_CHECK, RIA_CACHE, RIA_FUEL_ID, ROOT, average_price_file, read_csv, read_index, to_float, write_csv
 from pricing import round_price
-from ria_new_years import median_of
+from ria_new_years import read_cache
 
 API = "https://developers.ria.com/auto/average_price"
 MAX_JUMP = 0.40
@@ -114,19 +113,6 @@ def cached_at():
     if not RIA_CACHE.exists():
         return {}
     return {entry.name: entry.stat().st_mtime for entry in os.scandir(RIA_CACHE) if entry.name.startswith("average_price")}
-
-
-def read_cache(names):
-    """{cache file: {total, p50}}, read in parallel: the network drive is slow on small files."""
-
-    def read(name):
-        try:
-            return name, median_of(json.loads((RIA_CACHE / name).read_text()))
-        except (OSError, ValueError, AttributeError):
-            return name, None
-
-    with ThreadPoolExecutor(16) as pool:
-        return {name: price for name, price in pool.map(read, names) if price}
 
 
 def apply_prices(years, engines, requests, prices, fetched):

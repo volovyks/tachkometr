@@ -32,6 +32,7 @@ REFERENCE_YEAR = site_defaults.reference_year()
 CLASS_FIELDS = ("body", "size", "seats", "length_m", "clearance_mm")  # the same for every engine of a generation
 TYPICAL_USE = {"petrol": 8.5, "diesel": 6.5, "hybrid": 5.5, "phev": 6.5, "ev": 18.0}
 FUEL_ONLY = re.compile(r"(бензин|дизель|гібрид|електро|плагін-гібрид)")  # a modification that names no engine
+CACHE_READERS = 16  # files read at once
 DIP_TOLERANCE = 0.07  # a newer year may be this much cheaper before the two are averaged
 
 
@@ -91,17 +92,20 @@ class Catalog:
 def price_index():
     """{cache file: {total, p50}}. ria_prices.py passes one ready (RIA_PRICE_INDEX), so that 11k small files are not read twice."""
     ready = os.environ.get("RIA_PRICE_INDEX")
-    if ready:
-        return json.loads(Path(ready).read_text())
+    return json.loads(Path(ready).read_text()) if ready else read_cache([f.name for f in RIA_CACHE.glob("average_price*")])
+
+
+def read_cache(names):
+    """{cache file: {total, p50}} without the files that cannot be read; in parallel: the network drive is slow on small files."""
 
     def read(name):
         try:
             return name, median_of(json.loads((RIA_CACHE / name).read_text()))
-        except (OSError, ValueError):
+        except (OSError, ValueError, AttributeError):
             return name, None
 
-    with ThreadPoolExecutor(16) as pool:
-        return dict(pool.map(read, [f.name for f in RIA_CACHE.glob("average_price*")]))
+    with ThreadPoolExecutor(CACHE_READERS) as pool:
+        return {name: price for name, price in pool.map(read, names) if price}
 
 
 def median_of(answer):
@@ -114,7 +118,7 @@ def listing_prices():
     by_fuel, by_year = {}, {}
     for name, price in price_index().items():
         match = re.match(r"average_price_mark\d+_model(\d+)_year(\d+)(?:_fuel(\d+))?\.json$", name)
-        if not match or not price:
+        if not match:
             continue
         median = to_float(price["p50"])
         if (price["total"] or 0) < MIN_LISTINGS or not median:

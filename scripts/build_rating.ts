@@ -30,7 +30,7 @@ openCatalog();
 const { cars, settings } = state;
 const { perMonth } = hryvniaFormats(defaults.rates.UAH);
 const { updated } = readJson("site/defaults.json") as DefaultsFile;
-const RATING_YEAR = Number(updated.slice(0, 4)) + 1; // the prices of December 2026 make the rating of 2027
+const RATING_YEAR = defaults.ratingYear;
 
 // ---- the cars ----
 
@@ -54,7 +54,7 @@ interface Budget {
 }
 
 const isPlugIn = ({ fuel }: Car) => fuel === "ev" || fuel === "phev";
-const costsAtMost =
+const isWithin =
   ({ from, to }: Budget) =>
   ({ price }: Car) =>
     price >= from && price <= to;
@@ -86,13 +86,13 @@ const popularModels = [...groupByModel(cars).values()]
   }))
   .sort((a, b) => a.total - b.total);
 
-const sameMoney = cars.filter((car) => popularityOf(car) >= TRAP.popularity && costsAtMost(TRAP)(car));
+const sameMoney = cars.filter((car) => popularityOf(car) >= TRAP.popularity && isWithin(TRAP)(car));
 const trap = {
   expensive: topModels(sameMoney, -1),
   sensible: topModels(sameMoney.filter((car) => !car.estimated && !isPlugIn(car)))
 };
 
-const carsByFuel = groupBy(cars.filter(costsAtMost(FUEL_BUDGET)), ({ fuel }) => fuel);
+const carsByFuel = groupBy(cars.filter(isWithin(FUEL_BUDGET)), ({ fuel }) => fuel);
 const fuels = COMPARED_FUELS.map((fuel) => {
   const costs = carsByFuel.get(fuel)!.map(costOf);
   const typical = (valueOf: (cost: Cost) => number) => median(costs.map(valueOf));

@@ -15,6 +15,8 @@ BRANDS = {
 }
 GENERIC_WORDS = {"бензин", "дизель", "електро", "гібрид", "плагін-гібрид", "газ", "xdrive", "4matic", "quattro", "awd", "sedan", "coupe"}
 SPORT_WORDS = {"rs", "amg", "svr"}
+NEAR_CC = 150  # closer than this it is the same engine
+ASSUMED_YEARLY_DROP = 0.1  # tells from the price today roughly what the car cost when new
 FUEL_SUFFIX = re.compile(r"\s*(бензин|дизель|плагін-гібрид|гібрид)$")
 
 # Versions whose displacement AUTO.RIA does not give (it is guessed from power), matched to the 2026 list by hand:
@@ -67,7 +69,7 @@ def matches(listed, car, own_words):
     if car["fuel"] == "ev":
         return bool(own_words & listed_words)
     cc, listed_cc = to_float(car["engine_cc"]), to_float(listed["engine_cc"])
-    return bool(cc and listed_cc and abs(cc - listed_cc) <= 150)
+    return bool(cc and listed_cc and abs(cc - listed_cc) <= NEAR_CC)
 
 
 def max_age(car, tax_list, cc_is_guess, threshold, reference_year):
@@ -75,7 +77,7 @@ def max_age(car, tax_list, cc_is_guess, threshold, reference_year):
     if cc_is_guess:  # displacement worked out from power is not enough for the tax: only the versions matched by hand
         version = FUEL_SUFFIX.sub("", car["modification"])
         return AGE_BY_VERSION.get((car["brand"], car["model"]), {}).get(version, 0)
-    if (to_float(car["price_usd"]) or 0) < threshold * 0.9 ** car_age(int(car["year"]), reference_year):
+    if (to_float(car["price_usd"]) or 0) < threshold * (1 - ASSUMED_YEARLY_DROP) ** car_age(int(car["year"]), reference_year):
         return 0  # even before depreciation the price is too low for the car to have cost more than the threshold new
     own_words = name_words(car["modification"]) - name_words(car["model"])
     if car["fuel"] == "ev" and not own_words:

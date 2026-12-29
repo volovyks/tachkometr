@@ -161,6 +161,8 @@ export interface Defaults {
   ratesNote: string;
   pricesDate: string;
   pricesNote: string;
+  /** The rating page is for the year after the prices. */
+  ratingYear: number;
   feedbackUrl: string;
   popularity: Record<string, number>;
 }

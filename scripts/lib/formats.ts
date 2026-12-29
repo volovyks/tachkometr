@@ -1,10 +1,9 @@
 // Sums on the static pages: hryvnias at the usual settings. The site shows the same sums to a new visitor (src/js/ui/money.ts).
 import { formatNumber, NBSP, range, roundTo, withCurrency } from "../../src/js/ui/text.ts";
 import { MONTHS_IN_YEAR } from "../../src/js/logic/cost.ts";
+import { MILLION, THOUSAND } from "../../src/js/logic/numbers.ts";
 
 const COST_STEP = 100; // hryvnias
-const THOUSAND = 1e3;
-const MILLION = 1e6;
 
 const withoutSign = (sum: string) => sum.replace(`${NBSP}грн`, "");
 

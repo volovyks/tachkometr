@@ -40,13 +40,13 @@ test: build
 ui: $(NODE_MODULES)
 	npm run test:ui
 
-lint:
+lint: $(NODE_MODULES)
 	@if command -v ruff >/dev/null 2>&1; then ruff check scripts && ruff format --check scripts; else echo "ruff is not installed, lint skipped (pipx install ruff)"; fi
-	npx --yes prettier@3.10.3 --check .
+	npm run format:check
 
-format:
+format: $(NODE_MODULES)
 	ruff format scripts
-	npx --yes prettier@3.10.3 --write .
+	npm run format
 
 rating: build
 	node scripts/build_rating.ts

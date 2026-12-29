@@ -22,6 +22,9 @@ export function writeText(path: string, text: string) {
   writeFileSync(path, text);
 }
 
+/** The variables of tokens.css, for a picture drawn from HTML. */
+export const colorTokens = () => readText("site/css/tokens.css").match(/:root \{[^}]*\}/)![0];
+
 /** The value of a command line option: --out DIR */
 export function option(name: string, usual: string) {
   const at = process.argv.indexOf(name);
